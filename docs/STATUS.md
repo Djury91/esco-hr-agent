@@ -52,15 +52,14 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q22 | A második címkézés a teljes, 141 döntéses lapon történik (nem szűkítjük) | F1 |
 | Q23 | Az E1 most, Docker nélkül fut (ONNX/`onnxruntime`, a `bge-m3` is ONNX-szal); modellfájlok az E:-n, git-ignorálva; az 50 CV-stílusú kifejezés külön készlet | F1 |
 | Q24 | Az R1 az E1 után, szintén Docker nélkül | F1 |
+| Q25 | Az RRF-súlyokat az R1 illeszti fejlesztői részhalmazon (a csak sűrű keresés is jelölt), a fix 1:1 helyett; az F4 kérdésein soha | F1 |
+| Q26 | 15 perces indexelési korlát 8 szálas betöltéssel; lekérdezéskor 4 szál; alapértelmezés fp32, qint8 csak VNNI-képes CPU-n `HW_PROFILE`-opció | F1 |
+| Q27 | Nagyobb modell csak egyértelmű, 3 pont feletti nyereségnél (Q14 óvatos szabálya); különben marad az e5-small | F1 |
+| Q28 | A q_skill_cv arany címkéit nem címkézzük újra; az ADR-008 korlátként rögzíti, a valós próba az M1 | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Forrás |
-|---|---|---|
-| Q25 | Az RRF-súlyokat az R1 illeszti egy fejlesztői részhalmazon (a csak sűrű keresés is jelölt), a fix 1:1 helyett; az F4 kérdésein soha | E1: foglalkozásoknál az 1:1 hibrid 10 ponttal rosszabb a sűrűnél |
-| Q26 | A 15 perces indexelési korlátot 8 szálas betöltéssel teljesítjük (e5-small fp32: 8,1 perc); lekérdezéskor 4 szál; alapértelmezés fp32, a qint8 csak VNNI-képes CPU-n választható `HW_PROFILE`-opció | E1: fp32 4 szálon 15,0 perc, épp a határon |
-| Q27 | Ha nagyobb modell hibridje több mint 3 ponttal jobb: a Q14 óvatos szabálya; ha a páros 95%-os intervallum átfedi a 3 pontot, marad az e5-small | E1 nyitott kérdés |
-| Q28 | A 50 kézi CV-kifejezés (q_skill_cv) arany címkéit most nem címkézzük újra; az ADR-008 korlátként rögzíti, a valós próba az M1 lesz | E1 leggyengébb pontja |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
