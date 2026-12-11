@@ -43,6 +43,8 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q13 | Az M1 12 szintetikus CV-je és arany-címkéi most készülnek, a címkék a mérés előtt külön commitban | F1 |
 | Q14 | Az M1 eredményei bootstrap 95%-os konfidenciaintervallummal; ha a B–A különbség intervalluma átfedi a döntési határt, az óvatos döntés (A marad, vagy C) érvényes | F1 |
 | Q15 | A felkészítő 03-as (LangGraph) fejezete most készül, csak `private/`-be | F1 |
+| Q16 | Ha az ADR-008 előre kiszámolt vektorokat kíván, azok GitHub release-mellékletként kerülnek ki ellenőrző összeggel; a repóban csak a szöveges snapshot (`.jsonl.gz`) van | F1 |
+| Q17 | Rejtett címkék (`hiddenLabel`) nincsenek az API-ban; nem pótoljuk, a mező üres, az ADR-003 kimondja | F1 |
 
 ### Nyitott
 
