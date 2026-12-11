@@ -1,0 +1,42 @@
+# Personal notes and interview material: never committed (a pre-commit hook also blocks it)
+private/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Data and runtime artefacts (rebuilt by the ingestion pipeline)
+data/raw/
+data/index/
+*.sqlite
+*.sqlite-journal
+
+# Experiments and scratch work
+spikes/**/out/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# The task description PDF stays local
+*.pdf
+
+# Claude Code local settings
+.claude/settings.local.json

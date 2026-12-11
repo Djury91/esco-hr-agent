@@ -1,0 +1,75 @@
+# ESCO HR assistant: guide for coding agents
+
+An agentic RAG chatbot prototype (LangGraph) for small companies without an HR specialist. It
+maps a free-text job description to ESCO occupations and skills, matches synthetic CVs against
+them (skill gap), and prepares interviews (questions, time slots, an invitation draft that needs
+human approval). Local open-source LLM, **CPU only**, no paid APIs. Built for a take-home
+assignment; the design is in `docs/DESIGN.md` (Hungarian), decisions in `docs/adr/`.
+
+@.claude/PRINCIPLES.md
+
+## Hard constraints
+
+- **No paid APIs.** The LLM runs locally through Ollama. The reference machine has no GPU
+  (4 cores, 16 GB RAM); design for that.
+- **Mock LLM by default.** Every test and CI run works without a model (`LLM_BACKEND=mock`).
+  Real-model runs (`poe test-llm`, eval, load test) are slow; only one may run at a time.
+- **Verify library APIs against the installed version** (LangGraph changes fast). Read the
+  installed package source or run it; never trust memory for a signature.
+- **Synthetic CVs only.** Never add real personal data to the repo.
+- `private/` is personal material: never read it for code work, never stage it, never commit it.
+
+## Languages
+
+| English | Hungarian |
+|---|---|
+| Code, comments, docstrings, identifiers | ESCO texts (`hu` locale), UI, chatbot answers, prompts' output language |
+| This file, `.claude/` (agents, skills, principles) | `docs/` (DESIGN, ADRs, task cards, STATUS), README |
+| | Synthetic CVs, eval questions, commit messages |
+
+## How work is organised
+
+The main session is the **orchestrator**. It runs one agent at a time from `.claude/agents/`,
+checks the result itself, updates `docs/STATUS.md`, and only then starts the next agent. Agents
+never start other agents and never talk to each other: they hand over through files.
+
+Phases, each ending with the user's approval: **F0** foundations → **F1** design
+(`docs/DESIGN.md`, ADRs) → **F2** task cards (`docs/tasks/`) → **F3** implementation, card by
+card: test-engineer → implementer → code-reviewer → **F4** eval and load test → **F5** README.
+
+Git: one branch and one PR per phase or card (`feat/…`, `fix/…`, `docs/…`), never commit to
+`main` directly; squash-merge when `poe check` is green. Commit messages in Hungarian,
+conventional style with a scope: `feat(rag): …`.
+
+## Commands
+
+| Command | Notes |
+|---|---|
+| `uv run poe check` | Lint, format check, mypy (strict), tests. **Done means this is green.** |
+| `uv run poe test` | Tests with the mock LLM |
+| `uv run poe test-llm` | Tests against the real local model (slow, one at a time) |
+
+More commands (ingest, eval, calibrate, loadtest) arrive with their phases; add them here.
+
+On Windows the Bash tool lacks `uv` and `gh` on PATH: prefix with
+`export PATH="/c/Users/demet/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"`
+and set `PYTHONIOENCODING=utf-8`.
+
+## Skills
+
+| Skill | Use it when |
+|---|---|
+| `task-workflow` | Writing, picking up or closing a task card; writing a handoff |
+| `verify` | Before you say a card or phase is done |
+| `langgraph-patterns` | Writing or testing graph code (state, nodes, edges, subgraphs, interrupts) |
+| `local-llm` | Calling the model, structured output, the mock LLM, timeouts, failure modes |
+| `esco-data` | Downloading, parsing, chunking or citing ESCO data |
+| `eval-check` | Changing a prompt, the model, retrieval or the graph, and you need to know if it got better |
+| `load-testing` | Running or changing the load test, calibration or the hardware profile |
+
+## Never
+
+- Commit anything under `private/` or any `.env`; read or print `.env`.
+- Loosen a test, a threshold or a validator to make a check or an eval question pass.
+- Start a real-model run while another one is running.
+- Name a former employer or an internal system anywhere in the repo.

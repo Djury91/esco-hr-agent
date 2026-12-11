@@ -1,0 +1,54 @@
+[project]
+name = "esco-hr-agent"
+version = "0.1.0"
+description = "Agentic RAG HR assistant on ESCO data: job descriptions, CV matching and interview preparation with a local LLM."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+# Runtime dependencies are chosen and pinned in phase F1 (see docs/DESIGN.md).
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/esco_hr_agent"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "poethepoet>=0.30",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "ASYNC", "RUF"]
+# The en dash (–) in Hungarian text is intentional, not a mistyped hyphen.
+allowed-confusables = ["–"]
+
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Real-LLM tests are slow on CPU: they run only when asked for (`poe test-llm`; a later -m wins).
+addopts = ["--strict-markers", "-ra", "-m", "not llm"]
+markers = [
+    "llm: calls the real local model through Ollama (slow on CPU; one run at a time)",
+]
+
+[tool.poe.tasks]
+lint = { cmd = "ruff check .", help = "Lint" }
+format = { cmd = "ruff format .", help = "Format the code" }
+typecheck = { cmd = "mypy", help = "Type check (strict)" }
+test = { cmd = "pytest", help = "All tests with the mock LLM" }
+test-llm = { cmd = "pytest -m llm", help = "Tests against the real local model (slow)" }
+check = { sequence = ["lint", { cmd = "ruff format --check ." }, "typecheck", "test"], help = "Everything CI runs" }
