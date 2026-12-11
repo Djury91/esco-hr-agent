@@ -137,3 +137,32 @@ uv run --no-project python spikes/esco-fetch/snapshot_size.py \
 
 If the fetch exits with failed concepts (exit code 1, listed under `runs[-1].failed` in the
 manifest), run the same command again: it fetches only what is missing.
+
+## 7. Full-fetch result (2026-12-11, run by the orchestrator)
+
+Reference laptop (i7-1165G7, 16 GB, Windows 11, no Docker, home connection), concurrency 6,
+API 1.1.3, `selectedVersion=v1.2.1`. The M1 targeted fetch (concurrency 2) ran in parallel for
+the first ~25 minutes, which explains the slower first half (≈ 4.5 concepts/s → ≈ 10/s after).
+
+| | Result |
+|---|---|
+| Enumeration | 35 search pages, 13.4 s |
+| Resources | 16 978 concepts in 1 696.7 s (**28.3 min**), 10.0 concepts/s overall |
+| Requests / errors / failed | 17 013 / **0** / **0** |
+| Raw on disk | 425 MB (`du -sh`), 17 013 files |
+| `--check` | **all 12 checks PASS, exit 0** (3 039 occupations, 13 939 skills, 0 hash mismatches, every linked skill present) |
+| `hu` alt-label share (full release) | occupations 87.0 %, skills 14.2 % (S1 sample: 88.0 % / 14.7 %) |
+| `hiddenLabel` (full release) | **0 %** in both `hu` and `en` (STATUS Q17 confirmed) |
+| Essential and optional at the same time | 0 occupation–skill pairs |
+
+**Processed snapshot, measured on the full release** (not extrapolated):
+
+| | Bytes | MB |
+|---|---:|---:|
+| JSONL | 28 136 622 | 28.1 |
+| JSONL.gz (ratio 0.288, level 9, `mtime=0`) | 8 114 411 | **8.1** |
+
+`gzip_sha256 = 346f8d6f579dd32175d2a1d8212e565072a7a703808b5aff6e6685f0d44dc2f7`, identical on two
+consecutive runs (reproducible). Under the 20 MB limit: per Q7 the gzip snapshot goes into the
+repo. It is committed by the F3 ingestion card in its final schema, not from this spike, so the
+committed file and the ingestion code cannot drift apart.
