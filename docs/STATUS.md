@@ -39,6 +39,10 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q9 | A több órás, felügyelet nélküli valódi-modelles terhelésteszt elfogadható, a becsült idő előzetes kiírásával | F1 |
 | Q10 | M1 spike az F1 2. részében: fordított irányú illesztés LLM nélkül vs. LLM-es kinyerés (terv: `spikes/README.md`) | F1 |
 | Q11 | A `docs/f1-design` ág feltöltve a GitHubra olvasásra, PR és merge nélkül | F1 |
+| Q12 | Az ESCO v1.2.1 teljes letöltése Docker nélkül, most (`data/raw/`, E:, nem verziózott); a méret dönti el a Q7-et | F1 |
+| Q13 | Az M1 12 szintetikus CV-je és arany-címkéi most készülnek, a címkék a mérés előtt külön commitban | F1 |
+| Q14 | Az M1 eredményei bootstrap 95%-os konfidenciaintervallummal; ha a B–A különbség intervalluma átfedi a döntési határt, az óvatos döntés (A marad, vagy C) érvényes | F1 |
+| Q15 | A felkészítő 03-as (LangGraph) fejezete most készül, csak `private/`-be | F1 |
 
 ### Nyitott
 

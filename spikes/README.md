@@ -10,6 +10,7 @@ Reference machine for every number unless stated otherwise: Intel i7-1165G7 (4 c
 | ID | Folder | Question | Needs | Status | Decides |
 |---|---|---|---|---|---|
 | S1 | `esco-coverage/` | ESCO release, `hu` coverage, bulk access, licence | network | **done** (2026-12-11) | ADR-003, ADR-004 |
+| E0 | `esco-fetch/` | Full ESCO v1.2.1 raw fetch (resumable, checked) and processed snapshot size | network | **smoke done** (2026-12-11), full fetch pending | ADR-003, STATUS Q7 |
 | S2 | `langgraph-semantics/` | Send/join, interrupt/resume, subgraph streaming in the pinned LangGraph | `langgraph==1.3.2` | **done** (2026-12-11) | ADR-001, ADR-010 |
 | L1 | `llm-hu-quality/` | Hungarian quality and JSON reliability of the candidate LLMs | Ollama (Docker) | part 2 | ADR-007 |
 | L2 | `llm-speed/` | Prefill / decode tok/s, load time, RAM, parallel decode | Ollama (Docker) | part 2 | ADR-007, ADR-012, load-test calibration |
