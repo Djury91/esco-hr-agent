@@ -45,16 +45,16 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q15 | A felkészítő 03-as (LangGraph) fejezete most készül, csak `private/`-be | F1 |
 | Q16 | Ha az ADR-008 előre kiszámolt vektorokat kíván, azok GitHub release-mellékletként kerülnek ki ellenőrző összeggel; a repóban csak a szöveges snapshot (`.jsonl.gz`) van | F1 |
 | Q17 | Rejtett címkék (`hiddenLabel`) nincsenek az API-ban; nem pótoljuk, a mező üres, az ADR-003 kimondja | F1 |
+| Q18 | Független, vak második címkézés a felhasználótól: 141 döntés (44 határeset + 4 „partial” CV összes kötelező készsége), Google Docs-lap a `DGY_CV/AgenticRAG-HR` mappában; tételek: `spikes/reverse-matching/second_labelling/items.json`; Cohen-kappa az M1 mellett; eltérések egyeztetése külön commit a módszerek futása előtt | F1 |
+| Q19 | Kétszeres keresztillesztés (küszöb az egyik felén, mérés a másikon, csere); a rangsor mintán kívüli pontszámokból | F1 |
+| Q20 | A készletet nem bővítjük; széles intervallumnál a Q14 óvatos döntése érvényes | F1 |
+| Q21 | A B módszer az éles index készség-dokumentumait használja (E1 döntése); a csak-címkés változat érzékenységi vizsgálat; >5 pont eltérésnél README-figyelmeztetés | F1 |
 
 ### Nyitott
 
-| ID | Kérdés | Javaslat |
-|---|---|---|
-| Q18 | Legyen-e független második címkézés az M1 arany-címkéire (a CV-ket és a címkéket ugyanaz az ágens írta)? | Igen: a felhasználó vakon (az ágens címkéi nélkül) címkéz 44 határesetet + foglalkozásonként 1 teljes CV-t egy Google Docs-lapon (~30–40 perc); Cohen-kappa az M1 eredménye mellett; az eltérések egyeztetése külön commit, még a módszerek futása előtt |
-| Q19 | A rögzített fele-fele felosztásban egy foglalkozás 3 CV-je sosincs együtt a riport-felében, így a rangsor (Kendall-tau) nem számolható. | Kétszeres keresztillesztés: küszöb az egyik felén, mérés a másikon, majd csere; minden CV mintán kívüli pontszámot kap, a rangsor ebből számolódik |
-| Q20 | 6 riport-CV-vel széles lesz az intervallum; bővítsük a készletet 4–8 CV-vel? | Nem bővítjük; ha az intervallum átfedi a döntési határt, a Q14 óvatos döntése érvényes (A marad, vagy C) |
-| Q21 | A B módszer sűrű indexében legyenek-e benne a készségleírások? (A CV-k gyakran a leírást fogalmazzák át, ez a B-nek kedvezhet.) | A B ugyanazokat a készség-dokumentumokat használja, mint az éles index (E1 döntése), mert azt mérjük, amit szállítunk; a csak-címkés változat érzékenységi vizsgálatként mellette; 5 pontnál nagyobb eltérésnél a README-ben figyelmeztetés |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
+- M1 második címkézés kitöltése (Q18): Google Docs „M1 – független második címkézés (vak)”, `DGY_CV/AgenticRAG-HR`.
 - Docker Desktop indítása, a lemezkép áthelyezése az E:-re (Settings → Resources → Advanced → Disk image location).

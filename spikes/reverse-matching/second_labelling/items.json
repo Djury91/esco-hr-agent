@@ -1,0 +1,992 @@
+{
+  "about": "Blind second-labelling items (STATUS Q18). No labels here.",
+  "items": [
+    {
+      "id": "R001",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/c87c5366-c9a9-4205-8333-4938a9c384ad",
+      "set": "borderline"
+    },
+    {
+      "id": "R002",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/555d83ff-dbf9-481a-b726-2d502a11904e",
+      "set": "borderline"
+    },
+    {
+      "id": "R003",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/e603669a-dd2b-4309-9e20-57f61967ba03",
+      "set": "borderline"
+    },
+    {
+      "id": "R004",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/614478b3-51a2-4a55-b3ef-a932105eaeaf",
+      "set": "borderline"
+    },
+    {
+      "id": "R005",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/341cf309-746c-4437-ad14-e0a0ee13eacc",
+      "set": "full_cv"
+    },
+    {
+      "id": "R006",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/29b326ea-a9c8-4963-b35a-8541d0cdff77",
+      "set": "full_cv"
+    },
+    {
+      "id": "R007",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/4b15a965-9bb4-42f1-8e44-1024aeb0b08c",
+      "set": "full_cv"
+    },
+    {
+      "id": "R008",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/9ccd8da7-733b-4aff-a49f-94c390aeb618",
+      "set": "full_cv"
+    },
+    {
+      "id": "R009",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/e1f5c539-7c93-49ee-917d-a24e0d887686",
+      "set": "full_cv"
+    },
+    {
+      "id": "R010",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/210827e3-3129-45a2-8683-70399f3f561f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R011",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/bb84d739-1b06-477b-9195-251650bb3c14",
+      "set": "full_cv"
+    },
+    {
+      "id": "R012",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/f3934441-4bff-4076-9945-e6c51a01c467",
+      "set": "full_cv"
+    },
+    {
+      "id": "R013",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/8c8da904-cdb3-47d9-bfbf-15ade747d9ec",
+      "set": "full_cv"
+    },
+    {
+      "id": "R014",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/a02d7f88-a240-4644-911b-169af470be5a",
+      "set": "full_cv"
+    },
+    {
+      "id": "R015",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/e265e4e2-f031-4012-a7bf-54cac48fb846",
+      "set": "full_cv"
+    },
+    {
+      "id": "R016",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/c42d2a2a-2f55-45ac-beb1-0a8a76412457",
+      "set": "full_cv"
+    },
+    {
+      "id": "R017",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/c747ab82-9c35-4bf6-ab90-b50b9a53d292",
+      "set": "full_cv"
+    },
+    {
+      "id": "R018",
+      "cv_no": 1,
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/0ff99f51-40d9-42f1-a1ec-377b2bb5e15f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R019",
+      "cv_no": 2,
+      "cv": "cook-strong",
+      "uri": "http://data.europa.eu/esco/skill/e1f5c539-7c93-49ee-917d-a24e0d887686",
+      "set": "borderline"
+    },
+    {
+      "id": "R020",
+      "cv_no": 2,
+      "cv": "cook-strong",
+      "uri": "http://data.europa.eu/esco/skill/a02d7f88-a240-4644-911b-169af470be5a",
+      "set": "borderline"
+    },
+    {
+      "id": "R021",
+      "cv_no": 2,
+      "cv": "cook-strong",
+      "uri": "http://data.europa.eu/esco/skill/6d8287f5-6c0e-421a-9e37-980d6c1a3886",
+      "set": "borderline"
+    },
+    {
+      "id": "R022",
+      "cv_no": 2,
+      "cv": "cook-strong",
+      "uri": "http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43",
+      "set": "borderline"
+    },
+    {
+      "id": "R023",
+      "cv_no": 2,
+      "cv": "cook-strong",
+      "uri": "http://data.europa.eu/esco/skill/4cca4ccf-b956-4561-af8e-151b66af9631",
+      "set": "borderline"
+    },
+    {
+      "id": "R024",
+      "cv_no": 3,
+      "cv": "cook-weak",
+      "uri": "http://data.europa.eu/esco/skill/2846ad39-6535-48cf-a4c4-64f0ae9066c1",
+      "set": "borderline"
+    },
+    {
+      "id": "R025",
+      "cv_no": 3,
+      "cv": "cook-weak",
+      "uri": "http://data.europa.eu/esco/skill/f7f56b20-8f05-4731-a1bf-79fdcffc72ce",
+      "set": "borderline"
+    },
+    {
+      "id": "R026",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/c58050e1-0774-4097-93d2-07dd7ba6a27a",
+      "set": "borderline"
+    },
+    {
+      "id": "R027",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/dcbeb0b1-631e-4ab5-897a-94e15735ef52",
+      "set": "borderline"
+    },
+    {
+      "id": "R028",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/31c7add0-0150-4029-bf33-47872c23fcf1",
+      "set": "borderline"
+    },
+    {
+      "id": "R029",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+      "set": "full_cv"
+    },
+    {
+      "id": "R030",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/415abd43-e8e5-4643-b5da-5f11307af57a",
+      "set": "full_cv"
+    },
+    {
+      "id": "R031",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/e1f2f22f-3248-4eb2-83a6-c6f7c4437c5c",
+      "set": "full_cv"
+    },
+    {
+      "id": "R032",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be",
+      "set": "full_cv"
+    },
+    {
+      "id": "R033",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/7c3865d1-e5a9-4043-a7a4-2e9e30468c0b",
+      "set": "full_cv"
+    },
+    {
+      "id": "R034",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/f75b740c-b36c-495e-bc67-efe347bbc6b5",
+      "set": "full_cv"
+    },
+    {
+      "id": "R035",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/71dde84c-0058-4c52-a556-523369333db8",
+      "set": "full_cv"
+    },
+    {
+      "id": "R036",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/a56dec32-05ef-45de-a256-ee6741f356db",
+      "set": "full_cv"
+    },
+    {
+      "id": "R037",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/48391ec6-42ba-4093-acf4-c7673b0c07f4",
+      "set": "full_cv"
+    },
+    {
+      "id": "R038",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/f2fdd2db-8755-4540-8af8-b46f2c0de95f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R039",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/81dc035c-921b-4fea-a453-94538e86097c",
+      "set": "full_cv"
+    },
+    {
+      "id": "R040",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/8dd2806f-6dcf-477c-a5bf-66b5d6e02637",
+      "set": "full_cv"
+    },
+    {
+      "id": "R041",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/76f22707-8d30-453f-9eb7-3376e2960311",
+      "set": "full_cv"
+    },
+    {
+      "id": "R042",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/3d427a49-4f85-42cd-8a92-62d4a34f41a1",
+      "set": "full_cv"
+    },
+    {
+      "id": "R043",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/f2d57f41-43b4-4f5b-8100-3df5c21eda50",
+      "set": "full_cv"
+    },
+    {
+      "id": "R044",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/3e04e39d-9eb6-4167-ad2d-e3413f647e4e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R045",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/b769f524-0f25-44d7-8538-5c46710a040e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R046",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/4806e6cf-24b0-4828-b9c4-866d9b8a2ca6",
+      "set": "full_cv"
+    },
+    {
+      "id": "R047",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/df1265b9-81fd-4a40-a746-f0442ffbf7ef",
+      "set": "full_cv"
+    },
+    {
+      "id": "R048",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/8d49f760-3765-4612-8d40-a2bdd50738fe",
+      "set": "full_cv"
+    },
+    {
+      "id": "R049",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/1f6eac42-e5aa-4fa7-a75d-a4eea12c618e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R050",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/ab821cc3-a0cb-4fcc-b4c0-bf7c96352cbf",
+      "set": "full_cv"
+    },
+    {
+      "id": "R051",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/de2f0ce8-f8d6-48c5-a213-4d065251cecf",
+      "set": "full_cv"
+    },
+    {
+      "id": "R052",
+      "cv_no": 4,
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+      "set": "full_cv"
+    },
+    {
+      "id": "R053",
+      "cv_no": 5,
+      "cv": "office-clerk-strong",
+      "uri": "http://data.europa.eu/esco/skill/4806e6cf-24b0-4828-b9c4-866d9b8a2ca6",
+      "set": "borderline"
+    },
+    {
+      "id": "R054",
+      "cv_no": 5,
+      "cv": "office-clerk-strong",
+      "uri": "http://data.europa.eu/esco/skill/df1265b9-81fd-4a40-a746-f0442ffbf7ef",
+      "set": "borderline"
+    },
+    {
+      "id": "R055",
+      "cv_no": 5,
+      "cv": "office-clerk-strong",
+      "uri": "http://data.europa.eu/esco/skill/8d49f760-3765-4612-8d40-a2bdd50738fe",
+      "set": "borderline"
+    },
+    {
+      "id": "R056",
+      "cv_no": 6,
+      "cv": "office-clerk-weak",
+      "uri": "http://data.europa.eu/esco/skill/81dc035c-921b-4fea-a453-94538e86097c",
+      "set": "borderline"
+    },
+    {
+      "id": "R057",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/078861f5-b901-48a5-951e-a3ad0a4fa0bd",
+      "set": "borderline"
+    },
+    {
+      "id": "R058",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/44f6a65f-6be7-4818-9a66-73908797283f",
+      "set": "borderline"
+    },
+    {
+      "id": "R059",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/055ff233-6569-43db-9f95-a4b03dca97da",
+      "set": "borderline"
+    },
+    {
+      "id": "R060",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/2cae39d6-78c2-4ce3-bee8-628504371463",
+      "set": "borderline"
+    },
+    {
+      "id": "R061",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/110d7aa3-e44e-4cce-a927-8d4de615f3d9",
+      "set": "borderline"
+    },
+    {
+      "id": "R062",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/53b12b36-d27d-4ae9-8681-36d1cf697939",
+      "set": "full_cv"
+    },
+    {
+      "id": "R063",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/d15ce60f-ddab-41ce-ba56-398451b77b60",
+      "set": "full_cv"
+    },
+    {
+      "id": "R064",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/3c73898b-04a6-4e3a-b84a-3a032277c916",
+      "set": "full_cv"
+    },
+    {
+      "id": "R065",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/3ab2b4be-e304-4c3c-98f5-ce0620218bc6",
+      "set": "full_cv"
+    },
+    {
+      "id": "R066",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/3d086228-d7fc-4c23-972a-22b7d44a6173",
+      "set": "full_cv"
+    },
+    {
+      "id": "R067",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/74aa45cf-175f-47ef-9978-d9de437d92ba",
+      "set": "full_cv"
+    },
+    {
+      "id": "R068",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/139a8761-e26c-4c19-b446-a2568c9eb578",
+      "set": "full_cv"
+    },
+    {
+      "id": "R069",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/9685849e-f2b4-490f-85b5-20fc6fff9fda",
+      "set": "full_cv"
+    },
+    {
+      "id": "R070",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/de804504-bd5c-465d-b54f-9da299d8ee90",
+      "set": "full_cv"
+    },
+    {
+      "id": "R071",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/5b2acf48-7746-42d9-861f-5445e7ea6f48",
+      "set": "full_cv"
+    },
+    {
+      "id": "R072",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/f3f15fe4-3e74-4cc2-b0ac-71a330885e3e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R073",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/af2e97dc-fa66-421e-a793-ba4e4afa2dad",
+      "set": "full_cv"
+    },
+    {
+      "id": "R074",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/b1e4b6b3-c32e-426f-91a1-41b8adac086c",
+      "set": "full_cv"
+    },
+    {
+      "id": "R075",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/ee5e2297-39cc-4ed6-89e5-d58016118a7f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R076",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/5d2e82cc-5943-4218-a459-a1956fad2b63",
+      "set": "full_cv"
+    },
+    {
+      "id": "R077",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/b3b2547b-5c37-4d21-8ee5-f01b6bd672ae",
+      "set": "full_cv"
+    },
+    {
+      "id": "R078",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/23db1cab-e565-4a90-89f8-3a8685a20029",
+      "set": "full_cv"
+    },
+    {
+      "id": "R079",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/77397348-2ce4-4edb-81cc-9eb19f6a3ed7",
+      "set": "full_cv"
+    },
+    {
+      "id": "R080",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/e1f5c539-7c93-49ee-917d-a24e0d887686",
+      "set": "full_cv"
+    },
+    {
+      "id": "R081",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/4e7b2c61-aa42-404c-995f-32281b818923",
+      "set": "full_cv"
+    },
+    {
+      "id": "R082",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/4f1b6304-f54a-42f0-9604-5427a28d240f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R083",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/fc511e12-fe90-40a0-bec8-227abb5e4255",
+      "set": "full_cv"
+    },
+    {
+      "id": "R084",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/4ad83664-21a9-4f96-8834-0fc8f671be9c",
+      "set": "full_cv"
+    },
+    {
+      "id": "R085",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/f8cd217b-b870-42aa-9bbe-d36b672cbb65",
+      "set": "full_cv"
+    },
+    {
+      "id": "R086",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/c0b74374-39ff-43cf-a0a9-6220c7ec5097",
+      "set": "full_cv"
+    },
+    {
+      "id": "R087",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/af582ee4-bbc8-436c-96f2-df0cb2049f5d",
+      "set": "full_cv"
+    },
+    {
+      "id": "R088",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/d18408c1-c2ba-4835-9ee0-352705d807d0",
+      "set": "full_cv"
+    },
+    {
+      "id": "R089",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/fd9c8437-6e20-47b5-8508-f23f442446c2",
+      "set": "full_cv"
+    },
+    {
+      "id": "R090",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/57fb98c5-6862-4969-8bf4-a74ff14c4750",
+      "set": "full_cv"
+    },
+    {
+      "id": "R091",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/ab2bb44a-3956-4028-8715-8b70b1960b99",
+      "set": "full_cv"
+    },
+    {
+      "id": "R092",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/8269dc3d-50ee-46b5-a742-a7d2cb7d90bb",
+      "set": "full_cv"
+    },
+    {
+      "id": "R093",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/2e69f3a4-e0be-4990-aff7-facc1b6c6860",
+      "set": "full_cv"
+    },
+    {
+      "id": "R094",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/fb39389b-07d5-439f-948b-6c6e58c0384f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R095",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/85aa1871-db96-42f7-801f-c39f924de2d7",
+      "set": "full_cv"
+    },
+    {
+      "id": "R096",
+      "cv_no": 7,
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/415abd43-e8e5-4643-b5da-5f11307af57a",
+      "set": "full_cv"
+    },
+    {
+      "id": "R097",
+      "cv_no": 8,
+      "cv": "warehouse-worker-strong",
+      "uri": "http://data.europa.eu/esco/skill/74aa45cf-175f-47ef-9978-d9de437d92ba",
+      "set": "borderline"
+    },
+    {
+      "id": "R098",
+      "cv_no": 8,
+      "cv": "warehouse-worker-strong",
+      "uri": "http://data.europa.eu/esco/skill/af2e97dc-fa66-421e-a793-ba4e4afa2dad",
+      "set": "borderline"
+    },
+    {
+      "id": "R099",
+      "cv_no": 8,
+      "cv": "warehouse-worker-strong",
+      "uri": "http://data.europa.eu/esco/skill/4e7b2c61-aa42-404c-995f-32281b818923",
+      "set": "borderline"
+    },
+    {
+      "id": "R100",
+      "cv_no": 8,
+      "cv": "warehouse-worker-strong",
+      "uri": "http://data.europa.eu/esco/skill/fb39389b-07d5-439f-948b-6c6e58c0384f",
+      "set": "borderline"
+    },
+    {
+      "id": "R101",
+      "cv_no": 9,
+      "cv": "warehouse-worker-weak",
+      "uri": "http://data.europa.eu/esco/skill/5d2e82cc-5943-4218-a459-a1956fad2b63",
+      "set": "borderline"
+    },
+    {
+      "id": "R102",
+      "cv_no": 9,
+      "cv": "warehouse-worker-weak",
+      "uri": "http://data.europa.eu/esco/skill/082967d4-b94c-4305-aa13-35a6aa8c5c7c",
+      "set": "borderline"
+    },
+    {
+      "id": "R103",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "set": "borderline"
+    },
+    {
+      "id": "R104",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+      "set": "borderline"
+    },
+    {
+      "id": "R105",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067",
+      "set": "borderline"
+    },
+    {
+      "id": "R106",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "set": "borderline"
+    },
+    {
+      "id": "R107",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
+      "set": "full_cv"
+    },
+    {
+      "id": "R108",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/5fd5c985-eaaa-47aa-8314-62359c54505a",
+      "set": "full_cv"
+    },
+    {
+      "id": "R109",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/04fe962b-4017-4eb7-9139-7d69b6922bc9",
+      "set": "full_cv"
+    },
+    {
+      "id": "R110",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1",
+      "set": "full_cv"
+    },
+    {
+      "id": "R111",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R112",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+      "set": "full_cv"
+    },
+    {
+      "id": "R113",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde",
+      "set": "full_cv"
+    },
+    {
+      "id": "R114",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/901105f8-3a08-453e-b1dc-23619e317fd3",
+      "set": "full_cv"
+    },
+    {
+      "id": "R115",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/071233c4-ad2b-4f50-b79f-768d2231163e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R116",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/16a00c69-9c74-4c37-96d7-6301d285e5ce",
+      "set": "full_cv"
+    },
+    {
+      "id": "R117",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998",
+      "set": "full_cv"
+    },
+    {
+      "id": "R118",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/d2adb565-a865-424d-aeb5-9fbcbf2afe2a",
+      "set": "full_cv"
+    },
+    {
+      "id": "R119",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+      "set": "full_cv"
+    },
+    {
+      "id": "R120",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+      "set": "full_cv"
+    },
+    {
+      "id": "R121",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+      "set": "full_cv"
+    },
+    {
+      "id": "R122",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/e74f4f21-8d45-412c-b5c3-652e6167ee32",
+      "set": "full_cv"
+    },
+    {
+      "id": "R123",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+      "set": "full_cv"
+    },
+    {
+      "id": "R124",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/6014921e-1d25-4039-adc2-04852d61880e",
+      "set": "full_cv"
+    },
+    {
+      "id": "R125",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f",
+      "set": "full_cv"
+    },
+    {
+      "id": "R126",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/797a4416-0b8d-44f3-8fcd-eb10bd0be6b4",
+      "set": "full_cv"
+    },
+    {
+      "id": "R127",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/93e65de1-923c-437e-aa5b-e6002967ce71",
+      "set": "full_cv"
+    },
+    {
+      "id": "R128",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/85c11255-469f-41bd-a6d1-382bc4a87783",
+      "set": "full_cv"
+    },
+    {
+      "id": "R129",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/2d6d4784-0992-48e7-b100-22d7229b3f0a",
+      "set": "full_cv"
+    },
+    {
+      "id": "R130",
+      "cv_no": 10,
+      "cv": "web-developer-partial",
+      "uri": "http://data.europa.eu/esco/skill/71746a0b-e58d-4dc4-ad03-bd84082eae21",
+      "set": "full_cv"
+    },
+    {
+      "id": "R131",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e",
+      "set": "borderline"
+    },
+    {
+      "id": "R132",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f",
+      "set": "borderline"
+    },
+    {
+      "id": "R133",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/2d6d4784-0992-48e7-b100-22d7229b3f0a",
+      "set": "borderline"
+    },
+    {
+      "id": "R134",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5",
+      "set": "borderline"
+    },
+    {
+      "id": "R135",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+      "set": "borderline"
+    },
+    {
+      "id": "R136",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/5c66ce3a-658d-43b1-9d8d-0f39be6c0f2e",
+      "set": "borderline"
+    },
+    {
+      "id": "R137",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+      "set": "borderline"
+    },
+    {
+      "id": "R138",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067",
+      "set": "borderline"
+    },
+    {
+      "id": "R139",
+      "cv_no": 11,
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da",
+      "set": "borderline"
+    },
+    {
+      "id": "R140",
+      "cv_no": 12,
+      "cv": "web-developer-weak",
+      "uri": "http://data.europa.eu/esco/skill/071233c4-ad2b-4f50-b79f-768d2231163e",
+      "set": "borderline"
+    },
+    {
+      "id": "R141",
+      "cv_no": 12,
+      "cv": "web-developer-weak",
+      "uri": "http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+      "set": "borderline"
+    }
+  ]
+}

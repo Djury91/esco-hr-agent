@@ -20,7 +20,13 @@ if not path.endswith(".py") or uv is None:
     sys.exit(0)
 
 subprocess.run([uv, "run", "ruff", "format", path], capture_output=True)
-check = subprocess.run([uv, "run", "ruff", "check", "--fix", path], capture_output=True, text=True)
+check = subprocess.run(
+    [uv, "run", "ruff", "check", "--fix", path],
+    capture_output=True,
+    text=True,
+    encoding="utf-8",  # Windows: the default cp1252 cannot decode ruff's UTF-8 output
+    errors="replace",
+)
 if check.returncode != 0:
     print(f"ruff found a problem in {path}:\n{check.stdout}{check.stderr}", file=sys.stderr)
     sys.exit(2)
