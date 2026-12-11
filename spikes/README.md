@@ -15,9 +15,10 @@ Reference machine for every number unless stated otherwise: Intel i7-1165G7 (4 c
 | L2 | `llm-speed/` | Prefill / decode tok/s, load time, RAM, parallel decode | Ollama (Docker) | part 2 | ADR-007, ADR-012, load-test calibration |
 | E1 | `embedding-retrieval/` | Retrieval quality and CPU cost of embedding candidates, BM25 variants, hybrid | ESCO snapshot, ONNX/Ollama | part 2 | ADR-008 |
 | R1 | `reranker/` | Reranker gain vs cost; grade thresholds | E1 output | part 2 | ADR-009, ADR-006 thresholds |
+| M1 | `reverse-matching/` | Can CV matching skip LLM skill extraction (search the target occupation's skills in the CV)? | E1 output, L1 leader | part 2 | DESIGN `cv_match` route, ADR-007 load, load-test duration |
 
 Order in part 2: **L2 → L1** for one model at a time (pull, measure, remove), then the ESCO
-fetch (it can run while L1 runs: it is network-bound), then **E1 → R1**. Only one real-model
+fetch (it can run while L1 runs: it is network-bound), then **E1 → R1 → M1**. Only one real-model
 run at a time (CLAUDE.md).
 
 ---
@@ -217,3 +218,33 @@ thresholds of the RAG subgraph: `tau_high`, `tau_low` and the top-1/top-2 `margi
 **Decision rule (ADR-009).** Reranker on for occupations if hit@1 gains ≥ 5 points at ≤ 1.5 s
 per query; on for skills only if the per-mention cost is ≤ 0.1 s. Otherwise off, and the grade
 step uses the fused score with thresholds fitted the same way.
+
+## M1: reverse matching in `cv_match` (needs the E1 output and the L1 leader)
+
+Approved by the user on 2026-12-11 (STATUS Q10). The question: when the target occupation is
+already known, do we need the LLM to extract skills from a CV at all?
+
+- **A (design baseline):** LLM extracts skill mentions with verbatim evidence from the CV →
+  each mention goes through the skill search of the RAG subgraph → covered ESCO skills.
+- **B (reverse, no LLM):** split the CV into sentences; for each of the target occupation's
+  essential and optional skills (~43), score every sentence with the E1 hybrid (BM25 hu+en +
+  dense) using the skill's `hu` and `en` labels; a skill is covered when the best sentence
+  passes a threshold. The evidence is that sentence, so it is verbatim by construction.
+- **C (B + narrow LLM check):** B, but the LLM only judges skills whose score falls in an
+  uncertain band (one short yes/no call per skill, or one batched call per CV).
+
+**Data.** 12 synthetic Hungarian CVs for 4 occupations (3 each: strong, partial, weak fit),
+some with English terms. Gold labels (covered ESCO skill URIs per CV) are written **before**
+any method runs and committed first, so neither method can shape them. This set is a dev set
+for M1 and threshold fitting; it never enters the F4 eval set.
+
+**Metrics.** Precision, recall and F1 of covered essential skills and of all skills; the
+coverage score error against gold (it drives the ranking); ranking agreement with gold
+(Kendall tau over the 3 CVs per occupation); LLM calls, tokens and wall time per CV.
+Thresholds for B and the band for C are fitted on half of the CVs and reported on the other half.
+
+**Decision rule.** Precision matters more than recall here, because a false skill inflates a
+candidate's coverage. B replaces A in `cv_match` if its essential-skill F1 is within 5 points
+of A **and** its precision is not lower than A's by more than 3 points. Otherwise C replaces A
+if it meets the same rule. If neither does, A stays and the load test uses the A numbers. In
+every case the LLM extraction stays for open questions such as "milyen készségei vannak?".

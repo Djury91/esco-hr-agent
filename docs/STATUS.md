@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész (L1, L2, E1, R1) Dockerre vár | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész (L2, L1, E1, R1, M1) Dockerre vár | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -34,16 +34,15 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q4 | Nyelvek: kód és ágensdoksik angolul; ESCO-szövegek, `docs/`, README, UI magyarul | előkészítés |
 | Q5 | Nyilvános GitHub-repó: `esco-hr-agent` | F0 |
 | Q6 | Az F0 lezárva | F0 |
+| Q7 | Az ESCO-snapshot a repóba kerül, ha 20 MB alatt marad (forrásmegjelöléssel, „átalakított változat” jelöléssel); különben GitHub release-melléklet ellenőrző összeggel | F1 |
+| Q8 | A WSL `memory=10GB` (`%USERPROFILE%\.wslconfig` megírva; a következő Docker-újraindításkor lép életbe) | F1 |
+| Q9 | A több órás, felügyelet nélküli valódi-modelles terhelésteszt elfogadható, a becsült idő előzetes kiírásával | F1 |
+| Q10 | M1 spike az F1 2. részében: fordított irányú illesztés LLM nélkül vs. LLM-es kinyerés (terv: `spikes/README.md`) | F1 |
+| Q11 | A `docs/f1-design` ág feltöltve a GitHubra olvasásra, PR és merge nélkül | F1 |
 
 ### Nyitott
 
-| ID | Kérdés | Javaslat |
-|---|---|---|
-| Q7 | Bekerüljön-e a feldolgozott ESCO-snapshot a repóba? | Igen, ha 20 MB alatt marad, forrásmegjelöléssel és „átalakított változat” jelöléssel; különben GitHub release-melléklet ellenőrző összeggel |
-| Q8 | Kapjon-e a WSL `memory=10GB`-ot (`%USERPROFILE%\.wslconfig`, ma nem létezik)? | Igen; a fájlt a vezénylő írja meg, érvénybe a következő Docker-újraindításkor lép |
-| Q9 | Elfogadható-e a több órás, felügyelet nélküli valódi-modelles terhelésteszt? | Igen, a becsült idő előzetes kiírásával |
-| Q10 | Illesztési módban kell-e LLM-es készségkinyerés, vagy elég a „fordított irányú” keresés (a célfoglalkozás ~43 készségét keressük a CV mondataiban)? | Mérje meg az F1 2. része (új spike: M1); ha a pontosság közel azonos, az illesztés LLM nélkül fusson |
-| Q11 | Feltöltsük-e a `docs/f1-design` ágat a GitHubra olvasásra (PR és merge nélkül)? | Igen, hogy a design telefonról is olvasható legyen |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
