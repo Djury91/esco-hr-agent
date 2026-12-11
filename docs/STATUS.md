@@ -49,6 +49,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q19 | Kétszeres keresztillesztés (küszöb az egyik felén, mérés a másikon, csere); a rangsor mintán kívüli pontszámokból | F1 |
 | Q20 | A készletet nem bővítjük; széles intervallumnál a Q14 óvatos döntése érvényes | F1 |
 | Q21 | A B módszer az éles index készség-dokumentumait használja (E1 döntése); a csak-címkés változat érzékenységi vizsgálat; >5 pont eltérésnél README-figyelmeztetés | F1 |
+| Q22 | A második címkézés a teljes, 141 döntéses lapon történik (nem szűkítjük) | F1 |
+| Q23 | Az E1 most, Docker nélkül fut (ONNX/`onnxruntime`, a `bge-m3` is ONNX-szal); modellfájlok az E:-n, git-ignorálva; az 50 CV-stílusú kifejezés külön készlet | F1 |
+| Q24 | Az R1 az E1 után, szintén Docker nélkül | F1 |
 
 ### Nyitott
 
