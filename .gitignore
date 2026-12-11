@@ -22,6 +22,7 @@ build/
 # Data and runtime artefacts (rebuilt by the ingestion pipeline)
 data/raw/
 data/index/
+data/models/
 *.sqlite
 *.sqlite-journal
 

@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); L2, L1, E1, R1, M1-futtatás Dockerre vár | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 gyors része kész (e5-small, BM25, hibrid), az e5-base és bge-m3 indexelése fut; utána R1 (Docker nélkül); L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -55,7 +55,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Forrás |
+|---|---|---|
+| Q25 | Az RRF-súlyokat az R1 illeszti egy fejlesztői részhalmazon (a csak sűrű keresés is jelölt), a fix 1:1 helyett; az F4 kérdésein soha | E1: foglalkozásoknál az 1:1 hibrid 10 ponttal rosszabb a sűrűnél |
+| Q26 | A 15 perces indexelési korlátot 8 szálas betöltéssel teljesítjük (e5-small fp32: 8,1 perc); lekérdezéskor 4 szál; alapértelmezés fp32, a qint8 csak VNNI-képes CPU-n választható `HW_PROFILE`-opció | E1: fp32 4 szálon 15,0 perc, épp a határon |
+| Q27 | Ha nagyobb modell hibridje több mint 3 ponttal jobb: a Q14 óvatos szabálya; ha a páros 95%-os intervallum átfedi a 3 pontot, marad az e5-small | E1 nyitott kérdés |
+| Q28 | A 50 kézi CV-kifejezés (q_skill_cv) arany címkéit most nem címkézzük újra; az ADR-008 korlátként rögzíti, a valós próba az M1 lesz | E1 leggyengébb pontja |
 
 ### A felhasználó teendője (nem döntés)
 
