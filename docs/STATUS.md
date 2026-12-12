@@ -100,7 +100,10 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Fázis |
+|---|---|---|
+| Q70 | A feladatkiírás indoklási kérdései (relevancia, felhasználói igény, miért agentic RAG) a DESIGN §1-ben már megvannak; a README (F5) rövid változatot kap belőlük. Új DESIGN-alfejezet: „Viszony a meglévő ATS-ekhez” – mit ad többet (magyar ESCO-készségszótár, CV-mondattal hivatkozott készséghiány, helyben futás, interjúkérdések a hiányokra, emberi jóváhagyás) és mit nem tud (hirdetés, jelölt-pipeline, tömeges jelentkezés, integrációk, többfelhasználós jogosultság, skála); kiegészítő modulként pozicionálva, a mesterséges intelligenciáról szóló uniós rendelet (AI Act) toborzási kockázati besorolásával; konkrét ATS-terméknevet nem írunk | F1 |
+| Q71 | Sorrend: előbb az M1 mérés (B, A, C; a módszer A már a gemma3-mal), utána egyetlen architect-kör írja meg az ADR-007-et, az ADR-012-t, a kinyerési ADR-t az M1-eredménnyel, a DESIGN-frissítéseket (Q56, Q62, Q69) és a Q70 alfejezetet | F1 |
 
 ### A felhasználó teendője (nem döntés)
 
