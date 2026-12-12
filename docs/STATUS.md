@@ -84,6 +84,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q54 | Mindhárom modell megmarad a rubrika értékeléséig, utána csak a nyertes marad | F1 |
 | Q55 | A hivatkozási kapu szigorú marad (a qwen3.5 kiesése ellenére); az ADR-007 rögzíti | F1 |
 | Q56 | A rubrika és a v3 után az architect beírja az L1/L2 eredményeit: ADR-007 (végleges), ADR-012, DESIGN §8 tokenkeretek, §9 késleltetések, §12 profilok (NUM_PARALLEL=1, num_thread 4, hívásonkénti időkorlát num_predict-ből, bemelegítés), és a kódgaranciákat (`plan.constraints` csak `interview_prep`-nél; a felismert nap visszaigazolása) | F1 |
+| Q57 | Projekten kívüli tétel: a felhasználó Drive-tárhelyének rendezése (köztes renderfájlok törlése) | – |
 
 ### Nyitott
 
