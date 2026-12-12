@@ -97,13 +97,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q67 | M1-egyeztetés: 14 mérlegelési tétel az első címke felé (R021 N, R025 N, R027 N, R048 N, R065 I, R070 N, R073 N, R076 N, R090 N, R100 N, R102 N, R109 N, R117 N, R126 N) | F1 |
 | Q68 | M1-érzékenység: a 19 mérlegelési tételt (Q65, Q67) a másik címkéző válaszára fordítva is lefut a pontozás; ha a módszerek sorrendje megfordul, „nem eldöntött”, és az óvatos szabály (Q14) dönt | F1 |
 | Q69 | Termékszöveg: a CV-ben nem talált készség „nem találtam rá bizonyítékot a CV-ben”, nem „hiányzik”; mind interjúkérdést kap (DESIGN §2, UC3/UC4 szövege) | F1 |
+| Q70 | A feladatkiírás indoklási kérdései (relevancia, felhasználói igény, miért agentic RAG) a DESIGN §1-ben már megvannak; a README (F5) rövid változatot kap belőlük. Új DESIGN-alfejezet: „Viszony a meglévő ATS-ekhez” – mit ad többet (magyar ESCO-készségszótár, CV-mondattal hivatkozott készséghiány, helyben futás, interjúkérdések a hiányokra, emberi jóváhagyás) és mit nem tud (hirdetés, jelölt-pipeline, tömeges jelentkezés, integrációk, többfelhasználós jogosultság, skála); kiegészítő modulként pozicionálva, a mesterséges intelligenciáról szóló uniós rendelet (AI Act) toborzási kockázati besorolásával; konkrét ATS-terméknevet nem írunk | F1 |
+| Q71 | Sorrend: előbb az M1 mérés (B, A, C; a módszer A már a gemma3-mal), utána egyetlen architect-kör írja meg az ADR-007-et, az ADR-012-t, a kinyerési ADR-t az M1-eredménnyel, a DESIGN-frissítéseket (Q56, Q62, Q69) és a Q70 alfejezetet | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Fázis |
-|---|---|---|
-| Q70 | A feladatkiírás indoklási kérdései (relevancia, felhasználói igény, miért agentic RAG) a DESIGN §1-ben már megvannak; a README (F5) rövid változatot kap belőlük. Új DESIGN-alfejezet: „Viszony a meglévő ATS-ekhez” – mit ad többet (magyar ESCO-készségszótár, CV-mondattal hivatkozott készséghiány, helyben futás, interjúkérdések a hiányokra, emberi jóváhagyás) és mit nem tud (hirdetés, jelölt-pipeline, tömeges jelentkezés, integrációk, többfelhasználós jogosultság, skála); kiegészítő modulként pozicionálva, a mesterséges intelligenciáról szóló uniós rendelet (AI Act) toborzási kockázati besorolásával; konkrét ATS-terméknevet nem írunk | F1 |
-| Q71 | Sorrend: előbb az M1 mérés (B, A, C; a módszer A már a gemma3-mal), utána egyetlen architect-kör írja meg az ADR-007-et, az ADR-012-t, a kinyerési ADR-t az M1-eredménnyel, a DESIGN-frissítéseket (Q56, Q62, Q69) és a Q70 alfejezetet | F1 |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
@@ -112,6 +111,7 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 ### Következő lépések (átadás új sessionnek)
 
 1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
-2. Architect: ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) és Q69 ("nem találtam rá bizonyítékot a CV-ben").
-3. M1: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). Hátra: B, A, C módszer (Q19, Q21, Q50, Q58, Q68).
-4. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).
+2. M1 mérés (architect, fut 2026-12-13-tól): B, A, C módszer (Q19, Q21, Q50, Q58, Q68), az A a gemma3-mal.
+3. Utána egyetlen architect-kör (Q71): ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) Q69 ("nem találtam rá bizonyítékot a CV-ben"), a kinyerési ADR az M1 eredményével, és a Q70 ATS-alfejezet.
+4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). Hátra: B, A, C módszer (Q19, Q21, Q50, Q58, Q68).
+5. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).
