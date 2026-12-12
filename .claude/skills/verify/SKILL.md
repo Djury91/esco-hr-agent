@@ -9,7 +9,7 @@ Run, and read the **full** output of each (never filter with `grep`: it has hidd
 step before):
 
 ```bash
-export PATH="/c/Users/demet/AppData/Local/Microsoft/WinGet/Links:$PATH"
+export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:$PATH"
 export PYTHONIOENCODING=utf-8
 uv run poe check
 ```

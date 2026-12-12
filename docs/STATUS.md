@@ -85,13 +85,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q55 | A hivatkozási kapu szigorú marad (a qwen3.5 kiesése ellenére); az ADR-007 rögzíti | F1 |
 | Q56 | A rubrika és a v3 után az architect beírja az L1/L2 eredményeit: ADR-007 (végleges), ADR-012, DESIGN §8 tokenkeretek, §9 késleltetések, §12 profilok (NUM_PARALLEL=1, num_thread 4, hívásonkénti időkorlát num_predict-ből, bemelegítés), és a kódgaranciákat (`plan.constraints` csak `interview_prep`-nél; a felismert nap visszaigazolása) | F1 |
 | Q57 | Projekten kívüli tétel: a felhasználó Drive-tárhelyének rendezése (köztes renderfájlok törlése) | – |
+| Q58 | A 15-ös készségkorlát miatt: ha a válasz pontosan 15 elemet ad és maradt még feldolgozatlan sor, egy folytató hívás csak a maradék sorokra; az M1 méri egy 30 soros CV-n | F1 |
+| Q59 | A repóban a Windows-felhasználónév helyett `$HOME` áll az útvonalakban (CLAUDE.md, verify skill, négy spike README) | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Forrás |
-|---|---|---|
-| Q58 | A 15-ös készségkorlát miatt: ha a válasz pontosan 15 elemet ad és maradt még feldolgozatlan sor, egy folytató hívás csak a maradék sorokra; az M1 méri egy 30 soros CV-n | L1 v3: 8-ból 7 válasz pontosan 15 elemnél állt meg |
-| Q59 | A repóban a Windows-felhasználónév helyett `$HOME` áll az útvonalakban (CLAUDE.md, verify skill, négy spike README) | L1/L2 ágens: a nyilvános repóban szerepel a felhasználónév |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 

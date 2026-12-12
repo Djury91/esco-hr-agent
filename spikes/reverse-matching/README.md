@@ -36,7 +36,7 @@ network-bound); two exploratory search runs before it were not counted. Nothing 
 Reproduce (repo root, no project dependencies):
 
 ```bash
-export PATH="/c/Users/demet/AppData/Local/Microsoft/WinGet/Links:$PATH" PYTHONIOENCODING=utf-8
+export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:$PATH" PYTHONIOENCODING=utf-8
 uv run --no-project --with httpx python spikes/reverse-matching/fetch_esco.py fetch \
   http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d \
   http://data.europa.eu/esco/occupation/90f75f67-495d-49fa-ab57-2f320e251d7e \

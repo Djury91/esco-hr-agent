@@ -341,7 +341,7 @@ $R1 python spikes/reranker/evaluate.py
 ## 9. Reproduce (repo root, Git Bash; no project dependencies; one CPU-heavy command at a time)
 
 ```bash
-export PATH="/c/Users/demet/AppData/Local/Microsoft/WinGet/Links:$PATH" PYTHONIOENCODING=utf-8
+export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:$PATH" PYTHONIOENCODING=utf-8
 R1="uv run --no-project --python 3.12 --with onnxruntime==1.32.0 --with tokenizers==0.23.3 \
   --with numpy==2.5.5 --with psutil==7.2.2 --with PyStemmer==3.2.1 --with bm25s==0.3.17 \
   --with huggingface_hub==2.7.0"

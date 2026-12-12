@@ -128,7 +128,7 @@ by construction. Coverage matched S1: `hu` alternative labels on 85.3 % of occup
 ## 6. Full fetch (run by the orchestrator)
 
 ```bash
-export PATH="/c/Users/demet/AppData/Local/Microsoft/WinGet/Links:$PATH" PYTHONIOENCODING=utf-8
+export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:$PATH" PYTHONIOENCODING=utf-8
 uv run --no-project --with httpx python spikes/esco-fetch/fetch.py          # → data/raw/esco/v1.2.1/
 uv run --no-project --with httpx python spikes/esco-fetch/fetch.py --check  # must exit 0
 uv run --no-project python spikes/esco-fetch/snapshot_size.py \

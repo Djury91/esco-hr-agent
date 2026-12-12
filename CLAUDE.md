@@ -52,7 +52,7 @@ conventional style with a scope: `feat(rag): …`.
 More commands (ingest, eval, calibrate, loadtest) arrive with their phases; add them here.
 
 On Windows the Bash tool lacks `uv` and `gh` on PATH: prefix with
-`export PATH="/c/Users/demet/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"`
+`export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"`
 and set `PYTHONIOENCODING=utf-8`.
 
 ## Skills
