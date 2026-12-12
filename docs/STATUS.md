@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 kész (e5-small fp32, `labels_desc`); az R1 fut (Docker nélkül); L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 kész (e5-small fp32, `labels_desc`); R1 kész (súlyozott RRF, reranker ki, küszöbök); L2, L1 és az M1 A/C módszere Dockerre, az M1 a második címkézésre vár; L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -61,7 +61,13 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Forrás |
+|---|---|---|
+| Q31 | A foglalkozást mindig a felhasználó erősíti meg a top 3–5 jelöltből (egy kattintás, LLM nélkül); automatikus elfogadás csak pontos címkeegyezésnél | R1: egyik pontozó sem ad ellenőrizhető 90%-os sávot |
+| Q32 | Készségeknél most nincs pontszám alapú automatikus elfogadás: csak pontos címkeegyezés és emberi megerősítés; az M1 CV-mondatokon újraillesztheti, de csak stabil, mindkét félen tartó sávval | R1: a sáv 81,8% [64,3–95,7], a cserélt félen nincs megvalósítható sáv, CV-kifejezéseken 4% fedés |
+| Q33 | Marad az e5-small; a bge-m3 a README-ben fejlesztési útként szerepel; a szabályt utólag nem módosítjuk | R1 Q29: a Q27 nem teljesül Q-occ-on és Q-skill-en |
+| Q34 | Foglalkozáshoz a beillesztett súlyozott fúzió (a hit@5 számít, mert a top-k-ból választ a felhasználó) | R1: beillesztett −3,9 pont hit@1, +1,7 hit@5 a tiszta szemantikushoz képest |
+| Q35 | A bge-reranker minőségi futását kihagyjuk; a reranker mindkét fajtánál ki, a futtatókörnyezetbe nem kerül | R1: a késleltetési korlátot 6–10-szeresen túllépi; az mMiniLM nem javít |
 
 ### A felhasználó teendője (nem döntés)
 

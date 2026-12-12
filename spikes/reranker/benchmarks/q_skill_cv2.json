@@ -1,0 +1,572 @@
+{
+  "description": "R1 Q-skill-cv2 (STATUS Q30): 50 more synthetic Hungarian CV-style skill phrases (some with English tool names) with gold ESCO v1.2.1 skill URIs (any listed URI counts as a hit; the first is the primary). Written by the R1 spike agent for R1 fitting ONLY; separate from E1's q_skill_cv.json and the M1 CVs; it must NEVER enter the F4 eval set.",
+  "release": "v1.2.1",
+  "written": "2026-12-12",
+  "never_in_f4_eval": true,
+  "items": [
+    {
+      "id": "cvb01",
+      "text": "Linux szervereket üzemeltettem, a mentéseket shell szkriptekkel automatizáltam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333",
+        "http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272"
+      ],
+      "gold_labels": [
+        "script programozást alkalmaz / use scripting programming",
+        "operációs rendszerek / operating systems"
+      ]
+    },
+    {
+      "id": "cvb02",
+      "text": "Java és Spring Boot alapú mikroszolgáltatásokat fejlesztettem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+      ],
+      "gold_labels": [
+        "Java (számítógépes programozás) / Java (computer programming)"
+      ]
+    },
+    {
+      "id": "cvb03",
+      "text": "C# nyelven, .NET alatt írtam egy raktárkezelő asztali alkalmazást.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+      ],
+      "gold_labels": [
+        "C# / C#"
+      ]
+    },
+    {
+      "id": "cvb04",
+      "text": "A telephely routereit és switchjeit konfiguráltam, VLAN-okat állítottam be.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f9e788df-d68a-4f92-92c7-80e135fc35ff"
+      ],
+      "gold_labels": [
+        "IKT hálózati hardver / ICT networking hardware"
+      ]
+    },
+    {
+      "id": "cvb05",
+      "text": "Seleniummal automatizált regressziós teszteket írtam a webes felülethez.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f"
+      ],
+      "gold_labels": [
+        "IKT tesztautomatizálási eszközök / tools for ICT test automation"
+      ]
+    },
+    {
+      "id": "cvb06",
+      "text": "PostgreSQL adatbázist terveztem, indexekkel gyorsítottam a lassú lekérdezéseket.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "http://data.europa.eu/esco/skill/6c08403c-a5bb-4868-b8c2-b7d039c0e511"
+      ],
+      "gold_labels": [
+        "PostgreSQL / PostgreSQL",
+        "adatbázissémát tervez / design database scheme"
+      ]
+    },
+    {
+      "id": "cvb07",
+      "text": "Figmában terveztem képernyőterveket és kattintható prototípusokat a mobilalkalmazáshoz.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+        "http://data.europa.eu/esco/skill/07dd856d-6141-48a7-a228-918f88494812"
+      ],
+      "gold_labels": [
+        "felhasználói felületet tervez / design user interface",
+        "elkészíti a felhasználói élmény ösztönzésére irányuló megoldások prototípusát / create prototype of user experience solutions"
+      ]
+    },
+    {
+      "id": "cvb08",
+      "text": "Tűzfalszabályokat állítottam be, és rendszeresen sérülékenységvizsgálatot futtattam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+        "http://data.europa.eu/esco/skill/e5b5053e-0ef6-4c4e-a3f2-42f955f4322c",
+        "http://data.europa.eu/esco/skill/dad7e408-162f-46a4-8567-db560e19e2fc"
+      ],
+      "gold_labels": [
+        "tűzfalszabályokat definiál / define firewall rules",
+        "tűzfalat telepít és frissít / implement a firewall",
+        "IKT rendszer gyengeségeit azonosítja / identify ICT system weaknesses"
+      ]
+    },
+    {
+      "id": "cvb09",
+      "text": "Rendszeresen átnéztem és rendszereztem a cég szerződéseit, figyeltem a lejárati határidőket.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/92721092-fe7c-4689-96bd-4f02385bc0e7",
+        "http://data.europa.eu/esco/skill/a703b581-ad64-4791-8bb3-624aea569fa5"
+      ],
+      "gold_labels": [
+        "szerződéseket kezel / manage contracts",
+        "szerződésadminisztrációt végez / maintain contract administration"
+      ]
+    },
+    {
+      "id": "cvb10",
+      "text": "Francia nyelvből felsőfokú nyelvvizsgám van, franciául tárgyalni is tudok.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/e747e77e-0ea1-4001-8b07-1d11946b5f1b",
+        "http://data.europa.eu/esco/skill/bfb5f0b8-0ea0-4e44-a48d-7d876f966758"
+      ],
+      "gold_labels": [
+        "francia nyelv / French",
+        "beszéli a francia nyelvet / interact verbally in French"
+      ]
+    },
+    {
+      "id": "cvb11",
+      "text": "Spanyolul alapszinten megértetem magam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/14ee9f76-3524-43d5-8a1a-5ba8283f8bd7",
+        "http://data.europa.eu/esco/skill/0f58a178-1382-4df2-95e8-2b3f90e80e24"
+      ],
+      "gold_labels": [
+        "spanyol nyelv / Spanish",
+        "beszéli a spanyol nyelvet / interact verbally in Spanish"
+      ]
+    },
+    {
+      "id": "cvb12",
+      "text": "Havonta egyeztettem a bankszámlakivonatokat a főkönyvi tételekkel.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/909c2e48-262e-4ebe-be05-5324ab086c1d",
+        "http://data.europa.eu/esco/skill/2ada2f9d-77f7-4ba0-9096-89ae285a65c5"
+      ],
+      "gold_labels": [
+        "egyeztető jelentéseket állít elő / generate reconciliation reports",
+        "figyelemmel kíséri a pénzügyi számlákat / monitor financial accounts"
+      ]
+    },
+    {
+      "id": "cvb13",
+      "text": "Én állítottam össze és követtem a részleg éves költségvetését.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/21c5790c-0930-4d74-b3b0-84caf5af12ea",
+        "http://data.europa.eu/esco/skill/147170ba-0141-4337-89af-b4513d745afe"
+      ],
+      "gold_labels": [
+        "költségvetések kezelése / manage budgets",
+        "hozzájárul az éves költségvetés kidolgozásához / support development of annual budget"
+      ]
+    },
+    {
+      "id": "cvb14",
+      "text": "Kiemelt ügyfelekkel tárgyaltam az éves keretszerződések áráról és feltételeiről.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/71152876-b629-4a99-b9ea-0f25a0d07e4e",
+        "http://data.europa.eu/esco/skill/7ee9fb56-91b1-4363-b51f-ea54ae1b5761"
+      ],
+      "gold_labels": [
+        "tárgyalást folytat az értékesítési szerződésekről / negotiate sales contracts",
+        "tárgyal az árakról / negotiate price"
+      ]
+    },
+    {
+      "id": "cvb15",
+      "text": "Az ügyfelekkel kapcsolatos adatokat és ajánlatokat a Salesforce CRM-ben vezettem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/9889b795-d755-41b2-8afd-2e3c87a65a38",
+        "http://data.europa.eu/esco/skill/dc9a236c-c640-43c3-812f-269403591edb"
+      ],
+      "gold_labels": [
+        "ügyfélkapcsolat-kezelő szoftvert használ / use customer relationship management software",
+        "ügyfélkapcsolat-kezelés / customer relationship management"
+      ]
+    },
+    {
+      "id": "cvb16",
+      "text": "E-mailben és chaten válaszoltam a webáruház vásárlóinak kérdéseire.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/0fe57279-53a8-478f-bcf9-dfe8172f0fb6",
+        "http://data.europa.eu/esco/skill/cace7a77-38b7-4cdf-8171-e17692bef5f6"
+      ],
+      "gold_labels": [
+        "megkeresésekre írásban válaszol / respond to inquiries in written form",
+        "megválaszolja a vendégek kérdéseit / respond to customers' inquiries"
+      ]
+    },
+    {
+      "id": "cvb17",
+      "text": "Megterveztem a futárok napi kiszállítási útvonalait és a járatok beosztását.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/de857fbb-91a6-4a3f-8a47-93a9c1a616c8"
+      ],
+      "gold_labels": [
+        "megtervezi a szállítási tevékenységeket / plan transport operations"
+      ]
+    },
+    {
+      "id": "cvb18",
+      "text": "Exportszállítmányokhoz készítettem elő a vámkezeléshez szükséges papírokat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/dcace5e5-9b8d-4fac-9017-6dcd7ff8cd0e",
+        "http://data.europa.eu/esco/skill/0959a14b-9743-4d71-93ba-a1fefa56e5ae"
+      ],
+      "gold_labels": [
+        "vámdokumentumokról gondoskodik / arrange customs documents",
+        "behozatali‑kiviteli kereskedelmi dokumentációt hoz létre / create import-export commercial documentation"
+      ]
+    },
+    {
+      "id": "cvb19",
+      "text": "Kézi vonalkódolvasóval szedtem össze a webes rendeléseket a polcokról.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/ee5e2297-39cc-4ed6-89e5-d58016118a7f"
+      ],
+      "gold_labels": [
+        "szállításra árut vesz fel / pick orders for dispatching"
+      ]
+    },
+    {
+      "id": "cvb20",
+      "text": "Szezonális alapanyagokra építve állítottam össze az étterem heti menüjét.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5c6ca864-76d5-4217-b3e1-9a7ba7f8f47b"
+      ],
+      "gold_labels": [
+        "megtervezi az étlapot / plan menus"
+      ]
+    },
+    {
+      "id": "cvb21",
+      "text": "Hajnali műszakban kenyeret és kelt tésztás péksüteményeket sütöttem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+        "http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180"
+      ],
+      "gold_labels": [
+        "pékárut péksüteményt készít / prepare bakery products",
+        "süt / bake goods"
+      ]
+    },
+    {
+      "id": "cvb22",
+      "text": "Asztalokhoz szolgáltam fel, és ajánlottam az ételekhez illő borokat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/42a6eff0-e9d9-423d-877b-e48fe91ff26f",
+        "http://data.europa.eu/esco/skill/9e4a6278-b6e7-4804-8b6f-11124690c6a8"
+      ],
+      "gold_labels": [
+        "ételek tálalásáért felel / serve food in table service",
+        "bort ajánl / recommend wines"
+      ]
+    },
+    {
+      "id": "cvb23",
+      "text": "Az orvosi utasítás szerint adagoltam és adtam be a gyógyszereket a lakóknak.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1fd57242-267e-46df-bd8c-849fdd593a50"
+      ],
+      "gold_labels": [
+        "beadja a felírt gyógyszert / administer prescribed medication"
+      ]
+    },
+    {
+      "id": "cvb24",
+      "text": "Krónikus sebek kötözését és a kötszerek cseréjét végeztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1c6736c2-77de-419c-9b84-8932e15abc21"
+      ],
+      "gold_labels": [
+        "sebápolást végez / carry out wound care"
+      ]
+    },
+    {
+      "id": "cvb25",
+      "text": "Bölcsődés korú gyerekek etetéséről, pelenkázásáról és altatásáról gondoskodtam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc",
+        "http://data.europa.eu/esco/skill/2362e36f-04e1-44be-b278-ba18ede03d28"
+      ],
+      "gold_labels": [
+        "odafigyel a gyermekek alapvető fizikai szükségleteire / attend to children's basic physical needs",
+        "csecsemőgondozás / baby care"
+      ]
+    },
+    {
+      "id": "cvb26",
+      "text": "Fürdőszobákban és konyhákban csempéztem, majd fugáztam a burkolatot.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/504d99c7-395b-479c-815b-2f77ef769e75",
+        "http://data.europa.eu/esco/skill/5bfdfb74-91dd-408b-a013-670d6961efc1"
+      ],
+      "gold_labels": [
+        "csempéz / lay tiles",
+        "csempét fugáz / fill tile joints"
+      ]
+    },
+    {
+      "id": "cvb27",
+      "text": "Lakásfelújításoknál glettelem és festettem a belső falakat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/b826a56a-811d-477c-b165-271729f644a4",
+        "http://data.europa.eu/esco/skill/20f56226-24ed-495f-8bf5-0b2aa6413ba1"
+      ],
+      "gold_labels": [
+        "felületeket fest le / paint surfaces",
+        "felületeket vakol / plaster surfaces"
+      ]
+    },
+    {
+      "id": "cvb28",
+      "text": "Családi házak építésénél falakat raktam téglából és pilléreket falaztam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/13e1c0a2-b90d-46f4-be51-11730360b38d"
+      ],
+      "gold_labels": [
+        "téglát rak / lay bricks"
+      ]
+    },
+    {
+      "id": "cvb29",
+      "text": "Cserepes tetők fedését és a beázások javítását végeztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/a1c3797a-b6b8-43d7-aed6-1686373d1a1a",
+        "http://data.europa.eu/esco/skill/4a4f3c77-6fbb-451b-b6b1-f1f247869379",
+        "http://data.europa.eu/esco/skill/021cf226-3dac-4712-9738-24bf0952c064"
+      ],
+      "gold_labels": [
+        "egymásba illeszkedő tetőcserepeket rak fel / lay interlocking roof tiles",
+        "nem egymásba illeszkedő tetőcserepeket rak fel / lay non-interlocking roof tiles",
+        "tetőkarbantartást végez / perform roof maintenance"
+      ]
+    },
+    {
+      "id": "cvb30",
+      "text": "Parkokban és társasházi kertekben nyírtam a füvet és a sövényt.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5125b132-d1a9-41a4-95c3-91b0984e86b5",
+        "http://data.europa.eu/esco/skill/51097602-8e4e-4830-8f35-d77afc713fc0"
+      ],
+      "gold_labels": [
+        "karbantartja a zöldterületet / maintain ground",
+        "megnyesi a sövényeket és a fákat / prune hedges and trees"
+      ]
+    },
+    {
+      "id": "cvb31",
+      "text": "Tolómérővel és mikrométerrel ellenőriztem a legyártott alkatrészek méreteit.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/42c25baf-ccb3-47d9-a872-bb2ceb615538"
+      ],
+      "gold_labels": [
+        "precíziós mérőberendezést működtet / operate precision measuring equipment"
+      ]
+    },
+    {
+      "id": "cvb32",
+      "text": "Szerelősoron SMD és furatszerelt alkatrészeket forrasztottam nyomtatott áramköri lapokra.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/190b7060-79fa-4450-9a3d-c4ce63b0fa4d",
+        "http://data.europa.eu/esco/skill/26ed52cf-30ca-451e-9699-a6c04a30649f"
+      ],
+      "gold_labels": [
+        "elektronikai panelre alkotóelemeket forraszt / solder components onto electronic board",
+        "forrasztó elektronikával dolgozik / solder electronics"
+      ]
+    },
+    {
+      "id": "cvb33",
+      "text": "A gyártósor gépeinek megelőző karbantartását és kisebb javításait végeztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/61d9ad65-6a78-4c72-9824-aeca20d9a102"
+      ],
+      "gold_labels": [
+        "karbantartja a gépeket / maintain machinery"
+      ]
+    },
+    {
+      "id": "cvb34",
+      "text": "Óravázlatokat készítettem és matematikaórákat tartottam felső tagozaton.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/20f57a7f-b90e-4403-8c77-5ddd89b5835b",
+        "http://data.europa.eu/esco/skill/71a6ac5f-f220-4bdc-95b7-b1b2e640fec5"
+      ],
+      "gold_labels": [
+        "órai anyagot előkészít / prepare lesson content",
+        "matematikát tanít / teach mathematics"
+      ]
+    },
+    {
+      "id": "cvb35",
+      "text": "Középiskolásokat korrepetáltam angolból, egyéni órákon.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/63b9a087-a5db-424e-96ef-3212c8b5311e",
+        "http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f"
+      ],
+      "gold_labels": [
+        "diákokat egyénileg oktat / tutor students",
+        "nyelveket tanít / teach languages"
+      ]
+    },
+    {
+      "id": "cvb36",
+      "text": "Több párhuzamos határidő mellett is jól beosztottam az időmet.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8"
+      ],
+      "gold_labels": [
+        "jól gazdálkodik az idővel / manage time"
+      ]
+    },
+    {
+      "id": "cvb37",
+      "text": "Termékleírásokat és blogcikkeket írtam a cég weboldalára.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/ce592b28-4467-4908-b2e6-64bbe18da631",
+        "http://data.europa.eu/esco/skill/c1f29568-f2bb-49d2-b6c2-28748bd1629b"
+      ],
+      "gold_labels": [
+        "marketingszöveget ír / perform copywriting",
+        "online tartalmat kezel / manage online content"
+      ]
+    },
+    {
+      "id": "cvb38",
+      "text": "Havi hírlevelet szerkesztettem és küldtem ki a feliratkozóknak Mailchimp segítségével.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/36931cb7-ca3f-4be1-8428-f38eefc8e1ed"
+      ],
+      "gold_labels": [
+        "e-mail marketinget folytat / execute email marketing"
+      ]
+    },
+    {
+      "id": "cvb39",
+      "text": "Az új belépők betanítását és első heteik mentorálását szerveztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/e54ff029-1ce9-447d-a5b2-eb7283a23e6e",
+        "http://data.europa.eu/esco/skill/0cc9c234-f817-4f4c-908a-4d28fe3b0f4a"
+      ],
+      "gold_labels": [
+        "betanítja a munkavállalókat / train employees",
+        "munkavállalókat mentorál / coach employees"
+      ]
+    },
+    {
+      "id": "cvb40",
+      "text": "Munkavédelmi oktatást tartottam a raktári dolgozóknak.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/4ef70fd4-d340-4524-b7ad-f9f7baeab96c"
+      ],
+      "gold_labels": [
+        "képzést tart a személyzetnek a biztonsági eljárásokról / train staff in safety procedures"
+      ]
+    },
+    {
+      "id": "cvb41",
+      "text": "D kategóriás jogosítvánnyal iskolabuszt vezettem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/4f8f9d1e-6672-4e58-abb2-258e8b1c700f"
+      ],
+      "gold_labels": [
+        "buszt vezet / manoeuvre bus"
+      ]
+    },
+    {
+      "id": "cvb42",
+      "text": "Kórtermekben fertőtlenítő takarítást végeztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/145fb42f-ebee-48e2-bdf8-2e935edc7158"
+      ],
+      "gold_labels": [
+        "felületeket fertőtlenít / disinfect surfaces"
+      ]
+    },
+    {
+      "id": "cvb43",
+      "text": "Szezononként újrarendeztem a kirakatot és az üzlet termékbemutatóit.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/77a11321-754a-41de-b9e4-80d747f528db"
+      ],
+      "gold_labels": [
+        "gondoskodik a termékmegjelenítésről / organise product display"
+      ]
+    },
+    {
+      "id": "cvb44",
+      "text": "Céges rendezvényeket szerveztem 200 fős létszámig, a helyszíntől a cateringig.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/2111dff8-f830-46ad-80ce-7885893b3134",
+        "http://data.europa.eu/esco/skill/03a0ab28-ce99-4e14-baf8-a66c55da28f8"
+      ],
+      "gold_labels": [
+        "rendezvényeket szervez / coordinate events",
+        "rendezvényszervezést végez / carry out event management"
+      ]
+    },
+    {
+      "id": "cvb45",
+      "text": "Ügyvédi irodában adásvételi és bérleti szerződések tervezetét készítettem elő.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1d7234e4-1c76-4d67-9487-71d8c529cdc9",
+        "http://data.europa.eu/esco/skill/f1efe8d2-42b2-4fba-999f-2409f7685221"
+      ],
+      "gold_labels": [
+        "jogi dokumentumokat állít össze / compile legal documents",
+        "ingatlanügyi szerződéseket készít / prepare real estate contract"
+      ]
+    },
+    {
+      "id": "cvb46",
+      "text": "InDesignban tördeltem a cég katalógusait és szórólapjait.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/4b244020-5f28-4e20-b74f-1c2dcb6f15cb",
+        "http://data.europa.eu/esco/skill/c46cf6f9-8b1e-44b9-a529-f5774c9167dd"
+      ],
+      "gold_labels": [
+        "kiadványszerkesztési technikákat alkalmaz / apply desktop publishing techniques",
+        "asztali kiadványszerkesztés / desktop publishing"
+      ]
+    },
+    {
+      "id": "cvb47",
+      "text": "Premiere Pro-ban vágtam a cég YouTube-videóit.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5ce80f97-b385-4a41-9339-a6593d0709c1"
+      ],
+      "gold_labels": [
+        "videoszerkesztést végez / perform video editing"
+      ]
+    },
+    {
+      "id": "cvb48",
+      "text": "Split klímák telepítését és éves karbantartását végeztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/b49036dd-059b-40d5-8ae9-0b1a6a64f668",
+        "http://data.europa.eu/esco/skill/9ec3d3ec-14b4-4def-906d-41823355df0a"
+      ],
+      "gold_labels": [
+        "légkondicionáló berendezést szerel be / install air conditioning device",
+        "karbantartja a légkondicionáló rendszereket / maintain air conditioning systems"
+      ]
+    },
+    {
+      "id": "cvb49",
+      "text": "Kontíroztam és könyveltem a bejövő és kimenő számlákat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/99b163e8-7815-43e2-83f3-a47f3076354c",
+        "http://data.europa.eu/esco/skill/648782e0-b5e5-4e59-bed0-627aa8ac29f0"
+      ],
+      "gold_labels": [
+        "számviteli adatok / accounting entries",
+        "nyilvántartást vezet a pénzügyi tranzakciókról / maintain records of financial transactions"
+      ]
+    },
+    {
+      "id": "cvb50",
+      "text": "Kamionokba raktam be a kiszállításra váró raklapokat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/048affec-04db-4bd5-b7a6-c666d16c0fef"
+      ],
+      "gold_labels": [
+        "berakodja a rakományt / load cargo"
+      ]
+    }
+  ]
+}
