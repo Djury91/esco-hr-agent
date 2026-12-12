@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 kész (e5-small fp32, `labels_desc`); következik az R1 (Docker nélkül); L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 kész (e5-small fp32, `labels_desc`); az R1 fut (Docker nélkül); L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -56,13 +56,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q26 | 15 perces indexelési korlát 8 szálas betöltéssel; lekérdezéskor 4 szál; alapértelmezés fp32, qint8 csak VNNI-képes CPU-n `HW_PROFILE`-opció | F1 |
 | Q27 | Nagyobb modell csak egyértelmű, 3 pont feletti nyereségnél (Q14 óvatos szabálya); különben marad az e5-small | F1 |
 | Q28 | A q_skill_cv arany címkéit nem címkézzük újra; az ADR-008 korlátként rögzíti, a valós próba az M1 | F1 |
+| Q29 | Marad az e5-small; az R1 a beillesztett súlyokkal a félretett felén újra összeveti a bge-m3-at és az e5-smallt (hit@1 is); újranyitás csak egyértelmű, Q27 szerinti nyereségnél | F1 |
+| Q30 | Az R1 fejlesztői készlete álláshirdetés-szerű foglalkozáskérdésekkel és további CV-kifejezésekkel bővül (szintetikus, M1-től és F4-től elkülönítve) | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Forrás |
-|---|---|---|
-| Q29 | Marad az e5-small; az R1 a beillesztett súlyokkal a félretett felén újra elvégzi a bge-m3 ↔ e5-small páros összevetést, hit@1-gyel is; csak akkor nyitjuk újra, ha ott a bge-m3 átlépi a Q27 küszöbét | E1: a bge-m3 tiszta szemantikus keresése hit@1-ben a Q-skill-en átlépi a 3 pontot, hit@5-ben nem |
-| Q30 | Az R1 fejlesztői készlete álláshirdetés-szerű foglalkozáskérdésekkel és további CV-kifejezésekkel bővül (szintetikus, az M1-től és az F4-től elkülönítve) | E1 leggyengébb pontja: csak szinonima-kérdések és 50 kifejezés |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
