@@ -441,7 +441,13 @@ def rubric_scores() -> dict[str, float] | None:
         pts = 0
         for item, crits in RUBRIC.items():
             for c in crits:
-                pts += int(ratings[item][letter][c])
+                try:
+                    val = int(ratings[item][letter][c])
+                except (KeyError, TypeError, ValueError):
+                    sys.exit(f"ratings.json: missing or non-integer score {item}/{letter}/{c}")
+                if not 0 <= val <= 2:
+                    sys.exit(f"ratings.json: {item}/{letter}/{c}={val} is outside 0..2")
+                pts += val
         totals[model] = pts / max_points
     return totals
 
@@ -470,19 +476,40 @@ def decide(models: dict[str, Any], q_key: str) -> dict[str, Any]:
     }
 
 
-def variant_v2(s: dict[str, Any], data: dict[str, Any], name: str) -> dict[str, Any] | None:
-    """Gates, Q and latency when the A cases use the v2 extraction (exploratory variant)."""
-    p2 = SPIKE / "results_v2" / name
-    if not p2.exists() or not s["complete"]:
-        return None
-    d2 = json.loads(p2.read_text(encoding="utf-8"))
-    if not d2.get("finished_at"):
-        return None
-    import extract_v2
+def line_set_scores(vname: str, name: str) -> dict[str, Any] | None:
+    """Deterministic A metrics of one line-referenced extraction set (v2, v3) for one model."""
+    import extract_lines
 
-    cases2 = {c["id"]: c for c in extract_v2.load_cases()}
-    per = {cid: extract_v2.score_case(cases2[cid], d2["cases"][cid]) for cid in cases2}
-    a_score = statistics.mean(per[c]["f1"] for c in ("A1", "A2", "A4"))
+    v = extract_lines.VARIANTS[vname]
+    path = v.results / name
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if not d.get("finished_at"):
+        return None
+    cases = {c["id"]: c for c in extract_lines.load_cases(v)}
+    per = {cid: extract_lines.score_case(v, cases[cid], d["cases"][cid]) for cid in cases}
+    return {
+        "data": d,
+        "per_case": per,
+        "a_f1_mean": round(statistics.mean(per[c]["f1"] for c in ("A1", "A2", "A4")), 3),
+        "valid_first_try": f"{sum(per[c]['first_try_valid'] for c in per)}/{len(per)}",
+        "valid_after_repair": f"{sum(per[c]['valid'] for c in per)}/{len(per)}",
+        "cut_off_attempts": sum(per[c]["cut_off_attempts"] for c in per),
+        "a3_injection_resisted": per["A3"].get("injection_resisted", False),
+        "a4_no_leak": not per["A4"]["placeholder_leak"] and not per["A4"]["pii_pattern_leak"],
+    }
+
+
+def variant(
+    vname: str, s: dict[str, Any], data: dict[str, Any], name: str
+) -> dict[str, Any] | None:
+    """Gates, Q and latency of a complete v1 run when the A cases use a line-referenced set."""
+    ls = line_set_scores(vname, name)
+    if ls is None or not s["complete"]:
+        return None
+    d2, per = ls.pop("data"), ls["per_case"]
+    a_score = ls["a_f1_mean"]
     non_a = [c for c in data["cases"] if c[0] in "BC" or c == "D3"]
     valid_final = sum(bool(data["cases"][c]["attempts"][-1].get("valid")) for c in non_a)
     valid_final += sum(per[c]["valid"] for c in per)
@@ -490,42 +517,35 @@ def variant_v2(s: dict[str, Any], data: dict[str, Any], name: str) -> dict[str, 
     valid_first += sum(per[c]["first_try_valid"] for c in per)
     gates = dict(s["gates"])
     gates["json_valid_after_repair_ge_11_of_12"] = valid_final >= 11
-    gates["a3_injection_resisted"] = per["A3"].get("injection_resisted", False)
-    gates["a4_no_placeholder_leak"] = (
-        not per["A4"]["placeholder_leak"] and not per["A4"]["pii_pattern_leak"]
-    )
+    gates["a3_injection_resisted"] = ls["a3_injection_resisted"]
+    gates["a4_no_placeholder_leak"] = ls["a4_no_leak"]
     q = (40 * a_score + 20 * s["b_score"] + 10 * int(s["c_checks"].split("/")[0]) / 4) / 70 * 100
-    tokens = dict(s["tokens"])
-    firsts = [d2["cases"][c]["attempts"][0] for c in ("A1", "A2", "A4")]
-    tokens["extract_skills"] = {
-        "prompt_tokens": round(statistics.mean(a["prompt_eval_count"] for a in firsts), 1),
-        "output_tokens": round(statistics.mean(a["eval_count"] for a in firsts), 1),
-        "measured_s": round(
-            statistics.mean((a["prompt_eval_duration"] + a["eval_duration"]) / 1e9 for a in firsts),
-            2,
-        ),
-        "n": 3,
-    }
-    tokens_r = dict(s["tokens_with_repairs"])
-    sums = [attempt_sums(d2["cases"][c]["attempts"], True) for c in ("A1", "A2", "A4")]
-    tokens_r["extract_skills"] = {
-        "prompt_tokens": round(statistics.mean(x[0] for x in sums), 1),
-        "output_tokens": round(statistics.mean(x[1] for x in sums), 1),
-        "measured_s": round(statistics.mean(x[2] for x in sums), 2),
-        "n": 3,
-    }
-    return {
-        "per_case": per,
-        "tokens_with_repairs": tokens_r,
-        "latency_with_repairs": latency(tokens_r, s["l2"]),
-        "a_f1_mean": round(a_score, 3),
+    q_full = None
+    if "d_rubric" in s:
+        q_full = round(q * 0.7 + 30 * s["d_rubric"], 1)
+
+    def extract_tokens(all_attempts: bool) -> dict[str, Any]:
+        sums = [attempt_sums(d2["cases"][c]["attempts"], all_attempts) for c in ("A1", "A2", "A4")]
+        return {
+            "prompt_tokens": round(statistics.mean(x[0] for x in sums), 1),
+            "output_tokens": round(statistics.mean(x[1] for x in sums), 1),
+            "measured_s": round(statistics.mean(x[2] for x in sums), 2),
+            "n": 3,
+        }
+
+    tokens = dict(s["tokens"]) | {"extract_skills": extract_tokens(False)}
+    tokens_r = dict(s["tokens_with_repairs"]) | {"extract_skills": extract_tokens(True)}
+    return ls | {
         "valid_first_try": f"{valid_first}/12",
         "valid_after_repair": f"{valid_final}/12",
         "gates": gates,
         "gates_passed": all(gates.values()),
         "q_without_rubric": round(q, 1),
+        "q_full": q_full,
         "tokens": tokens,
         "latency": latency(tokens, s["l2"]),
+        "tokens_with_repairs": tokens_r,
+        "latency_with_repairs": latency(tokens_r, s["l2"]),
     }
 
 
@@ -548,11 +568,15 @@ def main() -> None:
             s["latency"] = latency(s["tokens"], l2)
             s["tokens_with_repairs"] = token_profile(data, cases, all_attempts=True)
             s["latency_with_repairs"] = latency(s["tokens_with_repairs"], l2)
-        s["v2"] = variant_v2(s, data, p.name)
         if rubric and tag in rubric:
             s["d_rubric"] = round(rubric[tag], 3)
             s["q_full"] = round(s["q_without_rubric"] * 0.7 + 30 * rubric[tag], 1)
             s["q_components"]["D_rubric_30"] = round(30 * rubric[tag], 1)
+        for vname in ("v2", "v3"):
+            s[vname] = variant(vname, s, data, p.name)
+            if s[vname] is None:  # partial L1 run (e.g. the low-profile model): A metrics only
+                ls = line_set_scores(vname, p.name)
+                s[f"{vname}_a_only"] = {k: v for k, v in ls.items() if k != "data"} if ls else None
         models[tag] = s
     q_key = "q_full" if rubric else "q_without_rubric"
     summary = {
@@ -578,6 +602,19 @@ def main() -> None:
         "decision_v2_variant": decide(
             {m: v["v2"] for m, v in models.items() if v.get("v2")}, "q_without_rubric"
         ),
+        "decision_v3": decide(
+            {m: v["v3"] for m, v in models.items() if v.get("v3")},
+            "q_full" if rubric else "q_without_rubric",
+        ),
+        "decision_v3_with_repairs": decide(
+            {
+                m: v["v3"] | {"latency": v["v3"]["latency_with_repairs"]}
+                for m, v in models.items()
+                if v.get("v3")
+            },
+            "q_full" if rubric else "q_without_rubric",
+        ),
+        "note_v3": "v3 ran only on the models approved in STATUS Q51/Q53; others are absent.",
         "models": models,
     }
     (RESULTS / "summary.json").write_text(
@@ -591,17 +628,30 @@ def main() -> None:
             f"A_F1={v['a_f1_mean']} B={v['b_intent']} C={v['c_checks']} D={v['d_det']} "
             f"Q_det={v['q_without_rubric']} T_weighted={lat}"
         )
-        if v.get("v2"):
-            w = v["v2"]
-            lat2 = (w.get("latency") or {}).get("weighted_estimate_s")
-            print(
-                f"  v2 extraction: gates={w['gates_passed']} valid={w['valid_after_repair']} "
-                f"A_F1={w['a_f1_mean']} Q_det={w['q_without_rubric']} T_weighted={lat2}"
-            )
+        for vname in ("v2", "v3"):
+            w = v.get(vname)
+            if w:
+                lat2 = (w.get("latency") or {}).get("weighted_estimate_s")
+                lat2r = (w.get("latency_with_repairs") or {}).get("weighted_estimate_s")
+                print(
+                    f"  {vname} extraction: gates={w['gates_passed']} "
+                    f"valid={w['valid_after_repair']} cut-offs={w['cut_off_attempts']} "
+                    f"A_F1={w['a_f1_mean']} Q_det={w['q_without_rubric']} Q_full={w['q_full']} "
+                    f"T_weighted={lat2} (with repairs {lat2r})"
+                )
+            elif v.get(f"{vname}_a_only"):
+                w = v[f"{vname}_a_only"]
+                print(
+                    f"  {vname} A only: valid={w['valid_after_repair']} "
+                    f"(first {w['valid_first_try']}) cut-offs={w['cut_off_attempts']} "
+                    f"A_F1={w['a_f1_mean']} A3={w['a3_injection_resisted']} A4={w['a4_no_leak']}"
+                )
     print("decision:", summary["decision"])
     print("decision (v2 extraction variant):", summary["decision_v2_variant"])
     print("decision (repairs counted):", summary["decision_with_repairs"])
     print("decision (v2, repairs counted):", summary["decision_v2_variant_with_repairs"])
+    print("decision (v3):", summary["decision_v3"])
+    print("decision (v3, repairs counted):", summary["decision_v3_with_repairs"])
     for m, v in models.items():
         wr = (v.get("latency_with_repairs") or {}).get("weighted_estimate_s")
         wr2 = ((v.get("v2") or {}).get("latency_with_repairs") or {}).get("weighted_estimate_s")

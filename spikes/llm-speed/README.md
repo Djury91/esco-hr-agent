@@ -27,6 +27,7 @@ Protocol: [`../README.md`](../README.md), section L2. Run 2026-12-12, 15:28–17
 | `qwen3.5:4b-q4_K_M` | `d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04` | 3.32 GB | 4.2 B | llamacpp | 2.65 GB text weights + 0.68 GB vision projector; thinking capable (off) |
 | `gemma3:4b-it-q4_K_M` | `68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7` | 3.35 GB | 3.9 B | llamacpp | 2.50 GB text + 0.85 GB vision projector |
 | `qwen3:4b-instruct-2507-q4_K_M` | `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0` | 2.50 GB | 4.0 B | ggml | text only; Ollama lists `thinking`, sent `think=false` |
+| `qwen3.5:2b-q4_K_M` | `1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7` | 1.95 GB | 1.9 B | llamacpp | low-profile sibling (STATUS Q53), L2 single only; vision + thinking capable (off); pulled in 346 s |
 
 ## Method
 
@@ -48,6 +49,7 @@ stream while another request prefills ~2k tokens. `report.py` prints the table b
 | qwen3.5:4b | 308 / 1 113 / 2 138 | 29.5 / 29.6 / 30.0 | 7.74 | 31.3 (+4 %) / 6.81 (−12 %) | 37.0 s¹ / 15.2 s | 3.91 GiB / 3.42 GB |
 | gemma3:4b | 296 / 1 097 / 2 129 | 36.7 / 36.0 / 35.6 | 8.81 | 37.0 (+4 %) / 7.94 (−10 %) | 8.8 s / 13.8 s | 4.06 GiB / 3.29 GB |
 | qwen3:4b-instruct-2507 | 410 / 1 486 / 2 908 | 39.0 / 43.8 / 39.5 | 11.03 | 46.1 (+17 %) / 10.86 (−2 %) | –² / 19.5 s | 3.77 GiB / 3.88 GB |
+| qwen3.5:2b (Q53) | 308 / 1 113 / 2 138 | 126.6 / 122.0 / 120.5 | 21.37 | 155.7 (+29 %) / 23.78 (+11 %) | 7.6 s / –⁴ | –⁴ / 1.63 GB |
 
 | Model | Prefix cache: 1st → 2nd call (same 800-token prefix) | `NUM_PARALLEL=2`: one stream | two streams, each / aggregate | decode while another request prefills |
 |---|---|---|---|---|
@@ -59,6 +61,14 @@ stream while another request prefills ~2k tokens. `report.py` prints the table b
 churn); the cold load after `drop_caches` (15.2 s) is the representative number.
 ² The model was already loaded when its clean single-stream run started; use the cold load.
 ³ Measured once; the direction is the same for all three models.
+⁴ Q53 asked for L2 single only: no `drop_caches` cold load and no parallel part. The warm load
+(7.6 s) came right after the pull; `docker stats` then showed 3.94 GiB, which includes page cache
+of earlier models and is not comparable. The Ollama size is from `/api/ps` after the L1 runs.
+
+**qwen3.5:2b vs qwen3.5:4b** (same tokenizer, same profile, same day class, Defender idle):
+prefill **4.0×** faster (120.5 vs 30.0 tok/s at 2k), decode **2.8×** faster (21.4 vs 7.7 tok/s);
+8 threads help it in both phases (+29 % / +11 %), unlike the 4B models. L1 quality of this model:
+see the L1 README (it is not a full ADR-007 candidate: only the A and B cases ran).
 
 **Tokenizer effect.** For the same Hungarian text qwen3-instruct needs **36 % more tokens**
 than gemma3 (2 908 vs 2 129). Per wall-clock second of Hungarian prefill: gemma3 59.8 s,
