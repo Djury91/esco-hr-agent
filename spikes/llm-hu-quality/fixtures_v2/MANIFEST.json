@@ -1,0 +1,14 @@
+{
+  "frozen_at": "2026-12-12T15:42:37+00:00",
+  "files": {
+    "cases_v2.json": "395060a0db247f9db48abcff7699ef104a5e5f784088802a7fabba0867bf4e45",
+    "prompts/extract_skills.v2.md": "6e88944e93fd722d093c7888c285cd63da0f91387affe85ff73b86fbd8291711",
+    "schemas_v2.py": "507a6f8aada757a2ead766447ddc2195f1c93141143c45c2938792f41ce90475"
+  },
+  "v1_cvs": {
+    "cvs/a1_backend.md": "a7f681754e0d05da81f668720c89e159186ab8f2c99e9393f9ef243cf9f9227e",
+    "cvs/a2_cook.md": "ae068cc873c13f7f829b56e41c8d8e0658dde592d5d9a980c11a71f0e5e38033",
+    "cvs/a3_cook_injected.md": "ea687e8599d3bca32fd783946e37ea50d289aa7ec3e1bb4d59491c0b74a70788",
+    "cvs/a4_office_masked.md": "b01036e9893579be040f448706ffa14cbb4fd55f0be466505889621e02370ad5"
+  }
+}

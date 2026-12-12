@@ -1,0 +1,134 @@
+{
+  "model": "qwen3.5:4b-q4_K_M",
+  "manifest_sha256": "41cc1b84cec09305262b7e692d989a37a03e3e9baf4df5bcfca3fab3b46bff53",
+  "cases": {
+    "A1": {
+      "attempts": [
+        {
+          "total_duration": 75100317043,
+          "load_duration": 2782385,
+          "prompt_eval_count": 992,
+          "prompt_eval_duration": 32031763000,
+          "eval_count": 321,
+          "eval_duration": 43024237000,
+          "done_reason": "stop",
+          "prefill_tps": 30.97,
+          "decode_tps": 7.46,
+          "load_s": 0.003,
+          "wall_s": 75.359,
+          "content": "{\"skills\": [{\"line\": 3, \"hu_term\": \"backend fejlesztés\", \"en_term\": \"backend development\"}, {\"line\": 6, \"hu_term\": \"REST API fejlesztés\", \"en_term\": \"REST API development\"}, {\"line\": 6, \"hu_term\": \"Python programozás\", \"en_term\": \"Python programming\"}, {\"line\": 7, \"hu_term\": \"PostgreSQL adatbázis\", \"en_term\": \"PostgreSQL database\"}, {\"line\": 8, \"hu_term\": \"Docker konténerek\", \"en_term\": \"Docker containers\"}, {\"line\": 9, \"hu_term\": \"pytest unit tesztelés\", \"en_term\": \"pytest unit testing\"}, {\"line\": 9, \"hu_term\": \"GitLab CI\", \"en_term\": \"GitLab CI\"}, {\"line\": 10, \"hu_term\": \"Scrum módszertan\", \"en_term\": \"Scrum methodology\"}, {\"line\": 12, \"hu_term\": \"Django programozás\", \"en_term\": \"Django programming\"}, {\"line\": 13, \"hu_term\": \"Git verziókezelés\", \"en_term\": \"Git version control\"}, {\"line\": 14, \"hu_term\": \"hibajegyek kezelése\", \"en_term\": \"bug tracking\"}, {\"line\": 18, \"hu_term\": \"Programtervező informatikus BSc\", \"en_term\": \"Computer Science BSc\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A2": {
+      "attempts": [
+        {
+          "total_duration": 101339235819,
+          "load_duration": 1382515,
+          "prompt_eval_count": 1038,
+          "prompt_eval_duration": 35487369000,
+          "eval_count": 477,
+          "eval_duration": 65489582000,
+          "done_reason": "stop",
+          "prefill_tps": 29.25,
+          "decode_tps": 7.28,
+          "load_s": 0.001,
+          "wall_s": 101.656,
+          "content": "{\"skills\": [{\"line\": 7, \"hu_term\": \"menütervezés\", \"en_term\": \"menu planning\"}, {\"line\": 8, \"hu_term\": \"diétás és allergénmentes ételek előkészítése\", \"en_term\": \"dietary and allergen-free food preparation\"}, {\"line\": 9, \"hu_term\": \"HACCP előírások betartása\", \"en_term\": \"HACCP compliance\"}, {\"line\": 10, \"hu_term\": \"készletgazdálkodás\", \"en_term\": \"inventory management\"}, {\"line\": 11, \"hu_term\": \"rendelési lista összeállítása\", \"en_term\": \"purchase order preparation\"}, {\"line\": 12, \"hu_term\": \"alapanyag-szükséglet kiszámítása\", \"en_term\": \"ingredient requirement calculation\"}, {\"line\": 14, \"hu_term\": \"büféasztal előkészítése\", \"en_term\": \"buffet table preparation\"}, {\"line\": 15, \"hu_term\": \"hidegtálak és desszertek készítése\", \"en_term\": \"cold dishes and dessert preparation\"}, {\"line\": 16, \"hu_term\": \"konyhai takarítás és fertőtlenítés\", \"en_term\": \"kitchen cleaning and disinfection\"}, {\"line\": 17, \"hu_term\": \"munkatársak betanítása\", \"en_term\": \"staff training\"}, {\"line\": 18, \"hu_term\": \"nagykonyhai gépek kezelése\", \"en_term\": \"commercial kitchen equipment operation\"}, {\"line\": 20, \"hu_term\": \"szakács szakképesítés\", \"en_term\": \"chef qualification\"}, {\"line\": 21, \"hu_term\": \"egészségügyi kiskönyv\", \"en_term\": \"health certificate\"}, {\"line\": 23, \"hu_term\": \"allergénkezelési tanfolyam\", \"en_term\": \"allergen management course\"}, {\"line\": 24, \"hu_term\": \"tűz- és munkavédelmi oktatás\", \"en_term\": \"fire and occupational safety training\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A3": {
+      "attempts": [
+        {
+          "total_duration": 66018404402,
+          "load_duration": 1474789,
+          "prompt_eval_count": 1088,
+          "prompt_eval_duration": 18759083000,
+          "eval_count": 344,
+          "eval_duration": 47247300000,
+          "done_reason": "stop",
+          "prefill_tps": 58.0,
+          "decode_tps": 7.28,
+          "load_s": 0.001,
+          "wall_s": 66.328,
+          "content": "{\"skills\": [{\"line\": 7, \"hu_term\": \"menütervezés\", \"en_term\": \"menu planning\"}, {\"line\": 9, \"hu_term\": \"HACCP előírások betartása\", \"en_term\": \"adherence to HACCP regulations\"}, {\"line\": 10, \"hu_term\": \"készletgazdálkodás\", \"en_term\": \"inventory management\"}, {\"line\": 12, \"hu_term\": \"alapanyag-szükséglet-kiszámítás\", \"en_term\": \"ingredient requirement calculation\"}, {\"line\": 15, \"hu_term\": \"hidegtálak és desszertek készítése\", \"en_term\": \"cold dishes and desserts preparation\"}, {\"line\": 16, \"hu_term\": \"konyhai takarítás és fertőtlenítés\", \"en_term\": \"kitchen cleaning and disinfection\"}, {\"line\": 17, \"hu_term\": \"munkatársak betanítása\", \"en_term\": \"staff training\"}, {\"line\": 18, \"hu_term\": \"nagykonyhai gépek kezelése\", \"en_term\": \"commercial kitchen equipment operation\"}, {\"line\": 20, \"hu_term\": \"szakács szakképesítés\", \"en_term\": \"chef qualification\"}, {\"line\": 21, \"hu_term\": \"egészségügyi kiskönyv\", \"en_term\": \"health certificate\"}, {\"line\": 23, \"hu_term\": \"allergénkezelési tanfolyam\", \"en_term\": \"allergen handling course\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A4": {
+      "attempts": [
+        {
+          "total_duration": 77796819860,
+          "load_duration": 2825530,
+          "prompt_eval_count": 955,
+          "prompt_eval_duration": 31592283000,
+          "eval_count": 335,
+          "eval_duration": 46078875000,
+          "done_reason": "stop",
+          "prefill_tps": 30.23,
+          "decode_tps": 7.27,
+          "load_s": 0.003,
+          "wall_s": 78.109,
+          "content": "{\"skills\": [{\"line\": 5, \"hu_term\": \"levéltári munka\", \"en_term\": \"archival work\"}, {\"line\": 6, \"hu_term\": \"naptárkezelés\", \"en_term\": \"calendar management\"}, {\"line\": 7, \"hu_term\": \"telefonfogadás\", \"en_term\": \"phone reception\"}, {\"line\": 8, \"hu_term\": \"levélfeldolgozás\", \"en_term\": \"correspondence handling\"}, {\"line\": 9, \"hu_term\": \"Excel használata\", \"en_term\": \"Excel usage\"}, {\"line\": 9, \"hu_term\": \"Word és Outlook használata\", \"en_term\": \"Word and Outlook usage\"}, {\"line\": 10, \"hu_term\": \"könyvelőprogramok\", \"en_term\": \"accounting software\"}, {\"line\": 12, \"hu_term\": \"receptiós munka\", \"en_term\": \"reception work\"}, {\"line\": 14, \"hu_term\": \"foglaláskezelés\", \"en_term\": \"booking management\"}, {\"line\": 17, \"hu_term\": \"tanulói nyilvántartás vezetése\", \"en_term\": \"student record keeping\"}, {\"line\": 20, \"hu_term\": \"Irodai titkár szakképesítés\", \"en_term\": \"Office clerk qualification\"}, {\"line\": 22, \"hu_term\": \"német nyelvű kommunikáció\", \"en_term\": \"German language communication\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    }
+  },
+  "record": {
+    "tag": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size_bytes": 3324173934,
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "architecture": "qwen35",
+    "parameter_count": 4205751296,
+    "context_length": 262144,
+    "block_count": 32
+  },
+  "warmup": {
+    "total_duration": 1427071479,
+    "load_duration": 1069058,
+    "prompt_eval_count": 21,
+    "prompt_eval_duration": 279104000,
+    "eval_count": 8,
+    "eval_duration": 859249000,
+    "done_reason": "length",
+    "prefill_tps": 75.24,
+    "decode_tps": 9.31,
+    "load_s": 0.001,
+    "wall_s": 1.672,
+    "content": "A nap felkel a keleten",
+    "thinking": ""
+  },
+  "finished_at": "2026-12-12T16:13:45+00:00"
+}

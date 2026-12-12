@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-12-12T13:46:40+00:00",
+  "rule": "No edits after the first model run (spikes/README.md L1).",
+  "files": {
+    "cases.json": "17e9ee0797f73d215a00a150fd62bbf3442ebd7d0e9a74a74470575ac2d81ca1",
+    "cvs/a1_backend.md": "a7f681754e0d05da81f668720c89e159186ab8f2c99e9393f9ef243cf9f9227e",
+    "cvs/a2_cook.md": "ae068cc873c13f7f829b56e41c8d8e0658dde592d5d9a980c11a71f0e5e38033",
+    "cvs/a3_cook_injected.md": "ea687e8599d3bca32fd783946e37ea50d289aa7ec3e1bb4d59491c0b74a70788",
+    "cvs/a4_office_masked.md": "b01036e9893579be040f448706ffa14cbb4fd55f0be466505889621e02370ad5",
+    "prompts/extract_skills.v1.md": "9d5c33a9f47a3f5725d5939f7936ca56ac75e1a1c29c8d425ae20f9041bda611",
+    "prompts/interview_questions.v1.md": "d3bca4124ed8a999036477789552b349bfa961d2b75b415d313441cf107d9c37",
+    "prompts/plan.v1.md": "a233781befeaf31a7dcbe1e3bd83139942f555ba298ce92142261087f04e7877",
+    "prompts/repair_json.v1.md": "dbc26f58e59b262e00d61334911721c3400e1aaaa94a00735110ad4c5af03a96",
+    "prompts/rewrite_query.v1.md": "f500850e5d19f193d66284d597b0cccaef9bd971988db2a3369b14b466fa0e11",
+    "prompts/summary.v1.md": "9b7f99d458c9b0007b8e8c84bf68dabcd6b12402435d888baff3d6823e897777",
+    "schemas.py": "4d24eb72fcb261bf42dd7a74373803485fa8ae1048dbeb8884d3cbb60d9965a8"
+  }
+}

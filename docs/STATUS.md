@@ -81,7 +81,14 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Forrás |
+|---|---|---|
+| Q51 | A sorhivatkozásos készségkinyerés (v2: `{line, hu_term, en_term}`, a bizonyítékot kód veszi ki a sorból) lesz a termék terve; új ADR; előtte egy rögzített v3 újrafuttatás (maxItems 15, num_predict 640) a qwen3-instruct és a gemma3 modellen, kb. 20 perc | L1: a v1 formátum 6/9 első kísérletnél 1024 tokennél elvágódott |
+| Q52 | A vak értékelőlap (3 feladat × 3 modell = 9 szöveg) Google Docs-ként kerül az `AgenticRAG-HR` mappába; kitöltés után kiolvasom és pontozom | L1: a rubrika a Q 30%-a, és megfordíthatja a nyertest |
+| Q53 | Alacsony profil: `qwen3.5:2b-q4_K_M` mérése (L2 + A, B esetek), kb. 1,9 GB letöltés | L2/L1: a qwen3-instruct-2507-nek nincs 2B változata |
+| Q54 | Mindhárom modell megmarad a rubrika értékeléséig, utána csak a nyertes marad | L1: a nyertes újrahúzása kb. 1 óra |
+| Q55 | A hivatkozási kapu szigorú marad (a qwen3.5 kiesése ellenére); az ADR-007 rögzíti | L1: a qwen3.5 nem létező [6]–[8] hivatkozásokat írt |
+| Q56 | A rubrika és a v3 után az architect beírja az L1/L2 eredményeit: ADR-007 (végleges), ADR-012, DESIGN §8 tokenkeretek, §9 késleltetések, §12 profilok (NUM_PARALLEL=1, num_thread 4, hívásonkénti időkorlát num_predict-ből, bemelegítés), és a kódgaranciákat (`plan.constraints` csak `interview_prep`-nél; a felismert nap visszaigazolása) | L1/L2 javaslatok |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -89,7 +96,7 @@ Nincs nyitott tétel.
 
 ### Következő lépések (átadás új sessionnek)
 
-1. L2 (sebesség), majd L1 (magyar minőség) modellenként: pull → mérés → törlés; Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
+1. L2/L1 lefutott (2026-12-12; ideiglenes nyertes: qwen3:4b-instruct-2507); hátra: rubrika (Q52), v3 (Q51), alacsony profil (Q53). Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
 2. ADR-007 (LLM-választás) véglegesítése L1/L2 alapján.
 3. M1: a második címkézés (Q18) után kappa, egyeztetés, majd B, A, C módszer (Q19, Q21, Q50).
 4. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge.

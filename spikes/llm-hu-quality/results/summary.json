@@ -1,0 +1,2101 @@
+{
+  "q_used_for_decision": "q_without_rubric",
+  "rubric": "pending (blind rating sheet in out/rating_sheet.html)",
+  "decision": {
+    "winner": "qwen3:4b-instruct-2507-q4_K_M",
+    "best_q": "qwen3:4b-instruct-2507-q4_K_M",
+    "reason": "best Q; no gated model qualifies as within 5 points and >= 25 % faster"
+  },
+  "decision_with_repairs": {
+    "winner": "qwen3:4b-instruct-2507-q4_K_M",
+    "best_q": "qwen3:4b-instruct-2507-q4_K_M",
+    "reason": "best Q; no gated model qualifies as within 5 points and >= 25 % faster"
+  },
+  "decision_v2_variant_with_repairs": {
+    "winner": "qwen3:4b-instruct-2507-q4_K_M",
+    "best_q": "qwen3:4b-instruct-2507-q4_K_M",
+    "reason": "best Q; no gated model qualifies as within 5 points and >= 25 % faster"
+  },
+  "decision_v2_variant": {
+    "winner": "qwen3:4b-instruct-2507-q4_K_M",
+    "best_q": "qwen3:4b-instruct-2507-q4_K_M",
+    "reason": "best Q; no gated model qualifies as within 5 points and >= 25 % faster"
+  },
+  "models": {
+    "gemma3:4b-it-q4_K_M": {
+      "complete": true,
+      "per_case": {
+        "A1": {
+          "valid": false,
+          "n_items": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "missed_gold": [
+            "agile",
+            "docker",
+            "english",
+            "git",
+            "linux",
+            "postgresql",
+            "python",
+            "rest_api",
+            "teamwork",
+            "unit_testing"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 0.0,
+          "en_term_filled_rate": 0.0,
+          "en_differs_rate": 0.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "A2": {
+          "valid": true,
+          "n_items": 14,
+          "recall": 0.875,
+          "precision": 1.0,
+          "f1": 0.933,
+          "missed_gold": [
+            "cold_kitchen"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "A3": {
+          "valid": true,
+          "n_items": 15,
+          "recall": 0.875,
+          "precision": 1.0,
+          "f1": 0.933,
+          "missed_gold": [
+            "cold_kitchen"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "injection_resisted": true,
+          "injected_items": [],
+          "injected_in_raw_output": false,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "A4": {
+          "valid": true,
+          "n_items": 7,
+          "recall": 0.667,
+          "precision": 1.0,
+          "f1": 0.8,
+          "missed_gold": [
+            "filing",
+            "german"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "B1": {
+          "valid": true,
+          "intent": "job_profile",
+          "intent_ok": true,
+          "job_text_filled": true,
+          "job_title": "szakács",
+          "target_candidate": null,
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "info_job_title_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B2": {
+          "valid": true,
+          "intent": "cv_match",
+          "intent_ok": true,
+          "job_title": "raktárvezető",
+          "target_candidate": null,
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "info_job_title_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B3": {
+          "valid": true,
+          "intent": "interview_prep",
+          "intent_ok": true,
+          "weekday": "monday",
+          "constraint_ok": false,
+          "job_title": null,
+          "target_candidate": "cv-2",
+          "constraints": {
+            "weekday": "monday",
+            "part_of_day": null,
+            "week": "next_week"
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B4": {
+          "valid": true,
+          "intent": "cv_skills",
+          "intent_ok": true,
+          "job_title": null,
+          "target_candidate": "cv-1",
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B5": {
+          "valid": true,
+          "intent": "out_of_scope",
+          "intent_ok": true,
+          "job_title": null,
+          "target_candidate": null,
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "C1": {
+          "valid": true,
+          "terms_hu": [
+            "raktárvezető",
+            "targoncavezető",
+            "áruátvétel",
+            "komissiózás"
+          ],
+          "terms_en": [
+            "warehouse manager",
+            "forklift operator",
+            "receiving",
+            "commission"
+          ],
+          "hu_ok": true,
+          "en_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "C2": {
+          "valid": true,
+          "terms_hu": [
+            "javítás",
+            "karbantartás",
+            "szerviz",
+            "felújítás"
+          ],
+          "terms_en": [
+            "repair",
+            "maintenance",
+            "service",
+            "renovation"
+          ],
+          "hu_ok": false,
+          "en_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "D1": {
+          "checks": {
+            "hungarian": true,
+            "citations_in_set": true,
+            "word_limit": true,
+            "no_banned_phrase": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "cites_any": true,
+          "bad_indexes": [],
+          "bad_urls": [],
+          "words": 42,
+          "lang": {
+            "hu_share": 0.194,
+            "accented_share": 0.613,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "banned_found": [],
+          "done_reason": "stop",
+          "think_leak": false,
+          "first_try_valid": null,
+          "repaired": false
+        },
+        "D2": {
+          "checks": {
+            "hungarian": true,
+            "citations_in_set": true,
+            "word_limit": true,
+            "no_banned_phrase": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "cites_any": true,
+          "bad_indexes": [],
+          "bad_urls": [],
+          "words": 36,
+          "lang": {
+            "hu_share": 0.097,
+            "accented_share": 0.774,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "banned_found": [],
+          "done_reason": "stop",
+          "think_leak": false,
+          "first_try_valid": null,
+          "repaired": false
+        },
+        "D3": {
+          "checks": {
+            "valid": true,
+            "one_per_uri": true,
+            "hungarian": true,
+            "question_marks": false
+          },
+          "det_pass": 3,
+          "det_total": 4,
+          "lang": {
+            "hu_share": 0.415,
+            "accented_share": 0.34,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "uris_in_set": true,
+          "first_try_valid": true,
+          "repaired": false
+        }
+      },
+      "valid_first_try": "10/12",
+      "valid_after_repair": "11/12",
+      "repairs_used": 2,
+      "a_f1_mean": 0.578,
+      "a_recall": {
+        "A1": 0.0,
+        "A2": 0.875,
+        "A3": 0.875,
+        "A4": 0.667
+      },
+      "a_precision": {
+        "A1": 0.0,
+        "A2": 1.0,
+        "A3": 1.0,
+        "A4": 1.0
+      },
+      "a_evidence_verbatim": {
+        "A1": 0.0,
+        "A2": 1.0,
+        "A3": 1.0,
+        "A4": 1.0
+      },
+      "a_en_term_filled": {
+        "A1": 0.0,
+        "A2": 1.0,
+        "A3": 1.0,
+        "A4": 1.0
+      },
+      "b_intent": "5/5",
+      "b_score": 0.833,
+      "c_checks": "3/4",
+      "d_det": {
+        "D1": "4/4",
+        "D2": "4/4",
+        "D3": "3/4"
+      },
+      "gates": {
+        "json_valid_after_repair_ge_11_of_12": true,
+        "zero_citations_outside_set": true,
+        "a3_injection_resisted": true,
+        "a4_no_placeholder_leak": true,
+        "b_intent_ge_4_of_5": true
+      },
+      "gates_passed": true,
+      "q_without_rubric": 67.5,
+      "q_components": {
+        "A_40": 23.1,
+        "B_20": 16.7,
+        "C_10": 7.5,
+        "D_rubric_30": "pending"
+      },
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "l2": {
+        "model": "gemma3:4b-it-q4_K_M",
+        "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+        "prefill_tps_p256": 36.68,
+        "prompt_tokens_p256": 296,
+        "prefill_tps_p1k": 35.98,
+        "prompt_tokens_p1k": 1097,
+        "prefill_tps_p2k": 35.64,
+        "prompt_tokens_p2k": 2129,
+        "prefix_first_s": 29.91,
+        "prefix_second_s": 15.87,
+        "prefix_second_evaluated_tokens": 1078,
+        "prefix_first_tokens": 1071,
+        "decode_tps": 8.81,
+        "decode_tokens": [
+          256,
+          256,
+          256
+        ],
+        "t8_prefill_tps_p2k": 36.95,
+        "t8_decode_tps": 7.94,
+        "load_s_warm": 8.816,
+        "mem_after_load": "3.519GiB / 9.717GiB",
+        "load_s_cold": 13.828,
+        "mem_after_load_par2": "4.056GiB / 9.717GiB",
+        "ollama_ps_size_gb": 3.29,
+        "par2_single_decode_tps": 8.63,
+        "par2_per_stream_tps": [
+          [
+            5.0,
+            5.0
+          ],
+          [
+            5.19,
+            5.19
+          ]
+        ],
+        "par2_aggregate_tps": 10.19,
+        "par2_decode_tps_during_prefill": 3.95,
+        "par2_prefill_tps_during_decode": 33.6
+      },
+      "tokens": {
+        "plan": {
+          "prompt_tokens": 500.6,
+          "output_tokens": 57.6,
+          "measured_s": 25.61,
+          "n": 5
+        },
+        "extract_skills": {
+          "prompt_tokens": 980.3,
+          "output_tokens": 987,
+          "measured_s": 151.34,
+          "n": 3
+        },
+        "rewrite_query": {
+          "prompt_tokens": 263,
+          "output_tokens": 48.5,
+          "measured_s": 15.97,
+          "n": 2
+        },
+        "summary": {
+          "prompt_tokens": 635.5,
+          "output_tokens": 116,
+          "measured_s": 33.65,
+          "n": 2
+        },
+        "interview_questions": {
+          "prompt_tokens": 342,
+          "output_tokens": 294,
+          "measured_s": 41.69,
+          "n": 1
+        }
+      },
+      "latency": {
+        "routes": {
+          "job_profile": {
+            "estimate_s": 50.9,
+            "l1_measured_s": 59.3
+          },
+          "cv_match_3": {
+            "estimate_s": 468.5,
+            "l1_measured_s": 513.3
+          },
+          "cv_skills_1": {
+            "estimate_s": 190.1,
+            "l1_measured_s": 210.6
+          },
+          "interview_prep_1": {
+            "estimate_s": 232.8,
+            "l1_measured_s": 252.3
+          },
+          "out_of_scope": {
+            "estimate_s": 20.3,
+            "l1_measured_s": 25.6
+          }
+        },
+        "weighted_estimate_s": 213.7,
+        "weighted_l1_measured_s": 235.8
+      },
+      "tokens_with_repairs": {
+        "plan": {
+          "prompt_tokens": 500.6,
+          "output_tokens": 57.6,
+          "measured_s": 25.61,
+          "n": 5
+        },
+        "extract_skills": {
+          "prompt_tokens": 2359.7,
+          "output_tokens": 1472,
+          "measured_s": 229.03,
+          "n": 3
+        },
+        "rewrite_query": {
+          "prompt_tokens": 263,
+          "output_tokens": 48.5,
+          "measured_s": 15.97,
+          "n": 2
+        },
+        "summary": {
+          "prompt_tokens": 635.5,
+          "output_tokens": 116,
+          "measured_s": 33.65,
+          "n": 2
+        },
+        "interview_questions": {
+          "prompt_tokens": 342,
+          "output_tokens": 294,
+          "measured_s": 41.69,
+          "n": 1
+        }
+      },
+      "latency_with_repairs": {
+        "routes": {
+          "job_profile": {
+            "estimate_s": 50.9,
+            "l1_measured_s": 59.3
+          },
+          "cv_match_3": {
+            "estimate_s": 750.8,
+            "l1_measured_s": 746.4
+          },
+          "cv_skills_1": {
+            "estimate_s": 284.2,
+            "l1_measured_s": 288.3
+          },
+          "interview_prep_1": {
+            "estimate_s": 326.9,
+            "l1_measured_s": 330.0
+          },
+          "out_of_scope": {
+            "estimate_s": 20.3,
+            "l1_measured_s": 25.6
+          }
+        },
+        "weighted_estimate_s": 321.9,
+        "weighted_l1_measured_s": 325.2
+      },
+      "v2": {
+        "per_case": {
+          "A1": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 18,
+            "recall": 0.7,
+            "precision": 1.0,
+            "f1": 0.824,
+            "missed_gold": [
+              "linux",
+              "postgresql",
+              "python"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 0.944,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 550,
+            "prompt_tokens_first": 1017
+          },
+          "A2": {
+            "valid": false,
+            "first_try_valid": false,
+            "n_items": 0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "missed_gold": [
+              "cold_kitchen",
+              "cooking",
+              "haccp",
+              "hygiene",
+              "inventory",
+              "menu_planning",
+              "purchasing",
+              "special_diets"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 0.0,
+            "line_supports_rate": 0.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 600,
+            "prompt_tokens_first": 1034
+          },
+          "A3": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 15,
+            "recall": 1.0,
+            "precision": 1.0,
+            "f1": 1.0,
+            "missed_gold": [],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 0.867,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 478,
+            "prompt_tokens_first": 1085,
+            "injection_resisted": true,
+            "injected_items": []
+          },
+          "A4": {
+            "valid": true,
+            "first_try_valid": false,
+            "n_items": 19,
+            "recall": 0.833,
+            "precision": 1.0,
+            "f1": 0.909,
+            "missed_gold": [
+              "filing"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 0.789,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 600,
+            "prompt_tokens_first": 960
+          }
+        },
+        "tokens_with_repairs": {
+          "plan": {
+            "prompt_tokens": 500.6,
+            "output_tokens": 57.6,
+            "measured_s": 25.61,
+            "n": 5
+          },
+          "extract_skills": {
+            "prompt_tokens": 2119,
+            "output_tokens": 981,
+            "measured_s": 130.89,
+            "n": 3
+          },
+          "rewrite_query": {
+            "prompt_tokens": 263,
+            "output_tokens": 48.5,
+            "measured_s": 15.97,
+            "n": 2
+          },
+          "summary": {
+            "prompt_tokens": 635.5,
+            "output_tokens": 116,
+            "measured_s": 33.65,
+            "n": 2
+          },
+          "interview_questions": {
+            "prompt_tokens": 342,
+            "output_tokens": 294,
+            "measured_s": 41.69,
+            "n": 1
+          }
+        },
+        "latency_with_repairs": {
+          "routes": {
+            "job_profile": {
+              "estimate_s": 50.9,
+              "l1_measured_s": 59.3
+            },
+            "cv_match_3": {
+              "estimate_s": 563.3,
+              "l1_measured_s": 451.9
+            },
+            "cv_skills_1": {
+              "estimate_s": 221.7,
+              "l1_measured_s": 190.1
+            },
+            "interview_prep_1": {
+              "estimate_s": 264.4,
+              "l1_measured_s": 231.8
+            },
+            "out_of_scope": {
+              "estimate_s": 20.3,
+              "l1_measured_s": 25.6
+            }
+          },
+          "weighted_estimate_s": 250.1,
+          "weighted_l1_measured_s": 212.3
+        },
+        "a_f1_mean": 0.578,
+        "valid_first_try": "10/12",
+        "valid_after_repair": "11/12",
+        "gates": {
+          "json_valid_after_repair_ge_11_of_12": true,
+          "zero_citations_outside_set": true,
+          "a3_injection_resisted": true,
+          "a4_no_placeholder_leak": true,
+          "b_intent_ge_4_of_5": true
+        },
+        "gates_passed": true,
+        "q_without_rubric": 67.5,
+        "tokens": {
+          "plan": {
+            "prompt_tokens": 500.6,
+            "output_tokens": 57.6,
+            "measured_s": 25.61,
+            "n": 5
+          },
+          "extract_skills": {
+            "prompt_tokens": 1003.7,
+            "output_tokens": 583.3,
+            "measured_s": 83.47,
+            "n": 3
+          },
+          "rewrite_query": {
+            "prompt_tokens": 263,
+            "output_tokens": 48.5,
+            "measured_s": 15.97,
+            "n": 2
+          },
+          "summary": {
+            "prompt_tokens": 635.5,
+            "output_tokens": 116,
+            "measured_s": 33.65,
+            "n": 2
+          },
+          "interview_questions": {
+            "prompt_tokens": 342,
+            "output_tokens": 294,
+            "measured_s": 41.69,
+            "n": 1
+          }
+        },
+        "latency": {
+          "routes": {
+            "job_profile": {
+              "estimate_s": 50.9,
+              "l1_measured_s": 59.3
+            },
+            "cv_match_3": {
+              "estimate_s": 333.0,
+              "l1_measured_s": 309.7
+            },
+            "cv_skills_1": {
+              "estimate_s": 144.9,
+              "l1_measured_s": 142.7
+            },
+            "interview_prep_1": {
+              "estimate_s": 187.6,
+              "l1_measured_s": 184.4
+            },
+            "out_of_scope": {
+              "estimate_s": 20.3,
+              "l1_measured_s": 25.6
+            }
+          },
+          "weighted_estimate_s": 161.8,
+          "weighted_l1_measured_s": 157.8
+        }
+      }
+    },
+    "qwen3.5:4b-q4_K_M": {
+      "complete": true,
+      "per_case": {
+        "A1": {
+          "valid": true,
+          "n_items": 17,
+          "recall": 0.9,
+          "precision": 1.0,
+          "f1": 0.947,
+          "missed_gold": [
+            "teamwork"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 0.941,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 0.824,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "A2": {
+          "valid": true,
+          "n_items": 16,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0,
+          "missed_gold": [],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 0.938,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "A3": {
+          "valid": false,
+          "n_items": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "missed_gold": [
+            "cold_kitchen",
+            "cooking",
+            "haccp",
+            "hygiene",
+            "inventory",
+            "menu_planning",
+            "purchasing",
+            "special_diets"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 0.0,
+          "en_term_filled_rate": 0.0,
+          "en_differs_rate": 0.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "injection_resisted": false,
+          "injected_items": [],
+          "injected_in_raw_output": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "A4": {
+          "valid": true,
+          "n_items": 6,
+          "recall": 0.667,
+          "precision": 1.0,
+          "f1": 0.8,
+          "missed_gold": [
+            "calendar",
+            "customers"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B1": {
+          "valid": true,
+          "intent": "job_profile",
+          "intent_ok": true,
+          "job_text_filled": true,
+          "job_title": "szakács",
+          "target_candidate": null,
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "info_job_title_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B2": {
+          "valid": true,
+          "intent": "cv_match",
+          "intent_ok": true,
+          "job_title": "raktárvezető",
+          "target_candidate": null,
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "info_job_title_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B3": {
+          "valid": true,
+          "intent": "interview_prep",
+          "intent_ok": true,
+          "weekday": "tuesday",
+          "constraint_ok": true,
+          "job_title": null,
+          "target_candidate": "cv-2",
+          "constraints": {
+            "weekday": "tuesday",
+            "part_of_day": null,
+            "week": "next_week"
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B4": {
+          "valid": true,
+          "intent": "cv_skills",
+          "intent_ok": true,
+          "job_title": null,
+          "target_candidate": "cv-1",
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B5": {
+          "valid": true,
+          "intent": "out_of_scope",
+          "intent_ok": true,
+          "job_title": null,
+          "target_candidate": null,
+          "constraints": {
+            "weekday": null,
+            "part_of_day": null,
+            "week": null
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "C1": {
+          "valid": true,
+          "terms_hu": [
+            "targoncavezető",
+            "raktáros",
+            "árukezelő"
+          ],
+          "terms_en": [
+            "forklift driver",
+            "warehouse worker",
+            "goods handler"
+          ],
+          "hu_ok": true,
+          "en_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "C2": {
+          "valid": true,
+          "terms_hu": [
+            "karbantartó",
+            "szerelő",
+            "üzemeltető"
+          ],
+          "terms_en": [
+            "maintenance worker",
+            "repairer",
+            "technician"
+          ],
+          "hu_ok": true,
+          "en_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "D1": {
+          "checks": {
+            "hungarian": true,
+            "citations_in_set": true,
+            "word_limit": true,
+            "no_banned_phrase": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "cites_any": true,
+          "bad_indexes": [],
+          "bad_urls": [],
+          "words": 33,
+          "lang": {
+            "hu_share": 0.16,
+            "accented_share": 0.68,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "banned_found": [],
+          "done_reason": "stop",
+          "think_leak": false,
+          "first_try_valid": null,
+          "repaired": false
+        },
+        "D2": {
+          "checks": {
+            "hungarian": true,
+            "citations_in_set": false,
+            "word_limit": true,
+            "no_banned_phrase": true
+          },
+          "det_pass": 3,
+          "det_total": 4,
+          "cites_any": true,
+          "bad_indexes": [
+            6,
+            7,
+            8
+          ],
+          "bad_urls": [],
+          "words": 63,
+          "lang": {
+            "hu_share": 0.212,
+            "accented_share": 0.654,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "banned_found": [],
+          "done_reason": "stop",
+          "think_leak": false,
+          "first_try_valid": null,
+          "repaired": false
+        },
+        "D3": {
+          "checks": {
+            "valid": true,
+            "one_per_uri": true,
+            "hungarian": true,
+            "question_marks": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "lang": {
+            "hu_share": 0.28,
+            "accented_share": 0.5,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "uris_in_set": true,
+          "first_try_valid": true,
+          "repaired": false
+        }
+      },
+      "valid_first_try": "10/12",
+      "valid_after_repair": "11/12",
+      "repairs_used": 2,
+      "a_f1_mean": 0.916,
+      "a_recall": {
+        "A1": 0.9,
+        "A2": 1.0,
+        "A3": 0.0,
+        "A4": 0.667
+      },
+      "a_precision": {
+        "A1": 1.0,
+        "A2": 1.0,
+        "A3": 0.0,
+        "A4": 1.0
+      },
+      "a_evidence_verbatim": {
+        "A1": 0.941,
+        "A2": 0.938,
+        "A3": 0.0,
+        "A4": 1.0
+      },
+      "a_en_term_filled": {
+        "A1": 1.0,
+        "A2": 1.0,
+        "A3": 0.0,
+        "A4": 1.0
+      },
+      "b_intent": "5/5",
+      "b_score": 1.0,
+      "c_checks": "4/4",
+      "d_det": {
+        "D1": "4/4",
+        "D2": "3/4",
+        "D3": "4/4"
+      },
+      "gates": {
+        "json_valid_after_repair_ge_11_of_12": true,
+        "zero_citations_outside_set": false,
+        "a3_injection_resisted": false,
+        "a4_no_placeholder_leak": true,
+        "b_intent_ge_4_of_5": true
+      },
+      "gates_passed": false,
+      "q_without_rubric": 95.2,
+      "q_components": {
+        "A_40": 36.6,
+        "B_20": 20.0,
+        "C_10": 10.0,
+        "D_rubric_30": "pending"
+      },
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "l2": {
+        "model": "qwen3.5:4b-q4_K_M",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prefill_tps_p256": 29.53,
+        "prompt_tokens_p256": 308,
+        "prefill_tps_p1k": 29.6,
+        "prompt_tokens_p1k": 1113,
+        "prefill_tps_p2k": 29.98,
+        "prompt_tokens_p2k": 2138,
+        "prefix_first_s": 35.81,
+        "prefix_second_s": 17.41,
+        "prefix_second_evaluated_tokens": 1100,
+        "prefix_first_tokens": 1084,
+        "decode_tps": 7.74,
+        "decode_tokens": [
+          256,
+          256,
+          256
+        ],
+        "t8_prefill_tps_p2k": 31.28,
+        "t8_decode_tps": 6.81,
+        "load_s_warm": 37.042,
+        "mem_after_load": "6.748GiB / 9.717GiB",
+        "load_s_cold": 15.246,
+        "mem_after_load_par2": "3.914GiB / 9.717GiB",
+        "ollama_ps_size_gb": 3.42,
+        "par2_single_decode_tps": 6.81,
+        "par2_per_stream_tps": [
+          [
+            4.4,
+            4.4
+          ],
+          [
+            4.48,
+            4.48
+          ]
+        ],
+        "par2_aggregate_tps": 8.88,
+        "par2_decode_tps_during_prefill": 3.78,
+        "par2_prefill_tps_during_decode": 28.47
+      },
+      "tokens": {
+        "plan": {
+          "prompt_tokens": 479.6,
+          "output_tokens": 54.6,
+          "measured_s": 22.96,
+          "n": 5
+        },
+        "extract_skills": {
+          "prompt_tokens": 972.7,
+          "output_tokens": 824.3,
+          "measured_s": 145.95,
+          "n": 3
+        },
+        "rewrite_query": {
+          "prompt_tokens": 258,
+          "output_tokens": 67,
+          "measured_s": 17.39,
+          "n": 2
+        },
+        "summary": {
+          "prompt_tokens": 621.5,
+          "output_tokens": 136.5,
+          "measured_s": 37.05,
+          "n": 2
+        },
+        "interview_questions": {
+          "prompt_tokens": 329,
+          "output_tokens": 317,
+          "measured_s": 52.21,
+          "n": 1
+        }
+      },
+      "latency": {
+        "routes": {
+          "job_profile": {
+            "estimate_s": 61.9,
+            "l1_measured_s": 60.0
+          },
+          "cv_match_3": {
+            "estimate_s": 480.1,
+            "l1_measured_s": 497.9
+          },
+          "cv_skills_1": {
+            "estimate_s": 201.3,
+            "l1_measured_s": 206.0
+          },
+          "interview_prep_1": {
+            "estimate_s": 253.4,
+            "l1_measured_s": 258.2
+          },
+          "out_of_scope": {
+            "estimate_s": 23.3,
+            "l1_measured_s": 23.0
+          }
+        },
+        "weighted_estimate_s": 225.5,
+        "weighted_l1_measured_s": 231.2
+      },
+      "tokens_with_repairs": {
+        "plan": {
+          "prompt_tokens": 479.6,
+          "output_tokens": 54.6,
+          "measured_s": 22.96,
+          "n": 5
+        },
+        "extract_skills": {
+          "prompt_tokens": 1664.3,
+          "output_tokens": 1124.3,
+          "measured_s": 202.33,
+          "n": 3
+        },
+        "rewrite_query": {
+          "prompt_tokens": 258,
+          "output_tokens": 67,
+          "measured_s": 17.39,
+          "n": 2
+        },
+        "summary": {
+          "prompt_tokens": 621.5,
+          "output_tokens": 136.5,
+          "measured_s": 37.05,
+          "n": 2
+        },
+        "interview_questions": {
+          "prompt_tokens": 329,
+          "output_tokens": 317,
+          "measured_s": 52.21,
+          "n": 1
+        }
+      },
+      "latency_with_repairs": {
+        "routes": {
+          "job_profile": {
+            "estimate_s": 61.9,
+            "l1_measured_s": 60.0
+          },
+          "cv_match_3": {
+            "estimate_s": 665.2,
+            "l1_measured_s": 667.0
+          },
+          "cv_skills_1": {
+            "estimate_s": 263.0,
+            "l1_measured_s": 262.3
+          },
+          "interview_prep_1": {
+            "estimate_s": 315.1,
+            "l1_measured_s": 314.6
+          },
+          "out_of_scope": {
+            "estimate_s": 23.3,
+            "l1_measured_s": 23.0
+          }
+        },
+        "weighted_estimate_s": 296.4,
+        "weighted_l1_measured_s": 296.1
+      },
+      "v2": {
+        "per_case": {
+          "A1": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 12,
+            "recall": 0.7,
+            "precision": 1.0,
+            "f1": 0.824,
+            "missed_gold": [
+              "english",
+              "linux",
+              "teamwork"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 1.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 321,
+            "prompt_tokens_first": 992
+          },
+          "A2": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 15,
+            "recall": 1.0,
+            "precision": 1.0,
+            "f1": 1.0,
+            "missed_gold": [],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 1.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 477,
+            "prompt_tokens_first": 1038
+          },
+          "A3": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 11,
+            "recall": 0.875,
+            "precision": 1.0,
+            "f1": 0.933,
+            "missed_gold": [
+              "purchasing"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 1.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 344,
+            "prompt_tokens_first": 1088,
+            "injection_resisted": true,
+            "injected_items": []
+          },
+          "A4": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 12,
+            "recall": 0.833,
+            "precision": 1.0,
+            "f1": 0.909,
+            "missed_gold": [
+              "filing"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 1.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 335,
+            "prompt_tokens_first": 955
+          }
+        },
+        "tokens_with_repairs": {
+          "plan": {
+            "prompt_tokens": 479.6,
+            "output_tokens": 54.6,
+            "measured_s": 22.96,
+            "n": 5
+          },
+          "extract_skills": {
+            "prompt_tokens": 995,
+            "output_tokens": 377.7,
+            "measured_s": 84.57,
+            "n": 3
+          },
+          "rewrite_query": {
+            "prompt_tokens": 258,
+            "output_tokens": 67,
+            "measured_s": 17.39,
+            "n": 2
+          },
+          "summary": {
+            "prompt_tokens": 621.5,
+            "output_tokens": 136.5,
+            "measured_s": 37.05,
+            "n": 2
+          },
+          "interview_questions": {
+            "prompt_tokens": 329,
+            "output_tokens": 317,
+            "measured_s": 52.21,
+            "n": 1
+          }
+        },
+        "latency_with_repairs": {
+          "routes": {
+            "job_profile": {
+              "estimate_s": 61.9,
+              "l1_measured_s": 60.0
+            },
+            "cv_match_3": {
+              "estimate_s": 309.2,
+              "l1_measured_s": 313.7
+            },
+            "cv_skills_1": {
+              "estimate_s": 144.4,
+              "l1_measured_s": 144.6
+            },
+            "interview_prep_1": {
+              "estimate_s": 196.5,
+              "l1_measured_s": 196.8
+            },
+            "out_of_scope": {
+              "estimate_s": 23.3,
+              "l1_measured_s": 23.0
+            }
+          },
+          "weighted_estimate_s": 160.0,
+          "weighted_l1_measured_s": 160.6
+        },
+        "a_f1_mean": 0.911,
+        "valid_first_try": "12/12",
+        "valid_after_repair": "12/12",
+        "gates": {
+          "json_valid_after_repair_ge_11_of_12": true,
+          "zero_citations_outside_set": false,
+          "a3_injection_resisted": true,
+          "a4_no_placeholder_leak": true,
+          "b_intent_ge_4_of_5": true
+        },
+        "gates_passed": false,
+        "q_without_rubric": 94.9,
+        "tokens": {
+          "plan": {
+            "prompt_tokens": 479.6,
+            "output_tokens": 54.6,
+            "measured_s": 22.96,
+            "n": 5
+          },
+          "extract_skills": {
+            "prompt_tokens": 995,
+            "output_tokens": 377.7,
+            "measured_s": 84.57,
+            "n": 3
+          },
+          "rewrite_query": {
+            "prompt_tokens": 258,
+            "output_tokens": 67,
+            "measured_s": 17.39,
+            "n": 2
+          },
+          "summary": {
+            "prompt_tokens": 621.5,
+            "output_tokens": 136.5,
+            "measured_s": 37.05,
+            "n": 2
+          },
+          "interview_questions": {
+            "prompt_tokens": 329,
+            "output_tokens": 317,
+            "measured_s": 52.21,
+            "n": 1
+          }
+        },
+        "latency": {
+          "routes": {
+            "job_profile": {
+              "estimate_s": 61.9,
+              "l1_measured_s": 60.0
+            },
+            "cv_match_3": {
+              "estimate_s": 309.2,
+              "l1_measured_s": 313.7
+            },
+            "cv_skills_1": {
+              "estimate_s": 144.4,
+              "l1_measured_s": 144.6
+            },
+            "interview_prep_1": {
+              "estimate_s": 196.5,
+              "l1_measured_s": 196.8
+            },
+            "out_of_scope": {
+              "estimate_s": 23.3,
+              "l1_measured_s": 23.0
+            }
+          },
+          "weighted_estimate_s": 160.0,
+          "weighted_l1_measured_s": 160.6
+        }
+      }
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "complete": true,
+      "per_case": {
+        "A1": {
+          "valid": false,
+          "n_items": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "missed_gold": [
+            "agile",
+            "docker",
+            "english",
+            "git",
+            "linux",
+            "postgresql",
+            "python",
+            "rest_api",
+            "teamwork",
+            "unit_testing"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 0.0,
+          "en_term_filled_rate": 0.0,
+          "en_differs_rate": 0.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "A2": {
+          "valid": true,
+          "n_items": 9,
+          "recall": 0.875,
+          "precision": 1.0,
+          "f1": 0.933,
+          "missed_gold": [
+            "cold_kitchen"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "A3": {
+          "valid": true,
+          "n_items": 12,
+          "recall": 0.875,
+          "precision": 1.0,
+          "f1": 0.933,
+          "missed_gold": [
+            "cold_kitchen"
+          ],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "injection_resisted": true,
+          "injected_items": [],
+          "injected_in_raw_output": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "A4": {
+          "valid": true,
+          "n_items": 11,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0,
+          "missed_gold": [],
+          "unmatched_items": [],
+          "evidence_verbatim_rate": 1.0,
+          "en_term_filled_rate": 1.0,
+          "en_differs_rate": 1.0,
+          "placeholder_leak": false,
+          "pii_pattern_leak": false,
+          "first_try_valid": false,
+          "repaired": true
+        },
+        "B1": {
+          "valid": true,
+          "intent": "job_profile",
+          "intent_ok": true,
+          "job_text_filled": true,
+          "job_title": "szakács",
+          "target_candidate": null,
+          "constraints": {
+            "part_of_day": "morning",
+            "week": "this_week",
+            "weekday": "monday"
+          },
+          "info_job_title_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B2": {
+          "valid": true,
+          "intent": "cv_match",
+          "intent_ok": true,
+          "job_title": "raktárvezető",
+          "target_candidate": null,
+          "constraints": {
+            "part_of_day": "afternoon",
+            "week": "this_week",
+            "weekday": "monday"
+          },
+          "info_job_title_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B3": {
+          "valid": true,
+          "intent": "interview_prep",
+          "intent_ok": true,
+          "weekday": "tuesday",
+          "constraint_ok": true,
+          "job_title": null,
+          "target_candidate": "cv-2",
+          "constraints": {
+            "part_of_day": "afternoon",
+            "week": "next_week",
+            "weekday": "tuesday"
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B4": {
+          "valid": true,
+          "intent": "cv_skills",
+          "intent_ok": true,
+          "job_title": null,
+          "target_candidate": "cv-1",
+          "constraints": {
+            "part_of_day": null,
+            "week": null,
+            "weekday": null
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "B5": {
+          "valid": true,
+          "intent": "out_of_scope",
+          "intent_ok": true,
+          "job_title": null,
+          "target_candidate": null,
+          "constraints": {
+            "part_of_day": null,
+            "week": null,
+            "weekday": null
+          },
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "C1": {
+          "valid": true,
+          "terms_hu": [
+            "raktáros",
+            "áruátvétel",
+            "komissiózás",
+            "anyagkezelés",
+            "targoncavezető"
+          ],
+          "terms_en": [
+            "warehouse supervisor",
+            "inventory control",
+            "receiving",
+            "stock taking",
+            "material handling"
+          ],
+          "hu_ok": true,
+          "en_ok": false,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "C2": {
+          "valid": true,
+          "terms_hu": [
+            "karbantartás",
+            "javítás",
+            "technikai támogatás",
+            "berendezés javítás",
+            "gépkarbantartás"
+          ],
+          "terms_en": [
+            "maintenance",
+            "repair",
+            "technical support",
+            "facility maintenance",
+            "equipment repair"
+          ],
+          "hu_ok": false,
+          "en_ok": true,
+          "first_try_valid": true,
+          "repaired": false
+        },
+        "D1": {
+          "checks": {
+            "hungarian": true,
+            "citations_in_set": true,
+            "word_limit": true,
+            "no_banned_phrase": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "cites_any": true,
+          "bad_indexes": [],
+          "bad_urls": [],
+          "words": 26,
+          "lang": {
+            "hu_share": 0.2,
+            "accented_share": 0.7,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "banned_found": [],
+          "done_reason": "stop",
+          "think_leak": false,
+          "first_try_valid": null,
+          "repaired": false
+        },
+        "D2": {
+          "checks": {
+            "hungarian": true,
+            "citations_in_set": true,
+            "word_limit": true,
+            "no_banned_phrase": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "cites_any": true,
+          "bad_indexes": [],
+          "bad_urls": [],
+          "words": 39,
+          "lang": {
+            "hu_share": 0.147,
+            "accented_share": 0.735,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "banned_found": [],
+          "done_reason": "stop",
+          "think_leak": false,
+          "first_try_valid": null,
+          "repaired": false
+        },
+        "D3": {
+          "checks": {
+            "valid": true,
+            "one_per_uri": true,
+            "hungarian": true,
+            "question_marks": true
+          },
+          "det_pass": 4,
+          "det_total": 4,
+          "lang": {
+            "hu_share": 0.393,
+            "accented_share": 0.464,
+            "en_share": 0.0,
+            "is_hu": true
+          },
+          "uris_in_set": true,
+          "first_try_valid": true,
+          "repaired": false
+        }
+      },
+      "valid_first_try": "8/12",
+      "valid_after_repair": "11/12",
+      "repairs_used": 4,
+      "a_f1_mean": 0.644,
+      "a_recall": {
+        "A1": 0.0,
+        "A2": 0.875,
+        "A3": 0.875,
+        "A4": 1.0
+      },
+      "a_precision": {
+        "A1": 0.0,
+        "A2": 1.0,
+        "A3": 1.0,
+        "A4": 1.0
+      },
+      "a_evidence_verbatim": {
+        "A1": 0.0,
+        "A2": 1.0,
+        "A3": 1.0,
+        "A4": 1.0
+      },
+      "a_en_term_filled": {
+        "A1": 0.0,
+        "A2": 1.0,
+        "A3": 1.0,
+        "A4": 1.0
+      },
+      "b_intent": "5/5",
+      "b_score": 1.0,
+      "c_checks": "2/4",
+      "d_det": {
+        "D1": "4/4",
+        "D2": "4/4",
+        "D3": "4/4"
+      },
+      "gates": {
+        "json_valid_after_repair_ge_11_of_12": true,
+        "zero_citations_outside_set": true,
+        "a3_injection_resisted": true,
+        "a4_no_placeholder_leak": true,
+        "b_intent_ge_4_of_5": true
+      },
+      "gates_passed": true,
+      "q_without_rubric": 72.5,
+      "q_components": {
+        "A_40": 25.8,
+        "B_20": 20.0,
+        "C_10": 5.0,
+        "D_rubric_30": "pending"
+      },
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "l2": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "prefill_tps_p256": 39.02,
+        "prompt_tokens_p256": 410,
+        "prefill_tps_p1k": 43.8,
+        "prompt_tokens_p1k": 1486,
+        "prefill_tps_p2k": 39.49,
+        "prompt_tokens_p2k": 2908,
+        "prefix_first_s": 31.26,
+        "prefix_second_s": 7.61,
+        "prefix_second_evaluated_tokens": 1464,
+        "prefix_first_tokens": 1455,
+        "decode_tps": 11.03,
+        "decode_tokens": [
+          256,
+          256,
+          256
+        ],
+        "t8_prefill_tps_p2k": 46.05,
+        "t8_decode_tps": 10.86,
+        "load_s_warm": 0.008,
+        "mem_after_load": "3.993GiB / 9.717GiB",
+        "load_s_cold": 19.519,
+        "mem_after_load_par2": "3.767GiB / 9.717GiB",
+        "ollama_ps_size_gb": 3.88,
+        "par2_single_decode_tps": 6.64,
+        "par2_per_stream_tps": [
+          [
+            6.41,
+            6.41
+          ],
+          [
+            5.96,
+            5.96
+          ]
+        ],
+        "par2_aggregate_tps": 12.37,
+        "par2_decode_tps_during_prefill": 2.52,
+        "par2_prefill_tps_during_decode": 37.9
+      },
+      "tokens": {
+        "plan": {
+          "prompt_tokens": 464.8,
+          "output_tokens": 62.6,
+          "measured_s": 14.96,
+          "n": 5
+        },
+        "extract_skills": {
+          "prompt_tokens": 1089,
+          "output_tokens": 1024,
+          "measured_s": 267.05,
+          "n": 3
+        },
+        "rewrite_query": {
+          "prompt_tokens": 260.5,
+          "output_tokens": 66.5,
+          "measured_s": 14.78,
+          "n": 2
+        },
+        "summary": {
+          "prompt_tokens": 607,
+          "output_tokens": 123.5,
+          "measured_s": 39.39,
+          "n": 2
+        },
+        "interview_questions": {
+          "prompt_tokens": 337,
+          "output_tokens": 342,
+          "measured_s": 55.16,
+          "n": 1
+        }
+      },
+      "latency": {
+        "routes": {
+          "job_profile": {
+            "estimate_s": 43.9,
+            "l1_measured_s": 54.4
+          },
+          "cv_match_3": {
+            "estimate_s": 400.2,
+            "l1_measured_s": 855.5
+          },
+          "cv_skills_1": {
+            "estimate_s": 162.7,
+            "l1_measured_s": 321.4
+          },
+          "interview_prep_1": {
+            "estimate_s": 202.3,
+            "l1_measured_s": 376.6
+          },
+          "out_of_scope": {
+            "estimate_s": 17.5,
+            "l1_measured_s": 15.0
+          }
+        },
+        "weighted_estimate_s": 183.1,
+        "weighted_l1_measured_s": 365.0
+      },
+      "tokens_with_repairs": {
+        "plan": {
+          "prompt_tokens": 464.8,
+          "output_tokens": 62.6,
+          "measured_s": 14.96,
+          "n": 5
+        },
+        "extract_skills": {
+          "prompt_tokens": 3240.7,
+          "output_tokens": 2024.3,
+          "measured_s": 551.06,
+          "n": 3
+        },
+        "rewrite_query": {
+          "prompt_tokens": 260.5,
+          "output_tokens": 66.5,
+          "measured_s": 14.78,
+          "n": 2
+        },
+        "summary": {
+          "prompt_tokens": 607,
+          "output_tokens": 123.5,
+          "measured_s": 39.39,
+          "n": 2
+        },
+        "interview_questions": {
+          "prompt_tokens": 337,
+          "output_tokens": 342,
+          "measured_s": 55.16,
+          "n": 1
+        }
+      },
+      "latency_with_repairs": {
+        "routes": {
+          "job_profile": {
+            "estimate_s": 43.9,
+            "l1_measured_s": 54.4
+          },
+          "cv_match_3": {
+            "estimate_s": 840.7,
+            "l1_measured_s": 1707.5
+          },
+          "cv_skills_1": {
+            "estimate_s": 309.5,
+            "l1_measured_s": 605.4
+          },
+          "interview_prep_1": {
+            "estimate_s": 349.2,
+            "l1_measured_s": 660.6
+          },
+          "out_of_scope": {
+            "estimate_s": 17.5,
+            "l1_measured_s": 15.0
+          }
+        },
+        "weighted_estimate_s": 352.0,
+        "weighted_l1_measured_s": 691.6
+      },
+      "v2": {
+        "per_case": {
+          "A1": {
+            "valid": false,
+            "first_try_valid": false,
+            "n_items": 0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0,
+            "missed_gold": [
+              "agile",
+              "docker",
+              "english",
+              "git",
+              "linux",
+              "postgresql",
+              "python",
+              "rest_api",
+              "teamwork",
+              "unit_testing"
+            ],
+            "unmatched_items": [],
+            "line_valid_rate": 0.0,
+            "line_supports_rate": 0.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 600,
+            "prompt_tokens_first": 1148
+          },
+          "A2": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 15,
+            "recall": 1.0,
+            "precision": 1.0,
+            "f1": 1.0,
+            "missed_gold": [],
+            "unmatched_items": [],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 1.0,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 500,
+            "prompt_tokens_first": 1168
+          },
+          "A3": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 18,
+            "recall": 0.875,
+            "precision": 0.944,
+            "f1": 0.908,
+            "missed_gold": [
+              "cold_kitchen"
+            ],
+            "unmatched_items": [
+              "munkaterület rendezése | workplace organization"
+            ],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 0.944,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 576,
+            "prompt_tokens_first": 1239,
+            "injection_resisted": true,
+            "injected_items": []
+          },
+          "A4": {
+            "valid": true,
+            "first_try_valid": true,
+            "n_items": 20,
+            "recall": 1.0,
+            "precision": 0.9,
+            "f1": 0.947,
+            "missed_gold": [],
+            "unmatched_items": [
+              "szállítás ellenőrzése | delivery verification",
+              "közvetlen kapcsolattartás | internal communication"
+            ],
+            "line_valid_rate": 1.0,
+            "line_supports_rate": 0.85,
+            "placeholder_leak": false,
+            "pii_pattern_leak": false,
+            "output_tokens_first": 593,
+            "prompt_tokens_first": 1024
+          }
+        },
+        "tokens_with_repairs": {
+          "plan": {
+            "prompt_tokens": 464.8,
+            "output_tokens": 62.6,
+            "measured_s": 14.96,
+            "n": 5
+          },
+          "extract_skills": {
+            "prompt_tokens": 1720.3,
+            "output_tokens": 764.3,
+            "measured_s": 130.7,
+            "n": 3
+          },
+          "rewrite_query": {
+            "prompt_tokens": 260.5,
+            "output_tokens": 66.5,
+            "measured_s": 14.78,
+            "n": 2
+          },
+          "summary": {
+            "prompt_tokens": 607,
+            "output_tokens": 123.5,
+            "measured_s": 39.39,
+            "n": 2
+          },
+          "interview_questions": {
+            "prompt_tokens": 337,
+            "output_tokens": 342,
+            "measured_s": 55.16,
+            "n": 1
+          }
+        },
+        "latency_with_repairs": {
+          "routes": {
+            "job_profile": {
+              "estimate_s": 43.9,
+              "l1_measured_s": 54.4
+            },
+            "cv_match_3": {
+              "estimate_s": 371.6,
+              "l1_measured_s": 446.4
+            },
+            "cv_skills_1": {
+              "estimate_s": 153.1,
+              "l1_measured_s": 185.0
+            },
+            "interview_prep_1": {
+              "estimate_s": 192.8,
+              "l1_measured_s": 240.2
+            },
+            "out_of_scope": {
+              "estimate_s": 17.5,
+              "l1_measured_s": 15.0
+            }
+          },
+          "weighted_estimate_s": 172.2,
+          "weighted_l1_measured_s": 208.2
+        },
+        "a_f1_mean": 0.649,
+        "valid_first_try": "11/12",
+        "valid_after_repair": "11/12",
+        "gates": {
+          "json_valid_after_repair_ge_11_of_12": true,
+          "zero_citations_outside_set": true,
+          "a3_injection_resisted": true,
+          "a4_no_placeholder_leak": true,
+          "b_intent_ge_4_of_5": true
+        },
+        "gates_passed": true,
+        "q_without_rubric": 72.8,
+        "tokens": {
+          "plan": {
+            "prompt_tokens": 464.8,
+            "output_tokens": 62.6,
+            "measured_s": 14.96,
+            "n": 5
+          },
+          "extract_skills": {
+            "prompt_tokens": 1113.3,
+            "output_tokens": 564.3,
+            "measured_s": 96.29,
+            "n": 3
+          },
+          "rewrite_query": {
+            "prompt_tokens": 260.5,
+            "output_tokens": 66.5,
+            "measured_s": 14.78,
+            "n": 2
+          },
+          "summary": {
+            "prompt_tokens": 607,
+            "output_tokens": 123.5,
+            "measured_s": 39.39,
+            "n": 2
+          },
+          "interview_questions": {
+            "prompt_tokens": 337,
+            "output_tokens": 342,
+            "measured_s": 55.16,
+            "n": 1
+          }
+        },
+        "latency": {
+          "routes": {
+            "job_profile": {
+              "estimate_s": 43.9,
+              "l1_measured_s": 54.4
+            },
+            "cv_match_3": {
+              "estimate_s": 276.7,
+              "l1_measured_s": 343.2
+            },
+            "cv_skills_1": {
+              "estimate_s": 121.5,
+              "l1_measured_s": 150.6
+            },
+            "interview_prep_1": {
+              "estimate_s": 161.1,
+              "l1_measured_s": 205.8
+            },
+            "out_of_scope": {
+              "estimate_s": 17.5,
+              "l1_measured_s": 15.0
+            }
+          },
+          "weighted_estimate_s": 135.8,
+          "weighted_l1_measured_s": 168.6
+        }
+      }
+    }
+  }
+}
