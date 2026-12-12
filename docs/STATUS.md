@@ -87,6 +87,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q57 | Projekten kívüli tétel: a felhasználó Drive-tárhelyének rendezése (köztes renderfájlok törlése) | – |
 | Q58 | A 15-ös készségkorlát miatt: ha a válasz pontosan 15 elemet ad és maradt még feldolgozatlan sor, egy folytató hívás csak a maradék sorokra; az M1 méri egy 30 soros CV-n | F1 |
 | Q59 | A repóban a Windows-felhasználónév helyett `$HOME` áll az útvonalakban (CLAUDE.md, verify skill, négy spike README) | F1 |
+| Q60 | Squash-merge után a fázis- és kártyaágakat töröljük a GitHubról (az F1-nél a `docs/f1-design` ágat) | F1 |
 
 ### Nyitott
 
@@ -102,4 +103,4 @@ Nincs nyitott tétel.
 1. L2/L1 lefutott (2026-12-12; ideiglenes nyertes: qwen3:4b-instruct-2507); v3 (Q51) és alacsony profil (Q53) kész; hátra: rubrika (Q52), utána ADR-007 végleges (Q56). Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
 2. ADR-007 (LLM-választás) véglegesítése L1/L2 alapján.
 3. M1: a második címkézés (Q18) után kappa, egyeztetés, majd B, A, C módszer (Q19, Q21, Q50).
-4. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge.
+4. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).
