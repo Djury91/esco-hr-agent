@@ -1,8 +1,10 @@
 # ADR-006: RAG-algráf: Corrective RAG szerkezet, determinisztikus minősítéssel
 
-- **Állapot:** Elfogadva a szerkezetre; a küszöbértékek **Javasolt – mérésre vár** (R1)
-- **Dátum:** 2026-12-11
-- **Kapcsolódik:** DESIGN 6. fejezet, ADR-004, ADR-009
+- **Állapot:** Elfogadva, 2026-12-12: szerkezet, pontszám és küszöbök (R1; STATUS Q31, Q32, Q35,
+  Q36)
+- **Dátum:** 2026-12-11 (a küszöbök és a `rerank` csomópont elhagyása: 2026-12-12)
+- **Kapcsolódik:** DESIGN 4.3, 5.2, 6. fejezet, ADR-004, ADR-008, ADR-009; mérés:
+  [`spikes/reranker/`](../../spikes/reranker/README.md) (R1, 5. fejezet)
 
 ## Kontextus
 
@@ -11,34 +13,100 @@ foglalkozást (kérésenként egyszer), és CV-említésből készséget (CV-nk�
 klasszikus Corrective RAG LLM-mel minősíti a találatokat, és rossz eredménynél újrafogalmaz.
 CPU-n egy LLM-hívás 10–30 másodperc.
 
+A minősítés két kérdésre felel: (1) van-e egyáltalán megbízható ESCO-egyezés (ha nincs, őszinte
+„nem találtam”), és (2) elfogadható-e az első találat ember nélkül. Egy rosszul elfogadott
+foglalkozás csendben megváltoztatja a teljes választ; egy rosszul elfogadott készség a jelölt
+lefedettségét.
+
 ## Lehetőségek
+
+### Szerkezet
 
 | Lehetőség | Előny | Hátrány |
 |---|---|---|
 | Egyszerű retrieve → generate | gyors | nincs önjavítás; a gyenge találat hallucinációhoz vezet |
 | CRAG LLM-graderrel minden kísérletnél | a „tankönyvi” változat | +1 hívás kísérletenként; készségmódban CV-nként percek; kis modell ítélete ingadozó |
-| **CRAG küszöbös graderrel**: `formulate_query` → `hybrid_retrieve` → `rerank` → `grade` → (újra | vége), LLM csak az újrafogalmazásban | a „modell javasol, kód dönt” elvet követi; olcsó; kalibrálható | a küszöböket mérni kell |
+| **CRAG küszöbös graderrel**: `formulate_query` → `hybrid_retrieve` → `grade` → (újra \| vége), LLM csak az újrafogalmazásban | a „modell javasol, kód dönt” elvet követi; olcsó; kalibrálható | a küszöböket mérni kell |
+
+### Minősítő pontszám (R1)
+
+Hardverprofil: Intel i7-1165G7 (4 mag / 8 szál), 16 GB RAM, Windows 11, Docker nélkül,
+`onnxruntime` 1.32.0; e5-small fp32 a beillesztett fúzióval (ADR-004). Illesztés a fejlesztői
+félen, mérés a félretett félen (foglalkozás 180, készség 100 lekérdezés), majd fordítva
+(STATUS Q19). Alapvonal: „minden első találatot elfogadunk”, ennek pontossága a hit@1:
+foglalkozás 50,6% [42,8; 57,8], készség 49,0% [39,0; 59,0].
+
+| Pontszám | Tud-e „nincs egyezést” mondani? | Tud-e 90%-os pontosságú „biztos” sávot? |
+|---|---|---|
+| fúziós RRF-pontszám (normalizálva) | **nem**: a lekérdezések 0%-a kerül `insufficient`-be; rangalapú, a listák egyetértését méri, nem a relevanciát | foglalkozás: nincs megvalósítható pont; készség: 66,7% [41,7; 90,9] a félretett félen |
+| **a fúzionált első találat sűrű koszinusza** | **igen** (lent) | foglalkozás: nincs a fejlesztői félen; fordított félen 67,2% [55,4; 78,7]; készség: 81,8% [64,3; 95,7] 22%-os részaránynál, fordított félen nem megvalósítható |
+| cross-encoder logit | a legjobban szétválaszt | nem elérhető: nincs reranker (ADR-009) |
 
 ## Döntés
 
-- Négy csomópont, a fenti sorrendben; a `grade` determinisztikus: `confident` (első pontszám
-  ≥ `tau_high` és az első kettő különbsége ≥ `margin`), `ambiguous` (első ≥ `tau_low`),
-  `insufficient` (egyébként).
+- **Három csomópont:** `formulate_query` → `hybrid_retrieve` → `grade`. A korábbi `rerank`
+  csomópont megszűnt (ADR-009).
+- **A `grade` determinisztikus, sorrendben:**
+  1. **`exact`**, ha a normalizált lekérdezés (NFC, kisbetű, szóközök és szélső írásjelek
+     egységesítve) pontosan egy, az adott fajtájú (és `filter_uris` esetén a szűrt halmazba eső)
+     fogalom magyar vagy angol, elsődleges vagy alternatív címkéjével egyezik. Ez katalógus-
+     lekérdezés, nem pontszám. Ez az egyetlen automatikus elfogadás (STATUS Q31, Q32).
+  2. **`insufficient`**, ha a fúzionált első találat sűrű koszinusza `< tau_low`:
+     **foglalkozás 0,856, készség 0,851**. A válasz: „nem találtam megbízható ESCO-egyezést”,
+     gyenge találatok nélkül.
+  3. **`ambiguous`** egyébként: a fúzionált lista első 3–5 jelöltje megy tovább, emberi
+     megerősítésre.
+- **Pontszám alapú `confident` sáv nincs, egyik fajtánál sem.** A `tau_high` és a `margin`
+  megszűnt. Foglalkozásnál a felhasználó mindig megerősít a top 3–5 jelöltből, LLM-hívás nélkül
+  (STATUS Q31). Készségnél csak a pontos címkeegyezés automatikus, minden más emberi
+  megerősítésre vár; sávot csak az M1 vezethet be, és csak ha mindkét félen tart (STATUS Q32).
 - Újrapróbálás csak `insufficient` ítéletnél, `max_attempts` korláttal: foglalkozásnál 2
   (legfeljebb +1 LLM-hívás az újrafogalmazásra), készségnél 1 (nincs LLM).
 - Illesztési módban a készségkeresés a célfoglalkozás készségeire szűr (`filter_uris`).
-- Csak a `confident` normalizálás számít be a lefedettségbe.
+- A lefedettségbe csak az `exact` és az ember által megerősített normalizálás számít be.
 - Az LLM-grader ablációként marad (konfigurációs kapcsoló), az értékelés összeveti.
 
 ## Következmények
 
 - A boldog úton a RAG nulla LLM-hívás; ez a legnagyobb egyedi megtakarítás CPU-n.
-- A `grade` küszöbei adatból jönnek: az R1 egy fejlesztői halmazon illeszti őket (soha nem az
-  értékelő készleten), és értéküket a konfiguráció a reranker-beállítással együtt rögzíti.
+- **Zárt hibázás kódból:** a „nincs megbízható egyezés” döntést a koszinusz-küszöb hozza, nem a
+  modell; a nem pontos egyezést soha nem fogadja el kód ember nélkül. Ennek ára mérhető (lent):
+  a vágás alá kerülő lekérdezések egy részénél a helyes válasz a top-5-ben lett volna.
+- A foglalkozás-útvonalak többsége így emberi visszakérdezéssel jár (`interrupt`); a
+  megerősítés felületi menete és a jelöltszám alapértéke (3 vagy 5) nyitott pont (DESIGN 20).
+- Készségnél a pontos egyezésen túli normalizálás megerősítésig nem számít a lefedettségbe, így
+  a megerősítés előtti lefedettség alulbecsült; a megerősítés menete és a hiánylista
+  megjelenítése nyitott pont (DESIGN 20).
+- A küszöbök a konfigurációban vannak, forrásként az R1-gyel (`spikes/reranker/results.json` →
+  `thresholds.dense_cos.*.fit_on_dev.tau_low`, három tizedesre kerekítve); az F4 értékelő
+  készletén soha nem illesztjük újra őket. Az e5-small fp32 koszinuszához tartoznak: más modell
+  vagy a qint8 változat saját illesztést kíván (ADR-008).
+- A sűrű koszinusz akkor is kell, ha az első találat csak a BM25-listákból jött: ilyenkor a kód a
+  tárolt vektorából számolja (a fúzionált első találat a sűrű top-100-ban jellemzően benne van).
+- A pontos címkeegyezés aránya nem mérhető az R1 készletein (a lekérdezések szerkezetükből
+  adódóan nem címkék); az F4 és az M1 méri.
 - Az algráf külön lefordított gráf, saját tesztekkel; a fő gráf a `search_esco` függvényen át
   hívja.
 
 ## Mérés
 
-R1 (`spikes/README.md`): `tau_high`, `tau_low`, `margin` illesztése; az LLM-grader ablációja az
-F4 értékelésben.
+R1 (`spikes/reranker/README.md` 5. fejezet, `results.json` → `thresholds`). Előre rögzített cél:
+(1) a „biztos” sáv pontossága ≥ 90%, legalább 15 fejlesztői lekérdezéssel a sávban, különben nincs
+sáv; (2) a `tau_low` a legnagyobb érték, amely a hasznos (top-5-ben aranyat tartalmazó) fejlesztői
+lekérdezések legfeljebb 10%-át küldi `insufficient`-be.
+
+| Fajta | `tau_low` (fejlesztői fél) | Fordított fél `tau_low` | `insufficient` arány (félretett) | Ebből arany a top-5-ben | `ambiguous` arány | Ebből arany a top-5-ben |
+|---|---:|---:|---:|---:|---:|---:|
+| foglalkozás | 0,856 | 0,856 | 14,4% [9,4; 20,0] | 50,0% | 85,6% | 79,9% |
+| készség | 0,851 | 0,853 | 19,0% [12,0; 27,0] | 21,1% | 59,0% + 22,0% (az R1-ben még `confident` sáv, amely most `ambiguous`) | 79,7% (a 59,0%-os részen) |
+
+- A 90%-os cél **egyetlen pontszámnál sem vihető át** a félretett félre (a reranker kivételével,
+  amely nincs). 15–25 lekérdezéses sávban az intervallum ±15–25 pont, így 90%-os garancia ezzel az
+  adattal nem igazolható; ahol sáv volna, ott a mért pontosság ≈ 80%. Ezért a Q14 óvatos szabálya
+  szerint nincs pontszám alapú sáv.
+- A koszinusz-vágás készségnél jól szétválaszt: a 0,851 alatti lekérdezéseknél az arany 21%-ban
+  van a top-5-ben, felette 80%-ban. Foglalkozásnál gyengébb: 50% vs 80%.
+- A CV-kifejezéseken (a tényleges készség-használat) a vágás aránya nagyobb: a félretett
+  `q_skill_cv` 40%-a, a `q_skill_cv2` 24%-a `insufficient`. A szűrt keresést (`filter_uris`) az R1
+  nem szimulálta; az M1 CV-mondatokon újramér.
+- Az LLM-grader ablációja az F4 értékelésben.

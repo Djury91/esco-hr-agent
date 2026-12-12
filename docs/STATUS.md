@@ -67,7 +67,22 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Forrás |
+|---|---|---|
+| Q37 | A Qdrant pontos (`exact=True`) keresést használ, mert a küszöböket pontos koszinuszon illesztettük, a HNSW-visszahívást nem mértük | architect, ADR-004/006 |
+| Q38 | A `confident` ítélet neve `exact` lesz, hogy a név a garanciát mutassa | architect, ADR-006 |
+| Q39 | Ha a fúzionált első találat nincs a sűrű top-100-ban, a koszinuszát a tárolt vektorából számoljuk | architect, DESIGN §6 |
+| Q40 | A qint8 a prototípusban kikapcsolva; ha VNNI nélküli CPU-n kérik, az API nem indul el vele (nincs csendes visszaállás); saját `tau_low` nélkül nem kapcsolható be | architect, ADR-008; DESIGN §20/6 |
+| Q41 | A Qdrant-gyűjtemény neve tartalmazza a modellt, a revíziót, a pontosságot és a dokumentum-konfigurációt | architect, ADR-004 |
+| Q42 | A terheléses teszt kliense a pontosító kérdésre az első opciót választja; az eval-futtató az arany választással folytat | architect, DESIGN §15–16 |
+| Q43 | Foglalkozás-megerősítés: alapból 5 jelölt, ISCO-kóddal és a leírás első mondatával; a pontos egyezés „módosítom”-mal felülírható | DESIGN §20/1 |
+| Q44 | Készségeknél nincs `interrupt`: háromállapotú lista (megvan / megerősítésre vár / nem találtuk), kötegelt megerősítés a UI-ban, determinisztikus újraszámolás `essential_pending` mezővel; függőben lévő készség soha nem számít hiányzónak | DESIGN §20/2 |
+| Q45 | A `plan` ugyanabban az LLM-hívásban rövid `job_title`-t is kinyer, hogy a pontos címkeegyezés álláshirdetésen is működjön; az egyezést kód dönti el | DESIGN §20/3 |
+| Q46 | Qdrant nélkül (degradált mód): BM25-jelöltek `ambiguous`-ként, `degraded` jelzővel, emberi megerősítésre; a pontos egyezés működik | DESIGN §20/4 |
+| Q47 | A beágyazó modellfájlt az `ingest` tölti le a `./data` alá SHA-256-ellenőrzéssel (mint az `ollama-init`); az image kb. 0,5 GB-tal kisebb | DESIGN §20/5 |
+| Q48 | A §1 célja (foglalkozás hit@3 ≥ 80%) változatlan marad, nem lazítjuk; az F4 mellé írja az R1 alapvonalát (hit@5 75,6%) | DESIGN §20/7 |
+| Q49 | Eval-kategóriák: A = az arany a felkínált opciók között vagy helyes pontos egyezés; B = több elfogadható URI, mind felkínálva | DESIGN §20/8 |
+| Q50 | Az M1 CV-mondatokon, szűrt módban, mindkét félen újraillesztve jelenti a `tau_low`-t, mielőtt a `cv_match` és `skill_gap` F2-kártyái elkészülnek | architect: a terv leggyengébb pontja |
 
 ### A felhasználó teendője (nem döntés)
 
