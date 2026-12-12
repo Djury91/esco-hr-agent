@@ -2,15 +2,17 @@
 ADR-007 decision rule. Reads raw outputs from ``results/*.json`` and L2 results from
 ``spikes/llm-speed/results``; writes ``results/summary.json`` (no model run here).
 
-If ``out/ratings.json`` (exported from the blind rating sheet) and ``out/rating_key.json`` exist,
+If ``ratings/ratings.json`` (the blind rating sheet's scores) and ``ratings/rating_key.json`` exist,
 the rubric part of Q is filled in; otherwise Q is reported without the rubric (rescaled) and the
-rubric is marked pending.
+rubric is marked pending. Both were committed after the blind rating ended (STATUS Q63); the key
+must match the sha256 recorded in ``rating_items.json`` before the rating.
 
 Usage: uv run --no-project --with pydantic python spikes/llm-hu-quality/score.py
 """
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import re
@@ -24,6 +26,7 @@ SPIKE = Path(__file__).resolve().parent
 FIX = SPIKE / "fixtures"
 RESULTS = SPIKE / "results"
 OUT = SPIKE / "out"
+RATINGS = SPIKE / "ratings"
 SPEED = SPIKE.parent / "llm-speed"
 sys.path.insert(0, str(SPEED))
 
@@ -430,10 +433,15 @@ def latency(tokens: dict[str, Any], l2: dict[str, Any]) -> dict[str, Any] | None
 
 
 def rubric_scores() -> dict[str, float] | None:
-    key_p, rat_p = OUT / "rating_key.json", OUT / "ratings.json"
+    key_p, rat_p = RATINGS / "rating_key.json", RATINGS / "ratings.json"
     if not (key_p.exists() and rat_p.exists()):
         return None
-    key = json.loads(key_p.read_text(encoding="utf-8"))["letters"]  # letter -> model
+    key_doc = json.loads(key_p.read_text(encoding="utf-8"))
+    key_bytes = json.dumps(key_doc, ensure_ascii=False, sort_keys=True).encode()
+    expected = json.loads((SPIKE / "rating_items.json").read_text(encoding="utf-8"))["key_sha256"]
+    if hashlib.sha256(key_bytes).hexdigest() != expected:
+        sys.exit("ratings/rating_key.json does not match key_sha256 in rating_items.json")
+    key = key_doc["letters"]  # letter -> model
     ratings = json.loads(rat_p.read_text(encoding="utf-8"))  # {"D1": {"A": {"fluency": 2..}}}
     totals: dict[str, float] = {}
     max_points = sum(2 * len(v) for v in RUBRIC.values())

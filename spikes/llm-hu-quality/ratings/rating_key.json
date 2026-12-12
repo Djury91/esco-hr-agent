@@ -1,0 +1,8 @@
+{
+  "seed": 20261212,
+  "letters": {
+    "K": "gemma3:4b-it-q4_K_M",
+    "L": "qwen3:4b-instruct-2507-q4_K_M",
+    "M": "qwen3.5:4b-q4_K_M"
+  }
+}

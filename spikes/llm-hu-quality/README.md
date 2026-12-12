@@ -62,8 +62,8 @@ Protocol: [`../README.md`](../README.md), section L1. Decides ADR-007 together w
 - **Blind rubric** (`make_rating_sheet.py`): models become letters (shuffled, seed 20261212),
   outputs are shuffled per item. `rating_items.json` (committed) holds the items without model
   names and the sha256 of the key; `out/rating_key.json` and `out/rating_sheet.html` are
-  git-ignored. The rater must not open `results/*.json` before rating. Export the sheet's JSON to
-  `out/ratings.json` and rerun `score.py`.
+  git-ignored. The rater must not open `results/*.json` before rating. After the rating, the key
+  and the scores move to `ratings/` (committed; `score.py` checks the key against `key_sha256`).
 
 ## Commands
 
@@ -246,10 +246,19 @@ or a model swap (cold load 14–20 s), so with `OLLAMA_MAX_LOADED_MODELS=1` it d
 
 ## Rubric status
 
-`out/rating_sheet.html` (git-ignored) holds the D1/D2/D3 outputs of the three models under
-letters K/L/M, shuffled per item; `rating_items.json` is the committed, key-free copy with the
-sha256 of the key. Rate it blind; the ratings go to `out/ratings.json` as `{item: {letter: {criterion: 0..2}}}` (`score.py` stops with an error on a missing or out-of-range score); rerun `score.py`: the full Q and
-the final decision appear in `results/summary.json`.
+Rated blind by the user on 2026-12-13 (D1/D2/D3, letters K/L/M), then unblinded: `ratings/`
+holds the key and the scores (`{item: {letter: {criterion: 0..2}}}`; `score.py` stops on a
+missing or out-of-range score and on a key that does not match `key_sha256`).
+
+| Model | Rubric (of 12) | Q with rubric (v3) |
+|---|---|---|
+| gemma3:4b-it-q4_K_M | 9 | 79.5 |
+| qwen3:4b-instruct-2507-q4_K_M | 7 | 78.9 |
+| qwen3.5:4b-q4_K_M | 8 | – (failed the citation gate) |
+
+Decision by the pre-registered rule: gemma3:4b (STATUS Q61). The margin is 0.6 Q points and one
+rubric point would reverse it: a single rater on three items. The rater marked every sentence-final
+grouped citation (`[2][3][4]`) down, which became a prompt rule (STATUS Q62).
 
 ## Limits
 
