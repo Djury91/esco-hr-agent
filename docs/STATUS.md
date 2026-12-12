@@ -64,27 +64,32 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q34 | Foglalkozáshoz a beillesztett súlyozott fúzió (nem a tiszta szemantikus keresés) | F1 |
 | Q35 | A bge-reranker minőségi futása kimarad; reranker egyik fajtánál sincs, a futtatókörnyezetbe nem kerül | F1 |
 | Q36 | Az architect beírja az E1/R1 eredményeit az ADR-004, 006, 008, 009-be és a DESIGN 6. fejezetébe | F1 |
+| Q37 | A Qdrant pontos (`exact=True`) keresést használ, mert a küszöböket pontos koszinuszon illesztettük, a HNSW-visszahívást nem mértük | F1 |
+| Q38 | A `confident` ítélet neve `exact` lesz, hogy a név a garanciát mutassa | F1 |
+| Q39 | Ha a fúzionált első találat nincs a sűrű top-100-ban, a koszinuszát a tárolt vektorából számoljuk | F1 |
+| Q40 | A qint8 a prototípusban kikapcsolva; ha VNNI nélküli CPU-n kérik, az API nem indul el vele (nincs csendes visszaállás); saját `tau_low` nélkül nem kapcsolható be | F1 |
+| Q41 | A Qdrant-gyűjtemény neve tartalmazza a modellt, a revíziót, a pontosságot és a dokumentum-konfigurációt | F1 |
+| Q42 | A terheléses teszt kliense a pontosító kérdésre az első opciót választja; az eval-futtató az arany választással folytat | F1 |
+| Q43 | Foglalkozás-megerősítés: alapból 5 jelölt, ISCO-kóddal és a leírás első mondatával; a pontos egyezés „módosítom”-mal felülírható | F1 |
+| Q44 | Készségeknél nincs `interrupt`: háromállapotú lista (megvan / megerősítésre vár / nem találtuk), kötegelt megerősítés a UI-ban, determinisztikus újraszámolás `essential_pending` mezővel; függőben lévő készség soha nem számít hiányzónak | F1 |
+| Q45 | A `plan` ugyanabban az LLM-hívásban rövid `job_title`-t is kinyer, hogy a pontos címkeegyezés álláshirdetésen is működjön; az egyezést kód dönti el | F1 |
+| Q46 | Qdrant nélkül (degradált mód): BM25-jelöltek `ambiguous`-ként, `degraded` jelzővel, emberi megerősítésre; a pontos egyezés működik | F1 |
+| Q47 | A beágyazó modellfájlt az `ingest` tölti le a `./data` alá SHA-256-ellenőrzéssel (mint az `ollama-init`); az image kb. 0,5 GB-tal kisebb | F1 |
+| Q48 | A §1 célja (foglalkozás hit@3 ≥ 80%) változatlan marad, nem lazítjuk; az F4 mellé írja az R1 alapvonalát (hit@5 75,6%) | F1 |
+| Q49 | Eval-kategóriák: A = az arany a felkínált opciók között vagy helyes pontos egyezés; B = több elfogadható URI, mind felkínálva | F1 |
+| Q50 | Az M1 CV-mondatokon, szűrt módban, mindkét félen újraillesztve jelenti a `tau_low`-t, mielőtt a `cv_match` és `skill_gap` F2-kártyái elkészülnek | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Forrás |
-|---|---|---|
-| Q37 | A Qdrant pontos (`exact=True`) keresést használ, mert a küszöböket pontos koszinuszon illesztettük, a HNSW-visszahívást nem mértük | architect, ADR-004/006 |
-| Q38 | A `confident` ítélet neve `exact` lesz, hogy a név a garanciát mutassa | architect, ADR-006 |
-| Q39 | Ha a fúzionált első találat nincs a sűrű top-100-ban, a koszinuszát a tárolt vektorából számoljuk | architect, DESIGN §6 |
-| Q40 | A qint8 a prototípusban kikapcsolva; ha VNNI nélküli CPU-n kérik, az API nem indul el vele (nincs csendes visszaállás); saját `tau_low` nélkül nem kapcsolható be | architect, ADR-008; DESIGN §20/6 |
-| Q41 | A Qdrant-gyűjtemény neve tartalmazza a modellt, a revíziót, a pontosságot és a dokumentum-konfigurációt | architect, ADR-004 |
-| Q42 | A terheléses teszt kliense a pontosító kérdésre az első opciót választja; az eval-futtató az arany választással folytat | architect, DESIGN §15–16 |
-| Q43 | Foglalkozás-megerősítés: alapból 5 jelölt, ISCO-kóddal és a leírás első mondatával; a pontos egyezés „módosítom”-mal felülírható | DESIGN §20/1 |
-| Q44 | Készségeknél nincs `interrupt`: háromállapotú lista (megvan / megerősítésre vár / nem találtuk), kötegelt megerősítés a UI-ban, determinisztikus újraszámolás `essential_pending` mezővel; függőben lévő készség soha nem számít hiányzónak | DESIGN §20/2 |
-| Q45 | A `plan` ugyanabban az LLM-hívásban rövid `job_title`-t is kinyer, hogy a pontos címkeegyezés álláshirdetésen is működjön; az egyezést kód dönti el | DESIGN §20/3 |
-| Q46 | Qdrant nélkül (degradált mód): BM25-jelöltek `ambiguous`-ként, `degraded` jelzővel, emberi megerősítésre; a pontos egyezés működik | DESIGN §20/4 |
-| Q47 | A beágyazó modellfájlt az `ingest` tölti le a `./data` alá SHA-256-ellenőrzéssel (mint az `ollama-init`); az image kb. 0,5 GB-tal kisebb | DESIGN §20/5 |
-| Q48 | A §1 célja (foglalkozás hit@3 ≥ 80%) változatlan marad, nem lazítjuk; az F4 mellé írja az R1 alapvonalát (hit@5 75,6%) | DESIGN §20/7 |
-| Q49 | Eval-kategóriák: A = az arany a felkínált opciók között vagy helyes pontos egyezés; B = több elfogadható URI, mind felkínálva | DESIGN §20/8 |
-| Q50 | Az M1 CV-mondatokon, szűrt módban, mindkét félen újraillesztve jelenti a `tau_low`-t, mielőtt a `cv_match` és `skill_gap` F2-kártyái elkészülnek | architect: a terv leggyengébb pontja |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
 - M1 második címkézés kitöltése (Q18): Google Docs „M1 – független második címkézés (vak)”, `DGY_CV/AgenticRAG-HR`.
-- Docker Desktop indítása, a lemezkép áthelyezése az E:-re (Settings → Resources → Advanced → Disk image location).
+
+### Következő lépések (átadás új sessionnek)
+
+1. L2 (sebesség), majd L1 (magyar minőség) modellenként: pull → mérés → törlés; Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
+2. ADR-007 (LLM-választás) véglegesítése L1/L2 alapján.
+3. M1: a második címkézés (Q18) után kappa, egyeztetés, majd B, A, C módszer (Q19, Q21, Q50).
+4. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge.
