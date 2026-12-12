@@ -274,3 +274,21 @@ them. Concretely, this can bias A vs B in these directions:
 Mitigation (proposed in the handoff): an independent second labelling of the 44 noted borderline
 decisions and of one full CV per occupation by the user, with agreement (Cohen's kappa) reported
 next to the M1 result; a label changes only by that review, never after seeing a method's output.
+
+**Second labelling result (2026-12-13, STATUS Q18, Q64–Q67).** The user labelled the 141 items
+blind (`second_labelling/answers.json`; `agreement.py` → `second_labelling/agreement.json`).
+Cohen's kappa before reconciliation, 95 % bootstrap CI over items:
+
+| Set | n | Raw agreement | kappa [95 % CI] |
+|---|---|---|---|
+| Full CVs (the representative number) | 97 | 73.2 % | 0.47 [0.28, 0.63] |
+| Borderline (selected because doubtful) | 44 | 38.6 % | −0.07 [−0.30, 0.15] |
+| All | 141 | 62.4 % | 0.27 [0.12, 0.42] |
+
+Two systematic differences, not random noise: the second labeller said yes 40 times where the
+first said no (a looser "can be inferred from it" threshold than the rule's "concrete evidence"),
+and said no to category-rule items in the web domain (WordPress → WebCMS, SCSS → Sass, WCAG → W3C).
+Reconciliation, decided by the user: 15 labels changed (14 to covered, 1 to not covered), 38 keep
+the first label (`second_labelling/reconciliation.json`). The first labeller was the architect
+agent, so its proposals were argued item by item from the CV sentence and the written rules.
+19 of the decisions are judgment calls; M1 reports a sensitivity run with them flipped (Q68).

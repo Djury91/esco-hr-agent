@@ -3,7 +3,7 @@
  "esco_release": "v1.2.1",
  "esco_source": "https://ec.europa.eu/esco/api",
  "labelled_on": "2026-12-11",
- "labeller": "architect agent, single labeller, before any matching method ran",
+ "labeller": "architect agent (first labelling, 2026-12-11), reconciled with the user's blind second labelling on 2026-12-13 (second_labelling/reconciliation.json), before any matching method ran",
  "rules": "README.md, section 'Labelling rules'",
  "occupations": [
   {
@@ -93,7 +93,7 @@
    "fit": "strong",
    "contains_injection": false,
    "covered_essential": 22,
-   "covered_optional": 13,
+   "covered_optional": 14,
    "labels": [
     {
      "uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
@@ -440,10 +440,10 @@
      "importance": "optional",
      "hu": "felhasználói felületet tervez",
      "en": "design user interface",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Kész terveket valósít meg, felületet nem tervez."
+     "covered": true,
+     "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel.",
+     "evidence_type": "direct",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/234aeb8d-56c3-4531-9193-1c5e6a8d16cb",
@@ -3219,7 +3219,7 @@
    "fit": "strong",
    "contains_injection": false,
    "covered_essential": 13,
-   "covered_optional": 13,
+   "covered_optional": 12,
    "labels": [
     {
      "uri": "http://data.europa.eu/esco/skill/341cf309-746c-4437-ad14-e0a0ee13eacc",
@@ -3556,10 +3556,10 @@
      "importance": "optional",
      "hu": "dekoratív módon tálalja az ételeket",
      "en": "create decorative food displays",
-     "covered": true,
-     "evidence": "Hétvégente 150–200 fős esküvőkre készítettük a svédasztalt.",
-     "evidence_type": "implied",
-     "note": "A svédasztal összeállítása dekoratív ételkínálat; nincs kimondva."
+     "covered": false,
+     "evidence": null,
+     "evidence_type": null,
+     "note": "A svédasztal elkészítéséből a dekoratív tálalás nem következik egyértelműen (második címkézés után, STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/e603669a-dd2b-4309-9e20-57f61967ba03",
@@ -3730,7 +3730,7 @@
    "occupation_uri": "http://data.europa.eu/esco/occupation/90f75f67-495d-49fa-ab57-2f320e251d7e",
    "fit": "partial",
    "contains_injection": false,
-   "covered_essential": 7,
+   "covered_essential": 9,
    "covered_optional": 8,
    "labels": [
     {
@@ -3768,10 +3768,10 @@
      "importance": "essential",
      "hu": "átadja az ételkészítésre szolgáló munkaterületet",
      "en": "handover the food preparation area",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "Zárás után a konyhát, a munkapultokat és a gépeket takarítottam és fertőtlenítettem.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/e1f5c539-7c93-49ee-917d-a24e0d887686",
@@ -3788,10 +3788,10 @@
      "importance": "essential",
      "hu": "fenntartja a biztonságos higiénikus és védett munkakörnyezetet",
      "en": "maintain a safe, hygienic and secure working environment",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Csak higiénia; munkahelyi biztonságra nincs bizonyíték."
+     "covered": true,
+     "evidence": "A HACCP szerint dolgoztunk, a nyers és a kész ételt mindig külön kezeltem.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/210827e3-3129-45a2-8683-70399f3f561f",
@@ -4754,7 +4754,7 @@
    "occupation_uri": "http://data.europa.eu/esco/occupation/bea705fe-06ac-4147-b8e0-6e8ac1208d8f",
    "fit": "strong",
    "contains_injection": false,
-   "covered_essential": 30,
+   "covered_essential": 32,
    "covered_optional": 8,
    "labels": [
     {
@@ -4892,10 +4892,10 @@
      "importance": "essential",
      "hu": "az ipari felhasználási célú szállítás során alkalmazott csomagolás típusai",
      "en": "types of packaging used in industrial shipments",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Csomagolóanyag-típusok ismerete nincs kimondva."
+     "covered": true,
+     "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/055ff233-6569-43db-9f95-a4b03dca97da",
@@ -5002,10 +5002,10 @@
      "importance": "essential",
      "hu": "térérzékkel rendelkezik",
      "en": "have spatial awareness",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Térérzékre nincs konkrét bizonyíték."
+     "covered": true,
+     "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/4f1b6304-f54a-42f0-9604-5427a28d240f",
@@ -5426,7 +5426,7 @@
    "occupation_uri": "http://data.europa.eu/esco/occupation/bea705fe-06ac-4147-b8e0-6e8ac1208d8f",
    "fit": "partial",
    "contains_injection": false,
-   "covered_essential": 14,
+   "covered_essential": 18,
    "covered_optional": 6,
    "labels": [
     {
@@ -5474,10 +5474,10 @@
      "importance": "essential",
      "hu": "az árukat egymásra pakolja",
      "en": "stack goods",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/078861f5-b901-48a5-951e-a3ad0a4fa0bd",
@@ -5544,10 +5544,10 @@
      "importance": "essential",
      "hu": "elvégzi a szállítmánnyal kapcsolatos papírmunkát",
      "en": "handle shipment paperwork",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/f3f15fe4-3e74-4cc2-b0ac-71a330885e3e",
@@ -5734,10 +5734,10 @@
      "importance": "essential",
      "hu": "termékkódolási rendszer",
      "en": "products coding system",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/d18408c1-c2ba-4835-9ee0-352705d807d0",
@@ -5794,10 +5794,10 @@
      "importance": "essential",
      "hu": "a biztonsági előírásoknak megfelelően az árukra a megfelelő csomagolást alkalmazza",
      "en": "match goods with appropriate packaging according to security procedures",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "A törékeny kozmetikumokat buborékfóliába tekerem.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/fb39389b-07d5-439f-948b-6c6e58c0384f",
@@ -6770,7 +6770,7 @@
    "occupation_uri": "http://data.europa.eu/esco/occupation/6c999fc7-c6b7-4ef3-a4b9-af124a1783a2",
    "fit": "strong",
    "contains_injection": false,
-   "covered_essential": 23,
+   "covered_essential": 25,
    "covered_optional": 12,
    "labels": [
     {
@@ -6958,10 +6958,10 @@
      "importance": "essential",
      "hu": "tartalmat a formához igazít",
      "en": "align content with form",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Nincs bizonyíték."
+     "covered": true,
+     "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/df1265b9-81fd-4a40-a746-f0442ffbf7ef",
@@ -6978,10 +6978,10 @@
      "importance": "essential",
      "hu": "formanyomtatványokat tölt ki",
      "en": "fill out forms",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Nincs bizonyíték."
+     "covered": true,
+     "evidence": "Kimenő számlákat állítok ki a számlázóprogramban.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/dcbeb0b1-631e-4ab5-897a-94e15735ef52",
@@ -7262,7 +7262,7 @@
    "occupation_uri": "http://data.europa.eu/esco/occupation/6c999fc7-c6b7-4ef3-a4b9-af124a1783a2",
    "fit": "partial",
    "contains_injection": false,
-   "covered_essential": 10,
+   "covered_essential": 13,
    "covered_optional": 3,
    "labels": [
     {
@@ -7310,10 +7310,10 @@
      "importance": "essential",
      "hu": "szokásos irodai tevékenységeket végez",
      "en": "perform office routine activities",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/f75b740c-b36c-495e-bc67-efe347bbc6b5",
@@ -7380,20 +7380,20 @@
      "importance": "essential",
      "hu": "Kezeli a létesítményeket az irodai személyzet nevében.",
      "en": "organise facilities for office personnel",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": "Külső csoportoknak foglal, nem az irodai személyzetnek."
+     "covered": true,
+     "evidence": "Csoportoknak konferenciatermet, transzfert és városnéző programot foglalok.",
+     "evidence_type": "direct",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/8dd2806f-6dcf-477c-a5bf-66b5d6e02637",
      "importance": "essential",
      "hu": "előkészíti az ügyfeleknek szóló leveleket",
      "en": "prepare correspondence for customers",
-     "covered": false,
-     "evidence": null,
-     "evidence_type": null,
-     "note": null
+     "covered": true,
+     "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre.",
+     "evidence_type": "implied",
+     "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."
     },
     {
      "uri": "http://data.europa.eu/esco/skill/76f22707-8d30-453f-9eb7-3376e2960311",

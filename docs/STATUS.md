@@ -88,11 +88,6 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q58 | A 15-ös készségkorlát miatt: ha a válasz pontosan 15 elemet ad és maradt még feldolgozatlan sor, egy folytató hívás csak a maradék sorokra; az M1 méri egy 30 soros CV-n | F1 |
 | Q59 | A repóban a Windows-felhasználónév helyett `$HOME` áll az útvonalakban (CLAUDE.md, verify skill, négy spike README) | F1 |
 | Q60 | Squash-merge után a fázis- és kártyaágakat töröljük a GitHubról (az F1-nél a `docs/f1-design` ágat) | F1 |
-
-### Nyitott
-
-| ID | Javaslat | Fázis |
-|---|---|---|
 | Q61 | LLM: `gemma3:4b-it-q4_K_M` az előre rögzített szabály szerint (rubrikával Q 79,5 vs. qwen3-instruct 78,9; v3 A-F1 0,822 vs. 0,911; súlyozott késleltetés 147 vs. 125 s). Az ADR-007 rögzíti, hogy a különbség 0,6 pont, és egyetlen rubrikapont megfordítja; a qwen3-instruct a dokumentált alternatíva, az F4 eval egyszer vele is lefut (ablációként) | F1 |
 | Q62 | Hivatkozás: a prompt minden állítás után azonnal kéri a saját [n]-t (nem a mondat végén csoportosítva); a kód ellenőrzi, hogy minden tényállító mondatban van-e legalább egy [n], és mindegyik [n] létezik-e a tények között; ha nem, a mondatot elveti | F1 |
 | Q63 | A qwen3.5:4b és a qwen3.5:2b törlése a modellkötetből; a gemma3 és a qwen3-instruct marad. A vak értékelés véget ért, így a `rating_key.json` és a `ratings.json` a repóba kerül (`spikes/llm-hu-quality/ratings/`), a `score.py` onnan olvas | F1 |
@@ -103,13 +98,17 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q68 | M1-érzékenység: a 19 mérlegelési tételt (Q65, Q67) a másik címkéző válaszára fordítva is lefut a pontozás; ha a módszerek sorrendje megfordul, „nem eldöntött”, és az óvatos szabály (Q14) dönt | F1 |
 | Q69 | Termékszöveg: a CV-ben nem talált készség „nem találtam rá bizonyítékot a CV-ben”, nem „hiányzik”; mind interjúkérdést kap (DESIGN §2, UC3/UC4 szövege) | F1 |
 
+### Nyitott
+
+Nincs nyitott tétel.
+
 ### A felhasználó teendője (nem döntés)
 
 Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkészült).
 
 ### Következő lépések (átadás új sessionnek)
 
-1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 nyitott). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
-2. ADR-007 (LLM-választás) véglegesítése L1/L2 alapján.
-3. M1: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Hátra: egyeztetés (Q64–Q67) külön commitban, majd B, A, C módszer (Q19, Q21, Q50, Q68).
+1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
+2. Architect: ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) és Q69 ("nem találtam rá bizonyítékot a CV-ben").
+3. M1: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). Hátra: B, A, C módszer (Q19, Q21, Q50, Q58, Q68).
 4. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).

@@ -7,11 +7,12 @@ looks up the first label of each item in ``gold.json`` and reports:
 - raw agreement and Cohen's kappa, overall and per set (``borderline``, ``full_cv``), with a
   95 % percentile bootstrap CI over items (seed fixed);
 - the same with the items the second labeller marked unsure ('?') left out (sensitivity only);
-- every disagreement, with the first labeller's evidence and note, for reconciliation.
+- every disagreement, with the current gold label (``final``) and its evidence and note.
 
 No label is changed here: reconciliation is a separate, reviewed edit of ``labels_src.json``
-made before any matching method runs (STATUS Q18). Output: Markdown on stdout and
-``second_labelling/agreement.json``.
+made before any matching method runs (STATUS Q18); after it, the changed labels are read back
+to their first-labelling value from ``second_labelling/reconciliation.json``. Output: Markdown
+on stdout and ``second_labelling/agreement.json``.
 
     python spikes/reverse-matching/agreement.py
 """
@@ -28,6 +29,7 @@ import gold_lib as g
 HERE = g.HERE / "second_labelling"
 ITEMS = HERE / "items.json"
 ANSWERS = HERE / "answers.json"
+RECONCILIATION = HERE / "reconciliation.json"
 OUT = HERE / "agreement.json"
 BOOT_SEED = 20261213
 BOOT_REPS = 10_000
@@ -85,6 +87,12 @@ def fmt(s: dict[str, Any]) -> str:
 def main() -> int:
     gold = g.load_json(g.GOLD)
     labels = {(cv["id"], lab["uri"]): lab for cv in gold["cvs"] for lab in cv["labels"]}
+    # gold.json holds the reconciled labels; agreement is between the two labellings as they
+    # were, so every reconciled label is turned back to its first-labelling value.
+    first_before: dict[tuple[str, str], bool] = {}
+    if RECONCILIATION.exists():
+        for ch in g.load_json(RECONCILIATION)["changes"]:
+            first_before[(ch["cv"], ch["uri"])] = ch["from"]
     items = g.load_json(ITEMS)["items"]
     answers = g.load_json(ANSWERS)["answers"]
     if {it["id"] for it in items} != set(answers):
@@ -99,8 +107,9 @@ def main() -> int:
         rows.append(
             {
                 **it,
-                "first": lab["covered"],
+                "first": first_before.get((it["cv"], it["uri"]), lab["covered"]),
                 "second": a["answer"],
+                "final": lab["covered"],
                 "unsure": a["unsure"],
                 "comment": a["comment"],
                 "hu": lab["hu"],
@@ -135,6 +144,7 @@ def main() -> int:
                 "importance",
                 "first",
                 "second",
+                "final",
                 "unsure",
                 "comment",
                 "evidence",

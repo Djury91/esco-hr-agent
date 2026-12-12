@@ -1,0 +1,195 @@
+{
+  "about": "Reconciliation of the first labelling with the blind second labelling (STATUS Q18). Decided by the user on 2026-12-13 (STATUS Q64-Q67): 15 labels changed; the other 38 disagreements keep the first label (Q66, Q67). Applied to labels_src.json before any M1 method ran. Q65 and Q67 items are judgment calls; M1 reports a sensitivity run with them flipped (Q68).",
+  "decided_on": "2026-12-13",
+  "judgment_calls": {
+    "Q65": [
+      "R040",
+      "R053",
+      "R055",
+      "R087",
+      "R099"
+    ],
+    "Q67": [
+      "R021",
+      "R025",
+      "R027",
+      "R048",
+      "R065",
+      "R070",
+      "R073",
+      "R076",
+      "R090",
+      "R100",
+      "R102",
+      "R109",
+      "R117",
+      "R126"
+    ]
+  },
+  "changes": [
+    {
+      "id": "R001",
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/c87c5366-c9a9-4205-8333-4938a9c384ad",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "A HACCP szerint dolgoztunk, a nyers és a kész ételt mindig külön kezeltem.",
+      "evidence_type": "implied",
+      "previous_note": "Csak higiénia; munkahelyi biztonságra nincs bizonyíték."
+    },
+    {
+      "id": "R008",
+      "cv": "cook-partial",
+      "uri": "http://data.europa.eu/esco/skill/9ccd8da7-733b-4aff-a49f-94c390aeb618",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "Zárás után a konyhát, a munkapultokat és a gépeket takarítottam és fertőtlenítettem.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R026",
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/c58050e1-0774-4097-93d2-07dd7ba6a27a",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "Csoportoknak konferenciatermet, transzfert és városnéző programot foglalok.",
+      "evidence_type": "direct",
+      "previous_note": "Külső csoportoknak foglal, nem az irodai személyzetnek."
+    },
+    {
+      "id": "R033",
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/7c3865d1-e5a9-4043-a7a4-2e9e30468c0b",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R066",
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/3d086228-d7fc-4c23-972a-22b7d44a6173",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R071",
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/5b2acf48-7746-42d9-861f-5445e7ea6f48",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R093",
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/2e69f3a4-e0be-4990-aff7-facc1b6c6860",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "A törékeny kozmetikumokat buborékfóliába tekerem.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R098",
+      "cv": "warehouse-worker-strong",
+      "uri": "http://data.europa.eu/esco/skill/af2e97dc-fa66-421e-a793-ba4e4afa2dad",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom.",
+      "evidence_type": "implied",
+      "previous_note": "Csomagolóanyag-típusok ismerete nincs kimondva."
+    },
+    {
+      "id": "R135",
+      "cv": "web-developer-strong",
+      "uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+      "from": false,
+      "to": true,
+      "status_q": "Q64",
+      "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel.",
+      "evidence_type": "direct",
+      "previous_note": "Kész terveket valósít meg, felületet nem tervez."
+    },
+    {
+      "id": "R040",
+      "cv": "office-clerk-partial",
+      "uri": "http://data.europa.eu/esco/skill/8dd2806f-6dcf-477c-a5bf-66b5d6e02637",
+      "from": false,
+      "to": true,
+      "status_q": "Q65",
+      "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R053",
+      "cv": "office-clerk-strong",
+      "uri": "http://data.europa.eu/esco/skill/4806e6cf-24b0-4828-b9c4-866d9b8a2ca6",
+      "from": false,
+      "to": true,
+      "status_q": "Q65",
+      "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok.",
+      "evidence_type": "implied",
+      "previous_note": "Nincs bizonyíték."
+    },
+    {
+      "id": "R055",
+      "cv": "office-clerk-strong",
+      "uri": "http://data.europa.eu/esco/skill/8d49f760-3765-4612-8d40-a2bdd50738fe",
+      "from": false,
+      "to": true,
+      "status_q": "Q65",
+      "evidence": "Kimenő számlákat állítok ki a számlázóprogramban.",
+      "evidence_type": "implied",
+      "previous_note": "Nincs bizonyíték."
+    },
+    {
+      "id": "R087",
+      "cv": "warehouse-worker-partial",
+      "uri": "http://data.europa.eu/esco/skill/af582ee4-bbc8-436c-96f2-df0cb2049f5d",
+      "from": false,
+      "to": true,
+      "status_q": "Q65",
+      "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.",
+      "evidence_type": "implied",
+      "previous_note": null
+    },
+    {
+      "id": "R099",
+      "cv": "warehouse-worker-strong",
+      "uri": "http://data.europa.eu/esco/skill/4e7b2c61-aa42-404c-995f-32281b818923",
+      "from": false,
+      "to": true,
+      "status_q": "Q65",
+      "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen.",
+      "evidence_type": "implied",
+      "previous_note": "Térérzékre nincs konkrét bizonyíték."
+    },
+    {
+      "id": "R022",
+      "cv": "cook-strong",
+      "uri": "http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43",
+      "from": true,
+      "to": false,
+      "status_q": "Q64",
+      "previous_evidence": "Hétvégente 150–200 fős esküvőkre készítettük a svédasztalt.",
+      "note": "A svédasztal elkészítéséből a dekoratív tálalás nem következik egyértelműen (második címkézés után, STATUS Q64)."
+    }
+  ]
+}

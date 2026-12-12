@@ -116,7 +116,11 @@ def build() -> dict[str, Any]:
         "esco_release": targets["release"],
         "esco_source": targets["source"],
         "labelled_on": "2026-12-11",
-        "labeller": "architect agent, single labeller, before any matching method ran",
+        "labeller": (
+            "architect agent (first labelling, 2026-12-11), reconciled with the user's blind "
+            "second labelling on 2026-12-13 (second_labelling/reconciliation.json), before any "
+            "matching method ran"
+        ),
         "rules": "README.md, section 'Labelling rules'",
         "occupations": occ_out,
         "split": g.choose_split(occupations),

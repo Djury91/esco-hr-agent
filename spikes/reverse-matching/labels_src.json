@@ -43,11 +43,11 @@
     {"id": "902fb91c", "type": "direct", "evidence": "Az űrlapokat SQL injection és XSS ellen védem, a jelszavakat csak hashelve tárolom."},
     {"id": "75f839c2", "type": "direct", "evidence": "MySQL-adatbázisokhoz írok összetettebb lekérdezéseket, és figyelek az indexekre."},
     {"id": "4350c38d", "type": "direct", "evidence": "Egyedi weboldalakat és webshopokat fejlesztek PHP-ban (Laravel) és JavaScriptben, a felületek interaktív részeit Vue.js-ben írom."},
-    {"id": "438ff259", "type": "implied", "evidence": "A hibákat Xdebuggal és a böngésző fejlesztői eszközeivel keresem meg, a javításokhoz automatizált tesztet is írok."}
+    {"id": "438ff259", "type": "implied", "evidence": "A hibákat Xdebuggal és a böngésző fejlesztői eszközeivel keresem meg, a javításokhoz automatizált tesztet is írok."},
+    {"id": "fd33c66c", "type": "direct", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."}
    ],
    "not_covered_notes": {
     "2d6d4784": "Kész terveket valósít meg, vizuális tervet nem készít.",
-    "fd33c66c": "Kész terveket valósít meg, felületet nem tervez.",
     "867137fb": "Tagadás: éles projektben nem használta.",
     "ccd0a1d9": "Hobbi.",
     "f47a1998": "GitLab CI-t használ, nem Jenkinst."
@@ -127,8 +127,7 @@
     {"id": "f7f56b20", "type": "direct", "evidence": "Reggelente én veszem át az árut a beszállítóktól: a szállítólevelet tételesen összevetem a rendeléssel, a hibás vagy hiányos tételt azonnal reklamálom."},
     {"id": "73a9561d", "type": "direct", "evidence": "A konyhai hulladékot és a használt sütőolajat szelektíven gyűjtjük és adjuk át az elszállítónak."},
     {"id": "5c6ca864", "type": "direct", "evidence": "A szezonális heti ajánlatot a séffel közösen állítom össze."},
-    {"id": "e54ff029", "type": "direct", "evidence": "Az új szakácstanulókat én tanítom be a késhasználatra és a konyhai rendre."},
-    {"id": "efd806d5", "type": "implied", "evidence": "Hétvégente 150–200 fős esküvőkre készítettük a svédasztalt.", "note": "A svédasztal összeállítása dekoratív ételkínálat; nincs kimondva."}
+    {"id": "e54ff029", "type": "direct", "evidence": "Az új szakácstanulókat én tanítom be a késhasználatra és a konyhai rendre."}
    ],
    "not_covered_notes": {
     "e1f5c539": "Költségkontrollra nincs bizonyíték.",
@@ -138,7 +137,8 @@
     "a78b60d6": "Tagadás.",
     "50db2b5e": "Hobbi.",
     "6b69101a": "Kívánság.",
-    "f5584cdb": "Kívánság."
+    "f5584cdb": "Kívánság.",
+    "efd806d5": "A svédasztal elkészítéséből a dekoratív tálalás nem következik egyértelműen (második címkézés után, STATUS Q64)."
    }
   },
   "cook-partial": {
@@ -157,10 +157,11 @@
     {"id": "499ca9ec", "type": "direct", "evidence": "A salátabárhoz házi önteteket keverek, a joghurtos-fokhagymás a legnépszerűbb."},
     {"id": "efd806d5", "type": "implied", "evidence": "Egy 120 fős céges rendezvényre a teljes hidegtálat én készítettem el és rendeztem el a tálakon."},
     {"id": "73b97efd", "type": "direct", "evidence": "Zöldséget tisztítottam, hámoztam és vágtam késsel és szeletelőgéppel, előkészítettem az alapanyagokat a szakácsoknak."},
-    {"id": "614478b3", "type": "direct", "evidence": "Napi két levest és egy főételt főzök, emellett rántok, grillezek és sütőben sütök.", "note": "A készség hu címkéje a leveseket is tartalmazza."}
+    {"id": "614478b3", "type": "direct", "evidence": "Napi két levest és egy főételt főzök, emellett rántok, grillezek és sütőben sütök.", "note": "A készség hu címkéje a leveseket is tartalmazza."},
+    {"id": "c87c5366", "type": "implied", "evidence": "A HACCP szerint dolgoztunk, a nyers és a kész ételt mindig külön kezeltem.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "9ccd8da7", "type": "implied", "evidence": "Zárás után a konyhát, a munkapultokat és a gépeket takarítottam és fertőtlenítettem.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."}
    ],
    "not_covered_notes": {
-    "c87c5366": "Csak higiénia; munkahelyi biztonságra nincs bizonyíték.",
     "555d83ff": "A főzeléket csak melegíti, nem derül ki, hogy ő készíti.",
     "4cca4ccf": "Tagadás.",
     "213873ff": "Tagadás.",
@@ -223,13 +224,13 @@
     {"id": "77176c98", "type": "direct", "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom."},
     {"id": "fd79b3c4", "type": "direct", "evidence": "A kiszedési listákat kézi vonalkódolvasóval teljesítem, átlagosan napi 350 sorral, 99,8%-os pontossággal."},
     {"id": "7c821387", "type": "direct", "evidence": "A beérkezést, a betárolást és a kiadást a cég raktárirányítási rendszerében rögzítem, a betárolást a rendszer által kiadott tárhelyekre végzem."},
-    {"id": "fe29e658", "type": "implied", "evidence": "Heti beosztást készítek egy hatfős csapatnak."}
+    {"id": "fe29e658", "type": "implied", "evidence": "Heti beosztást készítek egy hatfős csapatnak."},
+    {"id": "af2e97dc", "type": "implied", "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "4e7b2c61", "type": "implied", "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
    ],
    "not_covered_notes": {
     "53b12b36": "Tagadás.",
     "74aa45cf": "Éberségre nincs konkrét bizonyíték (a pontosság nem az).",
-    "4e7b2c61": "Térérzékre nincs konkrét bizonyíték.",
-    "af2e97dc": "Csomagolóanyag-típusok ismerete nincs kimondva.",
     "35421ebd": "Kívánság.",
     "fb39389b": "A futár útvonaltervezése nem raktári áruszállítás-irányítás."
    }
@@ -255,7 +256,11 @@
     {"id": "bb127774", "type": "direct", "evidence": "A visszaküldött csomagokat kibontom, átnézem, és a hibátlan terméket visszateszem a polcra, a sérültet pedig félreteszem és jelzem."},
     {"id": "3fedb2c6", "type": "direct", "evidence": "A csomagolóanyag-készletet (dobozok, töltőanyag) én tartom szemmel, és szólok, ha rendelni kell."},
     {"id": "082967d4", "type": "direct", "evidence": "Csúcsidőszakban (Black Friday, karácsony) a csomagolósoron is besegítek a kollégáknak."},
-    {"id": "a7a47148", "type": "direct", "evidence": "Műszak végén összesöpröm a munkaterületet, és kiviszem a kartonhulladékot."}
+    {"id": "a7a47148", "type": "direct", "evidence": "Műszak végén összesöpröm a munkaterületet, és kiviszem a kartonhulladékot."},
+    {"id": "3d086228", "type": "implied", "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "5b2acf48", "type": "implied", "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "2e69f3a4", "type": "implied", "evidence": "A törékeny kozmetikumokat buborékfóliába tekerem.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "af582ee4", "type": "implied", "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
    ],
    "not_covered_notes": {
     "055ff233": "Webshop-admin, nem raktári nyilvántartó rendszer.",
@@ -317,12 +322,12 @@
     {"id": "06e347f2", "type": "direct", "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok."},
     {"id": "fdf15b35", "type": "direct", "evidence": "A vezető naptárát Outlookban kezelem."},
     {"id": "31c7add0", "type": "direct", "evidence": "Én felelek az irodaszer- és kávékészletről, havonta rendelek utánpótlást."},
-    {"id": "5fed696b", "type": "direct", "evidence": "Tízujjas vakírással gépelek."}
+    {"id": "5fed696b", "type": "direct", "evidence": "Tízujjas vakírással gépelek."},
+    {"id": "4806e6cf", "type": "implied", "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."},
+    {"id": "8d49f760", "type": "implied", "evidence": "Kimenő számlákat állítok ki a számlázóprogramban.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
    ],
    "not_covered_notes": {
     "df1265b9": "Belső szétosztás, nem ügyfeleknek kézbesítés.",
-    "4806e6cf": "Nincs bizonyíték.",
-    "8d49f760": "Nincs bizonyíték.",
     "880c54f9": "Tagadás."
    }
   },
@@ -340,10 +345,12 @@
     {"id": "1f6eac42", "type": "direct", "evidence": "A vezetőség körleveleit a belső levelezőrendszeren továbbítom a részlegeknek."},
     {"id": "8b7409b0", "type": "direct", "evidence": "A vendégpanaszokat és a különleges kéréseket a műszaknaplóban dokumentálom."},
     {"id": "e3e42d54", "type": "direct", "evidence": "Távozáskor elkészítem a vendég számláját, és lezárom a folióját."},
-    {"id": "beeaddc7", "type": "direct", "evidence": "Éjszakai műszakban a lobbibárban italokat is felszolgálok."}
+    {"id": "beeaddc7", "type": "direct", "evidence": "Éjszakai műszakban a lobbibárban italokat is felszolgálok."},
+    {"id": "c58050e1", "type": "direct", "evidence": "Csoportoknak konferenciatermet, transzfert és városnéző programot foglalok.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "7c3865d1", "type": "implied", "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "8dd2806f", "type": "implied", "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
    ],
    "not_covered_notes": {
-    "c58050e1": "Külső csoportoknak foglal, nem az irodai személyzetnek.",
     "dcbeb0b1": "Körlevelek továbbítása, nem a beérkező levelezés osztályokra irányítása.",
     "1973c966": "Tagadás / alapszint, konkrét bizonyíték nélkül.",
     "31c7add0": "Éttermi raktári leltár, nem irodaszer-nyilvántartás."
