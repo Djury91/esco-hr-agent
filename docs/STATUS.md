@@ -78,20 +78,20 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q48 | A §1 célja (foglalkozás hit@3 ≥ 80%) változatlan marad, nem lazítjuk; az F4 mellé írja az R1 alapvonalát (hit@5 75,6%) | F1 |
 | Q49 | Eval-kategóriák: A = az arany a felkínált opciók között vagy helyes pontos egyezés; B = több elfogadható URI, mind felkínálva | F1 |
 | Q50 | Az M1 CV-mondatokon, szűrt módban, mindkét félen újraillesztve jelenti a `tau_low`-t, mielőtt a `cv_match` és `skill_gap` F2-kártyái elkészülnek | F1 |
+| Q51 | A sorhivatkozásos készségkinyerés (v2: `{line, hu_term, en_term}`, a bizonyítékot kód veszi ki a sorból) lesz a termék terve; új ADR; előtte egy rögzített v3 újrafuttatás (maxItems 15, num_predict 640) a qwen3-instruct és a gemma3 modellen, kb. 20 perc | F1 |
+| Q52 | A vak értékelőlap (3 feladat × 3 modell = 9 szöveg) Google Docs-ként kerül az `AgenticRAG-HR` mappába; kitöltés után kiolvasom és pontozom | F1 |
+| Q53 | Alacsony profil: `qwen3.5:2b-q4_K_M` mérése (L2 + A, B esetek), kb. 1,9 GB letöltés | F1 |
+| Q54 | Mindhárom modell megmarad a rubrika értékeléséig, utána csak a nyertes marad | F1 |
+| Q55 | A hivatkozási kapu szigorú marad (a qwen3.5 kiesése ellenére); az ADR-007 rögzíti | F1 |
+| Q56 | A rubrika és a v3 után az architect beírja az L1/L2 eredményeit: ADR-007 (végleges), ADR-012, DESIGN §8 tokenkeretek, §9 késleltetések, §12 profilok (NUM_PARALLEL=1, num_thread 4, hívásonkénti időkorlát num_predict-ből, bemelegítés), és a kódgaranciákat (`plan.constraints` csak `interview_prep`-nél; a felismert nap visszaigazolása) | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Forrás |
-|---|---|---|
-| Q51 | A sorhivatkozásos készségkinyerés (v2: `{line, hu_term, en_term}`, a bizonyítékot kód veszi ki a sorból) lesz a termék terve; új ADR; előtte egy rögzített v3 újrafuttatás (maxItems 15, num_predict 640) a qwen3-instruct és a gemma3 modellen, kb. 20 perc | L1: a v1 formátum 6/9 első kísérletnél 1024 tokennél elvágódott |
-| Q52 | A vak értékelőlap (3 feladat × 3 modell = 9 szöveg) Google Docs-ként kerül az `AgenticRAG-HR` mappába; kitöltés után kiolvasom és pontozom | L1: a rubrika a Q 30%-a, és megfordíthatja a nyertest |
-| Q53 | Alacsony profil: `qwen3.5:2b-q4_K_M` mérése (L2 + A, B esetek), kb. 1,9 GB letöltés | L2/L1: a qwen3-instruct-2507-nek nincs 2B változata |
-| Q54 | Mindhárom modell megmarad a rubrika értékeléséig, utána csak a nyertes marad | L1: a nyertes újrahúzása kb. 1 óra |
-| Q55 | A hivatkozási kapu szigorú marad (a qwen3.5 kiesése ellenére); az ADR-007 rögzíti | L1: a qwen3.5 nem létező [6]–[8] hivatkozásokat írt |
-| Q56 | A rubrika és a v3 után az architect beírja az L1/L2 eredményeit: ADR-007 (végleges), ADR-012, DESIGN §8 tokenkeretek, §9 késleltetések, §12 profilok (NUM_PARALLEL=1, num_thread 4, hívásonkénti időkorlát num_predict-ből, bemelegítés), és a kódgaranciákat (`plan.constraints` csak `interview_prep`-nél; a felismert nap visszaigazolása) | L1/L2 javaslatok |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
+- L1 vak értékelőlap kitöltése (Q52): Google Docs „L1 – vak értékelőlap”, `DGY_CV/AgenticRAG-HR`.
 - M1 második címkézés kitöltése (Q18): Google Docs „M1 – független második címkézés (vak)”, `DGY_CV/AgenticRAG-HR`.
 
 ### Következő lépések (átadás új sessionnek)
