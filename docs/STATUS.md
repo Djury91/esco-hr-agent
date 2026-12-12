@@ -58,16 +58,16 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q28 | A q_skill_cv arany címkéit nem címkézzük újra; az ADR-008 korlátként rögzíti, a valós próba az M1 | F1 |
 | Q29 | Marad az e5-small; az R1 a beillesztett súlyokkal a félretett felén újra összeveti a bge-m3-at és az e5-smallt (hit@1 is); újranyitás csak egyértelmű, Q27 szerinti nyereségnél | F1 |
 | Q30 | Az R1 fejlesztői készlete álláshirdetés-szerű foglalkozáskérdésekkel és további CV-kifejezésekkel bővül (szintetikus, M1-től és F4-től elkülönítve) | F1 |
+| Q31 | A foglalkozást mindig a felhasználó erősíti meg a top 3–5 jelöltből (LLM nélkül); automatikus elfogadás csak pontos címkeegyezésnél | F1 |
+| Q32 | Készségeknél nincs pontszám alapú automatikus elfogadás: pontos címkeegyezés vagy emberi megerősítés; az M1 csak mindkét félen tartó sávot vezethet be | F1 |
+| Q33 | Marad az e5-small; a bge-m3 fejlesztési útként a README-ben; a Q27 szabályt utólag nem módosítjuk | F1 |
+| Q34 | Foglalkozáshoz a beillesztett súlyozott fúzió (nem a tiszta szemantikus keresés) | F1 |
+| Q35 | A bge-reranker minőségi futása kimarad; reranker egyik fajtánál sincs, a futtatókörnyezetbe nem kerül | F1 |
+| Q36 | Az architect beírja az E1/R1 eredményeit az ADR-004, 006, 008, 009-be és a DESIGN 6. fejezetébe | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Forrás |
-|---|---|---|
-| Q31 | A foglalkozást mindig a felhasználó erősíti meg a top 3–5 jelöltből (egy kattintás, LLM nélkül); automatikus elfogadás csak pontos címkeegyezésnél | R1: egyik pontozó sem ad ellenőrizhető 90%-os sávot |
-| Q32 | Készségeknél most nincs pontszám alapú automatikus elfogadás: csak pontos címkeegyezés és emberi megerősítés; az M1 CV-mondatokon újraillesztheti, de csak stabil, mindkét félen tartó sávval | R1: a sáv 81,8% [64,3–95,7], a cserélt félen nincs megvalósítható sáv, CV-kifejezéseken 4% fedés |
-| Q33 | Marad az e5-small; a bge-m3 a README-ben fejlesztési útként szerepel; a szabályt utólag nem módosítjuk | R1 Q29: a Q27 nem teljesül Q-occ-on és Q-skill-en |
-| Q34 | Foglalkozáshoz a beillesztett súlyozott fúzió (a hit@5 számít, mert a top-k-ból választ a felhasználó) | R1: beillesztett −3,9 pont hit@1, +1,7 hit@5 a tiszta szemantikushoz képest |
-| Q35 | A bge-reranker minőségi futását kihagyjuk; a reranker mindkét fajtánál ki, a futtatókörnyezetbe nem kerül | R1: a késleltetési korlátot 6–10-szeresen túllépi; az mMiniLM nem javít |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
