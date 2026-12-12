@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 gyors része kész (e5-small, BM25, hibrid), az e5-base és bge-m3 indexelése fut; utána R1 (Docker nélkül); L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 kész (e5-small fp32, `labels_desc`); következik az R1 (Docker nélkül); L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -59,7 +59,10 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Forrás |
+|---|---|---|
+| Q29 | Marad az e5-small; az R1 a beillesztett súlyokkal a félretett felén újra elvégzi a bge-m3 ↔ e5-small páros összevetést, hit@1-gyel is; csak akkor nyitjuk újra, ha ott a bge-m3 átlépi a Q27 küszöbét | E1: a bge-m3 tiszta szemantikus keresése hit@1-ben a Q-skill-en átlépi a 3 pontot, hit@5-ben nem |
+| Q30 | Az R1 fejlesztői készlete álláshirdetés-szerű foglalkozáskérdésekkel és további CV-kifejezésekkel bővül (szintetikus, az M1-től és az F4-től elkülönítve) | E1 leggyengébb pontja: csak szinonima-kérdések és 50 kifejezés |
 
 ### A felhasználó teendője (nem döntés)
 

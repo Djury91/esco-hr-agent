@@ -77,11 +77,36 @@ def speed(data: dict[str, Any]) -> list[str]:
     return [*lines, ""]
 
 
+def fmt(d: dict[str, float]) -> str:
+    return f"{d['diff']:+.1f} [{d['lo']:+.1f}, {d['hi']:+.1f}]"
+
+
+def larger(data: dict[str, Any]) -> list[str]:
+    """Paired differences larger model - e5-small fp32 (same retriever and documents)."""
+    lines = [
+        "| Config (vs e5-small fp32, same retriever) | Benchmark | Δ hit@1 | Δ hit@5 | Δ MRR@10 "
+        "| hit@5 CI above +3 (Q27) |",
+        "|---|---|---:|---:|---:|:---:|",
+    ]
+    for name, v in data.get("larger_vs_e5_small_fp32", {}).items():
+        for bench in BENCHES:
+            d = v["diff"][bench]
+            q27 = v["q27"].get(bench)
+            mark = "–" if q27 is None else ("**yes**" if q27 else "no")
+            lines.append(
+                f"| `{name}` | {bench} | {fmt(d['hit@1'])} | {fmt(d['hit@5'])} | "
+                f"{fmt(d['mrr@10'])} | {mark} |"
+            )
+    return [*lines, ""]
+
+
 def main() -> int:
     data = json.loads((SPIKE / "results.json").read_text(encoding="utf-8"))
     out: list[str] = []
     for b in BENCHES:
         out += quality(data["configs"], b)
+    out += ["**Larger models vs e5-small fp32** (paired, points, 95 % CI)", ""]
+    out += larger(data)
     out += [
         "**Retrieval latency per query** (BM25 hu+en, dense search, query embedding, fusion)",
         "",

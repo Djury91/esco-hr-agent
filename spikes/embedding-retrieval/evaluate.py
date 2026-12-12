@@ -314,7 +314,11 @@ def main() -> int:
                 for bench in BENCHMARKS
             }
 
+    larger = larger_vs_small(configs, ranks_all)
     verdict = decision(configs, ranks_all)
+    verdict["q27_larger_model_check"] = {
+        name: {"vs": v["vs"], "q27": v["q27"]} for name, v in larger.items()
+    }
     out = {
         "spike": "E1 embedding-retrieval",
         "release": "v1.2.1",
@@ -327,6 +331,7 @@ def main() -> int:
         "dense_latency": dense_meta,
         "speed": {m: speed_info(m) for m in DENSE_ORDER if (INDEX_DIR / m).exists()},
         "doc_config_effect_labels_desc_minus_labels": doc_effect,
+        "larger_vs_e5_small_fp32": larger,
         "decision_adr008": verdict,
         "pending": pending,
         # First gold rank (None = not in the top-100) per Q-skill-cv phrase, for error analysis.
@@ -359,7 +364,9 @@ REQUIRED_MODELS = ("e5-small-fp32", "e5-base-fp32", "bge-m3-fp32")  # the three 
 
 def decision(configs: dict[str, Any], ranks_all: dict[str, Any]) -> dict[str, Any]:
     """ADR-008: the smallest model whose hybrid hit@5 is within 3 points of the best hybrid on
-    both Q-occ and Q-skill and whose full index builds in <= 15 min (4 threads).
+    both Q-occ and Q-skill and whose full index builds in <= 15 min. STATUS Q26: ingestion uses
+    8 threads, so the limit is checked on the 8-thread estimate (the 4-thread one, which is
+    slower, where no 8-thread sample exists); the 4-thread estimate is reported next to it.
 
     Among eligible configurations of the smallest model, the one with the higher
     hit@5 sum (Q-occ + Q-skill) is reported; fp32 vs qint8 and labels vs labels_desc are
@@ -383,26 +390,75 @@ def decision(configs: dict[str, Any], ranks_all: dict[str, Any]) -> dict[str, An
             row[f"{b}_gap_to_best"] = round(gap, 1)
             row[f"{b}_paired_diff_ci"] = diff
             ok &= gap <= WITHIN_POINTS
-        mins = full_build_minutes(model, config)
-        row["full_build_min_t4"] = mins
-        row["full_build_min_t8"] = full_build_minutes(model, config, 8)
+        t4 = full_build_minutes(model, config)
+        t8 = full_build_minutes(model, config, 8)
+        mins = t8 if t8 is not None else t4
+        row["full_build_min_t4"] = t4
+        row["full_build_min_t8"] = t8
         row["within_3_points"] = ok
         row["build_ok"] = mins is not None and mins <= BUILD_LIMIT_MIN
         row["eligible"] = ok and row["build_ok"]
         rows.append(row)
     rows.sort(key=lambda r: (r["params_m"], -(r["q_occ_hit@5"] + r["q_skill_hit@5"])))
     winner = next((r["config"] for r in rows if r["eligible"]), None)
+    # Q26: fp32 is the deployed default; qint8 is only a HW_PROFILE option behind a VNNI check.
+    deployed = winner
+    if winner and "-qint8:" in winner:
+        fp32 = winner.replace("-qint8:", "-fp32:")
+        if any(r["config"] == fp32 and r["eligible"] for r in rows):
+            deployed = fp32
     measured = {n.split(":")[1] for n in hybrids}
     pending = [m for m in REQUIRED_MODELS if m not in measured]
     return {
         "rule": "smallest model with hybrid hit@5 within 3 points of the best hybrid on Q-occ "
-        "and Q-skill, full index <= 15 min (stratified speed sample, prod documents, 4 threads)",
+        "and Q-skill, full index <= 15 min (stratified speed sample, prod documents, 8 threads "
+        "per STATUS Q26)",
         "status": "provisional" if pending else "final",
         "models_without_quality_run": pending,
         "best_hybrid": best,
         "candidates": rows,
         "winner": winner,
+        "deployed_choice_q26": deployed,
     }
+
+
+SMALL = "e5-small-fp32"
+LARGER = ("e5-base-fp32", "bge-m3-fp32")
+Q27_POINTS = 3.0
+
+
+def larger_vs_small(configs: dict[str, Any], ranks_all: dict[str, Any]) -> dict[str, Any]:
+    """Paired differences (larger - e5-small fp32) for the same retriever and documents.
+
+    STATUS Q27: a larger model is preferred only on a clear gain, i.e. the paired 95 % interval
+    of the hit@5 gain lies entirely above 3 points on Q-occ or on Q-skill (the two ADR-008
+    benchmarks). With STATUS Q25 dense-only is a candidate retriever, so the check is applied
+    to dense-only as well as to the hybrid.
+    """
+    out: dict[str, Any] = {}
+    for kind in ("dense", "hybrid"):
+        for model in LARGER:
+            for config in ("labels_desc", "labels"):
+                name, ref = f"{kind}:{model}:{config}", f"{kind}:{SMALL}:{config}"
+                if name not in configs or ref not in configs:
+                    continue
+                diffs = {
+                    bench: {
+                        m: paired_diff_ci(
+                            per_query(ranks_all[name][bench])[m],
+                            per_query(ranks_all[ref][bench])[m],
+                        )
+                        for m in ("hit@1", "hit@5", "mrr@10")
+                    }
+                    for bench in BENCHMARKS
+                }
+                clear = {b: diffs[b]["hit@5"]["lo"] > Q27_POINTS for b in ("q_occ", "q_skill")}
+                out[name] = {
+                    "vs": ref,
+                    "diff": diffs,
+                    "q27": clear | {"clears_bar": any(clear.values())},
+                }
+    return out
 
 
 def print_table(configs: dict[str, Any]) -> None:

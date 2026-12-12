@@ -14,8 +14,8 @@ Reference machine for every number unless stated otherwise: Intel i7-1165G7 (4 c
 | S2 | `langgraph-semantics/` | Send/join, interrupt/resume, subgraph streaming in the pinned LangGraph | `langgraph==1.3.2` | **done** (2026-12-11) | ADR-001, ADR-010 |
 | L1 | `llm-hu-quality/` | Hungarian quality and JSON reliability of the candidate LLMs | Ollama (Docker) | part 2 | ADR-007 |
 | L2 | `llm-speed/` | Prefill / decode tok/s, load time, RAM, parallel decode | Ollama (Docker) | part 2 | ADR-007, ADR-012, load-test calibration |
-| E1 | `embedding-retrieval/` | Retrieval quality and CPU cost of embedding candidates, BM25 variants, hybrid | ESCO snapshot, ONNX/Ollama | part 2 | ADR-008 |
-| R1 | `reranker/` | Reranker gain vs cost; grade thresholds | E1 output | part 2 | ADR-009, ADR-006 thresholds |
+| E1 | `embedding-retrieval/` | Retrieval quality and CPU cost of embedding candidates, BM25 variants, hybrid | ESCO snapshot; all models as ONNX in `onnxruntime`, **no Docker, no Ollama** (STATUS Q23) | **done** (2026-12-12): e5-small fp32, `labels_desc` | ADR-008, ADR-004, Q21 |
+| R1 | `reranker/` | Reranker gain vs cost; grade thresholds; RRF list weights (STATUS Q25) | E1 output; ONNX in `onnxruntime`, **no Docker** (STATUS Q24) | part 2 | ADR-009, ADR-006 thresholds, ADR-004 fusion |
 | M1 | `reverse-matching/` | Can CV matching skip LLM skill extraction (search the target occupation's skills in the CV)? | E1 output, L1 leader | part 2 | DESIGN `cv_match` route, ADR-007 load, load-test duration |
 
 Order in part 2: **L2 → L1** for one model at a time (pull, measure, remove), then the ESCO
