@@ -1,0 +1,119 @@
+# T-28 – Dockerfile, `compose.yaml`, `compose.mock.yaml`
+
+| Mező | Érték |
+|---|---|
+| Fázis | F3 |
+| Szelet | 1. szelet (végigfutó alapváltozat) |
+| Méret | M |
+| Típus | solo |
+| Függ ettől | T-13, T-22, T-26 |
+| Állapot | new |
+| Ág | `feat/t-28-docker-es-compose` |
+| Design-hivatkozás | `docs/DESIGN.md` § 12.1, 12.3, 13 (digest), 17, 18; ADR-008, ADR-012; STATUS Q47 |
+
+## Cél
+
+Egy tiszta klónból `docker compose` indítja a teljes terméket (valódi modellel), és a `compose.mock.yaml`
+modell nélkül, mock háttérrel (CI, terheléses alapmérés). A kártya solo: az implementáló a teszteket is
+megírja. A Docker-futtatás kézi ellenőrzése külön lépés (nem `poe check`).
+
+## Hatókör
+
+Módosítható fájlok:
+
+- `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.mock.yaml`, `compose.dev.yaml`
+- `docker/ollama-init.sh` (a digest-ellenőrző belépési pont)
+- `pyproject.toml`, `uv.lock` (csak ha a csoportok szétválasztása módosítást kér)
+- `tests/docker/test_compose_static.py`, `tests/docker/test_dockerfile_static.py`,
+  `tests/docker/test_ollama_init.py`, `tests/docker/test_docker_run.py` (`docker` jelölő)
+- `CLAUDE.md` („Commands” tábla: `docker compose` sorok)
+
+Nem része a kártyának:
+
+- A `warm-cache` szolgáltatás (T-37). A `compose.gpu.yaml` és a `compose.host-ollama.yaml` (DESIGN 19.2: nem
+  kap kártyát). A memóriaméret mérése (T-29).
+
+## Elfogadási kritériumok
+
+- **AC-1:** A `Dockerfile` többlépcsős, két céllal: `api` (`python:3.12-slim` alapon) és `ui`. A `ui` kép csak a
+  `ui` függőségi csoportot telepíti (nincs `onnxruntime`, `qdrant-client`, `bm25s`, `tokenizers`, `langgraph`).
+- **AC-2:** Az `api` képben nincs beágyazó modellfájl és nincs torch; az ESCO snapshot (`data/snapshot/`) a
+  `./data` kötetből jön, nem a képből.
+- **AC-3:** A `compose.yaml` szolgáltatásai: `ollama`, `ollama-init`, `qdrant`, `ingest`, `api`, `ui`. Az
+  `ollama` képe `ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd`;
+  a `qdrant` képe `qdrant/qdrant:v1.20.3`. A nevesített kötetek: `ollama-models`, `qdrant-data`, `app-state`.
+- **AC-4:** Az `ollama` környezete: `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_KEEP_ALIVE=-1`,
+  `OLLAMA_MAX_LOADED_MODELS=1`, `LLAMA_ARG_CACHE_RAM=0`; a modell nincs a repóban vagy a képben.
+- **AC-5 (negatív):** Minden közzétett port `127.0.0.1`-re kötött (`127.0.0.1:8000:8000`,
+  `127.0.0.1:8501:8501`); a `qdrant` és az `ollama` portja belső (nincs `ports` bejegyzés vagy `127.0.0.1`).
+  A teszt minden `ports` elemet ellenőriz.
+- **AC-6:** Az `ingest` a `setup` profilban van, egyszer fut, a `./data` kötettel, CPU-korlát nélkül.
+  Az `ollama-init` **nincs** profilban: minden indításkor lefut, meglévő modellnél csak a digestet ellenőrzi. (Ha
+  profilban volna, az `api` `depends_on`-ja miatt a sima `docker compose up` hibával megállna; 2026-12-13-án a
+  Compose 2.29.2-vel kipróbálva.) Az `api` csak akkor indul, ha a `qdrant` egészséges és az
+  `ollama-init` sikeresen lefutott (`depends_on` feltételek); az `ui` az `api` `/ready` végpontjára vár
+  (healthcheck).
+- **AC-7:** Az `api` a `./data` kötetet csak olvasásra kapja, az `app-state` kötet írható (checkpointok,
+  CV-tár, kinyerési gyorsítótár, outbox).
+- **AC-8:** `docker/ollama-init.sh` letölti a `gemma3:4b-it-q4_K_M` modellt, és az Ollama API-ból kapott
+  digestet összeveti a
+  `68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7` értékkel (környezeti változóból
+  felülírható az F4 qwen3-ablációhoz). Eltérésnél **nem nulla kilépési kóddal** áll le és kiírja a két
+  digestet.
+- **AC-9 (negatív):** Az `ollama-init` tesztje egy hamis `ollama` paranccsal/szerverrel fut: egyező digest →
+  0; eltérő digest → nem 0 és az üzenet tartalmazza a várt és a kapott értéket; a letöltés hibája → nem 0.
+- **AC-10:** A `compose.mock.yaml` nem tartalmaz `ollama` és `ollama-init` szolgáltatást, az `api` környezete
+  `LLM_BACKEND=mock` és `APP_MODE=loadtest`, és az `api` nem függ az Ollamától; a
+  `qdrant` és az `ingest` itt is megvan (a keresés mock módban is valódi); a `ui` MOCK jelzéssel indul.
+- **AC-11:** A `.dockerignore` kizárja: `private/`, `.env`, `.env.*`, `data/raw/`, `data/index/`,
+  `data/models/`, `spikes/`, `.git/`, `*.sqlite`.
+- **AC-12 (negatív):** A repó egyik compose- vagy Docker-fájlja sem tartalmaz `.env` fájlra mutató
+  `env_file`-t és titkot; nincs `privileged: true`; nincs hitelesítő adat.
+- **AC-13 (docker, kézi):** `docker compose -f compose.mock.yaml run --build --rm ingest`, majd `docker compose -f
+  compose.mock.yaml up --build` után a `GET
+  http://127.0.0.1:8000/ready` 200, a `ui` elérhető a 8501-es porton, és egy `job_profile` kérés válaszol.
+  Kézi parancs: `uv run poe test-manual` (`docker` jelölő); a kimenet a naplóba kerül.
+- **AC-14 (docker, kézi):** A tiszta klónon, valódi modellel: `docker compose run --build --rm ingest`, majd
+  `docker compose up --build`. Az `ingest` kész, az `ollama-init` 0-val végez, a `/ready` 200. (Az `ingest` külön
+  fut, mert az `api` induláskor tölti be az indexeket.) A futás eredménye és ideje a naplóba kerül (az első teljes
+  indítás memóriamérését a T-29 végzi).
+- **AC-15 (fejlesztői elérés):** A `compose.dev.yaml` csak portokat ad hozzá, `127.0.0.1`-en: `ollama` 11434, `qdrant` 6333. Ez kell a
+  gazdagépről futó parancsokhoz (`poe test-llm`, `ingest`, `calibrate`, `eval-retrieval`); az alap
+  `compose.yaml`-ban ezek a portok belsők maradnak.
+
+## Tesztterv
+
+| AC | Teszt fájl | Esetek | Mock / valódi modell |
+|---|---|---|---|
+| AC-1 | `tests/docker/test_dockerfile_static.py` | célok; az `ui` telepítési sora csak az `ui` csoport | mock |
+| AC-2 | `tests/docker/test_dockerfile_static.py` | nincs `torch`, nincs modellfájl-`COPY` | mock |
+| AC-3 | `tests/docker/test_compose_static.py` | szolgáltatások, képek és digestek, kötetek | mock |
+| AC-4 | `tests/docker/test_compose_static.py` | környezeti változók | mock |
+| AC-5 | `tests/docker/test_compose_static.py` | minden port | mock |
+| AC-6 | `tests/docker/test_compose_static.py` | profilok; `depends_on` feltételek | mock |
+| AC-7 | `tests/docker/test_compose_static.py` | `:ro` és írható kötetek | mock |
+| AC-8 | `tests/docker/test_ollama_init.py` | a szkript tartalma (digest-sor) | mock |
+| AC-9 | `tests/docker/test_ollama_init.py` | hamis `ollama`: három eset | mock |
+| AC-10 | `tests/docker/test_compose_static.py` | `compose.mock.yaml` | mock |
+| AC-11 | `tests/docker/test_dockerfile_static.py` | `.dockerignore` sorai | mock |
+| AC-12 | `tests/docker/test_compose_static.py` | tiltott kulcsok | mock |
+| AC-13 | `tests/docker/test_docker_run.py` | `docker compose` mock-módban | Docker (`docker`) |
+| AC-14 | `tests/docker/test_docker_run.py` | `ingest`, majd `up` | Docker + hálózat + modell (`docker`) |
+| AC-15 | `tests/docker/test_compose_static.py` | csak `ports` kulcsok, csak `127.0.0.1` | mock |
+
+## Megjegyzések az implementálónak
+
+- A YAML-ellenőrzés `PyYAML`-lal megy (fejlesztői függőség). A tesztek nem indítanak Dockert.
+- A `./data` kötet `data/snapshot/` mappáját az `ingest` olvassa; a `data/models/` és a `data/index/`
+  az `ingest` kimenete (git-ignorált).
+- A digest-lekérdezés mintája a spike-ban: `spikes/llm-speed/ollama_lib.py` (`hardware_profile`,
+  `ensure_container`). A pontos Ollama-parancsot és az API mezőt az 0.40.21 verzión ellenőrizd.
+- Pontosítás: a Qdrant képét a DESIGN tag-gel rögzíti (`v1.20.3`), digest nélkül; a tag marad, és a kérdés az
+  átadásban szerepel.
+- A Windows- és WSL-beállítások (`.wslconfig` `memory=6GB`, lapozófájl) nem a repó részei: a README
+  (T-48) írja le; a T-29 ellenőrzi őket.
+- A `compose.yaml` `ollama` szolgáltatása nem állít `num_thread`-et: azt a kérés `options`-e adja (T-07).
+
+## Napló
+
+- (üres)
