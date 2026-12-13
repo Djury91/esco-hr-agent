@@ -21,7 +21,8 @@ PiiKind = Literal["NÉV", "EMAIL", "TEL", "CÍM", "SZÜLDÁT", "ÉLETKOR", "TAJ"
 MAX_CANDIDATES = 5
 
 _PLACEHOLDER = re.compile(rf"\[(?P<kind>{'|'.join(get_args(PiiKind))})_[0-9]+\]")
-_SOURCE = re.compile(r"message|cv:[A-Za-z0-9_-]+")
+#: where a masked text came from: the user's message or one CV
+PII_SOURCE = re.compile(r"message|cv:[A-Za-z0-9_-]+")
 
 
 def candidate_alias(position: int) -> str:
@@ -96,7 +97,7 @@ class PiiFinding(_Model):
         found = _PLACEHOLDER.fullmatch(self.placeholder)
         if found is None or found["kind"] != self.kind:
             raise ValueError("placeholder must look like [KIND_n] of the same kind")
-        if _SOURCE.fullmatch(self.source) is None:
+        if PII_SOURCE.fullmatch(self.source) is None:
             raise ValueError("source must be 'message' or 'cv:<cv_id>'")
         return self
 

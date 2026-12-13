@@ -1045,9 +1045,13 @@ kell, saját `tau_low`-t, saját gyűjteményt és VNNI-ellenőrzést kíván (A
 - **Maszkolás minden LLM-hívás előtt**, a `guard_input` csomópontban, determinisztikus kóddal:
   e-mail, telefonszám (magyar és nemzetközi formátum), lakcím (irányítószám + település +
   közterület minta), születési dátum és életkor, TAJ-szám, adóazonosító jel, személyi
-  igazolvány-szám, URL-ek és közösségimédia-profilok, nevek (a CV fejléce, a „Név:” mező és egy
-  kézzel összeállított, néhány száz nevű magyar utónévlista alapján). Helyőrzők: `[NÉV_1]`, `[EMAIL_1]` stb. A
-  maszkolás tesztjei között hamis negatívokra (kimaradt adat) célzott esetek is vannak.
+  igazolvány-szám, URL-ek és közösségimédia-profilok, nevek (a CV fejléce vagy első sora, a „Név:” mező, bemutatkozás, aláírás
+  és egy kézzel összeállított, néhány száz nevű magyar utónévlista alapján). Helyőrzők: `[NÉV_1]`,
+  `[EMAIL_1]` stb. A maszkolás tesztjei között hamis negatívokra (kimaradt adat) célzott esetek is
+  vannak.
+- **A maszkolás nem tökéletes:** szabályalapú, ezért egy lista nélküli név folyó szövegben átcsúszhat
+  (az ismert korlátok a T-14 kártyán). Ezért csak szintetikus CV van a rendszerben, és ezért fut a
+  modell helyben: az átcsúszott adat sem hagyja el a gépet.
 - **Adatáramlás:** nyers CV és nyers üzenet → API-tár (kötet, munkamenethez kötve) → `guard_input` → csak a
   maszkolt szöveg kerül az állapotba, a checkpointba és a promptba. A valódi név és e-mail cím
   csak a `send_invitation` eszközben oldódik fel, jóváhagyás után.
