@@ -80,7 +80,8 @@ Hardware and software as in [`../llm-speed/README.md`](../llm-speed/README.md) (
 4C/8T, 16 GB, Windows 11, Docker Desktop 27.2.0, WSL2 VM 8 CPUs / 9.72 GiB, Ollama 0.40.21,
 `num_thread=4`, `num_ctx=4096`, `OLLAMA_NUM_PARALLEL=1`). Fixtures frozen 2026-12-12 13:46 UTC
 (manifest sha256 `c566df19a69ee775d994a209080af87a72ba445ab5227cab2a6e531d0eb45267`) before the
-first model call. Outputs are deterministic (temperature 0, seed 42). The qwen3-instruct L1 run
+first model call. Temperature 0, seed 42; outputs are **not** byte-reproducible even so (measured
+later: M1, finding 4), so every L1 number is one sample per case. The qwen3-instruct L1 run
 overlapped with the download of the other two models, so its **wall times** are not used; its
 latency comes from L2 speeds × its own L1 token counts (as for every model).
 
@@ -185,8 +186,13 @@ Ollama 0.40.21, `num_thread` 4, Defender idle). The B, C and D cases are the v1 
 
 Baseline: v1 (A F1 0.578 / 0.644, weighted latency with repairs 322 / 352 s). v3 removes every
 cut-off and every repair for both models, so first-attempt and with-repair latency are equal.
-The ADR-007 outcome does not change: qwen3:4b-instruct-2507 has the best Q and is also faster;
-gemma3 is neither within 5 points nor faster. With the rubric, gemma3 would only win if its
+**The weighted latency uses L2 speeds; the directly measured extraction calls say the opposite:**
+gemma3 69.3 s (decode 9.6 tok/s), qwen3-instruct 89.9 s (7.2 tok/s, against 11.0 in L2). With the
+measured extraction time the weighted latency is about 133 s (gemma3) and 148 s (qwen3-instruct).
+Cause unknown; see ADR-007.
+
+The ADR-007 outcome does not change here: qwen3:4b-instruct-2507 has the best Q without the rubric;
+gemma3 is not within 5 points. With the rubric, gemma3 would only win if its
 rubric share beat qwen3-instruct's by more than 0.147 (1.8 of 12 points).
 
 **The 15-item cap binds**: 7 of the 8 A1/A2/A4 answers hit it exactly. Both models walk the CV in

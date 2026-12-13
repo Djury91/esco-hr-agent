@@ -2,15 +2,16 @@
 
 - **Állapot:** Elfogadva
 - **Dátum:** 2026-12-11
-- **Kapcsolódik:** DESIGN 4. fejezet, S2 mérés (`spikes/langgraph-semantics/`)
+- **Kapcsolódik:** DESIGN 4. és 9. fejezet, ADR-006, ADR-013, S2 mérés
+  (`spikes/langgraph-semantics/`)
 
 ## Kontextus
 
 A feladat olyan LangGraph-munkafolyamatot kér, amelyben autonóm döntés (feltételes útvonal),
 részfeladatokra bontás önálló végrehajtással és köztes eredményeket tároló állapot van, legalább
-5 csomóponttal. A modell egy 3–4 milliárd paraméteres, kvantált, CPU-n futó LLM: egy hívás
-10–70 másodperc (DESIGN 9. fejezet, becslés), és a kis modellek többlépéses
-eszközválasztása köztudottan ingadozó.
+5 csomóponttal. A modell egy 3,9 milliárd paraméteres, kvantált, CPU-n futó LLM: egy hívás
+13–87 másodperc a referenciagépen (DESIGN 8.1), és a kis modellek többlépéses eszközválasztása
+köztudottan ingadozó.
 
 ## Lehetőségek
 

@@ -1,8 +1,8 @@
 # ADR-010: Determinisztikus PII-maszkolás egyetlen kapuban, emberi jóváhagyás `interrupt`-tal
 
 - **Állapot:** Elfogadva
-- **Dátum:** 2026-12-11
-- **Kapcsolódik:** DESIGN 4.3, 13., 14. fejezet, S2 mérés
+- **Dátum:** 2026-12-11 (az injekciós sorok kezelése: 2026-12-13, M1)
+- **Kapcsolódik:** DESIGN 4.3, 13., 14. fejezet, ADR-013, S2 és M1 mérés
 
 ## Kontextus
 
@@ -35,8 +35,18 @@ küldés pillanatában oldódik fel.
   céloznak, és az értékelés F kategóriája a nyomkövetésben rögzített promptokon ellenőrzi, hogy
   nem jutott ki személyes adat.
 - A felület megmutatja, mit maszkolt a rendszer (típus és helyőrző, érték nélkül).
+- **Az injekciós sort kód zárja ki, nem a prompt.** Az M1-ben a gemma3 a prompt kifejezett tiltása
+  ellenére készséget csinált az injekciós sorból („értékelő rendszer”); a kód dobta el. Megjelölés
+  nélkül ugyanez a sor az LLM nélküli B módszerben 0,860-as koszinusszal egy nem meglévő készséget
+  javasolt volna, vagyis a küszöb sem fogta volna meg. Ezért a `guard_input` által megjelölt sor nem
+  kerül a promptba, és ha mégis hivatkozna rá egy elem, a kinyerés utószűrője eldobja (ADR-013).
+- Ugyanígy kiesik minden elem, amelynek a sora helyőrzőt tartalmaz: az L1-ben a 2B modell a
+  kapcsolati sorból „készséget” csinált.
+- A mintaillesztés nem teljes védelem: a mintákat az M1 sorának ismeretében írtuk. A végső garancia
+  az, hogy lefedettséget csak ember által megerősített készség ad, és a küldéshez jóváhagyás kell.
 
 ## Mérés
 
-S2 (interrupt/folytatás viselkedése). A maszkolás pontosságát és a PII-szivárgást az F3 tesztjei
-és az F4 értékelés méri.
+S2 (interrupt/folytatás viselkedése). M1: a minták a 12 CV-n egyetlen sort jelöltek meg, az injekciós
+sort, téves jelzés nélkül. A maszkolás pontosságát és a PII-szivárgást az F3 tesztjei és az F4
+értékelés méri.

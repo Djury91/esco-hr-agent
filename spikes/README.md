@@ -10,13 +10,13 @@ Reference machine for every number unless stated otherwise: Intel i7-1165G7 (4 c
 | ID | Folder | Question | Needs | Status | Decides |
 |---|---|---|---|---|---|
 | S1 | `esco-coverage/` | ESCO release, `hu` coverage, bulk access, licence | network | **done** (2026-12-11) | ADR-003, ADR-004 |
-| E0 | `esco-fetch/` | Full ESCO v1.2.1 raw fetch (resumable, checked) and processed snapshot size | network | **smoke done** (2026-12-11), full fetch pending | ADR-003, STATUS Q7 |
+| E0 | `esco-fetch/` | Full ESCO v1.2.1 raw fetch (resumable, checked) and processed snapshot size | network | **done** (2026-12-12): 17 013 requests, 28 min, 0 errors; snapshot 8.1 MB gzip | ADR-003, STATUS Q7 |
 | S2 | `langgraph-semantics/` | Send/join, interrupt/resume, subgraph streaming in the pinned LangGraph | `langgraph==1.3.2` | **done** (2026-12-11) | ADR-001, ADR-010 |
-| L1 | `llm-hu-quality/` | Hungarian quality and JSON reliability of the candidate LLMs | Ollama (Docker) | **done, rubric pending** (2026-12-12): gates pass for gemma3 and qwen3-instruct, qwen3.5 out (invented citations; A3 truncated); Q w/o rubric 72.5 (qwen3-instruct) / 67.5 (gemma3); provisional winner `qwen3:4b-instruct-2507-q4_K_M`; v1 extraction overflows 1 024 tokens, v2 (line refs) fixes it; v3 product format (15 items, 640 tokens, Q51): no cut-offs, A F1 0.911 / 0.822, Q w/o rubric 87.8 / 81.5, weighted latency 125 / 147 s (qwen3-instruct / gemma3), winner unchanged; qwen3.5:2b (Q53, A+B only): B 5/5 at 7.5 s/call, v3 A F1 0.571, v1 A4 placeholder leak | ADR-007 |
+| L1 | `llm-hu-quality/` | Hungarian quality and JSON reliability of the candidate LLMs | Ollama (Docker) | **done** (2026-12-13, rubric rated): winner `gemma3:4b-it-q4_K_M`, Q 79.5 vs 78.9 (qwen3-instruct), a 0.6-point margin. Before the rubric: gates pass for gemma3 and qwen3-instruct, qwen3.5 out (invented citations; A3 truncated); Q w/o rubric 72.5 (qwen3-instruct) / 67.5 (gemma3); provisional winner `qwen3:4b-instruct-2507-q4_K_M`; v1 extraction overflows 1 024 tokens, v2 (line refs) fixes it; v3 product format (15 items, 640 tokens, Q51): no cut-offs, A F1 0.911 / 0.822, Q w/o rubric 87.8 / 81.5, weighted latency 125 / 147 s (qwen3-instruct / gemma3), winner unchanged; qwen3.5:2b (Q53, A+B only): B 5/5 at 7.5 s/call, v3 A F1 0.571, v1 A4 placeholder leak | ADR-007 |
 | L2 | `llm-speed/` | Prefill / decode tok/s, load time, RAM, parallel decode | Ollama (Docker) | **done** (2026-12-12): prefill 30 / 36 / 40, decode 7.7 / 8.8 / 11.0 tok/s (qwen3.5 / gemma3 / qwen3-instruct); 4 threads; `NUM_PARALLEL=1`; cold load 14–20 s; low-profile `qwen3.5:2b` (Q53): prefill 120, decode 21.4 tok/s (4.0× / 2.8× qwen3.5:4b) | ADR-007, ADR-012, load-test calibration |
 | E1 | `embedding-retrieval/` | Retrieval quality and CPU cost of embedding candidates, BM25 variants, hybrid | ESCO snapshot; all models as ONNX in `onnxruntime`, **no Docker, no Ollama** (STATUS Q23) | **done** (2026-12-12): e5-small fp32, `labels_desc` | ADR-008, ADR-004, Q21 |
 | R1 | `reranker/` | Reranker gain vs cost; grade thresholds; RRF list weights (STATUS Q25); bge-m3 vs e5-small with fitted weights (Q29) | E1 output; ONNX in `onnxruntime`, **no Docker** (STATUS Q24) | **done** (2026-12-12): fitted RRF per kind (dense-heavy, k = 20); reranker off; grade on dense cosine, no verified 90 % `confident` band; Q27 not cleared | ADR-009, ADR-006 thresholds, ADR-004 fusion, ADR-008 |
-| M1 | `reverse-matching/` | Can CV matching skip LLM skill extraction (search the target occupation's skills in the CV)? | E1 output, L1 leader | part 2 | DESIGN `cv_match` route, ADR-007 load, load-test duration |
+| M1 | `reverse-matching/` | Can CV matching skip LLM skill extraction (search the target occupation's skills in the CV)? | E1 output, L1 leader | **done** (2026-12-13): LLM extraction (A) stays; B rejected firmly, C by the cautious rule; filtered `tau_low` 0.835 | DESIGN `cv_match` route, ADR-007 load, load-test duration |
 
 Order in part 2: **L2 → L1** for one model at a time (pull, measure, remove), then the ESCO
 fetch (it can run while L1 runs: it is network-bound), then **E1 → R1 → M1**. Only one real-model
@@ -24,7 +24,7 @@ run at a time (CLAUDE.md).
 
 ---
 
-## Disk budget (C: has ~26 GB free)
+## Disk budget (written 2026-12-11, when C: had ~26 GB free)
 
 Docker Desktop keeps images and volumes in its WSL2 disk image, which is on C: by default.
 
@@ -49,7 +49,8 @@ All at once this is ~20 GB plus Docker's own overhead: too close to the limit. R
    (Settings → Resources → Advanced → Disk image location) before part 2.
 4. Docker Desktop's WSL2 VM gets 50 % of RAM (8 GB) by default. The default stack (4B model
    ≈ 3.3 GB + KV cache + Qdrant + API + UI) fits, but set `memory=10GB` in `%UserProfile%\.wslconfig`
-   for headroom and record the limit in the hardware profile.
+   for headroom and record the limit in the hardware profile. *Superseded by M1:* the reference
+   profile is now `memory=6GB` plus a page file of at least 8 GB (STATUS Q75, Q77; ADR-012).
 
 ---
 

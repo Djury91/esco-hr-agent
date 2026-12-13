@@ -9,7 +9,7 @@
 
 A cross-encoder újrarangsorolás javíthatja a top-1 pontosságot, és jobban kalibrált pontszámot
 adhat a determinisztikus minősítéshez (ADR-006). Ára CPU-n párok száma × modellméret:
-foglalkozásnál kérésenként ~30 pár, készségnél említésenként ~10 pár (CV-nként 10–25 említés).
+foglalkozásnál kérésenként ~30 pár, készségnél említésenként ~10 pár (CV-nként 10–25 említés; az M1 szerint átlag 22).
 
 ## Lehetőségek (R1 mérés)
 

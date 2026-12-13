@@ -2,7 +2,8 @@
 
 - **Állapot:** Elfogadva (a snapshot helye eldöntve: STATUS Q7, Q16, Q17)
 - **Dátum:** 2026-12-11
-- **Kapcsolódik:** DESIGN 10. fejezet, S1 mérés (`spikes/esco-coverage/`)
+- **Kapcsolódik:** DESIGN 10. fejezet, S1 (`spikes/esco-coverage/`) és E0 mérés
+  (`spikes/esco-fetch/`)
 
 ## Kontextus
 
@@ -38,12 +39,14 @@ rögzített kiadás, emberi beavatkozás nélkül, és a bíráló gépén is gy
   később hozzáadható.
 - Az ESCO felhasználási feltételei szerint a snapshot átalakított változat; ezt a README és a
   felület lábléce jelzi, a javasolt forrásmegjelöléssel.
-- A snapshot helye (STATUS Q7, Q16): a tömörített `hu`+`en` JSONL (E0 becslés: 8,8 MB,
-  95%-os intervallum 8,5–9,1 MB) a repóba kerül manifesttel és ellenőrző összeggel; a
-  tömörítetlen JSONL (~29 MB) soha. Ha az ADR-008 előre kiszámolt vektorokat kíván (e5-small
-  fp32 ≈ 26 MB), azok GitHub release-mellékletként kerülnek ki ellenőrző összeggel.
+- A snapshot helye (STATUS Q7): a tömörített `hu`+`en` JSONL a teljes kiadáson mérve 8,1 MB (E0),
+  a repóba kerül manifesttel és ellenőrző összeggel; a tömörítetlen JSONL (28 MB) soha. Előre
+  kiszámolt vektorokat nem szállítunk, mert az index 15 percen belül felépül (ADR-008), így a Q16
+  tartalékútja nem kell.
 
 ## Mérés
 
 S1: kiadásellenőrzés, darabszámok, magyar lefedettség (mintán, Wilson-intervallummal),
-kérésidők és a teljes letöltés becsült ideje; a forrásokat a spike README-je idézi.
+kérésidők és a teljes letöltés becsült ideje; a forrásokat a spike README-je idézi. E0: a teljes
+letöltés 17 013 kéréssel, hiba nélkül, 28 perc alatt lefutott; mind a 12 ellenőrzés hibátlan,
+rejtett címke 0%.

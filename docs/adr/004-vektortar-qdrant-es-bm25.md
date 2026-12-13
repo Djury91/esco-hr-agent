@@ -73,15 +73,16 @@ foglalkozás 180, készség 100 lekérdezés; hit@1 / hit@5 / MRR@10, %.
 - Minden találat mellett a fúziós pontszám és a sűrű koszinusz is megmarad: a minősítés a
   fúzionált első találat **koszinuszán** dolgozik, nem az RRF-pontszámon (ADR-006), mert a
   rangalapú RRF-pontszám a listák egyetértését méri, nem a relevanciát (R1: 0% `insufficient`).
-- **Ha a Qdrant kiesik,** a BM25 jelölt, korlátozott módban tovább működik (DESIGN 13), de ilyenkor
-  nincs koszinusz, tehát nincs `insufficient`-vágás sem; a korlátozott mód pontos viselkedése
-  nyitott pont (DESIGN 20).
+- **Ha a Qdrant kiesik** (STATUS Q46), a BM25 korlátozott módban tovább működik: nincs koszinusz,
+  ezért nincs `insufficient`-vágás; a pontos címkeegyezés változatlan, minden más találat
+  `ambiguous` ítélettel és `degraded` jelzővel, emberi megerősítésre megy (DESIGN 13).
 - Ismert ár: foglalkozásnál a beillesztett fúzió a hit@5-ért hit@1-et ad fel a tiszta sűrűhöz
   képest (−3,9 [−7,2; −0,6] pont, a CI kizárja a nullát). Ez csak akkor számítana, ha egy
   foglalkozást alternatívák mutatása nélkül fogadnánk el; a terv ezt nem teszi (ADR-006, STATUS
   Q31).
-- A súlyokat szűretlen keresésen illesztettük; illesztési módban (`filter_uris`, a
-  célfoglalkozás készségei) a viselkedést az M1 méri.
+- A súlyokat szűretlen keresésen illesztettük. Illesztési módban (`filter_uris`, a célfoglalkozás
+  készségei) az M1 ugyanezekkel a súlyokkal mért; ott a súlyok maradnak, a küszöb külön értéket kap
+  (ADR-006, STATUS Q78).
 - A szótövezés és a fúzió hatását az F4 is ablációként méri (DESIGN 15.3), de csak riportál,
   nem illeszt.
 

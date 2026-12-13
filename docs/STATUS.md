@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 kész (az A módszer marad a `cv_match`-ben); hátra: egy dokumentációs kör (Q71) | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 kész (az A módszer marad a `cv_match`-ben); dokumentációs kör kész (Q71); hátra: Q83–Q88, utána a DESIGN.md jóváhagyása | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -113,7 +113,14 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Fázis |
+|---|---|---|
+| Q83 | Alapértelmezett LLM a licenc figyelembevételével. A feladatkiírás „nyílt forráskódú LLM-et” kér; a gemma3 nyílt súlyú, de a Gemma Terms of Use korlátozza (az automatizált döntést a foglalkoztatásban tiltja), a qwen3-instruct Apache-2.0. Az M1 A-ága lefut a `qwen3:4b-instruct-2507-q4_K_M` modellel is (12 CV, kb. 35 perc), és előre rögzített szabály dönt: a qwen3-instruct lesz az alapértelmezett, ha a kötelező készségek F1-e és a felkínált lista visszahívása 0,835-nél is legfeljebb 5 ponttal rosszabb a gemma3-énál, az injekciós sorból és a helyőrzőkből nem kerül tétel a listára, és egy CV ideje legfeljebb másfélszerese. Különben marad a gemma3 (Q61), a licenc kompromisszumával a README-ben. A másik modell mindkét esetben F4-abláció | F1 |
+| Q84 | A megvalósítás három szeletben (DESIGN 19.2): 1. végigfutó alapváltozat (UC1, UC3, 6 csomópont, 2 eszköz, UI, Docker); 2. interjú-előkészítés, CV-készséglista, PDF; 3. értékelés, terheléses teszt, README. Nem kap kártyát: LLM-es minősítő ablációja, `compose.gpu.yaml`, `compose.host-ollama.yaml`, a `high` profil saját beállításai, szimulált késleltetésű mock-terhelés | F2 |
+| Q85 | Kódgaranciák (DESIGN 20.3): a keresés a felhasználó saját maszkolt üzenetéből dolgozik, nem a modell másolatából; az injekciógyanús CV-sor el sem jut a modellhez; a kért napot kód olvassa ki az üzenetből; az összefoglaló minden mondatához hivatkozás kell, és a számait kód veti össze a hivatkozott ténnyel | F1 |
+| Q86 | Illesztés és interjú menete (DESIGN 20.3): összefoglaló csak a készségek megerősítése után, kérésre, az interjú-előkészítésnél nincs; a jelöltek összehasonlítása csak a kötelező lefedettség szerint, holtversennyel; a modell legfeljebb öt készségre ír kérdést, a többire sablon; a felhasználó bármelyik készséget megjelölheti meglévőként a CV sorával | F1 |
+| Q87 | Bemeneti korlátok: üzenet legfeljebb 3 000, CV legfeljebb 6 000 karakter, hosszabbnál őszinte elutasítás; egy kérés egy munkakör. Modellváltásnál (Q83) a CV-korlátot újraszámoljuk | F1 |
+| Q88 | Előre rögzített átállási szabály a Q73/Q76 méréseihez (ADR-012): prompt-gyorsítótár 1 024 MiB-bal, ha legalább 15%-kal gyorsabb és a memóriahatárok teljesülnek; `use_mmap`, ha a decode legfeljebb 5%-kal lassul és legalább 1 GB memória felszabadul | F4 |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -123,6 +130,6 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 
 1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
 2. M1 mérés kész (2026-12-13): a szabály szerint **az A módszer (LLM-kinyerés) marad a `cv_match`-ben**. Kötelező készségek, A / B / C: pontosság 78,9 / 54,6 / 65,9; visszahívás 25,8 / 71,4 / 63,3; F1 37,1 / 57,4 / 62,8. A B elvetése biztos (pontosságkülönbség −24,3 [−40,6; −6,6], határ −3), a C elvetése az óvatos szabályon múlik (−13,0 [−28,3; +5,6]). A Q68 fordított címkéivel a döntés ugyanaz. Az A gyenge visszahívásának fő oka a 0,851-es `tau_low` (Q78). A vezénylő külön kóddal újraszámolta a pontszámokat, a küszöböket, a C sávjait és az intervallumokat. Részletek: `spikes/reverse-matching/README.md`, „M1 part 2”.
-3. Utána egyetlen architect-kör (Q71): ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) Q69 ("nem találtam rá bizonyítékot a CV-ben"), a kinyerési ADR az M1 eredményével, és a Q70 ATS-alfejezet.
+3. A dokumentációs kör (Q71) kész (2026-12-13): DESIGN.md átdolgozva, ADR-007 és ADR-012 végleges, új ADR-013. A vezénylő átnézte; javítva: a qwen3-instruct „15%-kal gyorsabb” állítása csak az L2-képletből igaz, a mért kinyerő hívásban a gemma3 a gyorsabb (69 s vs. 90 s; ADR-007). Nyitott: Q83–Q88.
 4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). A módszerek mérése kész (2. pont).
 5. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).

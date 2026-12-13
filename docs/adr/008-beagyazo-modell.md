@@ -104,10 +104,12 @@ k = 20)`).
   azonosítóját, a revízió rövid hash-ét, a pontosságot és a dokumentum-konfigurációt, így
   modell- vagy pontosságváltáskor nem keveredik két vektortér.
 - Az e5-modellek `query:` / `passage:` előtagot várnak; ezt a protokoll kezeli, teszt ellenőrzi.
-- Az API induláskor ellenőrzi a modellfájl SHA-256-ját; eltérésnél nem indul (`/ready` hamis).
+- A modellfájlt az `ingest` tölti le a rögzített revízióval a `./data` alá, SHA-256-ellenőrzéssel
+  (STATUS Q47); a kép így kb. 0,5 GB-tal kisebb. Az API induláskor újra ellenőrzi az összeget;
+  eltérésnél nem indul (`/ready` hamis).
 - A minősítés küszöbei (ADR-006) és a fúziós súlyok (ADR-004) az **e5-small fp32** koszinuszára
   és rangsoraira illesztettek. A qint8 opció saját gyűjteményt és R1-ből származó saját `tau_low`-t
-  kíván; amíg ez nincs meg, a qint8 nem kapcsolható be (DESIGN 20. fejezet, nyitott pont).
+  kíván; amíg ez nincs meg, a qint8 nem kapcsolható be (STATUS Q40; DESIGN 12.3).
 - Az E1 mintabecslése szerint a 4 szálas építés a 15 perces korláton van (15,0 perc); a 8 szálas
   betöltés kb. kétszeres tartalékot ad. Kevesebb logikai magos gépen ez a tartalék elfogy.
 
@@ -120,7 +122,8 @@ k = 20)`).
 - **Egyszerzős CV- és álláshirdetés-készletek** (STATUS Q28, Q30). Az 50 CV-kifejezést (E1) és a
   60 álláshirdetés-részletet + 50 további CV-kifejezést (R1) egy szerző írta és címkézte, második
   címkéző nélkül; több elfogadható arany-URI könnyíti a találatot. Az arany címkéket nem
-  címkézzük újra (Q28); a valós próba az M1.
+  címkézzük újra (Q28). A valós próbán, az M1-ben a 142 bizonyíték-mondatból 107-nél volt a helyes
+  készség a szűrt top-5-ben (75%); a többinél maga a keresés hibázott.
 - **Windows, Docker nélkül.** A termékben a beágyazó WSL2 alatti Linux-konténerben fut; a
   `calibrate` (DESIGN 16.3) a konténerben újraméri a doc/s értéket.
 - **Pontos keresés.** Az E1 és az R1 pontos koszinusz-keresést használt; a Qdrant HNSW-indexe
