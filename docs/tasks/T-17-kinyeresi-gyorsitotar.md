@@ -73,6 +73,7 @@ Nem része a kártyának:
 - Az eredmény sorosítása a T-16 `ExtractionResult` Pydantic-modelljéből (`model_dump_json`).
 - Az ikerpár-teszt (T-15) bájtra azonos maszkolt szövegéből azonos kulcs és így azonos eredmény következik;
   ezt a T-19 e2e tesztje ellenőrzi.
+- Találatnál a hívásrekord a tárolt rekord másolata: `dataclasses.replace(record, cache_hit=True)` (T-03).
 
 ## Napló
 

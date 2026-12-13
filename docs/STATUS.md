@@ -20,7 +20,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 |---|---|---|---|---|---|---|
 | T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | implemented | `feat/cs-01-alapok` | 2026-12-13, implementer |
 | T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | implemented | `feat/cs-01-alapok` | 2026-12-13, implementer |
-| T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | new | `feat/t-03-llm-mag` | – |
+| T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | implemented | `feat/cs-01-alapok` | 2026-12-13, implementer |
 | T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | new | `feat/t-04-rag-algraf` | – |
 | T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | new | `feat/t-05-fo-allapot-utvalasztok` | – |
 | T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | new | `feat/t-06-vaz-csomopontok` | – |
@@ -169,12 +169,11 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q92 | Munkamenet: 19 munkacsomag, csomagonként egy ág, PR és átnézés; külön test-engineer csak a 13 garancia-kártyánál, a többi `solo` (`docs/tasks/README.md`). A CLAUDE.md „card by card” sora ehhez igazodik | F3 |
 | Q93 | A T-35 (keresés Qdrant nélkül) és a T-43 (B-abláció) a sor végére kerül, a DESIGN 19.2 „ha marad idő” listájára. A B hatását az M1 már 12 CV-n megmérte, az F4 csak 6-on tudná; Qdrant nélkül a rendszer T-35 nélkül is őszinte hibát ad | F2 |
 | Q94 | A terv 21 apró pontosítása (`docs/tasks/README.md`, P1–P21) bekerül a DESIGN megnevezett fejezeteibe | F2 |
+| Q95 | Foglalkozásnál a pontos egyezés (`exact`) csak az **elsődleges** címkére érvényes: ha a beírt szó pontosan egy foglalkozás elsődleges címkéje, a rendszer elfogadja; ha csak mellékcímke, visszakérdez, és az egyező foglalkozások állnak a lista elején. Ok: ma a „könyvelő” fölöslegesen visszakérdez (570 ilyen címke, ebből 566-ot a szabály megold), az „asszisztens” viszont kérdés nélkül „reklámügyintéző-asszisztens” lesz. Érinti: DESIGN 6.1, ADR-006, T-04. | F3, a T-04 előtt |
 
 ### Nyitott
 
-| ID | Javaslat | Fázis |
-|---|---|---|
-| Q95 | Foglalkozásnál a pontos egyezés (`exact`) csak az **elsődleges** címkére érvényes: ha a beírt szó pontosan egy foglalkozás elsődleges címkéje, a rendszer elfogadja; ha csak mellékcímke, visszakérdez, és az egyező foglalkozások állnak a lista elején. Ok: ma a „könyvelő” fölöslegesen visszakérdez (570 ilyen címke, ebből 566-ot a szabály megold), az „asszisztens” viszont kérdés nélkül „reklámügyintéző-asszisztens” lesz. Érinti: DESIGN 6.1, ADR-006, T-04. | F3, a T-04 előtt |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 

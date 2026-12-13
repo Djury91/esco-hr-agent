@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/t-03-llm-mag` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8 (bevezető, Promptok, 8.2 utolsó előtti sorai), 13; ADR-002, ADR-007; `local-llm` skill |
 
@@ -92,4 +92,4 @@ Fixture: `tests/support/llm.py` ad egy `scripted_client(responses)` segédet.
 
 ## Napló
 
-- (üres)
+- 2026-12-13, implementáló (solo): a tesztek előbb, aztán a kód; `poe check` zöld (226 teszt). A hívás-rekord kapott egy `outcome` mezőt (`ok`/`invalid`/`unavailable`), az `LlmRequest` egy `history` mezőt a javító hívás üzeneteihez, a háttér `model`/`digest` tulajdonságokat. A wheel tartalmazza a `prompts/repair_json.v1.md`-t. Leggyengébb pont: a `repair_text` a Pydantic hibaüzenetét adja vissza a modellnek, és egyedi validátor hibaüzenete tartalmazhat bemeneti értéket; javítás: a validátorok üzenete ne idézze a bemenetet (T-16/T-18 sémáinál ellenőrizni).
