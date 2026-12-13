@@ -343,7 +343,7 @@ azonosítójukat kapja (14. fejezet).
 | `candidates` | `list[Hit]` (fúzionált lista, top-k; találatonként `uri`, `rrf_score`, `dense_cos`, a három lista rangja) | `hybrid_retrieve` | felülírás |
 | `degraded` | `bool` (a sűrű lista nem volt elérhető) | `hybrid_retrieve` | felülírás |
 | `verdict` | `Literal["exact", "ambiguous", "insufficient"]` | `grade` | felülírás |
-| `result` | `RagResult` (ítélet, legfeljebb 5 találat URI-val, címkével, koszinusszal, nyelvjelzővel; `degraded`; `exact` esetén az egyező címke is) | `grade` | felülírás |
+| `result` | `RagResult` (ítélet, legfeljebb 5 találat URI-val, címkével, koszinusszal, nyelvjelzővel; `degraded`; `exact` esetén az egyező címke is; `trace`: a kipróbált lekérdezések és találatok, ebből lesz a fő állapot `rag_traces` mezője) | `grade` | felülírás |
 | `trace` | `list[TraceEvent]` | minden csomópont | hozzáfűzés |
 
 ## 6. A RAG-algráf
@@ -404,6 +404,10 @@ fúzionált sorrend szerint). Ok, a teljes v1.2.1 kiadáson mérve: 3 039 foglal
 címkéje más foglalkozásnál is szerepel („könyvelő”: 6), és ebből 566-nál csak egynek az elsődleges címkéje;
 fordítva, az „asszisztens” egyetlen foglalkozás mellékcímkéje, és tévesen „reklámügyintéző-asszisztens”
 lenne belőle.
+
+Címkeegyezést csak az eredeti bemenet adhat. Az újrapróbálásnál a modell által átfogalmazott szavak csak a
+keresésbe mennek: ha köztük véletlenül egy elsődleges címke van, az is csak `ambiguous`, mert a modell tippjét
+ember nélkül nem fogadjuk el.
 
 Az `exact` fogalom az eredmény első helyére kerül, mögötte a fúzionált lista, hogy a felület az
 alternatívákat is mutathassa. Foglalkozásnál a

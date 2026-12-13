@@ -69,3 +69,6 @@ a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 | P19 | Ha két azonos szövegű CV egyszerre érkezik, a kinyerés egyszer fut. Az ikerpár-garancia (15.1) csak így igaz párhuzamos ágakon. | 15.1 | T-17, T-19 |
 | P20 | A védett és a tiltott szavak kifejezésekre illesztenek, nem szótövekre: az „egészségügyi asszisztens” és a „Korábban dolgozott…” nem eshet ki. | 7, 14.3 | T-15, T-32 |
 | P21 | Apróságok: a nyers ESCO-fájlok elrendezése az E0 szerinti (fogalmanként egy JSON); a tesztmappák a csomagokat követik; a p50/p95/p99 a legközelebbi rang módszerével készül; a CI a `poe check`-et futtatja GitHub Actionsben. | 10.2, 16.2, 17 | T-01, T-08, T-45 |
+| P22 | A `TraceEvent` és a `traced` a közös `trace.py`-ba kerül (T-04), mert a RAG-algráf is használja, és a T-05 épül a T-04-re. | 4.2, 5.2 | T-04 |
+| P23 | Az átfogalmazott lekérdezés nem adhat `exact` ítéletet: címkeegyezést csak az eredeti bemenet adhat. | 6.1 | T-04 |
+| P24 | A `RagResult` a kipróbált kereséseket is visszaadja (`trace`), ebből lesz a fő állapot `rag_traces` mezője. | 5.1, 5.2 | T-04 |

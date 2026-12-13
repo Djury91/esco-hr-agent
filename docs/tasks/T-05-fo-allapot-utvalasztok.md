@@ -21,7 +21,7 @@ törzsét írja.
 
 Módosítható fájlok:
 
-- `src/esco_hr_agent/graph/__init__.py`, `state.py`, `trace.py`, `routers.py`
+- `src/esco_hr_agent/graph/__init__.py`, `state.py`, `routers.py`
 - `tests/graph/test_state.py`, `tests/graph/test_routers.py`, `tests/graph/test_trace.py`
 
 Nem része a kártyának:
@@ -46,9 +46,9 @@ Nem része a kártyának:
   az eredmény az `alias` („A jelölt”, „B jelölt”, …) sorrendjében rendezett, vagyis feltöltési
   sorrendű; nincs rangsor. Az eredmény nem függ az érkezési sorrendtől.
 - **AC-4:** A `trace`, `rag_traces`, `errors` mezők hozzáfűző reducerrel (`operator.add`).
-- **AC-5:** `traced("node_name")` dekorátor: egy aszinkron csomópontfüggvényt úgy csomagol, hogy a
-  visszaadott részleges frissítés `trace` listájában pontosan egy `TraceEvent` van (`node`, `started_at`,
-  `ended_at`, `llm_calls` a `call_log`-ból, `elapsed_ms`). Kivételnél nem nyel el hibát.
+- **AC-5:** A T-04 `traced` dekorátora (`esco_hr_agent.trace`) az `AgentState`-tel fordított gráfban is működik:
+  két egymás utáni és két párhuzamos (`Send`) csomópont eseményei mind megvannak, csomópontonként pontosan egy, és
+  minden esemény csak a saját ága LLM-hívásait tartalmazza.
 - **AC-6:** A routerek tiszta függvények: `route_after_guard`, `route_after_plan`,
   `route_after_resolve`, `route_after_select`, `route_after_assess`, `route_after_prepare`,
   `route_after_approve`, és `candidate_sends(state, mode)` (egy `Send` CV-nként, a CV-k
@@ -77,7 +77,7 @@ Nem része a kártyának:
 | AC-2 | `tests/graph/test_state.py` | modellek alapértékei; `PiiFinding` nem fogad értéket | mock |
 | AC-3 | `tests/graph/test_state.py` | fordított érkezési sorrend; duplikált `cv_id` | mock |
 | AC-4 | `tests/graph/test_state.py` | két frissítés összefűzése | mock |
-| AC-5 | `tests/graph/test_trace.py` | egy esemény; LLM-hívások a `call_log`-ból; kivétel továbbmegy | mock |
+| AC-5 | `tests/graph/test_trace.py` | egymás utáni és párhuzamos csomópontok a fordított gráfban; nincs keveredő hívásrekord | mock |
 | AC-6 | `tests/graph/test_routers.py` | a 4.3 minden sora táblázatos teszttel; `Send`-ek sorrendje | mock |
 | AC-7 | `tests/graph/test_routers.py` | fatal; out_of_scope; hiányzó CV; hiányzó munkakör; ismeretlen címke | mock |
 | AC-8 | `tests/graph/test_routers.py` | session URI-val/nélkül; `reselect` | mock |
@@ -96,9 +96,7 @@ Nem része a kártyának:
   a `guard_input` olvassa ki a tárból, ugyanúgy, mint a CV-ket.
 - `ChatRequest.confirmations`: kulcs `(cv_id, occupation_uri, skill_uri)`, érték `has`/`has_not` és a
   `line` (DESIGN 11.3).
-- A hívásrekordokat a T-03 `recording_calls()` kontextuskezelőjével gyűjtsd: csomópontonként saját lista, így a
-  párhuzamos `Send`-ágak rekordjai nem keverednek. A rekord `outcome` mezője (`ok`/`invalid`/`unavailable`) is
-  kerüljön a nyomkövetésbe.
+- A `TraceEvent`, a `traced` és a `RagTrace` a T-04-ben készül el; itt csak használni kell őket.
 
 ## Napló
 
