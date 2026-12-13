@@ -14,7 +14,8 @@ egy foglalkozáshoz kötelezőként és opcionálisként is szerepel, csak köte
 
 - **Forrás:** az ESCO nyilvános REST API-ja, <https://ec.europa.eu/esco/api>, `selectedVersion=v1.2.1`.
 - **Licencalap:** szabad újrafelhasználás a 2011/833/EU bizottsági határozat alapján,
-  forrásmegjelöléssel; az átalakított változatot jelölni kell.
+  forrásmegjelöléssel; az átalakított változatot jelölni kell. Erre a mappára ez vonatkozik, nem a repó kódjának
+  licence.
 
 ## Fájlok
 

@@ -14,6 +14,9 @@ English as a marked fallback.
 - **3 039 occupations, 13 939 skills**; every concept has a `hu` and an `en` preferred label and
   description. Hungarian alternative labels: 87% of the occupations, 14% of the skills.
 - 17 013 requests, 0 errors, 28 minutes at 6 parallel requests; 425 MB raw.
+- 223 Hungarian skill names contain a non-breaking hyphen (U+2011). Compare labels only through
+  `normalise_label`, which folds hyphens and drops invisible characters. 11 Hungarian descriptions
+  hold real line breaks, 3 English ones a literal `&gt;`.
 - `hiddenLabel` is always empty; no skill is essential and optional for the same occupation.
 - The `/search` `offset` is a **page index**. The API's own `_links` drop the version pin: never
   follow them, build every request with `selectedVersion=v1.2.1`.

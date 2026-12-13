@@ -11,12 +11,14 @@ from pathlib import Path
 
 import pytest
 
+from esco_hr_agent.esco.catalogue import normalise_label
 from esco_hr_agent.esco.models import Occupation, Skill
 from esco_hr_agent.esco.snapshot import SnapshotManifest, read_snapshot
 from esco_hr_agent.esco.snapshot_build import snapshot_paths
 from esco_hr_agent.esco.verify import EXPECTED_COUNTS, verify
 
 RELEASE = "v1.2.1"
+TYPED_WITH_OTHER_HYPHENS = 200  # at least: names that ESCO writes with a non-breaking hyphen
 SIZE_LIMIT_BYTES = 20 * 1000 * 1000  # STATUS Q7
 FOOTER = (
     "Ez a szolgáltatás az Európai Bizottság ESCO osztályozását használja. "
@@ -147,3 +149,14 @@ def test_the_readme_gives_the_commands_to_rebuild(readme: str) -> None:
 
 def test_the_readme_is_short(readme: str) -> None:
     assert len(readme.splitlines()) <= 60
+
+
+def test_every_hungarian_name_matches_when_it_is_typed_with_a_plain_hyphen(
+    records: list[Occupation | Skill],
+) -> None:
+    names = [record.preferred_label.hu for record in records]
+    special = [name for name in names if "\u2011" in name]
+
+    assert len(special) >= TYPED_WITH_OTHER_HYPHENS
+    for name in special:
+        assert normalise_label(name) == normalise_label(name.replace("\u2011", "-"))

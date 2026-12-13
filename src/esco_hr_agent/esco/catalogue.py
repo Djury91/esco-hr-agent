@@ -48,6 +48,12 @@ CREATE TABLE relation (
 ) WITHOUT ROWID;
 """
 
+# Hyphens and dashes (U+2010 to U+2015, the minus sign) are "-"; the zero-width characters, the
+# byte order mark and the soft hyphen are nothing.
+_SAME_CHARACTER: dict[int, str | None] = {
+    **dict.fromkeys([*range(0x2010, 0x2016), 0x2212], "-"),
+    **dict.fromkeys([0x00AD, 0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF]),
+}
 # Includes the Hungarian and typographic quotes (the last two are the single ones), because a
 # user may well write „szakács”.
 _EDGE_PUNCTUATION = " .,;:!?\"'()[]-–—…„”“»«\u2018\u2019"
@@ -95,8 +101,12 @@ class SkillLinks(NamedTuple):
 
 
 def normalise_label(text: str) -> str:
-    """The key of the exact label match: NFC, casefold, one space, no edge punctuation."""
-    folded = unicodedata.normalize("NFC", text).casefold()
+    """The key of the exact label match: NFC, casefold, one space, no edge punctuation.
+
+    Every hyphen and dash becomes "-" and invisible characters are dropped: ESCO writes 223
+    Hungarian skill names with a non-breaking hyphen, which nobody types.
+    """
+    folded = unicodedata.normalize("NFC", text).casefold().translate(_SAME_CHARACTER)
     return " ".join(folded.split()).strip(_EDGE_PUNCTUATION)
 
 

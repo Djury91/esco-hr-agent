@@ -71,7 +71,11 @@ def read_manifest(path: Path) -> SnapshotManifest:
 
 
 class SnapshotSource:
-    """A written snapshot, read back only if it still has the hash and counts of its manifest."""
+    """A written snapshot, read back only if it still has the hash and counts of its manifest.
+
+    The manifest comes with the file, so this finds damage, not forgery; the links and labels
+    are the job of `verify`, which every consumer runs on the records (T-13).
+    """
 
     def __init__(self, snapshot_path: Path, manifest_path: Path) -> None:
         self._snapshot_path = snapshot_path

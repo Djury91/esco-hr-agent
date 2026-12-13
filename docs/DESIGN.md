@@ -793,7 +793,8 @@ CV-nként kb. 2 perc; kihagyható, mock módban kimarad. Az értékelés nem has
 
 A „skálázható adatintegráció” itt azt jelenti, hogy a forrás cserélhető (`Source` protokoll:
 API, snapshot, később az ESCO hivatalos CSV-csomagja), a szakaszok függetlenül futtathatók és
-gyorsítótárazhatók, és egy új ESCO-kiadás vagy nyelv hozzáadása csak konfiguráció.
+gyorsítótárazhatók. Egy új ESCO-kiadáshoz a kiadás neve és az elvárt darabszámok (`EXPECTED_COUNTS`) változnak, a szakaszok
+nem.
 
 ## 11. API és felhasználói felület
 

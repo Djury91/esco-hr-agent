@@ -50,6 +50,8 @@ MAX_ATTEMPTS = 6
 BACKOFF_BASE_S = 2.0
 BACKOFF_CAP_S = 60.0
 PROGRESS_EVERY = 200
+# A server that fails this many concepts in a row is down: stop instead of retrying all the rest.
+MAX_FAILURES_IN_A_ROW = 20
 # Sanity bound on a reported total (v1.2.1 has 13 939 skills); a larger one is a broken response.
 MAX_REPORTED_TOTAL = 100_000
 SAMPLE_SEED = 20261211
@@ -378,8 +380,24 @@ class _Tally:
     started: float = field(default_factory=time.perf_counter)
     fetched: int = 0
     failed: list[FailedConcept] = field(default_factory=list)
+    _failed_in_a_row: int = 0
 
-    def done(self) -> None:
+    def success(self) -> None:
+        self.fetched += 1
+        self._failed_in_a_row = 0
+        self._report()
+
+    def failure(self, concept: FailedConcept) -> None:
+        self.failed.append(concept)
+        self._failed_in_a_row += 1
+        self._report()
+        if self._failed_in_a_row >= MAX_FAILURES_IN_A_ROW:
+            raise FetchError(
+                f"{self._failed_in_a_row} fogalom egymás után sikertelen, az API nem válaszol "
+                f"rendesen. Az utolsó hiba: {concept.error}"
+            )
+
+    def _report(self) -> None:
         finished = self.fetched + len(self.failed)
         if self.on_progress is not None and (
             finished % PROGRESS_EVERY == 0 or finished == self.todo
@@ -413,10 +431,10 @@ async def _worker(
             return
         try:
             await _fetch_concept(api, out_dir, kind, uri)
-            tally.fetched += 1
         except (ConceptRequestError, ValueError) as exc:
-            tally.failed.append(FailedConcept(kind, uri, str(exc)[:300]))
-        tally.done()
+            tally.failure(FailedConcept(kind, uri, str(exc)[:300]))
+        else:
+            tally.success()
 
 
 def _plan(
@@ -488,14 +506,26 @@ class _Job:
 
 
 def _prepare(out_dir: Path, release: str) -> int:
-    """Create the folder, refuse one of another release, drop half-written files."""
+    """Create the folder, refuse one of another or unknown release, drop half-written files.
+
+    The raw documents do not name their release, only the manifest does. It is therefore written
+    before the first request, so that a killed run never leaves files of an unknown release.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = read_json(out_dir / MANIFEST_NAME)
     if isinstance(manifest, dict) and manifest.get("release") != release:
         raise FetchError(
             f"A mappa a(z) {manifest.get('release')} kiadást tartalmazza, nem a(z) {release}"
         )
-    return remove_stale_temp_files(out_dir)
+    stale = remove_stale_temp_files(out_dir)
+    if not isinstance(manifest, dict):
+        if any(path.suffix == ".json" for path in raw_files(out_dir)):
+            raise FetchError(
+                f"A mappában nyers fájlok vannak olvasható {MANIFEST_NAME} nélkül, ezért a "
+                "kiadásuk ismeretlen. Adj meg üres mappát."
+            )
+        write_atomic(out_dir / MANIFEST_NAME, json.dumps({"release": release}).encode("utf-8"))
+    return stale
 
 
 def is_release(text: str) -> bool:

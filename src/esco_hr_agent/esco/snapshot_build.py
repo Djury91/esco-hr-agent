@@ -3,8 +3,9 @@
 `build_snapshot` reads a source, verifies the records and only then writes. The two files (the
 snapshot and its manifest) are first written into a staging folder inside the target folder and
 moved into place at the very end. If a move fails half way, the earlier files are put back, so a
-failed or interrupted build leaves them as they were. The manifest text is canonical (sorted
-keys, LF, no time, no path) and is the T-02 manifest unchanged.
+failed build or a Ctrl+C leaves them as they were. Only a hard kill between the two moves can leave
+a pair that does not match, and `SnapshotSource` refuses that. The manifest text is
+canonical (sorted keys, LF, no time, no path) and is the T-02 manifest unchanged.
 """
 
 import json

@@ -237,6 +237,74 @@ def test_a_server_that_keeps_failing_is_given_up_on_and_listed(tmp_path: Path) -
     assert manifest_of(tmp_path)["complete"] is False
 
 
+def test_a_server_that_is_down_for_everything_stops_the_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Without this the run would grind through 17 000 concepts, a minute of retries for each."""
+    monkeypatch.setattr(fetch, "MAX_FAILURES_IN_A_ROW", 3)
+
+    def hook(request: httpx.Request) -> httpx.Response | None:
+        return httpx.Response(503, text="down") if "/resource" in request.url.path else None
+
+    with pytest.raises(FetchError, match="egymás után"):
+        run_fetch(tmp_path, FakeEsco(hook=hook), concurrency=1)
+
+    run = manifest_of(tmp_path)["runs"][-1]
+    assert len(run["failed"]) == 3
+    assert "egymás után" in run["fatal"]
+
+
+def test_scattered_failures_do_not_stop_the_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(fetch, "MAX_FAILURES_IN_A_ROW", 2)
+    broken = {OCCUPATIONS[0], SKILLS[0], SKILLS[2]}
+
+    def hook(request: httpx.Request) -> httpx.Response | None:
+        uri = request.url.params.get("uri")
+        return httpx.Response(404, text="no") if uri in broken else None
+
+    report = run_fetch(tmp_path, FakeEsco(hook=hook), concurrency=1)
+
+    assert {f.uri for f in report.failed} == broken
+
+
+def test_a_cut_off_search_page_is_fetched_again_on_resume(tmp_path: Path) -> None:
+    run_fetch(tmp_path, FakeEsco())
+    page = tmp_path / "search" / "skill" / "page-0001.json"
+    whole = page.read_bytes()
+    doc = json.loads(whole)
+    doc["_embedded"]["results"] = doc["_embedded"]["results"][:1]
+    page.write_text(json.dumps(doc), encoding="utf-8")
+    fake = FakeEsco()
+
+    run_fetch(tmp_path, fake)
+
+    assert page.read_bytes() == whole
+    assert len(fake.requests) == 1
+
+
+def test_a_run_that_dies_before_its_first_manifest_still_names_its_release(tmp_path: Path) -> None:
+    def die(request: httpx.Request) -> httpx.Response | None:
+        assert manifest_of(tmp_path)["release"] == RELEASE
+        return None
+
+    run_fetch(tmp_path, FakeEsco(hook=die))
+
+    assert len(manifest_of(tmp_path)["runs"]) == 1
+
+
+def test_raw_files_of_an_unknown_release_are_refused(tmp_path: Path) -> None:
+    run_fetch(tmp_path, FakeEsco())
+    (tmp_path / "manifest.json").unlink()
+    fake = FakeEsco()
+
+    with pytest.raises(FetchError, match="manifest"):
+        run_fetch(tmp_path, fake)
+
+    assert fake.requests == []
+
+
 def test_a_client_error_is_not_retried(tmp_path: Path) -> None:
     fake = FakeEsco(hook=reject(uuid_of(SKILLS[0])))
     sleeps: list[float] = []
