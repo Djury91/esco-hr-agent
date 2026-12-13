@@ -119,7 +119,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Fázis |
+|---|---|---|
+| Q89 | A Q83 mérésének újraindítása. Az első indítást a Claude Code alacsony memória miatt kb. 20 másodperc után leállította, a modell betöltésekor (háttérfolyamat volt); eredmény nem született, a konténer leállítva. Javaslat: újraindítás előtérben, 2–3 CV-s szakaszokban (egyenként legfeljebb 10 perc, CV-nként mentve), a futtató saját memóriafigyelőjével (leáll 1,5 GB szabad memória alatt vagy 90%-os lefoglaltságnál) | F1 |
 
 ### A felhasználó teendője (nem döntés)
 
