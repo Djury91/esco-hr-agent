@@ -26,6 +26,7 @@ Módosítható fájlok:
 - `pyproject.toml`, `uv.lock` (csak ha a csoportok szétválasztása módosítást kér)
 - `tests/docker/test_compose_static.py`, `tests/docker/test_dockerfile_static.py`,
   `tests/docker/test_ollama_init.py`, `tests/docker/test_docker_run.py` (`docker` jelölő)
+- `tests/unit/test_markers.py` (csak a négy `test_sample_*` helykitöltő cseréje)
 - `CLAUDE.md` („Commands” tábla: `docker compose` sorok)
 
 Nem része a kártyának:
@@ -112,6 +113,9 @@ Nem része a kártyának:
   átadásban szerepel.
 - A Windows- és WSL-beállítások (`.wslconfig` `memory=6GB`, lapozófájl) nem a repó részei: a README
   (T-48) írja le; a T-29 ellenőrzi őket.
+- Üres környezeti változó (`NUM_CTX=`) indítási hiba (T-01): a compose-fájlok csak kitöltött értéket adjanak át.
+- A T-01 négy `test_sample_*` helykitöltő tesztje itt törlendő, mert addigra mindegyik jelölőnek van valódi
+  tesztje; a kiválasztást ellenőrző tesztek ezekre álljanak át.
 - A `compose.yaml` `ollama` szolgáltatása nem állít `num_thread`-et: azt a kérés `options`-e adja (T-07).
 
 ## Napló

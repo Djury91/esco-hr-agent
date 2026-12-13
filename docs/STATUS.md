@@ -18,7 +18,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 
 | ID | Cím | Méret | Függ | Állapot | Ág | Utolsó átadás |
 |---|---|---|---|---|---|---|
-| T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | new | `feat/t-01-projektvaz` | – |
+| T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | implemented | `feat/cs-01-alapok` | 2026-12-13, implementer |
 | T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | new | `feat/t-02-esco-katalogus` | – |
 | T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | new | `feat/t-03-llm-mag` | – |
 | T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | new | `feat/t-04-rag-algraf` | – |

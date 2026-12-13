@@ -26,6 +26,9 @@ data/models/
 *.sqlite
 *.sqlite-journal
 
+# Runtime state of the API (sessions, checkpoints, caches)
+app-state/
+
 # Experiments and scratch work
 spikes/**/out/
 

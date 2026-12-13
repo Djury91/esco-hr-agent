@@ -1020,6 +1020,9 @@ kell, saját `tau_low`-t, saját gyűjteményt és VNNI-ellenőrzést kíván (A
   töröl, a feltöltött CV-k kinyerési gyorsítótárát és a megerősítéseket is; alapból 24 órás lejárat.
   A bemutató (szintetikus) CV-k gyorsítótára megmarad. A naplók szöveget nem, csak hash-t, hosszt és
   számlálókat tartalmaznak.
+- **Nincs külső nyomkövetés:** a LangGraph magával hozza a LangSmith klienst, amely a `LANGSMITH_TRACING`
+  (vagy a régi `LANGCHAIN_TRACING_V2`) változó hatására külső szolgáltatásnak küldené a promptokat. Az API
+  induláskor kóddal kikapcsolja, a környezettől függetlenül (T-22).
 
 ### 14.2 Nem megbízható bemenet
 
@@ -1289,7 +1292,7 @@ Dockerfile, compose.yaml, compose.mock.yaml, compose.dev.yaml
 | Elem | Verzió | Forrás / megjegyzés |
 |---|---|---|
 | Python | 3.12 | `pyproject.toml` |
-| LangGraph | 1.3.2 (`langgraph-checkpoint` 4.3.2) | PyPI, 2026-12-10; S2 ezen futott. `>=1.3,<1.4`, pontosan a `uv.lock`-ban |
+| LangGraph | 1.3.3 (`langgraph-checkpoint` 4.3.2) | PyPI, 2026-12-12; S2 még az 1.3.2-n futott, a járó váz tesztjei (T-06) az 1.3.3-on ismétlik meg a mintáit. `>=1.3,<1.4`, pontosan a `uv.lock`-ban |
 | `langgraph-checkpoint-sqlite` | 3.2.0 | aszinkron SQLite checkpointer |
 | FastAPI / Streamlit / Pydantic | 0.167 / 1.68 / 2.14 | PyPI, 2026-12 |
 | `qdrant-client` / Qdrant szerver | 1.20.1 / `v1.20.3` | |
