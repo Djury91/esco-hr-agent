@@ -117,6 +117,9 @@ Nem része a kártyának:
 - A T-01 négy `test_sample_*` helykitöltő tesztje itt törlendő, mert addigra mindegyik jelölőnek van valódi
   tesztje; a kiválasztást ellenőrző tesztek ezekre álljanak át.
 - A `compose.yaml` `ollama` szolgáltatása nem állít `num_thread`-et: azt a kérés `options`-e adja (T-07).
+- A T-13-ból: az `ingest` szolgáltatás parancsa `ingest all --download-model` (kapcsoló nélkül csak ellenőriz, nem tölt
+  le); csúcsmemóriája 2,2 GiB, első futása kb. 9 perc a gazdagépen. Két egyidejű betöltés ellen nincs zár: a compose-ban
+  egyetlen `ingest` fusson.
 
 ## Napló
 

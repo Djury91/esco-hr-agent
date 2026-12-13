@@ -63,24 +63,28 @@ def _replace_atomically(path: Path, data: bytes) -> None:
         raise
 
 
+def snapshot_content(records: Iterable[Occupation | Skill]) -> bytes:
+    """The uncompressed snapshot: one canonical line per record, sorted by kind and URI."""
+    ordered = sorted(records, key=lambda record: (record.kind, record.uri))
+    return "".join(record_to_line(record) + "\n" for record in ordered).encode("utf-8")
+
+
 def write_snapshot(
     records: Iterable[Occupation | Skill], path: Path, *, release: str
 ) -> SnapshotManifest:
     """Write the records as a deterministic snapshot and return its manifest."""
-    ordered = sorted(records, key=lambda record: (record.kind, record.uri))
-    keys = [(record.kind, record.uri) for record in ordered]
-    if len(set(keys)) != len(keys):
+    records = list(records)
+    if len({(record.kind, record.uri) for record in records}) != len(records):
         raise SnapshotError("A snapshotban ismétlődő (fajta, URI) pár van.")
-    text = "".join(record_to_line(record) + "\n" for record in ordered)
-    content = text.encode("utf-8")
+    content = snapshot_content(records)
     data = _gzip_bytes(content)
     _replace_atomically(path, data)
     return SnapshotManifest(
         release=release,
         sha256=hashlib.sha256(data).hexdigest(),
         content_sha256=hashlib.sha256(content).hexdigest(),
-        occupations=sum(isinstance(record, Occupation) for record in ordered),
-        skills=sum(isinstance(record, Skill) for record in ordered),
+        occupations=sum(isinstance(record, Occupation) for record in records),
+        skills=sum(isinstance(record, Skill) for record in records),
         size_bytes=len(data),
     )
 

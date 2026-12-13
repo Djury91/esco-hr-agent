@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-09, T-10, T-11, T-12 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.2 (5.–8. lépés), 12.1 (`ingest`), 13; ADR-003, ADR-008; STATUS Q26, Q47 |
 
@@ -23,6 +23,7 @@ Módosítható fájlok:
 
 - `src/esco_hr_agent/ingest/pipeline.py`, `report.py`, `ingest/cli.py` (az `all`, `catalogue`,
   `lexical`, `dense` alparancsok)
+- `src/esco_hr_agent/esco/catalogue.py` (`Catalogue.uris_of`) és `tests/unit/test_catalogue.py` (a megjegyzések szerint)
 - `CLAUDE.md` („Commands” tábla: az `ingest` leírása)
 - `tests/ingest/test_pipeline.py`, `tests/ingest/test_pipeline_real.py` (`embed` jelölő)
 
@@ -97,4 +98,16 @@ Nem része a kártyának:
 
 ## Napló
 
-- (üres)
+- 2026-12-13, implementer (solo, a tesztek előbb): `ingest/pipeline.py`, `ingest/report.py`, a CLI új alparancsai
+  (`all`, `catalogue`, `lexical`, `dense`; argumentum nélkül `all`; `all --stage X` ismételhető), `Catalogue.uris_of(kind)`
+  (rendezett `tuple`). `poe check` zöld: 1728 sikeres, 23 kijelölés nélkül (+47 teszt: 45 a `test_pipeline.py`-ban, 2 a katalógusban).
+  Az AC-9 kézi (a tulajdonos futtatja): `uv run pytest -m "embed and docker" tests/ingest/test_pipeline_real.py -s`.
+  Az idempotencia a tartalomból jön: a szakasz bemeneti kulcsa a snapshot tartalom-hash-éből, a szakasz moduljainak
+  forrás-hash-éből (sorvég-független) és a könyvtárverziókból áll; a kimeneti fájlok SHA-256-ja a manifestben van, és
+  a tartalom is egyeznie kell a snapshottal (URI-k); a sűrű szakasz mindig a Qdranttól kérdez. Amit nem vesz észre:
+  a beágyazó kódjának vagy az ONNX-futtatónak a változása azonos modellrögzítés mellett; a szerveren módosított
+  vektor ép payloaddal; a megnevezetteken (`bm25s`, `PyStemmer`, `numpy`) kívüli könyvtár változása. Ilyenkor az
+  üzemeltető törli a gyűjteményt vagy az indexmappát. Legfőbb gyenge pont: nincs zár két egyidejű futás ellen.
+- 2026-12-13, vezénylő: átnézés és **AC-9 valódi modellel, valódi Qdranttal**: teljes építés 9,1 és 9,4 perc (két futás), csúcsmemória 2,2 GiB, változatlan második futás 5,6 s (`docs/measurements/ingest.md`). Leállított Qdrantnál a várt üzenet és a 2-es kilépési kód jött, a kész szakaszok megmaradtak. A kész kereső valódi kérdésekre is kipróbálva.
+  - **Javítva:** a hátralévő idő a rekordszámból 3 percet ígért a 9 helyett; most a szöveghosszból számol. A tartalom-hash számítása egy helyen van (`esco/snapshot.py::snapshot_content`), nem két példányban. A `poe` súgója és a CLAUDE.md pontosítva.
+  - **Nyitva hagyva:** nincs zár két egyidejű betöltés ellen (a T-28 jegyzete: a compose-ban egyetlen `ingest` fusson).

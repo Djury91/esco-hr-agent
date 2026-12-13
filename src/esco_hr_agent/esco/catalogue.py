@@ -333,6 +333,11 @@ class Catalogue:
             rows = self._query("SELECT 1 FROM concept WHERE uri = ? AND kind = ?", (uri, kind))
         return bool(rows)
 
+    def uris_of(self, kind: Kind) -> tuple[str, ...]:
+        """Every URI of the kind, sorted (the document order of the BM25 indexes)."""
+        rows = self._query("SELECT uri FROM concept WHERE kind = ? ORDER BY uri", (kind,))
+        return tuple(uri for (uri,) in rows)
+
     def skills_of(self, occupation_uri: str) -> SkillLinks:
         """The essential and optional skill URIs of an occupation, in snapshot order."""
         if not self.exists(occupation_uri, "occupation"):

@@ -57,9 +57,9 @@ conventional style with a scope: `feat(rag): …`.
 | `uv run poe test-manual` | Tests marked `embed`, `docker` or `network` (need the embedder file, Docker or internet) |
 | `uv run poe ingest fetch` / `check` | `fetch` downloads the pinned ESCO release into `data/raw/esco/<release>/` (resumable, about 28 min, `--limit N` for a smoke run); `check` verifies a raw folder offline and writes nothing |
 | `uv run poe ingest snapshot --raw data/raw/esco/v1.2.1` | checks the raw folder, normalises it and writes `data/snapshot/` (about 15 s); a failed run leaves the earlier snapshot untouched; compare `content_sha256`, not the gzip hash |
+| `uv run poe ingest` (`all`, or `catalogue` / `lexical` / `dense`, or `all --stage X`) | builds from `data/snapshot/` into `data/index/`: the SQLite catalogue, four BM25 files, the Qdrant collection (`QDRANT_URL`, default `127.0.0.1:6333`), then `manifest.json`. About 9 minutes the first time, 6 s when nothing changed. Idempotent: a finished stage is skipped, a cut run continues; `dense` re-embeds only records whose `content_hash` is not stored. Checks the model file's SHA-256 first (`--download-model` fetches it, at most 3 tries). Exit 2 and a Hungarian message on a bad snapshot, a missing Qdrant or model file, a full disk |
 
-More commands (the full `ingest`, eval, calibrate, loadtest) arrive with their phases; add them
-here.
+More commands (eval, calibrate, loadtest) arrive with their phases; add them here.
 
 On Windows set `PYTHONIOENCODING=utf-8` in the Bash tool. If it does not find `uv` or `gh`, run
 `export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"` first.

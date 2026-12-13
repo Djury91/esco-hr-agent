@@ -246,6 +246,22 @@ def test_exists_with_and_without_a_kind(catalogue: Catalogue) -> None:
     assert not catalogue.exists("")
 
 
+def test_uris_of_lists_the_uris_of_one_kind_sorted(catalogue: Catalogue) -> None:
+    records = fixture.mini_records()
+    for kind in ("occupation", "skill"):
+        expected = tuple(sorted(r.uri for r in records if r.kind == kind))
+        assert catalogue.uris_of(kind) == expected
+    assert len(catalogue.uris_of("occupation")) == fixture.OCCUPATION_COUNT
+    assert len(catalogue.uris_of("skill")) == fixture.SKILL_COUNT
+
+
+def test_uris_of_on_a_closed_catalogue_is_an_error(tmp_path: Path) -> None:
+    opened = Catalogue.open(built(tmp_path), expected_release=RELEASE)
+    opened.close()
+    with pytest.raises(CatalogueClosedError):
+        opened.uris_of("skill")
+
+
 def test_skills_of_gives_essential_and_optional_separately_in_order(
     catalogue: Catalogue,
 ) -> None:
