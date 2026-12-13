@@ -102,13 +102,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q72 | Az M1 folytatása kikapcsolt prompt-gyorsítótárral (`LLAMA_ARG_CACHE_RAM=0` a konténer környezetében; az `ollama_lib` ezt is ellenőrzi, és nélküle újraindítja a konténert). Az A módszer mind a 12 CV-n újrafut ugyanazzal a beállítással (kb. 20 perc), egy A-hívás kétszer is lefut (ismételhetőség temperature 0 mellett), utána a C (437 rövid hívás, kb. 45 perc) és az `evaluate.py` | F1 |
 | Q73 | Termék: az Ollama-szolgáltatás alapból `LLAMA_ARG_CACHE_RAM=0` beállítással fut (korlátos memória, ismételhetőség); a terheléses teszt egyszer 1024 MiB-os korláttal is mér, és ha az érdemben gyorsabb, az ADR-012 erre vált. Ugyanide: 5xx válasznál egy újrapróbálás, a második hibánál zárt hibázás, és ez látszik a nyomkövetésben (LLM-kliens kártya) | F1 |
 | Q74 | A Docker WSL-virtuális gépe: `%UserProfile%\.wslconfig` → `[wsl2] memory=8GB` és `[experimental] autoMemoryReclaim=dropCache`, majd `wsl --shutdown` és a Docker Desktop újraindítása. Ok: a CPU-s Ollama kikapcsolja az mmap-et, így a modellfájl a lapgyorsítótárban is ott marad (a VM 7,5 GB-ra nőtt, a szabad memória 0,46 GB lett); a VM-en belüli `drop_caches` nem adja vissza a memóriát a Windowsnak (csak a tömörített memória nőtt 0,7-ről 3,7 GB-ra). Utána az M1 folytatódik; a futtatók induláskor is ellenőrzik az 1,5 GB-os határt. A 8 GB-os VM-korlát a DESIGN §12 / ADR-012 referenciaprofiljába kerül | F1 |
+| Q75 | `.wslconfig`: `memory=6GB` (most 8GB). Mérés 8 GB-tal, betöltött modellel (2026-12-13): a VM a teljes 8 GB-ot lefoglalja (vmmemWSL private 8,0 GB; a VM-en belül 4,4 GB használt + 3,5 GB lapgyorsítótár), a Windows szabad memóriája 1,4–2,4 GB, a commit 20,4 / 21,1 GB. Az M1-hez a VM-ben csak az Ollama fut (konténer 3,8 GiB); 6 GB-tal a gyorsítótár korlátos, a Windows-oldalon kb. 3,5 GB marad. Ehhez még egy `wsl --shutdown` és Docker Desktop-újraindítás kell. A termék VM-kerete (Ollama + Qdrant + API) az F4-ben mérve dől el (DESIGN §12, ADR-012) | F1 |
+| Q76 | Az F4 terheléses teszt egyszer `use_mmap: true` Ollama-opcióval is mér: CPU-n az Ollama alapból kikapcsolja az mmap-et, ezért a modell kétszer foglal memóriát (saját másolat + fájlgyorsítótár). Ha a sebesség nem romlik érdemben, az ADR-012 erre vált | F4 |
 
 ### Nyitott
 
-| ID | Javaslat | Fázis |
-|---|---|---|
-| Q75 | `.wslconfig`: `memory=6GB` (most 8GB). Mérés 8 GB-tal, betöltött modellel (2026-12-13): a VM a teljes 8 GB-ot lefoglalja (vmmemWSL private 8,0 GB; a VM-en belül 4,4 GB használt + 3,5 GB lapgyorsítótár), a Windows szabad memóriája 1,4–2,4 GB, a commit 20,4 / 21,1 GB. Az M1-hez a VM-ben csak az Ollama fut (konténer 3,8 GiB); 6 GB-tal a gyorsítótár korlátos, a Windows-oldalon kb. 3,5 GB marad. Ehhez még egy `wsl --shutdown` és Docker Desktop-újraindítás kell. A termék VM-kerete (Ollama + Qdrant + API) az F4-ben mérve dől el (DESIGN §12, ADR-012) | F1 |
-| Q76 | Az F4 terheléses teszt egyszer `use_mmap: true` Ollama-opcióval is mér: CPU-n az Ollama alapból kikapcsolja az mmap-et, ezért a modell kétszer foglal memóriát (saját másolat + fájlgyorsítótár). Ha a sebesség nem romlik érdemben, az ADR-012 erre vált | F4 |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
