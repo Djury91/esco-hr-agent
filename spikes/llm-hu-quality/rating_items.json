@@ -1,0 +1,77 @@
+{
+  "note": "Blind L1 rubric items. Model names are in out/rating_key.json (not committed).",
+  "key_sha256": "a7e583e332e51c3dd6202de88064b3da315abf646ab5b71096cd2ecd2a12c875",
+  "guide": {
+    "fluency": "Nyelvhelyesség: 0 = nem magyar vagy sok hiba, nehezen érthető; 1 = érthető, de több nyelvtani vagy stílushiba; 2 = természetes, helyes magyar szöveg.",
+    "faithfulness": "Hűség a tényekhez: 0 = a tényekben nem szereplő állítás vagy rossz hivatkozás; 1 = kisebb pontatlanság vagy hiányos hivatkozás; 2 = csak a megadott tények, helyes [n] hivatkozással.",
+    "relevance": "Relevancia: 0 = a kérdés nem a készségre kérdez; 1 = általános, sablonos kérdés; 2 = konkrét, a készséghez tartozó gyakorlati vagy múltbeli helyzetre kérdez."
+  },
+  "items": [
+    {
+      "item": "D1",
+      "input": "<facts>\n{\n \"occupation\": {\n  \"n\": 1,\n  \"label\": \"raktárvezető\",\n  \"uri\": \"http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea\",\n  \"description\": \"A raktárkezelők felelősséget vállalnak a raktárlétesítményekért. Irányítják a műveleteket és a személyzetet.\"\n },\n \"essential_skills\": [\n  {\n   \"n\": 2,\n   \"label\": \"készletet kezel\",\n   \"uri\": \"http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b\"\n  },\n  {\n   \"n\": 3,\n   \"label\": \"raktárkezelő rendszereket használ\",\n   \"uri\": \"http://data.europa.eu/esco/skill/7c821387-b428-4f75-b5a7-7b038aa81cfd\"\n  },\n  {\n   \"n\": 4,\n   \"label\": \"személyzetet irányít\",\n   \"uri\": \"http://data.europa.eu/esco/skill/339ac029-066a-4985-9f9d-b3d7c8fea0bb\"\n  }\n ]\n}\n</facts>\nFoglald össze röviden, mit jelent ez a munkakör az ESCO szerint, és melyek a felsorolt kötelező készségei.",
+      "criteria": [
+        "fluency",
+        "faithfulness"
+      ],
+      "outputs": [
+        {
+          "letter": "M",
+          "text": "Az ESCO adatok szerint a raktárvezető felelős a raktárlétesítményért, irányítja a műveleteket és a személyzetet [1]. A munkakör elvégzéséhez szükséges kötelező készségek közé tartozik a készletkezelés, a raktárkezelő rendszerek használata és a személyzeti irányítás [2], [3], [4]."
+        },
+        {
+          "letter": "K",
+          "text": "A raktárvezető [1] a raktárlétesítményekért felelős, irányítja a műveleteket és a személyzetet [1]. Az ESCO szerint a munkakörben a készletkezelés [2], a raktárkezelő rendszerek használata [3] és a személyzet irányítása [4] a kötelező készségek. Fontos, hogy a felvétel során tisztázzuk, hogy a jelölt rendelkezik-e ezekkel a készségekkel."
+        },
+        {
+          "letter": "L",
+          "text": "A raktárvezető munkakörben a raktárlétesítmények és műveletek irányítása felelősségét vállalja [1]. A kötelező készségek között szerepel a készletkezelés, a raktárkezelő rendszereket való használat, valamint a személyzet irányítása [2][3][4]."
+        }
+      ]
+    },
+    {
+      "item": "D2",
+      "input": "<facts>\n{\n \"candidate\": \"B jelölt\",\n \"occupation\": {\n  \"n\": 1,\n  \"label\": \"raktárvezető\",\n  \"uri\": \"http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea\"\n },\n \"essential_skills_checked\": 4,\n \"essential_matched\": [\n  {\n   \"n\": 2,\n   \"label\": \"készletet kezel\",\n   \"uri\": \"http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b\"\n  },\n  {\n   \"n\": 3,\n   \"label\": \"raktárkezelő rendszereket használ\",\n   \"uri\": \"http://data.europa.eu/esco/skill/7c821387-b428-4f75-b5a7-7b038aa81cfd\"\n  }\n ],\n \"essential_missing\": [\n  {\n   \"n\": 4,\n   \"label\": \"személyzetet irányít\",\n   \"uri\": \"http://data.europa.eu/esco/skill/339ac029-066a-4985-9f9d-b3d7c8fea0bb\"\n  },\n  {\n   \"n\": 5,\n   \"label\": \"a raktárak biztonságára vonatkozó előírások\",\n   \"uri\": \"http://data.europa.eu/esco/skill/519b3949-b711-4a08-a395-a4bd068f9fa2\"\n  }\n ],\n \"essential_coverage\": \"2 / 4\"\n}\n</facts>\nFoglald össze, mennyire fedi le a jelölt önéletrajza a munkakör vizsgált kötelező készségeit.",
+      "criteria": [
+        "fluency",
+        "faithfulness"
+      ],
+      "outputs": [
+        {
+          "letter": "M",
+          "text": "A B jelölt raktárvezetőként [1] dolgozik, és mind a négy vizsgált kötelező készséget ellenőrizték [2]. A jelölt rendelkezik az alapvető készségekkel, mint például a készletkezelés [3], valamint a raktárrendszerek használatával [4], de hiányoznak a személyzet irányítása [5] és a biztonsági előírások betartása [6]. Az önéletrajz csak 2-ből 4 vizsgált készséget fed le [7]. A felmerülő hiányosságok, nevezetesen a személyzeti irányítás és a biztonsági szabályok ismerete, tisztázandó témák az interjú során [8]."
+        },
+        {
+          "letter": "L",
+          "text": "A B jelölt a raktárvezető munkakör kötelező készségeinek vizsgálatában két készséget mutat be: készletet kezel és raktárkezelő rendszereket használ [2][3]. Két készség hiányzik: személyzetet irányít és a raktárak biztonságára vonatkozó előírások [4][5]. Ezeket a hiányzó területeket az interjú során kell tisztázni."
+        },
+        {
+          "letter": "K",
+          "text": "B jelölt önéletrajza a raktárvezetői pozícióhoz szükséges kötelező készségek 2/4 részét tartalmazza [4]. A jelölt rendelkezik készletkezelési [2] és raktárkezelő rendszerek használati [3] képzettséggel. Az interjú során érdemes tisztázni a személyzet irányítási [4] és a raktárak biztonságára vonatkozó előírások [5] ismeretét."
+        }
+      ]
+    },
+    {
+      "item": "D3",
+      "input": "<occupation>raktárvezető</occupation>\n<skills>\n- http://data.europa.eu/esco/skill/339ac029-066a-4985-9f9d-b3d7c8fea0bb | személyzetet irányít\n- http://data.europa.eu/esco/skill/519b3949-b711-4a08-a395-a4bd068f9fa2 | a raktárak biztonságára vonatkozó előírások\n- http://data.europa.eu/esco/skill/a42cb3ed-f7d3-4c9c-af2e-ff4d9c9f4d48 | megtervezi a termékek kiszállítását\n</skills>",
+      "criteria": [
+        "fluency",
+        "relevance"
+      ],
+      "outputs": [
+        {
+          "letter": "L",
+          "text": "személyzetet irányít: Kérem, mondjon egy konkrét példát arra, hogyan irányított személyzetet egy raktárban, és hogyan biztosította, hogy a munkavégzés hatékony és szabályos legyen?\na raktárak biztonságára vonatkozó előírások: Milyen módon ellenőrizte vagy biztosította, hogy a raktárakban a biztonságra vonatkozó előírások jól működjenek, és milyen konkrét esetben tapasztalta ezt?\nmegtervezi a termékek kiszállítását: Kérem, írjon egy konkrét példát arra, hogyan tervezte meg a termékek kiszállítását egy raktárban, és milyen szempontokat figyelembe vett?"
+        },
+        {
+          "letter": "K",
+          "text": "személyzetet irányít: Elmeséljen egy olyan helyzetet, amikor egy-egy munkatársat kellett volna irányítania, és hogyan közelítette meg ezt a feladatot.\na raktárak biztonságára vonatkozó előírások: Említsen fel egy olyan esetet, amikor a raktár biztonságának megőrzése érdekében speciális intézkedéseket kellett volna alkalmaznia, és hogyan gondolta meg ezeket az intézkedéseket.\nmegtervezi a termékek kiszállítását: Leírja, hogyan tervezett egy termék kiszállítását a raktárban, és milyen szempontokat vett figyelembe a tervezés során."
+        },
+        {
+          "letter": "M",
+          "text": "személyzetet irányít: Leírná, hogyan irányította a személyzetet egy konkrét raktári munkafolyamat során, és milyen módszertanokat alkalmazott a hatékony együttműködés érdekében?\na raktárak biztonságára vonatkozó előírások: Milyen konkrét lépéseket tett vagy milyen intézkedéseket hozott a raktár biztonságára vonatkozó előírások betartása érdekében egy valós helyzetben?\nmegtervezi a termékek kiszállítását: Hogyan tervezte meg a termékek kiszállítását egy adott ügyfél számára, és milyen tényezőket vett figyelembe a logisztikai folyamat optimalizálásakor?"
+        }
+      ]
+    }
+  ]
+}

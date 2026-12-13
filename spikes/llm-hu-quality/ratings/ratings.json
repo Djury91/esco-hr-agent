@@ -1,0 +1,17 @@
+{
+  "D1": {
+    "M": {"fluency": 2, "faithfulness": 1},
+    "K": {"fluency": 2, "faithfulness": 1},
+    "L": {"fluency": 0, "faithfulness": 1}
+  },
+  "D2": {
+    "M": {"fluency": 1, "faithfulness": 0},
+    "L": {"fluency": 2, "faithfulness": 1},
+    "K": {"fluency": 2, "faithfulness": 1}
+  },
+  "D3": {
+    "L": {"fluency": 1, "relevance": 2},
+    "K": {"fluency": 1, "relevance": 2},
+    "M": {"fluency": 2, "relevance": 2}
+  }
+}

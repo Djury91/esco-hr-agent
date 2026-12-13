@@ -1,0 +1,374 @@
+{
+ "_about": "Hand-written M1 gold labels. Only covered skills are listed (by the first 8 hex digits of the ESCO skill UUID); every other essential/optional skill of the target occupation is not covered. build_gold.py expands this into gold.json. Labelling rules: README.md, section 'Labelling rules'.",
+ "occupations": {
+  "web-developer": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+  "cook": "http://data.europa.eu/esco/occupation/90f75f67-495d-49fa-ab57-2f320e251d7e",
+  "warehouse-worker": "http://data.europa.eu/esco/occupation/bea705fe-06ac-4147-b8e0-6e8ac1208d8f",
+  "office-clerk": "http://data.europa.eu/esco/occupation/6c999fc7-c6b7-4ef3-a4b9-af124a1783a2"
+ },
+ "cvs": {
+  "web-developer-strong": {
+   "covered": [
+    {"id": "f84a433f", "type": "direct", "evidence": "Online fizetési szolgáltatók és egy számlázóprogram REST API-ját kötöttem be a webshopokba, a JSON-válaszokat naplózva."},
+    {"id": "04fe962b", "type": "direct", "evidence": "Online fizetési szolgáltatók és egy számlázóprogram REST API-ját kötöttem be a webshopokba, a JSON-válaszokat naplózva."},
+    {"id": "2522a6ce", "type": "direct", "evidence": "A hibákat Xdebuggal és a böngésző fejlesztői eszközeivel keresem meg, a javításokhoz automatizált tesztet is írok."},
+    {"id": "8696aff0", "type": "direct", "evidence": "Betartom az akadálymentességi irányelveket (WCAG 2.1 AA), a markupot validátorral ellenőrzöm.", "note": "A WCAG a W3C ajánlása."},
+    {"id": "69bbd53f", "type": "direct", "evidence": "Egyedi weboldalakat és webshopokat fejlesztek PHP-ban (Laravel) és JavaScriptben, a felületek interaktív részeit Vue.js-ben írom."},
+    {"id": "925463a7", "type": "direct", "evidence": "Napi munkám során PhpStormot és VS Code-ot használok, emellett Dockert, GitLab CI-t, Postmant és Figmát."},
+    {"id": "21d2f96d", "type": "direct", "evidence": "Egyedi weboldalakat és webshopokat fejlesztek PHP-ban (Laravel) és JavaScriptben, a felületek interaktív részeit Vue.js-ben írom."},
+    {"id": "901105f8", "type": "direct", "evidence": "A bonyolultabb rendelési és visszatérítési folyamatokat folyamatábrán rajzolom fel, mielőtt hozzákezdek."},
+    {"id": "071233c4", "type": "direct", "evidence": "Az új domaineknél a névszerver- és rekordbeállításokat (A, CNAME, MX) is én intézem a tárhelyszolgáltatónál."},
+    {"id": "8b94aa1e", "type": "direct", "evidence": "Composerrel és npm-mel kezelem a külső csomagokat, a jól bevált nyílt forráskódú megoldásokat nem írom meg újra."},
+    {"id": "f28617ad", "type": "direct", "evidence": "Az ügyfél által küldött funkcionális leírásból feladatlistát és időbecslést készítek, és jelzem, ha valami ellentmondásos vagy hiányzik belőle."},
+    {"id": "d2adb565", "type": "direct", "evidence": "Két régi Joomla-oldal teljes tartalmát és felhasználóit költöztettem át WordPressre."},
+    {"id": "2b7a79e5", "type": "direct", "evidence": "A Laravel-projektekben MVC-felépítéssel, repository és factory mintával dolgozom, a kódot osztályokba szervezem."},
+    {"id": "c4b1f326", "type": "direct", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel."},
+    {"id": "0af062de", "type": "direct", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel."},
+    {"id": "c2999f0c", "type": "direct", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel."},
+    {"id": "6014921e", "type": "direct", "evidence": "A hibákat Xdebuggal és a böngésző fejlesztői eszközeivel keresem meg, a javításokhoz automatizált tesztet is írok."},
+    {"id": "9d2e926f", "type": "direct", "evidence": "A csapattal Jirában és Confluence-ben követjük a feladatokat, a kódot GitLabon, merge requestekkel nézzük át egymás között.", "note": "GitLab = Git-alapú verziókezelés."},
+    {"id": "797a4416", "type": "direct", "evidence": "Új funkciónál először egy kattintható próbaverziót rakok össze, hogy a megrendelő még a fejlesztés előtt kipróbálhassa."},
+    {"id": "93e65de1", "type": "direct", "evidence": "A csapattal Jirában és Confluence-ben követjük a feladatokat, a kódot GitLabon, merge requestekkel nézzük át egymás között."},
+    {"id": "85c11255", "type": "direct", "evidence": "Angol nyelvű API-dokumentációk és bővítményleírások alapján önállóan oldottam meg az integrációs feladatokat."},
+    {"id": "71746a0b", "type": "direct", "evidence": "Átadás után összegyűjtöm és rendszerezem a felhasználók visszajelzéseit, és ezek alapján tervezem a következő javításokat."},
+    {"id": "1110c92f", "type": "direct", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel.", "note": "Az SCSS a Sass szintaxisa."},
+    {"id": "e5d1f825", "type": "implied", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel.", "note": "Az SCSS a CSS bővítése; a CSS nincs kimondva."},
+    {"id": "5be3d306", "type": "implied", "evidence": "A Laravel-projektekben MVC-felépítéssel, repository és factory mintával dolgozom, a kódot osztályokba szervezem."},
+    {"id": "5b9cde20", "type": "direct", "evidence": "A Laravel-projektekben MVC-felépítéssel, repository és factory mintával dolgozom, a kódot osztályokba szervezem."},
+    {"id": "9b9de2a4", "type": "direct", "evidence": "Egyedi weboldalakat és webshopokat fejlesztek PHP-ban (Laravel) és JavaScriptben, a felületek interaktív részeit Vue.js-ben írom.", "note": "Vue.js = JavaScript-keretrendszer."},
+    {"id": "3cd569a2", "type": "direct", "evidence": "Egyedi weboldalakat és webshopokat fejlesztek PHP-ban (Laravel) és JavaScriptben, a felületek interaktív részeit Vue.js-ben írom."},
+    {"id": "6d289e8b", "type": "direct", "evidence": "Bemutatkozó oldalakat építettem és tartottam karban WordPressben, egyedi sablonokkal és bővítményekkel."},
+    {"id": "020918ef", "type": "direct", "evidence": "Két régi Joomla-oldal teljes tartalmát és felhasználóit költöztettem át WordPressre."},
+    {"id": "5c66ce3a", "type": "direct", "evidence": "Bemutatkozó oldalakat építettem és tartottam karban WordPressben, egyedi sablonokkal és bővítményekkel.", "note": "Megnevezett példány (WordPress) bizonyítja a kategóriát (WebCMS)."},
+    {"id": "902fb91c", "type": "direct", "evidence": "Az űrlapokat SQL injection és XSS ellen védem, a jelszavakat csak hashelve tárolom."},
+    {"id": "75f839c2", "type": "direct", "evidence": "MySQL-adatbázisokhoz írok összetettebb lekérdezéseket, és figyelek az indexekre."},
+    {"id": "4350c38d", "type": "direct", "evidence": "Egyedi weboldalakat és webshopokat fejlesztek PHP-ban (Laravel) és JavaScriptben, a felületek interaktív részeit Vue.js-ben írom."},
+    {"id": "438ff259", "type": "implied", "evidence": "A hibákat Xdebuggal és a böngésző fejlesztői eszközeivel keresem meg, a javításokhoz automatizált tesztet is írok."},
+    {"id": "fd33c66c", "type": "direct", "evidence": "A grafikustól kapott Figma-terveket pixelpontos, mobilon is jól működő felületté alakítom, szemantikus HTML5-tel és SCSS-sel.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."}
+   ],
+   "not_covered_notes": {
+    "2d6d4784": "Kész terveket valósít meg, vizuális tervet nem készít.",
+    "867137fb": "Tagadás: éles projektben nem használta.",
+    "ccd0a1d9": "Hobbi.",
+    "f47a1998": "GitLab CI-t használ, nem Jenkinst."
+   }
+  },
+  "web-developer-partial": {
+   "covered": [
+    {"id": "2d6d4784", "type": "direct", "evidence": "A marketingcsapat briefje alapján Figmában megterveztem a kampányoldalak elrendezését, majd a jóváhagyott tervből reszponzív oldalt építettem."},
+    {"id": "c4b1f326", "type": "direct", "evidence": "A marketingcsapat briefje alapján Figmában megterveztem a kampányoldalak elrendezését, majd a jóváhagyott tervből reszponzív oldalt építettem."},
+    {"id": "fd33c66c", "type": "direct", "evidence": "A marketingcsapat briefje alapján Figmában megterveztem a kampányoldalak elrendezését, majd a jóváhagyott tervből reszponzív oldalt építettem."},
+    {"id": "0af062de", "type": "direct", "evidence": "A landing page-eket HTML-ben és CSS-ben raktam össze, egy saját alapsablonból kiindulva."},
+    {"id": "c2999f0c", "type": "direct", "evidence": "A landing page-eket HTML-ben és CSS-ben raktam össze, egy saját alapsablonból kiindulva."},
+    {"id": "e5d1f825", "type": "direct", "evidence": "A landing page-eket HTML-ben és CSS-ben raktam össze, egy saját alapsablonból kiindulva."},
+    {"id": "69bbd53f", "type": "direct", "evidence": "A kisebb interakciókat (lenyíló menü, űrlap-ellenőrzés, képgaléria) jQuery-vel oldottam meg."},
+    {"id": "8b94aa1e", "type": "direct", "evidence": "A kisebb interakciókat (lenyíló menü, űrlap-ellenőrzés, képgaléria) jQuery-vel oldottam meg.", "note": "A jQuery szoftverkönyvtár."},
+    {"id": "3cd569a2", "type": "implied", "evidence": "A kisebb interakciókat (lenyíló menü, űrlap-ellenőrzés, képgaléria) jQuery-vel oldottam meg.", "note": "A jQuery-kód JavaScript."},
+    {"id": "6d289e8b", "type": "direct", "evidence": "Az ügyfelek WordPress-oldalain új aloldalakat hoztam létre, és frissítettem a meglévő tartalmakat."},
+    {"id": "5c66ce3a", "type": "direct", "evidence": "Az ügyfelek WordPress-oldalain új aloldalakat hoztam létre, és frissítettem a meglévő tartalmakat."},
+    {"id": "2522a6ce", "type": "direct", "evidence": "A megjelenési hibákat a Chrome fejlesztői eszközeivel kerestem meg és javítottam."},
+    {"id": "6014921e", "type": "direct", "evidence": "A megjelenési hibákat a Chrome fejlesztői eszközeivel kerestem meg és javítottam."},
+    {"id": "e8d9ce55", "type": "direct", "evidence": "Minden képhez beszédes alternatív szöveget írtam, a keresőoptimalizálás és a képernyőolvasók miatt is."},
+    {"id": "29154735", "type": "direct", "evidence": "Élesítés előtt végignéztem az oldalakat elírások, törött linkek és mobilos megjelenési hibák után kutatva."},
+    {"id": "93e65de1", "type": "direct", "evidence": "A feladatokat Trellóban kaptuk, az anyagokat Google Drive-on osztottuk meg az ügyfelekkel."},
+    {"id": "234aeb8d", "type": "direct", "evidence": "A havi eredményeket PowerPoint-diákon mutattam be az ügyfeleknek."},
+    {"id": "5fd5c985", "type": "direct", "evidence": "Hírlevél-sablonokat, bannereket és rövid termékvideókat készítettem és szerkesztettem az ügyfelek számára."},
+    {"id": "e74f4f21", "type": "direct", "evidence": "A tartalomnaptár alapján megírtam, szerkesztettem és időzítve publikáltam a blogbejegyzéseket."}
+   ],
+   "not_covered_notes": {
+    "21d2f96d": "Csak kisebb jQuery-interakciók; szoftverfejlesztési (elemzés, algoritmus, tesztelés) bizonyíték nincs.",
+    "4350c38d": "Tagadás.",
+    "9b9de2a4": "A React csak kívánság; a jQuery könyvtár, nem keretrendszer.",
+    "b633eb55": "Hobbi."
+   }
+  },
+  "web-developer-weak": {
+   "covered": [
+    {"id": "5fd5c985", "type": "direct", "evidence": "A webshop termékfotóit és termékleírásait is én töltöttem fel, néha a szövegeket is én írtam."},
+    {"id": "93e65de1", "type": "direct", "evidence": "A csapat Microsoft Teamsben és SharePointon dolgozott, az új kollégák fiókjait én hoztam létre."},
+    {"id": "85c11255", "type": "direct", "evidence": "Új eszközök beüzemelésénél a gyártói telepítési útmutatókat követtem, többnyire angolul."},
+    {"id": "16a00c69", "type": "direct", "evidence": "A kollégáknak segítettem az ügyfélkapus és az online banki ügyintézésben is."},
+    {"id": "6d289e8b", "type": "direct", "evidence": "A cég WordPress-oldalán a híreket és az árlistát én frissítettem az admin felületen."},
+    {"id": "5c66ce3a", "type": "direct", "evidence": "A cég WordPress-oldalán a híreket és az árlistát én frissítettem az admin felületen."},
+    {"id": "bb2b4485", "type": "direct", "evidence": "Az új munkaállomásokat én állítottam be, a vírusirtót telepítettem és frissítettem rajtuk."},
+    {"id": "81633a44", "type": "direct", "evidence": "Word- és Excel-sablonokat készítettem a kollégáknak az ajánlatokhoz és a jelenléti ívekhez."}
+   ],
+   "not_covered_notes": {
+    "071233c4": "Domain megújítása nem DNS-ismeret.",
+    "0af062de": "Tagadás: HTML-t csak tanfolyamon látott.",
+    "3cd569a2": "Folyamatban lévő tanulás, befejezett bizonyíték nélkül.",
+    "d56fc2b5": "Hobbi.",
+    "e8d9ce55": "Termékleírás nem webelem-leírás (pl. alternatív szöveg)."
+   }
+  },
+  "cook-strong": {
+   "covered": [
+    {"id": "341cf309", "type": "direct", "evidence": "Reggelente én veszem át az árut a beszállítóktól: a szállítólevelet tételesen összevetem a rendeléssel, a hibás vagy hiányos tételt azonnal reklamálom."},
+    {"id": "29b326ea", "type": "direct", "evidence": "Az alapanyagokat dátummal felcímkézve, a régebbi árut előre téve pakolom be a hűtőkamrába és a szárazraktárba."},
+    {"id": "4b15a965", "type": "direct", "evidence": "Reggelente előkészítem a műszakot: pácolom a húsokat, tisztítom és felaprítom a zöldséget, alaplevet főzök."},
+    {"id": "9ccd8da7", "type": "direct", "evidence": "Zárás után a pultokat, a padlót és az eszközöket fertőtlenítem, és a műszakátadó lapra felírom, mi fogyott el."},
+    {"id": "c87c5366", "type": "direct", "evidence": "Ügyelek rá, hogy a vágódeszkák színkód szerint elkülönüljenek, a vészkijárat és a tűzoltó készülék előtt pedig soha ne álljon semmi."},
+    {"id": "210827e3", "type": "direct", "evidence": "Heti szinten én adom le a rendeléseket a zöldséges, a húsos és a pékség felé."},
+    {"id": "bb84d739", "type": "direct", "evidence": "A tányérokat a séf által meghatározott fotó és grammra pontos adag szerint tálalom."},
+    {"id": "f3934441", "type": "direct", "evidence": "Napi szinten dolgozom grillen, sous vide-dal, konfitálva és lassú párolással."},
+    {"id": "8c8da904", "type": "direct", "evidence": "Hatfős konyhai brigádban dolgozom, szoros együttműködésben a felszolgálókkal."},
+    {"id": "e265e4e2", "type": "direct", "evidence": "Műszak elején és végén ellenőrzöm és rögzítem a hűtők és fagyasztók hőfokát."},
+    {"id": "c42d2a2a", "type": "direct", "evidence": "A késeimet magam élezem, a szeletelőgépet és a robotgépet is magabiztosan kezelem."},
+    {"id": "c747ab82", "type": "direct", "evidence": "Zárás után a pultokat, a padlót és az eszközöket fertőtlenítem, és a műszakátadó lapra felírom, mi fogyott el."},
+    {"id": "0ff99f51", "type": "direct", "evidence": "A HACCP-dokumentációt naprakészen vezetem, az ellenőrzéseken eddig soha nem volt kifogás."},
+    {"id": "f19f0cda", "type": "direct", "evidence": "Specialitásom a vadhúsok és a szárnyasok, a kacsamell és az őzgerinc a legkeresettebb fogásunk."},
+    {"id": "23b355ee", "type": "direct", "evidence": "Reggelente előkészítem a műszakot: pácolom a húsokat, tisztítom és felaprítom a zöldséget, alaplevet főzök."},
+    {"id": "73b97efd", "type": "direct", "evidence": "Reggelente előkészítem a műszakot: pácolom a húsokat, tisztítom és felaprítom a zöldséget, alaplevet főzök."},
+    {"id": "614478b3", "type": "direct", "evidence": "A klasszikus mártásokat (demi-glace, beurre blanc, hollandi) alapból készítem."},
+    {"id": "39a8498f", "type": "direct", "evidence": "A klasszikus mártásokat (demi-glace, beurre blanc, hollandi) alapból készítem."},
+    {"id": "213873ff", "type": "direct", "evidence": "Hetente kétszer friss halat kapunk, amit egészben filézek ki."},
+    {"id": "47d286a7", "type": "direct", "evidence": "A tányérokat a séf által meghatározott fotó és grammra pontos adag szerint tálalom."},
+    {"id": "b1c87aa4", "type": "direct", "evidence": "Az alapanyagokat dátummal felcímkézve, a régebbi árut előre téve pakolom be a hűtőkamrába és a szárazraktárba."},
+    {"id": "f7f56b20", "type": "direct", "evidence": "Reggelente én veszem át az árut a beszállítóktól: a szállítólevelet tételesen összevetem a rendeléssel, a hibás vagy hiányos tételt azonnal reklamálom."},
+    {"id": "73a9561d", "type": "direct", "evidence": "A konyhai hulladékot és a használt sütőolajat szelektíven gyűjtjük és adjuk át az elszállítónak."},
+    {"id": "5c6ca864", "type": "direct", "evidence": "A szezonális heti ajánlatot a séffel közösen állítom össze."},
+    {"id": "e54ff029", "type": "direct", "evidence": "Az új szakácstanulókat én tanítom be a késhasználatra és a konyhai rendre."}
+   ],
+   "not_covered_notes": {
+    "e1f5c539": "Költségkontrollra nincs bizonyíték.",
+    "a02d7f88": "Újramelegítésre nincs bizonyíték.",
+    "6d8287f5": "Halfilézés igen, de tengeri eredet / feldolgozási ismeret nem derül ki.",
+    "4cca4ccf": "Halétel főzése nincs kimondva.",
+    "a78b60d6": "Tagadás.",
+    "50db2b5e": "Hobbi.",
+    "6b69101a": "Kívánság.",
+    "f5584cdb": "Kívánság.",
+    "efd806d5": "A svédasztal elkészítéséből a dekoratív tálalás nem következik egyértelműen (második címkézés után, STATUS Q64)."
+   }
+  },
+  "cook-partial": {
+   "covered": [
+    {"id": "4b15a965", "type": "direct", "evidence": "Zöldséget tisztítottam, hámoztam és vágtam késsel és szeletelőgéppel, előkészítettem az alapanyagokat a szakácsoknak."},
+    {"id": "c42d2a2a", "type": "direct", "evidence": "Zöldséget tisztítottam, hámoztam és vágtam késsel és szeletelőgéppel, előkészítettem az alapanyagokat a szakácsoknak."},
+    {"id": "f3934441", "type": "direct", "evidence": "Napi két levest és egy főételt főzök, emellett rántok, grillezek és sütőben sütök."},
+    {"id": "a02d7f88", "type": "direct", "evidence": "A reggel elkészített főzelékeket és köreteket ebéd előtt gőzben melegítem fel, hogy ne száradjanak ki."},
+    {"id": "c747ab82", "type": "direct", "evidence": "Zárás után a konyhát, a munkapultokat és a gépeket takarítottam és fertőtlenítettem."},
+    {"id": "0ff99f51", "type": "direct", "evidence": "A HACCP szerint dolgoztunk, a nyers és a kész ételt mindig külön kezeltem."},
+    {"id": "8c8da904", "type": "direct", "evidence": "Négyfős konyhai csapatban dolgoztam, a pultosokkal és a futárokkal is folyamatosan egyeztettem."},
+    {"id": "e603669a", "type": "direct", "evidence": "Reggel 7-től én viszem a reggeliztetést: omlettet, buggyantott tojást és rántottát készítek rendelésre.", "note": "Az ESCO-leírás szerint a tojásételek ide tartoznak."},
+    {"id": "fad85f11", "type": "direct", "evidence": "Reggel 7-től én viszem a reggeliztetést: omlettet, buggyantott tojást és rántottát készítek rendelésre."},
+    {"id": "493a1805", "type": "direct", "evidence": "Szendvicseket, bageleket és wrapeket állítok össze a pultba és a kiszállításra."},
+    {"id": "b72395ea", "type": "direct", "evidence": "Szendvicseket, bageleket és wrapeket állítok össze a pultba és a kiszállításra."},
+    {"id": "499ca9ec", "type": "direct", "evidence": "A salátabárhoz házi önteteket keverek, a joghurtos-fokhagymás a legnépszerűbb."},
+    {"id": "efd806d5", "type": "implied", "evidence": "Egy 120 fős céges rendezvényre a teljes hidegtálat én készítettem el és rendeztem el a tálakon."},
+    {"id": "73b97efd", "type": "direct", "evidence": "Zöldséget tisztítottam, hámoztam és vágtam késsel és szeletelőgéppel, előkészítettem az alapanyagokat a szakácsoknak."},
+    {"id": "614478b3", "type": "direct", "evidence": "Napi két levest és egy főételt főzök, emellett rántok, grillezek és sütőben sütök.", "note": "A készség hu címkéje a leveseket is tartalmazza."},
+    {"id": "c87c5366", "type": "implied", "evidence": "A HACCP szerint dolgoztunk, a nyers és a kész ételt mindig külön kezeltem.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "9ccd8da7", "type": "implied", "evidence": "Zárás után a konyhát, a munkapultokat és a gépeket takarítottam és fertőtlenítettem.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."}
+   ],
+   "not_covered_notes": {
+    "555d83ff": "A főzeléket csak melegíti, nem derül ki, hogy ő készíti.",
+    "4cca4ccf": "Tagadás.",
+    "213873ff": "Tagadás.",
+    "23b355ee": "Kívánság.",
+    "f19f0cda": "Kívánság.",
+    "a78b60d6": "Hobbi."
+   }
+  },
+  "cook-weak": {
+   "covered": [
+    {"id": "341cf309", "type": "direct", "evidence": "A heti tejtermék- és pékáru-szállítmányt én veszem át, és ellenőrzöm, hogy minden tétel hiánytalanul és sértetlenül megérkezett-e."},
+    {"id": "0ff99f51", "type": "direct", "evidence": "Elvégeztem egy HACCP-alapismereti tanfolyamot, és a pultban az előírások szerint kezelem az élelmiszereket."},
+    {"id": "8c8da904", "type": "direct", "evidence": "Felszolgálóként a konyhával és a pulttal összehangoltan dolgoztam egy tízfős csapatban."},
+    {"id": "493a1805", "type": "direct", "evidence": "Reggelente melegszendvicseket készítek kontaktgrillen, és pitéket, croissant-t tálalok a vitrinből."},
+    {"id": "b72395ea", "type": "direct", "evidence": "Reggelente melegszendvicseket készítek kontaktgrillen, és pitéket, croissant-t tálalok a vitrinből."},
+    {"id": "e54ff029", "type": "direct", "evidence": "Én állítottam össze a kávézó szezonális italkártyáját, és az új baristákat én tanítom be a kávégép kezelésére."}
+   ],
+   "not_covered_notes": {
+    "f7f56b20": "Átvétel igen, de dokumentálás / reklamáció nincs.",
+    "2846ad39": "Allergénismeret nem tápérték-meghatározás.",
+    "f3934441": "Tagadás: meleg konyhán nem dolgozott; a hobbi-főzés nem számít."
+   }
+  },
+  "warehouse-worker-strong": {
+   "covered": [
+    {"id": "d15ce60f", "type": "direct", "evidence": "Számítógépen magabiztosan dolgozom, a napi kimutatásokat Excelben készítem el a műszakvezetőnek."},
+    {"id": "3c73898b", "type": "direct", "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen."},
+    {"id": "3ab2b4be", "type": "direct", "evidence": "Kézi mozgatásnál a 25 kg feletti árut mindig ketten emeltük, a tanult emelési technika szerint."},
+    {"id": "3d086228", "type": "direct", "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen."},
+    {"id": "078861f5", "type": "direct", "evidence": "Vezetőüléses és állványkezelő targoncával, valamint elektromos raklapemelővel dolgozom."},
+    {"id": "44f6a65f", "type": "direct", "evidence": "Jelzem a beszerzésnek, ha egy cikk készlete a minimumszint alá esik."},
+    {"id": "9685849e", "type": "direct", "evidence": "A kiadott raklapokat címkenyomtatóval felcímkézem, a termékeket cikkszám és EAN-kód alapján azonosítom."},
+    {"id": "de804504", "type": "direct", "evidence": "Részt veszek a negyedéves leltárakban, és a napi ciklikus számlálással tartom rendben a készletnyilvántartást."},
+    {"id": "5b2acf48", "type": "direct", "evidence": "Összeállítom a szállítóleveleket és a CMR-dokumentumokat a fuvarozóknak."},
+    {"id": "f3f15fe4", "type": "direct", "evidence": "Kiszállítás előtt minden raklapot átnézek, a horpadt vagy szakadt csomagolású árut visszatartom."},
+    {"id": "055ff233", "type": "direct", "evidence": "A beérkezést, a betárolást és a kiadást a cég raktárirányítási rendszerében rögzítem, a betárolást a rendszer által kiadott tárhelyekre végzem."},
+    {"id": "b1e4b6b3", "type": "direct", "evidence": "A raklapokat sztreccsfóliával és pántolóval rögzítem."},
+    {"id": "ee5e2297", "type": "direct", "evidence": "A kiszedési listákat kézi vonalkódolvasóval teljesítem, átlagosan napi 350 sorral, 99,8%-os pontossággal."},
+    {"id": "2cae39d6", "type": "direct", "evidence": "Áruátvételkor a szállítólevelet összevetem a beérkezett tételekkel, a sérült kartonokat lefotózom és jegyzőkönyvet veszek fel róluk."},
+    {"id": "5d2e82cc", "type": "direct", "evidence": "Részt veszek a negyedéves leltárakban, és a napi ciklikus számlálással tartom rendben a készletnyilvántartást."},
+    {"id": "b3b2547b", "type": "direct", "evidence": "A beérkezést, a betárolást és a kiadást a cég raktárirányítási rendszerében rögzítem, a betárolást a rendszer által kiadott tárhelyekre végzem."},
+    {"id": "77397348", "type": "direct", "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen."},
+    {"id": "110d7aa3", "type": "direct", "evidence": "Műszak végén a kiürült kartonokat és fóliát szelektíven gyűjtöttem, és rendet raktam a komissiózó zónában."},
+    {"id": "4f1b6304", "type": "direct", "evidence": "Műszak végén a kiürült kartonokat és fóliát szelektíven gyűjtöttem, és rendet raktam a komissiózó zónában."},
+    {"id": "4ad83664", "type": "direct", "evidence": "A kész küldeményeket raklapmérlegen lemérem, és átadom a futárszolgálatnak."},
+    {"id": "c0b74374", "type": "direct", "evidence": "Bevezettük a zónás kiszedést, amivel 15%-kal rövidült egy rendelés összekészítési ideje."},
+    {"id": "af582ee4", "type": "direct", "evidence": "A kiadott raklapokat címkenyomtatóval felcímkézem, a termékeket cikkszám és EAN-kód alapján azonosítom."},
+    {"id": "d18408c1", "type": "direct", "evidence": "A kész küldeményeket raklapmérlegen lemérem, és átadom a futárszolgálatnak."},
+    {"id": "fd9c8437", "type": "direct", "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen."},
+    {"id": "57fb98c5", "type": "direct", "evidence": "Áruátvételkor a szállítólevelet összevetem a beérkezett tételekkel, a sérült kartonokat lefotózom és jegyzőkönyvet veszek fel róluk."},
+    {"id": "ab2bb44a", "type": "direct", "evidence": "Kézi mozgatásnál a 25 kg feletti árut mindig ketten emeltük, a tanult emelési technika szerint."},
+    {"id": "8269dc3d", "type": "direct", "evidence": "Áruátvételkor a szállítólevelet összevetem a beérkezett tételekkel, a sérült kartonokat lefotózom és jegyzőkönyvet veszek fel róluk."},
+    {"id": "2e69f3a4", "type": "implied", "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom."},
+    {"id": "85aa1871", "type": "direct", "evidence": "Heti beosztást készítek egy hatfős csapatnak."},
+    {"id": "415abd43", "type": "direct", "evidence": "A fuvarozókkal telefonon és e-mailben, a kollégákkal rádión egyeztetek."},
+    {"id": "519b3949", "type": "direct", "evidence": "Éves munkavédelmi és tűzvédelmi oktatás a raktári biztonsági előírásokról"},
+    {"id": "7a6f50a7", "type": "direct", "evidence": "Kiszállítás előtt minden raklapot átnézek, a horpadt vagy szakadt csomagolású árut visszatartom."},
+    {"id": "bb127774", "type": "direct", "evidence": "A vevői visszárut ellenőriztem, és a rendszerben visszavételeztem vagy selejteztem."},
+    {"id": "a7a47148", "type": "direct", "evidence": "Műszak végén a kiürült kartonokat és fóliát szelektíven gyűjtöttem, és rendet raktam a komissiózó zónában."},
+    {"id": "77176c98", "type": "direct", "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom."},
+    {"id": "fd79b3c4", "type": "direct", "evidence": "A kiszedési listákat kézi vonalkódolvasóval teljesítem, átlagosan napi 350 sorral, 99,8%-os pontossággal."},
+    {"id": "7c821387", "type": "direct", "evidence": "A beérkezést, a betárolást és a kiadást a cég raktárirányítási rendszerében rögzítem, a betárolást a rendszer által kiadott tárhelyekre végzem."},
+    {"id": "fe29e658", "type": "implied", "evidence": "Heti beosztást készítek egy hatfős csapatnak."},
+    {"id": "af2e97dc", "type": "implied", "evidence": "Az üvegárut és az elektronikai cikkeket külön, extra párnázással csomagolom.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "4e7b2c61", "type": "implied", "evidence": "Naponta 8–10 kamiont rakok meg és ürítek ki, a raklapokat a rakodási terv szerint, a tengelyterhelésre figyelve helyezem el, hogy a lehető legkevesebb hely maradjon üresen.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
+   ],
+   "not_covered_notes": {
+    "53b12b36": "Tagadás.",
+    "74aa45cf": "Éberségre nincs konkrét bizonyíték (a pontosság nem az).",
+    "35421ebd": "Kívánság.",
+    "fb39389b": "A futár útvonaltervezése nem raktári áruszállítás-irányítás."
+   }
+  },
+  "warehouse-worker-partial": {
+   "covered": [
+    {"id": "ee5e2297", "type": "direct", "evidence": "A webshopos rendeléseket polcos raktárból szedem össze, naponta kb. 150 csomagot."},
+    {"id": "9685849e", "type": "direct", "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba."},
+    {"id": "4ad83664", "type": "direct", "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba."},
+    {"id": "77397348", "type": "direct", "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba."},
+    {"id": "8269dc3d", "type": "direct", "evidence": "A visszaküldött csomagokat kibontom, átnézem, és a hibátlan terméket visszateszem a polcra, a sérültet pedig félreteszem és jelzem."},
+    {"id": "078861f5", "type": "direct", "evidence": "Hetente egyszer kézi raklapemelővel segítek a beérkező kamion kipakolásában, ilyenkor akár 20 kilós kartonokat is emelek.", "note": "Az ESCO-leírás a raklapemelőt nevesíti; targoncajogosítvány nincs."},
+    {"id": "fd9c8437", "type": "direct", "evidence": "Hetente egyszer kézi raklapemelővel segítek a beérkező kamion kipakolásában, ilyenkor akár 20 kilós kartonokat is emelek."},
+    {"id": "ab2bb44a", "type": "direct", "evidence": "Hetente egyszer kézi raklapemelővel segítek a beérkező kamion kipakolásában, ilyenkor akár 20 kilós kartonokat is emelek."},
+    {"id": "3ab2b4be", "type": "direct", "evidence": "Hetente egyszer kézi raklapemelővel segítek a beérkező kamion kipakolásában, ilyenkor akár 20 kilós kartonokat is emelek."},
+    {"id": "fc511e12", "type": "implied", "evidence": "A napi feladatokat a műszakvezető reggeli eligazításán kapjuk."},
+    {"id": "d15ce60f", "type": "implied", "evidence": "A rendeléseket a webshop admin felületén zárom le."},
+    {"id": "4f1b6304", "type": "direct", "evidence": "Műszak végén összesöpröm a munkaterületet, és kiviszem a kartonhulladékot."},
+    {"id": "44f6a65f", "type": "implied", "evidence": "A csomagolóanyag-készletet (dobozok, töltőanyag) én tartom szemmel, és szólok, ha rendelni kell.", "note": "Határeset: csomagolóanyag-készlet, nem árukészlet."},
+    {"id": "b3b2547b", "type": "implied", "evidence": "Betároláskor a rövidebb lejáratú kozmetikumokat teszem előre, hogy azok fogyjanak el először."},
+    {"id": "fd79b3c4", "type": "direct", "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül."},
+    {"id": "77176c98", "type": "direct", "evidence": "A törékeny kozmetikumokat buborékfóliába tekerem."},
+    {"id": "bb127774", "type": "direct", "evidence": "A visszaküldött csomagokat kibontom, átnézem, és a hibátlan terméket visszateszem a polcra, a sérültet pedig félreteszem és jelzem."},
+    {"id": "3fedb2c6", "type": "direct", "evidence": "A csomagolóanyag-készletet (dobozok, töltőanyag) én tartom szemmel, és szólok, ha rendelni kell."},
+    {"id": "082967d4", "type": "direct", "evidence": "Csúcsidőszakban (Black Friday, karácsony) a csomagolósoron is besegítek a kollégáknak."},
+    {"id": "a7a47148", "type": "direct", "evidence": "Műszak végén összesöpröm a munkaterületet, és kiviszem a kartonhulladékot."},
+    {"id": "3d086228", "type": "implied", "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "5b2acf48", "type": "implied", "evidence": "A csomagokat lezárom, a futárcímkét kinyomtatom és felragasztom, majd átadom a futárnak és bepakolom a futárautóba.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "2e69f3a4", "type": "implied", "evidence": "A törékeny kozmetikumokat buborékfóliába tekerem.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "af582ee4", "type": "implied", "evidence": "Minden tételt kézi szkennerrel olvasok be, mielőtt a dobozba kerül.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
+   ],
+   "not_covered_notes": {
+    "055ff233": "Webshop-admin, nem raktári nyilvántartó rendszer.",
+    "110d7aa3": "Hulladékot kivisz, de nem válogat.",
+    "2cae39d6": "Csak kipakolás; dokumentálás / bevételezés nincs.",
+    "9db00bb4": "Hobbi."
+   }
+  },
+  "warehouse-worker-weak": {
+   "covered": [
+    {"id": "2cae39d6", "type": "direct", "evidence": "Én veszem át a beszállítóktól az árut, a szállítólevél alapján ellenőrzöm, és a pénztárrendszerben bevételezem."},
+    {"id": "57fb98c5", "type": "direct", "evidence": "Én veszem át a beszállítóktól az árut, a szállítólevél alapján ellenőrzöm, és a pénztárrendszerben bevételezem."},
+    {"id": "d15ce60f", "type": "direct", "evidence": "Word és Excel alapszinten, e-mail, internet."},
+    {"id": "4f1b6304", "type": "direct", "evidence": "Zárás után az üzlet takarítása is az én feladatom."},
+    {"id": "44f6a65f", "type": "direct", "evidence": "Reggelente feltöltöttem a hűtőket, és szóltam a vezetőnek, ha valamiből utána kellett rendelni."},
+    {"id": "28d715e3", "type": "direct", "evidence": "A vásárlói reklamációkat udvariasan, a bolti szabályzat szerint intézem."},
+    {"id": "bb127774", "type": "direct", "evidence": "A visszahozott termékeket átveszem, és a rendszerben visszavételezem."}
+   ],
+   "not_covered_notes": {
+    "078861f5": "Tagadás.",
+    "ab2bb44a": "Hobbi (súlyzós edzés).",
+    "5d2e82cc": "Bolti leltárban részvétel nem raktári készletkezelés.",
+    "082967d4": "Önjellemzés, konkrét bizonyíték nélkül."
+   }
+  },
+  "office-clerk-strong": {
+   "covered": [
+    {"id": "0da516ee", "type": "direct", "evidence": "Az ügyfelek kérdéseire telefonon és e-mailben válaszolok, a megrendelésük állásáról tájékoztatom őket."},
+    {"id": "415abd43", "type": "direct", "evidence": "Az ügyfelek kérdéseire telefonon és e-mailben válaszolok, a megrendelésük állásáról tájékoztatom őket."},
+    {"id": "e1f2f22f", "type": "direct", "evidence": "A beérkező postát és csomagokat átveszem, iktatom, majd szétosztom az osztályok között."},
+    {"id": "1973c966", "type": "direct", "evidence": "A beszerzési és szabadság-nyilvántartást Excelben vezetem, kimutatásokkal és FKERES-sel."},
+    {"id": "7c3865d1", "type": "direct", "evidence": "A beérkező postát és csomagokat átveszem, iktatom, majd szétosztom az osztályok között."},
+    {"id": "f75b740c", "type": "direct", "evidence": "Az új belépőknek ismertetem a belső szabályzatokat és az irodai rendet."},
+    {"id": "71dde84c", "type": "direct", "evidence": "Én fogadom a központi számra érkező hívásokat, és ha kell, kapcsolom az illetékes kollégát."},
+    {"id": "a56dec32", "type": "direct", "evidence": "A személyes adatokat tartalmazó iratokat zárt szekrényben tartom, a GDPR-előírásokat betartva."},
+    {"id": "48391ec6", "type": "direct", "evidence": "Az ügyvezető szóbeli kéréseit feljegyzem, és határidőre teljesítem."},
+    {"id": "f2fdd2db", "type": "direct", "evidence": "Kialakítottam a szerződések és teljesítésigazolások új iktatási rendjét, így bármelyik dokumentum percek alatt előkereshető."},
+    {"id": "81dc035c", "type": "direct", "evidence": "Ha valaki nem elérhető, a neki szóló üzenetet e-mailben vagy a Teams-csatornán továbbítom."},
+    {"id": "c58050e1", "type": "direct", "evidence": "Én szervezem a tárgyalóterem-foglalásokat, valamint a kiküldetésekhez a szállást és a vonatjegyet."},
+    {"id": "8dd2806f", "type": "direct", "evidence": "Árajánlatokat, fizetési emlékeztetőket és ügyfélleveleket szerkesztek, hibátlan helyesírással."},
+    {"id": "76f22707", "type": "direct", "evidence": "A beérkező postát és csomagokat átveszem, iktatom, majd szétosztom az osztályok között."},
+    {"id": "3d427a49", "type": "direct", "evidence": "Kialakítottam a szerződések és teljesítésigazolások új iktatási rendjét, így bármelyik dokumentum percek alatt előkereshető."},
+    {"id": "f2d57f41", "type": "direct", "evidence": "Havonta több száz beérkező számla adatait rögzítem a vállalatirányítási rendszerbe."},
+    {"id": "3e04e39d", "type": "direct", "evidence": "A napi papírokat (szállítólevelek, teljesítésigazolások, aláírt jegyzőkönyvek) projektenként lefűzöm."},
+    {"id": "b769f524", "type": "direct", "evidence": "A papíralapú archívumot beszkenneltem, és egységes fájlnév-konvenció szerint feltöltöttem a közös SharePoint-mappába."},
+    {"id": "dcbeb0b1", "type": "direct", "evidence": "A beérkező postát és csomagokat átveszem, iktatom, majd szétosztom az osztályok között."},
+    {"id": "1f6eac42", "type": "direct", "evidence": "A belső körleveleket és a heti hírlevelet én állítom össze és küldöm ki a munkatársaknak."},
+    {"id": "ab821cc3", "type": "direct", "evidence": "A beérkező postát és csomagokat átveszem, iktatom, majd szétosztom az osztályok között."},
+    {"id": "de2f0ce8", "type": "direct", "evidence": "Én fogadom a központi számra érkező hívásokat, és ha kell, kapcsolom az illetékes kollégát."},
+    {"id": "96ae5ab6", "type": "direct", "evidence": "Árajánlatokat, fizetési emlékeztetőket és ügyfélleveleket szerkesztek, hibátlan helyesírással."},
+    {"id": "e3e42d54", "type": "direct", "evidence": "Kimenő számlákat állítok ki a számlázóprogramban."},
+    {"id": "40005305", "type": "direct", "evidence": "A beszerzési és szabadság-nyilvántartást Excelben vezetem, kimutatásokkal és FKERES-sel."},
+    {"id": "fa3e5cec", "type": "direct", "evidence": "A papíralapú archívumot beszkenneltem, és egységes fájlnév-konvenció szerint feltöltöttem a közös SharePoint-mappába."},
+    {"id": "367c240d", "type": "direct", "evidence": "A papíralapú archívumot beszkenneltem, és egységes fájlnév-konvenció szerint feltöltöttem a közös SharePoint-mappába."},
+    {"id": "c241f5a5", "type": "implied", "evidence": "Kialakítottam a szerződések és teljesítésigazolások új iktatási rendjét, így bármelyik dokumentum percek alatt előkereshető."},
+    {"id": "f683ae1d", "type": "direct", "evidence": "A beszerzési és szabadság-nyilvántartást Excelben vezetem, kimutatásokkal és FKERES-sel."},
+    {"id": "097c6a36", "type": "direct", "evidence": "A személyes adatokat tartalmazó iratokat zárt szekrényben tartom, a GDPR-előírásokat betartva."},
+    {"id": "ec0bbf39", "type": "direct", "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok."},
+    {"id": "06e347f2", "type": "direct", "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok."},
+    {"id": "fdf15b35", "type": "direct", "evidence": "A vezető naptárát Outlookban kezelem."},
+    {"id": "31c7add0", "type": "direct", "evidence": "Én felelek az irodaszer- és kávékészletről, havonta rendelek utánpótlást."},
+    {"id": "5fed696b", "type": "direct", "evidence": "Tízujjas vakírással gépelek."},
+    {"id": "4806e6cf", "type": "implied", "evidence": "Az ügyvezető vázlatos jegyzeteiből kész, hivatalos e-maileket és leveleket írok.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."},
+    {"id": "8d49f760", "type": "implied", "evidence": "Kimenő számlákat állítok ki a számlázóprogramban.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
+   ],
+   "not_covered_notes": {
+    "df1265b9": "Belső szétosztás, nem ügyfeleknek kézbesítés.",
+    "880c54f9": "Tagadás."
+   }
+  },
+  "office-clerk-partial": {
+   "covered": [
+    {"id": "0da516ee", "type": "direct", "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre."},
+    {"id": "de2f0ce8", "type": "direct", "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre."},
+    {"id": "415abd43", "type": "direct", "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre."},
+    {"id": "71dde84c", "type": "direct", "evidence": "A recepciós telefonközpontot is én kezelem, a beérkező hívásokat a megfelelő részleghez kapcsolom."},
+    {"id": "f2d57f41", "type": "direct", "evidence": "A foglalásokat és a vendégadatokat a szállodai rendszerben rögzítem."},
+    {"id": "81dc035c", "type": "direct", "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba."},
+    {"id": "e1f2f22f", "type": "direct", "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba."},
+    {"id": "df1265b9", "type": "direct", "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba."},
+    {"id": "76f22707", "type": "direct", "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba."},
+    {"id": "1f6eac42", "type": "direct", "evidence": "A vezetőség körleveleit a belső levelezőrendszeren továbbítom a részlegeknek."},
+    {"id": "8b7409b0", "type": "direct", "evidence": "A vendégpanaszokat és a különleges kéréseket a műszaknaplóban dokumentálom."},
+    {"id": "e3e42d54", "type": "direct", "evidence": "Távozáskor elkészítem a vendég számláját, és lezárom a folióját."},
+    {"id": "beeaddc7", "type": "direct", "evidence": "Éjszakai műszakban a lobbibárban italokat is felszolgálok."},
+    {"id": "c58050e1", "type": "direct", "evidence": "Csoportoknak konferenciatermet, transzfert és városnéző programot foglalok.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "7c3865d1", "type": "implied", "evidence": "A vendégeknek érkező üzeneteket, leveleket és csomagokat átveszem, és eljuttatom a szobájukba.", "note": "Második címkézés után fedettnek jelölve (STATUS Q64)."},
+    {"id": "8dd2806f", "type": "implied", "evidence": "A recepción fogadom a vendégeket, telefonon és e-mailben válaszolok a foglalási kérdésekre.", "note": "Második címkézés után fedettnek jelölve (STATUS Q65)."}
+   ],
+   "not_covered_notes": {
+    "dcbeb0b1": "Körlevelek továbbítása, nem a beérkező levelezés osztályokra irányítása.",
+    "1973c966": "Tagadás / alapszint, konkrét bizonyíték nélkül.",
+    "31c7add0": "Éttermi raktári leltár, nem irodaszer-nyilvántartás."
+   }
+  },
+  "office-clerk-weak": {
+   "covered": [
+    {"id": "48391ec6", "type": "direct", "evidence": "A műszakvezető szóbeli utasításai alapján állítom át a gépeket új termékre, és ha valami nem egyértelmű, visszakérdezek."},
+    {"id": "8d49f760", "type": "direct", "evidence": "Műszak végén kitöltöm a gyártási jelentőlapot és a selejtnaplót."},
+    {"id": "f2d57f41", "type": "direct", "evidence": "A legyártott darabszámokat a gép melletti terminálon rögzítem."},
+    {"id": "4f1b6304", "type": "direct", "evidence": "A gépek környezetét műszak végén kitakarítom."}
+   ],
+   "not_covered_notes": {
+    "0da516ee": "Tagadás.",
+    "1973c966": "Folyamatban lévő tanfolyam.",
+    "5fed696b": "Hobbi.",
+    "81dc035c": "Saját műszakátadás, nem mások üzeneteinek továbbítása."
+   }
+  }
+ }
+}

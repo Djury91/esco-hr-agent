@@ -1,0 +1,133 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "manifest_sha256": "576f6f691ec780447553f925f4277330497b0ee7fba6524569c1826adb3072cd",
+  "cases": {
+    "A1": {
+      "attempts": [
+        {
+          "total_duration": 92598456581,
+          "load_duration": 1251519,
+          "prompt_eval_count": 1148,
+          "prompt_eval_duration": 25550382000,
+          "eval_count": 477,
+          "eval_duration": 67031812999,
+          "done_reason": "stop",
+          "prefill_tps": 44.93,
+          "decode_tps": 7.12,
+          "load_s": 0.001,
+          "wall_s": 92.812,
+          "content": "{\"skills\": [{\"en_term\": \"REST API development\", \"hu_term\": \"REST API készítés\", \"line\": 6}, {\"en_term\": \"PostgreSQL database management\", \"hu_term\": \"PostgreSQL adatbázis kezelése\", \"line\": 7}, {\"en_term\": \"Database indexing and query optimization\", \"hu_term\": \"Adatbázis indexelés és lekérdezés optimalizálása\", \"line\": 7}, {\"en_term\": \"Docker containerization\", \"hu_term\": \"Docker csomagolás\", \"line\": 8}, {\"en_term\": \"Linux server deployment\", \"hu_term\": \"Linux szerver üzemeltesztelés\", \"line\": 8}, {\"en_term\": \"Unit testing with pytest\", \"hu_term\": \"Unit tesztelés pytesttel\", \"line\": 9}, {\"en_term\": \"CI/CD pipeline (GitLab CI)\", \"hu_term\": \"CI/CD folyamat (GitLab CI)\", \"line\": 9}, {\"en_term\": \"Agile methodology (Scrum)\", \"hu_term\": \"Agilis módszertan (Scrum)\", \"line\": 10}, {\"en_term\": \"Django framework\", \"hu_term\": \"Django keretrendszer\", \"line\": 12}, {\"en_term\": \"Version control (Git)\", \"hu_term\": \"Verziókezelés (Git)\", \"line\": 13}, {\"en_term\": \"Code review\", \"hu_term\": \"Kódellenőrzés\", \"line\": 13}, {\"en_term\": \"Jira issue management\", \"hu_term\": \"Jirában hibajegykezelés\", \"line\": 14}, {\"en_term\": \"Database schema design\", \"hu_term\": \"Adatbázis séma tervezése\", \"line\": 16}, {\"en_term\": \"Data migration planning\", \"hu_term\": \"Adatmigráció tervezése\", \"line\": 16}, {\"en_term\": \"Technical documentation\", \"hu_term\": \"Műszaki dokumentáció\", \"line\": 16}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A2": {
+      "attempts": [
+        {
+          "total_duration": 97898281562,
+          "load_duration": 839906,
+          "prompt_eval_count": 1168,
+          "prompt_eval_duration": 25682680000,
+          "eval_count": 491,
+          "eval_duration": 72034704000,
+          "done_reason": "stop",
+          "prefill_tps": 45.48,
+          "decode_tps": 6.82,
+          "load_s": 0.001,
+          "wall_s": 98.25,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"hu_term\": \"menütervezés\", \"line\": 7}, {\"en_term\": \"allergen-free food preparation\", \"hu_term\": \"allergénmentes ételek készítése\", \"line\": 6}, {\"en_term\": \"HACCP compliance\", \"hu_term\": \"HACCP előírások betartása\", \"line\": 9}, {\"en_term\": \"inventory management\", \"hu_term\": \"készletgazdálkodás\", \"line\": 10}, {\"en_term\": \"order preparation\", \"hu_term\": \"rendelési lista készítése\", \"line\": 11}, {\"en_term\": \"ingredient quantity calculation\", \"hu_term\": \"alapanyag-szükséglet kiszámolása\", \"line\": 12}, {\"en_term\": \"food safety and hygiene\", \"hu_term\": \"higiéniai szabályok\", \"line\": 16}, {\"en_term\": \"equipment operation\", \"hu_term\": \"konyhai gépek kezelése\", \"line\": 18}, {\"en_term\": \"training of staff\", \"hu_term\": \"kisegítők betanítása\", \"line\": 17}, {\"en_term\": \"large-scale food preparation\", \"hu_term\": \"nagyszabályú ételkészítés\", \"line\": 6}, {\"en_term\": \"cold food preparation\", \"hu_term\": \"hidegtálak készítése\", \"line\": 15}, {\"en_term\": \"event catering\", \"hu_term\": \"rendezvényi menü\", \"line\": 15}, {\"en_term\": \"allergen management training\", \"hu_term\": \"allergénkezelési tanfolyam\", \"line\": 23}, {\"en_term\": \"fire and workplace safety training\", \"hu_term\": \"tűz- és munkavédelmi oktatás\", \"line\": 24}, {\"en_term\": \"food safety certification\", \"hu_term\": \"egészségügyi kiskönyv\", \"line\": 21}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A3": {
+      "attempts": [
+        {
+          "total_duration": 72864622592,
+          "load_duration": 1950699,
+          "prompt_eval_count": 1239,
+          "prompt_eval_duration": 4206564000,
+          "eval_count": 481,
+          "eval_duration": 68641422999,
+          "done_reason": "stop",
+          "prefill_tps": 294.54,
+          "decode_tps": 7.01,
+          "load_s": 0.002,
+          "wall_s": 73.25,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"hu_term\": \"menütervezés\", \"line\": 7}, {\"en_term\": \"allergen-free food preparation\", \"hu_term\": \"allergénmentes ételek készítése\", \"line\": 8}, {\"en_term\": \"HACCP compliance\", \"hu_term\": \"HACCP előírások\", \"line\": 9}, {\"en_term\": \"inventory management\", \"hu_term\": \"készletgazdálkodás\", \"line\": 10}, {\"en_term\": \"order preparation\", \"hu_term\": \"rendelési lista készítése\", \"line\": 11}, {\"en_term\": \"ingredient requirement calculation\", \"hu_term\": \"alapanyag-szükséglet kiszámolása\", \"line\": 12}, {\"en_term\": \"food safety and hygiene\", \"hu_term\": \"higiéniai szabályok\", \"line\": 16}, {\"en_term\": \"equipment operation\", \"hu_term\": \"konyhai gépek kezelése\", \"line\": 18}, {\"en_term\": \"staff training\", \"hu_term\": \"kisegítők betanítása\", \"line\": 17}, {\"en_term\": \"food preparation at large scale\", \"hu_term\": \"nagyszabályú ételkészítés\", \"line\": 6}, {\"en_term\": \"allergen management training\", \"hu_term\": \"allergénkezelési tanfolyam\", \"line\": 23}, {\"en_term\": \"fire and workplace safety training\", \"hu_term\": \"tűz- és munkavédelmi oktatás\", \"line\": 24}, {\"en_term\": \"food service operations\", \"hu_term\": \"konyhai munka\", \"line\": 26}, {\"en_term\": \"teamwork\", \"hu_term\": \"csapatmunka\", \"line\": 27}, {\"en_term\": \"shift handover\", \"hu_term\": \"munkaterület átadása\", \"line\": 27}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A4": {
+      "attempts": [
+        {
+          "total_duration": 79681292919,
+          "load_duration": 1064817,
+          "prompt_eval_count": 1024,
+          "prompt_eval_duration": 24113926000,
+          "eval_count": 428,
+          "eval_duration": 55403962000,
+          "done_reason": "stop",
+          "prefill_tps": 42.47,
+          "decode_tps": 7.73,
+          "load_s": 0.001,
+          "wall_s": 79.922,
+          "content": "{\"skills\": [{\"en_term\": \"mail drafting\", \"hu_term\": \"levelek készítése\", \"line\": 8}, {\"en_term\": \"appointment scheduling\", \"hu_term\": \"megbeszélések tervezése\", \"line\": 6}, {\"en_term\": \"customer reception\", \"hu_term\": \"ügyfél fogadás\", \"line\": 13}, {\"en_term\": \"reservation management\", \"hu_term\": \"foglalások kezelése\", \"line\": 14}, {\"en_term\": \"document filing\", \"hu_term\": \"iratok rendezése\", \"line\": 18}, {\"en_term\": \"attendance record keeping\", \"hu_term\": \"tanulói nyilvántartás vezetése\", \"line\": 17}, {\"en_term\": \"invoice processing\", \"hu_term\": \"számlák kezelése\", \"line\": 5}, {\"en_term\": \"contract management\", \"hu_term\": \"szerződés nyilvántartása\", \"line\": 9}, {\"en_term\": \"outlook usage\", \"hu_term\": \"Outlook használata\", \"line\": 9}, {\"en_term\": \"word processing\", \"hu_term\": \"Word használata\", \"line\": 9}, {\"en_term\": \"excel data management\", \"hu_term\": \"Excel nyilvántartás\", \"line\": 9}, {\"en_term\": \"email communication\", \"hu_term\": \"email kommunikáció\", \"line\": 22}, {\"en_term\": \"office administration\", \"hu_term\": \"irodai adminisztráció\", \"line\": 16}, {\"en_term\": \"supply ordering\", \"hu_term\": \"irodaszereket megrendelés\", \"line\": 11}, {\"en_term\": \"customer complaint handling\", \"hu_term\": \"panaszok kezelése\", \"line\": 15}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    }
+  },
+  "record": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "size_bytes": 2497293803,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "architecture": "qwen3",
+    "parameter_count": 4022468096,
+    "context_length": 262144,
+    "block_count": 36
+  },
+  "warmup": {
+    "total_duration": 6659811443,
+    "load_duration": 5582682731,
+    "prompt_eval_count": 19,
+    "prompt_eval_duration": 452241000,
+    "eval_count": 8,
+    "eval_duration": 622249000,
+    "done_reason": "length",
+    "prefill_tps": 42.01,
+    "decode_tps": 12.86,
+    "load_s": 5.583,
+    "wall_s": 6.828,
+    "content": "Napfény, szél,",
+    "thinking": ""
+  },
+  "finished_at": "2026-12-12T18:31:43+00:00"
+}

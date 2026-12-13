@@ -1,0 +1,4059 @@
+{
+  "esco_version": "v1.2.1",
+  "seed": 20261211,
+  "parallel": 6,
+  "measured_at": "2026-12-11T15:48:51+0100",
+  "unversioned_search_totals": {
+    "occupation": 2942,
+    "skill": 13485
+  },
+  "population": {
+    "occupation": {
+      "total_reported": 3039,
+      "items_returned": 3039,
+      "unique_uris": 3039,
+      "hu_preferred_label": 3039,
+      "hu_preferred_label_share": 1.0,
+      "en_preferred_label": 3039,
+      "hu_label_identical_to_en": 8,
+      "skill_types": null
+    },
+    "skill": {
+      "total_reported": 13939,
+      "items_returned": 13939,
+      "unique_uris": 13939,
+      "hu_preferred_label": 13939,
+      "hu_preferred_label_share": 1.0,
+      "en_preferred_label": 13939,
+      "hu_label_identical_to_en": 143,
+      "skill_types": {
+        "skill": 10715,
+        "knowledge": 3219,
+        "(none)": 5
+      }
+    }
+  },
+  "sample": {
+    "occupation": {
+      "n": 150,
+      "hu_preferred_label": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "hu_alternative_label_ge1": {
+        "count": 132,
+        "n": 150,
+        "share": 0.88,
+        "ci95": [
+          0.818,
+          0.923
+        ]
+      },
+      "en_alternative_label_ge1": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "hu_description": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "en_description": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "hu_alt_labels_mean": 3.96,
+      "en_alt_labels_mean": 9.66,
+      "hu_desc_chars_median": 310.0,
+      "essential_skills_mean": 22.9,
+      "optional_skills_mean": 19.8
+    },
+    "skill": {
+      "n": 150,
+      "hu_preferred_label": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "hu_alternative_label_ge1": {
+        "count": 22,
+        "n": 150,
+        "share": 0.147,
+        "ci95": [
+          0.099,
+          0.212
+        ]
+      },
+      "en_alternative_label_ge1": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "hu_description": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "en_description": {
+        "count": 150,
+        "n": 150,
+        "share": 1.0,
+        "ci95": [
+          0.975,
+          1.0
+        ]
+      },
+      "hu_alt_labels_mean": 0.31,
+      "en_alt_labels_mean": 6.07,
+      "hu_desc_chars_median": 140.5
+    }
+  },
+  "http": {
+    "requests_total": 337,
+    "errors_total": 0,
+    "enumeration_seconds": 12.0,
+    "resource_requests": 300,
+    "resource_seconds": 43.6,
+    "resource_latency_p50_s": 0.804,
+    "resource_latency_p95_s": 1.747,
+    "estimated_full_crawl_requests": 16978,
+    "estimated_full_crawl_minutes_at_6_parallel": 41.2
+  },
+  "samples_raw": {
+    "occupation": [
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a1cf1406-3632-494c-bff3-0bd5d5327d8f",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 434,
+        "status": "released",
+        "isco_code": "4227.2",
+        "essential_n": 14,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/2f8acdc5-76f5-498b-9818-df075e324eaa",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 227,
+        "status": "released",
+        "isco_code": "1349.4",
+        "essential_n": 14,
+        "optional_n": 2
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/217e7ae2-605d-4225-afd2-6319c2408116",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 509,
+        "status": "released",
+        "isco_code": "3134.3",
+        "essential_n": 9,
+        "optional_n": 9
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5f50290d-f520-4a69-85c7-1390d2a4a8b6",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 409,
+        "status": "released",
+        "isco_code": "2519.7.5",
+        "essential_n": 17,
+        "optional_n": 30
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5fdfa822-c1ba-477e-87cc-3d742e59310d",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 19,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 606,
+        "status": "released",
+        "isco_code": "2310.1.6",
+        "essential_n": 32,
+        "optional_n": 58
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/fab474ea-a4a9-4c11-9548-1d50ad594a34",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 529,
+        "status": "released",
+        "isco_code": "2133.8",
+        "essential_n": 16,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/84219dd7-eb68-426e-9ec3-431eceb61c96",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 16,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 565,
+        "status": "released",
+        "isco_code": "3115.1.19",
+        "essential_n": 21,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d2db926b-8b14-4686-9c98-fb0dc3a38cbb",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 241,
+        "status": "released",
+        "isco_code": "2431.7",
+        "essential_n": 18,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/87fd9791-0922-4da0-a984-f518aadf85ec",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 107,
+        "status": "released",
+        "isco_code": "1420.4.1",
+        "essential_n": 32,
+        "optional_n": 3
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/28d82e8d-7379-4245-a5a0-c5a68864a528",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 132,
+        "status": "released",
+        "isco_code": "8160.14",
+        "essential_n": 20,
+        "optional_n": 20
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d8ff83c0-be8b-47f9-93e3-b13e261e7da5",
+        "hu_pref": true,
+        "hu_alt_n": 11,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 267,
+        "status": "released",
+        "isco_code": "2114.1.7",
+        "essential_n": 15,
+        "optional_n": 4
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/463558cd-6e02-43a8-a675-d4e65af70431",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 326,
+        "status": "released",
+        "isco_code": "3230.1",
+        "essential_n": 26,
+        "optional_n": 26
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/8e24c53a-9dc6-46d1-986b-48a93f20df2a",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 185,
+        "status": "released",
+        "isco_code": "6113.3",
+        "essential_n": 41,
+        "optional_n": 47
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c956be07-53a3-4b01-b8f8-f0c5a428eaa8",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 14,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 124,
+        "status": "released",
+        "isco_code": "2433.6",
+        "essential_n": 28,
+        "optional_n": 28
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/43d49e27-302b-439d-bce6-86555527edb5",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 344,
+        "status": "released",
+        "isco_code": "3257.5.1",
+        "essential_n": 14,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a1ccbfc4-3afd-4408-8e5a-41832cdef511",
+        "hu_pref": true,
+        "hu_alt_n": 8,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 263,
+        "status": "released",
+        "isco_code": "3324.4.31",
+        "essential_n": 19,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/47ae3ed9-e03c-450e-9ea8-aab317545adc",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 491,
+        "status": "released",
+        "isco_code": "3134.1",
+        "essential_n": 9,
+        "optional_n": 8
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/fdc8adfb-1807-4146-98ae-3a26fbe19996",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 420,
+        "status": "released",
+        "isco_code": "0310.2",
+        "essential_n": 13,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f634ce9b-68a5-4a8a-af4a-ed13fc0deba9",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 230,
+        "status": "released",
+        "isco_code": "3411.9",
+        "essential_n": 14,
+        "optional_n": 14
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6fc8f605-98b9-4218-b5e2-91c4c9c55c4d",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 300,
+        "status": "released",
+        "isco_code": "2149.2.4",
+        "essential_n": 17,
+        "optional_n": 32
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/fc9a86ec-7ad5-4ccb-a08f-1e369197e14a",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 17,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 220,
+        "status": "released",
+        "isco_code": "8143.5",
+        "essential_n": 12,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/2de007c6-3223-4cd1-9561-e8a2e16e049d",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 499,
+        "status": "released",
+        "isco_code": "5419.9",
+        "essential_n": 26,
+        "optional_n": 13
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a5245c01-4ca8-406e-a152-620c28530ea8",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 241,
+        "status": "released",
+        "isco_code": "7223.12",
+        "essential_n": 18,
+        "optional_n": 18
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/7591db5b-ee01-4b6b-b626-ddaf892458d4",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 310,
+        "status": "released",
+        "isco_code": "2635.3.9",
+        "essential_n": 63,
+        "optional_n": 5
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/2e4b41dd-b63d-403d-a0ad-dd323cd3ddac",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 201,
+        "status": "released",
+        "isco_code": "9216.1",
+        "essential_n": 41,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/dce6a68c-8a05-4c26-85d4-6fbc43e7d822",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 294,
+        "status": "released",
+        "isco_code": "3521.1.5",
+        "essential_n": 10,
+        "optional_n": 8
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/e31c83ac-cb74-4936-88f1-90ed0997b29b",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 365,
+        "status": "released",
+        "isco_code": "9629.2",
+        "essential_n": 9,
+        "optional_n": 7
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/189a337d-f6fb-44e2-9e7a-bc27b7b76e0e",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 15,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 309,
+        "status": "released",
+        "isco_code": "2653.1",
+        "essential_n": 33,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/631e504f-0db4-4e03-bf90-3f00d550170f",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 230,
+        "status": "released",
+        "isco_code": "3114.1.10",
+        "essential_n": 22,
+        "optional_n": 28
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5734feab-60be-4f11-8e3f-e983ca6fb07a",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 241,
+        "status": "released",
+        "isco_code": "6121.2",
+        "essential_n": 16,
+        "optional_n": 29
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/757da94f-d1f3-48ad-ac61-74e22bc18cca",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 312,
+        "status": "released",
+        "isco_code": "2643.1",
+        "essential_n": 11,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5fd69ee2-2042-4280-85e1-8f1462886987",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 251,
+        "status": "released",
+        "isco_code": "2146.6",
+        "essential_n": 25,
+        "optional_n": 8
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/0ee67d5e-8de9-48f0-97c5-ba23d486b1e9",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 310,
+        "status": "released",
+        "isco_code": "1111.6",
+        "essential_n": 14,
+        "optional_n": 15
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/7324e9f5-0f94-497e-af2f-42142e939a94",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 345,
+        "status": "released",
+        "isco_code": "7533.2",
+        "essential_n": 8,
+        "optional_n": 1
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/55d2eb3e-1e49-404a-b4bf-be4829694a59",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 240,
+        "status": "released",
+        "isco_code": "2643.4.1",
+        "essential_n": 14,
+        "optional_n": 18
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5ff100c2-00cd-4c64-82ae-8feab6712557",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 258,
+        "status": "released",
+        "isco_code": "9510.1",
+        "essential_n": 6,
+        "optional_n": 10
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/fb0c7da2-6d0e-4a3f-be3e-344f58f0e82d",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 466,
+        "status": "released",
+        "isco_code": "2330.1.12",
+        "essential_n": 32,
+        "optional_n": 20
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/384ed128-e86e-4dd8-96ff-b6e6657cb027",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 347,
+        "status": "released",
+        "isco_code": "3115.1.9",
+        "essential_n": 27,
+        "optional_n": 52
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f2cc5978-e45c-4f28-b859-7f89221b0505",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 211,
+        "status": "released",
+        "isco_code": "0110.1",
+        "essential_n": 21,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/2dcb5dad-1902-4051-9023-d725485479a7",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 295,
+        "status": "released",
+        "isco_code": "2230.2.1",
+        "essential_n": 33,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/441a5b76-2f51-4704-9df7-3b8e715dd3ad",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 417,
+        "status": "released",
+        "isco_code": "2632.3",
+        "essential_n": 45,
+        "optional_n": 31
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d7a9f9e0-e2f5-4804-a0e0-b21ebb1403ee",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 233,
+        "status": "released",
+        "isco_code": "4321.1",
+        "essential_n": 11,
+        "optional_n": 12
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/cea4d5c9-7805-434a-8e6b-af5e9fa54c9e",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 198,
+        "status": "released",
+        "isco_code": "7321.1.4",
+        "essential_n": 15,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/34c191ec-e3e3-4746-ae10-7ff4306a2794",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 200,
+        "status": "released",
+        "isco_code": "8131.19.2",
+        "essential_n": 10,
+        "optional_n": 8
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/60bc7374-9fa1-4bbd-b936-2676fca0bfb6",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 307,
+        "status": "released",
+        "isco_code": "3311.3",
+        "essential_n": 17,
+        "optional_n": 18
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a30734bb-2f10-4747-a94c-75f5ec3c63a4",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 175,
+        "status": "released",
+        "isco_code": "5329.1",
+        "essential_n": 39,
+        "optional_n": 7
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/9e2e6e1e-363b-4e1b-a673-7bc0f7343300",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 562,
+        "status": "released",
+        "isco_code": "2522.1",
+        "essential_n": 32,
+        "optional_n": 28
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/78216000-edc1-474b-9569-28ed6a657da2",
+        "hu_pref": true,
+        "hu_alt_n": 10,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 199,
+        "status": "released",
+        "isco_code": "2166.4",
+        "essential_n": 20,
+        "optional_n": 24
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/91ba2935-f5c9-426d-8573-997b8b91e5ed",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 628,
+        "status": "released",
+        "isco_code": "2320.1.1",
+        "essential_n": 24,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/7dea476a-dffe-4919-9ee2-fb222e283f41",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 15,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 616,
+        "status": "released",
+        "isco_code": "2310.1.35",
+        "essential_n": 31,
+        "optional_n": 61
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a0f9903e-2ba5-4b9d-bb0a-a8646db15221",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 27,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 353,
+        "status": "released",
+        "isco_code": "8121.2",
+        "essential_n": 14,
+        "optional_n": 34
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4553ecf8-1f0c-4bf1-8718-d8a6b95d6fc2",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 390,
+        "status": "released",
+        "isco_code": "2320.1.2",
+        "essential_n": 29,
+        "optional_n": 13
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/849a656c-8559-4471-91ed-442c42b0b641",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 390,
+        "status": "released",
+        "isco_code": "3118.2",
+        "essential_n": 17,
+        "optional_n": 6
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6e11692c-fc72-4ef4-8bcf-6bd19a6b0ea3",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 86,
+        "status": "released",
+        "isco_code": "8160.12",
+        "essential_n": 12,
+        "optional_n": 15
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d47d495f-159b-40c9-b3d2-6b651c903e28",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 187,
+        "status": "released",
+        "isco_code": "7511.6.2",
+        "essential_n": 31,
+        "optional_n": 12
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/196a4c75-9591-436f-9677-67252df34c22",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 210,
+        "status": "released",
+        "isco_code": "7532.4",
+        "essential_n": 15,
+        "optional_n": 5
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/b1c80369-067e-4041-84c8-dbe65640a5d8",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 440,
+        "status": "released",
+        "isco_code": "2511.10",
+        "essential_n": 21,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6219f0ef-6414-4d01-9221-41ac25dcb409",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 399,
+        "status": "released",
+        "isco_code": "3252.1.1",
+        "essential_n": 12,
+        "optional_n": 11
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a142a645-6e9e-4d86-accd-9816df857c90",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 693,
+        "status": "released",
+        "isco_code": "2163.1.3.3",
+        "essential_n": 18,
+        "optional_n": 10
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4e82464b-e9d7-4d51-9116-294ab40c5169",
+        "hu_pref": true,
+        "hu_alt_n": 8,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 660,
+        "status": "released",
+        "isco_code": "2359.5",
+        "essential_n": 40,
+        "optional_n": 15
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f4b4fb1d-0224-4e6b-b7c9-84bcf133be00",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 103,
+        "status": "released",
+        "isco_code": "5223.7.34",
+        "essential_n": 31,
+        "optional_n": 2
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4eada7b3-5026-4030-936b-4a80aed37252",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 500,
+        "status": "released",
+        "isco_code": "2320.1.24",
+        "essential_n": 27,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a198de8c-24b1-4002-982f-a57ae6d6c19c",
+        "hu_pref": true,
+        "hu_alt_n": 11,
+        "en_alt_n": 17,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 730,
+        "status": "released",
+        "isco_code": "3321.1",
+        "essential_n": 18,
+        "optional_n": 28
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6e92d4b5-3167-4166-802f-da7753951a31",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 327,
+        "status": "released",
+        "isco_code": "2511.12",
+        "essential_n": 49,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/591c5063-69ce-4551-ba60-e2304111130f",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 240,
+        "status": "released",
+        "isco_code": "3513.1",
+        "essential_n": 13,
+        "optional_n": 2
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/1da55a33-09b3-4ac7-818e-2a0fea68cecc",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 18,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 163,
+        "status": "released",
+        "isco_code": "3339.5",
+        "essential_n": 9,
+        "optional_n": 9
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5c4ba833-da16-4bd0-a4b2-c08a2eaf5884",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 246,
+        "status": "released",
+        "isco_code": "8181.10",
+        "essential_n": 8,
+        "optional_n": 8
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/753939ad-b03e-47cd-913b-56f30b5ae8fc",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 502,
+        "status": "released",
+        "isco_code": "7543.7",
+        "essential_n": 14,
+        "optional_n": 33
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4305327d-3537-4dfb-a913-bce6614362f1",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 165,
+        "status": "released",
+        "isco_code": "7133.4",
+        "essential_n": 18,
+        "optional_n": 13
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/02447817-ea01-4d8b-b09c-8bc128e447e6",
+        "hu_pref": true,
+        "hu_alt_n": 9,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 256,
+        "status": "released",
+        "isco_code": "7122.4",
+        "essential_n": 17,
+        "optional_n": 24
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/49713da4-4e97-4f82-bd1c-16ce7f9179b7",
+        "hu_pref": true,
+        "hu_alt_n": 8,
+        "en_alt_n": 22,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 433,
+        "status": "released",
+        "isco_code": "5142.5",
+        "essential_n": 26,
+        "optional_n": 28
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c0ec3a06-1dac-4c21-9f08-4c9dfbc9d6cf",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 314,
+        "status": "released",
+        "isco_code": "7133.5",
+        "essential_n": 15,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/cf7b89d0-1cf9-4567-a8bf-9d6905a2b31b",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 156,
+        "status": "released",
+        "isco_code": "2652.3.1.1",
+        "essential_n": 22,
+        "optional_n": 7
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/99492920-e5a5-4dba-9e5a-93193147198c",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 545,
+        "status": "released",
+        "isco_code": "2631.2",
+        "essential_n": 47,
+        "optional_n": 36
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/657eeac9-5bb9-449d-a353-aa7d5f47e2b5",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 204,
+        "status": "released",
+        "isco_code": "3116.1.3",
+        "essential_n": 23,
+        "optional_n": 9
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/8269720b-49c7-4185-ad7e-05d8d31ac041",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 22,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 59,
+        "status": "released",
+        "isco_code": "5223.7.37",
+        "essential_n": 34,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/fbceeac6-798b-4307-a825-626707a753ad",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 241,
+        "status": "released",
+        "isco_code": "2149.2.1",
+        "essential_n": 13,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6fed206a-ac4d-492b-a81a-5a3a0f2b67bc",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 329,
+        "status": "released",
+        "isco_code": "3521.1.2",
+        "essential_n": 23,
+        "optional_n": 22
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/87426cf2-9e36-46a4-aa4f-6a8d20dd93d6",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 118,
+        "status": "released",
+        "isco_code": "1324.3.1.6.4",
+        "essential_n": 26,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/e148e1ed-4f46-40a7-95c9-d6914f664f17",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 15,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 231,
+        "status": "released",
+        "isco_code": "7319.1",
+        "essential_n": 17,
+        "optional_n": 15
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 168,
+        "status": "released",
+        "isco_code": "2521.4",
+        "essential_n": 17,
+        "optional_n": 50
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/96e139de-0756-45ad-b512-f7c2109a72b1",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 616,
+        "status": "released",
+        "isco_code": "3122.3.1",
+        "essential_n": 18,
+        "optional_n": 22
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/310ad9e0-ffc9-4980-b47c-1e856a404eff",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 357,
+        "status": "released",
+        "isco_code": "8131.5",
+        "essential_n": 13,
+        "optional_n": 3
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/8c3f536e-ba66-4321-ba40-363dc39f129b",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 712,
+        "status": "released",
+        "isco_code": "2161.1",
+        "essential_n": 45,
+        "optional_n": 50
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/bda98f02-4f92-4015-a0c8-b86b8abc711a",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 326,
+        "status": "released",
+        "isco_code": "8153.1.2",
+        "essential_n": 24,
+        "optional_n": 10
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/cf2b03cd-feb7-4f47-90f6-ff1ed6016d3d",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 310,
+        "status": "released",
+        "isco_code": "2523.3",
+        "essential_n": 23,
+        "optional_n": 75
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/35cf772d-bbc9-4eb4-9ca6-5f982649d436",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 21,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 223,
+        "status": "released",
+        "isco_code": "2149.11.2",
+        "essential_n": 28,
+        "optional_n": 24
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d8e5410b-5199-403f-8cbd-d32efb17a296",
+        "hu_pref": true,
+        "hu_alt_n": 12,
+        "en_alt_n": 16,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 119,
+        "status": "released",
+        "isco_code": "1420.4.11",
+        "essential_n": 32,
+        "optional_n": 2
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/dbdc9f7b-31c6-4f21-a9c5-48253bb69c08",
+        "hu_pref": true,
+        "hu_alt_n": 18,
+        "en_alt_n": 24,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 139,
+        "status": "released",
+        "isco_code": "3323.2.3",
+        "essential_n": 20,
+        "optional_n": 25
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f84dbfe2-fa6b-43ef-97f5-54c3ad9c631f",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 400,
+        "status": "released",
+        "isco_code": "4321.1.3",
+        "essential_n": 30,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/1c948509-4015-40b0-b380-105fc85782a5",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 16,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 860,
+        "status": "released",
+        "isco_code": "1431.2.6",
+        "essential_n": 45,
+        "optional_n": 12
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5bf823c5-d3fd-46f6-9577-9331de10759f",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 200,
+        "status": "released",
+        "isco_code": "8141.1.4",
+        "essential_n": 9,
+        "optional_n": 8
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/62001bb7-4611-4b61-903e-d98589c0821a",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 188,
+        "status": "released",
+        "isco_code": "1223.2.1.3",
+        "essential_n": 13,
+        "optional_n": 4
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/5b9a678a-7c35-4c50-a804-754b82652ee6",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 135,
+        "status": "released",
+        "isco_code": "4221.6",
+        "essential_n": 24,
+        "optional_n": 15
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/9a6d8a84-a8a9-4c9b-9ead-59a710e93759",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 575,
+        "status": "released",
+        "isco_code": "2320.1.7",
+        "essential_n": 27,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f09b6100-28a6-4be5-9726-ecf5b24f74f6",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 317,
+        "status": "released",
+        "isco_code": "3435.25",
+        "essential_n": 25,
+        "optional_n": 39
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f57eb0cb-e67a-419c-9b7b-4abd811b7e2f",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 228,
+        "status": "released",
+        "isco_code": "4323.9",
+        "essential_n": 13,
+        "optional_n": 13
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4be4ea31-1211-4f0c-82bb-f6fe10791f4d",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 255,
+        "status": "released",
+        "isco_code": "1120.3.1",
+        "essential_n": 26,
+        "optional_n": 12
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/fb6df00f-4810-442b-8f93-89b9580c7c9f",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 25,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 252,
+        "status": "released",
+        "isco_code": "7522.5",
+        "essential_n": 16,
+        "optional_n": 29
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/53a362a4-4c83-4ce2-837f-d1faba4cd247",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 604,
+        "status": "released",
+        "isco_code": "1221.7",
+        "essential_n": 12,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/501a3798-08bf-4475-88d2-0e8c9befb101",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 239,
+        "status": "released",
+        "isco_code": "7522.3",
+        "essential_n": 14,
+        "optional_n": 22
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/e2a495fb-68a3-46f9-8753-6ce566a7a085",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 19,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 441,
+        "status": "released",
+        "isco_code": "2145.1.9",
+        "essential_n": 27,
+        "optional_n": 32
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/12ff7f9c-c5b5-4d4a-b585-c350dd1400eb",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 15,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 462,
+        "status": "released",
+        "isco_code": "2631.2.1",
+        "essential_n": 15,
+        "optional_n": 18
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d3c1c718-a093-4e2e-80a0-2bd331266a8b",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 164,
+        "status": "released",
+        "isco_code": "8113.3",
+        "essential_n": 14,
+        "optional_n": 4
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/ae73f0dc-05a7-4e23-a234-9bb7e6d86975",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 70,
+        "status": "released",
+        "isco_code": "5243.1",
+        "essential_n": 19,
+        "optional_n": 10
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/099c6bb0-22d3-4c5d-8bf5-70910af381ef",
+        "hu_pref": true,
+        "hu_alt_n": 15,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 407,
+        "status": "released",
+        "isco_code": "5141.1",
+        "essential_n": 17,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4b05bef2-ded4-4b09-ab94-f4c6a555a775",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 16,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 631,
+        "status": "released",
+        "isco_code": "2635.3",
+        "essential_n": 53,
+        "optional_n": 68
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/ada3fc30-c205-4279-90b8-ed5c7c467626",
+        "hu_pref": true,
+        "hu_alt_n": 11,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 757,
+        "status": "released",
+        "isco_code": "1223.2.1.4",
+        "essential_n": 24,
+        "optional_n": 15
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/87775d69-ae88-449e-ad71-6f9875711816",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 388,
+        "status": "released",
+        "isco_code": "3111.1",
+        "essential_n": 27,
+        "optional_n": 36
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f49d893a-ac89-4f3b-b547-1cbdf4d69fde",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 14,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 206,
+        "status": "released",
+        "isco_code": "7233.8.2",
+        "essential_n": 18,
+        "optional_n": 9
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/82dea303-26e1-4bbc-a07c-cff3cac6b50e",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 479,
+        "status": "released",
+        "isco_code": "5141.1.3",
+        "essential_n": 16,
+        "optional_n": 14
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/caf7b8fb-b2d6-46b7-bffa-bea7f8e4aed8",
+        "hu_pref": true,
+        "hu_alt_n": 17,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 477,
+        "status": "released",
+        "isco_code": "2422.12",
+        "essential_n": 8,
+        "optional_n": 108
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/ba3bacd4-73e9-4861-a9c0-f89f1f28055a",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 509,
+        "status": "released",
+        "isco_code": "1323.1.1",
+        "essential_n": 18,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/3f6fc9db-18c1-45e8-819e-baf7b6cfe372",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 301,
+        "status": "released",
+        "isco_code": "1349.10",
+        "essential_n": 9,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/489b9a38-89a2-425c-95b9-79cec66379e1",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 2,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 214,
+        "status": "released",
+        "isco_code": "5142.8",
+        "essential_n": 18,
+        "optional_n": 20
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/ed3cf43d-c2c1-4c46-82fc-1375e27e0290",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 388,
+        "status": "released",
+        "isco_code": "7126.8",
+        "essential_n": 21,
+        "optional_n": 22
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6c3fd65e-2d24-47d8-bc22-9e93512bdcc2",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 437,
+        "status": "released",
+        "isco_code": "1120.3",
+        "essential_n": 29,
+        "optional_n": 37
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/0152b59d-5005-470c-9273-ef321477d8dc",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 96,
+        "status": "released",
+        "isco_code": "8131.15",
+        "essential_n": 5,
+        "optional_n": 13
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4a39fddb-17e7-4431-be03-613edab8d1c8",
+        "hu_pref": true,
+        "hu_alt_n": 15,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 345,
+        "status": "released",
+        "isco_code": "3352.1",
+        "essential_n": 17,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/b07e291d-1ea0-44d6-861c-e2c36861f9e3",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 221,
+        "status": "released",
+        "isco_code": "7317.2",
+        "essential_n": 11,
+        "optional_n": 17
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/57af9090-55b4-4911-b2d0-86db01c00b02",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 168,
+        "status": "released",
+        "isco_code": "2514.2.1",
+        "essential_n": 16,
+        "optional_n": 60
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/49e4e358-8ba3-4a05-8ef9-abb73156f5f7",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 270,
+        "status": "released",
+        "isco_code": "2269.1",
+        "essential_n": 61,
+        "optional_n": 47
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c85e39a4-2c40-413f-a171-45907ecdd599",
+        "hu_pref": true,
+        "hu_alt_n": 8,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 460,
+        "status": "released",
+        "isco_code": "3339.7",
+        "essential_n": 13,
+        "optional_n": 22
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/146f2c99-3f8b-4856-95ba-3ecfea681809",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 472,
+        "status": "released",
+        "isco_code": "1431.2.3",
+        "essential_n": 26,
+        "optional_n": 19
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/773753ad-c4f7-4052-b3b4-440435199d6b",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 16,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 91,
+        "status": "released",
+        "isco_code": "5223.7.12",
+        "essential_n": 33,
+        "optional_n": 3
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/920c22e1-10a1-4afa-86b3-c43da8488391",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 19,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 767,
+        "status": "released",
+        "isco_code": "2310.1.37",
+        "essential_n": 59,
+        "optional_n": 56
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/52fcfdb9-9dcf-4591-aba5-45337f791a10",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 169,
+        "status": "released",
+        "isco_code": "2433.6.5",
+        "essential_n": 29,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/760ad7dd-f29d-4e4d-be1f-15100550ab80",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 368,
+        "status": "released",
+        "isco_code": "7532.1",
+        "essential_n": 28,
+        "optional_n": 6
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/86c49d9c-b37d-4a14-8e9d-d0357005a48d",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 212,
+        "status": "released",
+        "isco_code": "8113.6",
+        "essential_n": 16,
+        "optional_n": 2
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f1b89616-5dfe-40d4-8b02-58a6982b1a01",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 14,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 297,
+        "status": "released",
+        "isco_code": "2151.1.6",
+        "essential_n": 25,
+        "optional_n": 20
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/76a1a76c-b014-4600-8901-56cb936de7ed",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 554,
+        "status": "released",
+        "isco_code": "2519.2",
+        "essential_n": 19,
+        "optional_n": 23
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/eda6cb5e-c27a-4661-b536-eadeb387dee3",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 15,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 350,
+        "status": "released",
+        "isco_code": "1420.4.7",
+        "essential_n": 30,
+        "optional_n": 11
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6353b3e8-e8f2-4ecb-b230-186927139892",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 379,
+        "status": "released",
+        "isco_code": "4132.1",
+        "essential_n": 10,
+        "optional_n": 24
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/eb48ccbd-75f2-4799-81be-443034858473",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 338,
+        "status": "released",
+        "isco_code": "2269.9.2",
+        "essential_n": 50,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/1a87e487-6761-4374-b6db-100ac5a9ad5a",
+        "hu_pref": true,
+        "hu_alt_n": 5,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 779,
+        "status": "released",
+        "isco_code": "3312.2",
+        "essential_n": 18,
+        "optional_n": 29
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/e3df1f82-3df9-41e5-8487-635e184653d1",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 616,
+        "status": "released",
+        "isco_code": "3152.1",
+        "essential_n": 21,
+        "optional_n": 7
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/0abed785-00f8-4692-9f5f-f2b56efdb829",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 239,
+        "status": "released",
+        "isco_code": "2250.4.2",
+        "essential_n": 22,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c0768628-46ad-4077-aee0-66ab6d7711df",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 33,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 118,
+        "status": "released",
+        "isco_code": "5223.7.18",
+        "essential_n": 38,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/83191970-020d-4350-b2e0-be971533d286",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 257,
+        "status": "released",
+        "isco_code": "3122.4.5",
+        "essential_n": 27,
+        "optional_n": 27
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d871af8b-f6d7-4377-b609-d422afe3b5de",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 390,
+        "status": "released",
+        "isco_code": "1420.4.18",
+        "essential_n": 21,
+        "optional_n": 18
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/e54683ca-1fc9-468d-b880-6544ff6b7d0b",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 19,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 422,
+        "status": "released",
+        "isco_code": "9611.1",
+        "essential_n": 9,
+        "optional_n": 16
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/6648103b-6984-4880-b8c3-eacb9b0d2bc9",
+        "hu_pref": true,
+        "hu_alt_n": 8,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 240,
+        "status": "released",
+        "isco_code": "3324.4.15",
+        "essential_n": 19,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/82e37849-30ec-4461-a40e-263d4c984f88",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 303,
+        "status": "released",
+        "isco_code": "2114.1.9",
+        "essential_n": 38,
+        "optional_n": 28
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/18d2b37a-9c31-4393-833e-bc2f7b1ce52a",
+        "hu_pref": true,
+        "hu_alt_n": 7,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 446,
+        "status": "released",
+        "isco_code": "2413.1.3",
+        "essential_n": 16,
+        "optional_n": 19
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/2bb8adee-2b84-4d7b-84f9-0620bc09ada8",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 399,
+        "status": "released",
+        "isco_code": "3114.1.4",
+        "essential_n": 32,
+        "optional_n": 46
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/8234eee9-1647-460d-8d62-7fe02cb884b0",
+        "hu_pref": true,
+        "hu_alt_n": 10,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 613,
+        "status": "released",
+        "isco_code": "3115.1.17",
+        "essential_n": 40,
+        "optional_n": 21
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/d8e502b4-1be6-4d10-a224-151688f8f0c8",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 337,
+        "status": "released",
+        "isco_code": "2165.4",
+        "essential_n": 27,
+        "optional_n": 26
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f3d8bc61-f812-4106-afd2-a356e4c11fce",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 248,
+        "status": "released",
+        "isco_code": "2641.3",
+        "essential_n": 45,
+        "optional_n": 24
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/b6f4573d-659f-49ca-a885-850a48d01913",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 24,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 133,
+        "status": "released",
+        "isco_code": "2433.6.4",
+        "essential_n": 33,
+        "optional_n": 0
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/7a6ca615-a2bc-499d-8288-d186ce2594ea",
+        "hu_pref": true,
+        "hu_alt_n": 9,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 493,
+        "status": "released",
+        "isco_code": "2412.5",
+        "essential_n": 35,
+        "optional_n": 29
+      }
+    ],
+    "skill": [
+      {
+        "uri": "http://data.europa.eu/esco/skill/9156104b-9bcb-4c22-aaa8-02e3e990ebc7",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 99,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1fd51289-0490-409f-8074-08af9382b7d0",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 288,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/3fd2467a-59d1-4e5e-b3cf-5cb423362a1a",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 164,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/41d697c1-46bc-4e6c-ab91-002a43f75cf2",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 194,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/0db1a833-e4b7-4cae-9c6f-ddcdd4326e85",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 86,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f774cc69-f0cf-4767-bf13-9b16dc7f7c07",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 457,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/3a6890c4-0820-475f-8242-e801194c3b3e",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 278,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/22134337-8baa-4879-adec-d9cdbc02cc27",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 50,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/da83fd9d-b30d-444f-baa5-1539d29b54bf",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 128,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/117bb003-603a-4a4a-b0f3-044e6c56a1b2",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 266,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/04bcb522-62a9-4fc1-8ea9-b7ccff10147e",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 115,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/9c6ad1d7-80d0-4148-85bd-b2bf570c1a30",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 109,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/dd009c14-f702-4d16-a919-8d2098205cf4",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 113,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/614e8df0-058b-4e3b-b26e-fae28977b8b0",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 98,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/4f5ccaad-0e4f-4e9f-8246-47765564387d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 122,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/070b9cfc-5052-4567-ab82-cb931eaed700",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 111,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c2cc1a0a-356e-4634-bfd8-94c5d84324ba",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 33,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/0f62b20e-90ea-446b-b5a4-eb5ece4057b0",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 197,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 96,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d6cdef49-b669-4507-91d1-3f959cf98e47",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 244,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/bb53ee36-a5af-4c32-93f0-0438a437e509",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 86,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/4a8d4671-65e7-4660-a990-28ce6d93ffda",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 239,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f914df1a-c9fd-47ab-b1ec-bc7c6f572640",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 189,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/8fc9753d-810d-414a-ba0e-139c99f0b201",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 318,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b114c785-fffb-43be-960c-81bcca7829eb",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 180,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/8a211052-4bec-49c2-9b4e-7914c37d21b4",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 123,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/47ca0da1-cae5-4395-ae6b-fd97b9ff48d3",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 2,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 123,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/49a806f0-62a4-4af0-a92e-0654528678a0",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 203,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/0450eaee-1a00-4622-8f4e-5356fce816d2",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 262,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/6926e3fc-67ac-47ac-938e-4af566866ebd",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 92,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f5dd06b8-5d17-4932-9d03-957d0c4f5051",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 126,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2876970d-90af-45bd-9cfd-c0af757947ea",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 194,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/e1edc456-d5fe-4f51-ad43-0cb9702c7f5c",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 174,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/632fc607-42e2-4402-a17b-29f6806e7e56",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 84,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/afa14e38-5973-4cce-a077-f796c1ced2cc",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 281,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1f4c09e6-fc90-4031-b6a1-4f021752baf1",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 103,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2832382f-fa74-439f-a85e-6ff2d03c9cd0",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 289,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f60c9e52-95fc-4ca1-a73c-18a491153b63",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 301,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a9441b7f-6917-4d42-8d1c-88bd1784d3da",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 209,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/e6083318-dcb5-4a48-9479-512a6851c06c",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 408,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b401183d-cda3-4137-9feb-eb1054e2771e",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 65,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/cfb217bd-674c-4728-a8d7-f35fccc4d173",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 111,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b49036dd-059b-40d5-8ae9-0b1a6a64f668",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 18,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 293,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d1bffe87-5020-4199-bcea-50108b040809",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 159,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d0fc1d32-c64d-4b53-923f-953f648715ab",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 130,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/81e812e6-cf9e-4166-9b3c-b0b8492fe354",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 134,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/949fe489-274a-4ce5-8c00-334b46b144e3",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 176,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f8d92ca6-539a-4d0e-83eb-7889cde4e8f1",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 284,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/5461dd07-62e9-429c-af24-15810a17c230",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 67,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/01ffbbf3-0c62-45e0-92d9-01a86dc7c81d",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 75,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/089ddb19-1c7a-43ff-ba64-070f7ce4787a",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 118,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/41be77d3-d683-4221-a0e4-fff732212402",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 171,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/abbf6f61-04eb-4e1a-9694-05ba28ac38bf",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 313,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/541cdc23-1eec-4520-81fc-3392eaf538ed",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 57,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a271a40e-ec1e-4721-8db1-c6d0e62a629d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 135,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/cd0b0699-ad62-45f0-b921-deafec22034f",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 96,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 52,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/93147329-27d0-4d0c-848f-359eb4ca0d2f",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 108,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/47b49f99-74a3-4b61-a9d5-3db6b841cab5",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 156,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b81a56c8-959d-45cf-a8b7-08227f84301f",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 125,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/4b66d435-e42a-4929-b729-a59919e61087",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 228,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/bf9bb36d-a682-4d91-9bbd-ba8016c13514",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 152,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/edeade22-1c8d-40d2-818b-e5ef0473c481",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 153,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/69f36674-440a-4fa0-89f9-1b70172ebb9d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 338,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/ecf2deca-8e91-4dd3-8315-a8b69d621492",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 80,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 140,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/5589cc21-672e-4fd4-8a25-74f3f9da3b5d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 260,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2c6fbea1-55cc-4a64-a640-d90656b82c5c",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 115,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c54b03a9-fe20-42af-9e8a-f8896af4a4f9",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 219,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2c6439c2-77a5-436a-b222-5e12d435c3eb",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 78,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/97bd1c21-66b2-4b7e-ad0f-e3cda590e378",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 294,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/7b1ab171-caed-4561-89e4-b214396b1ae8",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 189,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/9211c42d-d324-4ef3-a845-88db05543754",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 113,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d43dc4ac-e316-44cb-939d-ecf200895e0f",
+        "hu_pref": true,
+        "hu_alt_n": 4,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 83,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/8baf21e0-7886-4715-9496-fa7dc777b291",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 250,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/da4fed26-1991-45bd-b7e0-4eded5dcee10",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 53,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1f6579b0-11e6-4eb2-82d0-5f2d27cc11d6",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 159,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d181042e-c531-4461-af7c-4071c53418fe",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 129,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/60f51172-37c0-4933-a27a-cbf55dcd7580",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 361,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d5e9b47e-580f-41e7-bc6c-e7345566fcb4",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 147,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b1e4b6b3-c32e-426f-91a1-41b8adac086c",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 99,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b25c3eb8-fd63-4d77-8308-7061dbd271c1",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 13,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 164,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2847f2cd-36e2-42f2-91bc-ede7aacdfaaf",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 100,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/e18ee06c-7a0f-47d5-8143-345b8a6f4739",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 41,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/298b0624-f69c-4d4a-99bd-a43e05e57255",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 221,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1d7855f1-e7a9-42ad-bf0a-971591801831",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 171,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 250,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/5c7340b9-3ab5-46bc-af5e-ed737e57df6d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 263,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c5564e30-bb56-451e-87cb-79c1279392be",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 59,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b251544f-7b92-46d5-8e14-97f59ce1c7dc",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 158,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/98fadee8-84f2-40fc-a199-292c01c9cbb0",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 304,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/15c522eb-cd6d-4b00-9d95-db20c0f8df88",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 2,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 165,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/ac51e567-2261-48c7-b0cb-97c07fc60b6c",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 288,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2afb7975-4a17-42b9-91f1-632620c5aa63",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 154,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/118d663f-473b-43d4-a990-fd81bc239517",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 90,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/bef634f2-e85f-4d80-8531-cb2ab4812b38",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 145,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f817db1a-4bc6-4c67-b8a5-ab85c1805a07",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 136,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/8acf5d5e-2ba1-4880-adf5-61746253ec44",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 132,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/7053c54a-994e-4b87-865d-a520b5c401c7",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 84,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/720623d3-362c-4685-bb1c-1c4a82f22dfe",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 172,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/ee9aaba9-cf60-41f3-bde2-62ced9c16243",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 179,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 64,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f0c94e76-dead-475b-bde7-99d873bd2b7b",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 104,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/571267c5-98e7-4dd2-b6bc-cde5aeec3eaa",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 122,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/fd4abe0c-4c20-424d-b8b7-b2e6c2ceb344",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 131,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b6f3157d-3468-4e8e-96c7-cb9dd081fdfa",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 364,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 376,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1854ad4a-9789-4596-9a9e-fed7b8a29c50",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 105,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/48391ec6-42ba-4093-acf4-c7673b0c07f4",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 231,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/8fcf2beb-b6f1-4517-8649-84096e011042",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 167,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/e1b9df19-98c3-45d3-9f85-371eb385cf88",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 69,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/ddc8da70-b94f-43ef-88dc-aebc7bef4f7d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 150,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a61e9686-7e8f-44ec-967b-d6445f90230b",
+        "hu_pref": true,
+        "hu_alt_n": 2,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 50,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/bb54f559-df6f-44ed-81df-f6bf3d43f07d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 266,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/6f30181d-65b5-4527-b36e-a686d47fed84",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 137,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/190b7060-79fa-4450-9a3d-c4ce63b0fa4d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 8,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 159,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d72bcb0b-a0fb-45d0-8541-258a3bd4ba42",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 12,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 106,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/5303169c-75d6-4751-9136-a4b88343388c",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 177,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/681a1f8a-4244-4e82-af36-0148b89c2863",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 41,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/6f900dcb-c7ff-4d97-8015-9c45b99f7097",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 161,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/0d69dcea-0d40-4e66-988d-b8e64d81ec76",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 153,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f6068fdb-8033-48ee-9444-5cbd2b40ba64",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 229,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/080460bf-ecaf-4985-91cc-3e7f8c0f8084",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 84,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1",
+        "hu_pref": true,
+        "hu_alt_n": 3,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 137,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a5b308e8-78b7-4376-bdf8-7dfe047d62a2",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 9,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 130,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2dbdd054-896a-4167-8f11-e9b9ebcf199d",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 111,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/bc70f963-c1c0-49a5-b940-3e28e163db45",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 176,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/38a5c459-c591-4f76-a358-37de342bb11d",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 84,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/6c9ce09b-e7b2-4164-b5b2-9b3bb2b720fd",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 10,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 220,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/52eadbe6-db74-421a-a7f1-356567dc8248",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 37,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/6433cb12-4a41-4660-8d73-8b33b3c9515c",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 113,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/9edb214e-8940-4260-be9b-a3df0518c87b",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 124,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1988ce17-ce7a-44b9-9fce-5aaea5f811f5",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 2,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 37,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/0167ee96-f478-4383-afe6-aabf387da5b3",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 142,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a7a343fa-28fb-4f8c-b8ac-ea32ffb0c5a1",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 1,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 54,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/f645997b-e5a3-47e4-b715-65bbfb3e69f5",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 72,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/b3f22ab4-b553-439d-80a2-5b8ae6d11e0d",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 118,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/03b9453e-d14d-46bc-baf5-f6a6fbaa3bb7",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 424,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 262,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/9ab25f31-8aa8-4367-bff0-b7c6ca07ac0b",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 169,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a5e948ff-4a56-45a7-bb7d-13b509b7bf12",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 102,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/8f849584-2326-4e7b-9a3e-d40d7cdb729f",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 11,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 222,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/2dde0f6e-fa08-4c0e-b55b-0dd9f061d6d5",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 5,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 185,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/643ae006-5b49-4ec6-9e7c-7b8bc157ae15",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 6,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 79,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c9b40bd1-39e2-4e3c-b544-a5a326295169",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 229,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1349751e-dfb5-492e-89af-e7d9bd2546ac",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 2,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 141,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/256df100-51cf-43b2-9a24-7277afa74707",
+        "hu_pref": true,
+        "hu_alt_n": 1,
+        "en_alt_n": 2,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 111,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c11cd670-0544-47a6-962e-67caaca1ea96",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 3,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 48,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/fafe0b9d-dbd9-46bd-b770-26299539ce66",
+        "hu_pref": true,
+        "hu_alt_n": 6,
+        "en_alt_n": 4,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 325,
+        "status": "released",
+        "skill_type": [
+          "knowledge"
+        ]
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/285cac9e-dad3-4b7b-848f-9bd2860ae345",
+        "hu_pref": true,
+        "hu_alt_n": 0,
+        "en_alt_n": 7,
+        "hu_desc": true,
+        "en_desc": true,
+        "hu_desc_chars": 122,
+        "status": "released",
+        "skill_type": [
+          "skill"
+        ]
+      }
+    ]
+  }
+}

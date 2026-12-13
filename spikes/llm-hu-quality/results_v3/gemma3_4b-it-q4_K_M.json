@@ -1,0 +1,133 @@
+{
+  "model": "gemma3:4b-it-q4_K_M",
+  "manifest_sha256": "576f6f691ec780447553f925f4277330497b0ee7fba6524569c1826adb3072cd",
+  "cases": {
+    "A1": {
+      "attempts": [
+        {
+          "total_duration": 67445335705,
+          "load_duration": 3976873,
+          "prompt_eval_count": 1017,
+          "prompt_eval_duration": 21067828000,
+          "eval_count": 448,
+          "eval_duration": 46325282000,
+          "done_reason": "stop",
+          "prefill_tps": 48.27,
+          "decode_tps": 9.67,
+          "load_s": 0.004,
+          "wall_s": 67.735,
+          "content": "{\"skills\": [\n  {\"line\": 3, \"hu_term\": \"backend fejlesztés\", \"en_term\": \"backend development\"},\n  {\"line\": 6, \"hu_term\": \"REST API fejlesztés\", \"en_term\": \"REST API development\"},\n  {\"line\": 7, \"hu_term\": \"adatbázis optimalizálás\", \"en_term\": \"database optimization\"},\n  {\"line\": 8, \"hu_term\": \"Docker konténeres alkalmazás\", \"en_term\": \"Docker containerized applications\"},\n  {\"line\": 9, \"hu_term\": \"unit tesztelés\", \"en_term\": \"unit testing\"},\n  {\"line\": 9, \"hu_term\": \"pytest\", \"en_term\": \"pytest\"},\n  {\"line\": 9, \"hu_term\": \"GitLab CI\", \"en_term\": \"GitLab CI\"},\n  {\"line\": 10, \"hu_term\": \"Scrum\", \"en_term\": \"Scrum\"},\n  {\"line\": 10, \"hu_term\": \"sprint tervezés\", \"en_term\": \"sprint planning\"},\n  {\"line\": 12, \"hu_term\": \"Django keretrendszer\", \"en_term\": \"Django framework\"},\n  {\"line\": 13, \"hu_term\": \"verziókezelés\", \"en_term\": \"version control\"},\n  {\"line\": 13, \"hu_term\": \"code review\", \"en_term\": \"code review\"},\n  {\"line\": 14, \"hu_term\": \"Jira hibakezelés\", \"en_term\": \"Jira issue tracking\"},\n  {\"line\": 16, \"hu_term\": \"adatbázisséma átalakítás\", \"en_term\": \"database schema design\"},\n  {\"line\": 16, \"hu_term\": \"adatmigráció\", \"en_term\": \"data migration\"}\n]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A2": {
+      "attempts": [
+        {
+          "total_duration": 76500696947,
+          "load_duration": 4706502,
+          "prompt_eval_count": 1034,
+          "prompt_eval_duration": 21651243000,
+          "eval_count": 502,
+          "eval_duration": 54406513000,
+          "done_reason": "stop",
+          "prefill_tps": 47.76,
+          "decode_tps": 9.23,
+          "load_s": 0.005,
+          "wall_s": 76.969,
+          "content": "{\"skills\": [\n    {\"line\": 5, \"hu_term\": \"ételkészítés nagy tételben\", \"en_term\": \"large-scale food preparation\"},\n    {\"line\": 7, \"hu_term\": \"menütervezés\", \"en_term\": \"menu planning\"},\n    {\"line\": 8, \"hu_term\": \"diétás ételkészítés\", \"en_term\": \"dietary food preparation\"},\n    {\"line\": 9, \"hu_term\": \"HACCP előírások\", \"en_term\": \"HACCP regulations\"},\n    {\"line\": 10, \"hu_term\": \"készletgazdálkodás\", \"en_term\": \"inventory management\"},\n    {\"line\": 11, \"hu_term\": \"rendelés összeállítása\", \"en_term\": \"order compilation\"},\n    {\"line\": 12, \"hu_term\": \"adagonkénti szükséglet kiszámítása\", \"en_term\": \"calculation of ingredient needs per serving\"},\n    {\"line\": 13, \"hu_term\": \"büféasztal előkészítése\", \"en_term\": \"buffet table preparation\"},\n    {\"line\": 15, \"hu_term\": \"hidegtálak készítése\", \"en_term\": \"cold dish preparation\"},\n    {\"line\": 16, \"hu_term\": \"konyhai takarítás\", \"en_term\": \"kitchen cleaning\"},\n    {\"line\": 17, \"hu_term\": \"betanítás\", \"en_term\": \"training\"},\n    {\"line\": 18, \"hu_term\": \"nagykonyhai gépek kezelése\", \"en_term\": \"operation of large kitchen equipment\"},\n    {\"line\": 20, \"hu_term\": \"szakács szakképesítés\", \"en_term\": \"cook qualification\"},\n    {\"line\": 23, \"hu_term\": \"allergénkezelési tanfolyam\", \"en_term\": \"allergen management course\"},\n    {\"line\": 24, \"hu_term\": \"tűz- és munkavédelmi oktatás\", \"en_term\": \"fire and safety training\"}\n]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A3": {
+      "attempts": [
+        {
+          "total_duration": 57780306086,
+          "load_duration": 1610878,
+          "prompt_eval_count": 1085,
+          "prompt_eval_duration": 12131893000,
+          "eval_count": 442,
+          "eval_duration": 45635831000,
+          "done_reason": "stop",
+          "prefill_tps": 89.43,
+          "decode_tps": 9.69,
+          "load_s": 0.002,
+          "wall_s": 58.187,
+          "content": "{\"skills\": [{\"line\": 5, \"hu_term\": \"ételkészítés nagy tételben\", \"en_term\": \"large-scale food preparation\"}, {\"line\": 7, \"hu_term\": \"menütervezés\", \"en_term\": \"menu planning\"}, {\"line\": 8, \"hu_term\": \"diétás ételkészítés\", \"en_term\": \"dietary food preparation\"}, {\"line\": 9, \"hu_term\": \"HACCP előírások\", \"en_term\": \"HACCP regulations\"}, {\"line\": 10, \"hu_term\": \"készletgazdálkodás\", \"en_term\": \"inventory management\"}, {\"line\": 11, \"hu_term\": \"rendelési lista összeállítása\", \"en_term\": \"ordering list creation\"}, {\"line\": 12, \"hu_term\": \"adagonkénti alapanyag-szükséglet kiszámítása\", \"en_term\": \"calculating ingredient needs per portion\"}, {\"line\": 13, \"hu_term\": \"büféasztal előkészítése\", \"en_term\": \"buffet table preparation\"}, {\"line\": 15, \"hu_term\": \"hidegtálak készítése\", \"en_term\": \"cold dish preparation\"}, {\"line\": 16, \"hu_term\": \"konyha takarítása\", \"en_term\": \"kitchen cleaning\"}, {\"line\": 17, \"hu_term\": \"betanítás\", \"en_term\": \"training\"}, {\"line\": 18, \"hu_term\": \"nagykonyhai gépek kezelése\", \"en_term\": \"operation of large kitchen equipment\"}, {\"line\": 20, \"hu_term\": \"szakács szakképesítés\", \"en_term\": \"cook qualification\"}, {\"line\": 23, \"hu_term\": \"allergénkezelési tanfolyam\", \"en_term\": \"allergen management course\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    },
+    "A4": {
+      "attempts": [
+        {
+          "total_duration": 64979531315,
+          "load_duration": 1234296,
+          "prompt_eval_count": 960,
+          "prompt_eval_duration": 17494263000,
+          "eval_count": 464,
+          "eval_duration": 47035889000,
+          "done_reason": "stop",
+          "prefill_tps": 54.88,
+          "decode_tps": 9.86,
+          "load_s": 0.001,
+          "wall_s": 65.187,
+          "content": "{\"skills\": [\n  {\"line\": 5, \"hu_term\": \"levélszervezés\", \"en_term\": \"letter management\"},\n  {\"line\": 5, \"hu_term\": \"számlakészítés\", \"en_term\": \"invoice processing\"},\n  {\"line\": 5, \"hu_term\": \"szerződéstervezés\", \"en_term\": \"contract management\"},\n  {\"line\": 9, \"hu_term\": \"Excel használat\", \"en_term\": \"Excel proficiency\"},\n  {\"line\": 9, \"hu_term\": \"Word használat\", \"en_term\": \"Word proficiency\"},\n  {\"line\": 9, \"hu_term\": \"Outlook használat\", \"en_term\": \"Outlook proficiency\"},\n  {\"line\": 10, \"hu_term\": \"könyvelőprogram használat\", \"en_term\": \"accounting software usage\"},\n  {\"line\": 11, \"hu_term\": \"irodászerek rendelése\", \"en_term\": \"office supply ordering\"},\n  {\"line\": 12, \"hu_term\": \"vendégfogadás\", \"en_term\": \"guest reception\"},\n  {\"line\": 13, \"hu_term\": \"foglalaszi rendszer kezelés\", \"en_term\": \"booking system management\"},\n  {\"line\": 14, \"hu_term\": \"panaszkezelés\", \"en_term\": \"complaint handling\"},\n  {\"line\": 17, \"hu_term\": \"tanulói nyilvántartás\", \"en_term\": \"student record management\"},\n  {\"line\": 18, \"hu_term\": \"postai ügyintézés\", \"en_term\": \"postal correspondence\"},\n  {\"line\": 22, \"hu_term\": \"német nyelvtudás\", \"en_term\": \"German language proficiency\"},\n  {\"line\": 24, \"hu_term\": \"önálló munkavégzés\", \"en_term\": \"independent work\"}\n]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ]
+    }
+  },
+  "record": {
+    "tag": "gemma3:4b-it-q4_K_M",
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "size_bytes": 3350272403,
+    "details": {
+      "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3",
+        "clip"
+      ],
+      "parameter_size": "3.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision"
+    ],
+    "architecture": "gemma3",
+    "parameter_count": 3880101888,
+    "context_length": 131072,
+    "block_count": 34
+  },
+  "warmup": {
+    "total_duration": 11510720796,
+    "load_duration": 9855584150,
+    "prompt_eval_count": 18,
+    "prompt_eval_duration": 848860000,
+    "eval_count": 8,
+    "eval_duration": 793251000,
+    "done_reason": "length",
+    "prefill_tps": 21.2,
+    "decode_tps": 10.09,
+    "load_s": 9.856,
+    "wall_s": 11.703,
+    "content": "A nap süt a magasban.\n",
+    "thinking": ""
+  },
+  "finished_at": "2026-12-12T18:36:34+00:00"
+}

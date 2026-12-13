@@ -7,9 +7,9 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
-| F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész, jóváhagyásra vár | felhasználó |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | – | felhasználó |
-| F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
+| F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
+| F2 | Feladatkártyák: `docs/tasks/`, a DESIGN 19.2 három szelete szerint | folyamatban | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
@@ -20,8 +20,117 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 |---|---|---|---|---|---|---|
 | – | Az F2-ben jönnek létre | | | | | |
 
-## Nyitott kérdések
+## Döntések
 
-| # | Kérdés | Javaslat | Döntés |
-|---|---|---|---|
-| – | | | |
+A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem használjuk újra őket.
+
+### Elfogadott
+
+| ID | Döntés | Mikor |
+|---|---|---|
+| Q1 | Terület: ESCO-alapú HR-asszisztens (munkaköri leírás → ESCO, CV-illesztés, interjú-előkészítés); korábbi munkáltató neve sehol | előkészítés |
+| Q2 | Csak CPU, helyi nyílt modell Ollamán át, alapból mock LLM; minden szám hardverprofillal | előkészítés |
+| Q3 | Definiált ágensek egyenként, a fő session vezényli őket; fázisonként felhasználói kapu | előkészítés |
+| Q4 | Nyelvek: kód és ágensdoksik angolul; ESCO-szövegek, `docs/`, README, UI magyarul | előkészítés |
+| Q5 | Nyilvános GitHub-repó: `esco-hr-agent` | F0 |
+| Q6 | Az F0 lezárva | F0 |
+| Q7 | Az ESCO-snapshot a repóba kerül, ha 20 MB alatt marad (forrásmegjelöléssel, „átalakított változat” jelöléssel); különben GitHub release-melléklet ellenőrző összeggel. **Mérve: 8,1 MB (gzip) → a repóba kerül**, az F3 betöltő kártyája commitolja a végleges sémában | F1 |
+| Q8 | A WSL `memory=10GB` (`%USERPROFILE%\.wslconfig` megírva; a következő Docker-újraindításkor lép életbe) | F1 |
+| Q9 | A több órás, felügyelet nélküli valódi-modelles terhelésteszt elfogadható, a becsült idő előzetes kiírásával | F1 |
+| Q10 | M1 spike az F1 2. részében: fordított irányú illesztés LLM nélkül vs. LLM-es kinyerés (terv: `spikes/README.md`) | F1 |
+| Q11 | A `docs/f1-design` ág feltöltve a GitHubra olvasásra, PR és merge nélkül | F1 |
+| Q12 | Az ESCO v1.2.1 teljes letöltése Docker nélkül, most (`data/raw/`, E:, nem verziózott); a méret dönti el a Q7-et | F1 |
+| Q13 | Az M1 12 szintetikus CV-je és arany-címkéi most készülnek, a címkék a mérés előtt külön commitban | F1 |
+| Q14 | Az M1 eredményei bootstrap 95%-os konfidenciaintervallummal; ha a B–A különbség intervalluma átfedi a döntési határt, az óvatos döntés (A marad, vagy C) érvényes | F1 |
+| Q15 | A felkészítő 03-as (LangGraph) fejezete most készül, csak `private/`-be | F1 |
+| Q16 | Ha az ADR-008 előre kiszámolt vektorokat kíván, azok GitHub release-mellékletként kerülnek ki ellenőrző összeggel; a repóban csak a szöveges snapshot (`.jsonl.gz`) van | F1 |
+| Q17 | Rejtett címkék (`hiddenLabel`) nincsenek az API-ban; nem pótoljuk, a mező üres, az ADR-003 kimondja | F1 |
+| Q18 | Független, vak második címkézés a felhasználótól: 141 döntés (44 határeset + 4 „partial” CV összes kötelező készsége), Google Docs-lap a `DGY_CV/AgenticRAG-HR` mappában; tételek: `spikes/reverse-matching/second_labelling/items.json`; Cohen-kappa az M1 mellett; eltérések egyeztetése külön commit a módszerek futása előtt | F1 |
+| Q19 | Kétszeres keresztillesztés (küszöb az egyik felén, mérés a másikon, csere); a rangsor mintán kívüli pontszámokból | F1 |
+| Q20 | A készletet nem bővítjük; széles intervallumnál a Q14 óvatos döntése érvényes | F1 |
+| Q21 | A B módszer az éles index készség-dokumentumait használja (E1 döntése); a csak-címkés változat érzékenységi vizsgálat; >5 pont eltérésnél README-figyelmeztetés | F1 |
+| Q22 | A második címkézés a teljes, 141 döntéses lapon történik (nem szűkítjük) | F1 |
+| Q23 | Az E1 most, Docker nélkül fut (ONNX/`onnxruntime`, a `bge-m3` is ONNX-szal); modellfájlok az E:-n, git-ignorálva; az 50 CV-stílusú kifejezés külön készlet | F1 |
+| Q24 | Az R1 az E1 után, szintén Docker nélkül | F1 |
+| Q25 | Az RRF-súlyokat az R1 illeszti fejlesztői részhalmazon (a csak sűrű keresés is jelölt), a fix 1:1 helyett; az F4 kérdésein soha | F1 |
+| Q26 | 15 perces indexelési korlát 8 szálas betöltéssel; lekérdezéskor 4 szál; alapértelmezés fp32, qint8 csak VNNI-képes CPU-n `HW_PROFILE`-opció | F1 |
+| Q27 | Nagyobb modell csak egyértelmű, 3 pont feletti nyereségnél (Q14 óvatos szabálya); különben marad az e5-small | F1 |
+| Q28 | A q_skill_cv arany címkéit nem címkézzük újra; az ADR-008 korlátként rögzíti, a valós próba az M1 | F1 |
+| Q29 | Marad az e5-small; az R1 a beillesztett súlyokkal a félretett felén újra összeveti a bge-m3-at és az e5-smallt (hit@1 is); újranyitás csak egyértelmű, Q27 szerinti nyereségnél | F1 |
+| Q30 | Az R1 fejlesztői készlete álláshirdetés-szerű foglalkozáskérdésekkel és további CV-kifejezésekkel bővül (szintetikus, M1-től és F4-től elkülönítve) | F1 |
+| Q31 | A foglalkozást mindig a felhasználó erősíti meg a top 3–5 jelöltből (LLM nélkül); automatikus elfogadás csak pontos címkeegyezésnél | F1 |
+| Q32 | Készségeknél nincs pontszám alapú automatikus elfogadás: pontos címkeegyezés vagy emberi megerősítés; az M1 csak mindkét félen tartó sávot vezethet be | F1 |
+| Q33 | Marad az e5-small; a bge-m3 fejlesztési útként a README-ben; a Q27 szabályt utólag nem módosítjuk | F1 |
+| Q34 | Foglalkozáshoz a beillesztett súlyozott fúzió (nem a tiszta szemantikus keresés) | F1 |
+| Q35 | A bge-reranker minőségi futása kimarad; reranker egyik fajtánál sincs, a futtatókörnyezetbe nem kerül | F1 |
+| Q36 | Az architect beírja az E1/R1 eredményeit az ADR-004, 006, 008, 009-be és a DESIGN 6. fejezetébe | F1 |
+| Q37 | A Qdrant pontos (`exact=True`) keresést használ, mert a küszöböket pontos koszinuszon illesztettük, a HNSW-visszahívást nem mértük | F1 |
+| Q38 | A `confident` ítélet neve `exact` lesz, hogy a név a garanciát mutassa | F1 |
+| Q39 | Ha a fúzionált első találat nincs a sűrű top-100-ban, a koszinuszát a tárolt vektorából számoljuk | F1 |
+| Q40 | A qint8 a prototípusban kikapcsolva; ha VNNI nélküli CPU-n kérik, az API nem indul el vele (nincs csendes visszaállás); saját `tau_low` nélkül nem kapcsolható be | F1 |
+| Q41 | A Qdrant-gyűjtemény neve tartalmazza a modellt, a revíziót, a pontosságot és a dokumentum-konfigurációt | F1 |
+| Q42 | A terheléses teszt kliense a pontosító kérdésre az első opciót választja; az eval-futtató az arany választással folytat | F1 |
+| Q43 | Foglalkozás-megerősítés: alapból 5 jelölt, ISCO-kóddal és a leírás első mondatával; a pontos egyezés „módosítom”-mal felülírható | F1 |
+| Q44 | Készségeknél nincs `interrupt`: háromállapotú lista (megvan / megerősítésre vár / nem találtuk), kötegelt megerősítés a UI-ban, determinisztikus újraszámolás `essential_pending` mezővel; függőben lévő készség soha nem számít hiányzónak | F1 |
+| Q45 | A `plan` ugyanabban az LLM-hívásban rövid `job_title`-t is kinyer, hogy a pontos címkeegyezés álláshirdetésen is működjön; az egyezést kód dönti el | F1 |
+| Q46 | Qdrant nélkül (degradált mód): BM25-jelöltek `ambiguous`-ként, `degraded` jelzővel, emberi megerősítésre; a pontos egyezés működik | F1 |
+| Q47 | A beágyazó modellfájlt az `ingest` tölti le a `./data` alá SHA-256-ellenőrzéssel (mint az `ollama-init`); az image kb. 0,5 GB-tal kisebb | F1 |
+| Q48 | A §1 célja (foglalkozás hit@3 ≥ 80%) változatlan marad, nem lazítjuk; az F4 mellé írja az R1 alapvonalát (hit@5 75,6%) | F1 |
+| Q49 | Eval-kategóriák: A = az arany a felkínált opciók között vagy helyes pontos egyezés; B = több elfogadható URI, mind felkínálva | F1 |
+| Q50 | Az M1 CV-mondatokon, szűrt módban, mindkét félen újraillesztve jelenti a `tau_low`-t, mielőtt a `cv_match` és `skill_gap` F2-kártyái elkészülnek | F1 |
+| Q51 | A sorhivatkozásos készségkinyerés (v2: `{line, hu_term, en_term}`, a bizonyítékot kód veszi ki a sorból) lesz a termék terve; új ADR; előtte egy rögzített v3 újrafuttatás (maxItems 15, num_predict 640) a qwen3-instruct és a gemma3 modellen, kb. 20 perc | F1 |
+| Q52 | A vak értékelőlap (3 feladat × 3 modell = 9 szöveg) Google Docs-ként kerül az `AgenticRAG-HR` mappába; kitöltés után kiolvasom és pontozom | F1 |
+| Q53 | Alacsony profil: `qwen3.5:2b-q4_K_M` mérése (L2 + A, B esetek), kb. 1,9 GB letöltés | F1 |
+| Q54 | Mindhárom modell megmarad a rubrika értékeléséig, utána csak a nyertes marad | F1 |
+| Q55 | A hivatkozási kapu szigorú marad (a qwen3.5 kiesése ellenére); az ADR-007 rögzíti | F1 |
+| Q56 | A rubrika és a v3 után az architect beírja az L1/L2 eredményeit: ADR-007 (végleges), ADR-012, DESIGN §8 tokenkeretek, §9 késleltetések, §12 profilok (NUM_PARALLEL=1, num_thread 4, hívásonkénti időkorlát num_predict-ből, bemelegítés), és a kódgaranciákat (`plan.constraints` csak `interview_prep`-nél; a felismert nap visszaigazolása) | F1 |
+| Q57 | Projekten kívüli tétel: a felhasználó Drive-tárhelyének rendezése (köztes renderfájlok törlése) | – |
+| Q58 | A 15-ös készségkorlát miatt: ha a válasz pontosan 15 elemet ad és maradt még feldolgozatlan sor, egy folytató hívás csak a maradék sorokra; az M1 méri egy 30 soros CV-n | F1 |
+| Q59 | A repóban a Windows-felhasználónév helyett `$HOME` áll az útvonalakban (CLAUDE.md, verify skill, négy spike README) | F1 |
+| Q60 | Squash-merge után a fázis- és kártyaágakat töröljük a GitHubról (az F1-nél a `docs/f1-design` ágat) | F1 |
+| Q61 | LLM: `gemma3:4b-it-q4_K_M` az előre rögzített szabály szerint (rubrikával Q 79,5 vs. qwen3-instruct 78,9; v3 A-F1 0,822 vs. 0,911; súlyozott késleltetés 147 vs. 125 s). Az ADR-007 rögzíti, hogy a különbség 0,6 pont, és egyetlen rubrikapont megfordítja; a qwen3-instruct a dokumentált alternatíva, az F4 eval egyszer vele is lefut (ablációként) | F1 |
+| Q62 | Hivatkozás: a prompt minden állítás után azonnal kéri a saját [n]-t (nem a mondat végén csoportosítva); a kód ellenőrzi, hogy minden tényállító mondatban van-e legalább egy [n], és mindegyik [n] létezik-e a tények között; ha nem, a mondatot elveti | F1 |
+| Q63 | A qwen3.5:4b és a qwen3.5:2b törlése a modellkötetből; a gemma3 és a qwen3-instruct marad. A vak értékelés véget ért, így a `rating_key.json` és a `ratings.json` a repóba kerül (`spikes/llm-hu-quality/ratings/`), a `score.py` onnan olvas | F1 |
+| Q64 | M1-egyeztetés: 10 tételnél a második címkézés a helyes (R001 I, R008 I, R022 N, R026 I, R033 I, R066 I, R071 I, R093 I, R098 I, R135 I) | F1 |
+| Q65 | M1-egyeztetés: 5 mérlegelési tétel a második címkézés felé (R040 I, R053 I, R055 I, R087 I, R099 I) | F1 |
+| Q66 | M1-egyeztetés: 24 tételnél az első címke marad, mert egy írott szabály vagy a CV szövege dönt (R002, R005, R019, R020, R028, R034, R037, R043, R061, R063, R089, R097, R101, R106, R112, R121, R124, R127, R131, R133, R134, R136, R140, R141) | F1 |
+| Q67 | M1-egyeztetés: 14 mérlegelési tétel az első címke felé (R021 N, R025 N, R027 N, R048 N, R065 I, R070 N, R073 N, R076 N, R090 N, R100 N, R102 N, R109 N, R117 N, R126 N) | F1 |
+| Q68 | M1-érzékenység: a 19 mérlegelési tételt (Q65, Q67) a másik címkéző válaszára fordítva is lefut a pontozás; ha a módszerek sorrendje megfordul, „nem eldöntött”, és az óvatos szabály (Q14) dönt | F1 |
+| Q69 | Termékszöveg: a CV-ben nem talált készség „nem találtam rá bizonyítékot a CV-ben”, nem „hiányzik”; mind interjúkérdést kap (DESIGN §2, UC3/UC4 szövege) | F1 |
+| Q70 | A feladatkiírás indoklási kérdései (relevancia, felhasználói igény, miért agentic RAG) a DESIGN §1-ben már megvannak; a README (F5) rövid változatot kap belőlük. Új DESIGN-alfejezet: „Viszony a meglévő ATS-ekhez” – mit ad többet (magyar ESCO-készségszótár, CV-mondattal hivatkozott készséghiány, helyben futás, interjúkérdések a hiányokra, emberi jóváhagyás) és mit nem tud (hirdetés, jelölt-pipeline, tömeges jelentkezés, integrációk, többfelhasználós jogosultság, skála); kiegészítő modulként pozicionálva, a mesterséges intelligenciáról szóló uniós rendelet (AI Act) toborzási kockázati besorolásával; konkrét ATS-terméknevet nem írunk | F1 |
+| Q71 | Sorrend: előbb az M1 mérés (B, A, C; a módszer A már a gemma3-mal), utána egyetlen architect-kör írja meg az ADR-007-et, az ADR-012-t, a kinyerési ADR-t az M1-eredménnyel, a DESIGN-frissítéseket (Q56, Q62, Q69) és a Q70 alfejezetet | F1 |
+| Q72 | Az M1 folytatása kikapcsolt prompt-gyorsítótárral (`LLAMA_ARG_CACHE_RAM=0` a konténer környezetében; az `ollama_lib` ezt is ellenőrzi, és nélküle újraindítja a konténert). Az A módszer mind a 12 CV-n újrafut ugyanazzal a beállítással (kb. 20 perc), egy A-hívás kétszer is lefut (ismételhetőség temperature 0 mellett), utána a C (437 rövid hívás, kb. 45 perc) és az `evaluate.py` | F1 |
+| Q73 | Termék: az Ollama-szolgáltatás alapból `LLAMA_ARG_CACHE_RAM=0` beállítással fut (korlátos memória, ismételhetőség); a terheléses teszt egyszer 1024 MiB-os korláttal is mér, és ha az érdemben gyorsabb, az ADR-012 erre vált. Ugyanide: 5xx válasznál egy újrapróbálás, a második hibánál zárt hibázás, és ez látszik a nyomkövetésben (LLM-kliens kártya) | F1 |
+| Q74 | A Docker WSL-virtuális gépe: `%UserProfile%\.wslconfig` → `[wsl2] memory=8GB` és `[experimental] autoMemoryReclaim=dropCache`, majd `wsl --shutdown` és a Docker Desktop újraindítása. Ok: a CPU-s Ollama kikapcsolja az mmap-et, így a modellfájl a lapgyorsítótárban is ott marad (a VM 7,5 GB-ra nőtt, a szabad memória 0,46 GB lett); a VM-en belüli `drop_caches` nem adja vissza a memóriát a Windowsnak (csak a tömörített memória nőtt 0,7-ről 3,7 GB-ra). Utána az M1 folytatódik; a futtatók induláskor is ellenőrzik az 1,5 GB-os határt. A 8 GB-os VM-korlát a DESIGN §12 / ADR-012 referenciaprofiljába kerül | F1 |
+| Q75 | `.wslconfig`: `memory=6GB` (most 8GB). Mérés 8 GB-tal, betöltött modellel (2026-12-13): a VM a teljes 8 GB-ot lefoglalja (vmmemWSL private 8,0 GB; a VM-en belül 4,4 GB használt + 3,5 GB lapgyorsítótár), a Windows szabad memóriája 1,4–2,4 GB, a commit 20,4 / 21,1 GB. Az M1-hez a VM-ben csak az Ollama fut (konténer 3,8 GiB); 6 GB-tal a gyorsítótár korlátos, a Windows-oldalon kb. 3,5 GB marad. Ehhez még egy `wsl --shutdown` és Docker Desktop-újraindítás kell. A termék VM-kerete (Ollama + Qdrant + API) az F4-ben mérve dől el (DESIGN §12, ADR-012) | F1 |
+| Q76 | Az F4 terheléses teszt egyszer `use_mmap: true` Ollama-opcióval is mér: CPU-n az Ollama alapból kikapcsolja az mmap-et, ezért a modell kétszer foglal memóriát (saját másolat + fájlgyorsítótár). Ha a sebesség nem romlik érdemben, az ADR-012 erre vált | F4 |
+| Q77 | Windows lapozófájl: egyéni méret a C:-n, kezdő 8192 MB, legnagyobb 16384 MB (most rendszer által kezelt, 3 GB; C: 137 GB szabad). Ok: a 6 GB-os VM a modell betöltése után a teljes keretét lefoglalja, a VM-en kívül kb. 12–14 GB már le van foglalva, így a lefoglalt memória a korlát 95–97%-án áll, és a C módszer memóriafigyelője (90%) az első hívás előtt megállt. 8 GB-tal a korlát kb. 24 GB, a modellfutás kb. 85% körül marad. A beállítás a felhasználó gépén, rendszergazdaként; újraindítást kérhet. A referenciaprofil (16 GB gép: 6 GB VM, ≥ 8 GB lapozófájl, futás közben más nehéz program nélkül) a DESIGN §12-be és az ADR-012-be kerül a dokumentációs körben | F1 |
+| Q78 | A `cv_match` saját `tau_low`-t kap: 0,835 (a Q50 szabálya szerint újraillesztett két érték, 0,835 és 0,839 közül az alacsonyabb) a katalógus 0,851 helyett. Hatás az M1 12 CV-jén: az `insufficient` miatt elvesző valódi kötelező készségek aránya csökken (a felkínált listák visszahívása 57,7% → 73,8%), a megerősítendő kötelező sorok száma CV-nként 11,8 → 16,2. Az A rövid keresőkifejezéseire később új fejlesztői adaton illesztjük újra, ezen a 12 CV-n nem | F1 |
+| Q79 | A B módszer (mondatonkénti keresés LLM nélkül, 0,2 s/CV) nem kerül az első változatba; az F4-ben ablációként mérjük mint a megerősítési lista második forrását. Utólagos M1-adat: 0,835-nél a visszahívás 73,8% → 88,5%, de a kötelező sorok többsége (CV-nként 26,75-ből 22,1) megerősítésre várna | F4 |
+| Q80 | A Q58 folytató hívása minden olyan sort megkap, amelyre az első válasz nem hivatkozott (a fejlécsorok nélkül), nem csak az utolsó hivatkozott sor utániakat. Ok: a 32 soros CV-n a kihagyott 3 sor az utolsó hivatkozott sor előtt volt. Egy CV-hez továbbra is legfeljebb egy folytató hívás tartozik | F1 |
+| Q81 | Az A módszert nem futtatjuk újra háromszor (kb. 80 perc). Az ADR kimondja, hogy az A számai CV-nként egyetlen futásból valók, és a futások közti szórás nincs az intervallumokban; az ismétléseket az F4 eval méri | F1 |
+| Q82 | A szintetikus CV-k készségkinyerése a telepítéskor egyszer lefut, és gyorsítótárba kerül (DESIGN O1: CV-hash + promptverzió + modelldigest). Ok: mért költség CV-nként kb. 2 perc, három CV-nél kb. 6 perc a tervezett 4,5 helyett, és a temperature 0 kimenet sem ismételhető; így a bemutató gyors, és ugyanarra a CV-re mindig ugyanaz az eredmény. A terheléses teszt gyorsítótár nélkül is mér | F1 |
+| Q83 | Alapértelmezett LLM a licenc figyelembevételével. A feladatkiírás „nyílt forráskódú LLM-et” kér; a gemma3 nyílt súlyú, de a Gemma Terms of Use korlátozza (az automatizált döntést a foglalkoztatásban tiltja), a qwen3-instruct Apache-2.0. Az M1 A-ága lefut a `qwen3:4b-instruct-2507-q4_K_M` modellel is (12 CV, kb. 35 perc), és előre rögzített szabály dönt: a qwen3-instruct lesz az alapértelmezett, ha a kötelező készségek F1-e és a felkínált lista visszahívása 0,835-nél is legfeljebb 5 ponttal rosszabb a gemma3-énál, az injekciós sorból és a helyőrzőkből nem kerül tétel a listára, és egy CV ideje legfeljebb másfélszerese. Különben marad a gemma3 (Q61), a licenc kompromisszumával a README-ben. A másik modell mindkét esetben F4-abláció | F1 |
+| Q84 | A megvalósítás három szeletben (DESIGN 19.2): 1. végigfutó alapváltozat (UC1, UC3, 6 csomópont, 2 eszköz, UI, Docker); 2. interjú-előkészítés, CV-készséglista, PDF; 3. értékelés, terheléses teszt, README. Nem kap kártyát: LLM-es minősítő ablációja, `compose.gpu.yaml`, `compose.host-ollama.yaml`, a `high` profil saját beállításai, szimulált késleltetésű mock-terhelés | F2 |
+| Q85 | Kódgaranciák (DESIGN 20.3): a keresés a felhasználó saját maszkolt üzenetéből dolgozik, nem a modell másolatából; az injekciógyanús CV-sor el sem jut a modellhez; a kért napot kód olvassa ki az üzenetből; az összefoglaló minden mondatához hivatkozás kell, és a számait kód veti össze a hivatkozott ténnyel | F1 |
+| Q86 | Illesztés és interjú menete (DESIGN 20.3): összefoglaló csak a készségek megerősítése után, kérésre, az interjú-előkészítésnél nincs; a jelöltek összehasonlítása csak a kötelező lefedettség szerint, holtversennyel; a modell legfeljebb öt készségre ír kérdést, a többire sablon; a felhasználó bármelyik készséget megjelölheti meglévőként a CV sorával | F1 |
+| Q87 | Bemeneti korlátok: üzenet legfeljebb 3 000, CV legfeljebb 6 000 karakter, hosszabbnál őszinte elutasítás; egy kérés egy munkakör. Modellváltásnál (Q83) a CV-korlátot újraszámoljuk | F1 |
+| Q88 | Előre rögzített átállási szabály a Q73/Q76 méréseihez (ADR-012): prompt-gyorsítótár 1 024 MiB-bal, ha legalább 15%-kal gyorsabb és a memóriahatárok teljesülnek; `use_mmap`, ha a decode legfeljebb 5%-kal lassul és legalább 1 GB memória felszabadul | F4 |
+| Q89 | A Q83 mérésének újraindítása. Az első indítást a Claude Code alacsony memória miatt kb. 20 másodperc után leállította, a modell betöltésekor (háttérfolyamat volt); eredmény nem született, a konténer leállítva. Újraindítás előtérben, 2–3 CV-s szakaszokban (egyenként legfeljebb 10 perc, CV-nként mentve), a futtató saját memóriafigyelőjével (leáll 1,5 GB szabad memória alatt vagy 90%-os lefoglaltságnál). Lefutott 2026-12-13-án, öt szakaszban, memóriahiba nélkül | F1 |
+| Q90 | F1-kapu: a `docs/DESIGN.md` és az ADR 001–013 jóváhagyása. Utána PR a `docs/f1-design` ágból a `main`-be, squash-merge, az ág törlése (Q60), és indul az F2: a task-planner megírja a kártyákat a DESIGN 19.2 szeletei szerint | F1 |
+
+### Nyitott
+
+Nincs nyitott tétel.
+
+### A felhasználó teendője (nem döntés)
+
+Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkészült).
+
+### Következő lépések (átadás új sessionnek)
+
+1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
+2. **F2 folyamatban:** a task-planner ágens megírja a kártyákat a `docs/tasks/` alá, a DESIGN 19.2 három szelete szerint (Q84), a `docs/f2-tasks` ágon. A vezénylő átnézi, a felhasználó jóváhagyja, utána PR.
+3. **F3:** kártyánként saját ág és PR; sorrend: test-engineer → implementer → code-reviewer. Cél az 1. szelet: korán végigfutó változat. Az F3 első teljes indításakor mérni kell a teljes termék memóriáját a 6 GB-os VM-ben (DESIGN 12.2).
+4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9,5 óra, két éjszaka (DESIGN 15.4, 16.1).
+5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

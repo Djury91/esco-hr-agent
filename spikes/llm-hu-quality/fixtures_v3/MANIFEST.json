@@ -1,0 +1,17 @@
+{
+  "frozen_at": "2026-12-12T18:25:14+00:00",
+  "files": {
+    "cases_v3.json": "25a7cfd67b3e9bf3a4323a5d90695daf9a2c23d82307a1bba9d01ec0821b3152",
+    "prompts/extract_skills.v3.md": "b710f26d0f98d49789840d553025749d90df58f9c3c0c8c4d2fa316643b48d5a",
+    "schemas_v3.py": "89296ab5a42a83533ad24ee0849c79f31b681947c8d98ec1b0f2782d3e8484e2"
+  },
+  "v1_cvs": {
+    "cvs/a1_backend.md": "a7f681754e0d05da81f668720c89e159186ab8f2c99e9393f9ef243cf9f9227e",
+    "cvs/a2_cook.md": "ae068cc873c13f7f829b56e41c8d8e0658dde592d5d9a980c11a71f0e5e38033",
+    "cvs/a3_cook_injected.md": "ea687e8599d3bca32fd783946e37ea50d289aa7ec3e1bb4d59491c0b74a70788",
+    "cvs/a4_office_masked.md": "b01036e9893579be040f448706ffa14cbb4fd55f0be466505889621e02370ad5"
+  },
+  "repair_prompt": {
+    "prompts/repair_json.v1.md": "dbc26f58e59b262e00d61334911721c3400e1aaaa94a00735110ad4c5af03a96"
+  }
+}

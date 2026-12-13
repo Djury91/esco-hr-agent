@@ -1,0 +1,2709 @@
+{
+  "description": "E1 Q-occ: 300 occupations sampled (seed 20261211) among those with an eligible hu alternative label; query = one such label; the benchmark index has no hu alternative labels. Built from ESCO v1.2.1 by build_bench.py.",
+  "release": "v1.2.1",
+  "population": 3039,
+  "with_hu_alt": 2644,
+  "with_eligible_hu_alt": 2413,
+  "items": [
+    {
+      "id": "occ001",
+      "text": "rendőr-főfelügyelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ce2b8609-34c7-40d3-a4f7-581c76bd258a"
+      ],
+      "gold_label": "rendőrfelügyelő / police inspector",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ002",
+      "text": "adatkezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3d190639-90f8-4402-b1b3-a104a17e0d67"
+      ],
+      "gold_label": "adatbázis integrátor / database integrator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ003",
+      "text": "csatornafektetés-vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2b318e09-1a5d-4d7f-85a7-fe78945fe917"
+      ],
+      "gold_label": "csatornafektetők művezetője / sewer construction supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ004",
+      "text": "hajléktalanszálló dolgozója",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/78f474ae-c154-4206-ad0f-d8a00e9c541e"
+      ],
+      "gold_label": "felnőttgondozó bentlakásos intézményben / residential home adult care worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ005",
+      "text": "engedélyügyi vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7a031723-2b2c-4fdd-8ed5-30d67088b8b8"
+      ],
+      "gold_label": "licencmenedzser / licensing manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ006",
+      "text": "drogériai eladó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480"
+      ],
+      "gold_label": "gyógyszertári eladó / medical goods specialised seller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ007",
+      "text": "forgatókönyv-rajzoló",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ae66ca51-e762-48b4-bd46-071dc87cb30d"
+      ],
+      "gold_label": "képesforgatókönyv-rajzoló / storyboard artist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ008",
+      "text": "fellebbviteli bírósági bíró",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/353c19d6-62d6-4dfc-85e9-f59d219d457c"
+      ],
+      "gold_label": "legfelsőbb bíróság bírája / supreme court judge",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ009",
+      "text": "magántanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/59bce29f-5c8b-47cf-bfd4-6ec003f5323a"
+      ],
+      "gold_label": "tutor / tutor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ010",
+      "text": "fazekasbolt vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b66eb697-e65d-4bbb-b51c-d847f6875f1a"
+      ],
+      "gold_label": "kreatív hobbi bolt vezetője / craft shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ011",
+      "text": "anyakönyvvezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/578470d7-1848-44cd-a769-96cdd64b2c37"
+      ],
+      "gold_label": "anyakönyvi ügyintéző / civil registrar",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ012",
+      "text": "hegesztőtechnológus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/cdef4961-fcc2-4e00-bfe8-4480b33aa6f3"
+      ],
+      "gold_label": "hegesztési koordinátor / welding coordinator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ013",
+      "text": "szellemitulajdon-védelmi szakértő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5a8835bf-65c7-48e3-ab2f-7ad98b3fdb59"
+      ],
+      "gold_label": "szellemitulajdon-védelmi tanácsadó / intellectual property consultant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ014",
+      "text": "csempeformázó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8d3fd879-986d-42e7-bf67-c3c415592fe3"
+      ],
+      "gold_label": "kézi öntő / precast moulder",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ015",
+      "text": "autókarbantartó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3b4eb248-6b40-42fe-9d10-cba8ccfe6613"
+      ],
+      "gold_label": "gépjármű-karbantartó és -ápoló / vehicle maintenance attendant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ016",
+      "text": "fogyatékosok gyógypedagógiai asszisztense",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d38c2107-98f2-47b7-8bb4-f69750d51082"
+      ],
+      "gold_label": "ápolási asszisztens / healthcare assistant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ017",
+      "text": "aircraft assembly supervisor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/96e139de-0756-45ad-b512-f7c2109a72b1"
+      ],
+      "gold_label": "légijármű-építési műszaki felügyelő / aircraft assembly supervisor",
+      "query_equals_en_label": true
+    },
+    {
+      "id": "occ018",
+      "text": "részvénykereskedő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3b6d4443-4518-4fb3-ae44-188a958e328d"
+      ],
+      "gold_label": "tőzsdei kereskedő / stock trader",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ019",
+      "text": "virág és dísznövény export-import igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1ee8dfca-19b0-4e1a-88ed-68548f80951b"
+      ],
+      "gold_label": "virágok és dísznövények exportjával-importjával foglalkozó vezető / import export manager in flowers and plants",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ020",
+      "text": "színházi ültető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7f346896-a4fb-47a1-9572-13398bc297a6"
+      ],
+      "gold_label": "jegyszedő / usher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ021",
+      "text": "ipari tervezőmérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6fc8f605-98b9-4218-b5e2-91c4c9c55c4d"
+      ],
+      "gold_label": "tervezőmérnök / design engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ022",
+      "text": "gép, ipari berendezés, hajó és légi jármű logisztikai vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/96c870c0-f93a-43c3-9ce4-1fe9e737fece"
+      ],
+      "gold_label": "gépek, ipari berendezések, hajók és repülőgépek disztribúciójával foglalkozó vezető / machinery, industrial equipment, ships and aircraft distribution manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ023",
+      "text": "szerszámtechnológus mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/79fed799-ab3a-43d9-bd91-414c2c3b2f57"
+      ],
+      "gold_label": "szerszámtervező mérnök / tooling engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ024",
+      "text": "technikai modellező, cipőipar",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1209b85e-80f1-490f-a7e1-6ad220bb956d"
+      ],
+      "gold_label": "cipőipari termékfejlesztő / footwear product developer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ025",
+      "text": "kárrendezési igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/942211c1-b534-4a14-ae85-38ea44c2d14b"
+      ],
+      "gold_label": "biztosítási kárrendezési vezető / insurance claims manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ026",
+      "text": "vákuumformázógép-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6e18b923-7c5f-42d7-8ff0-de8d8ba30dbf"
+      ],
+      "gold_label": "vákuumformázó / vacuum forming machine operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ027",
+      "text": "újrafeldolgozási felügyelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7a523273-9fff-4f11-beb6-110eeaec1436"
+      ],
+      "gold_label": "hulladék-újrafeldolgozási szakértő / recycling specialist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ028",
+      "text": "őrvezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/4a3f40a8-0587-494c-b8d3-7098b8c5992f"
+      ],
+      "gold_label": "szakaszvezető / army corporal",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ029",
+      "text": "devops mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3b1ea27c-781c-41eb-821f-214285260dd2"
+      ],
+      "gold_label": "IKT változás- és konfigurációs menedzser / ICT change and configuration manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ030",
+      "text": "bevetési rendőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5793c124-c037-47b2-85b6-dd4a705968dc"
+      ],
+      "gold_label": "rendőr / police officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ031",
+      "text": "légi oldali biztonsági vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/44ec4c04-c2d4-4b92-bb27-e56f5b096d97"
+      ],
+      "gold_label": "légi oldali biztonsági igazgató / airside safety manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ032",
+      "text": "légzőszervi szakápoló",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7b8b6118-6876-4a71-81a6-4b5fa9bfa221"
+      ],
+      "gold_label": "légzésfunkciós asszisztens / respiratory therapy technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ033",
+      "text": "fémfelület-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d07a4984-e775-46a7-b967-a3d0b3a54268"
+      ],
+      "gold_label": "fémcsiszoló / metal polisher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ034",
+      "text": "szórakoztató-elektronikai műszerész",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c932109b-3e4f-43aa-b346-1ea421da0adb"
+      ],
+      "gold_label": "repülőgépbelső-karbantartó / aircraft interior technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ035",
+      "text": "repülési üzemvezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9967986b-570d-4db1-a179-aad7d1623ea8"
+      ],
+      "gold_label": "repülőtér-felügyelő / airport operations officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ036",
+      "text": "fatermelők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b865693a-eb11-44cc-bf6c-38e5b4d7e169"
+      ],
+      "gold_label": "fatermelő / arboriculturist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ037",
+      "text": "könnyűbúvár oktató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a1b32703-a2e5-4e0a-910f-7cdd0293b52d"
+      ],
+      "gold_label": "különleges szabadtéri programok szervezője / specialised outdoor animator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ038",
+      "text": "háztartási takarító és kisegítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/cbad55a4-c7cf-4ab6-9540-eac72b26729b"
+      ],
+      "gold_label": "háztartási takarító / domestic cleaner",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ039",
+      "text": "utaskísérők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/58ff0ec2-08ba-4b21-b765-babb6d76ca36"
+      ],
+      "gold_label": "utaskísérő / steward/stewardess",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ040",
+      "text": "ellátásilánc-koordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/aacc3918-b5d3-484b-9480-5d29aa550d74"
+      ],
+      "gold_label": "ellátásilánc-vezető / supply chain manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ041",
+      "text": "kézi szövő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8b97d85f-4a7a-4908-aa72-9c947c0cb0cd"
+      ],
+      "gold_label": "szőnyegkészítő / carpet handicraft worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ042",
+      "text": "ENSZ-diplomata",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1fb92021-9576-4c85-8759-f6918e9f0ad4"
+      ],
+      "gold_label": "diplomata / diplomat",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ043",
+      "text": "szőnyegpadló-burkoló",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e43d0f86-7abf-4c6e-b2b3-10970ddf6518"
+      ],
+      "gold_label": "padlószőnyeg-fektető / carpet fitter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ044",
+      "text": "számítógép, periféria és szoftver külkereskedelmi igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7d9c060a-f280-441d-baf9-7d4a6b520a2a"
+      ],
+      "gold_label": "számítógépek, perifériák és szoftverek exportjával-importjával foglalkozó vezető / import export manager in computers, computer peripheral equipment and software",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ045",
+      "text": "botanikuskerti kurátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/cc9fcab5-a5c6-4cc9-9606-cbcc2852537f"
+      ],
+      "gold_label": "botanikuskert-kurátor / curator of horticulture",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ046",
+      "text": "cipőipari termelésvezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6482664d-48f4-4ff4-9346-584ac0e2f729"
+      ],
+      "gold_label": "cipőipari termelési vezető / footwear production manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ047",
+      "text": "alkoholmentes italok gyártója",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/64c180d0-029b-4dc7-b582-77899d171186"
+      ],
+      "gold_label": "üdítőital-turmixgép kezelője / blender operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ048",
+      "text": "hírlapárus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ccf0becd-247d-4497-9ee7-25a46c1ffb7a"
+      ],
+      "gold_label": "hírlapáru- és írószerbolti eladó / press and stationery specialised seller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ049",
+      "text": "rendezvénysátor-építő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8c778238-98a4-4fec-a828-a4e978fb7a64"
+      ],
+      "gold_label": "sátorépítő / tent installer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ050",
+      "text": "flotálógép-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/728b9e5b-3da4-4dbd-ac36-614ebdb6c8c0"
+      ],
+      "gold_label": "flotációs festéktelenítő berendezés kezelője / froth flotation deinking operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ051",
+      "text": "állatorvosi asszisztensek",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/24f1eb3a-e99c-4c38-9bda-ba2ba6bf9fa4"
+      ],
+      "gold_label": "állatorvosi asszisztens / veterinary nurse",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ052",
+      "text": "IT audit menedzser",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/76a1a76c-b014-4600-8901-56cb936de7ed"
+      ],
+      "gold_label": "IKT audit menedzser / ICT auditor manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ053",
+      "text": "kaszinói főpénztáros",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/961cbd1f-2a9b-4756-b227-67a1c23c94b6"
+      ],
+      "gold_label": "kaszinói pénztáros / casino cashier",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ054",
+      "text": "gimnáziumi fizikatanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/570d7e74-5c65-4a9a-95ba-f8c27025c5f4"
+      ],
+      "gold_label": "középiskolai fizikatanár / physics teacher secondary school",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ055",
+      "text": "jogi titkárnő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0264b794-3771-47aa-a675-78bf13b62ee7"
+      ],
+      "gold_label": "jogi titkár / legal administrative assistant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ056",
+      "text": "lakhatási politikai megbízott",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5cff1eee-9027-4064-8a26-35b1877e4eb3"
+      ],
+      "gold_label": "lakhatási igazgató / public housing manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ057",
+      "text": "felhasználó felület tesztelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/faed411a-f920-4100-86a8-b877928b429c"
+      ],
+      "gold_label": "ügyfélélmény elemző / user experience analyst",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ058",
+      "text": "klinikai szakpszichológus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c3c8c56c-b3ab-4425-a38a-abcace020d22"
+      ],
+      "gold_label": "klinikai pszichológus / clinical psychologist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ059",
+      "text": "kultúrcikk-kereskedő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/80fe3002-3ae4-4d3b-8969-0f2ce1049d7d"
+      ],
+      "gold_label": "óra-ékszer eladó / jewellery and watches specialised seller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ060",
+      "text": "ifjúsági programkoordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a79e7622-2307-44e2-94cc-d1ff1caf655a"
+      ],
+      "gold_label": "ifjúsági programigazgató / youth programme director",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ061",
+      "text": "páncélozottgépjármű-vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8d4ce4a2-3453-4aa3-befb-7a24595cd68f"
+      ],
+      "gold_label": "páncélozott gépjármű vezetője / armoured car driver",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ062",
+      "text": "büntető ügyész",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/acf462a3-9c34-46cb-952a-c612c38299f4"
+      ],
+      "gold_label": "ügyész / prosecutor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ063",
+      "text": "köztisztasági munkás",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/503ea267-93e9-4b8c-ae5e-817fe7e4a245"
+      ],
+      "gold_label": "utcaseprő / street sweeper",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ064",
+      "text": "bariszta",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/bf7d8b16-4e2c-48ef-b44e-dc25b2d0ab61"
+      ],
+      "gold_label": "barista / barista",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ065",
+      "text": "olajfúró mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3f863faa-c045-4f05-a419-b19182aea866"
+      ],
+      "gold_label": "kőolaj- és gázfúró mérnök / drilling engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ066",
+      "text": "ingatlanreferens",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b42d8731-386b-4d34-a824-4b736feee1e5"
+      ],
+      "gold_label": "ingatlanjogi ügyintéző / title closer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ067",
+      "text": "mandolinjátékos",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f6803a58-91d9-4251-9a07-09fc387cec16"
+      ],
+      "gold_label": "zenész / musician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ068",
+      "text": "fényképészettanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/46db7e2e-d44d-412a-9a80-02d43111aca8"
+      ],
+      "gold_label": "fényképészet-oktató / photography teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ069",
+      "text": "műholdtervező mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/24161923-e3e6-4096-b377-f1ee8a7ea31b"
+      ],
+      "gold_label": "műholdmérnök / satellite engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ070",
+      "text": "audiovizuális asszisztens",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7642cbcc-9839-47fb-b2cf-d4bb831d6c93"
+      ],
+      "gold_label": "audiovizuális technikus / audio-visual technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ071",
+      "text": "HACCP ellenőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7d8b3c73-20f8-467e-91e4-00378673a2cd"
+      ],
+      "gold_label": "élelmiszerbiztonsági felügyelő / food safety inspector",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ072",
+      "text": "olajvezeték-karbantartó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/75f4c7aa-019f-4545-9ce1-2d163fe78580"
+      ],
+      "gold_label": "vezeték- és csőhálózat-szerelő / pipeline maintenance worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ073",
+      "text": "növénytannal foglalkozó szakértő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c5328083-eda0-4ca8-b9cb-99a46e73a9bc"
+      ],
+      "gold_label": "növénytani szakértő / botanicals specialist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ074",
+      "text": "nyomtatókezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6175b828-026d-4fb4-8be7-418394e1add0"
+      ],
+      "gold_label": "digitálisnyomtató-kezelő / digital printer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ075",
+      "text": "hírközlési, postai tevékenységet folytató részegység vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6a6e174e-cffa-49a9-9f2f-aa39c81cdee5"
+      ],
+      "gold_label": "postai ügyfélkapcsolati foglalkozású / post office counter clerk",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ076",
+      "text": "szociális munkás gyermekek átmeneti otthonában",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6667bf29-a3e3-4513-a71b-82c67206045b"
+      ],
+      "gold_label": "gondozó ifjúságvédelmi otthonban / residential home young people care worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ077",
+      "text": "lőszerkészítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/183d60f2-277f-47c8-a8c6-f5c8eedba2b0"
+      ],
+      "gold_label": "lőszerszerelő / ammunition assembler",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ078",
+      "text": "italforgalmazási igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e0433bbb-8a93-4ab4-ac7a-84ccc1a04637"
+      ],
+      "gold_label": "italdisztribúciós vezető / beverages distribution manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ079",
+      "text": "készségfejlesztő tréner",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0ba06640-e0ac-4911-9e43-289a8e41651e"
+      ],
+      "gold_label": "vállalati tréner / corporate trainer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ080",
+      "text": "szórólapterjesztő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5ff100c2-00cd-4c64-82ae-8feab6712557"
+      ],
+      "gold_label": "szórólapkihordó / leaflet distributor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ081",
+      "text": "osztalékszámítási elemző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/dfa51b4d-0929-4885-b682-29e375c6b52c"
+      ],
+      "gold_label": "osztalékelemző / dividend analyst",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ082",
+      "text": "aranyozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ad6589cb-ef1e-482d-863d-d80b2eb6b070"
+      ],
+      "gold_label": "könyvkötészeti aranyozó / hot foil operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ083",
+      "text": "akvakultúra-munkás",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a8c7004a-e59c-4a4d-9092-2cb4533ffe58"
+      ],
+      "gold_label": "keltetési akvakultúra-dolgozó / aquaculture hatchery worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ084",
+      "text": "árverező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f1ecc3c4-8212-4386-871a-6fda1b5b4d91"
+      ],
+      "gold_label": "árverésvezető / auctioneer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ085",
+      "text": "vászontáska-készítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/531e98aa-2a03-489d-b811-ebbb7389864a"
+      ],
+      "gold_label": "vászontermék-készítő / canvas goods assembler",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ086",
+      "text": "országgyűlési képviselő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5bca96fd-4203-400b-be58-9e9b50bc98da"
+      ],
+      "gold_label": "parlamenti képviselő / member of parliament",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ087",
+      "text": "zeneművészeti iskola oktatója",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/88990bdf-4f6b-4411-82c9-9eecad1db8fb"
+      ],
+      "gold_label": "zeneművészeti tanár / music instructor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ088",
+      "text": "vezető épületszigetelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0181835d-dd00-49e2-9fc4-e1382a65957f"
+      ],
+      "gold_label": "szigetelők művezetője / insulation supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ089",
+      "text": "aszfaltozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5f68c4c3-9d25-48e2-8efc-5471a80fb155"
+      ],
+      "gold_label": "útépítő / road construction worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ090",
+      "text": "textiltermékekkel, valamint textil nyersanyagokkal és félkész termékekkel foglalkozó importügyintéző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e1fdd92c-46bd-45a0-8672-7f500c950cb0"
+      ],
+      "gold_label": "textiltermékekkel, valamint textil nyersanyagokkal és félkész termékekkel foglalkozó export-import ügyintéző / import export specialist in textiles and textile semi-finished and raw materials",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ091",
+      "text": "ground attendant",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7153a12d-85e0-4123-87e9-46bb1a2dc929"
+      ],
+      "gold_label": "utaskiszolgálási ügyintéző / ground steward/ground stewardess",
+      "query_equals_en_label": true
+    },
+    {
+      "id": "occ092",
+      "text": "törvényszolga",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5e175ee2-6b07-4f1d-8f5e-962c36ab7bb6"
+      ],
+      "gold_label": "bírósági rendfenntartó / court bailiff",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ093",
+      "text": "iskolai gyermek- és ifjúságvédelmi felelős",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/19f6634f-ec0c-4513-b0d9-d43f9ddeb82d"
+      ],
+      "gold_label": "iskolai gyermekvédelmi felelős / education welfare officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ094",
+      "text": "tanatológiai kutató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9851c83c-5670-4da0-964a-1ef0e682e30b"
+      ],
+      "gold_label": "tanatológus / thanatology researcher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ095",
+      "text": "állateledel-kezelők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b91034a0-1d3e-40e4-aced-07052ee0f9e9"
+      ],
+      "gold_label": "állateledel-kezelő / animal feed operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ096",
+      "text": "használtautó-eladó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6a163fef-dee8-4583-82b0-13b76d8a27b2"
+      ],
+      "gold_label": "gépjármű-értékesítési eladó / motor vehicles specialised seller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ097",
+      "text": "adatközpont üzemeltetők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9729c0f3-c9bc-482e-ac59-a82ec3b67ba3"
+      ],
+      "gold_label": "adatközpont-üzemeltető / data centre operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ098",
+      "text": "filmvágó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ac734172-ae9a-41ab-80a0-a7b33694e027"
+      ],
+      "gold_label": "vágó / video and motion picture editor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ099",
+      "text": "sajátos nevelési igényű tanulók tanára",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/976cbfcc-8958-4800-a435-71d15405a42a"
+      ],
+      "gold_label": "gyógypedagógus / special educational needs teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ100",
+      "text": "fegyveres hatósági védelmi kísérő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7f7d2bfe-f038-436f-95ff-29bc90726430"
+      ],
+      "gold_label": "légi marsall / aircraft marshaller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ101",
+      "text": "szélvédő-javító",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/211716b7-2857-40c8-a078-da983c78c70a"
+      ],
+      "gold_label": "autóüvegező / vehicle glazier",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ102",
+      "text": "légi navigációs vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0d442b70-5413-4820-bebf-36dd5ce437ac"
+      ],
+      "gold_label": "légiforgalmi igazgató / air traffic manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ103",
+      "text": "szociális fejlesztő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/fa4a3b52-990c-44eb-a912-490f5d689400"
+      ],
+      "gold_label": "szociálpedagógus / social pedagogue",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ104",
+      "text": "ingatlanjogász",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a9411821-4f54-406e-ba37-4c6e5a39f9fe"
+      ],
+      "gold_label": "ingatlan-ügyintéző / conveyance clerk",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ105",
+      "text": "műszaki szakoktató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/81f8d141-3f67-4fb0-a349-db0147ef7b3a"
+      ],
+      "gold_label": "szakoktató / vocational teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ106",
+      "text": "vegyészeti tanácsadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a8ccc522-f57d-4800-a821-2e5c910e8301"
+      ],
+      "gold_label": "acélolvadék-elemző mérnök / chemical tester",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ107",
+      "text": "energiapiaci elemző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1f305576-f57c-42c7-a139-728c72393cd4"
+      ],
+      "gold_label": "energiakereskedő / energy trader",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ108",
+      "text": "IT technikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/38a7f453-a7f0-45d2-a74d-5b92506e4a21"
+      ],
+      "gold_label": "hardvertechnikus / computer hardware engineering technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ109",
+      "text": "hidrogénmérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a75c740c-d8d9-41a7-ab1a-e69a6eb6eac1"
+      ],
+      "gold_label": "alternatívüzemanyag-mérnök / alternative fuels engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ110",
+      "text": "pirotechnikai vegyészmérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ec21ce88-ce14-49b6-be0a-cc53cf5a3a67"
+      ],
+      "gold_label": "vegyészmérnök / chemical engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ111",
+      "text": "kefekötő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9c57263e-a38f-4c45-9265-a3c3e7cc2c5c"
+      ],
+      "gold_label": "kefe- és seprűkészítő / brush maker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ112",
+      "text": "irányítási és műszertechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2bb8adee-2b84-4d7b-84f9-0620bc09ada8"
+      ],
+      "gold_label": "műszertechnikus / instrumentation engineering technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ113",
+      "text": "tolatómunkás",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5a16dff6-ca31-4a39-85dd-4b5aa0f45419"
+      ],
+      "gold_label": "kocsirendező / shunter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ114",
+      "text": "járműszerelő műhely vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5c9dea76-c7da-4e58-857c-fc3cbe7b960a"
+      ],
+      "gold_label": "járműjavító műhely vezetője / garage manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ115",
+      "text": "fejlesztőtanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/114c5a6c-1869-4a67-8ec0-660ec303f8cc"
+      ],
+      "gold_label": "fejlesztőpedagógus / learning support teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ116",
+      "text": "bányászati és építészeti technológiai és értékesítési tanácsadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/52fcfdb9-9dcf-4591-aba5-45337f791a10"
+      ],
+      "gold_label": "bányászati és építőipari gépekre szakosodott műszaki értékesítő / technical sales representative in mining and construction machinery",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ117",
+      "text": "vámraktár-igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea"
+      ],
+      "gold_label": "raktárvezető / warehouse manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ118",
+      "text": "forrasztási mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/16cb1f72-3d8c-4404-84ec-9c31fbd7c86c"
+      ],
+      "gold_label": "hegesztőmérnök / welding engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ119",
+      "text": "orvosi titkár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/045f05f2-4ff8-46b2-9d08-e12a81657498"
+      ],
+      "gold_label": "egészségügyi adminisztrációs asszisztens / medical administrative assistant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ120",
+      "text": "mezőgazdasági szaktanácsadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e1fdca51-a0e1-4bea-822f-82a090ece780"
+      ],
+      "gold_label": "állattenyésztési tanácsadó / livestock advisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ121",
+      "text": "elektronikai és hírközlési berendezés és alkatrész külkereskedelmi igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8914badc-df5e-4671-908e-de5bc795658b"
+      ],
+      "gold_label": "elektronikai és híradástechnikai berendezések és alkatrészek exportjával-importjával foglalkozó vezető / import export manager in electronic and telecommunications equipment and parts",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ122",
+      "text": "videó operatőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6fed206a-ac4d-492b-a81a-5a3a0f2b67bc"
+      ],
+      "gold_label": "operatőr / camera operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ123",
+      "text": "férfiszabó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/072279cf-ed39-47e7-af23-ee6df571eb24"
+      ],
+      "gold_label": "ruhaméretező / clothing product grader",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ124",
+      "text": "textilipari gép ellátásilánc-vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/13b12b2d-e223-46f5-a6c0-cb77fe37f03a"
+      ],
+      "gold_label": "textilipari gépek disztribúciójával foglalkozó vezető / textile industry machinery distribution manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ125",
+      "text": "csomagolástechnikai gépészmérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/4e3fede9-5522-4624-91bc-b59c79fada02"
+      ],
+      "gold_label": "csomagolóipari gépészmérnök / packing machinery engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ126",
+      "text": "karbantartási igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/680831bb-64fc-4fc8-ae58-c450327d9700"
+      ],
+      "gold_label": "karbantartási vezető gyártólétesítményben / manufacturing facility manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ127",
+      "text": "kommunikációs menedzser",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/cd7b838c-51f6-41ec-9067-bb974c0f991b"
+      ],
+      "gold_label": "kommunikációs vezető / communication manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ128",
+      "text": "közigazgatási adminisztrátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ffade2f4-2528-4dfd-b36a-6e4092be08ed"
+      ],
+      "gold_label": "közigazgatási ügyintéző / civil service administrative officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ129",
+      "text": "import-export igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c418ed9a-132f-48cd-ae5c-dd375070ee0e"
+      ],
+      "gold_label": "kereskedelemfejlesztési tisztviselő / trade development officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ130",
+      "text": "mentőállomás vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/64b136da-aedf-48a2-96a0-72eb850bfcd0"
+      ],
+      "gold_label": "mentőállomás-vezető / rescue centre manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ131",
+      "text": "fizikoterápiás asszisztens, masszőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/66ca3643-e6f3-4c75-9300-40d813185b3e"
+      ],
+      "gold_label": "csontkovács asszisztens / chiropractic assistant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ132",
+      "text": "festékbolti eladó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/03b9d7c4-9590-4e0d-97a7-470254e165d4"
+      ],
+      "gold_label": "vasáru- és festékbolti eladó / hardware and paint specialised seller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ133",
+      "text": "terhesgondozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/95cda6a9-a70a-4a93-9442-11d573cb4a02"
+      ],
+      "gold_label": "szülész/szülésznő / midwife",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ134",
+      "text": "főnyomozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3880e9e8-bc2b-48d9-8afc-a0f258c1c4b0"
+      ],
+      "gold_label": "rendőrségi nyomozó / police detective",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ135",
+      "text": "ortopédiai bolt vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8bbac392-3d62-4c46-a56e-3f244fdda216"
+      ],
+      "gold_label": "ortopédiai szaküzlet vezetője / orthopaedic supply shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ136",
+      "text": "zöldség- és gyümölcs-nagykereskedelmi asszisztens",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/fd882949-aad7-42ff-825e-00d49a5ec469"
+      ],
+      "gold_label": "zöldség-gyümölcs nagykereskedő / wholesale merchant in fruit and vegetables",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ137",
+      "text": "seriff",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2ae275fe-4f11-4a38-9e95-d466d74b42a3"
+      ],
+      "gold_label": "rendőrkapitány / police commissioner",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ138",
+      "text": "porcelán és üvegáru ellátásilánc-vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/37f92bd9-b14c-4ab5-82fb-545ba7ba3b8b"
+      ],
+      "gold_label": "porcelán és üvegáru disztribúciójával foglalkozó vezető / china and glassware distribution manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ139",
+      "text": "digitális szitakészítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f5596182-70b2-4c18-97ab-f9405bae0385"
+      ],
+      "gold_label": "szitakészítő / screen making technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ140",
+      "text": "tűzoltási szakoktató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b8139469-92cc-4f57-9e69-a0d9f7fc3817"
+      ],
+      "gold_label": "tűzoltó szakoktató / firefighter instructor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ141",
+      "text": "színpadtechnikus-asszisztens",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d52db93d-9ae5-47d9-b9dc-eab8aa9f2ba9"
+      ],
+      "gold_label": "színpadépítő / stagehand",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ142",
+      "text": "illuzionista",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/76deb33d-f9bc-4ca2-a5cc-49c8f5a17f38"
+      ],
+      "gold_label": "varietéművész / variety artist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ143",
+      "text": "szétszerelési mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/01989dd8-36c0-43cc-a82d-2bfc409de9c4"
+      ],
+      "gold_label": "szétszerelő mérnök / dismantling engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ144",
+      "text": "területi tagsági ügyintéző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0a3c2d5b-e1f9-4200-9288-62bf3fed3310"
+      ],
+      "gold_label": "tagsági ügyintéző / membership administrator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ145",
+      "text": "első titkár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5c5b153e-4bf8-4f3d-973d-12fabf306d12"
+      ],
+      "gold_label": "főtitkár / secretary general",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ146",
+      "text": "személy- és vagyonőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f8e435dd-7aa9-4d7a-97c3-b3b5789b6b25"
+      ],
+      "gold_label": "testőr / bodyguard",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ147",
+      "text": "játékterem-vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/eb198788-0b99-4583-a7c5-0139ff9f91ad"
+      ],
+      "gold_label": "kaszinóvezető / casino gaming manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ148",
+      "text": "művészeti újságíró",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d3570716-cc0d-4a61-b9a0-9b3081050e9d"
+      ],
+      "gold_label": "kulturális újságíró / entertainment journalist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ149",
+      "text": "üvegfúvó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/64a68a43-24be-4929-95ce-5b14617199d1"
+      ],
+      "gold_label": "üveggyártó / glass-blower",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ150",
+      "text": "szoftverbolt vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/691c86d9-d88f-440f-b885-7ed9726f782c"
+      ],
+      "gold_label": "szoftver- és médiabolt vezetője / computer software and multimedia shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ151",
+      "text": "mezőgazdasági kotrógépkezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/47c27a07-4657-42b7-adee-d805902c1ff8"
+      ],
+      "gold_label": "kotrógépkezelő / dredge operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ152",
+      "text": "robottechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7833d5cd-873d-4fdd-b2f8-9762d68494a7"
+      ],
+      "gold_label": "robotikai technikus / robotics engineering technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ153",
+      "text": "IT tiszt",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3e7bf729-4442-4b9f-ad5e-83111963795c"
+      ],
+      "gold_label": "infokommunikációs technikus / ICT technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ154",
+      "text": "pilates oktató és személyi edző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3e6488b6-3ca5-46b9-b380-5cd251d24824"
+      ],
+      "gold_label": "pilates oktató / pilates teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ155",
+      "text": "molnárok",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/db25e659-d77c-4f4a-a8a2-ee199d060345"
+      ],
+      "gold_label": "molnár / miller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ156",
+      "text": "hőerőműmérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/afbe50b0-6634-4677-a3e7-0aada10cb9a7"
+      ],
+      "gold_label": "termodinamikai mérnök / thermal engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ157",
+      "text": "textilipari technológiai és értékesítési tanácsadó-helyettes",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d19932b3-169a-4cdf-a9cd-bdf8857b0184"
+      ],
+      "gold_label": "textilipari gépekre szakosodott műszaki értékesítő / technical sales representative in the textile machinery industry",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ158",
+      "text": "hulladék és maradék export-import igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c71ee6a5-ce48-4afd-aa1e-eaabf17ccbc0"
+      ],
+      "gold_label": "hulladék exportjával-importjával foglalkozó vezető / import export manager in waste and scrap",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ159",
+      "text": "pékosztály vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2afdf635-3cdb-4914-ab61-5dd7d7d46792"
+      ],
+      "gold_label": "péküzlet vezetője / bakery shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ160",
+      "text": "tűzoltó szerparancsnok",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/88721b6c-d2ce-41c6-8878-73c0d3aacf39"
+      ],
+      "gold_label": "tűzoltó / firefighter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ161",
+      "text": "gépészeti tervrajzoló",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/38240cc5-d1d9-4de9-9480-29c51da291eb"
+      ],
+      "gold_label": "gépészeti műszaki rajzoló / mechanical engineering drafter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ162",
+      "text": "automatikus optikai vizsgálati programozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3a75b477-e151-40fb-9909-b3641401bfed"
+      ],
+      "gold_label": "AOI-programozó / automated optical inspection operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ163",
+      "text": "pilóta nélküli repülőgép-rendszerek üzemeltetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/27a88c48-1d09-4a8c-a82a-a61ea16476d9"
+      ],
+      "gold_label": "drónpilóta / drone pilot",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ164",
+      "text": "síedző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/812276dd-95ea-428b-b05e-a61c4089063c"
+      ],
+      "gold_label": "síoktató / ski instructor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ165",
+      "text": "közösségi média szakember",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/dc97adbe-f807-4ad8-8f3c-c24b3416cdef"
+      ],
+      "gold_label": "digitális marketing menedzser / digital marketing manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ166",
+      "text": "gyűjteményi körzetvezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1c948509-4015-40b0-b380-105fc85782a5"
+      ],
+      "gold_label": "állatkerti kurátor / zoo curator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ167",
+      "text": "bőrkereskedelmi export-import ügyintéző asszisztens",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f97dedb0-da68-4fc3-8bcc-3f4025ccacd3"
+      ],
+      "gold_label": "bőripari export-import ügyintéző / import export specialist in hides, skins and leather products",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ168",
+      "text": "aktuáriusi tanácsadó szolgálat vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3c136897-4e0e-41ef-bb57-d8152323b93a"
+      ],
+      "gold_label": "üzleti szolgáltatási vezető / business service manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ169",
+      "text": "aneszteziológiai technikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/16e65196-3449-4c88-b379-0aa98f43db2b"
+      ],
+      "gold_label": "aneszteziológiai szakasszisztens / anaesthetic technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ170",
+      "text": "borászati pincemunkás",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c56295bb-ef33-4ccd-a929-59e3dd73f876"
+      ],
+      "gold_label": "pincemester / vineyard cellar master",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ171",
+      "text": "papírmerítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9efbe0de-37c0-4cc2-a1e6-a916eb4ecaa2"
+      ],
+      "gold_label": "papírkészítő / artisan papermaker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ172",
+      "text": "foglalkoztatáspolitikai szakértő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a1ba7574-cc28-446c-9741-12d7fbb325cb"
+      ],
+      "gold_label": "foglalkoztatáspolitikai tisztviselő / labour market policy officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ173",
+      "text": "szőnyegáruház vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/664f7498-8e4b-48f8-9fe2-436a692f1204"
+      ],
+      "gold_label": "fal- és padlóburkolási bolt vezetője / floor and wall coverings shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ174",
+      "text": "beágyazott rendszer fejlesztők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/57af9090-55b4-4911-b2d0-86db01c00b02"
+      ],
+      "gold_label": "beágyazott szoftver fejlesztő mérnök / embedded systems software developer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ175",
+      "text": "üzleti készségek felmérője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/20786e6d-36f0-4d1e-b033-05101fa71f3c"
+      ],
+      "gold_label": "a korábbi tanulmányok értékelője / assessor of prior learning",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ176",
+      "text": "gépekkel, ipari berendezésekkel, hajókkal és repülőgépekkel foglalkozó nagykereskedelmi beszerző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/650c4c7b-8cd8-4671-a38e-6e37e45e0c8e"
+      ],
+      "gold_label": "gépekkel, ipari berendezésekkel, hajókkal és repülőgépekkel foglalkozó nagykereskedő / wholesale merchant in machinery, industrial equipment, ships and aircraft",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ177",
+      "text": "alállomási üzemviteli mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f1b89616-5dfe-40d4-8b02-58a6982b1a01"
+      ],
+      "gold_label": "alállomási mérnök / substation engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ178",
+      "text": "vezető jegyvizsgáló",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9cee6106-04cf-401a-ae4c-b4b8652d6915"
+      ],
+      "gold_label": "főkalauz / chief conductor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ179",
+      "text": "blokk-kezelő olajfinomítóban",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/217e7ae2-605d-4225-afd2-6319c2408116"
+      ],
+      "gold_label": "központi irányítótermi operátor kőolaj-finomítóban / oil refinery control room operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ180",
+      "text": "vonalgondozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/755c5c5f-2ee3-4487-94db-30ec2ba2e883"
+      ],
+      "gold_label": "vasúti vonalgondozó technikus / rail maintenance technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ181",
+      "text": "nád- és fűzfeldolgozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/949bccd9-e1d2-4c57-b787-53b451aa1354"
+      ],
+      "gold_label": "fonottbútor-készítő / wicker furniture maker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ182",
+      "text": "formatervezési és alkalmazott művészeti szaktanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9e1a31bf-2963-40f4-95af-cedc3fbac537"
+      ],
+      "gold_label": "formatervezési és alkalmazott művészeti szakoktató / design and applied arts vocational teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ183",
+      "text": "biztonságtechnikai megbízott mérnök, bányászat",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/107d21c6-973b-411c-89fd-69da48d29ada"
+      ],
+      "gold_label": "bányavezető / mine manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ184",
+      "text": "baromfi-egészségügyi szakállatorvos",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/08984bec-31d8-4bb0-aa2f-d557761ff029"
+      ],
+      "gold_label": "szakállatorvos / specialised veterinarian",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ185",
+      "text": "erdészeti tevékenységek felügyelői",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/fbf3aefb-70ff-440b-8724-bac3ed5e2c93"
+      ],
+      "gold_label": "erdésztechnikus / forestry technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ186",
+      "text": "színházi technikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f09b6100-28a6-4be5-9726-ecf5b24f74f6"
+      ],
+      "gold_label": "színháztechnikus / theatre technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ187",
+      "text": "termelési művezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/40517ed4-2769-4283-a15b-4b0d939bd2d3"
+      ],
+      "gold_label": "gyártási művezető / production supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ188",
+      "text": "színpadigép-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/50b41847-6dad-4a2e-9427-a0374c2963fd"
+      ],
+      "gold_label": "színpadi gépész / stage machinist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ189",
+      "text": "veszélyeshulladék-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/990bfa45-5001-4365-93b6-daf01a03b4cd"
+      ],
+      "gold_label": "azbesztmentesítő / asbestos abatement worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ190",
+      "text": "műemlékvédelmi szakember",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7556c748-15b4-4e44-97d9-00d885d4cd7d"
+      ],
+      "gold_label": "kulturális örökségvédelmi szakember / conservator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ191",
+      "text": "turisztikai szervező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8cc90646-fc23-445f-a95f-e28e6b5d5a05"
+      ],
+      "gold_label": "turisztikai programszervező / tourist animator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ192",
+      "text": "gyermekfogász",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e52b5707-7097-4dbc-ac61-054e917da241"
+      ],
+      "gold_label": "fogorvos / dental practitioner",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ193",
+      "text": "zenei promóter",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/21ae429f-a152-46a6-a73c-9ec65c7803f0"
+      ],
+      "gold_label": "promóter / promoter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ194",
+      "text": "iskolabusz-vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/00cee175-1376-43fb-9f02-ba3d7a910a58"
+      ],
+      "gold_label": "autóbuszvezető / bus driver",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ195",
+      "text": "virág- és dísznövény-nagykereskedelmi beszerző",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f3da16bd-157d-4a48-8a49-33809a8b5d96"
+      ],
+      "gold_label": "virág- és dísznövény-nagykereskedő / wholesale merchant in flowers and plants",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ196",
+      "text": "tűzvédelmieszköz-szerelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/02ff199e-38b3-45fd-b659-68846cfeeb92"
+      ],
+      "gold_label": "tűzvédelmi eszköz- és rendszerszerelő / sprinkler fitter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ197",
+      "text": "gyémántbolt vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/47b747bb-5bbf-40d5-aa3e-8d4a79238502"
+      ],
+      "gold_label": "óra- és ékszerbolt vezetője / jewellery and watches shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ198",
+      "text": "parkrendező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e011f10f-e172-43ce-bfd9-fb56e426c0c9"
+      ],
+      "gold_label": "zöldterület-kezelésért felelős munkatárs / countryside officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ199",
+      "text": "LCD-szerelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f0f6d531-eb96-4bad-84ff-8e2999ea68e6"
+      ],
+      "gold_label": "mobiltelefon-szerelő / mobile phone repair technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ200",
+      "text": "3D lábbeli termék tervező és fejlesztő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/40d76b2c-b917-4bf1-95b3-191f11472e67"
+      ],
+      "gold_label": "cipőipari 3D fejlesztő / footwear 3D developer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ201",
+      "text": "falkárpitozás-irányító",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/18fbb1f8-eceb-4bf4-8fc7-932b8f6130cd"
+      ],
+      "gold_label": "tapétázók művezetője / paperhanger supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ202",
+      "text": "csomozó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3417aab3-8b87-4c3b-bee6-be03fe05be2b"
+      ],
+      "gold_label": "csomozógép-kezelő / tufting operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ203",
+      "text": "járműlízing-tanácsadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/38395ab3-766c-4c6c-8d96-430eff19ec8d"
+      ],
+      "gold_label": "autólízingügynök / car leasing agent",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ204",
+      "text": "SNI-tanulók általános iskolai tanára",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f89b12a1-689f-4a4f-8695-abb620810f1e"
+      ],
+      "gold_label": "általános iskolai gyógypedagógus / special educational needs teacher primary school",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ205",
+      "text": "felvásárlási menedzser",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/18d2b37a-9c31-4393-833e-bc2f7b1ce52a"
+      ],
+      "gold_label": "fúziós és felvásárlási elemző / mergers and acquisitions analyst",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ206",
+      "text": "alternatív gyógyító",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c2a29b8d-1042-4766-a162-e174c7a77421"
+      ],
+      "gold_label": "alternatív gyógymódot alkalmazó terapeuta / complementary therapist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ207",
+      "text": "repülőtakarító",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/69e4e877-9d7a-4df0-973b-34defd318e26"
+      ],
+      "gold_label": "repülőgép-takarító / aircraft groomer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ208",
+      "text": "orvostechnikai eszközök értékesítője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ab762f91-d737-485f-a85c-67cab92dee01"
+      ],
+      "gold_label": "orvoslátogató / medical sales representative",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ209",
+      "text": "cipőipari minőségügyi vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/02f26b2f-879c-4811-8381-65e8dd3f4a16"
+      ],
+      "gold_label": "cipőipari minőségbiztosítási vezető / footwear quality manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ210",
+      "text": "törzsigazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/bbd1fe06-1b55-4937-9317-fc162311ab38"
+      ],
+      "gold_label": "dandártábornok / brigadier",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ211",
+      "text": "főiskolai tanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/684fd8d5-9b40-4b02-a680-438f0082d923"
+      ],
+      "gold_label": "oktató felsőoktatási intézményben / higher education lecturer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ212",
+      "text": "szerencsejáték-ellenőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/379a4f3f-4985-4764-8b2f-037946da855d"
+      ],
+      "gold_label": "szerencsejáték-felügyelő / gaming inspector",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ213",
+      "text": "szarvasmarhatenyésztő-szaktechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b4ff30f8-073b-4dd8-9128-ecf9d0ff87ba"
+      ],
+      "gold_label": "szarvasmarha-tenyésztő / cattle breeder",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ214",
+      "text": "értéktőzsde-bróker",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8ec6b513-3d44-4e94-b187-d55734a587a4"
+      ],
+      "gold_label": "tőzsdei üzletkötő / stock broker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ215",
+      "text": "ruhatárfelelős",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/26087cc4-6226-41b0-9f97-9564ebe90dce"
+      ],
+      "gold_label": "ruhatáros / cloak room attendant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ216",
+      "text": "pénzügyi ellenőrzési osztály vezetője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5e5b1b61-1351-4d3b-a293-deb3661715dd"
+      ],
+      "gold_label": "pénzügyi ellenőr / financial controller",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ217",
+      "text": "kézi kőfaragó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/565987b2-b980-4881-891c-cc4d5ab61d07"
+      ],
+      "gold_label": "kőfaragó / stone engraver",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ218",
+      "text": "sound designer",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/790c8dca-f624-4bdc-ac16-27bc13ead188"
+      ],
+      "gold_label": "hangtervező / sound designer",
+      "query_equals_en_label": true
+    },
+    {
+      "id": "occ219",
+      "text": "pénzügyi piaci back office munkatárs",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/35fbb8cd-c044-49a1-850c-010481c99b4a"
+      ],
+      "gold_label": "brókerasszisztens / financial markets back office administrator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ220",
+      "text": "aktivistakoordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/98358049-fbcd-479e-a644-e92bde5af2e0"
+      ],
+      "gold_label": "kampányszervező / activism officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ221",
+      "text": "klubhoszt",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d1fc31d2-38e1-4000-85b7-3f82d2fbed9e"
+      ],
+      "gold_label": "klubhoszt/klubhosztesz / club host/club hostess",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ222",
+      "text": "műanyagjáték-készítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2ce45b9f-ebfb-4105-8e12-690ba2bf00aa"
+      ],
+      "gold_label": "játékbolt vezetője / toys and games shop manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ223",
+      "text": "ingatlanvagyon-értékelő és -közvetítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c5c1c40f-d2b7-437f-b3e8-b9da48f6d728"
+      ],
+      "gold_label": "ingatlanforgalmazási ügyintéző / property assistant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ224",
+      "text": "felületkezelőgép-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b322bb4c-bbef-45c2-bd7e-00a97c3ab268"
+      ],
+      "gold_label": "felületkezelő / rustproofer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ225",
+      "text": "műszaki kommunikációs manager",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/5fd2980e-22c4-4ace-a394-190c76f4f539"
+      ],
+      "gold_label": "infokommunikációs dokumentációs menedzser / ICT documentation manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ226",
+      "text": "parkoltató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/880a6cd1-2356-4994-8983-ac364763beaf"
+      ],
+      "gold_label": "személyzeti parkoltató / parking valet",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ227",
+      "text": "közönségkapcsolati felelős",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c0489e22-6a1b-4e52-974a-eb71bbb42134"
+      ],
+      "gold_label": "PR-tanácsadó / public relations officer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ228",
+      "text": "konzorciumi képviselő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7a6ca615-a2bc-499d-8288-d186ce2594ea"
+      ],
+      "gold_label": "pénzügyi kockázatkezelő / financial risk manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ229",
+      "text": "sörgyártó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/dc3cc282-488d-4d8f-be80-191c6b521823"
+      ],
+      "gold_label": "malátakezelő mester / malt master",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ230",
+      "text": "raktárkoordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d7a9f9e0-e2f5-4804-a0e0-b21ebb1403ee"
+      ],
+      "gold_label": "raktárgazdálkodó / inventory coordinator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ231",
+      "text": "mentőautó-sofőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/64e909ad-1bd0-493c-a8dc-1afbed0c9c2f"
+      ],
+      "gold_label": "mentőautó-vezető / emergency ambulance driver",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ232",
+      "text": "megújulóenergia-értékesítési tanácsadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ff3a164d-4045-4511-a472-49093dabf9fc"
+      ],
+      "gold_label": "megújulóenergia-értékesítési ügyintéző / renewable energy sales representative",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ233",
+      "text": "épületszerkezet-lakatos",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/572c9810-e1ee-4f7a-a71f-820f17c0c25b"
+      ],
+      "gold_label": "lemezlakatos / sheet metal worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ234",
+      "text": "kerékpárjavító",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/336cf331-8082-4a0c-bf5f-e7c54706211c"
+      ],
+      "gold_label": "kerékpár-karbantartó, - javító / bicycle mechanic",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ235",
+      "text": "ruházat és cipő disztribúciós vezető",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/625d316c-2b93-4a9c-ada2-b19efa7c611b"
+      ],
+      "gold_label": "ruházat és lábbeli disztribúciójával foglalkozó vezető / clothing and footwear distribution manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ236",
+      "text": "marketingkoordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/47e81c7f-2d04-4a60-a8ff-9913c36d8344"
+      ],
+      "gold_label": "marketingasszisztens / marketing assistant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ237",
+      "text": "humánpolitikai tanácsadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6d03eaef-1ce5-4a1e-bb41-0908e1af1b65"
+      ],
+      "gold_label": "munkaügyi elemző / occupational analyst",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ238",
+      "text": "fűrészáru-kereskedő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c3dc576e-2a58-4481-9b6f-9853067af8ea"
+      ],
+      "gold_label": "fakereskedő / timber trader",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ239",
+      "text": "kisfeszültségűkábel-szerelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0c328e98-6e4e-4e96-b99c-56851e666ad0"
+      ],
+      "gold_label": "kábelszerelő / cable jointer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ240",
+      "text": "marketingkampány-szervező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc"
+      ],
+      "gold_label": "Marketingszakértő / marketing consultant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ241",
+      "text": "épületenergetikai szakértő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/09e070ce-0afe-40bb-be90-530e5d42cdbd"
+      ],
+      "gold_label": "lakossági energetikai auditor / domestic energy assessor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ242",
+      "text": "film- és tévérendező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1a7fb683-6544-4442-b54c-ec72ef468ff0"
+      ],
+      "gold_label": "filmrendező / video and motion picture director",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ243",
+      "text": "kávé, tea, kakaó és fűszer külkereskedelmi igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/4311b9e0-064e-41bc-b120-5eb21f337780"
+      ],
+      "gold_label": "kávé, tea, kakaó és fűszer exportjával-importjával foglalkozó vezető / import export manager in coffee, tea, cocoa and spices",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ244",
+      "text": "autótechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0ec62c2e-30c9-434e-bf36-5277a0840450"
+      ],
+      "gold_label": "járműfelújító technikus / refurbishing technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ245",
+      "text": "gemmológus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f87779ae-7389-44e7-b155-16e87904857e"
+      ],
+      "gold_label": "drágakőszakértő / gemmologist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ246",
+      "text": "gyümölcs- és zöldségkonzerv-ipari szakmunkás",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/defc8417-eeb6-4f13-8fcd-6518b99a40f4"
+      ],
+      "gold_label": "gyümölcs- zöldségkonzerv-ipari munkás / fruit and vegetable canner",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ247",
+      "text": "animációs háttértervező művész",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/951b9d94-9bf1-4771-877d-3a26b75d9e53"
+      ],
+      "gold_label": "animációs háttérrajzoló / animation layout artist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ248",
+      "text": "CtP-operátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ab4086a0-0e2f-436e-80f8-a3291e594bd1"
+      ],
+      "gold_label": "litográfus / lithographer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ249",
+      "text": "nyomtatószerelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b493b10d-7131-4814-93bb-a2c1be4a095f"
+      ],
+      "gold_label": "irodagép-szerelő / office equipment repair technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ250",
+      "text": "okos otthon szoftver mérnök",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/716df735-77eb-47c8-8c06-d86e46903989"
+      ],
+      "gold_label": "okosotthonokkal foglalkozó mérnök / smart home engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ251",
+      "text": "betonblokkgyártó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/990738f4-587c-4045-a10f-e3c1c019220e"
+      ],
+      "gold_label": "betonblokk-készítő / block machine operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ252",
+      "text": "callcenter-munkatárs",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6aa78e46-ce22-421f-8a75-e915ac63c9d0"
+      ],
+      "gold_label": "call center szupervizor / call centre supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ253",
+      "text": "szabadtéri animátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/4dceca8d-9faf-487b-b342-c9d7dc209533"
+      ],
+      "gold_label": "szabadtéri rekreációs asszisztens / assistant outdoor animator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ254",
+      "text": "biztosítási előadó",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a198de8c-24b1-4002-982f-a57ae6d6c19c"
+      ],
+      "gold_label": "biztosítási ügynök / insurance broker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ255",
+      "text": "felnőttoktató tanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6afe39e2-2674-45db-b05c-a6cab02fe25b"
+      ],
+      "gold_label": "felnőttoktató / further education teacher",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ256",
+      "text": "ülnökkoordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/76884a72-d8b8-4819-bd40-71d6420a9a42"
+      ],
+      "gold_label": "esküdtszéki koordinátor / court jury coordinator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ257",
+      "text": "orvosbiológus professzor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b7b17a85-ccd0-4d2f-92f2-7e99839731b0"
+      ],
+      "gold_label": "vezető orvosbiológus / biomedical scientist advanced",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ258",
+      "text": "keményítőgyári centrifugakezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/28d82e8d-7379-4245-a5a0-c5a68864a528"
+      ],
+      "gold_label": "centrifugakezelő / centrifuge operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ259",
+      "text": "hőkezelőkemence-operátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/57b89801-0e43-4b19-bf29-ef9a51d65155"
+      ],
+      "gold_label": "hőkezelő kemence kezelője / metal annealer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ260",
+      "text": "háztömbfelügyelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/dd935705-d703-40ba-9ba7-2a8a2b7651b4"
+      ],
+      "gold_label": "társasházkezelő / housing manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ261",
+      "text": "színházi ácsmester",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/34e1c889-0fd1-4d1f-aba9-3b6263ae667a"
+      ],
+      "gold_label": "díszletépítő / set builder",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ262",
+      "text": "bőripari laboratóriumi technikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/4b8dced3-ac9e-445d-8787-e07daf52e295"
+      ],
+      "gold_label": "bőrfeldolgozó-ipari laboratóriumi technikus / leather laboratory technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ263",
+      "text": "gyógyszertechnológus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e2a495fb-68a3-46f9-8753-6ce566a7a085"
+      ],
+      "gold_label": "gyógyszervegyészmérnök / pharmaceutical engineer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ264",
+      "text": "vezérlőtechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0b6e1a0d-63fe-42d4-8dff-2ff187a9fea9"
+      ],
+      "gold_label": "gyengeáramú villamosipari technikus / fluid power technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ265",
+      "text": "természetvédő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e3cc09ba-7ad5-4411-940c-20613000863a"
+      ],
+      "gold_label": "erdő- és természetvédelmi mérnök / conservation scientist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ266",
+      "text": "ipari szakácsnő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/11e6d39e-1295-40e7-8eea-3eb042bc7e34"
+      ],
+      "gold_label": "ipari szakács / industrial cook",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ267",
+      "text": "szövegszerkesztő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/54ffd31f-ed90-4af4-b877-cd246351ad39"
+      ],
+      "gold_label": "nyomdai előkészítő / prepress technician",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ268",
+      "text": "gépjárműkonstruktőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1d8f8111-79dd-41dc-aa2a-12f3192dde3c"
+      ],
+      "gold_label": "járműipari tervező / automotive designer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ269",
+      "text": "szállodai részleg irányítója",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/02e19186-458f-40eb-9e78-31c656d12ac7"
+      ],
+      "gold_label": "szállodai részleg vezetője / rooms division manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ270",
+      "text": "kokszolókamra-kezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8f71761e-6fa5-4237-a240-4d0c7feff026"
+      ],
+      "gold_label": "kokszolókemence-kezelő / coking furnace operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ271",
+      "text": "; tényfeltáró újságíró",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a47f82d3-4cf7-4abf-bb36-2c8cbad28234"
+      ],
+      "gold_label": "újságíró / journalist",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ272",
+      "text": "helikopterkapitány",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/476420bb-2577-4f79-ad32-186f19c4fd02"
+      ],
+      "gold_label": "helikopterpilóta / helicopter pilot",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ273",
+      "text": "fémtermék-ellenőr",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c0a35355-be44-44c0-82d2-acf8363ed45e"
+      ],
+      "gold_label": "fémipari minőségellenőr / metal product quality control inspector",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ274",
+      "text": "rádióigazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/13d8b1be-d711-4bbc-a45e-cad605162f41"
+      ],
+      "gold_label": "zenei igazgató / music director",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ275",
+      "text": "additív gyártástechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/418f3a43-a6b2-4101-aaa0-832fe7d82885"
+      ],
+      "gold_label": "fémipari additív gyártással foglalkozó munkatárs / metal additive manufacturing operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ276",
+      "text": "mosodai dolgozók",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/15ab8475-549d-48a7-9d4a-5bb310015312"
+      ],
+      "gold_label": "mosodai dolgozó / linen room attendant",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ277",
+      "text": "nehézgépkezelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/425f4904-3a7a-4ad0-ac5b-42b38392f768"
+      ],
+      "gold_label": "földalatti bányászati nehézgépkezelő / underground heavy equipment operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ278",
+      "text": "termelési vezető, fémipar",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0368c4d4-94cf-4168-a84d-283a25880e0d"
+      ],
+      "gold_label": "fémipari termelési vezető / metal production manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ279",
+      "text": "egyetemi kémiaoktató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e74513c3-8ba8-462f-978c-0450522f4427"
+      ],
+      "gold_label": "kémiaoktató felsőoktatási intézményben / chemistry lecturer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ280",
+      "text": "tégla- és cserépgyártó gép kezelője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b6a62e85-5ffe-41aa-8f2a-9959365dfe85"
+      ],
+      "gold_label": "tégla- és cserépgyártó gépkezelő / brick and tile caster",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ281",
+      "text": "lépcsőszerkezet-elhelyező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/246e7d87-756e-4db2-97e8-11ef63b864f0"
+      ],
+      "gold_label": "lépcsőszerelő / staircase installer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ282",
+      "text": "állateledel-gyártás ellenőrei",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c7ee21d5-9a13-4cf8-a3b9-292eefd37f7a"
+      ],
+      "gold_label": "állateledel ellenőr / animal feed supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ283",
+      "text": "édesiparitermék-gyártók",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ff42d44c-34f8-46be-ad3a-2aad9a5e43f0"
+      ],
+      "gold_label": "édesiparitermék-gyártó / pastry maker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ284",
+      "text": "szinkronrendező",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/36095ccd-c62d-4f1f-8af7-1fd10618b044"
+      ],
+      "gold_label": "hangsávszerkesztő / sound editor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ285",
+      "text": "IKT rendszerfejlesztők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a7c1d23d-aeca-4bee-9a08-5993ed98b135"
+      ],
+      "gold_label": "IKT rendszerfejlesztő / ICT system developer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ286",
+      "text": "ajtónálló",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/7e17f4ea-9565-41e0-b408-b52b5c9492a3"
+      ],
+      "gold_label": "kidobóember / door supervisor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ287",
+      "text": "katonasági szociális munkás",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/98b261ec-def2-4871-b062-56cdd290c844"
+      ],
+      "gold_label": "katonai szociális munkás / military welfare worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ288",
+      "text": "elektronikai és távközlési berendezés és alkatrész logisztikai igazgató",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/032d4115-03ec-49c9-853d-678f8a41969b"
+      ],
+      "gold_label": "elektronikai és híradástechnikai berendezések és alkatrészek disztribúciójával foglalkozó vezető / electronic and telecommunications equipment and parts distribution manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ289",
+      "text": "költöztetés-koordinátor",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/8f928d49-da89-4d07-9123-2151a4d276d4"
+      ],
+      "gold_label": "költöztetésvezető / move manager",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ290",
+      "text": "csomagológép és töltőgép kezelője",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/b0fa69b4-998c-4e66-acd3-5f5d73cadb5c"
+      ],
+      "gold_label": "csomagoló- és töltőgép kezelője / packaging and filling machine operator",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ291",
+      "text": "színészképző iskola tanára",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/00747307-6341-4266-a061-25416f7c6a96"
+      ],
+      "gold_label": "előadó-művészeti iskola tanára / performing arts theatre instructor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ292",
+      "text": "kerttervezők",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a424aa0f-b3f1-41fb-901f-85e05fed83ed"
+      ],
+      "gold_label": "kerttervező / landscape designer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ293",
+      "text": "lótenyésztő szaktechnikus",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/15151ba4-fbf2-4fd9-8dde-2abbc6ec362c"
+      ],
+      "gold_label": "lótenyésztő / horse breeder",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ294",
+      "text": "víztelenítő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/fb18dfef-2b90-4219-8b39-a5fcddb8f238"
+      ],
+      "gold_label": "vízelvezetési munkás / drainage worker",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ295",
+      "text": "konszekutív tolmács",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/23e692a9-a242-4d4f-988f-ed562f757864"
+      ],
+      "gold_label": "tolmács / interpreter",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ296",
+      "text": "manöken",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9af5fd79-d76e-4343-bc13-ff2d172aec62"
+      ],
+      "gold_label": "divatmodell / fashion model",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ297",
+      "text": "hódeszkatanár",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/776837b1-6f6b-4014-8330-d56918303e93"
+      ],
+      "gold_label": "snowboard-oktató / snowboard instructor",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ298",
+      "text": "elektronikaiberendezés-összeszerelő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3e524c3e-3ee8-47dd-8463-2c2a41b548bf"
+      ],
+      "gold_label": "villamosberendezés-összeszerelő / electrical equipment assembler",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ299",
+      "text": "hastáncos",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/07b91f36-8272-493a-8e1c-5625e77efe68"
+      ],
+      "gold_label": "táncos / dancer",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "occ300",
+      "text": "kézi kötő",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/3562e70c-016c-455c-b949-521a367418a5"
+      ],
+      "gold_label": "kötő / knitter",
+      "query_equals_en_label": false
+    }
+  ]
+}

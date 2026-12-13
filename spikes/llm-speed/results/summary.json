@@ -1,0 +1,125 @@
+[
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "prefill_tps_p256": 36.68,
+    "prompt_tokens_p256": 296,
+    "prefill_tps_p1k": 35.98,
+    "prompt_tokens_p1k": 1097,
+    "prefill_tps_p2k": 35.64,
+    "prompt_tokens_p2k": 2129,
+    "prefix_first_s": 29.91,
+    "prefix_second_s": 15.87,
+    "prefix_second_evaluated_tokens": 1078,
+    "prefix_first_tokens": 1071,
+    "decode_tps": 8.81,
+    "decode_tokens": [
+      256,
+      256,
+      256
+    ],
+    "t8_prefill_tps_p2k": 36.95,
+    "t8_decode_tps": 7.94,
+    "load_s_warm": 8.816,
+    "mem_after_load": "3.519GiB / 9.717GiB",
+    "load_s_cold": 13.828,
+    "mem_after_load_par2": "4.056GiB / 9.717GiB",
+    "ollama_ps_size_gb": 3.29,
+    "par2_single_decode_tps": 8.63,
+    "par2_per_stream_tps": [
+      [
+        5.0,
+        5.0
+      ],
+      [
+        5.19,
+        5.19
+      ]
+    ],
+    "par2_aggregate_tps": 10.19,
+    "par2_decode_tps_during_prefill": 3.95,
+    "par2_prefill_tps_during_decode": 33.6
+  },
+  {
+    "model": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "prefill_tps_p256": 29.53,
+    "prompt_tokens_p256": 308,
+    "prefill_tps_p1k": 29.6,
+    "prompt_tokens_p1k": 1113,
+    "prefill_tps_p2k": 29.98,
+    "prompt_tokens_p2k": 2138,
+    "prefix_first_s": 35.81,
+    "prefix_second_s": 17.41,
+    "prefix_second_evaluated_tokens": 1100,
+    "prefix_first_tokens": 1084,
+    "decode_tps": 7.74,
+    "decode_tokens": [
+      256,
+      256,
+      256
+    ],
+    "t8_prefill_tps_p2k": 31.28,
+    "t8_decode_tps": 6.81,
+    "load_s_warm": 37.042,
+    "mem_after_load": "6.748GiB / 9.717GiB",
+    "load_s_cold": 15.246,
+    "mem_after_load_par2": "3.914GiB / 9.717GiB",
+    "ollama_ps_size_gb": 3.42,
+    "par2_single_decode_tps": 6.81,
+    "par2_per_stream_tps": [
+      [
+        4.4,
+        4.4
+      ],
+      [
+        4.48,
+        4.48
+      ]
+    ],
+    "par2_aggregate_tps": 8.88,
+    "par2_decode_tps_during_prefill": 3.78,
+    "par2_prefill_tps_during_decode": 28.47
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "prefill_tps_p256": 39.02,
+    "prompt_tokens_p256": 410,
+    "prefill_tps_p1k": 43.8,
+    "prompt_tokens_p1k": 1486,
+    "prefill_tps_p2k": 39.49,
+    "prompt_tokens_p2k": 2908,
+    "prefix_first_s": 31.26,
+    "prefix_second_s": 7.61,
+    "prefix_second_evaluated_tokens": 1464,
+    "prefix_first_tokens": 1455,
+    "decode_tps": 11.03,
+    "decode_tokens": [
+      256,
+      256,
+      256
+    ],
+    "t8_prefill_tps_p2k": 46.05,
+    "t8_decode_tps": 10.86,
+    "load_s_warm": 0.008,
+    "mem_after_load": "3.993GiB / 9.717GiB",
+    "load_s_cold": 19.519,
+    "mem_after_load_par2": "3.767GiB / 9.717GiB",
+    "ollama_ps_size_gb": 3.88,
+    "par2_single_decode_tps": 6.64,
+    "par2_per_stream_tps": [
+      [
+        6.41,
+        6.41
+      ],
+      [
+        5.96,
+        5.96
+      ]
+    ],
+    "par2_aggregate_tps": 12.37,
+    "par2_decode_tps_during_prefill": 2.52,
+    "par2_prefill_tps_during_decode": 37.9
+  }
+]

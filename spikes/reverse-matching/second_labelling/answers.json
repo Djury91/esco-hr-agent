@@ -1,0 +1,711 @@
+{
+  "about": "Blind second labelling (STATUS Q18), done by the user on the Google Docs sheet built from items.json; parsed verbatim. answer true = 'I' (covered), false = 'N'; unsure = the labeller added '?'; comment = text the labeller wrote after the answer.",
+  "read_on": "2026-12-13",
+  "answers": {
+    "R001": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R002": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R003": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R004": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R005": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R006": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R007": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R008": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R009": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R010": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R011": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R012": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R013": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R014": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R015": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R016": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R017": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R018": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R019": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R020": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R021": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R022": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R023": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R024": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R025": {
+      "answer": true,
+      "unsure": true,
+      "comment": "Zárás után leszámolom a kasszát, és elkészítem a napi zárást."
+    },
+    "R026": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R027": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R028": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R029": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R030": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R031": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R032": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R033": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R034": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R035": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R036": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R037": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R038": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R039": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R040": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R041": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R042": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R043": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R044": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R045": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R046": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R047": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R048": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R049": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R050": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R051": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R052": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R053": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R054": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R055": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R056": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R057": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R058": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R059": {
+      "answer": false,
+      "unsure": true,
+      "comment": null
+    },
+    "R060": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R061": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R062": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R063": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R064": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R065": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R066": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R067": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R068": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R069": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R070": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R071": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R072": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R073": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R074": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R075": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R076": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R077": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R078": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R079": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R080": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R081": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R082": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R083": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R084": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R085": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R086": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R087": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R088": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R089": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R090": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R091": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R092": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R093": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R094": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R095": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R096": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R097": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R098": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R099": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R100": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R101": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R102": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R103": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R104": {
+      "answer": true,
+      "unsure": true,
+      "comment": null
+    },
+    "R105": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R106": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R107": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R108": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R109": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R110": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R111": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R112": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R113": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R114": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R115": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R116": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R117": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R118": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R119": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R120": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R121": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R122": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R123": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R124": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R125": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R126": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R127": {
+      "answer": false,
+      "unsure": true,
+      "comment": null
+    },
+    "R128": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R129": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R130": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R131": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R132": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R133": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R134": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R135": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R136": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R137": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R138": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R139": {
+      "answer": false,
+      "unsure": false,
+      "comment": null
+    },
+    "R140": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    },
+    "R141": {
+      "answer": true,
+      "unsure": false,
+      "comment": null
+    }
+  }
+}

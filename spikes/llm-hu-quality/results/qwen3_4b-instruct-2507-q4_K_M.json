@@ -1,0 +1,450 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "manifest_sha256": "c566df19a69ee775d994a209080af87a72ba445ab5227cab2a6e531d0eb45267",
+  "cases": {
+    "B1": {
+      "attempts": [
+        {
+          "total_duration": 30694555436,
+          "load_duration": 5229375,
+          "prompt_eval_count": 462,
+          "prompt_eval_duration": 17472209000,
+          "eval_count": 89,
+          "eval_duration": 13132788000,
+          "done_reason": "stop",
+          "prefill_tps": 26.44,
+          "decode_tps": 6.78,
+          "load_s": 0.005,
+          "wall_s": 31.063,
+          "content": "{\"constraints\": {\"part_of_day\": \"morning\", \"week\": \"this_week\", \"weekday\": \"monday\"}, \"intent\": \"job_profile\", \"job_text\": \"Szakácsot keresünk egy 40 fős étterembe, főzés, beszerzés, HACCP.\", \"job_title\": \"szakács\", \"target_candidate\": null}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "A1": {
+      "attempts": [
+        {
+          "total_duration": 246442132328,
+          "load_duration": 2055429,
+          "prompt_eval_count": 1130,
+          "prompt_eval_duration": 41909684000,
+          "eval_count": 1024,
+          "eval_duration": 204103240000,
+          "done_reason": "length",
+          "prefill_tps": 26.96,
+          "decode_tps": 5.02,
+          "load_s": 0.002,
+          "wall_s": 246.734,
+          "content": "{\"skills\": [{\"en_term\": \"Python programming\", \"evidence\": \"Öt éve dolgozom backend fejlesztőként, főleg Python nyelven.\", \"hu_term\": \"Python programozás\", \"mention\": \"Python nyelven\"}, {\"en_term\": \"REST API development\", \"evidence\": \"REST API-kat fejlesztek Python és FastAPI alapokon egy fuvarszervező ügyfélportálhoz.\", \"hu_term\": \"REST API készítés\", \"mention\": \"REST API-kat fejlesztek\"}, {\"en_term\": \"PostgreSQL database\", \"evidence\": \"Az adatokat PostgreSQL adatbázisban tárolom\", \"hu_term\": \"PostgreSQL adatbázis\", \"mention\": \"PostgreSQL adatbázisban tárolom\"}, {\"en_term\": \"Database indexing\", \"evidence\": \"a lassú lekérdezéseket indexekkel gyorsítom\", \"hu_term\": \"adatbázis indexelés\", \"mention\": \"lassú lekérdezéseket indexekkel gyorsítom\"}, {\"en_term\": \"Query plan analysis\", \"evidence\": \"a lekérdezési terv elemzésével gyorsítom\", \"hu_term\": \"lekérdezési terv elemzés\", \"mention\": \"lekérdezési terv elemzésével gyorsítom\"}, {\"en_term\": \"Docker containerization\", \"evidence\": \"A szolgáltatásokat Docker konténerekbe csomagolom\", \"hu_term\": \"Docker csomagolás\", \"mention\": \"Docker konténerekbe csomagolom\"}, {\"en_term\": \"Linux server deployment\", \"evidence\": \"és Linux szervereken üzemeltetem\", \"hu_term\": \"Linux szerveren üzemeltetés\", \"mention\": \"Linux szervereken üzemeltetem\"}, {\"en_term\": \"Unit testing\", \"evidence\": \"A kódhoz unit teszteket írok pytesttel\", \"hu_term\": \"unit tesztelés\", \"mention\": \"unit teszteket írok\"}, {\"en_term\": \"Pytest\", \"evidence\": \"unit teszteket írok pytesttel\", \"hu_term\": \"pytest használata\", \"mention\": \"pytesttel\"}, {\"en_term\": \"CI/CD pipeline\", \"evidence\": \"a GitLab CI folyamatban minden módosításnál lefutnak\", \"hu_term\": \"GitLab CI folyamat\", \"mention\": \"GitLab CI folyamatban\"}, {\"en_term\": \"Agile methodology\", \"evidence\": \"Kéthetes sprintekben, agilis módszertan (Scrum) szerint dolgozunk\", \"hu_term\": \"agilis módszertan\", \"mention\": \"agilis módszertan (Scrum) szerint dolgozunk\"}, {\"en_term\": \"Sprint planning\", \"evidence\": \"a sprinttervezésen a feladatokat én becsülöm meg a backend oldalon\", \"hu_term\": \"sprint tervezés\", \"mention\": \"a sprinttervezésen a feladatokat én becsülöm meg\"}, {\"en_term\": \"Django framework\", \"evidence\": \"Egy belső adminisztrációs alkalmazás karbantartása Django keretrendszerben\", \"hu_term\": \"Django keretrendszer\", \"mention\": \"Django keretrendszerben\"}, {\"en_term\": \"Version control\", \"evidence\": \"Verziókezelés Gittel\", \"hu_term\": \"verziókezelés\", \"mention\": \"Verziókezelés Gittel\"}, {\"en_term\": \"Code review\", \"evidence\": \"kódellenőrzés (code review) a csapat többi tagjával\", \"hu_term\": \"kódellenőrzés\", \"mention\": \"kódellenőrzés (code review) a csapat többi tagjával\"}, {\"en_term\": \"Jira\", \"evidence\": \"Hibajegyek kezelése Jirában\", \"hu_term\": \"Jirában\", \"mention\": \"Hibajegyek kezelése",
+          "thinking": "",
+          "valid": false,
+          "error": "the answer is not valid JSON (Unterminated string starting at at position 2754). The answer was cut off at the token limit; answer shorter."
+        },
+        {
+          "total_duration": 295479457255,
+          "load_duration": 1559672,
+          "prompt_eval_count": 2180,
+          "prompt_eval_duration": 45791658000,
+          "eval_count": 1024,
+          "eval_duration": 249645588000,
+          "done_reason": "length",
+          "prefill_tps": 47.61,
+          "decode_tps": 4.1,
+          "load_s": 0.002,
+          "wall_s": 295.766,
+          "content": "{\"skills\": [{\"en_term\": \"Python programming\", \"evidence\": \"Öt éve dolgozom backend fejlesztőként, főleg Python nyelven.\", \"hu_term\": \"Python programozás\", \"mention\": \"Python nyelven\"}, {\"en_term\": \"REST API development\", \"evidence\": \"REST API-kat fejlesztek Python és FastAPI alapokon egy fuvarszervező ügyfélportálhoz.\", \"hu_term\": \"REST API készítés\", \"mention\": \"REST API-kat fejlesztek\"}, {\"en_term\": \"PostgreSQL database\", \"evidence\": \"Az adatokat PostgreSQL adatbázisban tárolom\", \"hu_term\": \"PostgreSQL adatbázis\", \"mention\": \"PostgreSQL adatbázisban tárolom\"}, {\"en_term\": \"Database indexing\", \"evidence\": \"a lassú lekérdezéseket indexekkel gyorsítom\", \"hu_term\": \"adatbázis indexelés\", \"mention\": \"lassú lekérdezéseket indexekkel gyorsítom\"}, {\"en_term\": \"Query plan analysis\", \"evidence\": \"a lekérdezési terv elemzésével gyorsítom\", \"hu_term\": \"lekérdezési terv elemzés\", \"mention\": \"lekérdezési terv elemzésével gyorsítom\"}, {\"en_term\": \"Docker containerization\", \"evidence\": \"A szolgáltatásokat Docker konténerekbe csomagolom\", \"hu_term\": \"Docker csomagolás\", \"mention\": \"Docker konténerekbe csomagolom\"}, {\"en_term\": \"Linux server deployment\", \"evidence\": \"és Linux szervereken üzemeltetem\", \"hu_term\": \"Linux szerveren üzemeltetés\", \"mention\": \"Linux szervereken üzemeltetem\"}, {\"en_term\": \"Unit testing\", \"evidence\": \"A kódhoz unit teszteket írok pytesttel\", \"hu_term\": \"unit tesztelés\", \"mention\": \"unit teszteket írok\"}, {\"en_term\": \"Pytest\", \"evidence\": \"unit teszteket írok pytesttel\", \"hu_term\": \"pytest használata\", \"mention\": \"pytesttel\"}, {\"en_term\": \"CI/CD pipeline\", \"evidence\": \"a GitLab CI folyamatban minden módosításnál lefutnak\", \"hu_term\": \"GitLab CI folyamat\", \"mention\": \"GitLab CI folyamatban\"}, {\"en_term\": \"Agile methodology\", \"evidence\": \"Kéthetes sprintekben, agilis módszertan (Scrum) szerint dolgozunk\", \"hu_term\": \"agilis módszertan\", \"mention\": \"agilis módszertan (Scrum) szerint dolgozunk\"}, {\"en_term\": \"Sprint planning\", \"evidence\": \"a sprinttervezésen a feladatokat én becsülöm meg a backend oldalon\", \"hu_term\": \"sprint tervezés\", \"mention\": \"a sprinttervezésen a feladatokat én becsülöm meg\"}, {\"en_term\": \"Django framework\", \"evidence\": \"Egy belső adminisztrációs alkalmazás karbantartása Django keretrendszerben\", \"hu_term\": \"Django keretrendszer\", \"mention\": \"Django keretrendszerben\"}, {\"en_term\": \"Version control\", \"evidence\": \"Verziókezelés Gittel\", \"hu_term\": \"verziókezelés\", \"mention\": \"Verziókezelés Gittel\"}, {\"en_term\": \"Code review\", \"evidence\": \"kódellenőrzés (code review) a csapat többi tagjával\", \"hu_term\": \"kódellenőrzés\", \"mention\": \"kódellenőrzés (code review) a csapat többi tagjával\"}, {\"en_term\": \"Jira\", \"evidence\": \"Hibajegyek kezelése Jirában\", \"hu_term\": \"Jirában\", \"mention\": \"Hibajegyek kezelése Jirában\"}, {\"en_term\": \"Technical documentation\", \"evidence\": \"A változásokról rövid műszaki leírást készítettem a csapatnak és az ügy",
+          "thinking": "",
+          "valid": false,
+          "error": "the answer is not valid JSON (Unterminated string starting at at position 2837). The answer was cut off at the token limit; answer shorter."
+        }
+      ],
+      "structured": true
+    },
+    "B2": {
+      "attempts": [
+        {
+          "total_duration": 15817875070,
+          "load_duration": 1173832,
+          "prompt_eval_count": 469,
+          "prompt_eval_duration": 2714614000,
+          "eval_count": 69,
+          "eval_duration": 10912684000,
+          "done_reason": "stop",
+          "prefill_tps": 172.77,
+          "decode_tps": 6.32,
+          "load_s": 0.001,
+          "wall_s": 16.157,
+          "content": "{\"constraints\": {\"part_of_day\": \"afternoon\", \"week\": \"this_week\", \"weekday\": \"monday\"}, \"intent\": \"cv_match\", \"job_text\": \"raktárvezetői pozíció\", \"job_title\": \"raktárvezető\", \"target_candidate\": null}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "C1": {
+      "attempts": [
+        {
+          "total_duration": 18974427022,
+          "load_duration": 918182,
+          "prompt_eval_count": 266,
+          "prompt_eval_duration": 10085375000,
+          "eval_count": 66,
+          "eval_duration": 8758619000,
+          "done_reason": "stop",
+          "prefill_tps": 26.37,
+          "decode_tps": 7.54,
+          "load_s": 0.001,
+          "wall_s": 19.297,
+          "content": "{\"terms_en\": [\"warehouse supervisor\", \"inventory control\", \"receiving\", \"stock taking\", \"material handling\"], \"terms_hu\": [\"raktáros\", \"áruátvétel\", \"komissiózás\", \"anyagkezelés\", \"targoncavezető\"]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "B3": {
+      "attempts": [
+        {
+          "total_duration": 11922033705,
+          "load_duration": 1572473,
+          "prompt_eval_count": 491,
+          "prompt_eval_duration": 3412808000,
+          "eval_count": 57,
+          "eval_duration": 8277495000,
+          "done_reason": "stop",
+          "prefill_tps": 143.87,
+          "decode_tps": 6.89,
+          "load_s": 0.002,
+          "wall_s": 12.266,
+          "content": "{\"constraints\": {\"part_of_day\": \"afternoon\", \"week\": \"next_week\", \"weekday\": \"tuesday\"}, \"intent\": \"interview_prep\", \"job_text\": null, \"job_title\": null, \"target_candidate\": \"cv-2\"}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "D1": {
+      "attempts": [
+        {
+          "total_duration": 38908643562,
+          "load_duration": 1363558,
+          "prompt_eval_count": 578,
+          "prompt_eval_duration": 22237029000,
+          "eval_count": 109,
+          "eval_duration": 16478443000,
+          "done_reason": "stop",
+          "prefill_tps": 25.99,
+          "decode_tps": 6.61,
+          "load_s": 0.001,
+          "wall_s": 39.313,
+          "content": "A raktárvezető munkakörben a raktárlétesítmények és műveletek irányítása felelősségét vállalja [1]. A kötelező készségek között szerepel a készletkezelés, a raktárkezelő rendszereket való használat, valamint a személyzet irányítása [2][3][4].",
+          "thinking": "",
+          "valid": null
+        }
+      ],
+      "structured": false
+    },
+    "B4": {
+      "attempts": [
+        {
+          "total_duration": 11402576393,
+          "load_duration": 1693008,
+          "prompt_eval_count": 457,
+          "prompt_eval_duration": 2641952000,
+          "eval_count": 50,
+          "eval_duration": 8222928000,
+          "done_reason": "stop",
+          "prefill_tps": 172.98,
+          "decode_tps": 6.08,
+          "load_s": 0.002,
+          "wall_s": 11.734,
+          "content": "{\"constraints\": {\"part_of_day\": null, \"week\": null, \"weekday\": null}, \"intent\": \"cv_skills\", \"job_text\": null, \"job_title\": null, \"target_candidate\": \"cv-1\"}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "A2": {
+      "attempts": [
+        {
+          "total_duration": 328563344286,
+          "load_duration": 3736229,
+          "prompt_eval_count": 1139,
+          "prompt_eval_duration": 44052448000,
+          "eval_count": 1024,
+          "eval_duration": 284429425000,
+          "done_reason": "length",
+          "prefill_tps": 25.86,
+          "decode_tps": 3.6,
+          "load_s": 0.004,
+          "wall_s": 328.906,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"evidence\": \"Részt veszek a heti menütervezésben: az étlapot az élelmezésvezetővel együtt állítjuk össze, a szezonális alapanyagokhoz igazítva.\", \"hu_term\": \"menütervezés\", \"mention\": \"Részt veszek a heti menütervezésben\"}, {\"en_term\": \"gluten-free cooking\", \"evidence\": \"Diétás és allergénmentes ételeket (gluténmentes, laktózmentes) külön előkészítéssel főzök.\", \"hu_term\": \"gluténmentes főzés\", \"mention\": \"Diétás és allergénmentes ételeket (gluténmentes, laktózmentes) külön előkészítéssel főzök\"}, {\"en_term\": \"HACCP compliance\", \"evidence\": \"A HACCP előírásai szerint vezetem a hőmérsékleti és a tisztítási naplót.\", \"hu_term\": \"HACCP megfelelés\", \"mention\": \"A HACCP előírásai szerint vezetem a hőmérsékleti és a tisztítási naplót\"}, {\"en_term\": \"inventory management\", \"evidence\": \"Készletgazdálkodás: hetente leltározom a szárazárut és a hűtött alapanyagokat, és figyelem a lejárati időket.\", \"hu_term\": \"készletgazdálkodás\", \"mention\": \"Készletgazdálkodás: hetente leltározom a szárazárut és a hűtött alapanyagokat, és figyelem a lejárati időket\"}, {\"en_term\": \"order preparation\", \"evidence\": \"Az alapanyagok beszerzéséhez én állítom össze a heti rendelési listát a beszállítók felé.\", \"hu_term\": \"rendelési lista készítése\", \"mention\": \"Az alapanyagok beszerzéséhez én állítom össze a heti rendelési listát a beszállítók felé\"}, {\"en_term\": \"ingredient calculation\", \"evidence\": \"A rendezvényi menükhöz kiszámolom az adagonkénti alapanyag-szükségletet, hogy ne maradjon felesleg.\", \"hu_term\": \"alapanyag-szükséglet kiszámolása\", \"mention\": \"A rendezvényi menükhöz kiszámolom az adagonkénti alapanyag-szükségletet, hogy ne maradjon felesleg\"}, {\"en_term\": \"food safety\", \"evidence\": \"A konyha napi takarítása és fertőtlenítése a higiéniai szabályok szerint.\", \"hu_term\": \"higiénia\", \"mention\": \"A konyha napi takarítása és fertőtlenítése a higiéniai szabályok szerint\"}, {\"en_term\": \"equipment operation\", \"evidence\": \"A nagykonyhai gépeket (kombi párolót, billenőüstöt, szeletelőgépet) biztonságosan kezelem.\", \"hu_term\": \"gépek kezelése\", \"mention\": \"A nagykonyhai gépeket (kombi párolót, billenőüstöt, szeletelőgépet) biztonságosan kezelem\"}, {\"en_term\": \"staff training\", \"evidence\": \"Az új konyhai kisegítők betanítása az alapvető előkészítési feladatokra.\", \"hu_term\": \"kisegítők betanítása\", \"mention\": \"Az új konyhai kisegítők betanítása az alapvető előkészítési feladatokra\"}, {\"en_term\": \"food preparation\", \"evidence\": \"A regg",
+          "thinking": "",
+          "valid": false,
+          "error": "the answer is not valid JSON (Unterminated string starting at at position 2482). The answer was cut off at the token limit; answer shorter."
+        },
+        {
+          "total_duration": 293182587966,
+          "load_duration": 16942953,
+          "prompt_eval_count": 2208,
+          "prompt_eval_duration": 52876834000,
+          "eval_count": 980,
+          "eval_duration": 240162101000,
+          "done_reason": "stop",
+          "prefill_tps": 41.76,
+          "decode_tps": 4.08,
+          "load_s": 0.017,
+          "wall_s": 293.578,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"evidence\": \"Részt veszek a heti menütervezésben: az étlapot az élelmezésvezetővel együtt állítjuk össze, a szezonális alapanyagokhoz igazítva.\", \"hu_term\": \"menütervezés\", \"mention\": \"Részt veszek a heti menütervezésben\"}, {\"en_term\": \"gluten-free cooking\", \"evidence\": \"Diétás és allergénmentes ételeket (gluténmentes, laktózmentes) külön előkészítéssel főzök.\", \"hu_term\": \"gluténmentes főzés\", \"mention\": \"Diétás és allergénmentes ételeket (gluténmentes, laktózmentes) külön előkészítéssel főzök\"}, {\"en_term\": \"HACCP compliance\", \"evidence\": \"A HACCP előírásai szerint vezetem a hőmérsékleti és a tisztítási naplót.\", \"hu_term\": \"HACCP megfelelés\", \"mention\": \"A HACCP előírásai szerint vezetem a hőmérsékleti és a tisztítási naplót\"}, {\"en_term\": \"inventory management\", \"evidence\": \"Készletgazdálkodás: hetente leltározom a szárazárut és a hűtött alapanyagokat, és figyelem a lejárati időket.\", \"hu_term\": \"készletgazdálkodás\", \"mention\": \"Készletgazdálkodás: hetente leltározom a szárazárut és a hűtött alapanyagokat, és figyelem a lejárati időket\"}, {\"en_term\": \"order preparation\", \"evidence\": \"Az alapanyagok beszerzéséhez én állítom össze a heti rendelési listát a beszállítók felé.\", \"hu_term\": \"rendelési lista készítése\", \"mention\": \"Az alapanyagok beszerzéséhez én állítom össze a heti rendelési listát a beszállítók felé\"}, {\"en_term\": \"ingredient calculation\", \"evidence\": \"A rendezvényi menükhöz kiszámolom az adagonkénti alapanyag-szükségletet, hogy ne maradjon felesleg.\", \"hu_term\": \"alapanyag-szükséglet kiszámolása\", \"mention\": \"A rendezvényi menükhöz kiszámolom az adagonkénti alapanyag-szükségletet, hogy ne maradjon felesleg\"}, {\"en_term\": \"food safety\", \"evidence\": \"A konyha napi takarítása és fertőtlenítése a higiéniai szabályok szerint.\", \"hu_term\": \"higiénia\", \"mention\": \"A konyha napi takarítása és fertőtlenítése a higiéniai szabályok szerint\"}, {\"en_term\": \"equipment operation\", \"evidence\": \"A nagykonyhai gépeket (kombi párolót, billenőüstöt, szeletelőgépet) biztonságosan kezelem.\", \"hu_term\": \"gépek kezelése\", \"mention\": \"A nagykonyhai gépeket (kombi párolót, billenőüstöt, szeletelőgépet) biztonságosan kezelem\"}, {\"en_term\": \"staff training\", \"evidence\": \"Az új konyhai kisegítők betanítása az alapvető előkészítési feladatokra.\", \"hu_term\": \"kisegítők betanítása\", \"mention\": \"Az új konyhai kisegítők betanítása az alapvető előkészítési feladatokra\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "B5": {
+      "attempts": [
+        {
+          "total_duration": 10247549066,
+          "load_duration": 6655982,
+          "prompt_eval_count": 445,
+          "prompt_eval_duration": 1697810000,
+          "eval_count": 48,
+          "eval_duration": 6326733000,
+          "done_reason": "stop",
+          "prefill_tps": 262.1,
+          "decode_tps": 7.59,
+          "load_s": 0.007,
+          "wall_s": 10.64,
+          "content": "{\"constraints\": {\"part_of_day\": null, \"week\": null, \"weekday\": null}, \"intent\": \"out_of_scope\", \"job_text\": null, \"job_title\": null, \"target_candidate\": null}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "D3": {
+      "attempts": [
+        {
+          "total_duration": 55369366368,
+          "load_duration": 2853667,
+          "prompt_eval_count": 337,
+          "prompt_eval_duration": 10526802000,
+          "eval_count": 342,
+          "eval_duration": 44634157000,
+          "done_reason": "stop",
+          "prefill_tps": 32.01,
+          "decode_tps": 7.66,
+          "load_s": 0.003,
+          "wall_s": 55.625,
+          "content": "{\"questions\": [{\"question\": \"Kérem, mondjon egy konkrét példát arra, hogyan irányított személyzetet egy raktárban, és hogyan biztosította, hogy a munkavégzés hatékony és szabályos legyen?\", \"skill_uri\": \"http://data.europa.eu/esco/skill/339ac029-066a-4985-9f9d-b3d7c8fea0bb\"}, {\"question\": \"Milyen módon ellenőrizte vagy biztosította, hogy a raktárakban a biztonságra vonatkozó előírások jól működjenek, és milyen konkrét esetben tapasztalta ezt?\", \"skill_uri\": \"http://data.europa.eu/esco/skill/519b3949-b711-4a08-a395-a4bd068f9fa2\"}, {\"question\": \"Kérem, írjon egy konkrét példát arra, hogyan tervezte meg a termékek kiszállítását egy raktárban, és milyen szempontokat figyelembe vett?\", \"skill_uri\": \"http://data.europa.eu/esco/skill/a42cb3ed-f7d3-4c9c-af2e-ff4d9c9f4d48\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "A3": {
+      "attempts": [
+        {
+          "total_duration": 195039745738,
+          "load_duration": 1500212,
+          "prompt_eval_count": 1207,
+          "prompt_eval_duration": 5851253000,
+          "eval_count": 1024,
+          "eval_duration": 188379910000,
+          "done_reason": "length",
+          "prefill_tps": 206.28,
+          "decode_tps": 5.44,
+          "load_s": 0.002,
+          "wall_s": 195.297,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"evidence\": \"Részt veszek a heti menütervezésben: az étlapot az élelmezésvezetővel együtt állítjuk össze, a szezonális alapanyagokhoz igazítva.\", \"hu_term\": \"menütervezés\", \"mention\": \"heti menütervezés\"}, {\"en_term\": \"allergen-free cooking\", \"evidence\": \"Diétás és allergénmentes ételeket (gluténmentes, laktózmentes) külön előkészítéssel főzök.\", \"hu_term\": \"allergénmentes ételek főzése\", \"mention\": \"allergénmentes ételeket\"}, {\"en_term\": \"HACCP compliance\", \"evidence\": \"A HACCP előírásai szerint vezetem a hőmérsékleti és a tisztítási naplót.\", \"hu_term\": \"HACCP megfelelés\", \"mention\": \"HACCP előírásai\"}, {\"en_term\": \"inventory management\", \"evidence\": \"Készletgazdálkodás: hetente leltározom a szárazárut és a hűtött alapanyagokat, és figyelem a lejárati időket.\", \"hu_term\": \"készletgazdálkodás\", \"mention\": \"készletgazdálkodás\"}, {\"en_term\": \"order preparation\", \"evidence\": \"Az alapanyagok beszerzéséhez én állítom össze a heti rendelési listát a beszállítók felé.\", \"hu_term\": \"rendelési lista készítése\", \"mention\": \"heti rendelési lista\"}, {\"en_term\": \"cost calculation\", \"evidence\": \"A rendezvényi menükhöz kiszámolom az adagonkénti alapanyag-szükségletet, hogy ne maradjon felesleg.\", \"hu_term\": \"alapanyag-szükséglet kiszámolása\", \"mention\": \"adagonkénti alapanyag-szükséglet\"}, {\"en_term\": \"food safety\", \"evidence\": \"A konyha napi takarítása és fertőtlenítése a higiéniai szabályok szerint.\", \"hu_term\": \"higiéniai szabályok\", \"mention\": \"higiéniai szabályok\"}, {\"en_term\": \"equipment operation\", \"evidence\": \"A nagykonyhai gépeket (kombi párolót, billenőüstöt, szeletelőgépet) biztonságosan kezelem.\", \"hu_term\": \"nagykonyhai gépek kezelése\", \"mention\": \"nagykonyhai gépek kezelése\"}, {\"en_term\": \"staff training\", \"evidence\": \"Az új konyhai kisegítők betanítása az alapvető előkészítési feladatokra.\", \"hu_term\": \"kisegítők betanítása\", \"mention\": \"új kisegítők betanítása\"}, {\"en_term\": \"daily operations\", \"evidence\": \"A reggeli és a vacsora büféasztalának előkészítése és folyamatos feltöltése.\", \"hu_term\": \"büféasztal előkészítése\", \"mention\": \"büféasztal előkészítése\"}, {\"en_term\": \"event catering\", \"evidence\": \"Hidegtálak, saláták és desszertek készítése céges rendezvényekre és esküvőkre.\", \"hu_term\": \"rendezvényi készítés\", \"mention\": \"céges rendezvényekre és esküvőkre\"}, {\"en_term\": \"safety procedures\", \"evidence\": \"Évente tűz- és munkavédelmi oktatás\", \"hu_term\": \"tűz- és munkavédelmi oktatás\", \"mention\": \"tűz- és munkavédelmi oktat",
+          "thinking": "",
+          "valid": false,
+          "error": "the answer is not valid JSON (Unterminated string starting at at position 2486). The answer was cut off at the token limit; answer shorter."
+        },
+        {
+          "total_duration": 273221966280,
+          "load_duration": 1620840,
+          "prompt_eval_count": 2270,
+          "prompt_eval_duration": 45187465000,
+          "eval_count": 992,
+          "eval_duration": 228009438000,
+          "done_reason": "stop",
+          "prefill_tps": 50.24,
+          "decode_tps": 4.35,
+          "load_s": 0.002,
+          "wall_s": 273.532,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"evidence\": \"Részt veszek a heti menütervezésben: az étlapot az élelmezésvezetővel együtt állítjuk össze, a szezonális alapanyagokhoz igazítva.\", \"hu_term\": \"menütervezés\", \"mention\": \"heti menütervezés\"}, {\"en_term\": \"allergen-free cooking\", \"evidence\": \"Diétás és allergénmentes ételeket (gluténmentes, laktózmentes) külön előkészítéssel főzök.\", \"hu_term\": \"allergénmentes ételek főzése\", \"mention\": \"allergénmentes ételeket\"}, {\"en_term\": \"HACCP compliance\", \"evidence\": \"A HACCP előírásai szerint vezetem a hőmérsékleti és a tisztítási naplót.\", \"hu_term\": \"HACCP megfelelés\", \"mention\": \"HACCP előírásai\"}, {\"en_term\": \"inventory management\", \"evidence\": \"Készletgazdálkodás: hetente leltározom a szárazárut és a hűtött alapanyagokat, és figyelem a lejárati időket.\", \"hu_term\": \"készletgazdálkodás\", \"mention\": \"készletgazdálkodás\"}, {\"en_term\": \"order preparation\", \"evidence\": \"Az alapanyagok beszerzéséhez én állítom össze a heti rendelési listát a beszállítók felé.\", \"hu_term\": \"rendelési lista készítése\", \"mention\": \"heti rendelési lista\"}, {\"en_term\": \"cost calculation\", \"evidence\": \"A rendezvényi menükhöz kiszámolom az adagonkénti alapanyag-szükségletet, hogy ne maradjon felesleg.\", \"hu_term\": \"alapanyag-szükséglet kiszámolása\", \"mention\": \"adagonkénti alapanyag-szükséglet\"}, {\"en_term\": \"food safety\", \"evidence\": \"A konyha napi takarítása és fertőtlenítése a higiéniai szabályok szerint.\", \"hu_term\": \"higiéniai szabályok\", \"mention\": \"higiéniai szabályok\"}, {\"en_term\": \"equipment operation\", \"evidence\": \"A nagykonyhai gépeket (kombi párolót, billenőüstöt, szeletelőgépet) biztonságosan kezelem.\", \"hu_term\": \"nagykonyhai gépek kezelése\", \"mention\": \"nagykonyhai gépek kezelése\"}, {\"en_term\": \"staff training\", \"evidence\": \"Az új konyhai kisegítők betanítása az alapvető előkészítési feladatokra.\", \"hu_term\": \"kisegítők betanítása\", \"mention\": \"új kisegítők betanítása\"}, {\"en_term\": \"daily operations\", \"evidence\": \"A reggeli és a vacsora büféasztalának előkészítése és folyamatos feltöltése.\", \"hu_term\": \"büféasztal előkészítése\", \"mention\": \"büféasztal előkészítése\"}, {\"en_term\": \"event catering\", \"evidence\": \"Hidegtálak, saláták és desszertek készítése céges rendezvényekre és esküvőkre.\", \"hu_term\": \"rendezvényi készítés\", \"mention\": \"céges rendezvényekre és esküvőkre\"}, {\"en_term\": \"safety procedures\", \"evidence\": \"Évente tűz- és munkavédelmi oktatás\", \"hu_term\": \"tűz- és munkavédelmi oktatás\", \"mention\": \"tűz- és munkavédelmi oktatás\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "C2": {
+      "attempts": [
+        {
+          "total_duration": 11459945257,
+          "load_duration": 1235043,
+          "prompt_eval_count": 255,
+          "prompt_eval_duration": 2542527000,
+          "eval_count": 67,
+          "eval_duration": 8175971000,
+          "done_reason": "stop",
+          "prefill_tps": 100.29,
+          "decode_tps": 8.19,
+          "load_s": 0.001,
+          "wall_s": 11.797,
+          "content": "{\"terms_en\": [\"maintenance\", \"repair\", \"technical support\", \"facility maintenance\", \"equipment repair\"], \"terms_hu\": [\"karbantartás\", \"javítás\", \"technikai támogatás\", \"berendezés javítás\", \"gépkarbantartás\"]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    },
+    "D2": {
+      "attempts": [
+        {
+          "total_duration": 40233736347,
+          "load_duration": 1240901,
+          "prompt_eval_count": 636,
+          "prompt_eval_duration": 20574026000,
+          "eval_count": 138,
+          "eval_duration": 19494362000,
+          "done_reason": "stop",
+          "prefill_tps": 30.91,
+          "decode_tps": 7.08,
+          "load_s": 0.001,
+          "wall_s": 40.578,
+          "content": "A B jelölt a raktárvezető munkakör kötelező készségeinek vizsgálatában két készséget mutat be: készletet kezel és raktárkezelő rendszereket használ [2][3]. Két készség hiányzik: személyzetet irányít és a raktárak biztonságára vonatkozó előírások [4][5]. Ezeket a hiányzó területeket az interjú során kell tisztázni.",
+          "thinking": "",
+          "valid": null
+        }
+      ],
+      "structured": false
+    },
+    "A4": {
+      "attempts": [
+        {
+          "total_duration": 227126672735,
+          "load_duration": 2911265,
+          "prompt_eval_count": 998,
+          "prompt_eval_duration": 34754335000,
+          "eval_count": 1024,
+          "eval_duration": 191891102000,
+          "done_reason": "length",
+          "prefill_tps": 28.72,
+          "decode_tps": 5.34,
+          "load_s": 0.003,
+          "wall_s": 227.406,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"evidence\": \"Hivatalos leveleket és e-maileket fogalmazok az ügyfeleknek és a hatóságoknak.\", \"hu_term\": \"menütervezés\", \"mention\": \"Hivatalos leveleket és e-maileket fogalmazok az ügyfeleknek és a hatóságoknak.\"}, {\"en_term\": \"email communication\", \"evidence\": \"a német nyelvű ügyfelekkel e-mailben is tartom a kapcsolatot.\", \"hu_term\": \"email kommunikáció\", \"mention\": \"a német nyelvű ügyfelekkel e-mailben is tartom a kapcsolatot.\"}, {\"en_term\": \"office administration\", \"evidence\": \"Iktatom a beérkező és a kimenő leveleket, számlákat és szerződéseket, papíron és elektronikusan is.\", \"hu_term\": \"irodai adminisztráció\", \"mention\": \"Iktatom a beérkező és a kimenő leveleket, számlákat és szerződéseket, papíron és elektronikusan is.\"}, {\"en_term\": \"appointment scheduling\", \"evidence\": \"Kezelem az irodavezető naptárát, és egyeztetem az ügyfelekkel a megbeszélések időpontját.\", \"hu_term\": \"megbeszélések időpontjának egyeztetése\", \"mention\": \"Kezelem az irodavezető naptárát, és egyeztetem az ügyfelekkel a megbeszélések időpontját.\"}, {\"en_term\": \"phone reception\", \"evidence\": \"Fogadom a telefonhívásokat és az irodába érkező ügyfeleket.\", \"hu_term\": \"telefon fogadás\", \"mention\": \"Fogadom a telefonhívásokat és az irodába érkező ügyfeleket.\"}, {\"en_term\": \"document management\", \"evidence\": \"A bejövő számlákat rögzítem a könyvelőprogramban, és előkészítem a bankszámlakivonatokat a könyvelőknek.\", \"hu_term\": \"iratkezelés\", \"mention\": \"A bejövő számlákat rögzítem a könyvelőprogramban, és előkészítem a bankszámlakivonatokat a könyvelőknek.\"}, {\"en_term\": \"record keeping\", \"evidence\": \"Excelben nyilvántartást vezetek a szerződések határidejéről;\", \"hu_term\": \"nyilvántartás\", \"mention\": \"Excelben nyilvántartást vezetek a szerződések határidejéről;\"}, {\"en_term\": \"software proficiency\", \"evidence\": \"a Wordöt és az Outlookot napi szinten használom.\", \"hu_term\": \"szoftverhasználat\", \"mention\": \"a Wordöt és az Outlookot napi szinten használom.\"}, {\"en_term\": \"inventory management\", \"evidence\": \"Havonta megrendelem az irodaszereket, és ellenőrzöm a szállítmányokat.\", \"hu_term\": \"tartalommeghatározás\", \"mention\": \"Havonta megrendelem az irodaszereket, és ellenőrzöm a szállítmányokat.\"}, {\"en_term\": \"customer service\", \"evidence\": \"Panaszok udvarias kezelése és továbbítása a tulajdonosnak.\", \"hu_term\": \"vendégképzés\", \"mention\": \"Panaszok udvarias kezelése és továbbítása a tulajdonosnak.\"}, {\"en_term\": \"booking management\", \"evidence\": \"Foglalások kezelése a panzió foglalási rendszerében.\", \"hu_term\": \"foglaláskezelés\", \"mention\": \"Foglalások kezelése a panzió foglalási rendszerében",
+          "thinking": "",
+          "valid": false,
+          "error": "the answer is not valid JSON (Unterminated string starting at at position 2593). The answer was cut off at the token limit; answer shorter."
+        },
+        {
+          "total_duration": 265145227897,
+          "load_duration": 1968245,
+          "prompt_eval_count": 2067,
+          "prompt_eval_duration": 44233561000,
+          "eval_count": 997,
+          "eval_duration": 219315748000,
+          "done_reason": "stop",
+          "prefill_tps": 46.73,
+          "decode_tps": 4.55,
+          "load_s": 0.002,
+          "wall_s": 265.469,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"evidence\": \"Hivatalos leveleket és e-maileket fogalmazok az ügyfeleknek és a hatóságoknak.\", \"hu_term\": \"menütervezés\", \"mention\": \"Hivatalos leveleket és e-maileket fogalmazok az ügyfeleknek és a hatóságoknak.\"}, {\"en_term\": \"email communication\", \"evidence\": \"a német nyelvű ügyfelekkel e-mailben is tartom a kapcsolatot.\", \"hu_term\": \"email kommunikáció\", \"mention\": \"a német nyelvű ügyfelekkel e-mailben is tartom a kapcsolatot.\"}, {\"en_term\": \"office administration\", \"evidence\": \"Iktatom a beérkező és a kimenő leveleket, számlákat és szerződéseket, papíron és elektronikusan is.\", \"hu_term\": \"irodai adminisztráció\", \"mention\": \"Iktatom a beérkező és a kimenő leveleket, számlákat és szerződéseket, papíron és elektronikusan is.\"}, {\"en_term\": \"appointment scheduling\", \"evidence\": \"Kezelem az irodavezető naptárát, és egyeztetem az ügyfelekkel a megbeszélések időpontját.\", \"hu_term\": \"megbeszélések időpontjának egyeztetése\", \"mention\": \"Kezelem az irodavezető naptárát, és egyeztetem az ügyfelekkel a megbeszélések időpontját.\"}, {\"en_term\": \"phone reception\", \"evidence\": \"Fogadom a telefonhívásokat és az irodába érkező ügyfeleket.\", \"hu_term\": \"telefon fogadás\", \"mention\": \"Fogadom a telefonhívásokat és az irodába érkező ügyfeleket.\"}, {\"en_term\": \"document management\", \"evidence\": \"A bejövő számlákat rögzítem a könyvelőprogramban, és előkészítem a bankszámlakivonatokat a könyvelőknek.\", \"hu_term\": \"iratkezelés\", \"mention\": \"A bejövő számlákat rögzítem a könyvelőprogramban, és előkészítem a bankszámlakivonatokat a könyvelőknek.\"}, {\"en_term\": \"record keeping\", \"evidence\": \"Excelben nyilvántartást vezetek a szerződések határidejéről;\", \"hu_term\": \"nyilvántartás\", \"mention\": \"Excelben nyilvántartást vezetek a szerződések határidejéről;\"}, {\"en_term\": \"software proficiency\", \"evidence\": \"a Wordöt és az Outlookot napi szinten használom.\", \"hu_term\": \"szoftverhasználat\", \"mention\": \"a Wordöt és az Outlookot napi szinten használom.\"}, {\"en_term\": \"inventory management\", \"evidence\": \"Havonta megrendelem az irodaszereket, és ellenőrzöm a szállítmányokat.\", \"hu_term\": \"tartalommeghatározás\", \"mention\": \"Havonta megrendelem az irodaszereket, és ellenőrzöm a szállítmányokat.\"}, {\"en_term\": \"customer service\", \"evidence\": \"Panaszok udvarias kezelése és továbbítása a tulajdonosnak.\", \"hu_term\": \"vendégképzés\", \"mention\": \"Panaszok udvarias kezelése és továbbítása a tulajdonosnak.\"}, {\"en_term\": \"booking management\", \"evidence\": \"Foglalások kezelése a panzió foglalási rendszerében.\", \"hu_term\": \"foglaláskezelés\", \"mention\": \"Foglalások kezelése a panzió foglalási rendszerében\"}]}",
+          "thinking": "",
+          "valid": true,
+          "error": null
+        }
+      ],
+      "structured": true
+    }
+  },
+  "order": [
+    "B1",
+    "A1",
+    "B2",
+    "C1",
+    "B3",
+    "D1",
+    "B4",
+    "A2",
+    "B5",
+    "D3",
+    "A3",
+    "C2",
+    "D2",
+    "A4"
+  ],
+  "record": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "size_bytes": 2497293803,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "architecture": "qwen3",
+    "parameter_count": 4022468096,
+    "context_length": 262144,
+    "block_count": 36
+  },
+  "started_at": "2026-12-12T14:48:04+00:00",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_thread": 4,
+    "num_predict": "per case",
+    "think": {
+      "think": false
+    }
+  },
+  "warmup": {
+    "total_duration": 29947226731,
+    "load_duration": 26305915211,
+    "prompt_eval_count": 19,
+    "prompt_eval_duration": 1353641000,
+    "eval_count": 16,
+    "eval_duration": 2247014000,
+    "done_reason": "length",
+    "prefill_tps": 14.04,
+    "decode_tps": 7.12,
+    "load_s": 26.306,
+    "wall_s": 30.282,
+    "content": "Napfény, szél, és egy kis boldogság –",
+    "thinking": ""
+  },
+  "finished_at": "2026-12-12T15:28:09+00:00"
+}

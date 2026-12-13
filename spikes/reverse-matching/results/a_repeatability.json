@@ -1,0 +1,184 @@
+{
+  "cv": "warehouse-worker-strong",
+  "runs": [
+    {
+      "total_duration": 76866111754,
+      "load_duration": 900630,
+      "prompt_eval_count": 1472,
+      "prompt_eval_duration": 25798784000,
+      "eval_count": 493,
+      "eval_duration": 51052382000,
+      "done_reason": "stop",
+      "prefill_tps": 57.06,
+      "decode_tps": 9.66,
+      "load_s": 0.001,
+      "wall_s": 77.063,
+      "content": "{\"skills\": [\n  {\"line\": 4, \"hu_term\": \"logisztikai központban való munka\", \"en_term\": \"work in a logistics center\"},\n  {\"line\": 4, \"hu_term\": \"targoncavezetői jogosítvány\", \"en_term\": \"forklift operator license\"},\n  {\"line\": 4, \"hu_term\": \"raktárirányítási rendszerek\", \"en_term\": \"warehouse management systems\"},\n  {\"line\": 7, \"hu_term\": \"targoncavezérlés\", \"en_term\": \"forklift operation\"},\n  {\"line\": 7, \"hu_term\": \"raktárirányítás\", \"en_term\": \"warehouse management\"},\n  {\"line\": 8, \"hu_term\": \"kamionok rakom és ürítése\", \"en_term\": \"loading and unloading trucks\"},\n  {\"line\": 9, \"hu_term\": \"pontos számottevő adatok\", \"en_term\": \"accurate data entry\"},\n  {\"line\": 9, \"hu_term\": \"99,8%-os pontosság\", \"en_term\": \"99.8% accuracy\"},\n  {\"line\": 10, \"hu_term\": \"raktárirányítási rendszer\", \"en_term\": \"warehouse management system\"},\n  {\"line\": 11, \"hu_term\": \"árátvétel\", \"en_term\": \"goods receipt\"},\n  {\"line\": 11, \"hu_term\": \"szállítólevelek\", \"en_term\": \"shipping documents\"},\n  {\"line\": 11, \"hu_term\": \"sérült kartonok\", \"en_term\": \"damaged cartons\"},\n  {\"line\": 12, \"hu_term\": \"extra párnázás\", \"en_term\": \"extra padding\"},\n  {\"line\": 13, \"hu_term\": \"sztreccsfólia\", \"en_term\": \"stretch film\"},\n  {\"line\": 13, \"hu_term\": \"pántoló\", \"en_term\": \"strapping material (pantyol)\"}\n  ]}",
+      "thinking": "",
+      "server_errors": [],
+      "valid": true,
+      "error": null
+    },
+    {
+      "total_duration": 51937267288,
+      "load_duration": 1851670,
+      "prompt_eval_count": 1472,
+      "prompt_eval_duration": 338530000,
+      "eval_count": 491,
+      "eval_duration": 51579286000,
+      "done_reason": "stop",
+      "prefill_tps": 4348.21,
+      "decode_tps": 9.52,
+      "load_s": 0.002,
+      "wall_s": 52.156,
+      "content": "{\"skills\": [\n  {\"line\": 4, \"hu_term\": \"logisztikai központban való munka\", \"en_term\": \"work in a logistics center\"},\n  {\"line\": 4, \"hu_term\": \"targoncavezetői jogosítvány\", \"en_term\": \"forklift operator license\"},\n  {\"line\": 4, \"hu_term\": \"raktárirányítási rendszerek\", \"en_term\": \"warehouse management systems\"},\n  {\"line\": 7, \"hu_term\": \"targoncavezérlés\", \"en_term\": \"forklift operation\"},\n  {\"line\": 7, \"hu_term\": \"raktárirányítás\", \"en_term\": \"warehouse management\"},\n  {\"line\": 8, \"hu_term\": \"kamionok rakom és ürítése\", \"en_term\": \"loading and unloading trucks\"},\n  {\"line\": 9, \"hu_term\": \"pontos számottevő adatok\", \"en_term\": \"accurate data entry\"},\n  {\"line\": 9, \"hu_term\": \"99,8%-os pontosság\", \"en_term\": \"99.8% accuracy\"},\n  {\"line\": 10, \"hu_term\": \"raktárirányítási rendszer\", \"en_term\": \"warehouse management system\"},\n  {\"line\": 11, \"hu_term\": \"árátvétel\", \"en_term\": \"goods receipt\"},\n  {\"line\": 11, \"hu_term\": \"szállítólevelek\", \"en_term\": \"shipping documents\"},\n  {\"line\": 11, \"hu_term\": \"sérült kartonok\", \"en_term\": \"damaged cartons\"},\n  {\"line\": 12, \"hu_term\": \"csomagolás\", \"en_term\": \"packaging\"},\n  {\"line\": 13, \"hu_term\": \"sztreccsfólia\", \"en_term\": \"stretch film\"},\n  {\"line\": 13, \"hu_term\": \"pántoló\", \"en_term\": \"strapping material (pantyol)\"}\n  ]}",
+      "thinking": "",
+      "server_errors": [],
+      "valid": true,
+      "error": null
+    }
+  ],
+  "record": {
+    "tag": "gemma3:4b-it-q4_K_M",
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "size_bytes": 3350272403,
+    "details": {
+      "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3",
+        "clip"
+      ],
+      "parameter_size": "3.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision"
+    ],
+    "architecture": "gemma3",
+    "parameter_count": 3880101888,
+    "context_length": 131072,
+    "block_count": 34
+  },
+  "hardware": {
+    "recorded_at": "2026-12-13T09:28:31+00:00",
+    "cpu": {
+      "Name": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 8,
+      "MaxClockSpeed": 2803
+    },
+    "ram_bytes": 16859447296,
+    "os": "Microsoft Windows 11 Pro 10.0.26300",
+    "avx": {
+      "avx2": true,
+      "avx512f": true,
+      "avx512_vnni": true,
+      "avx512bw": true,
+      "fma": true
+    },
+    "docker_server_version": "27.2.0",
+    "docker_vm_cpus": 8,
+    "docker_vm_mem_bytes": 6218088448,
+    "docker_kernel": "5.15.153.1-microsoft-standard-WSL2",
+    "ollama_image": "ollama/ollama:0.40.21",
+    "ollama_image_digests": [
+      "ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd"
+    ],
+    "ollama_version": "0.40.21",
+    "container_limits": {
+      "nano_cpus": 8000000000,
+      "memory_limit_bytes": 0,
+      "port_bindings": {
+        "11434/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "11434"
+          }
+        ]
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "esco-ollama-models",
+          "Source": "/var/lib/docker/volumes/esco-ollama-models/_data",
+          "Destination": "/root/.ollama",
+          "Driver": "local",
+          "Mode": "z",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "env": [
+        "OLLAMA_NUM_PARALLEL=1",
+        "OLLAMA_MAX_LOADED_MODELS=1",
+        "OLLAMA_KEEP_ALIVE=-1",
+        "LLAMA_ARG_CACHE_RAM=0",
+        "OLLAMA_HOST=0.0.0.0:11434"
+      ]
+    },
+    "backend_log": [
+      "time=2026-12-13T09:01:35.040Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"5.8 GiB\" available=\"5.0 GiB\"",
+      "load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-icelake.so",
+      "cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | REPACK = 1 |",
+      "srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it"
+    ],
+    "num_ctx": 4096,
+    "seed": 42,
+    "wsl_config": {
+      "file": "%UserProfile%\\.wslconfig",
+      "lines": [
+        "[wsl2]",
+        "memory=6GB",
+        "[experimental]",
+        "autoMemoryReclaim=dropCache"
+      ]
+    }
+  },
+  "memory": [
+    {
+      "label": "repeat start",
+      "at": "2026-12-13T09:28:32+00:00",
+      "host_available_gb": 3.14,
+      "host_total_gb": 15.7,
+      "container": {
+        "mem_usage": "3.892GiB / 5.791GiB",
+        "mem_perc": "67.21%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "repeat end",
+      "at": "2026-12-13T09:30:45+00:00",
+      "host_available_gb": 3.08,
+      "host_total_gb": 15.7,
+      "container": {
+        "mem_usage": "4.166GiB / 5.791GiB",
+        "mem_perc": "71.94%",
+        "cpu_perc": "0.00%"
+      }
+    }
+  ],
+  "identical_repeats": false,
+  "identical_to": {
+    "main_run_cache_off": [
+      false,
+      false
+    ],
+    "partial_run_cache_on": [
+      false,
+      false
+    ]
+  },
+  "eval_counts": [
+    493,
+    491,
+    "main_run_cache_off: 1282 chars",
+    "partial_run_cache_on: 1308 chars"
+  ]
+}
