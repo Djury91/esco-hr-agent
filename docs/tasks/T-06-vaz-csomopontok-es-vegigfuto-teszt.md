@@ -57,7 +57,7 @@ Nem része a kártyának:
   szövege `job_profile`-nál a `masked_message`, különben a `job_title`. A `constraints` az 1. szeletben
   mindig `None`.
 - **AC-6:** `intent_hint` megadva → a `plan` nem hív LLM-et (`source == "hint"`, 0 LLM-hívás, DESIGN
-  9.1: „−1”). A prompt a felhasználó üzenetét `<message>…</message>` címkében kapja (adatként), és
+  9.1: „−1”). A prompt a felhasználó üzenetét `<message>…</message>` címkében kapja (adatként, a T-04 `tagged` függvényével), és
   nem tartalmaz CV-szöveget (DESIGN 14.2/3).
 - **AC-7 (negatív):** Kétszer érvénytelen `plan` válasz → `source == "fallback"`, a válasz a sablonos
   „nem értettem” szöveg (nincs további LLM-hívás, pontosan 2 hívás a mockon: eredeti + javítás).

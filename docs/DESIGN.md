@@ -398,7 +398,8 @@ alternatív címkéjét tartalmazza. A `grade` a lekérdezés normalizált vált
 veti össze vele. `exact` csak akkor, ha az egyező változatok **pontosan egy** fogalomra mutatnak
 (és `filter_uris` esetén az a szűrt halmazban van). Foglalkozásnál csak az **elsődleges** magyar vagy
 angol címke számít (STATUS Q95); készségnél minden címke. Ha az egyezés több fogalomra mutat, vagy
-foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül, és az egyező
+foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül (akkor is, ha az egyik
+bemenet egy foglalkozás elsődleges, a másik egy másik foglalkozás mellékcímkéje), és az egyező
 fogalmak állnak a felajánlott jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a
 fúzionált sorrend szerint). Ok, a teljes v1.2.1 kiadáson mérve: 3 039 foglalkozásból 570 magyar elsődleges
 címkéje más foglalkozásnál is szerepel („könyvelő”: 6), és ebből 566-nál csak egynek az elsődleges címkéje;
@@ -408,6 +409,9 @@ lenne belőle.
 Címkeegyezést csak az eredeti bemenet adhat. Az újrapróbálásnál a modell által átfogalmazott szavak csak a
 keresésbe mennek: ha köztük véletlenül egy elsődleges címke van, az is csak `ambiguous`, mert a modell tippjét
 ember nélkül nem fogadjuk el.
+
+A kereső kimenetét a kód ellenőrzi. Ha egy találat nincs a katalógusban, más fajtájú, vagy kívül esik a szűrőn, akkor az
+index nem illik a katalógushoz, és a keresés „nem elérhető” hibát ad, nem hiányos listát.
 
 Az `exact` fogalom az eredmény első helyére kerül, mögötte a fúzionált lista, hogy a felület az
 alternatívákat is mutathassa. Foglalkozásnál a
@@ -545,8 +549,9 @@ végigmutatható.
   kimondja. Az állandó rész elöl áll, a változó a végén. Ez ma nem gyorsít, mert a
   prompt-gyorsítótár ki van kapcsolva (ADR-012), de a visszakapcsolásához kell.
 - **Nem megbízható szöveg címkézve** kerül a promptba (`<cv>…</cv>`, `<message>…</message>`),
-  azzal az utasítással, hogy adatként kezelje. Ez nem garancia, csak kockázatcsökkentés; a
-  garanciát kód adja (14.2).
+  azzal az utasítással, hogy adatként kezelje. A blokkot egy közös függvény (`tagged`) készíti, amely a szövegben a
+  `<` és `>` jelet kicseréli, így a szöveg nem tudja lezárni a saját blokkját. Ez nem garancia, csak
+  kockázatcsökkentés; a garanciát kód adja (14.2).
 
 ### 8.1 Hívások, tokenkeretek, időkorlátok
 

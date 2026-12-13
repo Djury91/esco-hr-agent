@@ -7,8 +7,8 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-01, T-02, T-03 |
-| Állapot | new |
-| Ág | `feat/t-04-rag-algraf` |
+| Állapot | tests-ready |
+| Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 5.2, 6.1, 7 (`search_esco`), 8.1 (`rewrite_query.v1`), 13; ADR-006 |
 
 ## Cél
@@ -25,6 +25,7 @@ Módosítható fájlok:
   `RetrievalOutput`, `QueryVariants`, `ToolUnavailable`)
 - `src/esco_hr_agent/rag/__init__.py`, `state.py`, `nodes.py`, `graph.py`, `search.py`
 - `src/esco_hr_agent/prompts/rewrite_query.v1.md`
+- `src/esco_hr_agent/llm/prompts.py`, `tests/llm/test_prompts.py` (csak a `tagged`)
 - `src/esco_hr_agent/trace.py` (`TraceEvent`, `traced`; eddig T-05 volt), `tests/unit/test_trace.py`
 - `src/esco_hr_agent/llm/base.py` és `tests/llm/test_client.py` (csak a `recording_calls` egymásba ágyazása)
 - `src/esco_hr_agent/esco/catalogue.py`, `tests/unit/test_catalogue.py` (csak a `preferred_only`)
@@ -54,7 +55,9 @@ Nem része a kártyának:
 - **AC-5 (negatív):** Ha egy címke két fogalomé, vagy a változatok más-más fogalomra mutatnak, az
   ítélet `ambiguous`, nem `exact`. Foglalkozásnál a csak mellékcímkével egyező szó is `ambiguous`. Ilyenkor az
   egyező fogalmak állnak a jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a fúzionált sorrend,
-  a listában nem szereplők utánuk URI szerint), a `tau_low`-tól függetlenül, és nincs újrafogalmazás.
+  a listában nem szereplők utánuk URI szerint), a `tau_low`-tól függetlenül, és nincs újrafogalmazás. Ha az egyik
+  bemenet az egyik foglalkozás elsődleges, egy másik bemenet egy **másik** foglalkozás mellékcímkéje („szakács” és
+  „felszolgáló”), az is `ambiguous`: különben a modell által kiemelt `job_title` a felhasználó szövege ellen dönthetne.
 - **AC-6 (negatív):** `insufficient` esetén a `RagResult.hits` üres („a gyenge találatok nélkül”),
   de a `rag_traces`-be a kipróbált találatok bekerülnek.
 - **AC-7:** `insufficient` és `attempts < max_attempts` esetén új `formulate_query` jön: egy
@@ -87,8 +90,15 @@ Nem része a kártyának:
   bekerülnek. Így a fő gráf csomópontjának eseménye az algráf LLM-hívását is tartalmazza, párhuzamos ágak között
   viszont nincs keveredés.
 - **AC-17 (negatív):** Az átfogalmazás hibája: `LlmUnavailable` továbbmegy a hívóhoz; `LlmInvalidOutput` és
-  `LlmContextOverflow` esetén az ítélet `insufficient`, új keresés nélkül. Üres (csak írásjelből álló) lekérdezés
-  `insufficient`, keresés és LLM-hívás nélkül.
+  `LlmContextOverflow` esetén az ítélet `insufficient`, új keresés nélkül; ugyanígy, ha az átfogalmazásból
+  normalizálás után nem marad magyar vagy angol szó. Üres (csak írásjelből álló) lekérdezés `insufficient`, keresés és
+  LLM-hívás nélkül (`attempts == 0`), akkor is, ha van `exact_terms`.
+- **AC-18 (negatív):** A kereső kimenetét a kód ellenőrzi. Ha egy találat URI-ja nincs a katalógusban, más fajtájú
+  (foglalkozás/készség), vagy kívül esik a `filter_uris`-on, akkor az index nem illik a katalógushoz:
+  `ToolUnavailable("search_esco", …)`, nem csendes eldobás. Kétszer szereplő URI-ból az első marad.
+- **AC-19 (negatív):** `tagged(címke, szöveg)` (`llm/prompts.py`): a nem megbízható szöveget `<címke>…</címke>` közé
+  teszi, és a szövegben a `<` és `>` jelet `‹` és `›` jelre cseréli, így a szöveg nem zárhatja le a saját blokkját. Az
+  átfogalmazó hívás mindkét blokkja ezzel készül.
 
 ## Tesztterv
 
@@ -110,7 +120,9 @@ Nem része a kártyának:
 | AC-14 | `tests/rag/test_graph.py` | az átfogalmazás egy elsődleges címke | mock |
 | AC-15 | `tests/unit/test_trace.py` | egy esemény; meglévő `trace` mellett; kivétel; hívásrekordok | mock |
 | AC-16 | `tests/llm/test_client.py` | beágyazás; hibánál; két párhuzamos ág | mock |
-| AC-17 | `tests/rag/test_graph.py` | három hiba; üres lekérdezés | mock |
+| AC-17 | `tests/rag/test_graph.py` | három hiba; használhatatlan szavak; üres lekérdezés | mock |
+| AC-18 | `tests/rag/test_search.py` | ismeretlen, más fajtájú, szűrőn kívüli, ismételt URI | mock |
+| AC-19 | `tests/llm/test_prompts.py`, `tests/rag/test_graph.py` | lezáró címke a szövegben | mock |
 
 Fixture: T-02 mini-katalógus; `FakeRetriever(scripted={szöveg: RetrievalOutput})` a
 `tests/support/fakes.py`-ban; `MockBackend` a `rewrite_query.v1`-hez.
@@ -151,7 +163,11 @@ class RagState(TypedDict): ...                              # DESIGN 5.2, plusz 
 @dataclass(frozen=True, slots=True) class Grade: verdict: Verdict; hits: tuple[Hit, ...]; exact_uri: str | None
 def grade(*, kind: Kind, hits: Sequence[Hit], preferred: frozenset[str], labelled: frozenset[str],
           tau_low: float, offered: int) -> Grade
-    # preferred: az elsődleges címkével egyező fogalmak; labelled: a bármelyik címkével egyezők (a szűrés után)
+    # labelled: a bemenetek által megnevezett fogalmak (a szűrés után). Foglalkozásnál bemenetenként: ha a szöveg
+    #   elsődleges címke, akkor csak az elsődlegesen egyezők, különben a mellékcímkével egyezők; készségnél minden egyező.
+    # preferred: a labelled-ből azok, amelyek elsődleges címkével egyeznek
+    # exact: pontosan egy labelled fogalom, és foglalkozásnál az a preferred-ben is benne van
+    # insufficient: Grade("insufficient", (), None)
 def tau_low_for(kind: Kind, filtered: bool, rag: RagConstants) -> float
 
 # esco_hr_agent/rag/search.py
@@ -159,6 +175,9 @@ class SearchEsco(Protocol):
     async def __call__(self, query: str, kind: Kind, filter_uris: Collection[str] | None = None, *,
                        exact_terms: Sequence[str] = (), en_query: str | None = None) -> RagResult: ...
 def make_search_esco(*, retriever: Retriever, catalogue: Catalogue, llm: LLMClient, rag: RagConstants) -> SearchEsco
+
+# esco_hr_agent/llm/prompts.py
+def tagged(tag: str, text: str) -> str
 
 # tests/support/fakes.py
 class UnscriptedQuery(Exception)
@@ -171,7 +190,15 @@ class FakeRetriever:
 - A `grade` a címkeegyezés nélkül előre nem emelt találatok sorrendjét megtartja; a listában nem szereplő, címkével
   egyező fogalom `Hit(uri, 0.0, None)` alakban kerül be. `dense_cos is None` az első találatnál, címkeegyezés
   nélkül: `insufficient` (zárt hibázás; a T-35 módosítja).
-- `exact` ítéletnél is fut a keresés, mert a felület az alternatívákat is mutatja.
+- `exact` ítéletnél is fut a keresés, mert a felület az alternatívákat is mutatja. A `limit` az `offered_candidates`.
+- Készség első kísérlete: `raw = hu` a normalizált `query`, `en` a normalizált `en_query`, ennek hiányában `hu`.
+- `exact_label`: az elfogadott fogalom megjelenített címkéje (`display_name`), nem a beírt szöveg.
+- `attempts`: a lefutott keresések száma. Az AC-8 „legfeljebb 1 LLM-hívás” egy logikai hívás; a kliens egy JSON-javítása
+  ezen belül van.
+- Az átfogalmazás sémája: `terms_hu` és `terms_en`, mindkettő 1–5 elem. A szavakat a kód ugyanúgy normalizálja, mint az
+  első lekérdezést.
+- `RagResult.degraded` a kereső `degraded` jelzése (ma mindig `False`, a T-35 állítja igazra).
+- A `traced` `ParamSpec`-kel típusozott, különben a `StateGraph.add_node` nem megy át a mypy-on.
 - Az átfogalmazó hívás: `system` a `rewrite_query.v1` szövege, `user`: `<query>…</query>` és
   `<failed_hits>…</failed_hits>` (soronként egy címke).
 - Az algráf `checkpointer=False`-szal fordul: különben a fő gráfból hívva örökölné annak checkpointerét, és egy
@@ -189,8 +216,9 @@ class FakeRetriever:
 - Pontosítás: újrapróbálásnál `hu = " ".join(terms_hu)`, `en = " ".join(terms_en)`, `raw` változatlan; a
   sűrű és a BM25-hu lista a `hu`-t, a BM25-en az `en`-t kapja.
 - A `tau_low` kiválasztása: `kind == "skill"` és `filter_uris` megadva → 0,835.
-- A `grade` tiszta függvény, külön tesztelhető. A `degraded` mező itt mindig `False` (T-35).
+- A `grade` tiszta függvény, külön tesztelhető.
 
 ## Napló
 
-- (üres)
+- 2026-12-13, tesztíró: megírtam a T-04 bukó tesztjeit (`tests/rag/` 6 fájl, `tests/unit/test_trace.py`; a `test_catalogue.py`-ba AC-13, a `test_client.py`-ba AC-16 került, a meglévőket nem érintve; `tests/support/fakes.py`, `tests/support/rag.py`, `esco_catalogue` fixture a `tests/conftest.py`-ban). Eredmény: a régi tesztek zöldek (263), az újak a hiányzó modulok és a hiányzó viselkedés miatt buknak; egy kidobható referencia-megvalósításon (a repón kívül) mind zöld, és 21 hibás változatból 20-at elkapnak (a túlélő: a `Grade.hits` tartalma `insufficient` esetén, amit a kártya nem rögzít). Leggyengébb pont: a tesztek a `RagResult`/`RagTrace` mezőit és a `traced` típusozását is rögzítik, és a nyitott pontok (ismeretlen URI, kétszer szereplő URI, a szűrőn kívüli találat, a `degraded`, `exact_terms` üres lekérdezéssel) csak a legszűkebb biztonságos állításig vannak rögzítve; ezeket az orchestrátor döntse el az implementálás előtt.
+- 2026-12-13, vezénylő: a tesztíró 12 nyitott pontját eldöntöttem, és a kártyába írtam. Három helyen szigorúbb lett a szerződés: a vegyes bemenet `ambiguous` (AC-5), a katalógushoz nem illő találat hiba (AC-18), a felhasználó szövege nem zárhatja le a saját blokkját (AC-19). A hamis kereső hívásonként egyszer visszaadja a vezérlést, hogy a párhuzamos keresések valóban átfedjék egymást. Leggyengébb pont: az AC-18 miatt egyetlen rossz találat az egész keresést leállítja; ez szándékos, mert az ilyen index hibás; a T-22 ezért induláskor már a pontok számát is összeveti a katalógussal.

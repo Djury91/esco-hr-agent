@@ -72,3 +72,6 @@ a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 | P22 | A `TraceEvent` és a `traced` a közös `trace.py`-ba kerül (T-04), mert a RAG-algráf is használja, és a T-05 épül a T-04-re. | 4.2, 5.2 | T-04 |
 | P23 | Az átfogalmazott lekérdezés nem adhat `exact` ítéletet: címkeegyezést csak az eredeti bemenet adhat. | 6.1 | T-04 |
 | P24 | A `RagResult` a kipróbált kereséseket is visszaadja (`trace`), ebből lesz a fő állapot `rag_traces` mezője. | 5.1, 5.2 | T-04 |
+| P25 | Ha a felhasználó szövege és a kiemelt munkakörnév két különböző foglalkozásra mutat, akkor sincs automatikus egyezés, ha csak az egyik elsődleges címke. | 6.1 | T-04 |
+| P26 | A katalógushoz nem illő találat (ismeretlen, más fajtájú, szűrőn kívüli URI) „nem elérhető” hiba, nem csendes eldobás. | 6.1 | T-04, T-12 |
+| P27 | A nem megbízható szöveg blokkját egy közös függvény (`tagged`) készíti, amely nem engedi a blokk lezárását a szövegből. | 8 | T-04, T-06, T-16 |
