@@ -25,7 +25,7 @@ MANIFEST_NAME = "manifest.json"
 StageName = Literal["catalogue", "lexical", "dense"]
 Status = Literal["built", "skipped"]
 
-_STAGE_TITLE: dict[str, str] = {
+_STAGE_TITLE: dict[StageName, str] = {
     "catalogue": "katalógus",
     "lexical": "lexikai index",
     "dense": "sűrű index",
@@ -143,12 +143,17 @@ def format_report(report: RunReport) -> str:
         f"Kiadás: {report.release}; snapshot: {report.occupations} foglalkozás, "
         f"{report.skills} készség (ellenőrizve)"
     ]
-    for result in report.stages:
-        title = _STAGE_TITLE[result.name]
-        lines.append(
-            f"  {title:<14}{_STATUS_TEXT[result.status]}; {_decimal(result.seconds)} s"
-            + (f"; {result.detail}" if result.detail else "")
-        )
+    results = {result.name: result for result in report.stages}
+    for name, title in _STAGE_TITLE.items():
+        if name in results:
+            result = results[name]
+            text = f"{_STATUS_TEXT[result.status]}; {_decimal(result.seconds)} s"
+            text += f"; {result.detail}" if result.detail else ""
+        elif name in report.manifest.stages:
+            text = "most nem futott; korábban elkészült"
+        else:
+            text = "most nem futott; ehhez a snapshothoz még nem készült el"
+        lines.append(f"  {title:<14}{text}")
     dense = report.manifest.stages.get("dense")
     if dense is not None and dense.collection is not None and dense.embedder is not None:
         embedder = dense.embedder
@@ -157,4 +162,6 @@ def format_report(report: RunReport) -> str:
             f"revízió {embedder.revision[:12]}, pontosság {embedder.precision}"
         )
     lines.append(f"Jelentés: {report.manifest_path}")
+    if not _STAGE_TITLE.keys() <= report.manifest.stages.keys():
+        lines.append("FIGYELEM: az index nem teljes. Futtasd: uv run poe ingest")
     return "\n".join(lines)

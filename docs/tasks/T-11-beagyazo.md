@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.3, 10.2 (7. lépés), 12.1, 12.3, 13 (beágyazó modellfájl); ADR-008; STATUS Q26, Q40, Q47 |
 
@@ -96,3 +96,4 @@ Nem része a kártyának:
   - **Eltérések:** (1) `ensure_model_files(data_dir, client, spec=E5_SMALL_FP32)` szinkron `httpx.Client`-et kér (a betöltő szinkron), és a tesztekhez `spec` paramétere van. (2) `embed_passages` nem tesz második `passage: ` előtagot, ha a szöveg már azzal kezdődik (a `dense_text` ilyen), egyébként hozzáteszi; `embed_queries` mindig `query: ` előtagot tesz. (3) A `HashEmbedder` az előtagot nem kódolja (a `passage: ` kezdetet eldobja), így ugyanaz a szöveg lekérdezésként és dokumentumként ugyanazt a vektort adja; `model_id` `test/hash-embedder`, `precision` `none`. (4) A „gyors ellenőrzés” (AC-6) teljes hash (lásd fent). (5) A `from_files` nem hash-el (a hívó előbb hívja a `verify_model_files`-t, T-13, T-22).
   - **Leggyengébb pont:** a letöltésnek nincs folytatása és újrapróbálása: egy 470 MB-os letöltés megszakadása után az egész fájlt újra kell kezdeni, és a hideg 11 s-os hash az API első indulásánál késlelteti a `/ready`-t. Javítás: `Range`-es folytatás a `.part` fájlból (a hash az eddigi bájtokon újraszámolható), a T-13 hívja újra legfeljebb háromszor; az induláskor a hash háttérszálon fusson, amíg a `/ready` hamis (T-22).
 - 2026-12-13, vezénylő: hibás átirányítási cím (`InvalidURL`) is `ModelFileError`, teszttel; a láthatatlan karakter a forráskódban `\u00ad` alakra cserélve. Az AC-6 „gyors” szava: teljes SHA-256, kb. 0,35 s gyorsítótárból.
+- 2026-12-13, code-reviewer (a teljes csomag, „összevonható javítások után”; 28 beépített hibából 23-at elkaptak a tesztek) és vezénylő: nincs találat.

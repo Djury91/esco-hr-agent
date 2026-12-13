@@ -11,12 +11,17 @@ vector. `tau_low` was fitted on exactly these cosines, so a hit never goes witho
 
 Fail closed: every failure of a part (Qdrant, the embedder, an index that does not fit the
 catalogue, a collection with holes) is a `ToolUnavailable`; any other exception would stop the run
-without an answer. Nothing a user wrote goes into a reason. A search that cannot be asked (an
-empty Hungarian text, an empty filter, `limit < 1`) answers with no hits and calls nothing.
+without an answer. A hole would be invisible otherwise (the dense list is one candidate shorter and
+the rest looks normal), so the points are checked twice: the first search of a kind compares every
+stored URI with the catalogue (`check_points`, about half a second), and every search checks that
+the dense list is as long as an exact search must make it. What stays unseen: points deleted on the
+server after the first check, if no hit needs them and at least `list_depth` candidates are left.
+Nothing a user wrote goes into a reason. A search that cannot be asked (an empty Hungarian text, an
+empty filter, `limit < 1`) answers with no hits and calls nothing.
 
 The blocking parts (embedding, BM25, Qdrant) run in a worker thread, so one slow query does not
-stop the event loop. The retriever keeps no state that changes after `__init__`, so one instance
-serves any number of concurrent searches.
+stop the event loop. After `__init__` only the set of checked kinds changes, and it only grows (a
+race repeats the check), so one instance serves any number of concurrent searches.
 """
 
 import asyncio
@@ -105,10 +110,28 @@ class HybridRetriever:
         self._uris = {kind: frozenset(catalogue_uris.get(kind, ())) for kind in get_args(Kind)}
         self._rag = rag
         self._reasons = {kind: self._problem(kind) for kind in get_args(Kind)}
+        self._checked: frozenset[Kind] = frozenset()
 
     def unavailable_reason(self, kind: Kind) -> str | None:
         """Why searches of this kind cannot be answered whatever Qdrant does, or `None`."""
         return self._reasons[kind]
+
+    def check_points(self, kind: Kind) -> None:
+        """Raise `ToolUnavailable` unless every concept of the kind has a point in Qdrant.
+
+        The first search does this by itself; a readiness check can call it earlier. A check that
+        passed is not repeated, one that failed is.
+        """
+        if kind in self._checked:
+            return
+        with _unavailable(_QDRANT):
+            missing = self._uris[kind] - self._store.stored_hashes().keys()
+            if missing:
+                raise VectorStoreError(
+                    f"A gyűjtemény hiányos: {len(missing)} {kind} pontja nincs meg, "
+                    f"például {min(missing)}"
+                )
+        self._checked |= {kind}
 
     async def retrieve(
         self,
@@ -173,8 +196,14 @@ class HybridRetriever:
         """The query vector and the dense list, without points the catalogue does not know."""
         with _unavailable(_EMBEDDER):
             query = self._embedder.embed_queries([text])[0]
+        self.check_points(kind)
+        expected = min(depth, len(self._uris[kind] if within is None else within))
         with _unavailable(_QDRANT):
             found = self._store.search(query, kind, within, depth)
+            if len(found) < expected:
+                raise VectorStoreError(
+                    f"A gyűjtemény hiányos: {expected} {kind} helyett {len(found)} jött vissza"
+                )
         known = self._uris[kind]
         return query, [(uri, score) for uri, score in found if uri in known]
 

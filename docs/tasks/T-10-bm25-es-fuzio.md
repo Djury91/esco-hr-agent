@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-02 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.1 (`hybrid_retrieve`, állandók), 6.3, 10.2 (6. lépés); ADR-004 |
 
@@ -85,3 +85,4 @@ előállított elvárt szövegek (a teszt nem importál a `spikes/` alól).
   - **Eltérések:** (1) `Bm25Index.load(path, lang)` a várt nyelvet is kéri, mert a „más nyelvű fájl” hibához kell. (2) A tokenizáló a spike rövid stopszó-listáit is megtartja (az illesztett állandókat azokkal mértük; a kártya csak a `\w{2,}` szabályt említi). (3) A fúziónak van egy `fuse(...)` és egy `fusion_weights(...)` segédje is az AC-7 miatt (a `Settings.rag` bekötése), a `weighted_rrf` mellett. (4) A BM25-szöveg az éles (`prod`) változat: a magyar alternatív címkék benne vannak, az illesztést viszont a `bench` változaton (nélkülük) mértük.
   - **Leggyengébb pont:** az indexfájl a `bm25s` belső mezőire (`scores`, `vocab_dict`) támaszkodik betöltéskor; a verzió rögzített (0.3.17), a körbejárási teszt fogná a törést, de egy verziólépésnél újra kell nézni. Javítás: a `bm25s` lecserélése a ~30 soros saját pontozóra, ha a verzió mozdul.
 - 2026-12-13, vezénylő: a tokenizáló a szétbontott (NFD) ékezeteknél elvágta a szavakat: a „szakács” így nem adott találatot, a „tűzoltó” mást adott. Javítva (NFC, lágy elválasztójel törlése), 5 teszttel; a katalógus szövegeiben egyik sem fordul elő, ezért az index nem változott. `poe check`: 1488 zöld, 5 kihagyva.
+- 2026-12-13, code-reviewer (a teljes csomag, „összevonható javítások után”; 28 beépített hibából 23-at elkaptak a tesztek) és vezénylő: a magyar és az angol lista súlyának felcserélését egy teszt sem vette észre (a két súly ma egyenlő): új teszt, eltérő súlyokkal.

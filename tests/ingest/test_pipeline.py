@@ -284,6 +284,74 @@ def test_a_file_of_another_snapshot_under_an_edited_manifest_is_rebuilt(
         assert len(opened.uris_of("skill")) == SKILL_COUNT
 
 
+def test_a_valid_index_file_with_other_content_is_rebuilt(
+    data_dir: Path, qdrant: QdrantClient
+) -> None:
+    """Same URIs, same format, other words in it: only the recorded SHA-256 tells."""
+    config = make_config(data_dir, qdrant)
+    run_pipeline(config)
+    target = data_dir / "index" / lexical_file_name("skill", "hu")
+    before = Bm25Index.load(target, "hu")
+    skills = [r for r in changed_skill(mini_records()) if isinstance(r, Skill)]
+    Bm25Index.build(skills, "hu").save(target)
+    assert Bm25Index.load(target, "hu").uris == before.uris
+
+    assert statuses(run_pipeline(config))["lexical"] == "built"
+
+
+def test_a_lexical_file_of_other_concepts_under_an_edited_manifest_is_rebuilt(
+    data_dir: Path, qdrant: QdrantClient
+) -> None:
+    config = make_config(data_dir, qdrant)
+    run_pipeline(config)
+    target = data_dir / "index" / lexical_file_name("skill", "hu")
+    skills = [r for r in without_last_skill(mini_records()) if isinstance(r, Skill)]
+    Bm25Index.build(skills, "hu").save(target)
+    manifest_path = data_dir / "index" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["stages"]["lexical"]["outputs"][target.name] = hashlib.sha256(
+        target.read_bytes()
+    ).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert statuses(run_pipeline(config))["lexical"] == "built"
+    assert len(Bm25Index.load(target, "hu").uris) == SKILL_COUNT
+
+
+def test_a_rebuild_that_is_cut_leaves_no_entry_of_the_old_build(
+    data_dir: Path, qdrant: QdrantClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config = make_config(data_dir, qdrant)
+    run_pipeline(config)
+    (data_dir / "index" / lexical_file_name("skill", "hu")).unlink()
+
+    def cut(self: Bm25Index, path: Path) -> None:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(Bm25Index, "save", cut)
+    with pytest.raises(KeyboardInterrupt):
+        run_pipeline(config)
+
+    manifest = load_manifest(data_dir / "index" / "manifest.json")
+    assert manifest is not None
+    assert set(manifest.stages) == {"catalogue", "dense"}
+
+
+def test_a_collection_that_loses_a_point_during_the_run_is_not_called_finished(
+    data_dir: Path,
+) -> None:
+    class LossyClient(QdrantClient):
+        def upsert(self, *args: Any, **kwargs: Any) -> Any:
+            return super().upsert(*args, **{**kwargs, "points": kwargs["points"][1:]})
+
+    with pytest.raises(PipelineError, match="hiányzik 1"):
+        run_pipeline(make_config(data_dir, LossyClient(":memory:")))
+
+    manifest = load_manifest(data_dir / "index" / "manifest.json")
+    assert manifest is not None
+    assert "dense" not in manifest.stages
+
+
 def test_a_missing_or_broken_manifest_rebuilds_the_files_but_not_the_points(
     data_dir: Path, qdrant: QdrantClient
 ) -> None:
@@ -625,6 +693,22 @@ def test_the_console_report_names_the_collection_the_embedder_and_the_times(
     assert MINI_RELEASE in text
     assert text.count(" s") >= 3
     assert "felépítve" in text
+
+
+def test_the_report_of_a_partial_run_says_which_stages_are_not_ready(
+    data_dir: Path, qdrant: QdrantClient
+) -> None:
+    config = make_config(data_dir, qdrant)
+    run_pipeline(config)
+    same = format_report(run_pipeline(config, ["lexical"]))
+    assert same.count("most nem futott; korábban elkészült") == 2
+    assert "FIGYELEM" not in same
+
+    write_snapshot_dir(data_dir, changed_skill(mini_records()))
+    other = format_report(run_pipeline(config, ["lexical"]))
+    assert other.count("ehhez a snapshothoz még nem készült el") == 2
+    assert "FIGYELEM: az index nem teljes. Futtasd: uv run poe ingest" in other
+    assert collection_of(config) not in other
 
 
 def test_a_new_snapshot_drops_the_entries_of_the_old_one(

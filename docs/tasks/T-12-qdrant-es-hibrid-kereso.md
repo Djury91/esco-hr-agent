@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-04, T-10, T-11 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.1 (`hybrid_retrieve`), 6.3 (Qdrant-pont), 10.2 (7. lépés), 13; ADR-004, ADR-006; STATUS Q37, Q39, Q41 |
 
@@ -106,3 +106,4 @@ Fixture: T-02 mini-katalógus, `HashEmbedder` (T-11), `QdrantClient(":memory:")`
   - leállított kiszolgálónál `ToolUnavailable` jön.
   - **Javítva:** a szótövező (PyStemmer) példányát a csomag leírása szerint egyszerre csak egy szál hívhatja, a kereső viszont több szálból hívta: zár került a `Tokenizer`-be, teszttel. A `localhost` cím Windowson kérésenként 2 070 ms-ot adott a 3 ms-hoz (IPv6-próba, és a kliens helyi címnél nem tartja nyitva a kapcsolatot): az alapcímek `127.0.0.1`-re álltak. Egy megszakadt létrehozás után a `kind` payload-index is pótlódik.
   - A kiszolgálós ellenőrzés tesztként megmaradt: `tests/retrieval/test_vector_store_server.py` (`docker` jelölő, 5 teszt).
+- 2026-12-13, code-reviewer (a teljes csomag, „összevonható javítások után”; 28 beépített hibából 23-at elkaptak a tesztek) és vezénylő: egy hiányzó Qdrant-pontot a kereső csak akkor vett észre, ha egy BM25-találatnak kellett; különben csendben egy jelölttel kevesebbel válaszolt. **Javítva:** fajtánként az első keresés minden pontot ellenőriz (`check_points`, kb. 0,4 s), és minden keresés ellenőrzi a sűrű lista hosszát. Új teszt a döntetlen hat tizedesére is.

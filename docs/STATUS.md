@@ -27,10 +27,10 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
 | T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
-| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
-| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
-| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
-| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
+| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
+| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
+| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
+| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
 | T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/t-14-pii-maszkolas` | – |
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/t-15-guard-input` | – |
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | new | `feat/t-16-cv-kinyeres` | – |
@@ -190,6 +190,6 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 
 1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
 2. **F2 lezárva** (Q91–Q94): 48 kártya, 19 munkacsomag, a terv 21 pontosítása átvezetve a DESIGN-ba.
-3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag) és a valódi ESCO-adat (3. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
+3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag), a valódi ESCO-adat (3. csomag) és a hibrid kereső a betöltővel (4. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
 4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9,5 óra, két éjszaka (DESIGN 15.4, 16.1).
 5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

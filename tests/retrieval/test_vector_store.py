@@ -555,6 +555,30 @@ def test_equal_cosines_are_ordered_by_uri() -> None:
     assert max(cos for _, cos in found) - min(cos for _, cos in found) < 1e-6
 
 
+def test_cosines_that_differ_by_more_than_rounding_keep_their_own_order() -> None:
+    """5e-6 apart is a real difference; only the noise below 6 decimals counts as a tie."""
+    store = VectorStore(QdrantClient(":memory:"), NAME)
+    store.ensure_collection()
+    template = make_points()[-1]
+
+    def at(cosine: float) -> Vectors:
+        row = np.zeros(384, dtype=np.float32)
+        row[0], row[1] = cosine, np.sqrt(1 - cosine**2)
+        return row
+
+    better, worse = at(0.600005), at(0.6)
+    store.upsert_if_changed(
+        [
+            replace(template, uri="u:a", content_hash="a", kind="skill", vector=worse),
+            replace(template, uri="u:b", content_hash="b", kind="skill", vector=better),
+        ]
+    )
+
+    found = store.search(at(1.0), "skill", None, 10)
+
+    assert [uri for uri, _ in found] == ["u:b", "u:a"]
+
+
 def test_a_vector_of_the_wrong_size_is_refused() -> None:
     store, _ = filled_store()
 

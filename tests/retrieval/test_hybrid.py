@@ -490,6 +490,60 @@ async def test_a_missing_point_that_a_hit_needs_is_a_tool_failure_not_a_missing_
     assert "hiányos" in caught.value.reason
 
 
+def _drop(rig: Rig, dropped: list[str]) -> None:
+    ids: list[models.ExtendedPointId] = [point_id(uri) for uri in dropped]
+    rig.client.delete(NAME, points_selector=models.PointIdsList(points=ids), wait=True)
+
+
+async def test_a_missing_point_fails_the_search_even_if_no_hit_needs_it() -> None:
+    """Without the check the dense list is one candidate shorter, and nobody would know."""
+    rig = build()
+    dropped = skill_uris()[0]
+    _drop(rig, [dropped])
+
+    for _ in range(2):  # a failed check is not remembered as passed
+        with pytest.raises(ToolUnavailable) as caught:
+            await rig.retriever.retrieve(variants("xyzzy"), "skill", None, 5)
+        assert caught.value.tool == "qdrant"
+        assert "hiányos" in caught.value.reason
+        assert dropped in caught.value.reason
+    assert (await rig.retriever.retrieve(variants("szakács"), "occupation", None, 5)).hits
+
+
+async def test_the_check_of_the_points_can_be_asked_for_without_a_search() -> None:
+    rig = build()
+    rig.retriever.check_points("skill")
+    broken = build()
+    _drop(broken, skill_uris()[:2])
+    with pytest.raises(ToolUnavailable, match="hiányos"):
+        broken.retriever.check_points("skill")
+
+
+@pytest.mark.parametrize("filtered", [True, False])
+async def test_a_collection_that_loses_points_later_is_noticed_by_its_short_list(
+    filtered: bool,
+) -> None:
+    rig = build()
+    within = skill_uris()[:4] if filtered else None
+    assert (await rig.retriever.retrieve(variants("xyzzy"), "skill", within, 5)).hits
+    _drop(rig, skill_uris()[:1])
+
+    with pytest.raises(ToolUnavailable, match="hiányos"):
+        await rig.retriever.retrieve(variants("xyzzy"), "skill", within, 5)
+
+
+async def test_a_hit_that_lost_its_point_after_the_check_is_a_tool_failure() -> None:
+    rig = build(rag=RagConstants(list_depth=1))
+    target = next(r for r in mini_records() if r.preferred_label.hu == "vendégek kiszolgálása")
+    rig.retriever.check_points("skill")
+    _drop(rig, [target.uri])
+
+    with pytest.raises(ToolUnavailable) as caught:
+        await rig.retriever.retrieve(variants("vendégek kiszolgálása"), "skill", None, 5)
+
+    assert target.uri in caught.value.reason
+
+
 async def test_a_bm25_index_that_does_not_fit_the_catalogue_fails_that_kind_only() -> None:
     records = mini_records()
     fewer = [r for r in records if r.uri != skill_uris()[0]]

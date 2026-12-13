@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-09, T-10, T-11, T-12 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.2 (5.–8. lépés), 12.1 (`ingest`), 13; ADR-003, ADR-008; STATUS Q26, Q47 |
 
@@ -111,3 +111,4 @@ Nem része a kártyának:
 - 2026-12-13, vezénylő: átnézés és **AC-9 valódi modellel, valódi Qdranttal**: teljes építés 9,1 és 9,4 perc (két futás), csúcsmemória 2,2 GiB, változatlan második futás 5,6 s (`docs/measurements/ingest.md`). Leállított Qdrantnál a várt üzenet és a 2-es kilépési kód jött, a kész szakaszok megmaradtak. A kész kereső valódi kérdésekre is kipróbálva.
   - **Javítva:** a hátralévő idő a rekordszámból 3 percet ígért a 9 helyett; most a szöveghosszból számol. A tartalom-hash számítása egy helyen van (`esco/snapshot.py::snapshot_content`), nem két példányban. A `poe` súgója és a CLAUDE.md pontosítva.
   - **Nyitva hagyva:** nincs zár két egyidejű betöltés ellen (a T-28 jegyzete: a compose-ban egyetlen `ingest` fusson).
+- 2026-12-13, code-reviewer (a teljes csomag, „összevonható javítások után”; 28 beépített hibából 23-at elkaptak a tesztek) és vezénylő: négy védelem teszt nélkül volt (a fájl-hash, a lexikai tartalom, a bejegyzés törlése újraépítés előtt, a végső teljesség): mind kapott tesztet. A részfutás jelentése most megnevezi a nem futott szakaszokat, és figyelmeztet, ha az index nem teljes. A zár hiánya marad (T-28 jegyzet).

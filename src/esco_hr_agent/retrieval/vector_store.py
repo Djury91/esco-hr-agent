@@ -15,8 +15,8 @@ What this module can and cannot vouch for:
   the first use, repeated until it passes). A collection with the `Dot` distance would answer with
   scores that are no cosines, and nothing else would notice.
 - `compare` tells whether the points of a finished collection are exactly the records it was built
-  from (by `content_hash`): missing, changed and stale points are listed. A search never checks
-  this; the ingest and the readiness check do.
+  from (by `content_hash`): missing, changed and stale points are listed. A search of this module
+  never checks this; the ingest does, and `HybridRetriever` checks for missing points.
 - A point's vector is trusted when its `content_hash` matches. Nothing here re-embeds to prove it.
 
 Thread safety: a `VectorStore` keeps no state that changes except one boolean that only ever goes
@@ -382,6 +382,7 @@ class VectorStore:
 
     def _scan(self) -> dict[str, tuple[str | None, str | None]]:
         """Point id -> (uri, content_hash) of every point; a missing payload field is `None`."""
+        self._ready()
         found: dict[str, tuple[str | None, str | None]] = {}
         offset: models.ExtendedPointId | None = None
         while True:

@@ -96,6 +96,20 @@ def test_fuse_applies_the_weights_of_the_kind() -> None:
     assert skill[0].ranks == (1, 1, 8)
 
 
+def test_the_hungarian_and_the_english_list_have_their_own_weights() -> None:
+    """The fitted pairs are equal (0.1/0.1, 0.5/0.5), so only unequal ones show a swap."""
+    rag = RagConstants(occupation_fusion=FusionWeights(bm25_hu=0.25, bm25_en=0.5, dense=1.0))
+    hits = {hit.uri: hit for hit in fuse(["hu"], ["en"], ["dense"], "occupation", rag)}
+    assert hits["hu"].score == pytest.approx(0.25 / 21, abs=1e-15)
+    assert hits["en"].score == pytest.approx(0.5 / 21, abs=1e-15)
+    assert hits["dense"].score == pytest.approx(1 / 21, abs=1e-15)
+    assert [hits[uri].ranks for uri in ("hu", "en", "dense")] == [
+        (1, None, None),
+        (None, 1, None),
+        (None, None, 1),
+    ]
+
+
 def test_fuse_takes_k_and_depth_from_the_constants() -> None:
     rag = RagConstants(rrf_k=5, list_depth=1)
     hits = fuse(["a", "b"], [], [], "skill", rag)
