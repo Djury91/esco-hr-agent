@@ -27,10 +27,10 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
 | T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
-| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | new | `feat/t-10-bm25-es-fuzio` | – |
-| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-11-beagyazo` | – |
-| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/t-12-qdrant-es-hibrid-kereso` | – |
-| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | new | `feat/t-13-betolto-pipeline` | – |
+| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | new | `feat/cs-04-kereso` | – |
+| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/cs-04-kereso` | – |
+| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/cs-04-kereso` | – |
+| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | new | `feat/cs-04-kereso` | – |
 | T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/t-14-pii-maszkolas` | – |
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/t-15-guard-input` | – |
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | new | `feat/t-16-cv-kinyeres` | – |

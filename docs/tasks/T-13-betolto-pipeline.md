@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-09, T-10, T-11, T-12 |
 | Állapot | new |
-| Ág | `feat/t-13-betolto-pipeline` |
+| Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.2 (5.–8. lépés), 12.1 (`ingest`), 13; ADR-003, ADR-008; STATUS Q26, Q47 |
 
 ## Cél

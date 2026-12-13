@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-01 |
 | Állapot | new |
-| Ág | `feat/t-11-beagyazo` |
+| Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.3, 10.2 (7. lépés), 12.1, 12.3, 13 (beágyazó modellfájl); ADR-008; STATUS Q26, Q40, Q47 |
 
 ## Cél

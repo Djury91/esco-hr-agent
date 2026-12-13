@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-04, T-10, T-11 |
 | Állapot | new |
-| Ág | `feat/t-12-qdrant-es-hibrid-kereso` |
+| Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.1 (`hybrid_retrieve`), 6.3 (Qdrant-pont), 10.2 (7. lépés), 13; ADR-004, ADR-006; STATUS Q37, Q39, Q41 |
 
 ## Cél

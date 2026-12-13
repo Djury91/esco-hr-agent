@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-02 |
 | Állapot | new |
-| Ág | `feat/t-10-bm25-es-fuzio` |
+| Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.1 (`hybrid_retrieve`, állandók), 6.3, 10.2 (6. lépés); ADR-004 |
 
 ## Cél
