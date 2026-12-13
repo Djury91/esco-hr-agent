@@ -486,7 +486,7 @@ Mindegyik tiszta függvény vagy egy befecskendezett tárolón dolgozik, így eg
 | Eszköz | Típus | Bemenet | Kimenet | Hibák |
 |---|---|---|---|---|
 | `search_esco` | visszakeresés (a RAG-algráf) | `query: str`, `kind`, `filter_uris: list[str] \| None`; `exact_terms` (a pontos egyezéshez: `job_title`, illetve a magyar és az angol kifejezés), `en_query` (az angol listának) | `RagResult` | nincs index → `ToolUnavailable` |
-| `esco_lookup` | katalógus-lekérdezés | `uri: str` | `OccupationRecord` vagy `SkillRecord` (címkék, leírás, kötelező/opcionális készségek) | ismeretlen URI → `UnknownUri` |
+| `esco_lookup` | katalógus-lekérdezés | `uri: str` | `Occupation` vagy `Skill` (címkék, leírás, kötelező/opcionális készségek) | ismeretlen URI → `UnknownUri` |
 | `skill_gap` | **számítás** | `occupation_uri`, `confirmed_uris: set[str]`, `pending_uris: set[str]` | `SkillGapResult` (5.1): `essential_matched`, `essential_pending`, `essential_not_found`, ugyanez `optional_…`; `essential_coverage` (0–1, 3 tizedes), vagy `None`, ha van függő kötelező készség | ismeretlen foglalkozás → `UnknownUri`; ismeretlen készség-URI-k kihagyva és listázva |
 | `compare_candidates` | **számítás** | jelöltenként `SkillGapResult` | sorrend a kötelező lefedettség szerint, holtversennyel; `None`, ha kettőnél kevesebb jelölt van, vagy bármelyiknél `None` a lefedettség | – |
 | `find_interview_slots` | **számítás** | interjúztatók foglaltsága, munkaidő (08:00–17:00, Europe/Budapest), időtartam (alap 60 perc), puffer (15 perc), időablak (alap: 14 nap), jelölti megkötés (pl. kedd délután; délelőtt 8–12, délután 12–17 óra), magyar munkaszüneti napok | legfeljebb 3 `Slot` (kezdet, vég, résztvevők), kezdés szerint rendezve | nincs közös idő → üres lista (nem hiba) |

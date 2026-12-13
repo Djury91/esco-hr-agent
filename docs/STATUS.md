@@ -19,7 +19,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | ID | Cím | Méret | Függ | Állapot | Ág | Utolsó átadás |
 |---|---|---|---|---|---|---|
 | T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | implemented | `feat/cs-01-alapok` | 2026-12-13, implementer |
-| T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | new | `feat/t-02-esco-katalogus` | – |
+| T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | implemented | `feat/cs-01-alapok` | 2026-12-13, implementer |
 | T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | new | `feat/t-03-llm-mag` | – |
 | T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | new | `feat/t-04-rag-algraf` | – |
 | T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | new | `feat/t-05-fo-allapot-utvalasztok` | – |
@@ -172,7 +172,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Fázis |
+|---|---|---|
+| Q95 | Foglalkozásnál a pontos egyezés (`exact`) csak az **elsődleges** címkére érvényes: ha a beírt szó pontosan egy foglalkozás elsődleges címkéje, a rendszer elfogadja; ha csak mellékcímke, visszakérdez, és az egyező foglalkozások állnak a lista elején. Ok: ma a „könyvelő” fölöslegesen visszakérdez (570 ilyen címke, ebből 566-ot a szabály megold), az „asszisztens” viszont kérdés nélkül „reklámügyintéző-asszisztens” lesz. Érinti: DESIGN 6.1, ADR-006, T-04. | F3, a T-04 előtt |
 
 ### A felhasználó teendője (nem döntés)
 
