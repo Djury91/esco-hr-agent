@@ -23,6 +23,9 @@ Módosítható fájlok:
 - `src/esco_hr_agent/esco/normalise.py`, `verify.py`, `snapshot_build.py`, `source.py`
   (`Source` protokoll, `SnapshotSource`, `RawDirSource`; DESIGN 17: az `esco/` a forrás-adapterek és
   a normalizálás helye), `src/esco_hr_agent/ingest/cli.py` (`snapshot` alparancs)
+- `src/esco_hr_agent/esco/fetch.py` → `raw_check.py`: a T-08 offline ellenőrzője (az „Offline check” rész) külön modulba kerül,
+  változatlan viselkedéssel; a `tests/ingest/test_fetch_check.py`-ban ehhez csak az importok változnak
+- `CLAUDE.md` („Commands” tábla: `ingest snapshot`)
 - `data/snapshot/esco-v1.2.1-hu-en.jsonl.gz`, `data/snapshot/esco-v1.2.1-hu-en.manifest.json`, `data/snapshot/README.md`
 - `.pre-commit-config.yaml` (a `check-added-large-files` 500 KB-os korlátja alól csak a `data/snapshot/` kivétel;
   a korlát máshol marad)
