@@ -107,7 +107,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Fázis |
+|---|---|---|
+| Q77 | Windows lapozófájl: egyéni méret a C:-n, kezdő 8192 MB, legnagyobb 16384 MB (most rendszer által kezelt, 3 GB; C: 137 GB szabad). Ok: a 6 GB-os VM a modell betöltése után a teljes keretét lefoglalja, a VM-en kívül kb. 12–14 GB már le van foglalva, így a lefoglalt memória a korlát 95–97%-án áll, és a C módszer memóriafigyelője (90%) az első hívás előtt megállt. 8 GB-tal a korlát kb. 24 GB, a modellfutás kb. 85% körül marad. A beállítás a felhasználó gépén, rendszergazdaként; újraindítást kérhet. A referenciaprofil (16 GB gép: 6 GB VM, ≥ 8 GB lapozófájl, futás közben más nehéz program nélkül) a DESIGN §12-be és az ADR-012-be kerül a dokumentációs körben | F1 |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -116,7 +118,7 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 ### Következő lépések (átadás új sessionnek)
 
 1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
-2. M1 mérés (architect): a B kész, az A 9/12 CV-n futott, majd memóriahiány miatt leállt (az Ollama llama-server prompt-gyorsítótára 8 GiB-ig nő; 16 prompt után 5,2 GiB). A `LLAMA_ARG_CACHE_RAM` környezeti változó működik (tesztkonténerben 1024 MiB-ra állt). A tár kikapcsolva (naplóval igazolva); az A újrafuttatása induláskor megállt, mert a szabad memória már a modell betöltése után 0,46 GB volt (Q74 elfogadva: `.wslconfig` átírva 2026-12-13, mentés `.wslconfig.bak-20261213`, WSL leállítva; a Docker Desktop újraindítása a felhasználóé).
+2. M1 mérés (architect): B kész; A kész mind a 12 CV-n + Q58 CV (tár kikapcsolva, 6 GB VM), normalise kész; a C az első hívás előtt megállt a lefoglalt memória miatt (96,8% a modell betöltése után). Folytatás a Q77 után: `method_c.py run`, majd leállított konténerrel `evaluate.py` (parancsok: `spikes/reverse-matching/README.md`, „M1 part 2”). A félkész M1-kód és -eredmények még nincsenek commitolva.
 3. Utána egyetlen architect-kör (Q71): ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) Q69 ("nem találtam rá bizonyítékot a CV-ben"), a kinyerési ADR az M1 eredményével, és a Q70 ATS-alfejezet.
 4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). Hátra: B, A, C módszer (Q19, Q21, Q50, Q58, Q68).
 5. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).
