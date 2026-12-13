@@ -25,6 +25,7 @@ Módosítható fájlok:
   `RetrievalOutput`, `QueryVariants`, `ToolUnavailable`)
 - `src/esco_hr_agent/rag/__init__.py`, `state.py`, `nodes.py`, `graph.py`, `search.py`
 - `src/esco_hr_agent/prompts/rewrite_query.v1.md`
+- `src/esco_hr_agent/esco/catalogue.py`, `tests/unit/test_catalogue.py` (csak a `preferred_only`)
 - `tests/rag/test_grade.py`, `tests/rag/test_graph.py`, `tests/rag/test_search.py`,
   `tests/support/fakes.py` (`FakeRetriever`)
 
@@ -45,10 +46,13 @@ Nem része a kártyának:
   `dense_cos < tau_low`; (3) különben `ambiguous` az első 5 jelölttel. A `tau_low`: foglalkozás
   0,856, készség 0,851, készség `filter_uris` mellett 0,835 (DESIGN 6.1; `Settings.rag`).
 - **AC-4:** `exact` csak akkor, ha a `raw`/`hu`/`en` és a megadott `exact_terms` normalizált alakjai
-  (katalógus `exact_matches`) **pontosan egy** fogalomra mutatnak (és `filter_uris` esetén az a szűrt
+  (katalógus `exact_matches`) **pontosan egy** fogalomra mutatnak: foglalkozásnál csak az elsődleges címkéket
+  nézve (STATUS Q95), készségnél minden címkét (és `filter_uris` esetén az a szűrt
   halmazban van). Az egyező fogalom a találati lista első helyére kerül.
 - **AC-5 (negatív):** Ha egy címke két fogalomé, vagy a változatok más-más fogalomra mutatnak, az
-  ítélet `ambiguous`, nem `exact`.
+  ítélet `ambiguous`, nem `exact`. Foglalkozásnál a csak mellékcímkével egyező szó is `ambiguous`. Ilyenkor az
+  egyező fogalmak állnak a jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a fúzionált sorrend,
+  a listában nem szereplők utánuk URI szerint), a `tau_low`-tól függetlenül, és nincs újrafogalmazás.
 - **AC-6 (negatív):** `insufficient` esetén a `RagResult.hits` üres („a gyenge találatok nélkül”),
   de a `rag_traces`-be a kipróbált találatok bekerülnek.
 - **AC-7:** `insufficient` és `attempts < max_attempts` esetén új `formulate_query` jön: egy
@@ -62,11 +66,14 @@ Nem része a kártyának:
   RagResult` az algráfot hívja; `RagResult`: `verdict`, `hits` (legfeljebb 5: `uri`, `label`,
   `cos`, `lang`), `degraded`, `exact_label` (csak `exact`-nál), `attempts`.
 - **AC-10:** `Hit.dense_cos` minden, a kereső által adott találatnál megvan, kivéve a katalógusból
-  az első helyre emelt `exact` fogalmat, ha az nincs a fúzionált listában.
+  az előre emelt, címkével egyező fogalmat, ha az nincs a fúzionált listában.
 - **AC-11 (negatív):** Ha a kereső `ToolUnavailable`-t dob, a hiba felszínre jön (a hívó node fatal
   hibát ír); nincs néma üres eredmény.
 - **AC-12:** Az algráf minden csomópontja egy `TraceEvent`-et fűz a `trace`-hez; az `LlmCallRecord`-ok
   a `call_log`-ból kerülnek bele (T-03).
+- **AC-13:** A katalógus `exact_matches` metódusa (T-02) `preferred_only: bool = False` kulcsszavas paramétert
+  kap, a címketábla új oszlopából; `True` esetén csak az elsődleges magyar és angol címkék számítanak. Az
+  alapértelmezett viselkedés nem változik.
 
 ## Tesztterv
 
@@ -76,7 +83,7 @@ Nem része a kártyának:
 | AC-2 | `tests/rag/test_graph.py` | foglalkozás és készség első kísérlet; 0 LLM-hívás | mock |
 | AC-3 | `tests/rag/test_grade.py` | cos 0,857/0,855 foglalkozás; 0,852/0,850 készség; 0,836/0,834 szűrt | mock |
 | AC-4 | `tests/rag/test_grade.py` | pontos címke; szűrt halmazon kívüli egyezés → nem `exact` | mock |
-| AC-5 | `tests/rag/test_grade.py` | kétféle fogalom ugyanarra a címkére; változatok eltérő fogalmakra | mock |
+| AC-5 | `tests/rag/test_grade.py` | kétféle fogalom ugyanarra a címkére; változatok eltérő fogalmakra; „pénztáros” (egynek elsődleges, másiknak mellékcímke) → `exact`; csak mellékcímke („felszolgáló”) → `ambiguous`, az első helyen; küszöb alatti koszinusszal is | mock |
 | AC-6 | `tests/rag/test_search.py` | `insufficient` eredmény `hits == []`; trace tartalmazza | mock |
 | AC-7 | `tests/rag/test_graph.py` | újrafogalmazás után sikeres; a prompt tartalmazza a sikertelen címkéket | mock |
 | AC-8 | `tests/rag/test_graph.py` | mindig `insufficient` kereső: hívásszámok foglalkozásra és készségre | mock |
@@ -84,6 +91,7 @@ Nem része a kártyának:
 | AC-10 | `tests/rag/test_search.py` | `exact` fogalom nincs a kereső listájában | mock |
 | AC-11 | `tests/rag/test_search.py` | `FakeRetriever` `ToolUnavailable`-t dob | mock |
 | AC-12 | `tests/rag/test_graph.py` | trace-események száma és hívásrekordok | mock |
+| AC-13 | `tests/unit/test_catalogue.py` | „pénztáros” két URI, illetve csak elsődlegessel egy | mock |
 
 Fixture: T-02 mini-katalógus; `FakeRetriever(scripted={szöveg: RetrievalOutput})` a
 `tests/support/fakes.py`-ban; `MockBackend` a `rewrite_query.v1`-hez.

@@ -1,6 +1,6 @@
 # Tervezési dokumentum: HR-asszisztens ESCO-adatokon
 
-> **Állapot:** jóváhagyva, 2026-12-13 (STATUS Q90); az F1 mérései lezárva. A STATUS Q1–Q94
+> **Állapot:** jóváhagyva, 2026-12-13 (STATUS Q90); az F1 mérései lezárva. A STATUS Q1–Q95
 > döntései be vannak építve, nyitott kérdés nincs ([20.2](#202-nyitott-kérdések)). A döntések
 > indoklása az [ADR-ekben](adr/README.md), a mérések a [spikes/](../spikes/README.md) alatt vannak. Ahol egy szám
 > mérésből származik, ott a forrását is megadjuk; ahol becslés, ott ezt kiírjuk.
@@ -95,7 +95,7 @@ munkakör-profil kb. 1 perc, egy új CV feldolgozása kb. 2 perc (9.2).
 
 | # | Használati eset | Bemenet | Kimenet | Szándék (intent) |
 |---|---|---|---|---|
-| UC1 | Munkaköri leírásból ESCO-profil | szabad szöveg | foglalkozás (URI, ISCO-kód), kötelező és opcionális készségek; a foglalkozást a felhasználó erősíti meg 5 jelöltből (pontos címkeegyezésnél automatikus, de módosítható) | `job_profile` |
+| UC1 | Munkaköri leírásból ESCO-profil | szabad szöveg | foglalkozás (URI, ISCO-kód), kötelező és opcionális készségek; a foglalkozást a felhasználó erősíti meg 5 jelöltből (az elsődleges címkével való pontos egyezésnél automatikus, de módosítható) | `job_profile` |
 | UC2 | Önéletrajz készségei | 1–5 szintetikus CV (PDF vagy szöveg) | kinyert készségek a bizonyító CV-sorral és a javasolt ESCO-készséggel | `cv_skills` |
 | UC3 | Illesztés | munkakör (szöveg vagy korábbi választás) + 1–5 CV | jelöltenként háromállapotú készséglista: megvan / megerősítésre vár / „nem találtam rá bizonyítékot a CV-ben”; a megerősítés után lefedettség és összehasonlítás | `cv_match` |
 | UC4 | Interjú-előkészítés | jelölt (vagy csak munkakör) + interjúztatói naptárak | interjúkérdés minden készségre, amelyre nem találtunk bizonyítékot a CV-ben; legfeljebb 3 időpontjavaslat, meghívó-piszkozat, jóváhagyás után „küldés” | `interview_prep` |
@@ -369,7 +369,7 @@ flowchart TD
 |---|---|---|
 | `formulate_query` | Első kísérletnél determinisztikus: kisbetűsítés, írásjelek. Foglalkozásnál mindhárom lista ugyanazt a szöveget kapja (4.2), a pontos egyezést a `job_title`-re nézzük; készségnél a magyar lista és a sűrű keresés a `hu_term`, az angol lista az `en_term` alakot. Újrapróbálásnál az LLM magyar és angol kulcsszavas változatot ír (`{"terms_hu": [...], "terms_en": [...]}`), megkapva a sikertelen találatok címkéit is, hogy ne ugyanazt keresse; a magyar szavak a sűrű és a magyar BM25-listába, az angolok az angol BM25-listába mennek. | 0 az első, 1 minden további kísérletnél |
 | `hybrid_retrieve` | Három lista, mindegyik top-100: BM25 a magyar címkéken és leíráson (Snowball `hungarian` szótövezés), BM25 az angol címkéken (`english` szótövezés), és sűrű keresés az `intfloat/multilingual-e5-small` fp32 beágyazással (`query: ` előtag) a Qdrantban, **pontos** koszinusz-kereséssel (`exact=True`, ADR-004). Fúzió: fajtánként **súlyozott RRF** (`Σ w / (k + rang)`, állandók lent). Ha `filter_uris` adott, mindhárom lista csak ezen belül keres. Minden találat mellé a sűrű koszinusz is bekerül; ha a találat nincs a sűrű top-100-ban, a tárolt vektorából számoljuk. | 0 |
-| `grade` | **Determinisztikus** ítélet, sorrendben: (1) `exact`, ha a lekérdezés pontos címkeegyezés (lent); (2) `insufficient`, ha a fúzionált első találat sűrű koszinusza `< tau_low` (az érték a keresés módjától függ, lent); (3) egyébként `ambiguous`, a fúzionált lista első 5 jelöltjével emberi megerősítésre. Qdrant nélkül a (2) lépés kimarad, és az eredmény `degraded` (STATUS Q46; ha marad idő, 19.2). Pontszám alapú „biztos” sáv nincs (ADR-006, STATUS Q31, Q32). | 0 |
+| `grade` | **Determinisztikus** ítélet, sorrendben: (1) `exact`, ha a lekérdezés pontos címkeegyezés (lent); ha egyezik címkével, de nem `exact`, akkor `ambiguous`; (2) `insufficient`, ha a fúzionált első találat sűrű koszinusza `< tau_low` (az érték a keresés módjától függ, lent); (3) egyébként `ambiguous`, a fúzionált lista első 5 jelöltjével emberi megerősítésre. Qdrant nélkül a (2) lépés kimarad, és az eredmény `degraded` (STATUS Q46; ha marad idő, 19.2). Pontszám alapú „biztos” sáv nincs (ADR-006, STATUS Q31, Q32). | 0 |
 
 Az újrapróbálások számát a `max_attempts` korlátozza, a hurok megállását teszt bizonyítja (S2-ben
 ellenőriztük a mintát).
@@ -396,9 +396,17 @@ kifejezésekkel keres: új fejlesztői CV-ken kell majd újraillesztni, az M1 12
 összevont szóközök, levágott szélső írásjelek) a fajta minden magyar és angol, elsődleges és
 alternatív címkéjét tartalmazza. A `grade` a lekérdezés normalizált változatait (`raw`, `hu`, `en`)
 veti össze vele. `exact` csak akkor, ha az egyező változatok **pontosan egy** fogalomra mutatnak
-(és `filter_uris` esetén az a szűrt halmazban van); ha egy címke több fogalomé, vagy a változatok
-más-más fogalomra mutatnak, az ítélet `ambiguous`. Az egyező fogalom az eredmény első helyére
-kerül, mögötte a fúzionált lista, hogy a felület az alternatívákat is mutathassa. Foglalkozásnál a
+(és `filter_uris` esetén az a szűrt halmazban van). Foglalkozásnál csak az **elsődleges** magyar vagy
+angol címke számít (STATUS Q95); készségnél minden címke. Ha az egyezés több fogalomra mutat, vagy
+foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül, és az egyező
+fogalmak állnak a felajánlott jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a
+fúzionált sorrend szerint). Ok, a teljes v1.2.1 kiadáson mérve: 3 039 foglalkozásból 570 magyar elsődleges
+címkéje más foglalkozásnál is szerepel („könyvelő”: 6), és ebből 566-nál csak egynek az elsődleges címkéje;
+fordítva, az „asszisztens” egyetlen foglalkozás mellékcímkéje, és tévesen „reklámügyintéző-asszisztens”
+lenne belőle.
+
+Az `exact` fogalom az eredmény első helyére kerül, mögötte a fúzionált lista, hogy a felület az
+alternatívákat is mutathassa. Foglalkozásnál a
 `plan` rövid munkakörnevét (`job_title`) vetjük össze a címkékkel, ezért a pontos egyezés egy hosszú
 álláshirdetésen is működik (STATUS Q45); az egyezést kód dönti el, nem a modell.
 

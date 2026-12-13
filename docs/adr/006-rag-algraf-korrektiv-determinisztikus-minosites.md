@@ -1,7 +1,8 @@
 # ADR-006: RAG-algráf: Corrective RAG szerkezet, determinisztikus minősítéssel
 
 - **Állapot:** Elfogadva, 2026-12-12: szerkezet, pontszám és küszöbök (R1; STATUS Q31, Q32, Q35,
-  Q36, Q38, Q39, Q43, Q44, Q46); 2026-12-13: külön küszöb a `cv_match`-hez (M1; STATUS Q50, Q78)
+  Q36, Q38, Q39, Q43, Q44, Q46); 2026-12-13: külön küszöb a `cv_match`-hez (M1; STATUS Q50, Q78),
+  foglalkozásnál csak az elsődleges címke `exact` (STATUS Q95)
 - **Dátum:** 2026-12-11 (a küszöbök és a `rerank` csomópont elhagyása: 2026-12-12)
 - **Kapcsolódik:** DESIGN 4.3, 5.2, 6., 11.3 fejezet, ADR-004, ADR-008, ADR-009, ADR-013; mérés:
   [`spikes/reranker/`](../../spikes/reranker/README.md) (R1, 5. fejezet),
@@ -50,7 +51,9 @@ foglalkozás 50,6% [42,8; 57,8], készség 49,0% [39,0; 59,0].
 - **A `grade` determinisztikus, sorrendben:**
   1. **`exact`**, ha a normalizált lekérdezés (NFC, kisbetű, szóközök és szélső írásjelek
      egységesítve) pontosan egy, az adott fajtájú (és `filter_uris` esetén a szűrt halmazba eső)
-     fogalom magyar vagy angol, elsődleges vagy alternatív címkéjével egyezik. Ez katalógus-
+     fogalom címkéjével egyezik: készségnél bármelyik magyar vagy angol címkével, foglalkozásnál
+     csak az **elsődlegessel** (STATUS Q95). Más címkeegyezésnél (több fogalom, vagy foglalkozásnál csak
+     mellékcímke) az ítélet `ambiguous`, az egyező fogalmakkal a lista elején. Ez katalógus-
      lekérdezés, nem pontszám. Ez az egyetlen automatikus elfogadás (STATUS Q31, Q32).
   2. **`insufficient`**, ha a fúzionált első találat sűrű koszinusza `< tau_low`:
      **foglalkozás 0,856; készség a teljes katalógusban 0,851; készség egy foglalkozás készségeire
@@ -88,6 +91,11 @@ foglalkozás 50,6% [42,8; 57,8], készség 49,0% [39,0; 59,0].
   vagy a qint8 változat saját illesztést kíván (ADR-008).
 - A sűrű koszinusz akkor is kell, ha az első találat csak a BM25-listákból jött: ilyenkor a kód a
   tárolt vektorából számolja (a fúzionált első találat a sűrű top-100-ban jellemzően benne van).
+- Foglalkozásnál a mellékcímke nem elég az automatikus elfogadáshoz (Q95, a teljes v1.2.1 kiadáson mérve):
+  570 foglalkozás magyar elsődleges címkéje más foglalkozásnál is szerepel, és ebből 566-nál csak egynek az
+  elsődleges címkéje, tehát a régi szabály fölöslegesen kérdezett volna. Fordítva, 37 206 címke egyetlen
+  foglalkozás mellékcímkéje, és ezek közt van téves megfelelés is (területfejlesztő → ingatlanfejlesztő). Az
+  ára egy kattintás olyankor, amikor a felhasználó mellékcímkét ír be („pincér”).
 - A pontos címkeegyezés aránya az R1 készletein nem mérhető (a lekérdezések szerkezetükből
   adódóan nem címkék); CV-említéseken 1,1% (3/265, M1), foglalkozásnévre az F4 méri.
 - Az algráf külön lefordított gráf, saját tesztekkel; a fő gráf a `search_esco` függvényen át
