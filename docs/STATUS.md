@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2); 2. rész: E0 (teljes ESCO-letöltés) kész, M1 fejlesztői készlet kész (v0 címkék); E1 kész (e5-small fp32, `labels_desc`); R1 kész (súlyozott RRF, reranker ki, küszöbök); L2, L1 és az M1 A/C módszere Dockerre, az M1 a második címkézésre vár; L2, L1 és az M1 A/C módszere Dockerre vár | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 dev set és egyeztetett címkék kész, B módszer kész; hátra: M1 A és C módszere (Docker-újraindításra vár, Q74), utána egy dokumentációs kör (Q71) | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
