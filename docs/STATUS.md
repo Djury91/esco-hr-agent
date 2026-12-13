@@ -105,16 +105,15 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q75 | `.wslconfig`: `memory=6GB` (most 8GB). Mérés 8 GB-tal, betöltött modellel (2026-12-13): a VM a teljes 8 GB-ot lefoglalja (vmmemWSL private 8,0 GB; a VM-en belül 4,4 GB használt + 3,5 GB lapgyorsítótár), a Windows szabad memóriája 1,4–2,4 GB, a commit 20,4 / 21,1 GB. Az M1-hez a VM-ben csak az Ollama fut (konténer 3,8 GiB); 6 GB-tal a gyorsítótár korlátos, a Windows-oldalon kb. 3,5 GB marad. Ehhez még egy `wsl --shutdown` és Docker Desktop-újraindítás kell. A termék VM-kerete (Ollama + Qdrant + API) az F4-ben mérve dől el (DESIGN §12, ADR-012) | F1 |
 | Q76 | Az F4 terheléses teszt egyszer `use_mmap: true` Ollama-opcióval is mér: CPU-n az Ollama alapból kikapcsolja az mmap-et, ezért a modell kétszer foglal memóriát (saját másolat + fájlgyorsítótár). Ha a sebesség nem romlik érdemben, az ADR-012 erre vált | F4 |
 | Q77 | Windows lapozófájl: egyéni méret a C:-n, kezdő 8192 MB, legnagyobb 16384 MB (most rendszer által kezelt, 3 GB; C: 137 GB szabad). Ok: a 6 GB-os VM a modell betöltése után a teljes keretét lefoglalja, a VM-en kívül kb. 12–14 GB már le van foglalva, így a lefoglalt memória a korlát 95–97%-án áll, és a C módszer memóriafigyelője (90%) az első hívás előtt megállt. 8 GB-tal a korlát kb. 24 GB, a modellfutás kb. 85% körül marad. A beállítás a felhasználó gépén, rendszergazdaként; újraindítást kérhet. A referenciaprofil (16 GB gép: 6 GB VM, ≥ 8 GB lapozófájl, futás közben más nehéz program nélkül) a DESIGN §12-be és az ADR-012-be kerül a dokumentációs körben | F1 |
-
-### Nyitott
-
-| ID | Javaslat | Fázis |
-|---|---|---|
 | Q78 | A `cv_match` saját `tau_low`-t kap: 0,835 (a Q50 szabálya szerint újraillesztett két érték, 0,835 és 0,839 közül az alacsonyabb) a katalógus 0,851 helyett. Hatás az M1 12 CV-jén: az `insufficient` miatt elvesző valódi kötelező készségek aránya csökken (a felkínált listák visszahívása 57,7% → 73,8%), a megerősítendő kötelező sorok száma CV-nként 11,8 → 16,2. Az A rövid keresőkifejezéseire később új fejlesztői adaton illesztjük újra, ezen a 12 CV-n nem | F1 |
 | Q79 | A B módszer (mondatonkénti keresés LLM nélkül, 0,2 s/CV) nem kerül az első változatba; az F4-ben ablációként mérjük mint a megerősítési lista második forrását. Utólagos M1-adat: 0,835-nél a visszahívás 73,8% → 88,5%, de a kötelező sorok többsége (CV-nként 26,75-ből 22,1) megerősítésre várna | F4 |
 | Q80 | A Q58 folytató hívása minden olyan sort megkap, amelyre az első válasz nem hivatkozott (a fejlécsorok nélkül), nem csak az utolsó hivatkozott sor utániakat. Ok: a 32 soros CV-n a kihagyott 3 sor az utolsó hivatkozott sor előtt volt. Egy CV-hez továbbra is legfeljebb egy folytató hívás tartozik | F1 |
 | Q81 | Az A módszert nem futtatjuk újra háromszor (kb. 80 perc). Az ADR kimondja, hogy az A számai CV-nként egyetlen futásból valók, és a futások közti szórás nincs az intervallumokban; az ismétléseket az F4 eval méri | F1 |
 | Q82 | A szintetikus CV-k készségkinyerése a telepítéskor egyszer lefut, és gyorsítótárba kerül (DESIGN O1: CV-hash + promptverzió + modelldigest). Ok: mért költség CV-nként kb. 2 perc, három CV-nél kb. 6 perc a tervezett 4,5 helyett, és a temperature 0 kimenet sem ismételhető; így a bemutató gyors, és ugyanarra a CV-re mindig ugyanaz az eredmény. A terheléses teszt gyorsítótár nélkül is mér | F1 |
+
+### Nyitott
+
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
