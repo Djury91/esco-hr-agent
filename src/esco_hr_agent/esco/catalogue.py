@@ -14,6 +14,7 @@ import sqlite3
 import tempfile
 import threading
 import unicodedata
+from collections import Counter
 from collections.abc import Collection, Iterable
 from pathlib import Path
 from types import TracebackType
@@ -120,6 +121,44 @@ def _label_keys(record: Occupation | Skill) -> dict[str, bool]:
     return keys
 
 
+def _paired_names(record: Occupation | Skill) -> tuple[str, ...]:
+    """Both halves of a paired occupation name ("pincér/pincérnő"), normalised, or nothing.
+
+    Only two single words are a pair: in "üzemek irányítója/vezetője" the second half alone is
+    no name.
+    """
+    if not isinstance(record, Occupation):
+        return ()
+    halves = tuple(normalise_label(half) for half in record.preferred_label.hu.split("/"))
+    if len(halves) != 2 or any(not half or " " in half for half in halves):
+        return ()
+    return halves
+
+
+def _label_rows(records: list[Occupation | Skill]) -> list[tuple[str, str, str, int]]:
+    """The rows of the label table: kind, normalised label, URI, primary or not.
+
+    Half of a paired name counts as a primary name when no other occupation has it as any label
+    (STATUS Q97). ESCO names 13 occupations this way; without this, "pincér" would be only an
+    alternative label and the user would be asked for no reason.
+    """
+    labels = {record.uri: _label_keys(record) for record in records}
+    pairs = {record.uri: _paired_names(record) for record in records}
+    for uri, halves in pairs.items():
+        for half in halves:
+            labels[uri].setdefault(half, False)
+    holders = Counter(
+        key for record in records if record.kind == "occupation" for key in labels[record.uri]
+    )
+    for uri, halves in pairs.items():
+        labels[uri].update({half: True for half in halves if holders[half] == 1})
+    return [
+        (record.kind, key, record.uri, int(primary))
+        for record in records
+        for key, primary in labels[record.uri].items()
+    ]
+
+
 def _insert_all(
     connection: sqlite3.Connection, records: list[Occupation | Skill], release: str
 ) -> None:
@@ -131,14 +170,7 @@ def _insert_all(
         "INSERT INTO concept VALUES (?, ?, ?)",
         [(record.uri, record.kind, record_to_line(record)) for record in records],
     )
-    connection.executemany(
-        "INSERT INTO label VALUES (?, ?, ?, ?)",
-        [
-            (record.kind, key, record.uri, int(preferred))
-            for record in records
-            for key, preferred in _label_keys(record).items()
-        ],
-    )
+    connection.executemany("INSERT INTO label VALUES (?, ?, ?, ?)", _label_rows(records))
     skill_uris = {record.uri for record in records if isinstance(record, Skill)}
     for record in records:
         if isinstance(record, Occupation):
@@ -324,7 +356,8 @@ class Catalogue:
     ) -> frozenset[str]:
         """The concepts of the kind that have the normalised text as a label (DESIGN 6.1).
 
-        With `preferred_only` only the primary (Hungarian or English preferred) labels count.
+        With `preferred_only` only the primary labels count: the Hungarian and English preferred
+        ones, and the halves of a paired name that no other occupation has (STATUS Q97).
         """
         key = normalise_label(text)
         if not key:

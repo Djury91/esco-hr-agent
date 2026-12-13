@@ -171,12 +171,16 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q94 | A terv 21 apró pontosítása (`docs/tasks/README.md`, P1–P21) bekerül a DESIGN megnevezett fejezeteibe | F2 |
 | Q95 | Foglalkozásnál a pontos egyezés (`exact`) csak az **elsődleges** címkére érvényes: ha a beírt szó pontosan egy foglalkozás elsődleges címkéje, a rendszer elfogadja; ha csak mellékcímke, visszakérdez, és az egyező foglalkozások állnak a lista elején. Ok: ma a „könyvelő” fölöslegesen visszakérdez (570 ilyen címke, ebből 566-ot a szabály megold), az „asszisztens” viszont kérdés nélkül „reklámügyintéző-asszisztens” lesz. Érinti: DESIGN 6.1, ADR-006, T-04. | F3, a T-04 előtt |
 | Q96 | A modell által kiemelt munkakörnév (`job_title`) csak akkor adhat automatikus egyezést, ha a szavai a felhasználó szövegében is szerepelnek, ragozva is („szakácsot” → „szakács”). Ha nem, a keresés ugyanúgy lefut, de a felhasználó választ. Kód ellenőrzi (magyar szótövező), modellhívás nélkül. Érinti: DESIGN 4.2, 4.3, 6.1, T-06 AC-18. | F3, a T-06 előtt |
+| Q97 | Az ESCO 13 foglalkozást páros néven tart nyilván („pincér/pincérnő”). A pár mindkét tagja elsődleges névnek számít, így a „Pincért keresek” kérésre a rendszer nem kérdez vissza. Ha egy tag más foglalkozásnak is neve, akár mellékneve („portás”, „titkár”, „hostess”), marad a visszakérdezés. A Q95 kiegészítése. Érinti: DESIGN 6.1, ADR-006, a katalógus címketáblája. | F3, a T-13 előtt |
 
 ### Nyitott
 
 | ID | Javaslat | Hol |
 |---|---|---|
-| Q97 | Az ESCO 13 foglalkozást páros néven tart nyilván („pincér/pincérnő”, „titkár/titkárnő”, „portás/portásnő”). Javaslat: a pár mindkét tagja számítson elsődleges névnek, így a „Pincért keresek” kérésre a rendszer nem kérdez vissza fölöslegesen. Ha egy tag más foglalkozásnak is neve („portás”), marad a visszakérdezés. A Q95 szabályának kiegészítése | T-13 előtt |
+| Q98 | Az ágensleírások javítása a 2026-12-13-i audit szerint (12 fájl): a skillek valóban betöltődnek, csomagszintű átnézés, elavult állítások (reranker, `examples/`, modellcímke, PATH) törlése. | bármikor; a következő ágens előtt a leghasznosabb |
+| Q99 | A code-reviewer a repón kívüli másolatban hibákat építhet be, hogy kiderüljön, elkapják-e a tesztek. A repót továbbra sem módosíthatja. | a 4. csomag átnézése előtt |
+| Q100 | A `local-llm` skill szövege: a mock a terheléses tesztben is futhat, ahogy a DESIGN és a `config.py` engedi. | F4 előtt |
+| Q101 | Munkamegosztás a `CLAUDE.md`-ben: ágens kapja az M kártyát, a garancia-teszteket, a csomag átnézését és a hosszú mérést; az S kártyát, az átnézés javításait és az egyfájlos munkát a fő munkamenet végzi. | az 5. csomag előtt |
 
 ### A felhasználó teendője (nem döntés)
 

@@ -1,6 +1,6 @@
 # Tervezési dokumentum: HR-asszisztens ESCO-adatokon
 
-> **Állapot:** jóváhagyva, 2026-12-13 (STATUS Q90); az F1 mérései lezárva. A STATUS Q1–Q95
+> **Állapot:** jóváhagyva, 2026-12-13 (STATUS Q90); az F1 mérései lezárva. A STATUS Q1–Q97
 > döntései be vannak építve, nyitott kérdés nincs ([20.2](#202-nyitott-kérdések)). A döntések
 > indoklása az [ADR-ekben](adr/README.md), a mérések a [spikes/](../spikes/README.md) alatt vannak. Ahol egy szám
 > mérésből származik, ott a forrását is megadjuk; ahol becslés, ott ezt kiírjuk.
@@ -408,7 +408,9 @@ kifejezésekkel keres: új fejlesztői CV-ken kell majd újraillesztni, az M1 12
 alternatív címkéjét tartalmazza. A `grade` a lekérdezés normalizált változatait (`raw`, `hu`, `en`)
 veti össze vele. `exact` csak akkor, ha az egyező változatok **pontosan egy** fogalomra mutatnak
 (és `filter_uris` esetén az a szűrt halmazban van). Foglalkozásnál csak az **elsődleges** magyar vagy
-angol címke számít (STATUS Q95); készségnél minden címke. Ha az egyezés több fogalomra mutat, vagy
+angol címke számít (STATUS Q95); készségnél minden címke. A páros magyar nevek („pincér/pincérnő”, 13 foglalkozás)
+mindkét tagja elsődleges névnek számít, ha más foglalkozásnak nincs ilyen címkéje (STATUS Q97); a „titkár” vagy a
+„hostess” más foglalkozásnak is neve, ott marad a választás. Ha az egyezés több fogalomra mutat, vagy
 foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül (akkor is, ha az egyik
 bemenet egy foglalkozás elsődleges, a másik egy másik foglalkozás mellékcímkéje), és az egyező
 fogalmak állnak a felajánlott jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a
