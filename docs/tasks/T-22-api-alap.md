@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-07, T-11, T-12, T-15, T-17 |
 | Állapot | new |
 | Ág | `feat/t-22-api-alap` |

@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 2. szelet (interjú és jóváhagyás) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-01 |
 | Állapot | new |
 | Ág | `feat/t-30-idopontkereso` |

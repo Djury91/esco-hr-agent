@@ -9,8 +9,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
-| F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész, jóváhagyásra vár (Q91–Q94) | felhasználó |
-| F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
+| F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: 1. csomag (T-01–T-03) | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -19,52 +19,52 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | ID | Cím | Méret | Függ | Állapot | Ág | Utolsó átadás |
 |---|---|---|---|---|---|---|
 | T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | new | `feat/t-01-projektvaz` | – |
-| T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet) | M | T-01 | new | `feat/t-02-esco-katalogus` | – |
-| T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet) | M | T-01 | new | `feat/t-03-llm-mag` | – |
+| T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | new | `feat/t-02-esco-katalogus` | – |
+| T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | new | `feat/t-03-llm-mag` | – |
 | T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | new | `feat/t-04-rag-algraf` | – |
 | T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | new | `feat/t-05-fo-allapot-utvalasztok` | – |
-| T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet) | M | T-02, T-03, T-04, T-05 | new | `feat/t-06-vaz-csomopontok` | – |
-| T-07 | Ollama-háttér és a kliens szabályai (1. szelet) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
-| T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet) | M | T-01 | new | `feat/t-08-esco-letolto` | – |
-| T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet) | M | T-02, T-08 | new | `feat/t-09-normalizalas-snapshot` | – |
-| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet) | M | T-02 | new | `feat/t-10-bm25-es-fuzio` | – |
-| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet) | M | T-01 | new | `feat/t-11-beagyazo` | – |
-| T-12 | Qdrant-tár és a hibrid kereső (1. szelet) | M | T-04, T-10, T-11 | new | `feat/t-12-qdrant-es-hibrid-kereso` | – |
-| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet) | M | T-09, T-10, T-11, T-12 | new | `feat/t-13-betolto-pipeline` | – |
+| T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | new | `feat/t-06-vaz-csomopontok` | – |
+| T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
+| T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-08-esco-letolto` | – |
+| T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | new | `feat/t-09-normalizalas-snapshot` | – |
+| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | new | `feat/t-10-bm25-es-fuzio` | – |
+| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-11-beagyazo` | – |
+| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/t-12-qdrant-es-hibrid-kereso` | – |
+| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | new | `feat/t-13-betolto-pipeline` | – |
 | T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/t-14-pii-maszkolas` | – |
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/t-15-guard-input` | – |
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | new | `feat/t-16-cv-kinyeres` | – |
-| T-17 | Kinyerési gyorsítótár (1. szelet) | S | T-16 | new | `feat/t-17-kinyeresi-gyorsitotar` | – |
+| T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | new | `feat/t-17-kinyeresi-gyorsitotar` | – |
 | T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | new | `feat/t-18-illesztes-es-lefedettseg` | – |
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | new | `feat/t-19-assess-candidate` | – |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | new | `feat/t-20-hivatkozas-ellenorzo` | – |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/t-21-compose-answer` | – |
-| T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
-| T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
+| T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
+| T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
 | T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | new | `feat/t-24-megerosites-es-esco-vegpont` | – |
 | T-25 | Bemutató önéletrajzok és a bemutató mock háttér (1. szelet, solo) | M | T-03, T-04, T-06, T-15, T-16, T-21 | new | `feat/t-25-bemutato-cv-k-es-mock` | – |
-| T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet) | M | T-23, T-25 | new | `feat/t-26-felulet-alap` | – |
-| T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet) | M | T-24, T-26 | new | `feat/t-27-felulet-keszseg-megerosites` | – |
+| T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet, solo) | M | T-23, T-25 | new | `feat/t-26-felulet-alap` | – |
+| T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet, solo) | M | T-24, T-26 | new | `feat/t-27-felulet-keszseg-megerosites` | – |
 | T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | new | `feat/t-28-docker-es-compose` | – |
-| T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet) | M | T-28 | new | `feat/t-29-memoria-meres` | – |
-| T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet) | M | T-01 | new | `feat/t-30-idopontkereso` | – |
+| T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | new | `feat/t-29-memoria-meres` | – |
+| T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | new | `feat/t-30-idopontkereso` | – |
 | T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | new | `feat/t-31-meghivo-es-kimeno-level` | – |
 | T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18 | new | `feat/t-32-interju-megkotesek-es-kerdesek` | – |
 | T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | new | `feat/t-33-interju-es-jovahagyas` | – |
-| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet) | M | T-19, T-21, T-22 | new | `feat/t-34-cv-skills-es-pdf` | – |
-| T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (2. szelet) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
-| T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista, korlátozott mód jelzése (2. szelet) | M | T-27, T-33, T-34, T-35 | new | `feat/t-36-felulet-interju` | – |
-| T-37 | `calibrate` és `warm-cache` (3. szelet) | M | T-07, T-17, T-25, T-28, T-29 | new | `feat/t-37-calibrate-es-warm-cache` | – |
+| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-34-cv-skills-es-pdf` | – |
+| T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
+| T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | new | `feat/t-36-felulet-interju` | – |
+| T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | new | `feat/t-37-calibrate-es-warm-cache` | – |
 | T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | new | `feat/t-38-ertekelesi-keszlet-1` | – |
 | T-39 | Értékelő készlet II: C és D kérdések, CV-k, gold készségek (F4, 3. szelet, solo) | M | T-38 | new | `feat/t-39-ertekelesi-keszlet-2` | – |
-| T-40 | Értékelő futtató: kliens, orákulum, folytatható futás (F4, 3. szelet) | M | T-24, T-29, T-36, T-39 | new | `feat/t-40-ertekelo-futtato` | – |
-| T-41 | Értékelő mérőszámok, Wilson-intervallum, jelentés (F4, 3. szelet) | M | T-40 | new | `feat/t-41-ertekelo-merok` | – |
-| T-42 | Visszakeresési értékelés a félretett félen és az LLM nélküli ablációk (F4, 3. szelet) | M | T-12, T-13, T-41 | new | `feat/t-42-visszakereses-ablaciok` | – |
-| T-43 | A B módszer mint a megerősítési lista második forrása, ablációs kód (F4, 3. szelet) | S | T-18, T-41 | new | `feat/t-43-b-modszer-ablacio` | – |
-| T-44 | Az értékelés lefuttatása: orákulum, három alapfutás, qwen3-abláció (F4, 3. szelet) | S | T-37, T-41, T-42, T-43 | new | `feat/t-44-ertekeles-futtatasa` | – |
-| T-45 | Terheléses kliens: kéréskeverék, ember nélküli lépések, mérőszámok (F4, 3. szelet) | M | T-24, T-29, T-33, T-36 | new | `feat/t-45-terheles-kliens` | – |
-| T-46 | Terheléses mátrix, kalibrációs becslés, jelentés és a két kapcsoló szabálya (F4, 3. szelet) | M | T-37, T-45 | new | `feat/t-46-terheles-matrix` | – |
-| T-47 | A terheléses teszt lefuttatása és a jelentés (F4, 3. szelet) | S | T-44, T-46 | new | `feat/t-47-terheles-futtatasa` | – |
+| T-40 | Értékelő futtató: kliens, orákulum, folytatható futás (F4, 3. szelet, solo) | M | T-24, T-29, T-36, T-39 | new | `feat/t-40-ertekelo-futtato` | – |
+| T-41 | Értékelő mérőszámok, Wilson-intervallum, jelentés (F4, 3. szelet, solo) | M | T-40 | new | `feat/t-41-ertekelo-merok` | – |
+| T-42 | Visszakeresési értékelés a félretett félen és az LLM nélküli ablációk (F4, 3. szelet, solo) | M | T-12, T-13, T-41 | new | `feat/t-42-visszakereses-ablaciok` | – |
+| T-43 | A B módszer mint a megerősítési lista második forrása, ablációs kód (ha marad idő, solo) | S | T-18, T-41 | new | `feat/t-43-b-modszer-ablacio` | – |
+| T-44 | Az értékelés lefuttatása: orákulum, három alapfutás, qwen3-abláció (F4, 3. szelet, solo) | S | T-37, T-41, T-42 | new | `feat/t-44-ertekeles-futtatasa` | – |
+| T-45 | Terheléses kliens: kéréskeverék, ember nélküli lépések, mérőszámok (F4, 3. szelet, solo) | M | T-24, T-29, T-33, T-36 | new | `feat/t-45-terheles-kliens` | – |
+| T-46 | Terheléses mátrix, kalibrációs becslés, jelentés és a két kapcsoló szabálya (F4, 3. szelet, solo) | M | T-37, T-45 | new | `feat/t-46-terheles-matrix` | – |
+| T-47 | A terheléses teszt lefuttatása és a jelentés (F4, 3. szelet, solo) | S | T-44, T-46 | new | `feat/t-47-terheles-futtatasa` | – |
 | T-48 | README (F5, 3. szelet, solo) | M | T-28, T-36, T-44, T-47 | new | `docs/t-48-readme` | – |
 
 ## Döntések
@@ -165,15 +165,14 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q88 | Előre rögzített átállási szabály a Q73/Q76 méréseihez (ADR-012): prompt-gyorsítótár 1 024 MiB-bal, ha legalább 15%-kal gyorsabb és a memóriahatárok teljesülnek; `use_mmap`, ha a decode legfeljebb 5%-kal lassul és legalább 1 GB memória felszabadul | F4 |
 | Q89 | A Q83 mérésének újraindítása. Az első indítást a Claude Code alacsony memória miatt kb. 20 másodperc után leállította, a modell betöltésekor (háttérfolyamat volt); eredmény nem született, a konténer leállítva. Újraindítás előtérben, 2–3 CV-s szakaszokban (egyenként legfeljebb 10 perc, CV-nként mentve), a futtató saját memóriafigyelőjével (leáll 1,5 GB szabad memória alatt vagy 90%-os lefoglaltságnál). Lefutott 2026-12-13-án, öt szakaszban, memóriahiba nélkül | F1 |
 | Q90 | F1-kapu: a `docs/DESIGN.md` és az ADR 001–013 jóváhagyása. Utána PR a `docs/f1-design` ágból a `main`-be, squash-merge, az ág törlése (Q60), és indul az F2: a task-planner megírja a kártyákat a DESIGN 19.2 szeletei szerint | F1 |
-
-### Nyitott
-
-| ID | Javaslat | Fázis |
-|---|---|---|
 | Q91 | F2-kapu: a 48 feladatkártya elfogadása (`docs/tasks/`). Utána PR, squash-merge, az ág törlése, és indul az F3 az 1. csomaggal | F2 |
 | Q92 | Munkamenet: 19 munkacsomag, csomagonként egy ág, PR és átnézés; külön test-engineer csak a 13 garancia-kártyánál, a többi `solo` (`docs/tasks/README.md`). A CLAUDE.md „card by card” sora ehhez igazodik | F3 |
 | Q93 | A T-35 (keresés Qdrant nélkül) és a T-43 (B-abláció) a sor végére kerül, a DESIGN 19.2 „ha marad idő” listájára. A B hatását az M1 már 12 CV-n megmérte, az F4 csak 6-on tudná; Qdrant nélkül a rendszer T-35 nélkül is őszinte hibát ad | F2 |
 | Q94 | A terv 21 apró pontosítása (`docs/tasks/README.md`, P1–P21) bekerül a DESIGN megnevezett fejezeteibe | F2 |
+
+### Nyitott
+
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
@@ -182,7 +181,7 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 ### Következő lépések (átadás új sessionnek)
 
 1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
-2. **F2 folyamatban:** a task-planner ágens megírja a kártyákat a `docs/tasks/` alá, a DESIGN 19.2 három szelete szerint (Q84), a `docs/f2-tasks` ágon. A vezénylő átnézi, a felhasználó jóváhagyja, utána PR.
-3. **F3:** kártyánként saját ág és PR; sorrend: test-engineer → implementer → code-reviewer. Cél az 1. szelet: korán végigfutó változat. Az F3 első teljes indításakor mérni kell a teljes termék memóriáját a 6 GB-os VM-ben (DESIGN 12.2).
+2. **F2 lezárva** (Q91–Q94): 48 kártya, 19 munkacsomag, a terv 21 pontosítása átvezetve a DESIGN-ba.
+3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. Cél a 2. csomag: a járó váz. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
 4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9,5 óra, két éjszaka (DESIGN 15.4, 16.1).
 5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

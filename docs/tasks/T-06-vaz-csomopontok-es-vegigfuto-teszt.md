@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-02, T-03, T-04, T-05 |
 | Állapot | new |
 | Ág | `feat/t-06-vaz-csomopontok` |
@@ -79,6 +79,13 @@ Nem része a kártyának:
   megvan és nincs új `job_title`, a foglalkozást a katalógusból tölti be interrupt nélkül; ismeretlen
   URI esetén fatal `ErrorEvent` (`unknown_session_occupation`).
 - **AC-14:** Minden csomópont pontosan egy `TraceEvent`-et ad hozzá; a gráf `recursion_limit=25`-tel fut.
+- **AC-15 (negatív):** Ha a kereső `ToolUnavailable`-t dob, a `resolve_occupation` fatal `ErrorEvent`-et ír, és a válasz:
+  „A keresés átmenetileg nem elérhető, kérlek próbáld újra később.”, `status == "unavailable"`; találatot nem mutat.
+- **AC-16 (részfeladatok):** `build_subtasks(intent, cv_count, has_occupation) -> list[str]` a kérést részfeladatokra bontja
+  (DESIGN 4.2), és a `plan.subtasks`-ba írja, végrehajtási sorrendben. Például `interview_prep` két CV-vel:
+  foglalkozás keresése → A jelölt értékelése → B jelölt értékelése → interjú-előkészítés → jóváhagyás → válasz.
+  Tiszta függvény, a négy szándékra és a hatókörön kívüli kérésre is kész; a lista megfelel a tényleges útvonalnak
+  (a `job_profile` e2e teszt a nyomkövetéssel veti össze; a T-19 és a T-33 a saját útvonalával).
 
 ## Tesztterv
 
@@ -98,6 +105,8 @@ Nem része a kártyának:
 | AC-12 | `tests/graph/test_skeleton_e2e.py` | üres; 3 001 karakter; 3 000 karakter még rendben | mock |
 | AC-13 | `tests/graph/test_nodes_select.py` | session URI; ismeretlen URI | mock |
 | AC-14 | `tests/graph/test_skeleton_e2e.py` | trace-események száma | mock |
+| AC-15 | `tests/graph/test_skeleton_e2e.py` | `FakeRetriever` `ToolUnavailable`-t dob | mock |
+| AC-16 | `tests/graph/test_nodes_plan.py`, `tests/graph/test_skeleton_e2e.py` | minden szándék, 0–5 CV; egyezés a nyomkövetéssel | mock |
 
 Fixture: `InMemoryRawStore` (`tests/support/graph.py`), T-02 mini-katalógus (`mini_catalogue`), `FakeRetriever` (T-04), `MockBackend` szkriptek,
 `InMemorySaver` checkpointer (a pontos nevet a telepített LangGraph-ban ellenőrizd).

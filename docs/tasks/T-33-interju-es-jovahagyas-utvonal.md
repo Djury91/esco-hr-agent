@@ -68,7 +68,8 @@ Nem része a kártyának:
   jóváhagyási payloadban is szerepel; az `interview_prep` megkötést csak ennél a szándéknál őrzi meg a `plan`.
 - **AC-13:** `GET /v1/outbox` a „kiküldött” meghívókat adja (a címzett valódi adata nélkül a válaszban: csak a
   helyőrző, tárgy, időpont, nyugta); üres, amíg nincs jóváhagyás.
-- **AC-14:** A `features` kiegészül `interview_prep`-pel; a „nem érhető el” ág már csak a `cv_skills`-re
+- **AC-14:** A `plan.subtasks` (T-06) megfelel az `interview_prep` nyomkövetésének. A `features` kiegészül
+  `interview_prep`-pel; a „nem érhető el” ág már csak a `cv_skills`-re
   érvényes (T-34 előtt).
 - **AC-15:** A `DemoMockBackend` (T-25) kap egy szabályt az `interview_questions.v1`-re, és az `interview_prep` útvonal
   mock módban szkript nélkül végigfut a jóváhagyásig. A `langchain_tools` (T-24) kiegészül: `find_interview_slots`,

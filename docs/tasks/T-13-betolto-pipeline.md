@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-09, T-10, T-11, T-12 |
 | Állapot | new |
 | Ág | `feat/t-13-betolto-pipeline` |

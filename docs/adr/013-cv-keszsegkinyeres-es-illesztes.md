@@ -150,7 +150,8 @@ A `cv_skills` útvonal (nincs célfoglalkozás, a teljes katalógusban keres) a 
 B ingyen van (0,2 s CV-nként), és a hibáit az ember látná. Ha minden javaslata bekerülne a 0,835-ös
 A-lista mellé, a lista visszahívása 73,8%-ról 88,5%-ra nőne, de a foglalkozások átlagosan 26,75
 kötelező készségéből 22,1 várna megerősítésre, vagyis a lista alig szűrne (utólag számolva, az M1
-adatain). Az F4 ablációként méri, mint a megerősítési lista második forrását (STATUS Q79).
+adatain). Az F4 ablációként méri, mint a megerősítési lista második forrását (STATUS Q79), ha
+marad rá idő (STATUS Q93).
 
 ## 5. döntés: a bemutató CV-k kinyerése gyorsítótárból jön
 

@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-24, T-26 |
 | Állapot | new |
 | Ág | `feat/t-27-felulet-keszseg-megerosites` |

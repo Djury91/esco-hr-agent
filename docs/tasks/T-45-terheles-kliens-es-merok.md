@@ -5,7 +5,7 @@
 | Fázis | F4 |
 | Szelet | 3. szelet (mérés és dokumentáció) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-24, T-29, T-33, T-36 |
 | Állapot | new |
 | Ág | `feat/t-45-terheles-kliens` |

@@ -5,7 +5,7 @@
 | Fázis | F4 |
 | Szelet | 3. szelet (mérés és dokumentáció) |
 | Méret | S |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-44, T-46 |
 | Állapot | new |
 | Ág | `feat/t-47-terheles-futtatasa` |

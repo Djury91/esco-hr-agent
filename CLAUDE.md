@@ -34,10 +34,12 @@ checks the result itself, updates `docs/STATUS.md`, and only then starts the nex
 never start other agents and never talk to each other: they hand over through files.
 
 Phases, each ending with the user's approval: **F0** foundations → **F1** design
-(`docs/DESIGN.md`, ADRs) → **F2** task cards (`docs/tasks/`) → **F3** implementation, card by
-card: test-engineer → implementer → code-reviewer → **F4** eval and load test → **F5** README.
+(`docs/DESIGN.md`, ADRs) → **F2** task cards (`docs/tasks/`) → **F3** implementation in work
+packages of 1–4 cards (`docs/tasks/README.md`): test-engineer (only for the 13 guarantee cards, type
+`normál`; for `solo` cards the implementer writes the tests first) → implementer, card by card → one
+code-reviewer per package → **F4** eval and load test → **F5** README.
 
-Git: one branch and one PR per phase or card (`feat/…`, `fix/…`, `docs/…`), never commit to
+Git: one branch and one PR per phase or work package (`feat/…`, `fix/…`, `docs/…`), never commit to
 `main` directly; squash-merge when `poe check` is green. Commit messages in Hungarian,
 conventional style with a scope: `feat(rag): …`.
 

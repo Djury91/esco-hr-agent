@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 2. szelet (interjú és jóváhagyás) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-19, T-21, T-22 |
 | Állapot | new |
 | Ág | `feat/t-34-cv-skills-es-pdf` |

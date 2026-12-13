@@ -5,7 +5,7 @@
 | Fázis | F4 |
 | Szelet | 3. szelet (mérés és dokumentáció) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-12, T-13, T-41 |
 | Állapot | new |
 | Ág | `feat/t-42-visszakereses-ablaciok` |

@@ -5,7 +5,7 @@
 | Fázis | F4 |
 | Szelet | 3. szelet (mérés és dokumentáció) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-37, T-45 |
 | Állapot | new |
 | Ág | `feat/t-46-terheles-matrix` |

@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 3. szelet (mérés és dokumentáció) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-07, T-17, T-25, T-28, T-29 |
 | Állapot | new |
 | Ág | `feat/t-37-calibrate-es-warm-cache` |

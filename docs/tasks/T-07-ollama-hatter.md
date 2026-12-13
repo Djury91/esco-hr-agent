@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-01, T-03 |
 | Állapot | new |
 | Ág | `feat/t-07-ollama-hatter` |

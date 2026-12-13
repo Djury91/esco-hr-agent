@@ -1,12 +1,12 @@
-# T-36 – Felület III: jóváhagyás, interjú-lap, `cv_skills` lista, korlátozott mód jelzése
+# T-36 – Felület III: jóváhagyás, interjú-lap, `cv_skills` lista
 
 | Mező | Érték |
 |---|---|
 | Fázis | F3 |
 | Szelet | 2. szelet (interjú és jóváhagyás) |
 | Méret | M |
-| Típus | normál |
-| Függ ettől | T-27, T-33, T-34, T-35 |
+| Típus | solo |
+| Függ ettől | T-27, T-33, T-34 |
 | Állapot | new |
 | Ág | `feat/t-36-felulet-interju` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.3 (jóváhagyás), 8.4, 11.2, 11.3 (utolsó bekezdés), 13; STATUS Q56, Q69, Q86 |
@@ -14,17 +14,16 @@
 ## Cél
 
 A felhasználó látja és jóváhagyhatja a meghívó piszkozatát (a felismert nap visszaigazolásával), az interjú-lapon
-kiválaszthatja az öt kiemelt készséget és a naptárakat, a `cv_skills` eredményét listában látja, és a korlátozott
-keresésről tájékoztatást kap.
+kiválaszthatja az öt kiemelt készséget és a naptárakat, a `cv_skills` eredményét listában látja.
 
 ## Hatókör
 
 Módosítható fájlok:
 
-- `src/esco_hr_agent/ui/approval.py`, `ui/interview.py`, `ui/cv_skills.py`, `ui/degraded.py`, `ui/sidebar.py`
+- `src/esco_hr_agent/ui/approval.py`, `ui/interview.py`, `ui/cv_skills.py`, `ui/sidebar.py`
   (naptárválasztó, interjú-beállítások), `ui/app.py`, `ui/client.py` (`outbox`), `ui/texts.py`
 - `tests/ui/test_approval.py`, `tests/ui/test_interview_tab.py`, `tests/ui/test_cv_skills_view.py`,
-  `tests/ui/test_degraded_banner.py`
+  `tests/ui/test_unavailable.py`
 
 Nem része a kártyának:
 
@@ -48,8 +47,8 @@ Nem része a kártyának:
   „nem találtam rá bizonyítékot a CV-ben”.
 - **AC-7:** `cv_skills` eredménye: jelöltenként lista a CV készségeivel, a bizonyító sorral és a javasolt ESCO-
   készséggel, „javaslat” felirattal, megerősítés és lefedettség nélkül.
-- **AC-8:** Korlátozott mód: ha a `rag` esemény `degraded: true`, vagy a `/ready` `degraded`, a felületen
-  „korlátozott keresés” jelzés áll.
+- **AC-8 (negatív):** `unavailable` állapotnál (a modell vagy a keresés nem elérhető) a felület a válasz szövegét
+  hibajelzésként mutatja, „Újra” gombbal; találat vagy táblázat nem látszik.
 - **AC-9:** A kiküldött meghívók listája (`/v1/outbox`) megjelenik egy „Kimenő levelek (mock)” fülön.
 - **AC-10:** A négy gyorsgomb mind elérhető (T-26 AC-4 letiltása megszűnik, ha a `/ready` `features` mind a négyet
   tartalmazza).
@@ -66,7 +65,7 @@ Nem része a kártyának:
 | AC-5 | `tests/ui/test_interview_tab.py` | 6. készség | mock |
 | AC-6 | `tests/ui/test_interview_tab.py` | forrás-jelölés; szöveg | mock |
 | AC-7 | `tests/ui/test_cv_skills_view.py` | lista | mock |
-| AC-8 | `tests/ui/test_degraded_banner.py` | `rag` esemény; `/ready` | mock |
+| AC-8 | `tests/ui/test_unavailable.py` | modell nem elérhető; keresés nem elérhető | mock |
 | AC-9 | `tests/ui/test_interview_tab.py` | kimenő levelek | mock |
 | AC-10 | `tests/ui/test_interview_tab.py` | gombok engedélyezve | mock |
 | AC-11 | `tests/ui/test_approval.py` | a lap szövege | mock |

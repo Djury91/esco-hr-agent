@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-04, T-10, T-11 |
 | Állapot | new |
 | Ág | `feat/t-12-qdrant-es-hibrid-kereso` |
@@ -51,7 +51,7 @@ Nem része a kártyának:
 - **AC-7:** A visszaadott találatok száma legfeljebb `limit` (a RAG 5-öt kér; a DESIGN nem rögzíti a
   `candidates` hosszát).
 - **AC-8 (negatív):** Ha a gyűjtemény hiányzik (nincs index), `ToolUnavailable` jön, nem üres találat. A
-  Qdrant **futás közbeni** kiesésének kezelése (BM25-es folytatás, `degraded`) a T-35 dolga; ebben a
+  Qdrant **futás közbeni** kiesésének kezelése (BM25-es folytatás, `degraded`) a T-35 dolga (csak ha marad idő); ebben a
   kártyában a kapcsolati hiba is `ToolUnavailable`, amelyet a T-35 módosít.
 - **AC-9:** Az `HybridRetriever` kielégíti a T-04 `Retriever` protokollt: a T-04 RAG-algráf vele,
   `FakeRetriever` nélkül, a mini-katalóguson hibátlanul lefut (egy pontos és egy `ambiguous` eset).

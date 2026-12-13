@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | M |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-23, T-25 |
 | Állapot | new |
 | Ág | `feat/t-26-felulet-alap` |
@@ -46,8 +46,8 @@ Nem része a kártyának:
   `intent_hint`-et küldenek (`job_profile`, `cv_match`, `cv_skills`, `interview_prep`).
 - **AC-4:** A gyorsgombok közül az 1. szeletben elérhetetlen funkciók (`cv_skills`, `interview_prep`) a
   `/ready` `features` mezője szerint le vannak tiltva és magyarázzák miért.
-- **AC-5:** „Az ágens lépései” panel: a csomópontok sorrendje élőben, időtartammal, LLM-hívásokkal,
-  tokenekkel, várakozással (`queue_ms`) és újrapróbálással; a `Send`-ágak jelöltenként; az 5xx hibák is
+- **AC-5:** „Az ágens lépései” panel: felül a terv részfeladatai (`plan.subtasks`), alatta a csomópontok
+  sorrendje élőben, időtartammal, LLM-hívásokkal, tokenekkel, várakozással (`queue_ms`) és újrapróbálással; a `Send`-ágak jelöltenként; az 5xx hibák is
   megjelennek.
 - **AC-6:** „RAG eredmény” panel: a kipróbált lekérdezések, a találatok (név, URI, rang, koszinusz-hasonlóság
   „hasonlóság, nem valószínűség” felirattal, nyelv), az ítélet magyarul (pontos egyezés / megerősítésre vár /

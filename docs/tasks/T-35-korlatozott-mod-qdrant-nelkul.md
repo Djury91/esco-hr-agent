@@ -3,10 +3,10 @@
 | Mező | Érték |
 |---|---|
 | Fázis | F3 |
-| Szelet | 2. szelet (interjú és jóváhagyás) |
+| Szelet | ha marad idő (STATUS Q93); a három szelet után |
 | Méret | S |
-| Típus | normál |
-| Függ ettől | T-12, T-22 |
+| Típus | solo |
+| Függ ettől | T-12, T-22 (és a kész termék) |
 | Állapot | new |
 | Ág | `feat/t-35-korlatozott-mod` |
 | Design-hivatkozás | `docs/DESIGN.md` § 5.2 (`degraded`), 6.1 (`grade`), 13 (A Qdrant nem érhető el); ADR-006; STATUS Q46 |
@@ -21,13 +21,13 @@ Ha a Qdrant futás közben kiesik, a keresés BM25-tel megy tovább `degraded` j
 Módosítható fájlok:
 
 - `src/esco_hr_agent/retrieval/hybrid.py`, `rag/nodes.py` (`grade`), `rag/search.py`, `api/ready.py`,
-  `graph/messages.py`
+  `graph/messages.py`, `ui/degraded.py`, `ui/app.py`
 - `tests/retrieval/test_hybrid_degraded.py`, `tests/rag/test_grade_degraded.py`, `tests/api/test_degraded_ready.py`,
-  `tests/graph/test_degraded_e2e.py`
+  `tests/graph/test_degraded_e2e.py`, `tests/ui/test_degraded_banner.py`
 
 Nem része a kártyának:
 
-- A felület jelzése (T-36). Induláskori hiány: az a T-22 `/ready` hamis állapota.
+- Induláskori hiány: az a T-22 `/ready` hamis állapota.
 
 ## Elfogadási kritériumok
 
@@ -52,6 +52,7 @@ Nem része a kártyának:
   állapot (a teszt két egymás utáni keresést futtat, a második előtt „helyreállítja” a hamis klienst).
 - **AC-9:** A `/ready` futás közben nem lesz hamis csak a Qdrant kiesése miatt, hanem `degraded: true` mezőt
   ad; induláskor a Qdrant hiánya hamissá teszi (T-22).
+- **AC-10:** A felületen „korlátozott keresés” jelzés áll, ha a `rag` esemény `degraded: true`, vagy a `/ready` `degraded`.
 
 ## Tesztterv
 
@@ -66,6 +67,7 @@ Nem része a kártyának:
 | AC-7 | `tests/graph/test_degraded_e2e.py` | cv_match degraded | mock |
 | AC-8 | `tests/graph/test_degraded_e2e.py` | helyreállás | mock |
 | AC-9 | `tests/api/test_degraded_ready.py` | futás közben; induláskor | mock |
+| AC-10 | `tests/ui/test_degraded_banner.py` | `rag` esemény; `/ready` | mock |
 
 ## Megjegyzések az implementálónak
 

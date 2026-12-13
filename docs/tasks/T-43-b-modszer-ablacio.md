@@ -3,9 +3,9 @@
 | Mező | Érték |
 |---|---|
 | Fázis | F4 |
-| Szelet | 3. szelet (mérés és dokumentáció) |
+| Szelet | ha marad idő (STATUS Q93); a három szelet után |
 | Méret | S |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-18, T-41 |
 | Állapot | new |
 | Ág | `feat/t-43-b-modszer-ablacio` |

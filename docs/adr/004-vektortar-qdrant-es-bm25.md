@@ -73,7 +73,7 @@ foglalkozás 180, készség 100 lekérdezés; hit@1 / hit@5 / MRR@10, %.
 - Minden találat mellett a fúziós pontszám és a sűrű koszinusz is megmarad: a minősítés a
   fúzionált első találat **koszinuszán** dolgozik, nem az RRF-pontszámon (ADR-006), mert a
   rangalapú RRF-pontszám a listák egyetértését méri, nem a relevanciát (R1: 0% `insufficient`).
-- **Ha a Qdrant kiesik** (STATUS Q46), a BM25 korlátozott módban tovább működik: nincs koszinusz,
+- **Ha a Qdrant kiesik** (STATUS Q46; csak ha marad rá idő, Q93), a BM25 korlátozott módban tovább működik: nincs koszinusz,
   ezért nincs `insufficient`-vágás; a pontos címkeegyezés változatlan, minden más találat
   `ambiguous` ítélettel és `degraded` jelzővel, emberi megerősítésre megy (DESIGN 13).
 - Ismert ár: foglalkozásnál a beillesztett fúzió a hit@5-ért hit@1-et ad fel a tiszta sűrűhöz

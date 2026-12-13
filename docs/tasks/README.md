@@ -1,13 +1,14 @@
 # Feladatkártyák
 
-48 kártya, a DESIGN 19.2 három szelete szerint. Az állapotuk a [STATUS](../STATUS.md) „Kártyák”
+48 kártya a DESIGN 19.2 szerint: 46 a három szeletben, kettő (T-35, T-43) csak akkor, ha marad idő. Az állapotuk a [STATUS](../STATUS.md) „Kártyák”
 táblájában van. Egy kártya egy implementáló egy munkamenete.
 
-## Munkacsomagok (javaslat, STATUS Q92)
+## Munkacsomagok (STATUS Q92)
 
 Kártyánként külön PR és külön átnézés 48 kört jelentene. Ehelyett az összetartozó kártyák egy
 csomagban készülnek: **egy ág, egy PR, egy átnézés csomagonként**. Az implementáló továbbra is
-kártyánként dolgozik.
+kártyánként dolgozik. Az ág neve `feat/cs-NN-…` (NN a csomag száma); a kártyák saját `Ág` sora nem
+használt.
 
 | # | Kártyák | Mi lesz kész a végén |
 |---:|---|---|
@@ -26,22 +27,24 @@ kártyánként dolgozik.
 | | **2. szelet** | |
 | 12 | T-30, **T-31**, **T-32** | időpontkereső, meghívó, interjúkérdések |
 | 13 | **T-33** | interjú és jóváhagyás végigfut |
-| 14 | T-34, T-35, T-36 | CV-készségek, PDF, korlátozott mód, felület: **a 2. szelet kész** |
+| 14 | T-34, T-36 | CV-készségek, PDF, felület: **a 2. szelet kész** |
 | | **3. szelet** | |
 | 15 | T-37, T-38, T-39 | kalibráció, a 16 értékelő kérdés |
-| 16 | T-40, T-41, T-42, T-43 | értékelő kód |
+| 16 | T-40, T-41, T-42 | értékelő kód |
 | 17 | T-45, T-46 | terheléses kód |
 | 18 | T-44, T-47 | a két éjszakai futás |
 | 19 | T-48 | README |
+| | **Ha marad idő** (STATUS Q93) | |
+| 20 | T-35, T-43 | korlátozott keresés Qdrant nélkül; a B módszer ablációja |
 
 **Vastagon** a 13 garancia-kártya: itt külön test-engineer írja meg előre a teszteket, mert ezeken
 múlik, hogy a rendszer nem talál ki készséget, nem enged ki személyes adatot, és nem küld levelet
 jóváhagyás nélkül. A többi kártyánál az implementáló maga írja a teszteket, a kód előtt (`solo`).
 
-## Pontosítások a tervhez (javaslat, STATUS Q94)
+## Pontosítások a tervhez (STATUS Q94)
 
-A kártyák írásakor és átnézésekor ezek a hézagok derültek ki a DESIGN.md-ben. Elfogadás után a
-DESIGN megnevezett fejezetébe kerülnek.
+A kártyák írásakor és átnézésekor ezek a hézagok derültek ki a DESIGN.md-ben. 2026-12-13-án bekerültek
+a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 
 | # | Pontosítás | DESIGN | Kártya |
 |---|---|---|---|

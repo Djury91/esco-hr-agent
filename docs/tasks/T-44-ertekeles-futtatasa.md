@@ -5,8 +5,8 @@
 | Fázis | F4 |
 | Szelet | 3. szelet (mérés és dokumentáció) |
 | Méret | S |
-| Típus | normál |
-| Függ ettől | T-37, T-41, T-42, T-43 |
+| Típus | solo |
+| Függ ettől | T-37, T-41, T-42 |
 | Állapot | new |
 | Ág | `feat/t-44-ertekeles-futtatasa` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.3, 15.4, 16.1 (futás előtt becsült idő, folytathatóság); ADR-007, ADR-012; STATUS Q9, Q61, Q81, Q89; `eval-check` skill |
@@ -36,7 +36,7 @@ Nem része a kártyának:
 - **AC-1:** `plan_runs()` visszaadja a futások sorrendjét: (0) orákulum-futás (mock háttér, 0 perc), (1) a három
   `base-N` futás a rögzített modellel (gemma3, digest a DESIGN 18 szerint), (2) egy `qwen3` futás a
   `qwen3:4b-instruct-2507-q4_K_M` modellel (digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`),
-  és mellette a LLM-mentes futások (T-42, T-43). Mindegyik futás részekre van bontva: `[A,B]`, `[C]`, `[D]`, `[E]`,
+  és mellette az LLM-mentes futás (T-42; a T-43 csak ha elkészült). Mindegyik futás részekre van bontva: `[A,B]`, `[C]`, `[D]`, `[E]`,
   `[F]`; a részenkénti becsült idő a DESIGN 15.4 szerint (5, 9, 14, 6, 10 perc, összesen 44 perc), a
   qwen3-futásé 38 perc.
 - **AC-2:** Az összesített becslés: 3 × 44 + 38 = 170 perc (2,8 óra); 20%-os tartalékkal kiírva; a terv egy
@@ -51,11 +51,11 @@ Nem része a kártyának:
 - **AC-6:** `status` megmutatja: melyik rész kész, melyik hiányzik, mennyi a hátralévő becsült idő.
 - **AC-7 (kézi, valódi modell):** A futások lefutnak. Parancsok: `uv run poe eval --run base-1 --categories A,B`
   stb. (részenként), `uv run poe eval --run qwen3 ...` (a modell cseréje az `ollama-init` felülírható digestjével,
-  T-28), `uv run poe eval-retrieval`, `uv run poe eval ablation-b`. A három alapfutás és a qwen3 futás eredménye
+  T-28), `uv run poe eval-retrieval`. A három alapfutás és a qwen3 futás eredménye
   a `eval/results/<run>/`-ban van, a jelentések a T-41 formátumában.
 - **AC-8 (kézi):** A `docs/measurements/eval-f4.md` tartalmazza: a három alapfutás értékeit és a kérdésenkénti
   egyezést; a qwen3-összevetést kategóriánként (regresszió jelzéssel); a visszakeresési táblát a félretett
-  fél alapján; a B-ablációt; a hardverprofilt, a digesteket, a seedet; és az őszinte ítéletet a hit@3 ≥ 80%-os
+  fél alapján; a hardverprofilt, a digesteket, a seedet; és az őszinte ítéletet a hit@3 ≥ 80%-os
   célról a 75,6%-os hit@5-alapvonal mellett (STATUS Q48).
 - **AC-9 (negatív):** Az eredmény alapján sem a fúziós súlyok, sem a `tau_low`, sem egy teszt vagy validátor nem
   módosul ebben a kártyában; ha egy eredmény hibát mutat, az új kártya, ADR-módosítás vagy a README

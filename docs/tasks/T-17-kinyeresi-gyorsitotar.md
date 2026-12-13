@@ -5,7 +5,7 @@
 | Fázis | F3 |
 | Szelet | 1. szelet (végigfutó alapváltozat) |
 | Méret | S |
-| Típus | normál |
+| Típus | solo |
 | Függ ettől | T-16 |
 | Állapot | new |
 | Ág | `feat/t-17-kinyeresi-gyorsitotar` |
