@@ -54,7 +54,8 @@ Nem része a kártyának:
 - **AC-6 (negatív):** Nem felajánlott URI vagy hibás alak → **422**; a futás szünetel tovább (egy
   következő érvényes folytatás működik); a hibaüzenet nem a belső állapotot adja. Az API a folytatás **előtt** ellenőriz:
   a szál szünetel (`aget_state().next`), és a választás a feltett kérdés opciói közül való. Így a visszautasított érték a
-  checkpointba sem kerül be (DESIGN 4.3); a gráf saját ellenőrzése a második védvonal.
+  checkpointba sem kerül be (DESIGN 4.3); a gráf saját ellenőrzése a második védvonal. Nem szótár érték (`null`, szöveg,
+  lista) is 422. Egy szálon egyszerre egy folytatás futhat (szálankénti zár): két egyidejű folytatásból a második 409.
 - **AC-7 (negatív):** Ismeretlen `thread_id` 404; lezárult (nem szünetelő) futás folytatása 409; egy
   szünetelő futás folytatása két különböző munkamenet `thread_id`-jával nem lehetséges.
 - **AC-8:** `GET /v1/runs/{thread_id}` a futás állapotát és a teljes nyomkövetést adja (`trace`, `rag_traces`,

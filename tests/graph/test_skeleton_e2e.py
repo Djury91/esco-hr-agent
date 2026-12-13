@@ -7,6 +7,7 @@ trace is `compose_answer`, whatever went wrong on the way.
 
 import json
 from collections import Counter
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -16,9 +17,11 @@ from support.esco import (
     COOK,
     COOK_ESSENTIAL,
     COOK_OPTIONAL,
+    MINI_RELEASE,
     SHOP_ASSISTANT,
     UNKNOWN_URI,
     WAITER,
+    mini_records,
 )
 from support.graph import (
     AMBIGUOUS_MESSAGE,
@@ -38,10 +41,11 @@ from support.graph import (
 from support.rag import REWRITE, WEAK, found, rewrite_json
 
 from esco_hr_agent.config import Settings
-from esco_hr_agent.esco.catalogue import Catalogue
+from esco_hr_agent.esco.catalogue import Catalogue, build_catalogue
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.nodes.select import first_sentence
 from esco_hr_agent.graph.subtasks import NODE_SUBTASK
+from esco_hr_agent.llm.base import LlmUnavailable
 from esco_hr_agent.llm.mock import MockBackend
 from esco_hr_agent.retrieval.base import ToolUnavailable
 
@@ -152,6 +156,31 @@ async def test_without_an_exact_label_the_run_asks_with_five_options(
     assert "status" not in result
 
 
+async def test_an_option_shows_only_the_first_sentence_of_a_longer_description(
+    tmp_path: Path,
+) -> None:
+    records = [
+        record.model_copy(
+            update={
+                "description": record.description.model_copy(
+                    update={"hu": "Ételeket készít. Beszerzést is végez."}
+                )
+            }
+        )
+        if record.uri == COOK
+        else record
+        for record in mini_records()
+    ]
+    build_catalogue(records, tmp_path / "long.sqlite", MINI_RELEASE)
+    with Catalogue.open(tmp_path / "long.sqlite", expected_release=MINI_RELEASE) as catalogue:
+        rig = _rig(catalogue, plan_json("job_profile", None))
+
+        options = payload_of(await run_message(rig, AMBIGUOUS_MESSAGE))["options"]
+
+    (cook,) = [option for option in options if option["uri"] == COOK]
+    assert cook["summary"] == "Ételeket készít."
+
+
 async def test_a_chosen_uri_continues_the_run_on_that_occupation(esco_catalogue: Catalogue) -> None:
     rig = _rig(esco_catalogue, plan_json("job_profile", None))
     await run_message(rig, AMBIGUOUS_MESSAGE)
@@ -247,6 +276,29 @@ async def test_an_unavailable_model_is_told_honestly_and_nothing_is_searched(
     assert rig.retriever.calls == []
     assert trace_nodes(result) == ["guard_input", "plan", "compose_answer"]
     assert "selected_occupation" not in result
+
+
+async def test_a_model_that_fails_while_the_search_is_repaired_is_told_honestly_too(
+    esco_catalogue: Catalogue,
+) -> None:
+    """The plan worked, the first search was weak, and the model is gone for the rewrite."""
+    rig = make_graph_rig(
+        esco_catalogue,
+        llm={
+            PLAN: [plan_json("job_profile", "kvantumfizikus")],
+            REWRITE: [LlmUnavailable("down")],
+        },
+        default=found(*DEFAULT_ORDER, cos=WEAK),
+    )
+
+    result = await run_message(rig, "Kvantumfizikust keresek")
+
+    assert_finished(result, "unavailable")
+    assert result["answer"].text == messages.LLM_UNAVAILABLE
+    (error,) = result["errors"]
+    assert (error.code, error.node, error.fatal) == ("llm_unavailable", "resolve_occupation", True)
+    assert trace_nodes(result) == ["guard_input", "plan", "resolve_occupation", "compose_answer"]
+    assert result["occupation_rag"] is None
 
 
 # --- AC-9: out of scope ---------------------------------------------------------------------------

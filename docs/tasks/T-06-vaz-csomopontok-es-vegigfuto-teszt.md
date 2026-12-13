@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-02, T-03, T-04, T-05 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (1., 2., 3., 4., 8. csomópont), 4.3, 4.4, 8.1 (`plan.v1`), 13; ADR-001, ADR-010; `langgraph-patterns` skill |
 
@@ -159,14 +159,17 @@ def build_subtasks(intent: Intent, cv_count: int, has_occupation: bool) -> tuple
 - A csomópontok `async def`-ek, a függőségeket a `Deps`-ből kapják (nem globális állapot). A gráf
   `ainvoke`/`astream` hívható; a tesztek `thread_id`-t adnak a `config`-ban.
 - `interrupt()` előtti kód olcsó és mellékhatásmentes (a folytatás a csomópont elejéről fut újra; S2
-  mérés, `spikes/langgraph-semantics/`). A folytatási értéket **az interrupt visszatérése után** vesd
-  össze a felajánlottakkal, és `InvalidResumeValue`-t dobj (az API 422-re képezi le, T-23).
+  mérés, `spikes/langgraph-semantics/`). A folytatási értéket az `interrupt(…, response_schema=…)` veti össze a
+  felajánlottakkal, nem az utána álló kód (mérés, DESIGN 4.3); a csomópont `InvalidResumeValue`-t dob (az API 422-re
+  képezi le, T-23).
 - A `plan` promptja: kiindulás `spikes/llm-hu-quality/fixtures/prompts/plan.v1.md`, de a DESIGN 8.1
   szerint a kimenet csak `intent`, `job_title`, `target_candidate`, `constraints` (a `job_text` mező
   kimarad).
-- Az AC-18 szótövezője mérve (2026-12-13): 32 ragozott példából 31-et felismer, 11 félrevezető párból 10-et kiszűr; a 3 038
-  ESCO-foglalkozásnév gépiesen képzett tárgyesetéből 97%-ot ismer fel. Ismert kivételek: „pincért” (fölöslegesen kérdez),
-  „vezető” a „vezetői asszisztenst” szövegben (átengedi).
+- Az AC-18 szabálya mérve (2026-12-13, az átnézés utáni változat): mind a 32 ragozott példát felismeri, mind a 11
+  félrevezető párt kiszűri; a 3 038 ESCO-foglalkozásnév gépiesen képzett tárgyesetéből 97%-ot ismer fel. A szótövezőt két
+  szabály egészíti ki: a sima „-t” ragos alak („pincért”) egyezik, az „-i” képzős melléknév („orvosi asszisztenst”) nem (882
+  egyszavas névből egyet sem enged át). Ismert korlát: a szavakat nézi, nem a jelentést, ezért a „nem szakácsot, hanem
+  pincért” szövegben a „szakács” is szerepel.
 - A magyar sablonszövegek a `graph/messages.py`-ban állandók; a „hiányzik” szó sehol nem szerepel
   (STATUS Q69). A `compose_answer` itt sablon; az LLM-összefoglaló a T-21-ben jön.
 - A `select_occupation` `OccupationRef`-et ad (URI, magyar név, ISCO, kötelező és opcionális
@@ -176,3 +179,4 @@ def build_subtasks(intent: Intent, cv_count: int, has_occupation: bool) -> tuple
 
 - 2026-12-13 – implementer: a váz kész, a tesztek előbb íródtak (a gyűjtésük hibával állt le), `poe check` zöld. Az érvénytelen folytatási értéket az `interrupt(response_schema=…)` utasítja el, mert a LangGraph 1.3.3 a csomópontból az `interrupt()` után dobott hiba esetén eltárolja és újra lejátssza a rossz értéket (megmérve). A `select_occupation` csak akkor tölti be a munkamenet-foglalkozást, ha nem futott keresés; leggyengébb pont: a tárolt checkpointban a rossz érték a következő folytatásig megmarad a függő írások között.
 - 2026-12-13, vezénylő: a kódot átnéztem. A `select.py` leírását javítottam (a visszautasított folytatási érték nem tér vissza, de a következő folytatásig a checkpointban marad), és teszt őrzi, hogy utána eltűnik. Az API-oldali előzetes ellenőrzés a T-23-ba, a minta a DESIGN 4.3-ba és a `langgraph-patterns` skillbe került. Az ismeretlen korábbi foglalkozás `no_result` állapota marad: a válasz új keresést kér.
+- 2026-12-13, vezénylő: a csomag átnézése egy valódi hibát talált: ha a modell a keresés javító körében állt le, a futás válasz nélkül szakadt meg; javítva, teszt őrzi. A munkakörnév-ellenőrzés szigorúbb lett („orvosi” nem „orvos”) és kevesebbszer kérdez fölöslegesen („pincért”). A folytatás API-oldali részei a T-23-ba, a tagadás mint ismert korlát a T-38-ba került.

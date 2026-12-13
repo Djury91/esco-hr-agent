@@ -16,6 +16,7 @@ from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.nodes import Node
 from esco_hr_agent.graph.routers import RESOLVE_OCCUPATION
 from esco_hr_agent.graph.state import AgentState
+from esco_hr_agent.llm.base import LlmUnavailable
 from esco_hr_agent.retrieval.base import ToolUnavailable
 from esco_hr_agent.trace import traced
 
@@ -51,6 +52,10 @@ def make_resolve_occupation(deps: Deps) -> Node:
             result = await deps.search(query, "occupation", exact_terms=terms)
         except ToolUnavailable:
             error = messages.fatal_error(messages.ERROR_SEARCH_UNAVAILABLE, RESOLVE_OCCUPATION)
+            return {"occupation_rag": None, "errors": [error]}
+        except LlmUnavailable:
+            # The search asks the model for better words after a weak first attempt.
+            error = messages.fatal_error(messages.ERROR_LLM_UNAVAILABLE, RESOLVE_OCCUPATION)
             return {"occupation_rag": None, "errors": [error]}
         return {"occupation_rag": result, "rag_traces": [result.trace]}
 

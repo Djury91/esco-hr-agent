@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1. csomag kész; 2. csomag (T-04–T-06) | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1. és a 2. csomag kész; következik a 3. csomag (T-08, T-09) | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -21,9 +21,9 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
 | T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
 | T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
-| T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | implemented | `feat/cs-02-jaro-vaz` | – |
-| T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | implemented | `feat/cs-02-jaro-vaz` | – |
-| T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | implemented | `feat/cs-02-jaro-vaz` | – |
+| T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
+| T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
+| T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-08-esco-letolto` | – |
 | T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | new | `feat/t-09-normalizalas-snapshot` | – |

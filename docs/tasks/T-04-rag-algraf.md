@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-01, T-02, T-03 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 5.2, 6.1, 7 (`search_esco`), 8.1 (`rewrite_query.v1`), 13; ADR-006 |
 
@@ -224,3 +224,4 @@ class FakeRetriever:
 - 2026-12-13, vezénylő: a tesztíró 12 nyitott pontját eldöntöttem, és a kártyába írtam. Három helyen szigorúbb lett a szerződés: a vegyes bemenet `ambiguous` (AC-5), a katalógushoz nem illő találat hiba (AC-18), a felhasználó szövege nem zárhatja le a saját blokkját (AC-19). A hamis kereső hívásonként egyszer visszaadja a vezérlést, hogy a párhuzamos keresések valóban átfedjék egymást. Leggyengébb pont: az AC-18 miatt egyetlen rossz találat az egész keresést leállítja; ez szándékos, mert az ilyen index hibás; a T-22 ezért induláskor már a pontok számát is összeveti a katalógussal.
 - 2026-12-13, implementáló: megírtam a T-04 kódját (`retrieval/`, `rag/`, `trace.py`, `prompts/rewrite_query.v1.md`, a `tagged`, a beágyazható `recording_calls`, a `preferred_only`); a címketábla új `preferred` oszlopot kapott, a régebbi katalógusfájlt a `Catalogue.open` `CatalogueLayoutError`-ral elutasítja (újraépítés kell). Minden teszt zöld (505), a `ruff`/`mypy` a saját fájljaimon tiszta; a `poe check` egyetlen hibája a `tests/support/rag.py` importsorrendje (I001), amihez nem nyúlhattam.
 - 2026-12-13, vezénylő: a kódot átnéztem, a `poe check` zöld (506 teszt). Hozzátettem egy védelmet (teszttel): ha a hívó lista helyett egyetlen szöveget ad át az `exact_terms`-ben vagy a `filter_uris`-ban, az hiba, nem betűnkénti keresés. A teljes ESCO v1.2.1-en 3 039 foglalkozás saját elsődleges címkéjéből 3 035 `exact` a helyes fogalomra, 4 `ambiguous`, téves egyezés 0. A katalógus felépítése változott (`label.preferred`): a régi fájlt a `Catalogue.open` `CatalogueLayoutError`-ral utasítja el, újra kell építeni.
+- 2026-12-13, vezénylő: a csomag átnézése a kártya garanciáit rendben találta (48 kipróbált hibás változatból 44-et elkaptak a tesztek, a többi ártalmatlan vagy azóta tesztelt). A javító kör modellhibáját a T-06 csomópontja alakítja őszinte válasszá.

@@ -132,7 +132,7 @@ def first_variants(kind: Kind, query: str, en_query: str | None) -> QueryVariant
 
 
 class RewriteTerms(BaseModel):
-    """The answer of `rewrite_query.v1`: 1 to 5 search words per language."""
+    """The answer of `rewrite_query.v1`: it asks for 2 to 5 words per language; 1 is enough."""
 
     model_config = ConfigDict(extra="forbid")
 

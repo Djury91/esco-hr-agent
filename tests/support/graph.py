@@ -10,8 +10,6 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from esco_hr_agent.graph.build import MainGraph, build_graph
-from esco_hr_agent.graph.deps import Deps
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
@@ -19,7 +17,9 @@ from langgraph.types import Command
 from esco_hr_agent.config import RagConstants, Settings
 from esco_hr_agent.domain import ChatRequest, Intent
 from esco_hr_agent.esco.catalogue import Catalogue
+from esco_hr_agent.graph.build import MainGraph, build_graph
 from esco_hr_agent.graph.checkpoint import checkpoint_serializer
+from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.llm.mock import MockBackend, Script
 from esco_hr_agent.rag.search import make_search_esco

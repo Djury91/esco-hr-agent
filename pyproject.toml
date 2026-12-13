@@ -70,7 +70,7 @@ markers = [
 ]
 
 [tool.poe.tasks]
-lint = { cmd = "ruff check .", help = "Lint" }
+lint = { cmd = "ruff check --no-cache .", help = "Lint" }
 format = { cmd = "ruff format .", help = "Format the code" }
 typecheck = { cmd = "mypy", help = "Type check (strict)" }
 test = { cmd = "pytest", help = "All tests with the mock LLM" }

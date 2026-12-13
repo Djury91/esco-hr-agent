@@ -41,7 +41,8 @@ Nem része a kártyának:
   `plan` kiolvasna; a 15.2 „a `job_title` helyessége” mérőszámhoz, a B kérdéseknél és az E 1. kérdésnél is
   kötelező); `gold.expect_exact` igaz/hamis
   (jelölt, hogy pontos egyezés várható-e az elsődleges címkével; STATUS Q95). A négyből legalább egy `expect_exact: true`, legalább egy
-  hosszabb álláshirdetés-szerű szöveg (a `job_title` pontos egyezés próbája; STATUS Q45).
+  hosszabb álláshirdetés-szerű szöveg (a `job_title` pontos egyezés próbája; STATUS Q45). Legalább egy üzenetben egy másik
+  foglalkozás neve is szerepel (például tagadva), mert a Q96 ellenőrzése a szavakat nézi, nem a jelentést (T-06).
 - **AC-3 (B, 2 kérdés):** kétértelmű munkakör; `gold.occupation_uris` **több** elfogadható URI (legalább 2);
   mind a felkínált opciók között kell lenniük.
 - **AC-4 (E, 2 kérdés):** `intent: interview_prep`; az egyik 1 CV-vel (ennek `not_found` készségeire a kérdések),

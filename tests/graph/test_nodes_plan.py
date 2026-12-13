@@ -439,6 +439,10 @@ async def test_a_new_title_or_a_reselect_searches_again_in_the_subtasks(
     assert hinted["plan"].subtasks == build_subtasks("interview_prep", 1, False)
 
 
+def test_an_unknown_error_code_ends_in_the_general_not_available_answer() -> None:
+    assert messages.error_text("zzz") == (messages.GENERAL_UNAVAILABLE, "unavailable")
+
+
 def test_the_error_messages_do_not_use_the_banned_word() -> None:
     texts = [text for text, _ in messages.ERROR_TEXTS.values()]
 
