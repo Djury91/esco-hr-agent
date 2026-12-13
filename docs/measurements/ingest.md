@@ -19,6 +19,12 @@ memória kb. 0,6 GB-tal több a becsültnél. Az idő szinte egésze a beágyaz�
 **Amit a mérés nem mutat:** a konténeren belüli sebességet (ezt a `calibrate` méri) és más gépek idejét. A kiírt hátralévő idő
 durva becslés: a szövegek hosszával számol, és az első percben 6 és 11 perc között jelzett a valós 9 helyett.
 
-**Keresés a kész indexen** (kilenc kézi kérdés, gazdagép, az LLM nélkül): kérdésenként 12–14 ms. Az értelmes kérdéseknél a várt
-fogalom az első háromban volt; az értelmetlen „kvantumgravitációs sárkányidomár” legjobb koszinusza 0,834, a 0,856-os küszöb
-alatt. Ez próba, nem értékelés: a visszakeresés minőségét a T-42 méri.
+**Keresés a kész indexen** (gazdagép, az LLM nélkül, kérdésenként 12–14 ms):
+
+- 600 véletlen foglalkozás magyar és angol nevével keresve a saját foglalkozása 98,3%-ban az első, 99,8%-ban az első három,
+  100%-ban az első öt között van (seed 0). Ez a legkönnyebb eset, mert a név szerepel az indexelt szövegben.
+- Kilenc kézi kérdésből hétnél a várt fogalom az első háromban volt. A „bolti eladó” csak a 4. (szakboltok előzik meg); a
+  gráfban ez nem gond, mert a pontos nevet a katalógus ismeri fel. Az értelmetlen „kvantumgravitációs sárkányidomár”
+  legjobb koszinusza 0,834, a 0,856-os küszöb alatt.
+
+Ez próba, nem értékelés: a visszakeresés minőségét a T-42 méri.
