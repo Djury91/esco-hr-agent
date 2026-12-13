@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-02, T-08 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-03-esco-adat` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.2 (2., 3., 4. lépés, `Source` protokoll), 13 (katalógus); ADR-003; STATUS Q7, Q17 |
 
@@ -98,4 +98,5 @@ Nem része a kártyának:
 
 ## Napló
 
-- (üres)
+- 2026-12-13 – implementer (solo): tesztek előbb, majd kód; a valódi snapshot felépítve (3 039 foglalkozás, 13 939 készség, 7,6 MB), `content_sha256` = `6321517335b15f0215a32ae326a955e87e7da4210e24febacdd7dfed49a96cde`. A spike-beli `346f8d6f…` nem egyezik, mert a spike más sémát írt (`broader`, `isco_group`, nem rendezett kulcsok). Eltérés: az `alt_labels` angol tartalékja csak akkor lép életbe, ha a magyar elsődleges címke is hiányzik (a készségek 86%-ának nincs magyar szinonimája, ez nem hiba). Leggyengébb pont: a snapshot és a manifest két külön fájl, a cseréjük nem egyetlen atomi művelet, csak visszagörgetéssel védett.
+- 2026-12-13, vezénylő: a kódot átnéztem, a snapshotot magam is újraépítettem, bájtra azonos. Az alternatív nevek szűkebb angol tartalékát elfogadtam (P33). Javítás: a maradék építőmappa neve egyedi előtagot kapott, hogy egy elgépelt `--out` alatt idegen mappát ne töröljön.

@@ -2,8 +2,10 @@
 
 Commands: `fetch` downloads the pinned ESCO release into the raw folder (resumable, about 28
 minutes for the full release at 6 parallel requests), `check` verifies a raw folder offline and
-writes nothing. The exit code is 0 on success, 1 if concepts failed or a check failed, and 2 if
-the run had to stop. Later stages (T-09, T-13) add their commands here.
+writes nothing, `snapshot` checks the raw folder, normalises it and writes the snapshot (the
+earlier one stays untouched if anything fails). The exit code is 0 on success, 1 if concepts
+failed or a check failed, and 2 if the run had to stop. Later stages (T-13) add their commands
+here.
 """
 
 import argparse
@@ -17,7 +19,13 @@ from pathlib import Path
 import httpx
 
 from esco_hr_agent.config import ConfigError, Settings
-from esco_hr_agent.esco import fetch
+from esco_hr_agent.esco import fetch, raw_check
+from esco_hr_agent.esco.models import FallbackField, Kind
+from esco_hr_agent.esco.normalise import IngestError
+from esco_hr_agent.esco.snapshot import SnapshotError
+from esco_hr_agent.esco.snapshot_build import BuildResult, build_snapshot
+from esco_hr_agent.esco.source import RawDirSource
+from esco_hr_agent.esco.verify import VerifyReport
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -63,6 +71,14 @@ def _build_parser() -> argparse.ArgumentParser:
     for command in (fetch_cmd, check_cmd):
         command.add_argument("--release", type=_release, default=fetch.DEFAULT_RELEASE)
         command.add_argument("--out", type=Path, help="nyers mappa (alapból DATA_DIR/raw/esco/…)")
+    snapshot_cmd = commands.add_parser(
+        "snapshot",
+        help="a nyers mappa ellenőrzése, normalizálása és a snapshot kiírása",
+        epilog="Hiba esetén a korábbi snapshot változatlan marad.",
+    )
+    snapshot_cmd.add_argument("--release", type=_release, default=fetch.DEFAULT_RELEASE)
+    snapshot_cmd.add_argument("--raw", type=Path, help="nyers mappa (alapból DATA_DIR/raw/esco/…)")
+    snapshot_cmd.add_argument("--out", type=Path, help="snapshot-mappa (alapból DATA_DIR/snapshot)")
     return parser
 
 
@@ -117,11 +133,66 @@ def _run_fetch(args: argparse.Namespace, client: httpx.AsyncClient | None) -> in
 
 def _run_check(args: argparse.Namespace) -> int:
     out: Path = args.out or _default_out(args.release)
-    results = fetch.run_checks(out, args.release)
+    results = raw_check.run_checks(out, args.release)
     width = max(len(result.name) for result in results)
     for result in results:
         print(f"{'PASS' if result.ok else 'FAIL'}  {result.name:<{width}}  {result.detail}")
     return EXIT_OK if all(result.ok for result in results) else EXIT_FAILED
+
+
+def _decimal(value: float) -> str:
+    """One decimal place with the Hungarian decimal comma."""
+    return f"{value:.1f}".replace(".", ",")
+
+
+def _percent(share: float) -> str:
+    return f"{_decimal(share * 100)}%"
+
+
+def _coverage_lines(report: VerifyReport) -> list[str]:
+    names: dict[Kind, str] = {"occupation": "foglalkozás", "skill": "készség"}
+    lines = [
+        "Nyelvi lefedettség (saját magyar szöveg a rekordok arányában):",
+        f"  {'fajta':<12}{'db':>7}{'címke':>9}{'leírás':>9}{'alt. címke':>12}",
+    ]
+    for kind, coverage in report.coverage.items():
+        lines.append(
+            f"  {names[kind]:<12}{coverage.total:>7}{_percent(coverage.hu_label_share):>9}"
+            f"{_percent(coverage.hu_description_share):>9}"
+            f"{_percent(coverage.hu_alt_labels_share):>12}"
+        )
+    lines.append("Angol tartalék (lang_fallback), rekordok száma mezőnként:")
+    for kind, counts in report.fallbacks.items():
+        fields: dict[FallbackField, int] = counts
+        lines.append(
+            f"  {names[kind]:<12}"
+            + " ".join(f"{field}={number}" for field, number in fields.items())
+        )
+    return lines
+
+
+def _print_build(result: BuildResult, seconds: float) -> None:
+    manifest = result.manifest
+    size = _decimal(manifest.size_bytes / 1e6)
+    print(
+        f"Snapshot kész: {result.snapshot_path}\n"
+        f"Kiadás: {manifest.release}; foglalkozás: {manifest.occupations}; "
+        f"készség: {manifest.skills}; méret: {size} MB ({manifest.size_bytes} bájt); "
+        f"idő: {_decimal(seconds)} s\n"
+        f"sha256 (a fájlé): {manifest.sha256}\n"
+        f"content_sha256 (a tartalomé, ezt kell összevetni): {manifest.content_sha256}"
+    )
+    print("\n".join(_coverage_lines(result.report)))
+
+
+def _run_snapshot(args: argparse.Namespace) -> int:
+    raw: Path = args.raw or _default_out(args.release)
+    out: Path = args.out or Settings.from_env(os.environ).data_dir / "snapshot"
+    print(f"Snapshot építése: {raw} -> {out}", flush=True)
+    started = time.perf_counter()
+    result = build_snapshot(RawDirSource(raw, args.release), out)
+    _print_build(result, time.perf_counter() - started)
+    return EXIT_OK
 
 
 def _tolerate_any_character() -> None:
@@ -139,12 +210,19 @@ def main(argv: Sequence[str] | None = None, *, client: httpx.AsyncClient | None 
     try:
         if args.command == "fetch":
             return _run_fetch(args, client)
+        if args.command == "snapshot":
+            return _run_snapshot(args)
         return _run_check(args)
-    except (fetch.FetchError, ConfigError) as exc:
+    except (fetch.FetchError, ConfigError, IngestError, SnapshotError) as exc:
         print(f"HIBA: {exc}", file=sys.stderr)
         return EXIT_STOPPED
     except KeyboardInterrupt:
-        print("Megszakítva. A következő futás onnan folytatja.", file=sys.stderr)
+        resume = (
+            "A korábbi snapshot változatlan."
+            if args.command == "snapshot"
+            else ("A következő futás onnan folytatja.")
+        )
+        print(f"Megszakítva. {resume}", file=sys.stderr)
         return EXIT_INTERRUPTED
 
 

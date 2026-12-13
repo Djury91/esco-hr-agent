@@ -80,3 +80,4 @@ a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 | P30 | A közös adatmodellek a `domain.py`-ba kerülnek, mert a `guards/`, a `tools/` és az `api/` is használja őket. | 17 | T-05 |
 | P31 | A checkpoint szigorú típuslistával dolgozik, és az állapot típusai pontosan visszatöltődnek. | 5.1 | T-05, T-22 |
 | P32 | A `plan` promptja a CV-k sorszámát kapja, nem a valódi azonosítójukat; a célzott jelöltet a kód fordítja vissza. | 4.2 | T-06 |
+| P33 | Az alternatív nevek angol tartaléka csak akkor él, ha a fogalomnak magyar neve sincs; különben angol szinonimák kerülnének a magyar keresőindexbe. | 10.2 | T-09, T-10 |

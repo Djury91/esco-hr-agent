@@ -26,7 +26,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | implemented | `feat/cs-03-esco-adat` | – |
-| T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | new | `feat/cs-03-esco-adat` | – |
+| T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | implemented | `feat/cs-03-esco-adat` | – |
 | T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | new | `feat/t-10-bm25-es-fuzio` | – |
 | T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-11-beagyazo` | – |
 | T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/t-12-qdrant-es-hibrid-kereso` | – |
@@ -174,7 +174,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Hol |
+|---|---|---|
+| Q97 | Az ESCO 13 foglalkozást páros néven tart nyilván („pincér/pincérnő”, „titkár/titkárnő”, „portás/portásnő”). Javaslat: a pár mindkét tagja számítson elsődleges névnek, így a „Pincért keresek” kérésre a rendszer nem kérdez vissza fölöslegesen. Ha egy tag más foglalkozásnak is neve („portás”), marad a visszakérdezés. A Q95 szabályának kiegészítése | T-13 előtt |
 
 ### A felhasználó teendője (nem döntés)
 

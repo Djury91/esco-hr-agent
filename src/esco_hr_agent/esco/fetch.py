@@ -1,4 +1,4 @@
-"""Download one pinned ESCO release from the public REST API, and check the download offline.
+"""Download one pinned ESCO release from the public REST API.
 
 The fetcher (DESIGN 10.2, step 1; ADR-003) enumerates every occupation and skill URI with
 `/search` and then requests each concept once from `/resource/<kind>`. One resource response
@@ -61,12 +61,9 @@ SEARCH_DIR = "search"
 LANGUAGES = ("hu", "en")
 
 _CLASS_NAME: dict[Kind, str] = {"occupation": "Occupation", "skill": "Skill"}
-_UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-_CONCEPT_URI = re.compile(rf"^http://data\.europa\.eu/esco/(occupation|skill)/({_UUID})$")
-_CONCEPT_FILE = re.compile(rf"^{_UUID}\.json$")
-_PAGE_FILE = re.compile(r"^page-\d{4}\.json$")
+UUID_PATTERN = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+_CONCEPT_URI = re.compile(rf"^http://data\.europa\.eu/esco/(occupation|skill)/({UUID_PATTERN})$")
 _RELEASE = re.compile(r"^v\d+(\.\d+)*$")
-_LINK_NAMES = ("hasEssentialSkill", "hasOptionalSkill")
 
 Sleep = Callable[[float], Awaitable[None]]
 
@@ -198,7 +195,7 @@ def remove_stale_temp_files(out_dir: Path) -> int:
     return len(found)
 
 
-def _relative(out_dir: Path, path: Path) -> str:
+def relative_name(out_dir: Path, path: Path) -> str:
     return path.relative_to(out_dir).as_posix()
 
 
@@ -290,7 +287,7 @@ async def _run_all[T](jobs: Iterable[Coroutine[Any, Any, T]]) -> list[T]:
 # Enumeration -----------------------------------------------------------------------------------
 
 
-def _page_shape_ok(doc: Any, page: int) -> bool:
+def page_shape_ok(doc: Any, page: int) -> bool:
     if not isinstance(doc, dict):
         return False
     total = doc.get("total")
@@ -301,7 +298,7 @@ def _page_shape_ok(doc: Any, page: int) -> bool:
 
 def _cached_page_ok(doc: Any, page: int, page_size: int, total: int | None) -> bool:
     """A page on disk is trusted only if it has the length its own total demands."""
-    if not _page_shape_ok(doc, page):
+    if not page_shape_ok(doc, page):
         return False
     if total is not None and doc["total"] != total:
         return False
@@ -329,7 +326,7 @@ async def _get_page(
     except ConceptRequestError as exc:
         raise FetchError(f"A(z) {kind} {page}. keresési oldala nem tölthető le: {exc}") from None
     doc = _parsed(body)
-    if not _page_shape_ok(doc, page) or (total is not None and doc["total"] != total):
+    if not page_shape_ok(doc, page) or (total is not None and doc["total"] != total):
         raise FetchError(f"A(z) {kind} {page}. keresési oldalának alakja vagy összege váratlan")
     write_atomic(path, body)
     return cast(dict[str, Any], doc)
@@ -450,7 +447,7 @@ def _write_manifest(
     old = read_json(out_dir / MANIFEST_NAME)
     old = old if isinstance(old, dict) else {}
     runs = [*(old.get("runs") or []), run]
-    files = {_relative(out_dir, p): _sha256(p) for p in raw_files(out_dir)}
+    files = {relative_name(out_dir, p): _sha256(p) for p in raw_files(out_dir)}
     counts = {kind: len(list((out_dir / kind).glob("*.json"))) for kind in KINDS}
     reported = totals or old.get("totals_reported") or {}
     rollup = "".join(f"{digest}  {name}\n" for name, digest in files.items())
@@ -608,193 +605,3 @@ def _run_record(
         "seconds": round(seconds, 1),
         "fatal": fatal,
     }
-
-
-# Offline check ---------------------------------------------------------------------------------
-
-
-@dataclass(frozen=True)
-class CheckResult:
-    name: str
-    ok: bool
-    detail: str
-
-
-@dataclass(frozen=True)
-class _PageInfo:
-    number: int
-    total: int
-    uris: list[str]
-
-
-@dataclass(frozen=True)
-class _ConceptInfo:
-    labels_ok: bool
-    skill_links: frozenset[str]
-
-
-@dataclass
-class _Scan:
-    digests: dict[str, str] = field(default_factory=dict)
-    invalid: list[str] = field(default_factory=list)
-    pages: dict[Kind, list[_PageInfo]] = field(default_factory=lambda: {k: [] for k in KINDS})
-    concepts: dict[Kind, dict[str, _ConceptInfo]] = field(
-        default_factory=lambda: {k: {} for k in KINDS}
-    )
-
-
-def _page_info(body: bytes, number: int) -> _PageInfo | None:
-    try:
-        doc = json.loads(body)
-    except ValueError:
-        return None
-    if not _page_shape_ok(doc, number):
-        return None
-    results = doc["_embedded"]["results"]
-    if not all(isinstance(r, dict) and isinstance(r.get("uri"), str) for r in results):
-        return None
-    return _PageInfo(number, doc["total"], [r["uri"] for r in results])
-
-
-def _skill_links(doc: dict[str, Any]) -> frozenset[str] | None:
-    """The linked skill URIs of an occupation, or None if a link entry is malformed."""
-    found: set[str] = set()
-    links = doc.get("_links") or {}
-    for name in _LINK_NAMES:
-        entries = links.get(name) or []
-        if not isinstance(entries, list) or not all(
-            isinstance(e, dict) and isinstance(e.get("uri"), str) for e in entries
-        ):
-            return None
-        found.update(e["uri"] for e in entries)
-    return frozenset(found)
-
-
-def _labels_ok(doc: dict[str, Any]) -> bool:
-    labels = doc["preferredLabel"]
-    return all(isinstance(labels.get(lang), str) and labels[lang].strip() for lang in LANGUAGES)
-
-
-def _concept_info(out_dir: Path, path: Path, kind: Kind, body: bytes) -> _ConceptInfo | None:
-    try:
-        doc = json.loads(body)
-        uri = doc.get("uri") if isinstance(doc, dict) else None
-        if not isinstance(uri, str) or concept_path(out_dir, kind, uri) != path:
-            return None
-    except (ValueError, FetchError):
-        return None
-    if not concept_ok(doc, kind, uri):
-        return None
-    links = _skill_links(doc) if kind == "occupation" else frozenset()
-    return None if links is None else _ConceptInfo(_labels_ok(doc), links)
-
-
-def _scan_file(out_dir: Path, path: Path, scan: _Scan) -> None:
-    name = _relative(out_dir, path)
-    body = path.read_bytes()
-    scan.digests[name] = hashlib.sha256(body).hexdigest()
-    parts = path.relative_to(out_dir).parts
-    if len(parts) == 3 and parts[0] == SEARCH_DIR and parts[1] in KINDS:
-        if _PAGE_FILE.fullmatch(parts[2]):
-            page = _page_info(body, int(parts[2][5:9]))
-            if page is not None:
-                scan.pages[parts[1]].append(page)
-                return
-    elif len(parts) == 2 and parts[0] in KINDS and _CONCEPT_FILE.fullmatch(parts[1]):
-        kind = parts[0]
-        info = _concept_info(out_dir, path, kind, body)
-        if info is not None:
-            scan.concepts[kind][json.loads(body)["uri"]] = info
-            return
-    scan.invalid.append(name)
-
-
-def _enumerated(scan: _Scan, kind: Kind) -> set[str]:
-    return {uri for page in scan.pages[kind] for uri in page.uris}
-
-
-def _check_enumeration(scan: _Scan, kind: Kind) -> CheckResult:
-    pages = sorted(scan.pages[kind], key=lambda p: p.number)
-    totals = {p.total for p in pages}
-    unique = _enumerated(scan, kind)
-    ok = (
-        bool(pages)
-        and [p.number for p in pages] == list(range(len(pages)))
-        and len(totals) == 1
-        and len(unique) == next(iter(totals))
-    )
-    detail = f"{len(pages)} oldal, {len(unique)} egyedi URI, jelentett összeg {sorted(totals)}"
-    return CheckResult(f"enumeration.{kind}", ok, detail)
-
-
-def _check_concepts(scan: _Scan, kind: Kind) -> CheckResult:
-    have, listed = set(scan.concepts[kind]), _enumerated(scan, kind)
-    missing, extra = listed - have, have - listed
-    detail = f"{len(have)} fájl, hiányzik {len(missing)}, nincs a felsorolásban {len(extra)}"
-    return CheckResult(f"concepts.{kind}", not missing and not extra, detail)
-
-
-def _check_labels(scan: _Scan, kind: Kind) -> CheckResult:
-    lacking = sorted(u for u, c in scan.concepts[kind].items() if not c.labels_ok)
-    detail = f"{len(lacking)} fogalomnak nincs magyar vagy angol elsődleges címkéje: {lacking[:3]}"
-    return CheckResult(f"labels.{kind}", not lacking, detail)
-
-
-def _check_links(scan: _Scan) -> list[CheckResult]:
-    linked = {s for c in scan.concepts["occupation"].values() for s in c.skill_links}
-    unknown = linked - _enumerated(scan, "skill")
-    unfetched = linked - set(scan.concepts["skill"])
-    return [
-        CheckResult(
-            "links.exist_in_release",
-            not unknown,
-            f"{len(linked)} kapcsolt készség, ebből {len(unknown)} nincs a kiadásban",
-        ),
-        CheckResult(
-            "links.have_files",
-            not unfetched,
-            f"{len(unfetched)} kapcsolt készségnek nincs nyers fájlja",
-        ),
-    ]
-
-
-def _check_manifest(out_dir: Path, scan: _Scan, release: str) -> CheckResult:
-    manifest = read_json(out_dir / MANIFEST_NAME)
-    if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), dict):
-        return CheckResult(
-            "manifest.sha256", False, f"a {MANIFEST_NAME} hiányzik vagy olvashatatlan"
-        )
-    listed: dict[str, Any] = manifest["files"]
-    changed = sorted(n for n, digest in scan.digests.items() if n in listed and listed[n] != digest)
-    unlisted = sorted(set(scan.digests) - set(listed))
-    missing = sorted(set(listed) - set(scan.digests))
-    ok = manifest.get("release") == release and not (changed or unlisted or missing)
-    detail = (
-        f"kiadás {manifest.get('release')}, {len(scan.digests)} fájl, {len(changed)} eltérő hash "
-        f"{changed[:3]}, {len(unlisted)} nem szereplő {unlisted[:3]}, {len(missing)} hiányzó "
-        f"{missing[:3]}"
-    )
-    return CheckResult("manifest.sha256", ok, detail)
-
-
-def run_checks(out_dir: Path, release: str = DEFAULT_RELEASE) -> list[CheckResult]:
-    """Check a raw folder without network and without writing anything."""
-    scan = _Scan()
-    for path in raw_files(out_dir):
-        _scan_file(out_dir, path, scan)
-    results = [_check_enumeration(scan, kind) for kind in KINDS]
-    results.append(
-        CheckResult(
-            "files.valid", not scan.invalid, f"{len(scan.invalid)} érvénytelen: {scan.invalid[:5]}"
-        )
-    )
-    results += [_check_concepts(scan, kind) for kind in KINDS]
-    results += [_check_labels(scan, kind) for kind in KINDS]
-    results += _check_links(scan)
-    results.append(_check_manifest(out_dir, scan, release))
-    return results
-
-
-def check(out_dir: Path, release: str = DEFAULT_RELEASE) -> bool:
-    """True only if every check passes."""
-    return all(result.ok for result in run_checks(out_dir, release))

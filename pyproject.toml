@@ -76,5 +76,5 @@ typecheck = { cmd = "mypy", help = "Type check (strict)" }
 test = { cmd = "pytest", help = "All tests with the mock LLM" }
 test-llm = { cmd = "pytest -m llm", help = "Tests against the real local model (slow)" }
 test-manual = { cmd = "pytest -m \"embed or docker or network\"", help = "Tests that need the embedder file, Docker or the network" }
-ingest = { cmd = "python -m esco_hr_agent.ingest.cli", help = "ESCO ingestion: `ingest fetch` downloads, `ingest check` verifies the raw folder" }
+ingest = { cmd = "python -m esco_hr_agent.ingest.cli", help = "ESCO ingestion: `fetch` downloads, `check` verifies the raw folder, `snapshot` builds data/snapshot" }
 check = { sequence = ["lint", { cmd = "ruff format --check ." }, "typecheck", "test"], help = "Everything CI runs" }

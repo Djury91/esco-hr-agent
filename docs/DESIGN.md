@@ -758,15 +758,16 @@ kiadás vagy egy új nyelv csak a megváltozott rekordokat dolgozza fel újra.
 2. **Normalizálás** (`normalise`): csak a `hu` és `en` mezők és a metaadatok maradnak. A
    Pydantic-rekordok: `Occupation` (URI, ISCO-kód, nevek, alternatív nevek, leírás nyelvenként,
    kötelező és opcionális készség-URI-k), `Skill` (URI, típus, újrahasznosítási szint, nevek,
-   leírás). Ha valamely mező magyarul hiányzik, az angol kerül a helyére `lang=en` jelöléssel,
-   soha nem csendben. A kétszer (kötelezőként és opcionálisként is) felsorolt kapcsolatnál a
+   leírás). Ha a magyar név vagy leírás hiányzik, az angol kerül a helyére `lang=en` jelöléssel,
+   soha nem csendben; az alternatív nevek csak akkor, ha a fogalomnak magyar neve sincs (a készségek 86%-ának nincs magyar
+   szinonimája, ez nem hiány). A v1.2.1-ben egyetlen mező sem szorul tartalékra. A kétszer (kötelezőként és opcionálisként is) felsorolt kapcsolatnál a
    kötelező nyer.
 3. **Ellenőrzés** (`verify`): darabszámok (3 039 / 13 939), hivatkozási integritás (minden
    kapcsolt készség-URI létezik), nyelvi lefedettségi táblázat (S1 számaival összevetve).
    Eltérésnél a betöltés hibával áll le.
 4. **Snapshot**: a normalizált `hu`+`en` részhalmaz egy tömörített JSONL-fájlba
    (`data/snapshot/esco-v1.2.1-hu-en.jsonl.gz`) manifesttel. Az alkalmazás és a bíráló ebből
-   indul, nem a 28 perces letöltésből (a snapshot a repóba kerül, 8,1 MB gzip; STATUS Q7).
+   indul, nem a 28 perces letöltésből (a snapshot a repóba kerül, 7,6 MB gzip; STATUS Q7).
 5. **Katalógus**: `data/index/catalogue.sqlite` (fogalmak, címkék, kapcsolatok), csak olvasható
    az API számára. Az URI-validálás és a `skill_gap` ebből dolgozik.
 6. **Lexikai index**: két BM25-index (`bm25s`, PyStemmer `hungarian` és `english`; a mezőket a

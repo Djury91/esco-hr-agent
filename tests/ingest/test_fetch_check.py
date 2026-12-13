@@ -10,7 +10,7 @@ import httpx
 import pytest
 from support.esco_api import OCCUPATIONS, SKILLS, FakeEsco, download
 
-from esco_hr_agent.esco import fetch
+from esco_hr_agent.esco import fetch, raw_check
 from esco_hr_agent.ingest import cli
 
 
@@ -24,7 +24,7 @@ def skill_file(out: Path, uri: str = SKILLS[0]) -> Path:
 
 def failing(out: Path) -> set[str]:
     """Names of the checks that fail on the folder."""
-    return {r.name for r in fetch.run_checks(out) if not r.ok}
+    return {r.name for r in raw_check.run_checks(out) if not r.ok}
 
 
 def snapshot_tree(out: Path) -> dict[str, tuple[int, int]]:
@@ -56,7 +56,7 @@ def downloaded(tmp_path: Path) -> Path:
 
 
 def test_a_clean_download_passes_every_check(downloaded: Path) -> None:
-    results = fetch.run_checks(downloaded)
+    results = raw_check.run_checks(downloaded)
 
     assert [r.name for r in results if not r.ok] == []
     assert {r.name for r in results} >= {
@@ -71,13 +71,13 @@ def test_a_clean_download_passes_every_check(downloaded: Path) -> None:
         "links.have_files",
         "manifest.sha256",
     }
-    assert fetch.check(downloaded) is True
+    assert raw_check.check(downloaded) is True
 
 
 def test_the_check_writes_nothing(downloaded: Path) -> None:
     before = snapshot_tree(downloaded)
 
-    fetch.check(downloaded)
+    raw_check.check(downloaded)
     cli.main(["check", "--out", str(downloaded)])
 
     assert snapshot_tree(downloaded) == before
@@ -90,11 +90,11 @@ def test_the_check_needs_no_network(downloaded: Path, monkeypatch: pytest.Monkey
     monkeypatch.setattr(httpx.AsyncClient, "send", forbidden)
     monkeypatch.setattr(httpx.Client, "send", forbidden)
 
-    assert fetch.check(downloaded) is True
+    assert raw_check.check(downloaded) is True
 
 
 def test_a_folder_that_does_not_exist_fails(tmp_path: Path) -> None:
-    assert fetch.check(tmp_path / "nothing") is False
+    assert raw_check.check(tmp_path / "nothing") is False
 
 
 # AC-9 ------------------------------------------------------------------------------------------
@@ -107,7 +107,7 @@ def test_one_changed_byte_fails_the_hash_check(downloaded: Path) -> None:
     json.loads(path.read_bytes())
 
     assert failing(downloaded) == {"manifest.sha256"}
-    assert fetch.check(downloaded) is False
+    assert raw_check.check(downloaded) is False
 
 
 def test_an_extra_file_fails(downloaded: Path) -> None:
@@ -153,7 +153,7 @@ def test_a_linked_skill_that_is_not_in_the_release_fails(tmp_path: Path) -> None
     download(tmp_path, fake)
 
     assert failing(tmp_path) == {"links.exist_in_release", "links.have_files"}
-    assert fetch.check(tmp_path) is False
+    assert raw_check.check(tmp_path) is False
 
 
 def test_a_linked_skill_without_a_raw_file_fails(tmp_path: Path) -> None:

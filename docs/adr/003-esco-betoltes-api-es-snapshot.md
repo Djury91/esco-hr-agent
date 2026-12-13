@@ -39,7 +39,7 @@ rögzített kiadás, emberi beavatkozás nélkül, és a bíráló gépén is gy
   később hozzáadható.
 - Az ESCO felhasználási feltételei szerint a snapshot átalakított változat; ezt a README és a
   felület lábléce jelzi, a javasolt forrásmegjelöléssel.
-- A snapshot helye (STATUS Q7): a tömörített `hu`+`en` JSONL a teljes kiadáson mérve 8,1 MB (E0),
+- A snapshot helye (STATUS Q7): a tömörített `hu`+`en` JSONL a teljes kiadáson mérve 7,6 MB (T-09; az E0 bővebb sémájával 8,1 MB),
   a repóba kerül manifesttel és ellenőrző összeggel; a tömörítetlen JSONL (28 MB) soha. Előre
   kiszámolt vektorokat nem szállítunk, mert az index 15 percen belül felépül (ADR-008), így a Q16
   tartalékútja nem kell.

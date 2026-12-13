@@ -3,11 +3,17 @@ repos:
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
+        # Raw API answers: their bytes are hashed in the manifest of the fixture.
+        exclude: ^tests/fixtures/esco_raw_mini/
       - id: end-of-file-fixer
+        # Raw API answers: their bytes are hashed in the manifest of the fixture.
+        exclude: ^tests/fixtures/esco_raw_mini/
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
       - id: check-added-large-files
+        # The committed ESCO snapshot is about 8 MB (STATUS Q7); the limit stays everywhere else.
+        exclude: ^data/snapshot/
 
   # ruff and mypy run with the locked versions (uv run), exactly as in CI.
   - repo: local
