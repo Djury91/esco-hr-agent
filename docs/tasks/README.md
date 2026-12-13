@@ -79,3 +79,4 @@ a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 | P29 | A „módosítom” új keresést futtat. Eddig a `select_occupation`-re ment, ahol az új futásban nincs lista, ezért ugyanazt a foglalkozást fogadta volna el újra. | 4.3, 11.2 | T-05, T-06, T-23 |
 | P30 | A közös adatmodellek a `domain.py`-ba kerülnek, mert a `guards/`, a `tools/` és az `api/` is használja őket. | 17 | T-05 |
 | P31 | A checkpoint szigorú típuslistával dolgozik, és az állapot típusai pontosan visszatöltődnek. | 5.1 | T-05, T-22 |
+| P32 | A `plan` promptja a CV-k sorszámát kapja, nem a valódi azonosítójukat; a célzott jelöltet a kód fordítja vissza. | 4.2 | T-06 |

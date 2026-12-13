@@ -214,6 +214,7 @@ megkötéseit (például „jövő kedd délután”). A kód
 - a megkötéseket csak `interview_prep`-nél tartja meg, és összeveti az üzenet szövegével (8.4);
 - a keresés szövegét maga állítja elő: `job_profile`-nál a felhasználó teljes maszkolt üzenete,
   különben a `job_title`;
+- a megcélzott jelöltet sorszámból fordítja vissza: a modell csak `cv-1`, `cv-2` címkéket lát, valódi azonosítót nem;
 - ebből állítja össze a részfeladatok listáját.
 
 Érvénytelen kimenetnél egy javítási kísérlet jön, utána biztonságos alapértelmezés (sablonos „nem

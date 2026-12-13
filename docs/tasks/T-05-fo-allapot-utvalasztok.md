@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-01, T-03, T-04 |
-| Állapot | tests-ready |
+| Állapot | implemented |
 | Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2, 4.3, 5.1, 13 (Hurok); ADR-001, ADR-011; `langgraph-patterns` skill |
 
@@ -223,3 +223,5 @@ def checkpoint_serializer() -> JsonPlusSerializer
 
 - 2026-12-13, tesztíró: megírtam a T-05 bukó tesztjeit (`tests/graph/` 5 fájl, 468 teszt, és a `tests/support/graph_state.py`; az AC-5 fájlja `test_graph_trace.py`, mert a `tests/unit/test_trace.py` mellé második `test_trace.py` nem fér). A régi tesztek zöldek (506), az újak a hiányzó `esco_hr_agent.domain` miatt buknak; egy kidobható megvalósításon (a repón kívül) mind zöld, mypy tiszta, és a 62 hibás változat mindegyikén elbuknak (első körben kettő túlélt, a tesztet kiegészítettem). Leggyengébb pont: a `compile` a LangGraph-ban magától felveszi a séma típusait a checkpointer listájára, ezért a megszakítás-folytatás teszt egymagában nem veszi észre egy hiányzó `CHECKPOINT_TYPES` elemet; azt a közvetlen szerializáló teszt és a típusbejárás (AC-12) fogja meg. A nyitott pontok (üres munkakörnév, `reselect` munkakör nélkül, hiányzó `input_status`, ismételt `cv_id` utáni alias, a helyőrző fajtája és `kind` egyezése) a tesztelő jelentésében vannak, döntésre várnak.
 - 2026-12-13, vezénylő: a tesztíró 9 nyitott pontját a javaslata szerint eldöntöttem (mind a zártabb hibázás felé), a kártyába írtam, és a hozzájuk tartozó teszteket pontosítottam.
+- 2026-12-13, implementáló: elkészült a `domain.py`, a `graph/` (állapot, routerek, szigorú checkpoint-lista) és a nyolc típus dekorátorcseréje; a 478 új teszt és a teljes `poe check` zöld, a teszteken csak az importsorrend változott. A `route_after_approve` nem ellenőrzi a végzetes hibát, mert úgyis `compose_answer`-t ad (halott ág lenne). Leggyengébb pont: a `frozen` csak sekély, a `MaskedCv.lines` és a `drops` szótára módosítható marad; javítás: `MappingProxyType`-os mező vagy egy csak olvasható szótártípus egy későbbi kártyában.
+- 2026-12-13, vezénylő: a kódot átnéztem, a `poe check` zöld (985 teszt). A `rag/__init__.py` már nem tölti be a gráfépítőt, így a `domain` LangGraph nélkül importálható (teszt őrzi). Elfogadott korlát: a befagyasztott modellek szótármezői (`MaskedCv.lines`, `drops`) elvben módosíthatók; a csomópontok nem írják a bemenetüket (`langgraph-patterns`).

@@ -13,6 +13,8 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol
 
+from pydantic.dataclasses import dataclass as pydantic_dataclass
+
 CHARS_PER_TOKEN_X100 = 287
 """Characters per token times 100 (DESIGN 8.1: 2.87), kept as an integer to stay exact."""
 
@@ -59,7 +61,7 @@ class LlmRequest:
         return sum(len(message["content"]) for message in self.messages())
 
 
-@dataclass(frozen=True, slots=True)
+@pydantic_dataclass(frozen=True, slots=True)
 class ServerError:
     """One HTTP 5xx answer of the model server (DESIGN 8.2): code, message, lost time."""
 
@@ -81,7 +83,7 @@ class RawChat:
     server_errors: tuple[ServerError, ...] = ()
 
 
-@dataclass(frozen=True, slots=True)
+@pydantic_dataclass(frozen=True, slots=True)
 class LlmCallRecord:
     """The trace entry of one call, failed calls included (no prompt, no answer text).
 

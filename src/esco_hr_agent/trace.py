@@ -6,10 +6,11 @@ the times and the LLM calls the node made (also those of a subgraph it called).
 
 import time
 from collections.abc import Callable, Coroutine
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import wraps
 from typing import Any
+
+from pydantic.dataclasses import dataclass
 
 from esco_hr_agent.llm.base import LlmCallRecord, recording_calls
 

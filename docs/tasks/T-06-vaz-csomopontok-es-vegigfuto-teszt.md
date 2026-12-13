@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-02, T-03, T-04, T-05 |
 | Állapot | new |
-| Ág | `feat/t-06-vaz-csomopontok` |
+| Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (1., 2., 3., 4., 8. csomópont), 4.3, 4.4, 8.1 (`plan.v1`), 13; ADR-001, ADR-010; `langgraph-patterns` skill |
 
 ## Cél
@@ -22,14 +22,14 @@ egyszerű változatok; a későbbi kártyák cserélik őket valódiakra (T-15 `
 
 Módosítható fájlok:
 
-- `src/esco_hr_agent/graph/deps.py` (`Deps`: `llm`, `catalogue`, `retriever`, `raw_store`,
-  `settings`, `clock`, `features`; a `RawStore` protokoll: `get_text(ref) -> str`, üzenetre és CV-re is), `build.py` (`build_graph(deps, checkpointer)`), `messages.py` (magyar sablonszövegek)
+- `src/esco_hr_agent/graph/deps.py` (`Deps`, `RawStore`), `build.py` (`build_graph`), `messages.py` (magyar sablonszövegek),
+  `subtasks.py` (AC-16)
 - `src/esco_hr_agent/graph/nodes/__init__.py`, `guard.py`, `plan.py`, `resolve.py`, `select.py`,
   `compose.py`
 - `src/esco_hr_agent/graph/job_title.py` (AC-18), `pyproject.toml`, `uv.lock` (`PyStemmer==3.2.1` a fő függőségek közé)
 - `src/esco_hr_agent/prompts/plan.v1.md`
 - `tests/graph/test_skeleton_e2e.py`, `tests/graph/test_nodes_plan.py`, `tests/graph/test_nodes_select.py`,
-  `tests/support/graph.py` (gráf-összeállító segéd)
+  `tests/graph/test_job_title.py`, `tests/support/graph.py` (gráf-összeállító segéd)
 
 Nem része a kártyának:
 
@@ -123,6 +123,36 @@ Nem része a kártyának:
 
 Fixture: `InMemoryRawStore` (`tests/support/graph.py`), T-02 mini-katalógus (`mini_catalogue`), `FakeRetriever` (T-04), `MockBackend` szkriptek,
 `InMemorySaver(serde=checkpoint_serializer())` (T-05).
+
+## Interfész
+
+```python
+# esco_hr_agent/graph/deps.py
+class RawStore(Protocol): def get_text(self, ref: str) -> str: ...          # üzenetre és CV-re is
+@dataclass(frozen=True) class Deps:
+    llm: LLMClient; catalogue: Catalogue; search: SearchEsco; raw_store: RawStore
+    settings: Settings; features: frozenset[Intent]
+# a kereső helyett a kész `search_esco` van benne (T-04), mert a csomópontok csak azt hívják; óra a T-33-ban jön bele
+
+# esco_hr_agent/graph/build.py
+def build_graph(deps: Deps, checkpointer: BaseCheckpointSaver | None) -> a lefordított gráf, recursion_limit a Settings-ből
+# esco_hr_agent/graph/nodes/select.py
+class InvalidResumeValue(ValueError): .field: str; .reason: str             # a kapott érték nincs a szövegben
+# esco_hr_agent/graph/job_title.py
+def job_title_in_text(job_title: str, text: str) -> bool
+# esco_hr_agent/graph/subtasks.py
+def build_subtasks(intent: Intent, cv_count: int, has_occupation: bool) -> tuple[str, ...]
+```
+
+- A `plan` promptja a CV-knek csak a sorszámát kapja (`<cv_ids>cv-1, cv-2</cv_ids>`, ahogy az L1 mérésben), a valódi
+  azonosítót nem. A modell `target_candidate` értékét a kód fordítja vissza a `request.cv_ids` elemére; ismeretlen sorszám
+  → `None`. Az üres `job_title` → `None`.
+- A fallback terv `intent` értéke `out_of_scope`, `source="fallback"`; a `compose_answer` a `source` alapján ír „nem
+  értettem” választ az elutasítás helyett.
+- Az interrupt payloadja sima, JSON-ba írható szótár: `type`, `question`, `options` (`OccupationOption` mezői), `allow_none`.
+- `reselect` mellett ismeretlen `session_occupation_uri` ugyanúgy `unknown_session_occupation` végzetes hiba (AC-13).
+- A hibakódok (`ErrorEvent.code`) és a hozzájuk tartozó szöveg és státusz egy táblázatban állnak a `messages.py`-ban; ismeretlen
+  kódra általános „átmenetileg nem elérhető” szöveg jön.
 
 ## Megjegyzések az implementálónak
 

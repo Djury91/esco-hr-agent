@@ -2,8 +2,9 @@
 
 import operator
 from collections.abc import Sequence
-from dataclasses import dataclass
 from typing import Annotated, Literal, TypedDict
+
+from pydantic.dataclasses import dataclass
 
 from esco_hr_agent.esco.models import Kind
 from esco_hr_agent.retrieval.base import Hit, QueryVariants

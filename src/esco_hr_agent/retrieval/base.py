@@ -8,10 +8,12 @@ from collections.abc import Collection
 from dataclasses import dataclass
 from typing import Protocol
 
+from pydantic.dataclasses import dataclass as pydantic_dataclass
+
 from esco_hr_agent.esco.models import Kind
 
 
-@dataclass(frozen=True, slots=True)
+@pydantic_dataclass(frozen=True, slots=True)
 class QueryVariants:
     """The text of one search: `raw` for the label match, `hu` and `en` for the lists."""
 

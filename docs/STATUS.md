@@ -22,7 +22,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
 | T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
 | T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | implemented | `feat/cs-02-jaro-vaz` | – |
-| T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | tests-ready | `feat/cs-02-jaro-vaz` | – |
+| T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | implemented | `feat/cs-02-jaro-vaz` | – |
 | T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | new | `feat/cs-02-jaro-vaz` | – |
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-08-esco-letolto` | – |
