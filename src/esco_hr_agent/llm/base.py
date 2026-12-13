@@ -186,10 +186,16 @@ def recording_calls() -> Iterator[list[LlmCallRecord]]:
     A task started with `asyncio.create_task` copies the context, so a branch that wraps its
     work in this manager gets a log of its own that no other branch writes to.
     `asyncio.to_thread` copies it too; a bare `threading.Thread` does not, so its calls are lost.
+
+    The manager can be nested: on exit, also after an error, the records of the inner log are
+    added to the outer one, so a node that calls a subgraph sees the calls of the subgraph.
     """
+    outer = call_log.get()
     log: list[LlmCallRecord] = []
     token = call_log.set(log)
     try:
         yield log
     finally:
         call_log.reset(token)
+        if outer is not None:
+            outer.extend(log)

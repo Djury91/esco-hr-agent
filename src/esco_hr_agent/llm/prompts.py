@@ -3,6 +3,8 @@
 The files are read through `importlib.resources`, so they work from a wheel and from the
 Docker image. The text is normalised to LF before it is hashed and returned, so the hash is
 the same for a Windows (CRLF) and a Unix (LF) checkout.
+
+`tagged` puts untrusted text into a labelled block of a user message.
 """
 
 import hashlib
@@ -11,6 +13,7 @@ from dataclasses import dataclass
 from importlib.resources import files
 
 _NAME = re.compile(r"[a-z][a-z0-9_]*")
+_BRACKETS = str.maketrans({"<": "\u2039", ">": "\u203a"})
 
 
 class PromptNotFound(LookupError):  # noqa: N818 - the name is fixed by the card
@@ -44,3 +47,11 @@ def load_prompt(name: str, version: int) -> Prompt:
     except FileNotFoundError:
         raise PromptNotFound(f"{name}.v{version}") from None
     return parse_prompt(name, version, raw)
+
+
+def tagged(tag: str, text: str) -> str:
+    """`<tag>text</tag>`; `<` and `>` in the text become the angle quotes U+2039 and U+203A.
+
+    The text is untrusted data: it cannot close its own block or open another one.
+    """
+    return f"<{tag}>{text.translate(_BRACKETS)}</{tag}>"

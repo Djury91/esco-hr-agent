@@ -21,7 +21,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-01 | Projektváz, beállítások, tesztjelölők (1. szelet, solo) | M | – | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
 | T-02 | ESCO-rekordok, snapshot-formátum és SQLite-katalógus (1. szelet, solo) | M | T-01 | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
 | T-03 | LLM-protokoll, mock háttér, prompt-betöltő, strukturált kimenet (1. szelet, solo) | M | T-01 | done | `feat/cs-01-alapok` | 2026-12-13, code-reviewer |
-| T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | tests-ready | `feat/cs-02-jaro-vaz` | – |
+| T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | implemented | `feat/cs-02-jaro-vaz` | – |
 | T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | new | `feat/cs-02-jaro-vaz` | – |
 | T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | new | `feat/cs-02-jaro-vaz` | – |
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
@@ -173,7 +173,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Kell hozzá |
+|---|---|---|
+| Q96 | A modell által kiemelt munkakörnév (`job_title`) csak akkor adhat automatikus egyezést, ha a szavai a felhasználó szövegében is szerepelnek (ragozva is: „szakácsot” → „szakács”). Ha nem, a keresés ugyanúgy lefut, de a felhasználó választ. Ok: ma egy félreolvasott munkakör kérdés nélkül elfogadott foglalkozás lehet (Q45). Kódban ellenőrizzük, modellhívás nélkül. Érinti: DESIGN 4.2 és 6.1, T-06. | a T-06 előtt |
 
 ### A felhasználó teendője (nem döntés)
 
