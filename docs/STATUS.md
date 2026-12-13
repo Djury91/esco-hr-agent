@@ -101,12 +101,11 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q71 | Sorrend: előbb az M1 mérés (B, A, C; a módszer A már a gemma3-mal), utána egyetlen architect-kör írja meg az ADR-007-et, az ADR-012-t, a kinyerési ADR-t az M1-eredménnyel, a DESIGN-frissítéseket (Q56, Q62, Q69) és a Q70 alfejezetet | F1 |
 | Q72 | Az M1 folytatása kikapcsolt prompt-gyorsítótárral (`LLAMA_ARG_CACHE_RAM=0` a konténer környezetében; az `ollama_lib` ezt is ellenőrzi, és nélküle újraindítja a konténert). Az A módszer mind a 12 CV-n újrafut ugyanazzal a beállítással (kb. 20 perc), egy A-hívás kétszer is lefut (ismételhetőség temperature 0 mellett), utána a C (437 rövid hívás, kb. 45 perc) és az `evaluate.py` | F1 |
 | Q73 | Termék: az Ollama-szolgáltatás alapból `LLAMA_ARG_CACHE_RAM=0` beállítással fut (korlátos memória, ismételhetőség); a terheléses teszt egyszer 1024 MiB-os korláttal is mér, és ha az érdemben gyorsabb, az ADR-012 erre vált. Ugyanide: 5xx válasznál egy újrapróbálás, a második hibánál zárt hibázás, és ez látszik a nyomkövetésben (LLM-kliens kártya) | F1 |
+| Q74 | A Docker WSL-virtuális gépe: `%UserProfile%\.wslconfig` → `[wsl2] memory=8GB` és `[experimental] autoMemoryReclaim=dropCache`, majd `wsl --shutdown` és a Docker Desktop újraindítása. Ok: a CPU-s Ollama kikapcsolja az mmap-et, így a modellfájl a lapgyorsítótárban is ott marad (a VM 7,5 GB-ra nőtt, a szabad memória 0,46 GB lett); a VM-en belüli `drop_caches` nem adja vissza a memóriát a Windowsnak (csak a tömörített memória nőtt 0,7-ről 3,7 GB-ra). Utána az M1 folytatódik; a futtatók induláskor is ellenőrzik az 1,5 GB-os határt. A 8 GB-os VM-korlát a DESIGN §12 / ADR-012 referenciaprofiljába kerül | F1 |
 
 ### Nyitott
 
-| ID | Javaslat | Fázis |
-|---|---|---|
-| Q74 | A Docker WSL-virtuális gépe: `%UserProfile%\.wslconfig` → `[wsl2] memory=8GB` és `[experimental] autoMemoryReclaim=dropCache`, majd `wsl --shutdown` és a Docker Desktop újraindítása. Ok: a CPU-s Ollama kikapcsolja az mmap-et, így a modellfájl a lapgyorsítótárban is ott marad (a VM 7,5 GB-ra nőtt, a szabad memória 0,46 GB lett); a VM-en belüli `drop_caches` nem adja vissza a memóriát a Windowsnak (csak a tömörített memória nőtt 0,7-ről 3,7 GB-ra). Utána az M1 folytatódik; a futtatók induláskor is ellenőrzik az 1,5 GB-os határt. A 8 GB-os VM-korlát a DESIGN §12 / ADR-012 referenciaprofiljába kerül | F1 |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
@@ -115,7 +114,7 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 ### Következő lépések (átadás új sessionnek)
 
 1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
-2. M1 mérés (architect): a B kész, az A 9/12 CV-n futott, majd memóriahiány miatt leállt (az Ollama llama-server prompt-gyorsítótára 8 GiB-ig nő; 16 prompt után 5,2 GiB). A `LLAMA_ARG_CACHE_RAM` környezeti változó működik (tesztkonténerben 1024 MiB-ra állt). A tár kikapcsolva (naplóval igazolva); az A újrafuttatása induláskor megállt, mert a szabad memória már a modell betöltése után 0,46 GB volt (Q74 nyitott).
+2. M1 mérés (architect): a B kész, az A 9/12 CV-n futott, majd memóriahiány miatt leállt (az Ollama llama-server prompt-gyorsítótára 8 GiB-ig nő; 16 prompt után 5,2 GiB). A `LLAMA_ARG_CACHE_RAM` környezeti változó működik (tesztkonténerben 1024 MiB-ra állt). A tár kikapcsolva (naplóval igazolva); az A újrafuttatása induláskor megállt, mert a szabad memória már a modell betöltése után 0,46 GB volt (Q74 elfogadva: `.wslconfig` átírva 2026-12-13, mentés `.wslconfig.bak-20261213`, WSL leállítva; a Docker Desktop újraindítása a felhasználóé).
 3. Utána egyetlen architect-kör (Q71): ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) Q69 ("nem találtam rá bizonyítékot a CV-ben"), a kinyerési ADR az M1 eredményével, és a Q70 ATS-alfejezet.
 4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). Hátra: B, A, C módszer (Q19, Q21, Q50, Q58, Q68).
 5. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).
