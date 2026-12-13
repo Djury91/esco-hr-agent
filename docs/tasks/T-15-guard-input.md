@@ -8,7 +8,7 @@
 | Típus | normál |
 | Függ ettől | T-05, T-06, T-14 |
 | Állapot | new |
-| Ág | `feat/t-15-guard-input` |
+| Ág | `feat/cs-05-vedelem` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (1.), 4.3, 5.1, 8.1 (bemeneti korlátok), 13, 14.1–14.3; ADR-013 (Amit a kód eldob) |
 
 ## Cél

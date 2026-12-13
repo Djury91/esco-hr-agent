@@ -8,7 +8,7 @@
 | Típus | normál |
 | Függ ettől | T-01 |
 | Állapot | new |
-| Ág | `feat/t-20-hivatkozas-ellenorzo` |
+| Ág | `feat/cs-05-vedelem` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8.3, 14.3 (tiltott kifejezések), 13; PRINCIPLES 4 |
 
 ## Cél

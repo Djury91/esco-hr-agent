@@ -8,7 +8,7 @@
 | Típus | normál |
 | Függ ettől | T-01 |
 | Állapot | new |
-| Ág | `feat/t-14-pii-maszkolas` |
+| Ág | `feat/cs-05-vedelem` |
 | Design-hivatkozás | `docs/DESIGN.md` § 14.1, 5.1 (`PiiFinding`, `pii_counts`); PRINCIPLES 6 |
 
 ## Cél

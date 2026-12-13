@@ -31,13 +31,13 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
 | T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
 | T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
-| T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/t-14-pii-maszkolas` | – |
-| T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/t-15-guard-input` | – |
+| T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/cs-05-vedelem` | – |
+| T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/cs-05-vedelem` | – |
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | new | `feat/t-16-cv-kinyeres` | – |
 | T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | new | `feat/t-17-kinyeresi-gyorsitotar` | – |
 | T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | new | `feat/t-18-illesztes-es-lefedettseg` | – |
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | new | `feat/t-19-assess-candidate` | – |
-| T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | new | `feat/t-20-hivatkozas-ellenorzo` | – |
+| T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | new | `feat/cs-05-vedelem` | – |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/t-21-compose-answer` | – |
 | T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
 | T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
