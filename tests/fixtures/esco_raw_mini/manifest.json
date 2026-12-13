@@ -1,0 +1,64 @@
+{
+ "source": "https://ec.europa.eu/esco/api",
+ "release": "v1.2.1",
+ "request_language": "hu",
+ "user_agent": "esco-catalogue-fetch/0.1 (python-httpx; research prototype)",
+ "started_at": "2026-12-13T18:22:14+00:00",
+ "finished_at": "2026-12-13T18:22:14+00:00",
+ "requests_total": 13,
+ "errors_total": 0,
+ "totals_reported": {
+  "occupation": 3,
+  "skill": 5
+ },
+ "counts": {
+  "occupation": 3,
+  "skill": 5
+ },
+ "complete": true,
+ "runs": [
+  {
+   "started_at": "2026-12-13T18:22:14+00:00",
+   "finished_at": "2026-12-13T18:22:14+00:00",
+   "limit": null,
+   "seed": null,
+   "concurrency": 6,
+   "selected": {
+    "occupation": 3,
+    "skill": 5
+   },
+   "skipped_existing": {
+    "occupation": 0,
+    "skill": 0
+   },
+   "fetched": 8,
+   "failed": [],
+   "requests": 13,
+   "errors": 0,
+   "retries": 0,
+   "status_counts": {
+    "200": 13
+   },
+   "bytes_body": 37742,
+   "seconds": 0.1,
+   "fatal": null
+  }
+ ],
+ "rollup_sha256": "1c93f1d3c157002e5fbc503756946bb9e49583b04476dbf7deb93a72d9207ac6",
+ "rollup_method": "sha256 over '<sha256>  <relative path>' lines sorted by path",
+ "files": {
+  "occupation/00000000-0000-0000-0000-000000000101.json": "6050de66d83ba5578fda4a3a06ed6b90b04d35460979d8f9a5672e65804221e0",
+  "occupation/00000000-0000-0000-0000-000000000102.json": "62ce35b502d8cb9347326d4d86aad9bb910733510ce99e58f42b45cbc4d95317",
+  "occupation/00000000-0000-0000-0000-000000000103.json": "ed24dfed43b47c65831439c25b79ec9ec4d49c5357ce16c56eafa56723576060",
+  "search/occupation/page-0000.json": "ede55691edaf519ea6bfcf1aa0cd4894ef71f1ddfa9cf91a97484e14beb9137e",
+  "search/occupation/page-0001.json": "17e0f2dc2e07284ddd00607a994f66daf3916b800be0bf7ac51636a828eacb89",
+  "search/skill/page-0000.json": "40c6a182abd18d37ed1fbe87034b1797d062c01ce08d7e02e450aa2e9deda9c8",
+  "search/skill/page-0001.json": "33259af561746388ecb3434392c212ddca708cf691ea04af890339695d54b4c1",
+  "search/skill/page-0002.json": "cebbd07b2ffba96bd2adb435c00202cf6312d980e562e58fe3186041abc104e6",
+  "skill/00000000-0000-0000-0000-000000000201.json": "452e8e4d2a362214f43662017d6216979afd597bacd271a98351ed563e8eb817",
+  "skill/00000000-0000-0000-0000-000000000202.json": "74e436ce691e00438cc2c59df71f653cdf52c199b8efe5a9f430cf94ceb9da82",
+  "skill/00000000-0000-0000-0000-000000000203.json": "540e53744dc06a4c33480136796433519a65aae306b75e5a771bd1873ed1f065",
+  "skill/00000000-0000-0000-0000-000000000204.json": "43b9b5afb4eb2683ab51a55a3a5f68a9eba20337aa1d84f3f577563c0d075ac3",
+  "skill/00000000-0000-0000-0000-000000000205.json": "4f3e2bc83c5e1b4f9049847be68a56d1232396e1dec83bfcbd6a81beaf8eabff"
+ }
+}

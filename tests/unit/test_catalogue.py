@@ -313,6 +313,13 @@ def test_display_name_of_an_unknown_uri_is_unknown(catalogue: Catalogue) -> None
         ("\u2018cook\u2019", "cook"),
         ("c++, java", "c++, java"),
         ("e-mail írása", "e-mail írása"),
+        # ESCO writes 223 Hungarian skill names with a non-breaking hyphen; people type "-"
+        ("fül\u2011orr\u2011gégészet", "fül-orr-gégészet"),
+        ("pick\u2010up", "pick-up"),
+        ("csecsemő\u2014 és gyermekgyógyászat", "csecsemő- és gyermekgyógyászat"),
+        ("tanár\u2013diák", "tanár-diák"),
+        ("\u200bpublic relations\u00a0consultant", "public relations consultant"),
+        ("szoft\u00adver", "szoftver"),
         ("ŐÚŰ", "őúű"),
         ("", ""),
         (" .,;: ", ""),

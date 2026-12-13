@@ -44,7 +44,8 @@ Nem része a kártyának:
 - **AC-4 (negatív):** A sűrű szakasz előtt a modellfájl SHA-256-ját ellenőrzi; hiányzó vagy eltérő
   fájlnál `ModelFileError` és nem nulla kilépési kód, a hibaüzenet megnevezi a fájlt (DESIGN 13).
 - **AC-5 (negatív):** A snapshot hash-ének eltérése, vagy a T-09 `verify` hibája leállítja a futást, és
-  nem épül részleges index.
+  nem épül részleges index. A `verify` a `SnapshotSource` rekordjain is lefut (a forrás csak a hash-t és a darabszámot
+  nézi), és a snapshot kiadása egyezik a beállítottal.
 - **AC-6:** Egy megszakadt futás folytatható: a már kész szakasz kimenete megmarad, a megszakított
   szakasz teljesen újraindul (nincs fél index, mert az épülő fájl ideiglenes néven készül).
 - **AC-7:** A jelentés (`data/index/manifest.json` és konzol): darabszámok, szakaszonkénti idők, a
