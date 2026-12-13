@@ -84,6 +84,10 @@ Fixture: T-02 mini-katalógus, `HashEmbedder` (T-11), `QdrantClient(":memory:")`
 - A valódi indexminőséget ez a kártya nem méri (hamis beágyazó); az F4 visszakeresési értékelése
   (T-42) és a kézi `embed` próba méri.
 
+- A T-10-ből: fajtánként és nyelvenként külön `Bm25Index` (négy fájl), `Bm25Index.load(path, lang)`; az `IndexFileError`
+  itt `ToolUnavailable` lesz. Az `index.uris` egyezzen a katalógus adott fajtájú URI-jaival, különben szintén
+  `ToolUnavailable`. A `fuse(...)` a három URI-listát várja, a `FusedHit.ranks` sorrendje BM25-hu, BM25-en, sűrű.
+
 ## Napló
 
 - (üres)

@@ -770,8 +770,8 @@ kiadás vagy egy új nyelv csak a megváltozott rekordokat dolgozza fel újra.
    indul, nem a 28 perces letöltésből (a snapshot a repóba kerül, 7,6 MB gzip; STATUS Q7).
 5. **Katalógus**: `data/index/catalogue.sqlite` (fogalmak, címkék, kapcsolatok), csak olvasható
    az API számára. Az URI-validálás és a `skill_gap` ebből dolgozik.
-6. **Lexikai index**: két BM25-index (`bm25s`, PyStemmer `hungarian` és `english`; a mezőket a
-   6.3 adja), fájlba mentve. Építése mindkét fajtára együtt legfeljebb 1,4 s változatonként (E1).
+6. **Lexikai index**: fajtánként két BM25-index, összesen négy fájl (`bm25s`, PyStemmer `hungarian` és `english`; a
+   mezőket a 6.3 adja; a szóstatisztika fajtánkénti, ahogy az R1 mérte). Építése mindkét fajtára együtt legfeljebb 1,4 s változatonként (E1).
 7. **Sűrű index**: `labels_desc` dokumentumok (6.3) beágyazása az `intfloat/multilingual-e5-small`
    fp32 modellel (ADR-008). A modellfájlt az `ingest` tölti le egyszer a `./data/models` alá, és a
    SHA-256-ját minden betöltés előtt ellenőrizzük (STATUS Q47). Futás **8 szálon**

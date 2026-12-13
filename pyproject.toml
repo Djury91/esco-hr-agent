@@ -30,7 +30,10 @@ dev = [
     "ruff>=0.8",
 ]
 # Filled by later cards (embedder and index, API, UI); the Docker `ui` target installs only `ui`.
-ml = []
+ml = [
+    "bm25s==0.3.17",
+    "numpy==2.5.5",
+]
 api = []
 ui = []
 
@@ -53,6 +56,11 @@ strict = true
 # PyStemmer ships no type information.
 [[tool.mypy.overrides]]
 module = "Stemmer"
+ignore_missing_imports = true
+
+# bm25s ships no type information either.
+[[tool.mypy.overrides]]
+module = "bm25s"
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

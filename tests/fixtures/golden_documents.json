@@ -1,0 +1,469 @@
+[
+ {
+  "bm25_en": "cook; chef; kitchen cook",
+  "bm25_hu": "szakács; főszakács; konyhai szakács\nA szakács a konyhában ételeket készít, és gondoskodik az élelmiszer-biztonságról.",
+  "dense": "passage: szakács; főszakács; konyhai szakács\nA szakács a konyhában ételeket készít, és gondoskodik az élelmiszer-biztonságról.\ncook; chef; kitchen cook",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "chef",
+     "kitchen cook"
+    ],
+    "hu": [
+     "főszakács",
+     "konyhai szakács"
+    ]
+   },
+   "description": {
+    "en": "A cook prepares food in the kitchen and sees to food safety.",
+    "hu": "A szakács a konyhában ételeket készít, és gondoskodik az élelmiszer-biztonságról."
+   },
+   "esco_code": "5120.1",
+   "essential_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0001",
+    "http://data.europa.eu/esco/skill/fixture-0002",
+    "http://data.europa.eu/esco/skill/fixture-0003",
+    "http://data.europa.eu/esco/skill/fixture-0004",
+    "http://data.europa.eu/esco/skill/fixture-0005",
+    "http://data.europa.eu/esco/skill/fixture-0006"
+   ],
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "isco_code": "5120",
+   "kind": "occupation",
+   "lang_fallback": [],
+   "optional_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0007",
+    "http://data.europa.eu/esco/skill/fixture-0008",
+    "http://data.europa.eu/esco/skill/fixture-0009"
+   ],
+   "preferred_label": {
+    "en": "cook",
+    "hu": "szakács"
+   },
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/occupation/fixture-0001"
+  }
+ },
+ {
+  "bm25_en": "waiter/waitress; waiter; waitress",
+  "bm25_hu": "pincér; felszolgáló; éttermi felszolgáló\nA pincér az étteremben fogadja a vendégeket, felveszi a rendelést, és felszolgálja az ételeket és italokat.",
+  "dense": "passage: pincér; felszolgáló; éttermi felszolgáló\nA pincér az étteremben fogadja a vendégeket, felveszi a rendelést, és felszolgálja az ételeket és italokat.\nwaiter/waitress; waiter; waitress",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "waiter",
+     "waitress"
+    ],
+    "hu": [
+     "felszolgáló",
+     "éttermi felszolgáló"
+    ]
+   },
+   "description": {
+    "en": "A waiter welcomes guests in the restaurant, takes orders and serves food and drinks.",
+    "hu": "A pincér az étteremben fogadja a vendégeket, felveszi a rendelést, és felszolgálja az ételeket és italokat."
+   },
+   "esco_code": "5131.1",
+   "essential_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0010",
+    "http://data.europa.eu/esco/skill/fixture-0011",
+    "http://data.europa.eu/esco/skill/fixture-0012",
+    "http://data.europa.eu/esco/skill/fixture-0002",
+    "http://data.europa.eu/esco/skill/fixture-0014",
+    "http://data.europa.eu/esco/skill/fixture-0016",
+    "http://data.europa.eu/esco/skill/fixture-0025"
+   ],
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "isco_code": "5131",
+   "kind": "occupation",
+   "lang_fallback": [],
+   "optional_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0009",
+    "http://data.europa.eu/esco/skill/fixture-0007",
+    "http://data.europa.eu/esco/skill/fixture-0015"
+   ],
+   "preferred_label": {
+    "en": "waiter/waitress",
+    "hu": "pincér"
+   },
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/occupation/fixture-0002"
+  }
+ },
+ {
+  "bm25_en": "software developer; programmer; software engineer",
+  "bm25_hu": "szoftverfejlesztő; programozó; szoftvermérnök\nA szoftverfejlesztő a követelmények alapján programokat tervez, ír és tesztel.",
+  "dense": "passage: szoftverfejlesztő; programozó; szoftvermérnök\nA szoftverfejlesztő a követelmények alapján programokat tervez, ír és tesztel.\nsoftware developer; programmer; software engineer",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "programmer",
+     "software engineer"
+    ],
+    "hu": [
+     "programozó",
+     "szoftvermérnök"
+    ]
+   },
+   "description": {
+    "en": "A software developer designs, writes and tests programs from requirements.",
+    "hu": "A szoftverfejlesztő a követelmények alapján programokat tervez, ír és tesztel."
+   },
+   "esco_code": "2512.1",
+   "essential_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0017",
+    "http://data.europa.eu/esco/skill/fixture-0018",
+    "http://data.europa.eu/esco/skill/fixture-0019",
+    "http://data.europa.eu/esco/skill/fixture-0020",
+    "http://data.europa.eu/esco/skill/fixture-0021",
+    "http://data.europa.eu/esco/skill/fixture-0022",
+    "http://data.europa.eu/esco/skill/fixture-0026"
+   ],
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "isco_code": "2512",
+   "kind": "occupation",
+   "lang_fallback": [],
+   "optional_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0016",
+    "http://data.europa.eu/esco/skill/fixture-0015"
+   ],
+   "preferred_label": {
+    "en": "software developer",
+    "hu": "szoftverfejlesztő"
+   },
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/occupation/fixture-0003"
+  }
+ },
+ {
+  "bm25_en": "shop assistant; sales assistant; shop clerk",
+  "bm25_hu": "bolti eladó; eladó; pénztáros\nA bolti eladó kiszolgálja a vevőket, feltölti a polcokat, és ellenőrzi az árakat.",
+  "dense": "passage: bolti eladó; eladó; pénztáros\nA bolti eladó kiszolgálja a vevőket, feltölti a polcokat, és ellenőrzi az árakat.\nshop assistant; sales assistant; shop clerk",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "sales assistant",
+     "shop clerk"
+    ],
+    "hu": [
+     "eladó",
+     "pénztáros"
+    ]
+   },
+   "description": {
+    "en": "A shop assistant serves customers, stocks shelves and checks prices.",
+    "hu": "A bolti eladó kiszolgálja a vevőket, feltölti a polcokat, és ellenőrzi az árakat."
+   },
+   "esco_code": "5223.1",
+   "essential_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0010",
+    "http://data.europa.eu/esco/skill/fixture-0023",
+    "http://data.europa.eu/esco/skill/fixture-0024",
+    "http://data.europa.eu/esco/skill/fixture-0014",
+    "http://data.europa.eu/esco/skill/fixture-0013",
+    "http://data.europa.eu/esco/skill/fixture-0025"
+   ],
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "isco_code": "5223",
+   "kind": "occupation",
+   "lang_fallback": [],
+   "optional_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0015",
+    "http://data.europa.eu/esco/skill/fixture-0016"
+   ],
+   "preferred_label": {
+    "en": "shop assistant",
+    "hu": "bolti eladó"
+   },
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/occupation/fixture-0004"
+  }
+ },
+ {
+  "bm25_en": "cashier; checkout operator; till operator",
+  "bm25_hu": "pénztáros; kasszás; pénztári dolgozó\nA pénztáros a kasszánál átveszi a fizetést, és elszámol a bevétellel.",
+  "dense": "passage: pénztáros; kasszás; pénztári dolgozó\nA pénztáros a kasszánál átveszi a fizetést, és elszámol a bevétellel.\ncashier; checkout operator; till operator",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "checkout operator",
+     "till operator"
+    ],
+    "hu": [
+     "kasszás",
+     "pénztári dolgozó"
+    ]
+   },
+   "description": {
+    "en": "A cashier takes payments at the till and accounts for the takings.",
+    "hu": "A pénztáros a kasszánál átveszi a fizetést, és elszámol a bevétellel."
+   },
+   "esco_code": "5230.1",
+   "essential_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0014",
+    "http://data.europa.eu/esco/skill/fixture-0013",
+    "http://data.europa.eu/esco/skill/fixture-0024",
+    "http://data.europa.eu/esco/skill/fixture-0025",
+    "http://data.europa.eu/esco/skill/fixture-0010"
+   ],
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "isco_code": "5230",
+   "kind": "occupation",
+   "lang_fallback": [],
+   "optional_skills": [
+    "http://data.europa.eu/esco/skill/fixture-0015",
+    "http://data.europa.eu/esco/skill/fixture-0016",
+    "http://data.europa.eu/esco/skill/fixture-0023"
+   ],
+   "preferred_label": {
+    "en": "cashier",
+    "hu": "pénztáros"
+   },
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/occupation/fixture-0005"
+  }
+ },
+ {
+  "bm25_en": "prepare dishes; cook dishes",
+  "bm25_hu": "ételek elkészítése; étel készítése\nMeleg és hideg ételek elkészítése az étlap szerint.",
+  "dense": "passage: ételek elkészítése; étel készítése\nMeleg és hideg ételek elkészítése az étlap szerint.\nprepare dishes; cook dishes",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "cook dishes"
+    ],
+    "hu": [
+     "étel készítése"
+    ]
+   },
+   "description": {
+    "en": "Prepare hot and cold dishes according to the menu.",
+    "hu": "Meleg és hideg ételek elkészítése az étlap szerint."
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [],
+   "preferred_label": {
+    "en": "prepare dishes",
+    "hu": "ételek elkészítése"
+   },
+   "reuse_level": "sector-specific",
+   "skill_type": "skill",
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/fixture-0001"
+  }
+ },
+ {
+  "bm25_en": "food allergens; allergens in food",
+  "bm25_hu": "food allergens; allergens in food\nKnowledge of the allergens that occur in food and how to tell guests about them.",
+  "dense": "passage: food allergens; allergens in food\nKnowledge of the allergens that occur in food and how to tell guests about them.\nfood allergens; allergens in food",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "allergens in food"
+    ],
+    "hu": [
+     "allergens in food"
+    ]
+   },
+   "description": {
+    "en": "Knowledge of the allergens that occur in food and how to tell guests about them.",
+    "hu": "Knowledge of the allergens that occur in food and how to tell guests about them."
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [
+    "preferred_label",
+    "alt_labels",
+    "description"
+   ],
+   "preferred_label": {
+    "en": "food allergens",
+    "hu": "food allergens"
+   },
+   "reuse_level": "sector-specific",
+   "skill_type": "knowledge",
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/fixture-0009"
+  }
+ },
+ {
+  "bm25_en": "serve customers; serve guests",
+  "bm25_hu": "vendégek kiszolgálása; vevők kiszolgálása; vendégkiszolgálás\nA vendégek fogadása, rendelésük felvétele és teljesítése.",
+  "dense": "passage: vendégek kiszolgálása; vevők kiszolgálása; vendégkiszolgálás\nA vendégek fogadása, rendelésük felvétele és teljesítése.\nserve customers; serve guests",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "serve guests"
+    ],
+    "hu": [
+     "vevők kiszolgálása",
+     "vendégkiszolgálás"
+    ]
+   },
+   "description": {
+    "en": "Welcome guests and take and fulfil their orders.",
+    "hu": "A vendégek fogadása, rendelésük felvétele és teljesítése."
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [],
+   "preferred_label": {
+    "en": "serve customers",
+    "hu": "vendégek kiszolgálása"
+   },
+   "reuse_level": "cross-sectoral",
+   "skill_type": "skill",
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/fixture-0010"
+  }
+ },
+ {
+  "bm25_en": "debug software; fix bugs",
+  "bm25_hu": "hibakeresés; hibák javítása\nA szoftverhibák okának felderítése és kijavítása.",
+  "dense": "passage: hibakeresés; hibák javítása\nA szoftverhibák okának felderítése és kijavítása.\ndebug software; fix bugs",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "fix bugs"
+    ],
+    "hu": [
+     "hibák javítása"
+    ]
+   },
+   "description": {
+    "en": "Find the cause of software defects and fix them.",
+    "hu": "A szoftverhibák okának felderítése és kijavítása."
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [],
+   "preferred_label": {
+    "en": "debug software",
+    "hu": "hibakeresés"
+   },
+   "reuse_level": null,
+   "skill_type": null,
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/fixture-0026"
+  }
+ },
+ {
+  "bm25_en": "",
+  "bm25_hu": "csak magyar címke",
+  "dense": "passage: csak magyar címke\n",
+  "record": {
+   "alt_labels": {
+    "en": [],
+    "hu": []
+   },
+   "description": {
+    "en": null,
+    "hu": null
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [],
+   "preferred_label": {
+    "en": null,
+    "hu": "csak magyar címke"
+   },
+   "reuse_level": null,
+   "skill_type": "knowledge",
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/edge-0001"
+  }
+ },
+ {
+  "bm25_en": "use hand tools; hand tool use",
+  "bm25_hu": "kézi‑eszköz használata; kéziszerszám-használat\nElső sor.\n\nMásodik sor.",
+  "dense": "passage: kézi‑eszköz használata; kéziszerszám-használat\nElső sor.\nMásodik sor.\nuse hand tools; hand tool use",
+  "record": {
+   "alt_labels": {
+    "en": [
+     "hand tool use"
+    ],
+    "hu": [
+     "kéziszerszám-használat"
+    ]
+   },
+   "description": {
+    "en": "x",
+    "hu": "Első sor.\n\nMásodik sor."
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [],
+   "preferred_label": {
+    "en": "use hand tools",
+    "hu": "kézi‑eszköz használata"
+   },
+   "reuse_level": null,
+   "skill_type": "knowledge",
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/edge-0002"
+  }
+ },
+ {
+  "bm25_en": "empty description",
+  "bm25_hu": "üres leírás",
+  "dense": "passage: üres leírás\nempty description",
+  "record": {
+   "alt_labels": {
+    "en": [],
+    "hu": []
+   },
+   "description": {
+    "en": "",
+    "hu": ""
+   },
+   "hidden_labels": {
+    "en": [],
+    "hu": []
+   },
+   "kind": "skill",
+   "lang_fallback": [],
+   "preferred_label": {
+    "en": "empty description",
+    "hu": "üres leírás"
+   },
+   "reuse_level": null,
+   "skill_type": "knowledge",
+   "status": "released",
+   "uri": "http://data.europa.eu/esco/skill/edge-0003"
+  }
+ }
+]

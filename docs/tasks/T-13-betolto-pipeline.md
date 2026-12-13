@@ -34,7 +34,7 @@ Nem része a kártyának:
 ## Elfogadási kritériumok
 
 - **AC-1:** A szakaszok sorrendje: snapshot-ellenőrzés → katalógus (`data/index/catalogue.sqlite`) →
-  lexikai index (két BM25-fájl) → sűrű index (beágyazás, Qdrant-gyűjtemény) → jelentés. Az alapértelmezett
+  lexikai index (négy BM25-fájl: fajta × nyelv) → sűrű index (beágyazás, Qdrant-gyűjtemény) → jelentés. Az alapértelmezett
   forrás a repóbeli snapshot (`SnapshotSource`).
 - **AC-2:** Minden szakasz idempotens: a kimenetét a verzió és a tartalom-hash azonosítja
   (`data/index/manifest.json`). Változatlan bemenetnél a második futás minden szakaszt kihagy
@@ -79,6 +79,10 @@ Nem része a kártyának:
 - Az `ingest` konténer CPU-korlát nélkül fut (DESIGN 12.1). A csúcsmemória kb. 1,7 GB (E1); ez nem teszt.
 - A `docs/measurements/ingest.md` a kézi futás eredménye (idő, csúcsmemória, hardverprofil); a kártya
   naplója hivatkozza.
+
+- A T-10-ből: a `Bm25Index.save` fájlonként atomi; a négy fájl összetartozása, a manifest utolsóként írása és a
+  félbemaradt `.<név>.*.tmp` fájlok törlése a pipeline dolga. Az `.npz` bájtjai nem reprodukálhatók (zip-időbélyeg),
+  ezért az idempotencia a bemenet tartalom-hash-ére épül, nem az indexfájl hash-ére.
 
 ## Napló
 

@@ -82,6 +82,9 @@ Nem része a kártyának:
 - A `tokenizers` truncation-t és paddingot a modell beállításai szerint kell megadni; a pontos hívást
   a telepített `tokenizers` 0.23.3-on ellenőrizd.
 
+- A beillesztett szövegben lehetnek szétbontott (NFD) ékezetek és lágy elválasztójelek (a T-10 tokenizálója ezen bukott
+  el). Ugyanannak a szövegnek NFC és NFD alakban ugyanazt a vektort kell adnia.
+
 ## Napló
 
 - (üres)
