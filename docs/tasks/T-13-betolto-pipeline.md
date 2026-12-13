@@ -83,6 +83,10 @@ Nem része a kártyának:
 - A T-10-ből: a `Bm25Index.save` fájlonként atomi; a négy fájl összetartozása, a manifest utolsóként írása és a
   félbemaradt `.<név>.*.tmp` fájlok törlése a pipeline dolga. Az `.npz` bájtjai nem reprodukálhatók (zip-időbélyeg),
   ezért az idempotencia a bemenet tartalom-hash-ére épül, nem az indexfájl hash-ére.
+- A T-11-ből: `ensure_model_files(data_dir, client)` szinkron `httpx.Client`-et kér, saját időkorlátokkal (olvasás 60 s;
+  a httpx alapértéke 5 s). Nincs benne újrapróbálás: a pipeline hívja újra, legfeljebb háromszor. Kemény leállítás után
+  `.<fájlnév>.*.part` maradhat (akár 470 MB), ezt a pipeline törli. A sűrű szakasz előtt `verify_model_files`, utána
+  `OnnxE5Embedder.from_files(..., threads=INGEST_THREADS)`.
 
 ## Napló
 

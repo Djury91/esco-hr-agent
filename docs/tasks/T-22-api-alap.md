@@ -115,6 +115,9 @@ ideiglenes `app-state`).
   újraindításán át megmarad a munkamenet 24 órára).
 - A `Deps.features` (T-06) a `create_app`-ban a kártyák szerinti halmazra áll (1. szelet: `job_profile`,
   `cv_match`).
+- A T-11-ből: a `verify_model_files` teljes SHA-256-ot számol: kb. 0,35 s gyorsítótárból, kb. 11 s első, hideg
+  olvasáskor. Háttérszálon fusson, amíg a `/ready` hamis. Egy `OnnxE5Embedder` példány megosztható a kérések között
+  (`threads=QUERY_THREADS`); a `ModelFileError` a `/ready` oka.
 
 ## Napló
 

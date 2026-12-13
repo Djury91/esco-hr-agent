@@ -87,6 +87,8 @@ Fixture: T-02 mini-katalógus, `HashEmbedder` (T-11), `QdrantClient(":memory:")`
 - A T-10-ből: fajtánként és nyelvenként külön `Bm25Index` (négy fájl), `Bm25Index.load(path, lang)`; az `IndexFileError`
   itt `ToolUnavailable` lesz. Az `index.uris` egyezzen a katalógus adott fajtájú URI-jaival, különben szintén
   `ToolUnavailable`. A `fuse(...)` a három URI-listát várja, a `FusedHit.ranks` sorrendje BM25-hu, BM25-en, sűrű.
+- A T-11-ből: üres vagy csak szóközös lekérdezéssel ne hívd az `embed_queries`-t (egységvektort ad, de értelme nincs).
+  A gyűjtemény neve az `embedder.model_id`, `revision`, `precision` mezőkből készül.
 
 ## Napló
 
