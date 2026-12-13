@@ -18,11 +18,12 @@ description: How task cards are written, picked up, handed over and closed in th
 
 1. **test-engineer** writes failing tests for the acceptance criteria → status `tests-ready`.
    (Skipped for `solo` cards: the implementer writes the tests first.)
-2. **implementer** makes them pass and `uv run poe check` green → `implemented`.
+2. **implementer** (M cards) or the **orchestrator** (S cards) makes them pass and
+   `uv run poe check` green → `implemented`.
 3. **code-reviewer** reviews the whole work package in one pass (`docs/tasks/README.md`) →
-   `reviewed` (or back to the implementer with findings).
-4. **orchestrator** re-runs `poe check`, merges the package's one PR, sets its cards `done`, and appends the outcome to the
-   card's log.
+   `reviewed`. The orchestrator fixes the findings.
+4. **orchestrator** re-runs `poe check`, merges the package's one PR, sets its cards `done`, and
+   appends the outcome to the card's log.
 
 Each step appends a dated entry to the card's `## Napló` section: who, what, result, and the
 weakest point they named.

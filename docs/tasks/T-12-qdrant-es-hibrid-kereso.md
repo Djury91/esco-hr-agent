@@ -23,7 +23,7 @@ Módosítható fájlok:
 
 - `src/esco_hr_agent/retrieval/vector_store.py`, `hybrid.py`
 - `pyproject.toml`, `uv.lock` (`ml` csoport: `qdrant-client==1.20.1`)
-- `tests/retrieval/test_vector_store.py`, `tests/retrieval/test_hybrid.py`
+- `tests/retrieval/test_vector_store.py`, `tests/retrieval/test_hybrid.py`, `tests/rag/test_search_hybrid.py`
 
 Nem része a kártyának:
 

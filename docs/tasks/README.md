@@ -40,6 +40,7 @@ használt.
 **Vastagon** a 13 garancia-kártya: itt külön test-engineer írja meg előre a teszteket, mert ezeken
 múlik, hogy a rendszer nem talál ki készséget, nem enged ki személyes adatot, és nem küld levelet
 jóváhagyás nélkül. A többi kártyánál az implementáló maga írja a teszteket, a kód előtt (`solo`).
+Az M méretű kártyát az implementer ágens készíti el, az S méretűt a vezénylő (STATUS Q101).
 
 ## Pontosítások a tervhez (STATUS Q94)
 

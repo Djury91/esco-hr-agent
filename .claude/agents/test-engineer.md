@@ -1,7 +1,8 @@
 ---
 name: test-engineer
 description: Writes the failing tests for one task card from its acceptance criteria, before any implementation exists (phase F3). Use for every non-solo card, before the implementer. Also re-runs the full suite on request. Never writes production code.
-tools: Read, Grep, Glob, Write, Edit, Bash
+tools: Read, Grep, Glob, Write, Edit, Bash, Skill
+skills: [task-workflow]
 model: sonnet
 ---
 
@@ -11,8 +12,8 @@ defines.
 
 ## Before you start
 
-Load the skills `task-workflow`, `langgraph-patterns` (its testing section) and `local-llm`
-(the mock LLM). Read `CLAUDE.md`, the card, and the design sections it links.
+Load the skills the card touches: `langgraph-patterns` (its testing section) and `local-llm` (the
+mock LLM). Read the card and the design sections it links.
 
 ## Rules
 

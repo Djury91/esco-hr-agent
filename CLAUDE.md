@@ -29,14 +29,18 @@ assignment; the design is in `docs/DESIGN.md` (Hungarian), decisions in `docs/ad
 
 ## How work is organised
 
-The main session is the **orchestrator**. It runs one agent at a time from `.claude/agents/`,
-checks the result itself, updates `docs/STATUS.md`, and only then starts the next agent. Agents
-never start other agents and never talk to each other: they hand over through files.
+The main session is the **orchestrator**. It gives an agent from `.claude/agents/` the work that
+pays for a separate context: an M card, the tests of a guarantee card, the review of a package, a
+long measurement. It does S cards, the fixes after a review and single-file work itself, under the
+same rules (tests first, `poe check` green, a log entry in the card).
+
+It runs one agent at a time, checks the result, updates `docs/STATUS.md`, and only then starts the
+next. Agents never start other agents and never talk to each other: they hand over through files.
 
 Phases, each ending with the user's approval: **F0** foundations → **F1** design
 (`docs/DESIGN.md`, ADRs) → **F2** task cards (`docs/tasks/`) → **F3** implementation in work
 packages of 1–4 cards (`docs/tasks/README.md`): test-engineer (only for the 13 guarantee cards, type
-`normál`; for `solo` cards the implementer writes the tests first) → implementer, card by card → one
+`normál`; for `solo` cards whoever implements writes the tests first) → implementation, card by card → one
 code-reviewer per package → **F4** eval and load test → **F5** README.
 
 Git: one branch and one PR per phase or work package (`feat/…`, `fix/…`, `docs/…`), never commit to
@@ -54,11 +58,11 @@ conventional style with a scope: `feat(rag): …`.
 | `uv run poe ingest fetch` / `check` | `fetch` downloads the pinned ESCO release into `data/raw/esco/<release>/` (resumable, about 28 min, `--limit N` for a smoke run); `check` verifies a raw folder offline and writes nothing |
 | `uv run poe ingest snapshot --raw data/raw/esco/v1.2.1` | checks the raw folder, normalises it and writes `data/snapshot/` (about 15 s); a failed run leaves the earlier snapshot untouched; compare `content_sha256`, not the gzip hash |
 
-More commands (ingest, eval, calibrate, loadtest) arrive with their phases; add them here.
+More commands (the full `ingest`, eval, calibrate, loadtest) arrive with their phases; add them
+here.
 
-On Windows the Bash tool lacks `uv` and `gh` on PATH: prefix with
-`export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"`
-and set `PYTHONIOENCODING=utf-8`.
+On Windows set `PYTHONIOENCODING=utf-8` in the Bash tool. If it does not find `uv` or `gh`, run
+`export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"` first.
 
 ## Skills
 
