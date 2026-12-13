@@ -1,0 +1,103 @@
+# T-48 – README (F5)
+
+| Mező | Érték |
+|---|---|
+| Fázis | F5 |
+| Szelet | 3. szelet (mérés és dokumentáció) |
+| Méret | M |
+| Típus | solo |
+| Függ ettől | T-28, T-36, T-44, T-47 |
+| Állapot | new |
+| Ág | `docs/t-48-readme` |
+| Design-hivatkozás | `docs/DESIGN.md` § 1, 2, 3, 6.2, 12, 14.4, 19.1, 20; ADR-001–013; STATUS Q83 |
+
+## Cél
+
+A README egy olvasónak egy helyen elmondja, mi a probléma és miért releváns, kinek szól, miért ágens-alapú RAG, hogyan
+épül fel és miért így, melyik modellt választottuk és mi az ára (licenccel együtt), mit mértünk, és hogyan indítható egy
+tiszta klónból. A kártya solo: az implementáló a (dokumentum-)teszteket is megírja.
+
+## Hatókör
+
+Módosítható fájlok:
+
+- `README.md`
+- `docs/README-ellenorzes.md` (a tiszta klónos próba naplója; rövid)
+- `tests/docs/test_readme.py`
+
+Nem része a kártyának:
+
+- Új mérés, új funkció. A DESIGN és az ADR-ek módosítása.
+
+## Elfogadási kritériumok
+
+A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (magyarul):
+
+- **AC-1:** **A probléma és a relevancia.** A kis cégek HR-problémája (nincs HR-szakember, rossz felvétel ára, az ATS-ek
+  hatóköre; DESIGN 1, 2.1), számokkal és forrással, ahol a DESIGN megadja.
+- **AC-2:** **A felhasználói igény.** A négy használati eset (UC1–UC4), és ki használja (DESIGN 2).
+- **AC-3:** **Miért ágens-alapú RAG.** Mit tud az ágens egy sima RAG-hoz képest: terv, feltételes útvonalak, `Send`, két
+  emberi pont (interrupt), eszközök; ADR-001, ADR-002 hivatkozva; mit **nem** csinál (kihagyott elemek, DESIGN 19.1).
+- **AC-4:** **Az architektúra és indoklása.** A fő gráf és a RAG-algráf ábrája (mermaid vagy kép), a csomópontok, az
+  eszközök, az adatfolyam és az adatvédelmi sorrend (maszkolás az LLM előtt), és minden fő döntés mellett a miért
+  (ADR-hivatkozással); a Docker-topológia (DESIGN 12).
+- **AC-5:** **Modellválasztás és kompromisszumok.** A `gemma3:4b-it-q4_K_M` választása és a mért alternatívák
+  (qwen3-instruct, 2B-s jelölt), **a licenc**: a Gemma Terms of Use tiltja az automatizált döntést a
+  foglalkoztatásban, és a rendszer nem hoz ilyet; az Apache-2.0-s alternatíva és gyengébb mérése (ADR-007, STATUS Q83);
+  a beágyazó (MIT) és az ESCO-licenc forrásmegjelöléssel.
+- **AC-6:** **Funkcionális eredmények.** A `docs/measurements/eval-f4.md` számai: rétegenkénti mérőszámok
+  darabszámmal és Wilson-intervallummal, az alapvonallal együtt; a három futás és a qwen3-abláció; a hit@3 ≥ 80%-os
+  célról az őszinte ítélet a 75,6%-os hit@5-alapvonal mellett (Q48); és hogy a megerősítés „felső korlát”.
+- **AC-7:** **Teljesítmény.** A `docs/measurements/loadtest.md` számai: útvonalankénti késleltetés, a szűk keresztmetszet,
+  az O1 és O2 hatása, a két kapcsoló döntése, a memória; a hardverprofillal és a korlátokkal.
+- **AC-8:** **Telepítési útmutató, amely tiszta klónból működik.** Előfeltételek (Docker, WSL beállítások: `.wslconfig`
+  `memory=6GB`, `autoMemoryReclaim=dropCache`, legalább 8 GB-os lapozófájl), a lépések (`docker compose run --build --rm ingest`,
+  `docker compose up --build`, opcionálisan `docker compose run --rm warm-cache`), a mock mód (`compose.mock.yaml`) és a `HW_PROFILE` profilok (`low` mock módban); a fejlesztői
+  parancsok (`uv run poe check`, `test`, `test-llm`, `ingest`, `eval`, `calibrate`, `loadtest`); első indítás ideje.
+- **AC-9:** **Korlátok és kockázatok.** A DESIGN 20.1 őszinte tételei (lassúság, hiányzó készségek, a megerősítés munka, a
+  memória, a nem ismételhető kimenet, a hit@3 cél, a szintetikus adat) és a jogi keret (EU MI-rendelet III. melléklet,
+  GDPR, nem jogi tanács; DESIGN 14.4); a bemutató nem valódi jelöltekre készült.
+- **AC-10 (negatív, szabályok):** A README nem nevez meg volt munkáltatót vagy belső rendszert, nem hivatkozik a
+  `private/` tartalmára, és nem tartalmaz valós személyes adatot; csak szintetikus példák vannak benne.
+- **AC-11 (negatív, ESCO):** A README tartalmazza az ESCO forrásmegjelölést és az átalakított változat jelölését
+  (ugyanaz a szöveg, mint a felület láblécében, T-26 AC-11).
+- **AC-12:** Minden relatív hivatkozás és minden említett fájl létezik; minden README-ben említett `poe` parancs és
+  `docker compose` fájl létezik a repóban (dokumentum-teszt).
+- **AC-13:** Minden README-ben szereplő mérési szám megtalálható a `docs/measurements/` valamelyik fájljában (a teszt a
+  `README.md` számtáblázatát veti össze vele); nincs forrás nélküli szám (PRINCIPLES 3).
+- **AC-14 (docker, kézi):** **Tiszta klónos próba.** Egy új mappába klónozva, a README lépéseit szó szerint követve a
+  mock-mód (`ingest`, majd `up`, a `compose.mock.yaml`-lal; T-28 AC-13) elindul, a felület elérhető, és egy `job_profile` kérés
+  válaszol. A próba dátuma, gépe és eredménye a `docs/README-ellenorzes.md`-ben van; a valódi-modelles indítást a T-28/T-29
+  kézi lépései fedik.
+
+## Tesztterv
+
+| AC | Teszt fájl | Esetek | Mock / valódi modell |
+|---|---|---|---|
+| AC-1 | `tests/docs/test_readme.py` | szakasz-cím és tartalom (kulcsszavak) | mock (dokumentum-teszt) |
+| AC-2 | `tests/docs/test_readme.py` | UC1–UC4 említve | mock |
+| AC-3 | `tests/docs/test_readme.py` | ADR-001/002 hivatkozás; kihagyott elemek | mock |
+| AC-4 | `tests/docs/test_readme.py` | ábra jelen van; ADR-hivatkozások léteznek | mock |
+| AC-5 | `tests/docs/test_readme.py` | licenc-kulcsszavak; ADR-007 | mock |
+| AC-6 | `tests/docs/test_readme.py` | eval-számok és a 75,6% | mock |
+| AC-7 | `tests/docs/test_readme.py` | teljesítmény-szakasz | mock |
+| AC-8 | `tests/docs/test_readme.py` | minden parancs és fájl létezik | mock |
+| AC-9 | `tests/docs/test_readme.py` | korlátok szakasz; jogi keret | mock |
+| AC-10 | `tests/docs/test_readme.py` | tiltott szavak és a `private/` említése | mock |
+| AC-11 | `tests/docs/test_readme.py` | ESCO-szöveg | mock |
+| AC-12 | `tests/docs/test_readme.py` | linkek; `poe` feladatok a `pyproject.toml`-ban | mock |
+| AC-13 | `tests/docs/test_readme.py` | számok a `docs/measurements/`-ben | mock |
+| AC-14 | – | tiszta klónos próba | Docker, kézi |
+
+## Megjegyzések az implementálónak
+
+- A README magyarul, rövid mondatokkal; a kód és a fájlnevek angolul. Az **olvasó** a bíráló: legyen az első képernyőn
+  a lényeg, és a telepítés a tetején (a „Állapot: fejlesztés alatt” sor helyére).
+- Az ábrákat a DESIGN 4.1 és 6.1 mermaid-diagramjaiból vedd át; ne találj ki új szerkezetet.
+- Nincs benne olyan állítás a rendszerről, amelyet nem mértünk vagy nem a DESIGN mond; a korlátok mondják ki,
+  mit nem mértünk (pl. valódi felhasználói vizsgálat, κ = 0,47).
+- A „nem jogi tanács” kitétel kötelező (DESIGN 14.4).
+
+## Napló
+
+- (üres)

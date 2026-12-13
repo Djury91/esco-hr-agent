@@ -1,0 +1,86 @@
+# T-07 – Ollama-háttér és a kliens szabályai
+
+| Mező | Érték |
+|---|---|
+| Fázis | F3 |
+| Szelet | 1. szelet (végigfutó alapváltozat) |
+| Méret | M |
+| Típus | normál |
+| Függ ettől | T-01, T-03 |
+| Állapot | new |
+| Ág | `feat/t-07-ollama-hatter` |
+| Design-hivatkozás | `docs/DESIGN.md` § 8 (Beállítások), 8.1 (időkorlát), 8.2, 13; ADR-007, ADR-012; `local-llm` skill |
+
+## Cél
+
+A termék valódi modellt is hívhat Ollamán át, a DESIGN 8.2 szabályaival: sor, hívásonként számolt
+időkorlát, egy újrapróbálás 5xx-re, zárt hibázás mindenre más, bemelegítés és digest-ellenőrzés.
+
+## Hatókör
+
+Módosítható fájlok:
+
+- `src/esco_hr_agent/llm/ollama.py`, `llm/factory.py` (az `ollama` ág bekötése)
+- `tests/llm/test_ollama_backend.py`, `tests/llm/test_timeout.py`, `tests/llm/test_ollama_real.py`
+  (`llm` jelölő)
+
+Nem része a kártyának:
+
+- A kalibrációs mérés (T-37). Az Ollama-konténer (T-28).
+
+## Elfogadási kritériumok
+
+- **AC-1:** `OllamaBackend(settings, transport=None)` a `POST /api/chat` végpontot hívja,
+  `stream=false`, `format` = a JSON-séma (T-03 `ollama_schema`), `keep_alive=-1`, és ezeket az
+  opciókat küldi: `temperature=0`, `seed=42`, `num_ctx=4096`, `num_thread=4`, `num_predict` a kérésből.
+  `use_mmap` csak akkor megy, ha a beállításban meg van adva.
+- **AC-2:** `call_timeout_s(prompt_tokens, num_predict, prefill_tps=36, decode_tps=8.8)` =
+  `2 × (prompt / prefill + num_predict / decode)`, 10 másodpercre felfelé kerekítve, legalább 30 s
+  (ADR-012). A DESIGN 8.1 táblázatának hat sora: (501, 120) → 60; (263, 80) → 40; (1 232, 640) →
+  220; (619, 640) → 180; (342, 400) → 110; (636, 240) → 90.
+- **AC-3 (negatív):** Ha a `prompt_tokens_becslés + num_predict > num_ctx`, a hívás el sem indul,
+  `LlmContextOverflow` jön (a becslő cserélhető; alap: `ceil(karakter / 2,87)`).
+- **AC-4:** Az időkorlát a kiküldéskor indul, nem a sorba állásnál. Három párhuzamos hívás
+  `ollama_num_parallel=1` mellett sorban fut; a várakozás a `queue_ms` mezőbe kerül.
+- **AC-5:** HTTP 5xx-re **egy** azonnali újrapróbálás ugyanazzal a kéréssel. A második 5xx után
+  `LlmUnavailable`, javítási kísérlet nélkül. Minden 5xx bekerül a hívásrekord `server_errors`
+  listájába (kód, hibaüzenet, elvesztett idő).
+- **AC-6 (negatív):** Időtúllépés, kapcsolati hiba, 4xx: `LlmUnavailable`, újrapróbálás nélkül.
+- **AC-7:** A hívásrekord az Ollama számlálóiból: `prompt_eval_count`, `eval_count`,
+  `prompt_eval_duration`, `eval_duration`, `load_duration` (a terheléses teszt prefill/decode arányához).
+- **AC-8:** `warm_up()` egy rövid hívás; `is_ready()` csak ezután igaz. Induláskor a `/api/tags`
+  digestje összevetve a beállítottal; eltérés esetén `is_ready()` hamis, és az ok megnevezi a címkét
+  és a két digestet.
+- **AC-9 (valódi modell):** Egy valódi `plan.v1` hívás a futó Ollamán érvényes választ ad.
+  Kézi parancs: `uv run poe test-llm` (egyszerre csak egy valódi-modelles futás).
+
+## Tesztterv
+
+| AC | Teszt fájl | Esetek | Mock / valódi modell |
+|---|---|---|---|
+| AC-1 | `tests/llm/test_ollama_backend.py` | `httpx.MockTransport`: a kérés törzse; `use_mmap` nincs/van | mock |
+| AC-2 | `tests/llm/test_timeout.py` | a hat DESIGN-sor; 30 s alsó korlát; kerekítés | mock |
+| AC-3 | `tests/llm/test_ollama_backend.py` | túl hosszú prompt; a mock transport nem kap kérést | mock |
+| AC-4 | `tests/llm/test_ollama_backend.py` | 3 egyidejű hívás; `queue_ms`; időkorlát-kezdet | mock |
+| AC-5 | `tests/llm/test_ollama_backend.py` | 500 majd 200; 500 majd 500; `server_errors` | mock |
+| AC-6 | `tests/llm/test_ollama_backend.py` | `httpx.ReadTimeout`; `ConnectError`; 404; 400 | mock |
+| AC-7 | `tests/llm/test_ollama_backend.py` | számlálók a rekordban | mock |
+| AC-8 | `tests/llm/test_ollama_backend.py` | bemelegítés előtt/után; digest egyezik/eltér | mock |
+| AC-9 | `tests/llm/test_ollama_real.py` | egy valódi hívás | valódi (`llm`) |
+
+## Megjegyzések az implementálónak
+
+- Kiindulás (másolni): `spikes/llm-speed/ollama_lib.py` (`options`, `chat`, `counters`, `think_flag`) és
+  `spikes/reverse-matching/m1_common.py::robust_chat` (5xx-újrapróbálás, a hibák rögzítése).
+- A `think` mezőt a gemma3-nál nem küldjük. Az Ollama-API alakját a futó 0.40.21-en vagy a
+  dokumentációban ellenőrizd.
+- Pontosítás: a DESIGN 8.1 szerint „a kód a tényleges prompthosszból számolja”, de a tokenszám a hívás előtt
+  nem ismert, és a terméknek nincs gemma3-tokenizálója. Ez a kártya egy cserélhető becslőt ad. Pontosabb módszer csak akkor kell,
+  ha a becslés a mérésekben tévesnek bizonyul (P4). Az ADR-012 „legalább 30 s” szabálya a DESIGN 8.1-ben nem
+  szerepel; itt az ADR szerint érvényesül.
+- A kalibrált sebességek (prefill, decode) a `Settings`-ből jönnek; a T-37 felülírhatja őket egy
+  kalibrációs fájllal.
+
+## Napló
+
+- (üres)

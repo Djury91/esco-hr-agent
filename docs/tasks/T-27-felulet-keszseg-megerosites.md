@@ -1,0 +1,90 @@
+# T-27 – Streamlit felület II: készség-megerősítési táblázat
+
+| Mező | Érték |
+|---|---|
+| Fázis | F3 |
+| Szelet | 1. szelet (végigfutó alapváltozat) |
+| Méret | M |
+| Típus | normál |
+| Függ ettől | T-24, T-26 |
+| Állapot | new |
+| Ág | `feat/t-27-felulet-keszseg-megerosites` |
+| Design-hivatkozás | `docs/DESIGN.md` § 11.3 (Előtte, Közben, Utána), 14.2, 14.3; STATUS Q44, Q69 |
+
+## Cél
+
+A `cv_match` eredménye a háromállapotú megerősítési táblázatban látszik: a felhasználó a saját tempójában
+dönt, kötegben ment, és csak akkor látja a lefedettséget és az összehasonlítást, amikor azok már számolhatók.
+
+## Hatókör
+
+Módosítható fájlok:
+
+- `src/esco_hr_agent/ui/confirmations.py`, `ui/cv_view.py`, `ui/comparison.py`, `ui/texts.py`,
+  `ui/app.py` (a `cv_match` eredmény bekötése), `ui/client.py` (`put_confirmations`)
+- `tests/ui/test_confirmations.py`, `tests/ui/test_comparison.py`
+
+Nem része a kártyának:
+
+- A jóváhagyás és az interjú fül (T-36). A lefedettség számítása (T-18, T-24): a felület csak megjeleníti.
+
+## Elfogadási kritériumok
+
+- **AC-1:** A lista felett a szöveg: „{N} önéletrajzban {M} kötelező készséghez találtam lehetséges
+  bizonyítékot. Nézd át őket; a lefedettséget és az összehasonlítást utána számolom ki.” (a számok a válaszból).
+- **AC-2:** Jelöltenként egy fül, **feltöltési sorrendben**, százalék és sorrendet sugalló szín nélkül. Egy
+  sor: a készség neve, a CV-mondat a sorszámával, és három gomb: „Igen, bizonyítja” / „Nem bizonyítja” /
+  „Később”. Az alap a „Később”.
+- **AC-3 (negatív):** Nincs „mindent elfogadok” gomb. Van „A többi nem bizonyított” gomb, külön kattintással:
+  minden még „Később” állapotú kötelező sorra `has_not`-ot állít.
+- **AC-4:** Mellette látszik a teljes, maszkolt, számozott CV; az injekciógyanús sort a felület megjelöli és a
+  jelöltnél kiírja az emberi döntéshozónak.
+- **AC-5:** A felhasználó **bármelyik** kötelező készséget megjelölheti meglévőként, a `not_found`
+  állapotúakat is, a CV sorának megadásával; sor nélkül a gomb nem küld.
+- **AC-6:** Számláló: „A jelölt: 12 / 16 átnézve”. Az opcionális készségek összecsukott listában vannak.
+- **AC-7:** A mentés a `PUT /v1/sessions/{id}/confirmations`-t hívja kötegben (több részletben is); a válasz
+  friss listájára frissül, LLM-hívás nélkül.
+- **AC-8:** Az injekciógyanús sorra adott „igen” mellett a felület figyelmeztetést mutat: a mintalista
+  tévedhet, a döntés az emberé.
+- **AC-9:** Amikor egy jelöltnél nincs több függő kötelező sor, megjelenik a lefedettsége: „10 / 26 kötelező
+  készségre van megerősített bizonyíték (38%)”, alatta a nem talált készségek mindegyike az interjúkérdéssel
+  („Dolgozott már olyan helyzetben, ahol erre volt szükség: {készség}? Mondana rá példát?”).
+- **AC-10 (negatív):** Amíg egy jelöltnél van függő kötelező sor, nem jelenik meg lefedettségi szám; és az
+  összehasonlító táblázat csak akkor jelenik meg, ha legalább két jelölt van és **mindegyiknél** nulla a függő
+  kötelező sor. Addig: „A B jelöltnél még 5 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.” (valós
+  alias és szám).
+- **AC-11:** Az összehasonlító táblázat a kötelező lefedettség szerint csökken, azonos értéknél holtversenyt ír,
+  az opcionális készségek mellette láthatók, de nem döntenek; a **„Összefoglaló kérése”** gomb
+  `summary_requested=true`-val új kérést küld (egy LLM-hívás, kb. 31 s, ezt kiírja).
+- **AC-12 (negatív):** A nem talált készség felirata mindenhol „nem találtam rá bizonyítékot a CV-ben”; a
+  „hiányzik”, „nem tudja” szavak nem szerepelnek (STATUS Q69).
+- **AC-13 (negatív):** A 422-es mentés hibát mutat, és a köteg helyben nem tekinthető mentettnek.
+
+## Tesztterv
+
+| AC | Teszt fájl | Esetek | Mock / valódi modell |
+|---|---|---|---|
+| AC-1 | `tests/ui/test_confirmations.py` | szöveg a számokkal | mock |
+| AC-2 | `tests/ui/test_confirmations.py` | fülek sorrendje; gombok; alap „Később” | mock |
+| AC-3 | `tests/ui/test_confirmations.py` | nincs „mindent elfogadok”; „A többi nem bizonyított” hatása | mock |
+| AC-4 | `tests/ui/test_confirmations.py` | CV-nézet; injekciós sor jelölése | mock |
+| AC-5 | `tests/ui/test_confirmations.py` | `not_found` sor megjelölése sorral/sor nélkül | mock |
+| AC-6 | `tests/ui/test_confirmations.py` | számláló; opcionális összecsukva | mock |
+| AC-7 | `tests/ui/test_confirmations.py` | a `PUT` törzse és a frissítés | mock |
+| AC-8 | `tests/ui/test_confirmations.py` | figyelmeztetés | mock |
+| AC-9 | `tests/ui/test_confirmations.py` | lefedettség és interjúkérdés | mock |
+| AC-10 | `tests/ui/test_comparison.py` | függő sor → nincs szám, nincs táblázat; üzenet | mock |
+| AC-11 | `tests/ui/test_comparison.py` | sorrend; holtverseny; összefoglaló kérése | mock |
+| AC-12 | `tests/ui/test_confirmations.py` | tiltott szavak a kimenetben | mock |
+| AC-13 | `tests/ui/test_confirmations.py` | 422 | mock |
+
+## Megjegyzések az implementálónak
+
+- A felület nem számol: minden szám az API válaszából jön (a lefedettség kódja a T-18-ban van).
+- A „Később” nem küld elemet; csak az „igen” és „nem” döntéseket kell menteni.
+- Egy jelölt fülén a sorok sorrendje: kötelező `pending`, majd `not_found`, majd `confirmed`.
+- A CV-nézet a `GET /v1/sessions/{id}/cvs/{cv_id}/masked` végpontból épül (T-24 AC-13).
+
+## Napló
+
+- (üres)

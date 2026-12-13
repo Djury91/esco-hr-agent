@@ -1,0 +1,112 @@
+# T-22 – API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready`
+
+| Mező | Érték |
+|---|---|
+| Fázis | F3 |
+| Szelet | 1. szelet (végigfutó alapváltozat) |
+| Méret | M |
+| Típus | normál |
+| Függ ettől | T-07, T-11, T-12, T-15, T-17 |
+| Állapot | new |
+| Ág | `feat/t-22-api-alap` |
+| Design-hivatkozás | `docs/DESIGN.md` § 4.4, 11.1, 12.1, 13 (indítási hibák), 14.1 (Adatáramlás, Megőrzés); ADR-011 |
+
+## Cél
+
+Egy FastAPI-alkalmazás indul a függőségekkel (katalógus, kereső, LLM, checkpointer), munkamenetet és
+CV-t kezel (szöveges feltöltés), és csak akkor mond „kész”-t, ha minden előfeltétel teljesül.
+
+## Hatókör
+
+Módosítható fájlok:
+
+- `src/esco_hr_agent/api/__init__.py`, `app.py`, `deps.py`, `schemas.py`, `sessions.py`, `cv_store.py`,
+  `ready.py`, `errors.py`
+- `pyproject.toml`, `uv.lock` (`api` csoport: `fastapi==0.167.*`, `uvicorn`, `langgraph-checkpoint-sqlite==3.2.0`,
+  `aiosqlite`, `python-multipart`)
+- `tests/api/test_app_startup.py`, `tests/api/test_sessions.py`, `tests/api/test_cv_upload.py`,
+  `tests/api/test_ready.py`, `tests/api/conftest.py`
+
+Nem része a kártyának:
+
+- Az üzenet- és folytatási végpontok, SSE (T-23). Megerősítések és `/v1/esco` (T-24). PDF-feltöltés (T-34).
+  Kimenő levelek `/v1/outbox` (T-33).
+
+## Elfogadási kritériumok
+
+- **AC-1:** `create_app(settings, deps_override=None)` a `FastAPI` objektumot adja; az indulási
+  (`lifespan`) lépés felépíti: katalógus (T-02, csak olvasható), BM25-indexek, beágyazó, Qdrant-kliens,
+  LLM-kliens (T-03/T-07), az aszinkron SQLite checkpointer (`app-state` alatt), a CV-tár, a kinyerési
+  gyorsítótár (T-17).
+- **AC-2:** `POST /v1/sessions` új munkamenetet ad `{"session_id": ...}`; a munkamenet tartalma: CV-k
+  (feltöltési sorrend), `occupation_uri`, megerősítések, utolsó `CandidateAssessment` CV-nként,
+  lejárat 24 óra. `DELETE /v1/sessions/{id}` töröl mindent: CV-ket, megerősítéseket, a munkamenet
+  gyorsítótár-bejegyzéseit (T-17 `drop_session`) és a hozzá tartozó checkpointokat (`thread_id`-k szerint).
+- **AC-3:** `POST /v1/sessions/{id}/cvs` szöveges CV-t fogad (`text/plain` vagy JSON `{"text": ...}`),
+  és `{"cv_id", "alias", "pages": 1, "estimated_seconds"}` választ ad (`estimated_seconds` ≈ 120 CV-nként,
+  a már gyorsítótárban lévőre 0). Legfeljebb 5 CV munkamenetenként.
+- **AC-4 (negatív):** A 6. CV feltöltése 422 „legfeljebb 5 CV” üzenettel; üres vagy csak szóközből álló
+  szöveg 422. A 6 000 karakternél hosszabb (maszkolás utáni) CV-t **nem** a feltöltés, hanem a
+  `guard_input` utasítja el futáskor (T-15); a feltöltés ilyenkor elfogad. A nyers feltöltés méretkorlátját
+  a DESIGN nem rögzíti; a keretrendszer alapkorlátja érvényes, és a teszt csak azt ellenőrzi, hogy
+  a 6 000 karakternél hosszabb CV feltölthető.
+- **AC-5:** A nyers CV és a nyers üzenet a tárban marad (munkamenethez kötve); az állapotba, a checkpointba és
+  a naplóba nem kerül (a T-15 AC-10 teszt ezt az API-n át is bizonyítja). A tár `get_text(ref)` (T-06 `RawStore`
+  protokoll) és `resolve_contact(cv_id)` (a küldéshez, T-31) metódusa a nyers adatot csak itt adja.
+- **AC-6 (negatív):** Ismeretlen vagy lejárt `session_id` 404; más munkamenet `cv_id`-ja 404 (nem 403).
+- **AC-7:** `GET /health` mindig `{"status": "ok"}`, ha a folyamat fut.
+- **AC-8:** `GET /ready` 200, ha minden igaz: katalógus betöltve és a kiadás `v1.2.1`; a beágyazó
+  modellfájl SHA-256-ja egyezik (T-11 `verify_model_files`); az index elérhető (Qdrant gyűjtemény létezik);
+  az LLM elérhető és bemelegített, a digest egyezik (T-07). Egyébként 503 és a hiányzó feltétel
+  megnevezve (`reasons: [...]`).
+- **AC-9 (negatív):** Hiányzó vagy más kiadású katalógus → az API elindul, de `/ready` 503 a megnevezett
+  okkal; a futtató végpontok 503-at adnak (DESIGN 13: „az API el sem indul” – az „el sem indul” itt a
+  `/ready` hamis állapotát jelenti).
+- **AC-10 (negatív):** Nem támogatott beállítás (`EMBEDDER_PRECISION=qint8`, `HW_PROFILE=high`) az **API
+  indítási hibája** (a `create_app` `ConfigError`-t dob, a folyamat nem áll fel), és az üzenet megnevezi a
+  beállítást.
+- **AC-11:** A lejárt munkameneteket egy háttérfeladat törli (24 óra; a teszt órát injektál); a törlés
+  ugyanúgy mindent töröl, mint a `DELETE`.
+- **AC-12:** Mock módban (`LLM_BACKEND=mock`) a `/ready` az LLM-et készként jelzi, és a válasz tartalmazza a
+  `mock: true` mezőt (a felület a „MOCK” jelzéshez használja; DESIGN 8); `normal` módban a mock indítása
+  `ConfigError` (T-01).
+- **AC-13:** `GET /v1/sessions/{id}` a munkamenet összegzését adja (CV-k aliasszal és hash-sel, választott
+  foglalkozás) nyers CV-szöveg nélkül.
+
+## Tesztterv
+
+| AC | Teszt fájl | Esetek | Mock / valódi modell |
+|---|---|---|---|
+| AC-1 | `tests/api/test_app_startup.py` | `TestClient` mock háttérrel, memóriabeli Qdrant, mini-katalógus | mock |
+| AC-2 | `tests/api/test_sessions.py` | létrehozás; törlés minden adatot töröl (CV, gyorsítótár, checkpoint) | mock |
+| AC-3 | `tests/api/test_cv_upload.py` | szöveg és JSON; válasz mezői | mock |
+| AC-4 | `tests/api/test_cv_upload.py` | 6. CV; üres; 6 001 karakter feltölthető | mock |
+| AC-5 | `tests/api/test_cv_upload.py` | nyers adat sehol az állapotban/logban | mock |
+| AC-6 | `tests/api/test_sessions.py` | ismeretlen; lejárt; idegen `cv_id` | mock |
+| AC-7 | `tests/api/test_ready.py` | `/health` | mock |
+| AC-8 | `tests/api/test_ready.py` | hat feltétel egyenként hamissá téve | mock |
+| AC-9 | `tests/api/test_ready.py` | hiányzó katalógus; más kiadás | mock |
+| AC-10 | `tests/api/test_app_startup.py` | `qint8`; `high` | mock |
+| AC-11 | `tests/api/test_sessions.py` | injektált óra, 24 óra után | mock |
+| AC-12 | `tests/api/test_ready.py` | `mock: true`; `normal` + mock → hiba | mock |
+| AC-13 | `tests/api/test_sessions.py` | összegzés | mock |
+
+Fixture: `tests/api/conftest.py`: `app_client` (mock LLM, `HashEmbedder`, memóriabeli Qdrant, T-02 mini-index,
+ideiglenes `app-state`).
+
+## Megjegyzések az implementálónak
+
+- A checkpointer a `langgraph-checkpoint-sqlite` aszinkron osztálya (`AsyncSqliteSaver`); az import- és a
+  példányosítási mintát a telepített 3.2.0-ban ellenőrizd. Törléskor a szál azonosítóit
+  (`thread_id`) a munkamenet jegyzi; a checkpoint-törlés API-ját is a telepített verzióban nézd meg.
+- A `thread_id` alakja: `<session_id>:<n>` (egy üzenet egy futás; DESIGN 4.4).
+- Pontosítás: a DESIGN 13 „az API el sem indul (`/ready` hamis, ok megnevezve)” két dolgot kever; ez a kártya a
+  `/ready` hamis állapotát valósítja meg a hiányzó adatokra, az indítási hibát a nem támogatott beállításra.
+- A CV-tár egy memóriabeli térkép egy fájlalapú, a `app-state` kötetben mentett SQLite-tal (a konténer
+  újraindításán át megmarad a munkamenet 24 órára).
+- A `Deps.features` (T-06) a `create_app`-ban a kártyák szerinti halmazra áll (1. szelet: `job_profile`,
+  `cv_match`).
+
+## Napló
+
+- (üres)

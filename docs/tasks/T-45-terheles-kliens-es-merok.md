@@ -1,0 +1,91 @@
+# T-45 – Terheléses kliens: kéréskeverék, ember nélküli lépések, mérőszámok
+
+| Mező | Érték |
+|---|---|
+| Fázis | F4 |
+| Szelet | 3. szelet (mérés és dokumentáció) |
+| Méret | M |
+| Típus | normál |
+| Függ ettől | T-24, T-29, T-33, T-36 |
+| Állapot | new |
+| Ág | `feat/t-45-terheles-kliens` |
+| Design-hivatkozás | `docs/DESIGN.md` § 16.1 (keverék, kliens), 16.2, 11.3 (Ember nélküli kliensek); `load-testing` skill; STATUS Q42, Q89 |
+
+## Cél
+
+Egy HTTP-kliens a rögzített keverékkel terheli az API-t, ember helyett rögzített szabály szerint lép tovább, és a
+16.2 mérőszámait kiszámolja. A kliens mock háttéren (T1) gyorsan, valódi modellen lassan fut; a kód ugyanaz.
+
+## Hatókör
+
+Módosítható fájlok:
+
+- `src/esco_hr_agent/loadtest/mix.py`, `loadtest/client.py`, `loadtest/metrics.py`, `loadtest/jobtexts.py`,
+  `loadtest/cli.py` (`run` alparancs), `pyproject.toml` (poe feladat: `loadtest`), `CLAUDE.md` („Commands” tábla)
+- `tests/loadtest/test_mix.py`, `tests/loadtest/test_client.py`, `tests/loadtest/test_metrics.py`,
+  `tests/loadtest/test_jobtexts.py`
+
+Nem része a kártyának:
+
+- A futási mátrix vezérlése és a jelentés (T-46). A T2 szimulált késleltetésű futás (DESIGN 19.2: nem kap kártyát).
+
+## Elfogadási kritériumok
+
+- **AC-1:** `build_requests(n, seed)` determinisztikus (azonos `seed` azonos sorozat); a keverék: 40% `job_profile`, 30%
+  `cv_match` (3 CV), 15% `cv_skills` (1 CV), 10% `interview_prep` (1 CV, automatikus jóváhagyással), 5%
+  `out_of_scope`. 200 kérésnél pontosan 80/60/30/20/10; 50 kérésnél a legnagyobb maradék módszerrel kerekítve
+  (20/15/8/5/2, összeg 50; döntetlen maradéknál a keverék korábbi útvonala kapja a többletet).
+- **AC-2:** A munkaköri szövegek az ESCO magyar leírásaiból és sablonokból készülnek (`jobtexts.py`), **nem** az
+  értékelő készletből: a teszt egy szivárgás-ellenőrzést futtat (a generált szövegek és az `eval/questions.hu.yaml`
+  üzenetei között nincs azonos ≥ 20 karakteres sor). A CV-k a bemutató CV-k (T-25).
+- **AC-3:** A kliens a **HTTP-n** hívja az API-t, ahogy a felület: `POST /v1/sessions`, CV-feltöltés, üzenet (SSE),
+  folytatás, megerősítés, `GET /v1/runs/{thread_id}`.
+- **AC-4:** Foglalkozás-visszakérdezésre az **első** opciót választja (STATUS Q42); `interview_prep`-nél a piszkozatot a
+  jelenlegi `draft_hash`-sel jóváhagyja.
+- **AC-5:** A `cv_match` három külön mért szakasz: (1) futás a megerősítési listáig, (2) egy köteg megerősítés (a
+  kliens minden függő sorra egyetlen kötegben „igen”-t küld; az eredménynek nincs jelentése, csak az időt méri),
+  (3) összefoglaló kérése (`summary_requested=true`). Mindhárom külön szerepel a mérőszámokban.
+- **AC-6:** A felhasználó gondolkodási és olvasási ideje kimarad a mért időből, és a jelentés ezt kiírja.
+- **AC-7:** `percentiles(values)`: p50, p95, p99 (a módszer a kódban és a jelentésben megnevezve: legközelebbi rang;
+  a DESIGN a módszert nem rögzíti); átviteli sebesség (kérés/perc), hibaarány, az 5xx-ek és az újrapróbálások
+  száma (a `server_errors` a trace-ből), az **első hasznos tartalom ideje** (az első `rag` vagy `candidate` SSE-esemény;
+  az összefoglaló csak ellenőrzés után, egyben jelenik meg), csomópontonkénti időarány a trace-ből, prefill és
+  decode aránya (az Ollama számlálóiból), sorban állási idő (`queue_ms`).
+- **AC-8:** Mérőszámok **útvonalanként** (p50/p95/p99), a három `cv_match` szakasz külön.
+- **AC-9 (negatív):** Hibás kérés (5xx, időtúllépés, 422) nem állítja le a futást: hibaként számít, a hibaarányba
+  kerül, és a többi kérés fut tovább.
+- **AC-10 (negatív):** A kliens hivatkozás nélküli „nem mért” értéket nem ír a jelentésbe: ha egy mérőszám forrása
+  hiányzik (pl. mock háttérnél nincs prefill/decode), „n/a (mock)” áll, nem nulla.
+- **AC-11:** Párhuzamosság: `--concurrency N` egyszerre N kérés fut; a futás mock háttéren 200 kérésnél 1, 2, 4, 8
+  értékkel hibátlanul lefut (T1; a teszt ASGI-transzporttal 20 kérésre kicsinyítve).
+- **AC-12:** A futás kimenete JSONL (kérésenként: útvonal, szakasz, időbélyegek, p-értékek forrásai, trace-összegzés)
+  és egy összesítő; a `run.json` a hardverprofilt (T-29), a beállításokat, a `seed`-et és a `mix`-et tartalmazza.
+
+## Tesztterv
+
+| AC | Teszt fájl | Esetek | Mock / valódi modell |
+|---|---|---|---|
+| AC-1 | `tests/loadtest/test_mix.py` | 200 és 50 kérés eloszlása; determinizmus | mock |
+| AC-2 | `tests/loadtest/test_jobtexts.py` | szivárgás-ellenőrzés | mock |
+| AC-3 | `tests/loadtest/test_client.py` | ASGI-kliens a T-22–T-33 alkalmazáson | mock |
+| AC-4 | `tests/loadtest/test_client.py` | első opció; jóváhagyás | mock |
+| AC-5 | `tests/loadtest/test_client.py` | három szakasz külön időzítve | mock |
+| AC-6 | `tests/loadtest/test_metrics.py` | a jelentés kimondja | mock |
+| AC-7 | `tests/loadtest/test_metrics.py` | kézzel számolt p-értékek; hibaarány; első tartalom | mock |
+| AC-8 | `tests/loadtest/test_metrics.py` | útvonalankénti bontás | mock |
+| AC-9 | `tests/loadtest/test_client.py` | 500; 422; időtúllépés | mock |
+| AC-10 | `tests/loadtest/test_metrics.py` | hiányzó forrás → n/a | mock |
+| AC-11 | `tests/loadtest/test_client.py` | 20 kérés 1, 2, 4, 8 párhuzamossággal | mock |
+| AC-12 | `tests/loadtest/test_client.py` | JSONL és `run.json` | mock |
+
+## Megjegyzések az implementálónak
+
+- A `load-testing` skill szabályai (hardverprofil, baseline, hosszú futás indulás előtt becsült idővel) érvényesek.
+- A kliens az `intent_hint`-et nem küldi (a `plan` is mérendő); ha a keverékben a gombbal indított szándék is
+  szerepelne, az külön kapcsoló.
+- Az összefoglaló kérés után a kliens megvárja a `final` eseményt: a 31 s külön mérőszám.
+- A `percentiles` algoritmusát egy helyen kell megadni, hogy a T-46 jelentése ugyanazt használja.
+
+## Napló
+
+- (üres)
