@@ -269,6 +269,11 @@ Az S2 mérés szerint folytatáskor a megszakított csomópont **az elejéről f
 csomópontban az `interrupt()` előtti rész olcsó, determinisztikus és mellékhatásmentes, a küldés
 pedig az `interrupt()` visszatérése után történik, a piszkozat hash-ével idempotensen.
 
+A folytatási értéket az `interrupt(payload, response_schema=…)` ellenőrzi, nem az utána álló kód. Mérés (T-06,
+LangGraph 1.3.3): ha a csomópont az `interrupt()` visszatérése után dob hibát, a LangGraph a hibás értéket eltárolja, és
+minden későbbi folytatásnál újra azt adja vissza, újraindítás után is. A séma által visszautasított érték nem tér vissza, de
+a következő folytatásig a checkpointban marad; ezért az API a folytatás előtt maga is ellenőrzi (T-23).
+
 ### 4.4 Futás, szál, munkamenet
 
 Egy felhasználói üzenet egy gráffutás, saját `thread_id`-val; a megszakítás és a folytatás

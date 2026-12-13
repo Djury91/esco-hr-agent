@@ -29,6 +29,9 @@ description: The LangGraph conventions of this repo (state schema, node function
   calls it through a single node.
 - **Human approval:** actions with side effects (sending an invitation) stop at an interrupt;
   they resume only with an explicit approval value. A checkpointer is required for this.
+- **Check a resume value inside `interrupt()`**, with `response_schema=<Pydantic model>` (see
+  `graph/nodes/select.py`). Never raise on a bad value after `interrupt()` returned: LangGraph
+  1.3.3 has stored it by then and replays it on every later resume, also after a restart.
 - **Fan-out:** per-candidate or per-subtask work uses parallel branches with a reducer that
   merges results deterministically (sorted by a stable key).
 

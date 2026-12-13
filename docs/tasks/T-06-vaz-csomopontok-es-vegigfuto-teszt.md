@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-02, T-03, T-04, T-05 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (1., 2., 3., 4., 8. csomópont), 4.3, 4.4, 8.1 (`plan.v1`), 13; ADR-001, ADR-010; `langgraph-patterns` skill |
 
@@ -174,4 +174,5 @@ def build_subtasks(intent: Intent, cv_count: int, has_occupation: bool) -> tuple
 
 ## Napló
 
-- (üres)
+- 2026-12-13 – implementer: a váz kész, a tesztek előbb íródtak (a gyűjtésük hibával állt le), `poe check` zöld. Az érvénytelen folytatási értéket az `interrupt(response_schema=…)` utasítja el, mert a LangGraph 1.3.3 a csomópontból az `interrupt()` után dobott hiba esetén eltárolja és újra lejátssza a rossz értéket (megmérve). A `select_occupation` csak akkor tölti be a munkamenet-foglalkozást, ha nem futott keresés; leggyengébb pont: a tárolt checkpointban a rossz érték a következő folytatásig megmarad a függő írások között.
+- 2026-12-13, vezénylő: a kódot átnéztem. A `select.py` leírását javítottam (a visszautasított folytatási érték nem tér vissza, de a következő folytatásig a checkpointban marad), és teszt őrzi, hogy utána eltűnik. Az API-oldali előzetes ellenőrzés a T-23-ba, a minta a DESIGN 4.3-ba és a `langgraph-patterns` skillbe került. Az ismeretlen korábbi foglalkozás `no_result` állapota marad: a válasz új keresést kér.
