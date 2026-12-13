@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 kész (az A módszer marad a `cv_match`-ben); dokumentációs kör kész (Q71); hátra: a Q83 mérése, utána a DESIGN.md jóváhagyása | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 kész (az A módszer marad a `cv_match`-ben); dokumentációs kör kész (Q71); a Q83 mérése kész (marad a gemma3); hátra: a DESIGN.md jóváhagyása (Q90) | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -116,12 +116,13 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q86 | Illesztés és interjú menete (DESIGN 20.3): összefoglaló csak a készségek megerősítése után, kérésre, az interjú-előkészítésnél nincs; a jelöltek összehasonlítása csak a kötelező lefedettség szerint, holtversennyel; a modell legfeljebb öt készségre ír kérdést, a többire sablon; a felhasználó bármelyik készséget megjelölheti meglévőként a CV sorával | F1 |
 | Q87 | Bemeneti korlátok: üzenet legfeljebb 3 000, CV legfeljebb 6 000 karakter, hosszabbnál őszinte elutasítás; egy kérés egy munkakör. Modellváltásnál (Q83) a CV-korlátot újraszámoljuk | F1 |
 | Q88 | Előre rögzített átállási szabály a Q73/Q76 méréseihez (ADR-012): prompt-gyorsítótár 1 024 MiB-bal, ha legalább 15%-kal gyorsabb és a memóriahatárok teljesülnek; `use_mmap`, ha a decode legfeljebb 5%-kal lassul és legalább 1 GB memória felszabadul | F4 |
+| Q89 | A Q83 mérésének újraindítása. Az első indítást a Claude Code alacsony memória miatt kb. 20 másodperc után leállította, a modell betöltésekor (háttérfolyamat volt); eredmény nem született, a konténer leállítva. Újraindítás előtérben, 2–3 CV-s szakaszokban (egyenként legfeljebb 10 perc, CV-nként mentve), a futtató saját memóriafigyelőjével (leáll 1,5 GB szabad memória alatt vagy 90%-os lefoglaltságnál). Lefutott 2026-12-13-án, öt szakaszban, memóriahiba nélkül | F1 |
 
 ### Nyitott
 
 | ID | Javaslat | Fázis |
 |---|---|---|
-| Q89 | A Q83 mérésének újraindítása. Az első indítást a Claude Code alacsony memória miatt kb. 20 másodperc után leállította, a modell betöltésekor (háttérfolyamat volt); eredmény nem született, a konténer leállítva. Javaslat: újraindítás előtérben, 2–3 CV-s szakaszokban (egyenként legfeljebb 10 perc, CV-nként mentve), a futtató saját memóriafigyelőjével (leáll 1,5 GB szabad memória alatt vagy 90%-os lefoglaltságnál) | F1 |
+| Q90 | F1-kapu: a `docs/DESIGN.md` és az ADR 001–013 jóváhagyása. Utána PR a `docs/f1-design` ágból a `main`-be, squash-merge, az ág törlése (Q60), és indul az F2: a task-planner megírja a kártyákat a DESIGN 19.2 szeletei szerint | F1 |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -131,6 +132,6 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 
 1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
 2. M1 mérés kész (2026-12-13): a szabály szerint **az A módszer (LLM-kinyerés) marad a `cv_match`-ben**. Kötelező készségek, A / B / C: pontosság 78,9 / 54,6 / 65,9; visszahívás 25,8 / 71,4 / 63,3; F1 37,1 / 57,4 / 62,8. A B elvetése biztos (pontosságkülönbség −24,3 [−40,6; −6,6], határ −3), a C elvetése az óvatos szabályon múlik (−13,0 [−28,3; +5,6]). A Q68 fordított címkéivel a döntés ugyanaz. Az A gyenge visszahívásának fő oka a 0,851-es `tau_low` (Q78). A vezénylő külön kóddal újraszámolta a pontszámokat, a küszöböket, a C sávjait és az intervallumokat. Részletek: `spikes/reverse-matching/README.md`, „M1 part 2”.
-3. A dokumentációs kör (Q71) kész (2026-12-13): DESIGN.md átdolgozva, ADR-007 és ADR-012 végleges, új ADR-013. A vezénylő átnézte; javítva: a qwen3-instruct „15%-kal gyorsabb” állítása csak az L2-képletből igaz, a mért kinyerő hívásban a gemma3 a gyorsabb (69 s vs. 90 s; ADR-007). Q83–Q88 elfogadva; a Q83 mérése (M1 A-ága a qwen3-instructtal) következik.
+3. A dokumentációs kör (Q71) kész (2026-12-13): DESIGN.md átdolgozva, ADR-007 és ADR-012 végleges, új ADR-013. A vezénylő átnézte; javítva: a qwen3-instruct „15%-kal gyorsabb” állítása csak az L2-képletből igaz, a mért kinyerő hívásban a gemma3 a gyorsabb (69 s vs. 90 s; ADR-007). Q83–Q88 elfogadva. **A Q83 mérése kész: marad a gemma3** (kötelező F1 0,835-nél 47,1 vs. 32,6; a felkínált lista visszahívása 73,8% vs. 67,0%; 122 vs. 132 s CV-nként; ADR-007).
 4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). A módszerek mérése kész (2. pont).
 5. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).

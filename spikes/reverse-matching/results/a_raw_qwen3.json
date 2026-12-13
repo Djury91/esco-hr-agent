@@ -1,0 +1,1279 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "cvs": {
+    "web-developer-strong": {
+      "first": [
+        {
+          "total_duration": 145682933557,
+          "load_duration": 1216794,
+          "prompt_eval_count": 1585,
+          "prompt_eval_duration": 58270865000,
+          "eval_count": 514,
+          "eval_duration": 87394729000,
+          "done_reason": "stop",
+          "prefill_tps": 27.2,
+          "decode_tps": 5.88,
+          "load_s": 0.001,
+          "wall_s": 146.266,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"web development\",\n      \"hu_term\": \"webfejlesztés\",\n      \"line\": 7\n    },\n    {\n      \"en_term\": \"PHP programming\",\n      \"hu_term\": \"PHP programozás\",\n      \"line\": 7\n    },\n    {\n      \"en_term\": \"JavaScript programming\",\n      \"hu_term\": \"JavaScript programozás\",\n      \"line\": 7\n    },\n    {\n      \"en_term\": \"Vue.js development\",\n      \"hu_term\": \"Vue.js fejlesztés\",\n      \"line\": 7\n    },\n    {\n      \"en_term\": \"Figma design implementation\",\n      \"hu_term\": \"Figma tervezés valósítása\",\n      \"line\": 8\n    },\n    {\n      \"en_term\": \"semantic HTML5\",\n      \"hu_term\": \"szemantikus HTML5\",\n      \"line\": 8\n    },\n    {\n      \"en_term\": \"SCSS styling\",\n      \"hu_term\": \"SCSS stílus\",\n      \"line\": 8\n    },\n    {\n      \"en_term\": \"REST API integration\",\n      \"hu_term\": \"REST API integrálás\",\n      \"line\": 9\n    },\n    {\n      \"en_term\": \"JSON handling\",\n      \"hu_term\": \"JSON kezelés\",\n      \"line\": 9\n    },\n    {\n      \"en_term\": \"Composer package management\",\n      \"hu_term\": \"Composer csomagkezelés\",\n      \"line\": 10\n    },\n    {\n      \"en_term\": \"npm package management\",\n      \"hu_term\": \"npm csomagkezelés\",\n      \"line\": 10\n    },\n    {\n      \"en_term\": \"MVC architecture\",\n      \"hu_term\": \"MVC architektúra\",\n      \"line\": 11\n    },\n    {\n      \"en_term\": \"repository pattern\",\n      \"hu_term\": \"repository minta\",\n      \"line\": 11\n    },\n    {\n      \"en_term\": \"factory pattern\",\n      \"hu_term\": \"factory minta\",\n      \"line\": 11\n    },\n    {\n      \"en_term\": \"code organization\",\n      \"hu_term\": \"kód szervezése\",\n      \"line\": 11\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 116185523749,
+          "load_duration": 1106069,
+          "prompt_eval_count": 1171,
+          "prompt_eval_duration": 28624146000,
+          "eval_count": 562,
+          "eval_duration": 87551365000,
+          "done_reason": "stop",
+          "prefill_tps": 40.91,
+          "decode_tps": 6.42,
+          "load_s": 0.001,
+          "wall_s": 116.578,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"debugging\",\n      \"hu_term\": \"hibakeresés\",\n      \"line\": 12\n    },\n    {\n      \"en_term\": \"SQL query optimization\",\n      \"hu_term\": \"SQL lekérdezés optimalizálása\",\n      \"line\": 13\n    },\n    {\n      \"en_term\": \"database indexing\",\n      \"hu_term\": \"adatbázis indexelés\",\n      \"line\": 13\n    },\n    {\n      \"en_term\": \"content migration\",\n      \"hu_term\": \"tartalom áthelyezése\",\n      \"line\": 14\n    },\n    {\n      \"en_term\": \"task planning\",\n      \"hu_term\": \"feladatplanálás\",\n      \"line\": 15\n    },\n    {\n      \"en_term\": \"time estimation\",\n      \"hu_term\": \"időbecslés\",\n      \"line\": 15\n    },\n    {\n      \"en_term\": \"process mapping\",\n      \"hu_term\": \"folyamatábra készítése\",\n      \"line\": 16\n    },\n    {\n      \"en_term\": \"prototype development\",\n      \"hu_term\": \"próbaverzió készítése\",\n      \"line\": 17\n    },\n    {\n      \"en_term\": \"user feedback collection\",\n      \"hu_term\": \"felhasználói visszajelzés gyűjtése\",\n      \"line\": 18\n    },\n    {\n      \"en_term\": \"domain configuration\",\n      \"hu_term\": \"domain beállítás\",\n      \"line\": 19\n    },\n    {\n      \"en_term\": \"DNS record management\",\n      \"hu_term\": \"DNS rekord beállítás\",\n      \"line\": 19\n    },\n    {\n      \"en_term\": \"SQL injection prevention\",\n      \"hu_term\": \"SQL injection elleni védelem\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"XSS prevention\",\n      \"hu_term\": \"XSS elleni védelem\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"password hashing\",\n      \"hu_term\": \"jelszó hashelése\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"accessibility compliance\",\n      \"hu_term\": \"akadálymentesség megfelelősége\",\n      \"line\": 21\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 11,
+        "remaining_lines": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 24,
+      "wall_s": 262.844
+    },
+    "web-developer-partial": {
+      "first": [
+        {
+          "total_duration": 98049037133,
+          "load_duration": 1241152,
+          "prompt_eval_count": 1265,
+          "prompt_eval_duration": 32113756000,
+          "eval_count": 425,
+          "eval_duration": 65925600999,
+          "done_reason": "stop",
+          "prefill_tps": 39.39,
+          "decode_tps": 6.45,
+          "load_s": 0.001,
+          "wall_s": 98.281,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"hu_term\": \"menütervezés\", \"line\": 7}, {\"en_term\": \"responsive web design\", \"hu_term\": \"responszív weboldal készítése\", \"line\": 7}, {\"en_term\": \"HTML programming\", \"hu_term\": \"HTML programozás\", \"line\": 8}, {\"en_term\": \"CSS programming\", \"hu_term\": \"CSS programozás\", \"line\": 8}, {\"en_term\": \"jQuery implementation\", \"hu_term\": \"jQuery alkalmazása\", \"line\": 9}, {\"en_term\": \"WordPress site management\", \"hu_term\": \"WordPress oldalak kezelése\", \"line\": 10}, {\"en_term\": \"web page debugging\", \"hu_term\": \"weboldal hibakeresés\", \"line\": 11}, {\"en_term\": \"alt text writing\", \"hu_term\": \"alternatív szöveg írása\", \"line\": 12}, {\"en_term\": \"SEO optimization\", \"hu_term\": \"keresőoptimalizálás\", \"line\": 12}, {\"en_term\": \"mobile responsiveness\", \"hu_term\": \"mobil megjelenés\", \"line\": 13}, {\"en_term\": \"content creation\", \"hu_term\": \"tartalomkészítés\", \"line\": 18}, {\"en_term\": \"blog content management\", \"hu_term\": \"blog tartalomkezelése\", \"line\": 19}, {\"en_term\": \"social media management\", \"hu_term\": \"social media kezelése\", \"line\": 16}, {\"en_term\": \"Trello project management\", \"hu_term\": \"Trello projektkezelés\", \"line\": 14}, {\"en_term\": \"Google Drive file sharing\", \"hu_term\": \"Google Drive fájlok osztása\", \"line\": 14}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 47012515524,
+          "load_duration": 965527,
+          "prompt_eval_count": 518,
+          "prompt_eval_duration": 7744531000,
+          "eval_count": 316,
+          "eval_duration": 39260127000,
+          "done_reason": "stop",
+          "prefill_tps": 66.89,
+          "decode_tps": 8.05,
+          "load_s": 0.001,
+          "wall_s": 47.359,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"menu planning\",\n      \"hu_term\": \"menütervezés\",\n      \"line\": 21\n    },\n    {\n      \"en_term\": \"HTML programming\",\n      \"hu_term\": \"HTML programozás\",\n      \"line\": 22\n    },\n    {\n      \"en_term\": \"CSS programming\",\n      \"hu_term\": \"CSS programozás\",\n      \"line\": 22\n    },\n    {\n      \"en_term\": \"JavaScript programming\",\n      \"hu_term\": \"JavaScript programozás\",\n      \"line\": 22\n    },\n    {\n      \"en_term\": \"English language proficiency\",\n      \"hu_term\": \"angol nyelvi készség\",\n      \"line\": 24\n    },\n    {\n      \"en_term\": \"React development\",\n      \"hu_term\": \"React fejlesztés\",\n      \"line\": 27\n    },\n    {\n      \"en_term\": \"C++ programming\",\n      \"hu_term\": \"C++ programozás\",\n      \"line\": 28\n    },\n    {\n      \"en_term\": \"Raspberry Pi usage\",\n      \"hu_term\": \"Raspberry Pi használata\",\n      \"line\": 28\n    },\n    {\n      \"en_term\": \"backend development\",\n      \"hu_term\": \"backend fejlesztés\",\n      \"line\": 27\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 19,
+        "remaining_lines": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 10,
+      "wall_s": 145.64
+    },
+    "web-developer-weak": {
+      "first": [
+        {
+          "total_duration": 112278766697,
+          "load_duration": 846739,
+          "prompt_eval_count": 1270,
+          "prompt_eval_duration": 39786346000,
+          "eval_count": 465,
+          "eval_duration": 72482808000,
+          "done_reason": "stop",
+          "prefill_tps": 31.92,
+          "decode_tps": 6.42,
+          "load_s": 0.001,
+          "wall_s": 112.547,
+          "content": "{\"skills\": [{\"en_term\": \"IT support\", \"hu_term\": \"IT-támogatás\", \"line\": 6}, {\"en_term\": \"technical troubleshooting\", \"hu_term\": \"technikai hibakeresés\", \"line\": 7}, {\"en_term\": \"device setup\", \"hu_term\": \"eszköz beállítása\", \"line\": 8}, {\"en_term\": \"virus removal\", \"hu_term\": \"vírusirtás\", \"line\": 8}, {\"en_term\": \"software installation and update\", \"hu_term\": \"szoftver telepítés és frissítés\", \"line\": 8}, {\"en_term\": \"WordPress content management\", \"hu_term\": \"WordPress tartalomkezelés\", \"line\": 9}, {\"en_term\": \"product photo upload\", \"hu_term\": \"termékfényfeltöltés\", \"line\": 10}, {\"en_term\": \"product description writing\", \"hu_term\": \"termékleírás írása\", \"line\": 10}, {\"en_term\": \"Microsoft Teams collaboration\", \"hu_term\": \"Microsoft Teams munkacsoport\", \"line\": 11}, {\"en_term\": \"SharePoint usage\", \"hu_term\": \"SharePoint használata\", \"line\": 11}, {\"en_term\": \"user account creation\", \"hu_term\": \"felhasználói fiók létrehozása\", \"line\": 11}, {\"en_term\": \"manufacturer installation guide follow-up\", \"hu_term\": \"gyártó telepítési útmutató követése\", \"line\": 12}, {\"en_term\": \"customer service support\", \"hu_term\": \"ügyfélszolgálati támogatás\", \"line\": 13}, {\"en_term\": \"VPN setup\", \"hu_term\": \"VPN beállítása\", \"line\": 14}, {\"en_term\": \"network drive configuration\", \"hu_term\": \"hálózati meghajtó beállítása\", \"line\": 14}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 71814908475,
+          "load_duration": 1291898,
+          "prompt_eval_count": 699,
+          "prompt_eval_duration": 12838503000,
+          "eval_count": 448,
+          "eval_duration": 58966730000,
+          "done_reason": "stop",
+          "prefill_tps": 54.45,
+          "decode_tps": 7.6,
+          "load_s": 0.001,
+          "wall_s": 72.218,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"email account management\",\n      \"hu_term\": \"email fiók kezelése\",\n      \"line\": 15\n    },\n    {\n      \"en_term\": \"template creation\",\n      \"hu_term\": \"sablon készítés\",\n      \"line\": 16\n    },\n    {\n      \"en_term\": \"product sales\",\n      \"hu_term\": \"termék eladás\",\n      \"line\": 18\n    },\n    {\n      \"en_term\": \"customer advice\",\n      \"hu_term\": \"vásárló tanácsadás\",\n      \"line\": 18\n    },\n    {\n      \"en_term\": \"social media content upload\",\n      \"hu_term\": \"közösségi oldal tartalom feltöltése\",\n      \"line\": 19\n    },\n    {\n      \"en_term\": \"order pickup\",\n      \"hu_term\": \"rendelés átvétele\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"after-sales service\",\n      \"hu_term\": \"garanciális ügyek kezelése\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"IT system operation\",\n      \"hu_term\": \"informatikai rendszerüzemeltetés\",\n      \"line\": 22\n    },\n    {\n      \"en_term\": \"English language proficiency\",\n      \"hu_term\": \"angol nyelvi ismeretek\",\n      \"line\": 24\n    },\n    {\n      \"en_term\": \"HTML knowledge\",\n      \"hu_term\": \"HTML ismeretek\",\n      \"line\": 26\n    },\n    {\n      \"en_term\": \"JavaScript learning\",\n      \"hu_term\": \"JavaScript tanulás\",\n      \"line\": 27\n    },\n    {\n      \"en_term\": \"Scratch programming\",\n      \"hu_term\": \"Scratch programozás\",\n      \"line\": 28\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 14,
+        "remaining_lines": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 14,
+      "wall_s": 184.765
+    },
+    "cook-strong": {
+      "first": [
+        {
+          "total_duration": 111331428031,
+          "load_duration": 961047,
+          "prompt_eval_count": 1515,
+          "prompt_eval_duration": 39943584000,
+          "eval_count": 434,
+          "eval_duration": 71377928000,
+          "done_reason": "stop",
+          "prefill_tps": 37.93,
+          "decode_tps": 6.08,
+          "load_s": 0.001,
+          "wall_s": 111.578,
+          "content": "{\"skills\": [{\"en_term\": \"grilling\", \"hu_term\": \"grillálás\", \"line\": 7}, {\"en_term\": \"sous vide\", \"hu_term\": \"sous vide\", \"line\": 7}, {\"en_term\": \"confit\", \"hu_term\": \"konfitálás\", \"line\": 7}, {\"en_term\": \"slow cooking\", \"hu_term\": \"lassú párolás\", \"line\": 7}, {\"en_term\": \"preparation of morning shift\", \"hu_term\": \"reggeli előkészítés\", \"line\": 8}, {\"en_term\": \"cutting vegetables\", \"hu_term\": \"zöldségtisztítás\", \"line\": 6}, {\"en_term\": \"chopping\", \"hu_term\": \"zöldségtisztítás\", \"line\": 8}, {\"en_term\": \"making basic sauces\", \"hu_term\": \"klasszikus mártások készítése\", \"line\": 10}, {\"en_term\": \"filleting fish\", \"hu_term\": \"hal filézése\", \"line\": 12}, {\"en_term\": \"accurate portioning\", \"hu_term\": \"pontos adagolás\", \"line\": 13}, {\"en_term\": \"receiving deliveries\", \"hu_term\": \"áru bevétele\", \"line\": 14}, {\"en_term\": \"checking delivery documents\", \"hu_term\": \"szállítólevelek ellenőrzése\", \"line\": 14}, {\"en_term\": \"stock management\", \"hu_term\": \"alapanyagok kezelése\", \"line\": 15}, {\"en_term\": \"temperature monitoring\", \"hu_term\": \"hőmérséklet ellenőrzése\", \"line\": 17}, {\"en_term\": \"HACCP documentation\", \"hu_term\": \"HACCP dokumentáció\", \"line\": 18}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 72477090209,
+          "load_duration": 864027,
+          "prompt_eval_count": 835,
+          "prompt_eval_duration": 17768512000,
+          "eval_count": 399,
+          "eval_duration": 54700779000,
+          "done_reason": "stop",
+          "prefill_tps": 46.99,
+          "decode_tps": 7.29,
+          "load_s": 0.001,
+          "wall_s": 72.844,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"hu_term\": \"menütervezés\", \"line\": 22}, {\"en_term\": \"food safety\", \"hu_term\": \"ételbiztonság\", \"line\": 20}, {\"en_term\": \"cleaning procedures\", \"hu_term\": \"tisztítás\", \"line\": 20}, {\"en_term\": \"kitchen organization\", \"hu_term\": \"konyhai rend\", \"line\": 23}, {\"en_term\": \"training new staff\", \"hu_term\": \"új szakácstanulók tanítása\", \"line\": 23}, {\"en_term\": \"customer service\", \"hu_term\": \"felszolgáló szolgáltatás\", \"line\": 27}, {\"en_term\": \"kitchen team collaboration\", \"hu_term\": \"konyhai brigádban való munkavégzés\", \"line\": 24}, {\"en_term\": \"event catering\", \"hu_term\": \"eszközhasználat\", \"line\": 26}, {\"en_term\": \"food waste management\", \"hu_term\": \"konyhai hulladék kezelése\", \"line\": 21}, {\"en_term\": \"oil recycling\", \"hu_term\": \"használt sütőolaj kezelése\", \"line\": 21}, {\"en_term\": \"language proficiency\", \"hu_term\": \"nyelvi ismeretek\", \"line\": 31}, {\"en_term\": \"dietician training\", \"hu_term\": \"diétás szakácsképzés\", \"line\": 34}, {\"en_term\": \"baking skills\", \"hu_term\": \"kovászos kenyer készítése\", \"line\": 35}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 18,
+        "remaining_lines": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 17,
+      "wall_s": 184.422
+    },
+    "cook-partial": {
+      "first": [
+        {
+          "total_duration": 97159645162,
+          "load_duration": 1048313,
+          "prompt_eval_count": 1247,
+          "prompt_eval_duration": 30654703000,
+          "eval_count": 431,
+          "eval_duration": 66495455000,
+          "done_reason": "stop",
+          "prefill_tps": 40.68,
+          "decode_tps": 6.48,
+          "load_s": 0.001,
+          "wall_s": 97.407,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"hu_term\": \"menütervezés\", \"line\": 3}, {\"en_term\": \"food preparation\", \"hu_term\": \"ételek készítése\", \"line\": 7}, {\"en_term\": \"food assembly\", \"hu_term\": \"ételek összeállítása\", \"line\": 8}, {\"en_term\": \"cooking techniques\", \"hu_term\": \"konyhai műveletek\", \"line\": 9}, {\"en_term\": \"hot food storage\", \"hu_term\": \"meleg ételek tárolása\", \"line\": 10}, {\"en_term\": \"dressing preparation\", \"hu_term\": \"salátatárolás\", \"line\": 11}, {\"en_term\": \"event catering\", \"hu_term\": \"rendezvény konyházás\", \"line\": 12}, {\"en_term\": \"delivery operations\", \"hu_term\": \"kiszállítás\", \"line\": 13}, {\"en_term\": \"packaging\", \"hu_term\": \"csomagolás\", \"line\": 14}, {\"en_term\": \"cash handling\", \"hu_term\": \"pénztárgép kezelése\", \"line\": 15}, {\"en_term\": \"HACCP compliance\", \"hu_term\": \"HACCP szabályozás\", \"line\": 18}, {\"en_term\": \"food safety\", \"hu_term\": \"ételek biztonsága\", \"line\": 19}, {\"en_term\": \"team coordination\", \"hu_term\": \"csapatműködés\", \"line\": 20}, {\"en_term\": \"English language\", \"hu_term\": \"angol nyelv\", \"line\": 25}, {\"en_term\": \"pastry making\", \"hu_term\": \"torták készítése\", \"line\": 29}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": null,
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 29,
+        "remaining_lines": [],
+        "triggered": false
+      },
+      "wall_s": 97.407
+    },
+    "cook-weak": {
+      "first": [
+        {
+          "total_duration": 90165896567,
+          "load_duration": 920653,
+          "prompt_eval_count": 1298,
+          "prompt_eval_duration": 32801670000,
+          "eval_count": 456,
+          "eval_duration": 57353552000,
+          "done_reason": "stop",
+          "prefill_tps": 39.57,
+          "decode_tps": 7.95,
+          "load_s": 0.001,
+          "wall_s": 90.406,
+          "content": "{\"skills\": [{\"en_term\": \"barista work\", \"hu_term\": \"barista munka\", \"line\": 7}, {\"en_term\": \"coffee preparation\", \"hu_term\": \"kávé készítés\", \"line\": 7}, {\"en_term\": \"latte art\", \"hu_term\": \"latte art\", \"line\": 7}, {\"en_term\": \"seasonal drink menu development\", \"hu_term\": \"szezonális italkártya készítése\", \"line\": 8}, {\"en_term\": \"barista training\", \"hu_term\": \"barista tanítás\", \"line\": 8}, {\"en_term\": \"hot sandwich preparation\", \"hu_term\": \"meleg szendvicsek készítése\", \"line\": 9}, {\"en_term\": \"bakery product presentation\", \"hu_term\": \"pékáru bemutatása\", \"line\": 9}, {\"en_term\": \"food delivery verification\", \"hu_term\": \"élelmiszerek szállításának ellenőrzése\", \"line\": 10}, {\"en_term\": \"HACCP training\", \"hu_term\": \"HACCP tanfolyam\", \"line\": 11}, {\"en_term\": \"food safety compliance\", \"hu_term\": \"élelmiszer biztonság\", \"line\": 11}, {\"en_term\": \"customer feedback analysis\", \"hu_term\": \"vendégvisszajelzés elemzése\", \"line\": 12}, {\"en_term\": \"menu suggestion\", \"hu_term\": \"menü javaslat\", \"line\": 12}, {\"en_term\": \"cash closing\", \"hu_term\": \"kassza zárás\", \"line\": 13}, {\"en_term\": \"service coordination\", \"hu_term\": \"felszolgáló munka koordináció\", \"line\": 15}, {\"en_term\": \"order taking\", \"hu_term\": \"rendelés felvétel\", \"line\": 16}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 46193620052,
+          "load_duration": 1263657,
+          "prompt_eval_count": 619,
+          "prompt_eval_duration": 7561739000,
+          "eval_count": 374,
+          "eval_duration": 38619177000,
+          "done_reason": "stop",
+          "prefill_tps": 81.86,
+          "decode_tps": 9.68,
+          "load_s": 0.001,
+          "wall_s": 46.453,
+          "content": "{\"skills\": [{\"en_term\": \"menu planning\", \"hu_term\": \"menütervezés\", \"line\": 17}, {\"en_term\": \"food service\", \"hu_term\": \"fogásfelszolgálás\", \"line\": 18}, {\"en_term\": \"staff scheduling\", \"hu_term\": \"csapatbeosztás\", \"line\": 19}, {\"en_term\": \"event setup\", \"hu_term\": \"rendezvénybeállítás\", \"line\": 20}, {\"en_term\": \"catering\", \"hu_term\": \"vacsorázás\", \"line\": 19}, {\"en_term\": \"allergen awareness\", \"hu_term\": \"allergéntudatosság\", \"line\": 17}, {\"en_term\": \"language proficiency\", \"hu_term\": \"nyelvi ismeretek\", \"line\": 24}, {\"en_term\": \"Hungarian language\", \"hu_term\": \"magyar nyelv\", \"line\": 24}, {\"en_term\": \"English language\", \"hu_term\": \"angol nyelv\", \"line\": 24}, {\"en_term\": \"German language\", \"hu_term\": \"német nyelv\", \"line\": 24}, {\"en_term\": \"cooking skills\", \"hu_term\": \"szakácsképesség\", \"line\": 27}, {\"en_term\": \"recipe experimentation\", \"hu_term\": \"receptkísérlet\", \"line\": 28}, {\"en_term\": \"hot kitchen experience\", \"hu_term\": \"meleg konyha tapasztalat\", \"line\": 26}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 16,
+        "remaining_lines": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 12,
+      "wall_s": 136.859
+    },
+    "warehouse-worker-strong": {
+      "first": [
+        {
+          "total_duration": 106332075953,
+          "load_duration": 1211291,
+          "prompt_eval_count": 1656,
+          "prompt_eval_duration": 32135920000,
+          "eval_count": 534,
+          "eval_duration": 74184801000,
+          "done_reason": "stop",
+          "prefill_tps": 51.53,
+          "decode_tps": 7.2,
+          "load_s": 0.001,
+          "wall_s": 106.593,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"warehouse management\",\n      \"hu_term\": \"raktárirányítás\",\n      \"line\": 4\n    },\n    {\n      \"en_term\": \"forklift operation\",\n      \"hu_term\": \"targoncavezetés\",\n      \"line\": 7\n    },\n    {\n      \"en_term\": \"cargo loading and unloading\",\n      \"hu_term\": \"raklapok rakása és kiszállítása\",\n      \"line\": 8\n    },\n    {\n      \"en_term\": \"barcode scanning\",\n      \"hu_term\": \"vonalkódolvasás\",\n      \"line\": 9\n    },\n    {\n      \"en_term\": \"inventory management\",\n      \"hu_term\": \"készletnyilvántartás\",\n      \"line\": 19\n    },\n    {\n      \"en_term\": \"document preparation\",\n      \"hu_term\": \"szállítólevelek készítése\",\n      \"line\": 16\n    },\n    {\n      \"en_term\": \"quality control\",\n      \"hu_term\": \"csomagolás ellenőrzése\",\n      \"line\": 12\n    },\n    {\n      \"en_term\": \"packaging\",\n      \"hu_term\": \"csomagolás\",\n      \"line\": 13\n    },\n    {\n      \"en_term\": \"labeling\",\n      \"hu_term\": \"címkézés\",\n      \"line\": 15\n    },\n    {\n      \"en_term\": \"weight measurement\",\n      \"hu_term\": \"súlymérés\",\n      \"line\": 17\n    },\n    {\n      \"en_term\": \"inventory audit\",\n      \"hu_term\": \"leltár\",\n      \"line\": 19\n    },\n    {\n      \"en_term\": \"shift planning\",\n      \"hu_term\": \"beosztás készítése\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"process optimization\",\n      \"hu_term\": \"folyamat optimalizálása\",\n      \"line\": 21\n    },\n    {\n      \"en_term\": \"communication\",\n      \"hu_term\": \"közös egyeztetés\",\n      \"line\": 22\n    },\n    {\n      \"en_term\": \"Excel\",\n      \"hu_term\": \"Excel\",\n      \"line\": 33\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 8850001222,
+          "load_duration": 925228,
+          "prompt_eval_count": 375,
+          "prompt_eval_duration": 2192463000,
+          "eval_count": 72,
+          "eval_duration": 6650280000,
+          "done_reason": "stop",
+          "prefill_tps": 171.04,
+          "decode_tps": 10.83,
+          "load_s": 0.001,
+          "wall_s": 9.063,
+          "content": "{\"skills\": [{\"en_term\": \"vam affairs certification\", \"hu_term\": \"vámügyintézői képesítés\", \"line\": 35}, {\"en_term\": \"sports equipment maintenance\", \"hu_term\": \"sportfelszerelés karbantartása\", \"line\": 36}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 33,
+        "remaining_lines": [
+          34,
+          35,
+          36
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 3,
+      "wall_s": 115.656
+    },
+    "warehouse-worker-partial": {
+      "first": [
+        {
+          "total_duration": 82504016228,
+          "load_duration": 918990,
+          "prompt_eval_count": 1294,
+          "prompt_eval_duration": 27881461000,
+          "eval_count": 436,
+          "eval_duration": 54613107000,
+          "done_reason": "stop",
+          "prefill_tps": 46.41,
+          "decode_tps": 7.98,
+          "load_s": 0.001,
+          "wall_s": 82.672,
+          "content": "{\"skills\": [{\"en_term\": \"package assembly\", \"hu_term\": \"csomagösszekészítés\", \"line\": 7}, {\"en_term\": \"inventory management\", \"hu_term\": \"raktártartás\", \"line\": 13}, {\"en_term\": \"stock monitoring\", \"hu_term\": \"készletfigyelés\", \"line\": 13}, {\"en_term\": \"order processing\", \"hu_term\": \"rendeléskezelés\", \"line\": 16}, {\"en_term\": \"product storage\", \"hu_term\": \"termék tárolása\", \"line\": 8}, {\"en_term\": \"handling fragile items\", \"hu_term\": \"törékeny termékek kezelése\", \"line\": 10}, {\"en_term\": \"label printing\", \"hu_term\": \"címke nyomtató\", \"line\": 11}, {\"en_term\": \"delivery preparation\", \"hu_term\": \"elhelyezés előkészítése\", \"line\": 11}, {\"en_term\": \"return handling\", \"hu_term\": \"visszaküldött kezelése\", \"line\": 12}, {\"en_term\": \"equipment operation\", \"hu_term\": \"eszköz működtetése\", \"line\": 14}, {\"en_term\": \"warehouse operations\", \"hu_term\": \"raktár műveletek\", \"line\": 18}, {\"en_term\": \"product shelf management\", \"hu_term\": \"polcok rendszere\", \"line\": 4}, {\"en_term\": \"sales support\", \"hu_term\": \"eladás támogatása\", \"line\": 20}, {\"en_term\": \"price labeling\", \"hu_term\": \"árcímke készítése\", \"line\": 22}, {\"en_term\": \"language proficiency\", \"hu_term\": \"nyelvi ismeretek\", \"line\": 26}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 2440657979,
+          "load_duration": 950034,
+          "prompt_eval_count": 362,
+          "prompt_eval_duration": 1976678000,
+          "eval_count": 6,
+          "eval_duration": 457275000,
+          "done_reason": "stop",
+          "prefill_tps": 183.14,
+          "decode_tps": 13.12,
+          "load_s": 0.001,
+          "wall_s": 2.687,
+          "content": "{\"skills\": []}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 26,
+        "remaining_lines": [
+          27,
+          28,
+          29
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 3,
+      "wall_s": 85.359
+    },
+    "warehouse-worker-weak": {
+      "first": [
+        {
+          "total_duration": 72563049135,
+          "load_duration": 3053736,
+          "prompt_eval_count": 1266,
+          "prompt_eval_duration": 22182688000,
+          "eval_count": 405,
+          "eval_duration": 50368879000,
+          "done_reason": "stop",
+          "prefill_tps": 57.07,
+          "decode_tps": 8.04,
+          "load_s": 0.003,
+          "wall_s": 72.75,
+          "content": "{\"skills\": [{\"en_term\": \"customer service\", \"hu_term\": \"vásárlói szolgáltatás\", \"line\": 7}, {\"en_term\": \"product demonstration\", \"hu_term\": \"termék bemutatás\", \"line\": 8}, {\"en_term\": \"paint mixing\", \"hu_term\": \"festék keverés\", \"line\": 9}, {\"en_term\": \"cash handling\", \"hu_term\": \"kasszázás\", \"line\": 10}, {\"en_term\": \"inventory receipt\", \"hu_term\": \"áru átvevés\", \"line\": 11}, {\"en_term\": \"stock organization\", \"hu_term\": \"áru rendezés\", \"line\": 12}, {\"en_term\": \"return processing\", \"hu_term\": \"visszahozás kezelése\", \"line\": 14}, {\"en_term\": \"inventory audit\", \"hu_term\": \"leltár\", \"line\": 15}, {\"en_term\": \"seasonal inventory\", \"hu_term\": \"szezonális áru\", \"line\": 16}, {\"en_term\": \"cleaning\", \"hu_term\": \"takarítás\", \"line\": 17}, {\"en_term\": \"food service\", \"hu_term\": \"ételek szolgáltatása\", \"line\": 19}, {\"en_term\": \"cold storage management\", \"hu_term\": \"hűtő kezelése\", \"line\": 21}, {\"en_term\": \"email communication\", \"hu_term\": \"email kommunikáció\", \"line\": 25}, {\"en_term\": \"Microsoft Word\", \"hu_term\": \"Microsoft Word\", \"line\": 24}, {\"en_term\": \"Microsoft Excel\", \"hu_term\": \"Microsoft Excel\", \"line\": 24}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 20524981463,
+          "load_duration": 999376,
+          "prompt_eval_count": 399,
+          "prompt_eval_duration": 2640424000,
+          "eval_count": 180,
+          "eval_duration": 17877184000,
+          "done_reason": "stop",
+          "prefill_tps": 151.11,
+          "decode_tps": 10.07,
+          "load_s": 0.001,
+          "wall_s": 20.75,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"language proficiency\",\n      \"hu_term\": \"nyelvek\",\n      \"line\": 27\n    },\n    {\n      \"en_term\": \"English language level\",\n      \"hu_term\": \"angol nyelv\",\n      \"line\": 28\n    },\n    {\n      \"en_term\": \"warehouse handling\",\n      \"hu_term\": \"raktár munka\",\n      \"line\": 29\n    },\n    {\n      \"en_term\": \"crane operation\",\n      \"hu_term\": \"targoncavezetés\",\n      \"line\": 29\n    },\n    {\n      \"en_term\": \"weight training\",\n      \"hu_term\": \"súlyzós edzés\",\n      \"line\": 31\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 25,
+        "remaining_lines": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 6,
+      "wall_s": 93.5
+    },
+    "office-clerk-strong": {
+      "first": [
+        {
+          "total_duration": 91964615509,
+          "load_duration": 999244,
+          "prompt_eval_count": 1517,
+          "prompt_eval_duration": 29416542000,
+          "eval_count": 445,
+          "eval_duration": 62537476000,
+          "done_reason": "stop",
+          "prefill_tps": 51.57,
+          "decode_tps": 7.12,
+          "load_s": 0.001,
+          "wall_s": 92.157,
+          "content": "{\"skills\": [{\"en_term\": \"phone answering\", \"hu_term\": \"hívásválasz\", \"line\": 7}, {\"en_term\": \"customer service\", \"hu_term\": \"ügyfélszolgálat\", \"line\": 27}, {\"en_term\": \"email correspondence\", \"hu_term\": \"email kommunikáció\", \"line\": 8}, {\"en_term\": \"document management\", \"hu_term\": \"iratkezelés\", \"line\": 10}, {\"en_term\": \"drafting official emails\", \"hu_term\": \"hivatalos levelek készítése\", \"line\": 12}, {\"en_term\": \"note-taking\", \"hu_term\": \"jegyzetek felvételének\", \"line\": 13}, {\"en_term\": \"Excel data management\", \"hu_term\": \"Excel adatkezelés\", \"line\": 14}, {\"en_term\": \"invoice processing\", \"hu_term\": \"számla feldolgozása\", \"line\": 15}, {\"en_term\": \"invoice creation\", \"hu_term\": \"számla készítése\", \"line\": 16}, {\"en_term\": \"document archiving\", \"hu_term\": \"iratarchiválás\", \"line\": 17}, {\"en_term\": \"paper document filing\", \"hu_term\": \"papír irat feldolgozása\", \"line\": 18}, {\"en_term\": \"document digitization\", \"hu_term\": \"irat digitális átalakítása\", \"line\": 19}, {\"en_term\": \"calendar management\", \"hu_term\": \"naptárkezelés\", \"line\": 20}, {\"en_term\": \"travel arrangements\", \"hu_term\": \"utazás tervezése\", \"line\": 20}, {\"en_term\": \"office supplies management\", \"hu_term\": \"irodai eszközök kezelése\", \"line\": 21}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 9281851282,
+          "load_duration": 1655261,
+          "prompt_eval_count": 466,
+          "prompt_eval_duration": 4008863000,
+          "eval_count": 56,
+          "eval_duration": 5263706000,
+          "done_reason": "stop",
+          "prefill_tps": 116.24,
+          "decode_tps": 10.64,
+          "load_s": 0.002,
+          "wall_s": 9.468,
+          "content": "{\"skills\": [{\"en_term\": \"vocal performance\", \"hu_term\": \"éneklés\", \"line\": 31}, {\"en_term\": \"email management\", \"hu_term\": \"levelezés\", \"line\": 34}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 27,
+        "remaining_lines": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 7,
+      "wall_s": 101.625
+    },
+    "office-clerk-partial": {
+      "first": [
+        {
+          "total_duration": 82323502301,
+          "load_duration": 1043784,
+          "prompt_eval_count": 1331,
+          "prompt_eval_duration": 28622320000,
+          "eval_count": 426,
+          "eval_duration": 53688125000,
+          "done_reason": "stop",
+          "prefill_tps": 46.5,
+          "decode_tps": 7.93,
+          "load_s": 0.001,
+          "wall_s": 82.515,
+          "content": "{\"skills\": [{\"en_term\": \"customer reception\", \"hu_term\": \"recepciós\", \"line\": 6}, {\"en_term\": \"phone handling\", \"hu_term\": \"telefonkezelés\", \"line\": 8}, {\"en_term\": \"booking management\", \"hu_term\": \"foglaláskezelés\", \"line\": 9}, {\"en_term\": \"online booking monitoring\", \"hu_term\": \"online foglalás ellenőrzése\", \"line\": 10}, {\"en_term\": \"guest service\", \"hu_term\": \"vendégkiszolgálás\", \"line\": 11}, {\"en_term\": \"guest complaint documentation\", \"hu_term\": \"vendégpanasz dokumentálása\", \"line\": 12}, {\"en_term\": \"check-out process\", \"hu_term\": \"kifizetési folyamat\", \"line\": 13}, {\"en_term\": \"event booking\", \"hu_term\": \"esemény foglalása\", \"line\": 14}, {\"en_term\": \"bar service\", \"hu_term\": \"bár szolgálat\", \"line\": 15}, {\"en_term\": \"internal communication\", \"hu_term\": \"belső kommunikáció\", \"line\": 16}, {\"en_term\": \"content creation\", \"hu_term\": \"tartalom készítés\", \"line\": 17}, {\"en_term\": \"team coordination\", \"hu_term\": \"csapatkoordináció\", \"line\": 18}, {\"en_term\": \"basic Excel skills\", \"hu_term\": \"alap Excel ismeretek\", \"line\": 29}, {\"en_term\": \"accounting software\", \"hu_term\": \"számlázóprogramok\", \"line\": 30}, {\"en_term\": \"language communication\", \"hu_term\": \"nyelvi kommunikáció\", \"line\": 27}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 4007107619,
+          "load_duration": 1111797,
+          "prompt_eval_count": 324,
+          "prompt_eval_duration": 1209393000,
+          "eval_count": 31,
+          "eval_duration": 2787365000,
+          "done_reason": "stop",
+          "prefill_tps": 267.9,
+          "decode_tps": 11.12,
+          "load_s": 0.001,
+          "wall_s": 4.203,
+          "content": "{\"skills\": [{\"en_term\": \"photography\", \"hu_term\": \"fotózás\", \"line\": 31}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 30,
+        "remaining_lines": [
+          31
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 1,
+      "wall_s": 86.718
+    },
+    "office-clerk-weak": {
+      "first": [
+        {
+          "total_duration": 75134322880,
+          "load_duration": 1047473,
+          "prompt_eval_count": 1325,
+          "prompt_eval_duration": 24041830000,
+          "eval_count": 402,
+          "eval_duration": 51076433000,
+          "done_reason": "stop",
+          "prefill_tps": 55.11,
+          "decode_tps": 7.87,
+          "load_s": 0.001,
+          "wall_s": 75.312,
+          "content": "{\"skills\": [{\"en_term\": \"precision\", \"hu_term\": \"pontosság\", \"line\": 4}, {\"en_term\": \"operational procedures\", \"hu_term\": \"műszaki eljárások\", \"line\": 7}, {\"en_term\": \"quality control\", \"hu_term\": \"minőségellenőrzés\", \"line\": 8}, {\"en_term\": \"measurement\", \"hu_term\": \"mérés\", \"line\": 8}, {\"en_term\": \"equipment maintenance\", \"hu_term\": \"gépkarbantartás\", \"line\": 13}, {\"en_term\": \"equipment operation\", \"hu_term\": \"gépkezelés\", \"line\": 6}, {\"en_term\": \"machine setup\", \"hu_term\": \"gépbeállítás\", \"line\": 9}, {\"en_term\": \"shift handover\", \"hu_term\": \"műszak átadás\", \"line\": 17}, {\"en_term\": \"workplace cleaning\", \"hu_term\": \"munkahely tisztítása\", \"line\": 14}, {\"en_term\": \"material handling\", \"hu_term\": \"anyagkezelés\", \"line\": 15}, {\"en_term\": \"sorting\", \"hu_term\": \"osztás\", \"line\": 16}, {\"en_term\": \"training\", \"hu_term\": \"tanítás\", \"line\": 12}, {\"en_term\": \"safety training\", \"hu_term\": \"biztonsági oktatás\", \"line\": 18}, {\"en_term\": \"packaging\", \"hu_term\": \"csomagolás\", \"line\": 20}, {\"en_term\": \"labeling\", \"hu_term\": \"címkeolvasás\", \"line\": 22}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 15670080328,
+          "load_duration": 1131512,
+          "prompt_eval_count": 463,
+          "prompt_eval_duration": 4030078000,
+          "eval_count": 119,
+          "eval_duration": 11631129000,
+          "done_reason": "stop",
+          "prefill_tps": 114.89,
+          "decode_tps": 10.23,
+          "load_s": 0.001,
+          "wall_s": 15.875,
+          "content": "{\"skills\": [{\"en_term\": \"word processing\", \"hu_term\": \"szövegszerkesztés\", \"line\": 30}, {\"en_term\": \"spreadsheet software\", \"hu_term\": \"táblázatkezelés\", \"line\": 30}, {\"en_term\": \"typing\", \"hu_term\": \"gépírás\", \"line\": 31}, {\"en_term\": \"English language proficiency\", \"hu_term\": \"angol nyelvi ismeretek\", \"line\": 27}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 22,
+        "remaining_lines": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 9,
+      "wall_s": 91.187
+    },
+    "q58-dense-30-lines": {
+      "first": [
+        {
+          "total_duration": 77724917898,
+          "load_duration": 870536,
+          "prompt_eval_count": 1134,
+          "prompt_eval_duration": 19060898000,
+          "eval_count": 474,
+          "eval_duration": 58652728000,
+          "done_reason": "stop",
+          "prefill_tps": 59.49,
+          "decode_tps": 8.08,
+          "load_s": 0.001,
+          "wall_s": 77.906,
+          "content": "{\"skills\": [{\"en_term\": \"invoice processing\", \"hu_term\": \"számlázás\", \"line\": 5}, {\"en_term\": \"Excel reporting\", \"hu_term\": \"Excel költségriport\", \"line\": 6}, {\"en_term\": \"meeting scheduling\", \"hu_term\": \"tárgyalás szervezése\", \"line\": 7}, {\"en_term\": \"official correspondence\", \"hu_term\": \"hivatalos levelek\", \"line\": 8}, {\"en_term\": \"office supplies ordering\", \"hu_term\": \"irodaszereket rendelni\", \"line\": 9}, {\"en_term\": \"new employee onboarding\", \"hu_term\": \"új kollégák belépési papírjai\", \"line\": 10}, {\"en_term\": \"customer inquiry handling\", \"hu_term\": \"telefonos ügyfélkérdések\", \"line\": 11}, {\"en_term\": \"contract archiving\", \"hu_term\": \"szerződés iktatása\", \"line\": 12}, {\"en_term\": \"WordPress content updating\", \"hu_term\": \"weboldal frissítése\", \"line\": 13}, {\"en_term\": \"supplier quotation comparison\", \"hu_term\": \"beszállítói ajánlatok összehasonlítása\", \"line\": 14}, {\"en_term\": \"delivery order verification\", \"hu_term\": \"irodai szállítások ellenőrzése\", \"line\": 15}, {\"en_term\": \"event planning\", \"hu_term\": \"rendezvény szervezése\", \"line\": 16}, {\"en_term\": \"travel arrangements\", \"hu_term\": \"utazások foglalása\", \"line\": 17}, {\"en_term\": \"attendance reporting\", \"hu_term\": \"munkaidő-nyilvántartás\", \"line\": 18}, {\"en_term\": \"customer complaint handling\", \"hu_term\": \"vásárlói reklamációk kezelése\", \"line\": 19}]}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation": [
+        {
+          "total_duration": 66213720894,
+          "load_duration": 1401242,
+          "prompt_eval_count": 564,
+          "prompt_eval_duration": 6384088000,
+          "eval_count": 553,
+          "eval_duration": 59817884000,
+          "done_reason": "stop",
+          "prefill_tps": 88.34,
+          "decode_tps": 9.24,
+          "load_s": 0.001,
+          "wall_s": 66.422,
+          "content": "{\n  \"skills\": [\n    {\n      \"en_term\": \"presentation creation\",\n      \"hu_term\": \"előadás készítése\",\n      \"line\": 20\n    },\n    {\n      \"en_term\": \"loading goods onto trucks\",\n      \"hu_term\": \"áru rakodása kamionokra\",\n      \"line\": 22\n    },\n    {\n      \"en_term\": \"barcode scanning\",\n      \"hu_term\": \"kézi szkenner használata\",\n      \"line\": 23\n    },\n    {\n      \"en_term\": \"inventory taking\",\n      \"hu_term\": \"leltár készítése\",\n      \"line\": 24\n    },\n    {\n      \"en_term\": \"delivery route planning\",\n      \"hu_term\": \"kiszállítási útvonalak tervezése\",\n      \"line\": 25\n    },\n    {\n      \"en_term\": \"logistics operations\",\n      \"hu_term\": \"logisztika műveletek\",\n      \"line\": 21\n    },\n    {\n      \"en_term\": \"warehouse management\",\n      \"hu_term\": \"raktárirányítás\",\n      \"line\": 23\n    },\n    {\n      \"en_term\": \"driver route planning\",\n      \"hu_term\": \"sófőr útvonalak tervezése\",\n      \"line\": 25\n    },\n    {\n      \"en_term\": \"warehouse operations\",\n      \"hu_term\": \"raktár műveletek\",\n      \"line\": 21\n    },\n    {\n      \"en_term\": \"logistics certification\",\n      \"hu_term\": \"logisztika jogosítvány\",\n      \"line\": 27\n    },\n    {\n      \"en_term\": \"accounting and bookkeeping\",\n      \"hu_term\": \"pénzügyi-számviteli ügyintézés\",\n      \"line\": 28\n    },\n    {\n      \"en_term\": \"English language proficiency\",\n      \"hu_term\": \"angol nyelvi készség\",\n      \"line\": 30\n    },\n    {\n      \"en_term\": \"German language proficiency\",\n      \"hu_term\": \"német nyelvi készség\",\n      \"line\": 30\n    },\n    {\n      \"en_term\": \"driving license (category B)\",\n      \"hu_term\": \"B kategória jogosítvány\",\n      \"line\": 32\n    }\n  ]\n}",
+          "thinking": "",
+          "server_errors": [],
+          "valid": true,
+          "error": null
+        }
+      ],
+      "continuation_trigger": {
+        "n_items": 15,
+        "max_line": 19,
+        "remaining_lines": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "triggered": true
+      },
+      "continuation_text_lines": 13,
+      "wall_s": 144.328
+    }
+  },
+  "manifest_sha256": "576f6f691ec780447553f925f4277330497b0ee7fba6524569c1826adb3072cd",
+  "preflight": [
+    {
+      "label": "A",
+      "host_available_gb": 8.67,
+      "commit_gb": 10.3,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.4345
+    },
+    {
+      "label": "A",
+      "host_available_gb": 3.66,
+      "commit_gb": 15.29,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6453
+    },
+    {
+      "label": "A",
+      "host_available_gb": 4.01,
+      "commit_gb": 15.29,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6452
+    },
+    {
+      "label": "A",
+      "host_available_gb": 3.97,
+      "commit_gb": 15.29,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6452
+    },
+    {
+      "label": "A",
+      "host_available_gb": 4.55,
+      "commit_gb": 15.41,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6503
+    }
+  ],
+  "record": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "size_bytes": 2497293803,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "architecture": "qwen3",
+    "parameter_count": 4022468096,
+    "context_length": 262144,
+    "block_count": 36
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_thread": 4,
+    "num_predict": 640,
+    "think": {
+      "think": false
+    }
+  },
+  "hardware": {
+    "recorded_at": "2026-12-13T13:55:53+00:00",
+    "cpu": {
+      "Name": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 8,
+      "MaxClockSpeed": 2803
+    },
+    "ram_bytes": 16859447296,
+    "os": "Microsoft Windows 11 Pro 10.0.26300",
+    "avx": {
+      "avx2": true,
+      "avx512f": true,
+      "avx512_vnni": true,
+      "avx512bw": true,
+      "fma": true
+    },
+    "docker_server_version": "27.2.0",
+    "docker_vm_cpus": 8,
+    "docker_vm_mem_bytes": 6218092544,
+    "docker_kernel": "5.15.153.1-microsoft-standard-WSL2",
+    "ollama_image": "ollama/ollama:0.40.21",
+    "ollama_image_digests": [
+      "ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd"
+    ],
+    "ollama_version": "0.40.21",
+    "container_limits": {
+      "nano_cpus": 8000000000,
+      "memory_limit_bytes": 0,
+      "port_bindings": {
+        "11434/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "11434"
+          }
+        ]
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "esco-ollama-models",
+          "Source": "/var/lib/docker/volumes/esco-ollama-models/_data",
+          "Destination": "/root/.ollama",
+          "Driver": "local",
+          "Mode": "z",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "env": [
+        "OLLAMA_NUM_PARALLEL=1",
+        "OLLAMA_MAX_LOADED_MODELS=1",
+        "OLLAMA_KEEP_ALIVE=-1",
+        "LLAMA_ARG_CACHE_RAM=0",
+        "OLLAMA_HOST=0.0.0.0:11434"
+      ]
+    },
+    "backend_log": [
+      "time=2026-12-13T13:30:56.997Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"5.8 GiB\" available=\"5.0 GiB\"",
+      "load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-icelake.so",
+      "cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | REPACK = 1 |",
+      "srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it"
+    ],
+    "num_ctx": 4096,
+    "seed": 42,
+    "static_fields_from": "results/a_raw.json (same machine)",
+    "wsl_config": {
+      "file": "%UserProfile%\\.wslconfig",
+      "lines": [
+        "[wsl2]",
+        "memory=6GB",
+        "[experimental]",
+        "autoMemoryReclaim=dropCache"
+      ]
+    },
+    "pagefile": {
+      "paging_files_path_initial_max_mb": [
+        "c:\\pagefile.sys 8192 16384"
+      ],
+      "commit_gb": 15.4,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6496
+    }
+  },
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5",
+    "bm25s": "0.3.17",
+    "PyStemmer": "3.2.1",
+    "psutil": "7.2.2",
+    "httpx": "0.28.1",
+    "pydantic": "2.12.5"
+  },
+  "started_at": "2026-12-13T13:31:00+00:00",
+  "warmup": {
+    "total_duration": 1007569600,
+    "load_duration": 958934,
+    "prompt_eval_count": 19,
+    "prompt_eval_duration": 426102000,
+    "eval_count": 8,
+    "eval_duration": 578534000,
+    "done_reason": "length",
+    "prefill_tps": 44.59,
+    "decode_tps": 13.83,
+    "load_s": 0.001,
+    "wall_s": 1.187,
+    "content": "Napfény, szél,",
+    "thinking": ""
+  },
+  "prompt_cache_log": [
+    "srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it"
+  ],
+  "memory": [
+    {
+      "label": "A start",
+      "at": "2026-12-13T13:31:08+00:00",
+      "host_available_gb": 3.64,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.42,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6506,
+      "container": {
+        "mem_usage": "3.296GiB / 5.791GiB",
+        "mem_perc": "56.92%",
+        "cpu_perc": "15.80%"
+      }
+    },
+    {
+      "label": "A after web-developer-strong",
+      "at": "2026-12-13T13:35:33+00:00",
+      "host_available_gb": 3.67,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.26,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6438,
+      "container": {
+        "mem_usage": "3.389GiB / 5.791GiB",
+        "mem_perc": "58.52%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A after web-developer-partial",
+      "at": "2026-12-13T13:38:02+00:00",
+      "host_available_gb": 3.66,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.25,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6435,
+      "container": {
+        "mem_usage": "3.39GiB / 5.791GiB",
+        "mem_perc": "58.53%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A end",
+      "at": "2026-12-13T13:38:04+00:00",
+      "host_available_gb": 3.67,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.25,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6436,
+      "container": {
+        "mem_usage": "3.39GiB / 5.791GiB",
+        "mem_perc": "58.53%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A start",
+      "at": "2026-12-13T13:38:22+00:00",
+      "host_available_gb": 3.59,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.35,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6478,
+      "container": {
+        "mem_usage": "3.391GiB / 5.791GiB",
+        "mem_perc": "58.55%",
+        "cpu_perc": "11.65%"
+      }
+    },
+    {
+      "label": "A after web-developer-weak",
+      "at": "2026-12-13T13:41:29+00:00",
+      "host_available_gb": 3.69,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.22,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6422,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.64%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A after cook-strong",
+      "at": "2026-12-13T13:44:36+00:00",
+      "host_available_gb": 4.11,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.23,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6427,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.64%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A after cook-partial",
+      "at": "2026-12-13T13:46:16+00:00",
+      "host_available_gb": 4.1,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.23,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6424,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.64%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A end",
+      "at": "2026-12-13T13:46:18+00:00",
+      "host_available_gb": 4.1,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.23,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6425,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.64%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A start",
+      "at": "2026-12-13T13:46:27+00:00",
+      "host_available_gb": 4.04,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.25,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6436,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.64%",
+        "cpu_perc": "10.92%"
+      }
+    },
+    {
+      "label": "A after cook-weak",
+      "at": "2026-12-13T13:48:47+00:00",
+      "host_available_gb": 4.04,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.26,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6438,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A after warehouse-worker-strong",
+      "at": "2026-12-13T13:50:44+00:00",
+      "host_available_gb": 4.0,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.26,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6439,
+      "container": {
+        "mem_usage": "3.397GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "70.09%"
+      }
+    },
+    {
+      "label": "A end",
+      "at": "2026-12-13T13:50:46+00:00",
+      "host_available_gb": 4.0,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.26,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6439,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A start",
+      "at": "2026-12-13T13:50:59+00:00",
+      "host_available_gb": 3.98,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.29,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6451,
+      "container": {
+        "mem_usage": "3.397GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "29.36%"
+      }
+    },
+    {
+      "label": "A after warehouse-worker-partial",
+      "at": "2026-12-13T13:52:27+00:00",
+      "host_available_gb": 3.99,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.26,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6439,
+      "container": {
+        "mem_usage": "3.397GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A after warehouse-worker-weak",
+      "at": "2026-12-13T13:54:03+00:00",
+      "host_available_gb": 3.91,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.44,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6516,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "71.02%"
+      }
+    },
+    {
+      "label": "A after office-clerk-strong",
+      "at": "2026-12-13T13:55:47+00:00",
+      "host_available_gb": 4.6,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.38,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.649,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A end",
+      "at": "2026-12-13T13:55:49+00:00",
+      "host_available_gb": 4.58,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.39,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6493,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.01%"
+      }
+    },
+    {
+      "label": "A start",
+      "at": "2026-12-13T13:55:55+00:00",
+      "host_available_gb": 4.56,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.38,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6491,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "26.99%"
+      }
+    },
+    {
+      "label": "A after office-clerk-partial",
+      "at": "2026-12-13T13:57:25+00:00",
+      "host_available_gb": 4.56,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.36,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6481,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A after office-clerk-weak",
+      "at": "2026-12-13T13:58:59+00:00",
+      "host_available_gb": 4.57,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.35,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6474,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A after q58-dense-30-lines",
+      "at": "2026-12-13T14:01:26+00:00",
+      "host_available_gb": 4.72,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.33,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.647,
+      "container": {
+        "mem_usage": "3.397GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.00%"
+      }
+    },
+    {
+      "label": "A end",
+      "at": "2026-12-13T14:01:27+00:00",
+      "host_available_gb": 4.72,
+      "host_total_gb": 15.7,
+      "commit_gb": 15.35,
+      "commit_limit_gb": 23.7,
+      "commit_fraction": 0.6475,
+      "container": {
+        "mem_usage": "3.396GiB / 5.791GiB",
+        "mem_perc": "58.65%",
+        "cpu_perc": "0.00%"
+      }
+    }
+  ],
+  "finished_at": "2026-12-13T14:01:29+00:00"
+}

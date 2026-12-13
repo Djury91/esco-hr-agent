@@ -1,7 +1,7 @@
 # ADR-007: A helyi LLM kiválasztása
 
-- **Állapot:** Elfogadva, 2026-12-13: `gemma3:4b-it-q4_K_M` (STATUS Q51–Q55, Q61–Q63, Q73). A
-  licenc kérdése nyitott a felhasználónak (DESIGN 20.2)
+- **Állapot:** Elfogadva, 2026-12-13: `gemma3:4b-it-q4_K_M` (STATUS Q51–Q55, Q61–Q63, Q73); a licenc
+  miatti ellenőrző mérés megerősítette (STATUS Q83)
 - **Dátum:** 2026-12-11 (a döntés: 2026-12-13)
 - **Kapcsolódik:** DESIGN 8., 9., 12. és 18. fejezet, ADR-002, ADR-012, ADR-013; mérés:
   [`spikes/llm-speed/`](../../spikes/llm-speed/README.md) (L2),
@@ -46,7 +46,8 @@ számol, és a qwen3-instructot mutatja gyorsabbnak. A sémával korlátozott ki
 amely az idő nagy részét adja, a qwen3-instruct a képletnél (70 s) lassabb, a gemma3 (81 s) gyorsabb
 volt. Ha a kinyerés mért idejével számolunk, a súlyozott késleltetés kb. 133 s (gemma3) és 148 s
 (qwen3-instruct), vagyis a sorrend megfordul. Az eltérés okát nem ismerjük (4-4 hívás, más-más
-időpontban). Ezért **nem állítjuk, hogy a qwen3-instruct gyorsabb**.
+időpontban). Ezért **nem állítjuk, hogy a qwen3-instruct gyorsabb**; a későbbi, 12 CV-s mérésben
+(lent) CV-nként 8%-kal lassabb volt.
 
 Nem mért jelöltek: `gemma4:e2b-it-q4_K_M`, `ministral-3:3b` (tartalékok, csak akkor kellettek
 volna, ha minden jelölt megbukik); `gemma4:e4b` (6,6 GB), 7–9B modellek (kb. feleakkora dekódolási
@@ -69,8 +70,8 @@ sebesség várható), `llama3.2:3b` (a magyar nem hivatalosan támogatott nyelve
   szerint pedig lassabb.
 - **Ez a különbség nagyon kicsi: 0,6 pont.** Egy rubrikapont 2,5 Q-pontot ér, tehát **egyetlen
   rubrikapont megfordítja**. A rubrikát egy ember adta, három szövegre. A rubrika nélkül a
-  qwen3-instruct vezetne. A döntés azért áll, mert a szabályt a mérés előtt rögzítettük, nem
-  azért, mert a gemma3 bizonyítottan jobb.
+  qwen3-instruct vezetne. Az L1 tehát önmagában nem bizonyítja, hogy a gemma3 jobb; a döntést a
+  12 CV-s ellenőrző mérés támasztja alá (lent).
 - **Dokumentált alternatíva:** `qwen3:4b-instruct-2507-q4_K_M`, digest
   `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`. Az F4 értékelés egyszer
   vele is lefut, ablációként (DESIGN 15.3).
@@ -113,7 +114,38 @@ Ezt a szempontot az eredeti szabály nem tartalmazta; a források ellenőrizve: 
 - A **qwen3-instruct** [Apache-2.0](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) licencű. A
   feladatkiírás „nyílt forráskódú LLM-et” kér; ezt szó szerint ez a modell teljesíti.
 
-A javaslat és a hatása a DESIGN 20.2 fejezetében van. A README mindkét licencet megnevezi.
+### Ellenőrző mérés a licenc miatt (STATUS Q83)
+
+Ha a nyílt licencű modell nem rontja érdemben a kinyerést, érdemes rá váltani. Ezért az M1 A módszere a
+qwen3-instructtal is lefutott: ugyanaz a 12 CV, prompt, kód és gép. A szabályt a futás előtt
+rögzítettük (`compare_models.py`): váltunk, ha **mind a négy** feltétel teljesül. Kötelező készségek,
+CV-nkénti átlag, a különbség 95%-os bootstrap-intervallummal:
+
+| Feltétel | gemma3 | qwen3-instruct | Különbség | Teljesül? |
+|---|---:|---:|---|---|
+| F1 a 0,835-ös küszöbbel, legfeljebb 5 ponttal rosszabb | 47,1 | 32,6 | −14,5 [−30,0; −0,6] | **nem** |
+| F1 a 0,851-es küszöbbel, legfeljebb 5 ponttal rosszabb | 37,1 | 28,5 | −8,6 [−21,9; +6,0] | **nem** |
+| A felkínált lista visszahívása 0,835-nél, legfeljebb 5 ponttal rosszabb | 73,8% | 67,0% | −6,8 [−17,9; +3,5] | **nem** |
+| Injekciós vagy helyőrzős sorból nem kerül elem a listára | 0 | 0 | – | igen |
+| Idő CV-nként, legfeljebb másfélszeres | 122 s | 132 s | 1,08-szoros | igen |
+
+**Marad a gemma3**, a licenc korlátaival együtt. Három megjegyzés:
+
+- Az eredmény nem a küszöbön múlik. *Utólag* számolva a gemma3 F1-e minden vizsgált küszöbnél
+  nagyobb, küszöb nélkül is (56,0 a 43,2 ellen). A felkínált lista visszahívása küszöb nélkül viszont
+  majdnem azonos (85,3% és 82,0%).
+- A qwen3-instruct két „strong” CV-nél sorokat ugrott át a szöveg közepén. Az M1 folytató szabálya ezeket
+  nem pótolja, a termék Q80-as szabálya igen, tehát a termékben a hátránya kisebb lehet. Ezt nem mértük.
+- Egy dologban jobb volt: az injekciós sorból egyszer sem csinált készséget, a gemma3 igen (a kód
+  dobta el). CV-nként egy futás van, a futások közti szórás nincs az intervallumban.
+
+Az L1 kis mintáján (3 CV) még a qwen3-instruct nyert ki jobban (F1 0,911 a 0,822 ellen); a 12 CV-s
+eredmény fordított. A nagyobb mintának hiszünk.
+
+**Mit ír erről a README (F5)?** Azt, hogy a gemma3 nyílt súlyú, nem nyílt forráskódú licencű; hogy
+megmértük az Apache-2.0-s alternatívát, és miért nem azt választottuk; és hogy a modell
+beállításból cserélhető annak, akinek a licenc fontosabb (a CV hosszkorlátját ilyenkor újra kell
+számolni, mert a qwen3-instruct több tokent használ).
 
 ## Következmények
 

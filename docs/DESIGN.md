@@ -1,9 +1,8 @@
 # Tervezési dokumentum: HR-asszisztens ESCO-adatokon
 
-> **Állapot:** az F1 mérései lezárva (2026-12-13), a terv jóváhagyásra vár. A STATUS Q1–Q82
-> döntései be vannak építve. Két kérdés nyitott ([20.2](#202-nyitott-kérdések-a-felhasználónak)), és
-> tíz új döntés vár jóváhagyásra ([20.3](#203-új-döntések-ebben-a-körben)). A döntések indoklása az
-> [ADR-ekben](adr/README.md), a mérések a [spikes/](../spikes/README.md) alatt vannak. Ahol egy szám
+> **Állapot:** az F1 mérései lezárva (2026-12-13), a terv jóváhagyásra vár. A STATUS Q1–Q88
+> döntései be vannak építve, nyitott kérdés nincs ([20.2](#202-nyitott-kérdések)). A döntések
+> indoklása az [ADR-ekben](adr/README.md), a mérések a [spikes/](../spikes/README.md) alatt vannak. Ahol egy szám
 > mérésből származik, ott a forrását is megadjuk; ahol becslés, ott ezt kiírjuk.
 >
 > Referenciagép minden mért számhoz: Intel i7-1165G7 (4 mag / 8 szál, AVX-512 VNNI), 16 GB RAM,
@@ -1066,7 +1065,8 @@ Ellenőrizve: 2026-12-13. Ez a saját olvasatunk, **nem jogi tanács**.
   jóváhagyás, nincs automatikus elutasítás), mért pontosság és injekciós tesztek.
   Megfelelőségértékelés nincs. Érzelemfelismerést, amely munkahelyen tiltott, a rendszer nem végez.
 - **A modell licence** is érinti ezt a területet: a gemma3 felhasználási szabályzata tiltja az
-  automatizált döntést a foglalkoztatásban (ADR-007; nyitott kérdés, 20.2).
+  automatizált döntést a foglalkoztatásban. A terv nem hoz ilyet; az Apache-2.0-s alternatívát
+  megmértük, és gyengébb volt (ADR-007, STATUS Q83).
 - **GDPR:** adattakarékosság (maszkolás, rövid megőrzés), különleges adatok kizárása (9. cikk),
   emberi döntés a joghatással járó döntéseknél (22. cikk). Valódi bevezetéshez
   adatvédelmi hatásvizsgálat (35. cikk) és a jelöltek tájékoztatása kellene; ezt a README
@@ -1310,7 +1310,7 @@ Dockerfile, compose.yaml, compose.mock.yaml
 | Nagyobb beágyazó (`bge-m3`) | Nem lépi át a Q27 sávját; ára 85 perces indexépítés és előre számolt vektorok. Fejlesztési útként az ADR-008 rögzíti a mért költséggel (STATUS Q33). |
 | Pontszám alapú automatikus elfogadás | A 90%-os pontosság sem az R1, sem az M1 adataival nem igazolható; automatikus csak a pontos címkeegyezés (ADR-006, STATUS Q31, Q32). |
 
-### 19.2 Az első végigfutó változat (javaslat az F2-nek)
+### 19.2 Építési szeletek (STATUS Q84)
 
 A terv egésze nagy egy prototípushoz. Ezért három szeletben épül, és minden szelet önmagában fut. Már
 az első teljesíti a feladatkiírás szerkezeti minimumát.
@@ -1321,14 +1321,14 @@ az első teljesíti a feladatkiírás szerkezeti minimumát.
 | **2.** | UC4: `prepare_interview`, `approve_and_send`, `find_interview_slots`, `draft_invitation`, `send_invitation`; UC2; PDF-feltöltés; korlátozott mód Qdrant nélkül | 8 csomópont, emberi jóváhagyás |
 | **3.** | `calibrate`, értékelés, terheléses teszt, `warm-cache`, README | értékelés és teljesítményelemzés |
 
-**Amit elhagynék, és csak akkor készülne el, ha a három szelet kész:**
+**Ami nem kap kártyát, és csak akkor készülhet el, ha a három szelet kész:**
 
 - LLM-es minősítő (grader) ablációja a RAG-algráfban;
 - `compose.gpu.yaml` (nem tudjuk tesztelni) és `compose.host-ollama.yaml`;
 - a `high` profil saját beállításai;
 - a T2 terheléses futás (mock, szimulált késleltetéssel): a T5 ugyanezt valódi modellel méri.
 
-Egyik sem feladatkövetelmény. A döntés a 20.2 fejezetben.
+Egyik sem feladatkövetelmény.
 
 ## 20. Kockázatok és nyitott kérdések
 
@@ -1357,28 +1357,13 @@ Egyik sem feladatkövetelmény. A döntés a 20.2 fejezetben.
    írta; a két címkéző egyezése közepes (κ = 0,47). A mért minőség valódi önéletrajzokra nem vihető
    át.
 
-### 20.2 Nyitott kérdések a felhasználónak
+### 20.2 Nyitott kérdések
 
-1. **Melyik modell legyen az alapértelmezett, ha a licencet is nézzük?** (STATUS Q83) A feladatkiírás
-   „nyílt forráskódú LLM-et” kér, a kiválasztási szabály viszont a licencet nem vizsgálta. A gemma3
-   nyílt súlyú, de felhasználási korlátokkal, és a szabályzata tiltja az automatizált döntést a
-   foglalkoztatásban. A qwen3-instruct Apache-2.0 licencű, az L1 három CV-jén jobban nyert ki (F1
-   0,911 a 0,822 ellen), a magyar szövege viszont kevesebb pontot kapott (7 a 9 ellen), és a mért
-   kinyerő hívása lassabb volt (90 s a 69 s ellen; ADR-007). *Javaslat:* az M1 A-ágát futtassuk le a
-   qwen3-instructtal is, és előre rögzített szabály döntsön: a qwen3-instruct lesz az alapértelmezett,
-   ha a 12 CV-n a kötelező készségek F1-e és a felkínált lista visszahívása (0,835-nél) is legfeljebb 5
-   ponttal rosszabb a gemma3-énál, az injekciós sorból és a helyőrzőkből nem kerül tétel a listára, és
-   egy CV ideje legfeljebb másfélszerese. Különben marad a gemma3, és a README leírja a licenc
-   kompromisszumát. *Hatása:* kb. 35 perc modellfutás most; váltáskor a kinyerés számai és a bemeneti
-   korlátok frissülnek.
-2. **Elfogadod-e a 19.2 szeletelését és az elhagyható elemek listáját?** (STATUS Q84)
-   *Javaslat:* igen. *Hatása:* az F2 kártyái eszerint készülnek, és az első szelet után már van
-   végigfutó, bemutatható változat; ami a listán van, nem kap kártyát.
+Nincs. A modell licencének kérdését a Q83 mérése döntötte el (ADR-007): marad a gemma3.
 
-### 20.3 Új döntések ebben a körben
+### 20.3 A tervezés utolsó körének döntései
 
-Ezek a mérési eredmények beépítésekor születtek, és a felhasználó jóváhagyására várnak (STATUS
-Q85–Q88).
+Ezek a mérési eredmények beépítésekor születtek; a felhasználó elfogadta őket (STATUS Q85–Q88).
 
 | Q | Döntés | Ok | Hely |
 |---|---|---|---|

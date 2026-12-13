@@ -12,7 +12,7 @@ mérések a `spikes/` alatt vannak, a döntések Q-azonosítói a [`docs/STATUS.
 | [004](004-vektortar-qdrant-es-bm25.md) | Qdrant (pontos keresés) + alkalmazáson belüli BM25 magyar szótövezéssel; fajtánként súlyozott RRF | Elfogadva (2026-12-12; Q25, Q34) | S1, E1, R1 |
 | [005](005-fastapi-es-streamlit-kulon-kontenerben.md) | FastAPI és Streamlit külön konténerben, SSE | Elfogadva | – |
 | [006](006-rag-algraf-korrektiv-determinisztikus-minosites.md) | RAG-algráf: Corrective RAG, minősítés a sűrű koszinuszon; automatikus elfogadás csak pontos címkeegyezésnél; külön küszöb a `cv_match`-hez | Elfogadva (2026-12-13; Q31, Q32, Q78) | R1, M1 |
-| [007](007-llm-modell-valasztas.md) | Helyi LLM: `gemma3:4b-it-q4_K_M`; alternatíva: qwen3-instruct 4B | Elfogadva (2026-12-13; Q61); a licenc kérdése nyitott | L2, L1 |
+| [007](007-llm-modell-valasztas.md) | Helyi LLM: `gemma3:4b-it-q4_K_M`; alternatíva: qwen3-instruct 4B | Elfogadva (2026-12-13; Q61, Q83) | L2, L1, M1 |
 | [008](008-beagyazo-modell.md) | Beágyazó: `multilingual-e5-small` fp32, `labels_desc` | Elfogadva (2026-12-12; Q26, Q27, Q33) | E1, R1 |
 | [009](009-reranker-be-ki.md) | Reranker: nincs | Elfogadva (2026-12-12; Q35) | R1 |
 | [010](010-pii-maszkolas-es-emberi-jovahagyas.md) | PII-maszkolás egy kapuban, jóváhagyás `interrupt`-tal, injekciós sor kizárása kódból | Elfogadva | S2, M1 |

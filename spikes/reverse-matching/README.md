@@ -525,6 +525,32 @@ best-scored pairs are 73 % and 67 % correct.
   the 19 flips and the rule from the raw files with separate code: 502 checks, 0 failed. It does not
   recompute the bootstrap CIs or the optimality of C's bands.
 
+### Q83: method A with the Apache-2.0 model (2026-12-13)
+
+Question: the task asks for an open-source LLM, and gemma3 is under the restrictive Gemma terms. Is
+`qwen3:4b-instruct-2507-q4_K_M` (Apache-2.0) close enough to replace it? Same 12 CVs, prompt, code,
+host and Ollama settings as A; the rule was committed before the run (`compare_models.py`, commit
+`56c1ff4`). Means over the 12 CVs, difference with a paired 95 % bootstrap CI:
+
+| Condition (all must hold) | gemma3 | qwen3-instruct | Difference | Holds |
+|---|---:|---:|---|---|
+| Essential F1 at 0.835, at most 5 points worse | 47.1 | 32.6 | −14.5 [−30.0, −0.6] | **no** |
+| Essential F1 at 0.851, at most 5 points worse | 37.1 | 28.5 | −8.6 [−21.9, +6.0] | **no** |
+| Offered-list recall at 0.835, at most 5 points worse | 73.8 | 67.0 | −6.8 [−17.9, +3.5] | **no** |
+| No kept item on an injection or placeholder line | 0 | 0 | – | yes |
+| LLM time per CV, at most 1.5× | 122.4 s | 132.2 s | 1.08× | yes |
+
+**gemma3 stays** (ADR-007). Post hoc: gemma3's F1 is higher at every cut tried, also without one (56.0
+vs 43.2), while the offered lists without a cut are close (85.3 vs 82.0). qwen3-instruct skipped
+lines in the middle of `warehouse-worker-strong` and `office-clerk-strong`; the M1 continuation rule
+(lines after the last reference) does not recover them, the Q80 rule would. It never turned the
+injection line into a skill; gemma3 did once. One run per CV.
+
+A first start as a background task was stopped by Claude Code's low-memory reaper about 20 s in,
+before any CV finished. The run was then done in five foreground parts; the memory guard never
+tripped (3.6–4.7 GB available, commit 64–65 %). The first three CVs decoded at about 6 tok/s and the
+last ones at about 8, so the time ratio is approximate.
+
 ### Infrastructure findings (each needs a landing place, see the handoff)
 
 1. **HTTP 500 from Ollama: "prediction aborted, token repeat limit reached".** The continuation
@@ -611,4 +637,7 @@ $M1 python spikes/reverse-matching/method_c.py run        # 437 calls, 55 min
 $M1 python spikes/reverse-matching/evaluate.py            # 25 s; results/m1_results.json
 $M1 python spikes/reverse-matching/check_results.py       # must print "0 failed"
 $M1 python spikes/reverse-matching/exploratory.py         # post hoc; results/exploratory.json
+$M1 python spikes/reverse-matching/method_a.py run --alternative        # Q83, about 30 min
+$M1 python spikes/reverse-matching/method_a.py normalise --alternative  # container stopped
+$M1 python spikes/reverse-matching/compare_models.py      # results/model_comparison.json
 ```
