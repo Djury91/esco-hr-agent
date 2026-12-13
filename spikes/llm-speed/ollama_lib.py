@@ -25,6 +25,9 @@ VOLUME = "esco-ollama-models"  # named volume: model blobs live in the WSL2 ext4
 HOST_PORT = 11434
 BASE_URL = f"http://127.0.0.1:{HOST_PORT}"
 CPUS = "8"
+# Prompt cache of the bundled llama-server: 0 disables it (STATUS Q72). With the default
+# (8192 MiB host RAM) it grew to 5.2 GiB after 16 prompts in M1 and starved the 16 GB host.
+CACHE_RAM_MIB = "0"
 
 SEED = 42
 NUM_CTX = 4096
@@ -85,7 +88,12 @@ def drop_page_cache() -> None:
 
 def ensure_container(parallel: int, restart: bool = False) -> None:
     env = container_env()
-    if env is not None and env.get("OLLAMA_NUM_PARALLEL") == str(parallel) and not restart:
+    if (
+        env is not None
+        and env.get("OLLAMA_NUM_PARALLEL") == str(parallel)
+        and env.get("LLAMA_ARG_CACHE_RAM") == CACHE_RAM_MIB
+        and not restart
+    ):
         wait_ready()
         return
     docker("rm", "-f", CONTAINER, check=False)
@@ -97,6 +105,7 @@ def ensure_container(parallel: int, restart: bool = False) -> None:
         "-e", f"OLLAMA_NUM_PARALLEL={parallel}",
         "-e", "OLLAMA_MAX_LOADED_MODELS=1",
         "-e", "OLLAMA_KEEP_ALIVE=-1",
+        "-e", f"LLAMA_ARG_CACHE_RAM={CACHE_RAM_MIB}",
         IMAGE,
     )  # fmt: skip
     wait_ready()
@@ -131,7 +140,7 @@ def container_limits() -> dict[str, Any]:
         "memory_limit_bytes": hc.get("Memory"),
         "port_bindings": hc.get("PortBindings"),
         "mounts": json.loads(docker("inspect", CONTAINER, "--format", "{{json .Mounts}}")),
-        "env": [e for e in env if e.startswith("OLLAMA_")],
+        "env": [e for e in env if e.startswith(("OLLAMA_", "LLAMA_ARG_"))],
     }
 
 
@@ -141,7 +150,14 @@ def backend_log_lines() -> list[str]:
         errors="replace",
     )  # fmt: skip
     text = proc.stdout + proc.stderr
-    keys = ("load_backend", "CPU :", "system info", "inference compute", "starting runner")
+    keys = (
+        "load_backend",
+        "CPU :",
+        "system info",
+        "inference compute",
+        "starting runner",
+        "prompt cache",
+    )
     return [ln.strip()[:400] for ln in text.splitlines() if any(k in ln for k in keys)][-12:]
 
 

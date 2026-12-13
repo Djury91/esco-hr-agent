@@ -8,7 +8,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | Fázis | Tartalom | Állapot | Kapu |
 |---|---|---|---|
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
-| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 dev set és egyeztetett címkék kész, B módszer kész; hátra: M1 A és C módszere (Docker-újraindításra vár, Q74), utána egy dokumentációs kör (Q71) | felhasználó |
+| F1 | Tervezés: `docs/DESIGN.md`, ADR-ek, mérések (spike-ok) | 1. rész kész (design-vázlat, ADR 001–012, S1, S2). 2. rész: E0, E1, R1, L2, L1 kész (LLM: gemma3:4b, Q61); M1 kész (az A módszer marad a `cv_match`-ben); hátra: egy dokumentációs kör (Q71) | felhasználó |
 | F2 | Feladatkártyák: `docs/tasks/` | – | felhasználó |
 | F3 | Implementálás kártyánként (teszt → kód → review) | – | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
@@ -108,7 +108,13 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| ID | Javaslat | Fázis |
+|---|---|---|
+| Q78 | A `cv_match` saját `tau_low`-t kap: 0,835 (a Q50 szabálya szerint újraillesztett két érték, 0,835 és 0,839 közül az alacsonyabb) a katalógus 0,851 helyett. Hatás az M1 12 CV-jén: az `insufficient` miatt elvesző valódi kötelező készségek aránya csökken (a felkínált listák visszahívása 57,7% → 73,8%), a megerősítendő kötelező sorok száma CV-nként 11,8 → 16,2. Az A rövid keresőkifejezéseire később új fejlesztői adaton illesztjük újra, ezen a 12 CV-n nem | F1 |
+| Q79 | A B módszer (mondatonkénti keresés LLM nélkül, 0,2 s/CV) nem kerül az első változatba; az F4-ben ablációként mérjük mint a megerősítési lista második forrását. Utólagos M1-adat: 0,835-nél a visszahívás 73,8% → 88,5%, de a kötelező sorok többsége (CV-nként 26,75-ből 22,1) megerősítésre várna | F4 |
+| Q80 | A Q58 folytató hívása minden olyan sort megkap, amelyre az első válasz nem hivatkozott (a fejlécsorok nélkül), nem csak az utolsó hivatkozott sor utániakat. Ok: a 32 soros CV-n a kihagyott 3 sor az utolsó hivatkozott sor előtt volt. Egy CV-hez továbbra is legfeljebb egy folytató hívás tartozik | F1 |
+| Q81 | Az A módszert nem futtatjuk újra háromszor (kb. 80 perc). Az ADR kimondja, hogy az A számai CV-nként egyetlen futásból valók, és a futások közti szórás nincs az intervallumokban; az ismétléseket az F4 eval méri | F1 |
+| Q82 | A szintetikus CV-k készségkinyerése a telepítéskor egyszer lefut, és gyorsítótárba kerül (DESIGN O1: CV-hash + promptverzió + modelldigest). Ok: mért költség CV-nként kb. 2 perc, három CV-nél kb. 6 perc a tervezett 4,5 helyett, és a temperature 0 kimenet sem ismételhető; így a bemutató gyors, és ugyanarra a CV-re mindig ugyanaz az eredmény. A terheléses teszt gyorsítótár nélkül is mér | F1 |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -117,7 +123,7 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 ### Következő lépések (átadás új sessionnek)
 
 1. L2/L1 lefutott, a rubrika (Q52) kész (2026-12-13): a szabály szerinti nyertes gemma3:4b, 0,6 pontos különbséggel (Q61 elfogadva). Eredmény: `spikes/llm-hu-quality/results/summary.json`. Docker Desktop fut (2026-12-12, 10 GB WSL-memória). A lemezkép a C:-n maradt (154 GB szabad); az Ollama-modellek nevesített Docker-kötetben vannak, nem bind mountban (a betöltési idő mérése miatt).
-2. M1 mérés (architect): B kész; A kész mind a 12 CV-n + Q58 CV (tár kikapcsolva, 6 GB VM), normalise kész; a C az első hívás előtt megállt a lefoglalt memória miatt (96,8% a modell betöltése után). Q77 beállítva 2026-12-13 (commit-korlát 19,1 → 23,7 GB), a mérés folytatódik: `method_c.py run`, majd leállított konténerrel `evaluate.py` (parancsok: `spikes/reverse-matching/README.md`, „M1 part 2”). A félkész M1-kód és -eredmények még nincsenek commitolva.
+2. M1 mérés kész (2026-12-13): a szabály szerint **az A módszer (LLM-kinyerés) marad a `cv_match`-ben**. Kötelező készségek, A / B / C: pontosság 78,9 / 54,6 / 65,9; visszahívás 25,8 / 71,4 / 63,3; F1 37,1 / 57,4 / 62,8. A B elvetése biztos (pontosságkülönbség −24,3 [−40,6; −6,6], határ −3), a C elvetése az óvatos szabályon múlik (−13,0 [−28,3; +5,6]). A Q68 fordított címkéivel a döntés ugyanaz. Az A gyenge visszahívásának fő oka a 0,851-es `tau_low` (Q78). A vezénylő külön kóddal újraszámolta a pontszámokat, a küszöböket, a C sávjait és az intervallumokat. Részletek: `spikes/reverse-matching/README.md`, „M1 part 2”.
 3. Utána egyetlen architect-kör (Q71): ADR-007 végleges (Q61: gemma3:4b, a 0,6 pontos különbség és a qwen3-instruct mint alternatíva), ADR-012, kinyerési ADR (v3 + Q58), DESIGN §8/§9/§12 és a Q56 kódgaranciái, továbbá Q62 (állításonkénti [n], a kód elveti a hivatkozás nélküli mondatot) Q69 ("nem találtam rá bizonyítékot a CV-ben"), a kinyerési ADR az M1 eredményével, és a Q70 ATS-alfejezet.
-4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). Hátra: B, A, C módszer (Q19, Q21, Q50, Q58, Q68).
+4. M1 háttér: a második címkézés kész; kappa: összes 0,27 [0,12; 0,42], teljes CV-k 0,47 [0,28; 0,63], határesetek −0,07 (`spikes/reverse-matching/agreement.py`, `second_labelling/agreement.json`). Az egyeztetés (Q64–Q67) kész: 15 címke változott (`second_labelling/reconciliation.json`). A módszerek mérése kész (2. pont).
 5. F1-kapu: DESIGN.md jóváhagyása, PR, squash-merge, majd a `docs/f1-design` ág törlése (Q60).

@@ -1,0 +1,7 @@
+{
+  "about": "Q58 measurement CV (synthetic, fictional, not part of gold, never an eval item). Written before any model run. skill_lines = v3 line numbers (masked text) that state at least one skill; a run's line recall = distinct skill lines referenced by a kept item / len(skill_lines). Line 30 holds two language skills, line 6 two tools (Excel, VLOOKUP).",
+  "cv": "dense-30-lines.md",
+  "non_empty_lines": 32,
+  "skill_lines": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 27, 28, 30, 32],
+  "lines_after_15th_skill_line": [20, 22, 23, 24, 25, 27, 28, 30, 32]
+}

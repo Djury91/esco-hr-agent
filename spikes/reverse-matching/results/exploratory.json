@@ -1,0 +1,752 @@
+{
+  "about": "POST HOC; not part of the M1 decision (see exploratory.py)",
+  "main": {
+    "a_fitted_params": [
+      {
+        "fold": "fold1",
+        "theta": 0.796061,
+        "fit_macro_ess_f1": 0.5044091710758378
+      },
+      {
+        "fold": "fold2",
+        "theta": 0.772896,
+        "fit_macro_ess_f1": 0.6163860757978405
+      }
+    ],
+    "a_q50_taus": {
+      "fold1": 0.8348,
+      "fold2": 0.8389
+    },
+    "A_fitted_cut": {
+      "summary": {
+        "essential": {
+          "precision": {
+            "value": 68.2,
+            "ci": [
+              53.3,
+              81.8
+            ]
+          },
+          "recall": {
+            "value": 51.8,
+            "ci": [
+              44.9,
+              59.4
+            ]
+          },
+          "f1": {
+            "value": 55.3,
+            "ci": [
+              47.8,
+              62.1
+            ]
+          }
+        },
+        "all": {
+          "precision": {
+            "value": 54.7,
+            "ci": [
+              42.3,
+              66.6
+            ]
+          },
+          "recall": {
+            "value": 53.4,
+            "ci": [
+              46.3,
+              60.8
+            ]
+          },
+          "f1": {
+            "value": 50.6,
+            "ci": [
+              43.2,
+              57.1
+            ]
+          }
+        },
+        "coverage_mae": {
+          "value": 23.2,
+          "ci": [
+            15.0,
+            32.2
+          ]
+        },
+        "coverage_bias": {
+          "value": -16.9,
+          "ci": [
+            -29.5,
+            -4.6
+          ]
+        },
+        "predicted_per_cv": 17.2
+      },
+      "ranking": {
+        "per_occupation": {
+          "web-developer": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              38.5,
+              34.6,
+              26.9
+            ]
+          },
+          "cook": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              53.3,
+              33.3,
+              26.7
+            ]
+          },
+          "warehouse-worker": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              45.0,
+              22.5,
+              20.0
+            ]
+          },
+          "office-clerk": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              42.3,
+              34.6,
+              23.1
+            ]
+          }
+        },
+        "pairs_correct": 12,
+        "pairs": 12,
+        "mean_kendall_tau": 1.0,
+        "same_fold_pairs_correct": "4/4"
+      }
+    },
+    "B-A_fitted_cut": {
+      "diff": {
+        "precision": {
+          "diff": -13.6,
+          "lo": -20.9,
+          "hi": -5.8
+        },
+        "recall": {
+          "diff": 19.6,
+          "lo": 10.1,
+          "hi": 30.8
+        },
+        "f1": {
+          "diff": 2.1,
+          "lo": -7.8,
+          "hi": 11.7
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 2.1,
+          "lo": -7.8,
+          "hi": 11.7
+        },
+        "precision_diff": {
+          "diff": -13.6,
+          "lo": -20.9,
+          "hi": -5.8
+        }
+      }
+    },
+    "C-A_fitted_cut": {
+      "diff": {
+        "precision": {
+          "diff": -2.4,
+          "lo": -14.5,
+          "hi": 10.6
+        },
+        "recall": {
+          "diff": 11.5,
+          "lo": 1.0,
+          "hi": 24.1
+        },
+        "f1": {
+          "diff": 7.5,
+          "lo": -2.8,
+          "hi": 19.2
+        }
+      },
+      "rule": {
+        "point": true,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 7.5,
+          "lo": -2.8,
+          "hi": 19.2
+        },
+        "precision_diff": {
+          "diff": -2.4,
+          "lo": -14.5,
+          "hi": 10.6
+        }
+      }
+    },
+    "A_q50_tau": {
+      "summary": {
+        "essential": {
+          "precision": {
+            "value": 77.7,
+            "ci": [
+              63.3,
+              90.8
+            ]
+          },
+          "recall": {
+            "value": 35.4,
+            "ci": [
+              28.3,
+              43.4
+            ]
+          },
+          "f1": {
+            "value": 46.7,
+            "ci": [
+              38.7,
+              55.5
+            ]
+          }
+        },
+        "all": {
+          "precision": {
+            "value": 64.5,
+            "ci": [
+              52.4,
+              76.0
+            ]
+          },
+          "recall": {
+            "value": 37.3,
+            "ci": [
+              32.0,
+              42.8
+            ]
+          },
+          "f1": {
+            "value": 44.8,
+            "ci": [
+              39.9,
+              49.6
+            ]
+          }
+        },
+        "coverage_mae": {
+          "value": 30.8,
+          "ci": [
+            17.3,
+            44.6
+          ]
+        },
+        "coverage_bias": {
+          "value": -30.8,
+          "ci": [
+            -44.6,
+            -17.3
+          ]
+        },
+        "predicted_per_cv": 9.9
+      },
+      "ranking": {
+        "per_occupation": {
+          "web-developer": {
+            "kendall_tau": 0.667,
+            "coverage_pred": [
+              26.9,
+              26.9,
+              11.5
+            ]
+          },
+          "cook": {
+            "kendall_tau": 0.333,
+            "coverage_pred": [
+              26.7,
+              33.3,
+              13.3
+            ]
+          },
+          "warehouse-worker": {
+            "kendall_tau": 0.667,
+            "coverage_pred": [
+              25.0,
+              12.5,
+              12.5
+            ]
+          },
+          "office-clerk": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              23.1,
+              15.4,
+              7.7
+            ]
+          }
+        },
+        "pairs_correct": 9,
+        "pairs": 12,
+        "mean_kendall_tau": 0.667,
+        "same_fold_pairs_correct": "3/4"
+      }
+    },
+    "B-A_q50_tau": {
+      "diff": {
+        "precision": {
+          "diff": -23.1,
+          "lo": -36.7,
+          "hi": -11.9
+        },
+        "recall": {
+          "diff": 36.0,
+          "lo": 26.0,
+          "hi": 45.6
+        },
+        "f1": {
+          "diff": 10.7,
+          "lo": -5.3,
+          "hi": 24.6
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 10.7,
+          "lo": -5.3,
+          "hi": 24.6
+        },
+        "precision_diff": {
+          "diff": -23.1,
+          "lo": -36.7,
+          "hi": -11.9
+        }
+      }
+    },
+    "C-A_q50_tau": {
+      "diff": {
+        "precision": {
+          "diff": -11.8,
+          "lo": -24.8,
+          "hi": 0.6
+        },
+        "recall": {
+          "diff": 27.9,
+          "lo": 15.2,
+          "hi": 39.6
+        },
+        "f1": {
+          "diff": 16.1,
+          "lo": 2.6,
+          "hi": 28.5
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 16.1,
+          "lo": 2.6,
+          "hi": 28.5
+        },
+        "precision_diff": {
+          "diff": -11.8,
+          "lo": -24.8,
+          "hi": 0.6
+        }
+      }
+    }
+  },
+  "reviewer_ceiling": {
+    "A_tau_0.851_top5": {
+      "essential_recall_ceiling": 57.7,
+      "all_recall_ceiling": 61.2,
+      "offered_skills_per_cv": 25.8
+    },
+    "A_no_cut_top5": {
+      "essential_recall_ceiling": 85.3,
+      "all_recall_ceiling": 86.2,
+      "offered_skills_per_cv": 44.1
+    },
+    "B_all_top3_proposals": {
+      "essential_recall_ceiling": 76.3,
+      "all_recall_ceiling": 77.8,
+      "offered_skills_per_cv": 36.4
+    }
+  },
+  "b_auto_accept_band": [
+    {
+      "fold": "fold1",
+      "tau": null,
+      "fit_precision_of_top_15": 73.3
+    },
+    {
+      "fold": "fold2",
+      "tau": null,
+      "fit_precision_of_top_15": 66.7
+    }
+  ],
+  "flipped": {
+    "a_fitted_params": [
+      {
+        "fold": "fold1",
+        "theta": 0.796061,
+        "fit_macro_ess_f1": 0.5222729862468817
+      },
+      {
+        "fold": "fold2",
+        "theta": 0.772896,
+        "fit_macro_ess_f1": 0.594502017826826
+      }
+    ],
+    "a_q50_taus": {
+      "fold1": 0.8348,
+      "fold2": 0.8389
+    },
+    "A_fitted_cut": {
+      "summary": {
+        "essential": {
+          "precision": {
+            "value": 69.6,
+            "ci": [
+              54.2,
+              83.8
+            ]
+          },
+          "recall": {
+            "value": 50.9,
+            "ci": [
+              44.9,
+              58.0
+            ]
+          },
+          "f1": {
+            "value": 55.1,
+            "ci": [
+              48.0,
+              61.1
+            ]
+          }
+        },
+        "all": {
+          "precision": {
+            "value": 55.4,
+            "ci": [
+              42.7,
+              67.5
+            ]
+          },
+          "recall": {
+            "value": 51.5,
+            "ci": [
+              44.9,
+              58.2
+            ]
+          },
+          "f1": {
+            "value": 50.3,
+            "ci": [
+              42.8,
+              56.6
+            ]
+          }
+        },
+        "coverage_mae": {
+          "value": 24.2,
+          "ci": [
+            16.9,
+            31.9
+          ]
+        },
+        "coverage_bias": {
+          "value": -18.0,
+          "ci": [
+            -29.6,
+            -6.1
+          ]
+        },
+        "predicted_per_cv": 17.2
+      },
+      "ranking": {
+        "per_occupation": {
+          "web-developer": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              38.5,
+              34.6,
+              26.9
+            ]
+          },
+          "cook": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              53.3,
+              33.3,
+              26.7
+            ]
+          },
+          "warehouse-worker": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              45.0,
+              22.5,
+              20.0
+            ]
+          },
+          "office-clerk": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              42.3,
+              34.6,
+              23.1
+            ]
+          }
+        },
+        "pairs_correct": 12,
+        "pairs": 12,
+        "mean_kendall_tau": 1.0,
+        "same_fold_pairs_correct": "4/4"
+      }
+    },
+    "B-A_fitted_cut": {
+      "diff": {
+        "precision": {
+          "diff": -15.0,
+          "lo": -23.6,
+          "hi": -6.6
+        },
+        "recall": {
+          "diff": 18.7,
+          "lo": 9.1,
+          "hi": 30.0
+        },
+        "f1": {
+          "diff": 1.6,
+          "lo": -8.3,
+          "hi": 11.4
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 1.6,
+          "lo": -8.3,
+          "hi": 11.4
+        },
+        "precision_diff": {
+          "diff": -15.0,
+          "lo": -23.6,
+          "hi": -6.6
+        }
+      }
+    },
+    "C-A_fitted_cut": {
+      "diff": {
+        "precision": {
+          "diff": -4.8,
+          "lo": -18.0,
+          "hi": 9.4
+        },
+        "recall": {
+          "diff": 3.0,
+          "lo": -14.3,
+          "hi": 19.6
+        },
+        "f1": {
+          "diff": 1.8,
+          "lo": -11.8,
+          "hi": 16.0
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 1.8,
+          "lo": -11.8,
+          "hi": 16.0
+        },
+        "precision_diff": {
+          "diff": -4.8,
+          "lo": -18.0,
+          "hi": 9.4
+        }
+      }
+    },
+    "A_q50_tau": {
+      "summary": {
+        "essential": {
+          "precision": {
+            "value": 81.0,
+            "ci": [
+              66.5,
+              93.5
+            ]
+          },
+          "recall": {
+            "value": 35.1,
+            "ci": [
+              29.3,
+              42.3
+            ]
+          },
+          "f1": {
+            "value": 47.1,
+            "ci": [
+              40.5,
+              54.8
+            ]
+          }
+        },
+        "all": {
+          "precision": {
+            "value": 66.6,
+            "ci": [
+              54.0,
+              78.4
+            ]
+          },
+          "recall": {
+            "value": 36.3,
+            "ci": [
+              31.8,
+              41.1
+            ]
+          },
+          "f1": {
+            "value": 44.7,
+            "ci": [
+              40.3,
+              48.7
+            ]
+          }
+        },
+        "coverage_mae": {
+          "value": 31.8,
+          "ci": [
+            18.8,
+            44.8
+          ]
+        },
+        "coverage_bias": {
+          "value": -31.8,
+          "ci": [
+            -44.8,
+            -18.8
+          ]
+        },
+        "predicted_per_cv": 9.9
+      },
+      "ranking": {
+        "per_occupation": {
+          "web-developer": {
+            "kendall_tau": 0.667,
+            "coverage_pred": [
+              26.9,
+              26.9,
+              11.5
+            ]
+          },
+          "cook": {
+            "kendall_tau": 0.333,
+            "coverage_pred": [
+              26.7,
+              33.3,
+              13.3
+            ]
+          },
+          "warehouse-worker": {
+            "kendall_tau": 0.667,
+            "coverage_pred": [
+              25.0,
+              12.5,
+              12.5
+            ]
+          },
+          "office-clerk": {
+            "kendall_tau": 1.0,
+            "coverage_pred": [
+              23.1,
+              15.4,
+              7.7
+            ]
+          }
+        },
+        "pairs_correct": 9,
+        "pairs": 12,
+        "mean_kendall_tau": 0.667,
+        "same_fold_pairs_correct": "3/4"
+      }
+    },
+    "B-A_q50_tau": {
+      "diff": {
+        "precision": {
+          "diff": -26.4,
+          "lo": -39.7,
+          "hi": -15.0
+        },
+        "recall": {
+          "diff": 34.4,
+          "lo": 24.4,
+          "hi": 44.5
+        },
+        "f1": {
+          "diff": 9.7,
+          "lo": -6.0,
+          "hi": 23.5
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 9.7,
+          "lo": -6.0,
+          "hi": 23.5
+        },
+        "precision_diff": {
+          "diff": -26.4,
+          "lo": -39.7,
+          "hi": -15.0
+        }
+      }
+    },
+    "C-A_q50_tau": {
+      "diff": {
+        "precision": {
+          "diff": -16.2,
+          "lo": -35.3,
+          "hi": 0.1
+        },
+        "recall": {
+          "diff": 18.7,
+          "lo": -1.6,
+          "hi": 36.4
+        },
+        "f1": {
+          "diff": 9.9,
+          "lo": -10.8,
+          "hi": 27.0
+        }
+      },
+      "rule": {
+        "point": false,
+        "cautious_q14": false,
+        "f1_diff": {
+          "diff": 9.9,
+          "lo": -10.8,
+          "hi": 27.0
+        },
+        "precision_diff": {
+          "diff": -16.2,
+          "lo": -35.3,
+          "hi": 0.1
+        }
+      }
+    }
+  }
+}
