@@ -56,7 +56,8 @@ Nem része a kártyának:
 - **AC-6 (negatív):** Ismeretlen vagy lejárt `session_id` 404; más munkamenet `cv_id`-ja 404 (nem 403).
 - **AC-7:** `GET /health` mindig `{"status": "ok"}`, ha a folyamat fut.
 - **AC-8:** `GET /ready` 200, ha minden igaz: katalógus betöltve és a kiadás `v1.2.1`; a beágyazó
-  modellfájl SHA-256-ja egyezik (T-11 `verify_model_files`); az index elérhető (Qdrant gyűjtemény létezik);
+  modellfájl SHA-256-ja egyezik (T-11 `verify_model_files`); az index elérhető (a Qdrant-gyűjtemény létezik, és a
+  pontjainak száma megegyezik a katalógus fogalmainak számával: így a félbemaradt betöltés is kiderül);
   az LLM elérhető és bemelegített, a digest egyezik (T-07). Egyébként 503 és a hiányzó feltétel
   megnevezve (`reasons: [...]`).
 - **AC-9 (negatív):** Hiányzó vagy más kiadású katalógus → az API elindul, de `/ready` 503 a megnevezett
@@ -103,7 +104,8 @@ ideiglenes `app-state`).
 
 ## Megjegyzések az implementálónak
 
-- A checkpointer a `langgraph-checkpoint-sqlite` aszinkron osztálya (`AsyncSqliteSaver`); az import- és a
+- A checkpointer a `langgraph-checkpoint-sqlite` aszinkron osztálya (`AsyncSqliteSaver`), a T-05
+  `checkpoint_serializer()`-ével (nélküle a saját típusaink nem tölthetők vissza szigorú módban); az import- és a
   példányosítási mintát a telepített 3.2.0-ban ellenőrizd. Törléskor a szál azonosítóit
   (`thread_id`) a munkamenet jegyzi; a checkpoint-törlés API-ját is a telepített verzióban nézd meg.
 - A `thread_id` alakja: `<session_id>:<n>` (egy üzenet egy futás; DESIGN 4.4).

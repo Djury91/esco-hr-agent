@@ -68,7 +68,8 @@ Nem része a kártyának:
   jóváhagyási payloadban is szerepel; az `interview_prep` megkötést csak ennél a szándéknál őrzi meg a `plan`.
 - **AC-13:** `GET /v1/outbox` a „kiküldött” meghívókat adja (a címzett valódi adata nélkül a válaszban: csak a
   helyőrző, tárgy, időpont, nyugta); üres, amíg nincs jóváhagyás.
-- **AC-14:** A `plan.subtasks` (T-06) megfelel az `interview_prep` nyomkövetésének. A `features` kiegészül
+- **AC-14:** A `plan.subtasks` (T-06) megfelel az `interview_prep` nyomkövetésének, hiányzó munkakörnél is (csak
+  `válasz`, mint a T-19 AC-13-ban). A `features` kiegészül
   `interview_prep`-pel; a „nem érhető el” ág már csak a `cv_skills`-re
   érvényes (T-34 előtt).
 - **AC-15:** A `DemoMockBackend` (T-25) kap egy szabályt az `interview_questions.v1`-re, és az `interview_prep` útvonal
@@ -99,6 +100,8 @@ Fixture: T-30 naptárak, T-25 demo CV-k vagy a T-15 kis CV-k, rögzített `today
 
 ## Megjegyzések az implementálónak
 
+- A folytatási értéket (döntés, hash) az `interrupt(…, response_schema=…)` ellenőrzi, a `graph/nodes/select.py` mintájára:
+  az `interrupt()` után dobott hiba minden későbbi folytatást elrontana (DESIGN 4.3).
 - A jóváhagyás `interrupt` payloadjának és a folytatási értéknek az alakja a DESIGN 4.3 szerinti:
   `{"decision": "approve" | "reject", "draft_hash": …, "edited_body": …}`.
 - A küldés a nyers címzettet a CV-tárból oldja fel (`resolve_contact`, T-22); a csomópont az állapotba soha

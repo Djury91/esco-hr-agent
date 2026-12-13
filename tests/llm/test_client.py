@@ -434,3 +434,93 @@ async def test_a_first_call_that_does_not_fit_the_context_is_raised_as_it_is() -
 
     with pytest.raises(LlmContextOverflow, match="4000"):
         await llm.client.generate_structured(make_request(), Answer)
+
+
+# AC-16 (T-04): recording_calls can be nested
+
+
+def names(records: list[LlmCallRecord]) -> list[str]:
+    return [record.prompt_name for record in records]
+
+
+async def test_an_inner_log_passes_its_records_to_the_outer_log_on_exit() -> None:
+    llm = scripted_client({"a.v1": [GOOD], "b.v1": [GOOD], "c.v1": [GOOD]})
+
+    with recording_calls() as outer:
+        await llm.client.generate_structured(make_request("a.v1"), Answer)
+        with recording_calls() as inner:
+            await llm.client.generate_structured(make_request("b.v1"), Answer)
+            assert names(inner) == ["b.v1"]
+        assert names(inner) == ["b.v1"]
+        assert call_log.get() is outer
+        await llm.client.generate_structured(make_request("c.v1"), Answer)
+
+    assert names(outer) == ["a.v1", "b.v1", "c.v1"]
+    assert call_log.get() is None
+
+
+async def test_the_inner_records_reach_the_outer_log_when_the_inner_block_fails() -> None:
+    llm = scripted_client({"a.v1": [LlmUnavailable("down")]})
+
+    with recording_calls() as outer, pytest.raises(LlmUnavailable), recording_calls() as inner:
+        await llm.client.generate_structured(make_request("a.v1"), Answer)
+
+    assert [record.outcome for record in inner] == ["unavailable"]
+    assert list(outer) == list(inner)
+    assert call_log.get() is None
+
+
+async def test_records_survive_an_unrelated_exception_in_the_inner_block() -> None:
+    llm = scripted_client({"a.v1": [GOOD]})
+
+    with recording_calls() as outer, pytest.raises(ZeroDivisionError), recording_calls():
+        await llm.client.generate_structured(make_request("a.v1"), Answer)
+        1 / 0  # noqa: B018
+
+    assert names(outer) == ["a.v1"]
+
+
+async def test_three_levels_and_siblings_each_record_once() -> None:
+    llm = scripted_client({"a.v1": [GOOD], "b.v1": [GOOD], "c.v1": [GOOD], "d.v1": [GOOD]})
+
+    with recording_calls() as outer:
+        with recording_calls() as middle:
+            with recording_calls() as innermost:
+                await llm.client.generate_structured(make_request("a.v1"), Answer)
+            await llm.client.generate_structured(make_request("b.v1"), Answer)
+        with recording_calls() as sibling:
+            await llm.client.generate_structured(make_request("c.v1"), Answer)
+        await llm.client.generate_structured(make_request("d.v1"), Answer)
+
+    assert names(innermost) == ["a.v1"]
+    assert names(middle) == ["a.v1", "b.v1"]
+    assert names(sibling) == ["c.v1"]
+    assert names(outer) == ["a.v1", "b.v1", "c.v1", "d.v1"]
+
+
+async def test_parallel_branches_do_not_mix_their_inner_logs() -> None:
+    def answer(request: LlmRequest) -> str:
+        return GOOD
+
+    backend = MockBackend.from_responses(
+        {"one.v1": answer, "two.v1": answer},
+        delay_s=lambda request: 0.02 if request.prompt_name == "one.v1" else 0.0,
+    )
+    client = LLMClient(backend)
+
+    async def branch(name: str, calls: int) -> list[LlmCallRecord]:
+        with recording_calls() as log:
+            for _ in range(calls):
+                await client.generate_structured(make_request(name), Answer)
+            return list(log)
+
+    with recording_calls() as outer:
+        first, second = await asyncio.gather(
+            asyncio.create_task(branch("one.v1", 2)), asyncio.create_task(branch("two.v1", 3))
+        )
+        assert call_log.get() is outer
+
+    assert names(first) == ["one.v1"] * 2
+    assert names(second) == ["two.v1"] * 3
+    assert sorted(names(outer)) == ["one.v1"] * 2 + ["two.v1"] * 3
+    assert call_log.get() is None

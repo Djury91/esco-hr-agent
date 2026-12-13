@@ -8,8 +8,9 @@ license = { text = "MIT" }
 # Version ranges follow DESIGN 18; the exact versions are pinned in uv.lock.
 dependencies = [
     "httpx>=0.29.0",
-    "langgraph>=1.3,<1.4",
+    "langgraph>=1.3.3,<1.4",
     "pydantic>=2.14,<3",
+    "pystemmer==3.2.1",
 ]
 
 [build-system]
@@ -49,6 +50,11 @@ allowed-confusables = ["–"]
 files = ["src", "tests"]
 strict = true
 
+# PyStemmer ships no type information.
+[[tool.mypy.overrides]]
+module = "Stemmer"
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
@@ -64,7 +70,7 @@ markers = [
 ]
 
 [tool.poe.tasks]
-lint = { cmd = "ruff check .", help = "Lint" }
+lint = { cmd = "ruff check --no-cache .", help = "Lint" }
 format = { cmd = "ruff format .", help = "Format the code" }
 typecheck = { cmd = "mypy", help = "Type check (strict)" }
 test = { cmd = "pytest", help = "All tests with the mock LLM" }

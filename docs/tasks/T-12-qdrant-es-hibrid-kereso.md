@@ -52,8 +52,10 @@ Nem része a kártyának:
   `candidates` hosszát).
 - **AC-8 (negatív):** Ha a gyűjtemény hiányzik (nincs index), `ToolUnavailable` jön, nem üres találat. A
   Qdrant **futás közbeni** kiesésének kezelése (BM25-es folytatás, `degraded`) a T-35 dolga (csak ha marad idő); ebben a
-  kártyában a kapcsolati hiba is `ToolUnavailable`, amelyet a T-35 módosít.
-- **AC-9:** Az `HybridRetriever` kielégíti a T-04 `Retriever` protokollt: a T-04 RAG-algráf vele,
+  kártyában a kapcsolati hiba is `ToolUnavailable`, amelyet a T-35 módosít. A kereső minden más saját hibája (beágyazó,
+  index-fájl) is `ToolUnavailable`: más kivétel válasz nélkül szakítaná meg a futást.
+- **AC-9:** Az `HybridRetriever` kielégíti a T-04 `Retriever` protokollt (csak katalógusbeli, a kért fajtájú és a szűrőn
+  belüli URI-t ad, különben a T-04 AC-18 hibára fut): a T-04 RAG-algráf vele,
   `FakeRetriever` nélkül, a mini-katalóguson hibátlanul lefut (egy pontos és egy `ambiguous` eset).
 
 ## Tesztterv

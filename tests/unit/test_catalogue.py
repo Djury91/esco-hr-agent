@@ -20,7 +20,7 @@ from esco_hr_agent.esco.catalogue import (
     build_catalogue,
     normalise_label,
 )
-from esco_hr_agent.esco.models import Occupation, Skill
+from esco_hr_agent.esco.models import Kind, LabelLists, Occupation, Skill
 
 RELEASE = fixture.MINI_RELEASE
 
@@ -490,3 +490,99 @@ def test_a_damaged_catalogue_is_a_catalogue_error_at_query_time(tmp_path: Path) 
             opened.get_occupation(fixture.COOK)
         with pytest.raises(CatalogueCorruptError):
             opened.exact_matches("occupation", "szakács")
+
+
+# AC-13 (T-04): preferred_only
+
+
+@pytest.mark.parametrize(
+    ("kind", "text", "everywhere", "preferred_only"),
+    [
+        # "pénztáros": primary label of the cashier, alternative label of the shop assistant
+        ("occupation", "pénztáros", {fixture.SHOP_ASSISTANT, fixture.CASHIER}, {fixture.CASHIER}),
+        ("occupation", "Pénztáros!", {fixture.SHOP_ASSISTANT, fixture.CASHIER}, {fixture.CASHIER}),
+        # primary labels, Hungarian and English
+        ("occupation", "szakács", {fixture.COOK}, {fixture.COOK}),
+        ("occupation", "cook", {fixture.COOK}, {fixture.COOK}),
+        ("occupation", "waiter/waitress", {fixture.WAITER}, {fixture.WAITER}),
+        ("occupation", "bolti eladó", {fixture.SHOP_ASSISTANT}, {fixture.SHOP_ASSISTANT}),
+        # alternative labels only: Hungarian and English
+        ("occupation", "felszolgáló", {fixture.WAITER}, set()),
+        ("occupation", "eladó", {fixture.SHOP_ASSISTANT}, set()),
+        ("occupation", "kitchen cook", {fixture.COOK}, set()),
+        ("occupation", "waitress", {fixture.WAITER}, set()),
+        # the same holds for skills
+        (
+            "skill",
+            "ételek tányérra rendezése",
+            {fixture.COOK_OPTIONAL[0]},
+            {fixture.COOK_OPTIONAL[0]},
+        ),
+        ("skill", "present food on plates", {fixture.COOK_OPTIONAL[0]}, {fixture.COOK_OPTIONAL[0]}),
+        ("skill", "tálalás", {fixture.COOK_OPTIONAL[0]}, set()),
+        ("skill", "plate food", {fixture.COOK_OPTIONAL[0]}, set()),
+        (
+            "skill",
+            fixture.SKILL_SHARED_LABEL,
+            {fixture.SKILL_SERVE_CUSTOMERS, fixture.SKILL_INFORM_CUSTOMERS},
+            set(),
+        ),
+        # a Hungarian label that is the English fallback copy is still the primary label
+        ("skill", fixture.SKILL_FALLBACK_LABEL, {fixture.SKILL_FALLBACK}, {fixture.SKILL_FALLBACK}),
+        ("skill", "allergens in food", {fixture.SKILL_FALLBACK}, set()),
+        # nothing and nonsense
+        ("occupation", "", set(), set()),
+        ("occupation", "csillagász", set(), set()),
+    ],
+)
+def test_preferred_only_keeps_only_primary_labels(
+    catalogue: Catalogue,
+    kind: Kind,
+    text: str,
+    everywhere: set[str],
+    preferred_only: set[str],
+) -> None:
+    assert catalogue.exact_matches(kind, text) == everywhere
+    assert catalogue.exact_matches(kind, text, preferred_only=False) == everywhere
+    assert catalogue.exact_matches(kind, text, preferred_only=True) == preferred_only
+
+
+def test_preferred_only_combines_with_within(catalogue: Catalogue) -> None:
+    both = {fixture.SHOP_ASSISTANT, fixture.CASHIER}
+    assert catalogue.exact_matches(
+        "occupation", "pénztáros", {fixture.CASHIER}, preferred_only=True
+    ) == {fixture.CASHIER}
+    assert (
+        catalogue.exact_matches(
+            "occupation", "pénztáros", {fixture.SHOP_ASSISTANT}, preferred_only=True
+        )
+        == frozenset()
+    )
+    assert (
+        catalogue.exact_matches("occupation", "pénztáros", [], preferred_only=True) == frozenset()
+    )
+    assert catalogue.exact_matches("occupation", "pénztáros", both, preferred_only=True) == {
+        fixture.CASHIER
+    }
+
+
+def test_a_label_that_is_both_primary_and_alternative_of_one_concept_is_primary(
+    tmp_path: Path,
+) -> None:
+    records = fixture.mini_records()
+    changed: list[Occupation | Skill] = []
+    for record in records:
+        if record.uri == fixture.COOK and isinstance(record, Occupation):
+            labels = LabelLists(
+                hu=[*record.alt_labels.hu, record.preferred_label.hu],
+                en=[*record.alt_labels.en, record.preferred_label.en or ""],
+            )
+            record = record.model_copy(update={"alt_labels": labels})
+        changed.append(record)
+    path = tmp_path / "duplicated.sqlite"
+    build_catalogue(changed, path, RELEASE)
+
+    with Catalogue.open(path, expected_release=RELEASE) as opened:
+        assert opened.exact_matches("occupation", "szakács", preferred_only=True) == {fixture.COOK}
+        assert opened.exact_matches("occupation", "cook", preferred_only=True) == {fixture.COOK}
+        assert opened.exact_matches("occupation", "chef", preferred_only=True) == frozenset()

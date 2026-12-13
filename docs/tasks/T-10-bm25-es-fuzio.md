@@ -21,7 +21,7 @@ szerint, és a fajtánként súlyozott RRF-fúzió, a mért állandókkal.
 Módosítható fájlok:
 
 - `src/esco_hr_agent/retrieval/documents.py`, `bm25.py`, `fusion.py`
-- `pyproject.toml`, `uv.lock` (`ml` csoport: `bm25s==0.3.17`, `PyStemmer==3.2.1`, `numpy`)
+- `pyproject.toml`, `uv.lock` (`ml` csoport: `bm25s==0.3.17`, `numpy`; a `PyStemmer` a T-06 óta fő függőség)
 - `tests/retrieval/test_documents.py`, `tests/retrieval/test_bm25.py`, `tests/retrieval/test_fusion.py`,
   `tests/fixtures/golden_documents.json`
 

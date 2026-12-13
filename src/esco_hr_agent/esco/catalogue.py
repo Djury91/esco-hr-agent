@@ -36,6 +36,7 @@ CREATE TABLE label (
     kind TEXT NOT NULL,
     norm TEXT NOT NULL,
     uri TEXT NOT NULL REFERENCES concept (uri),
+    preferred INTEGER NOT NULL,
     PRIMARY KEY (kind, norm, uri)
 ) WITHOUT ROWID;
 CREATE TABLE relation (
@@ -62,6 +63,10 @@ class CatalogueMissing(CatalogueError):  # noqa: N818 (name fixed by the task ca
 
 class CatalogueReleaseError(CatalogueError):
     """The catalogue was built from another ESCO release than the expected one."""
+
+
+class CatalogueLayoutError(CatalogueError):
+    """The catalogue was built by an older version of the code: its tables lack a column."""
 
 
 class CatalogueCorruptError(CatalogueError):
@@ -95,15 +100,13 @@ def normalise_label(text: str) -> str:
     return " ".join(folded.split()).strip(_EDGE_PUNCTUATION)
 
 
-def _label_keys(record: Occupation | Skill) -> set[str]:
-    texts = [
-        record.preferred_label.hu,
-        record.preferred_label.en,
-        *record.alt_labels.hu,
-        *record.alt_labels.en,
-    ]
-    keys = {normalise_label(text) for text in texts if text}
-    keys.discard("")
+def _label_keys(record: Occupation | Skill) -> dict[str, bool]:
+    """The normalised labels of a record; the value is true for a primary (preferred) label."""
+    primary = [record.preferred_label.hu, record.preferred_label.en]
+    alternative = [*record.alt_labels.hu, *record.alt_labels.en]
+    keys = {normalise_label(text): False for text in alternative if text}
+    keys.update({normalise_label(text): True for text in primary if text})
+    keys.pop("", None)
     return keys
 
 
@@ -119,8 +122,12 @@ def _insert_all(
         [(record.uri, record.kind, record_to_line(record)) for record in records],
     )
     connection.executemany(
-        "INSERT INTO label VALUES (?, ?, ?)",
-        [(record.kind, key, record.uri) for record in records for key in _label_keys(record)],
+        "INSERT INTO label VALUES (?, ?, ?, ?)",
+        [
+            (record.kind, key, record.uri, int(preferred))
+            for record in records
+            for key, preferred in _label_keys(record).items()
+        ],
     )
     skill_uris = {record.uri for record in records if isinstance(record, Skill)}
     for record in records:
@@ -193,14 +200,14 @@ class Catalogue:
         )
         try:
             release = cls._read_release(connection, path)
+            if release != expected_release:
+                raise CatalogueReleaseError(
+                    f"A katalógus más kiadású: {release} van, {expected_release} kell ({path})."
+                )
+            cls._check_layout(connection, path)
         except BaseException:
             connection.close()
             raise
-        if release != expected_release:
-            connection.close()
-            raise CatalogueReleaseError(
-                f"A katalógus más kiadású: {release} van, {expected_release} kell ({path})."
-            )
         return cls(connection, release)
 
     @staticmethod
@@ -214,6 +221,19 @@ class Catalogue:
         if row is None:
             raise CatalogueCorruptError(f"A katalógus meta táblájában nincs kiadás: {path}.")
         return str(row[0])
+
+    @staticmethod
+    def _check_layout(connection: sqlite3.Connection, path: Path) -> None:
+        """Refuse a file built before the `label.preferred` column existed (never misread it).
+
+        A missing `label` table is damage, not an old layout: the first query reports it.
+        """
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(label)")}
+        if columns and "preferred" not in columns:
+            raise CatalogueLayoutError(
+                f"A katalógus régebbi felépítésű (hiányzik a label.preferred oszlop): {path}. "
+                "Építsd újra az adatbetöltéssel."
+            )
 
     def close(self) -> None:
         """Close the connection; calling it again does nothing."""
@@ -285,13 +305,24 @@ class Catalogue:
         )
 
     def exact_matches(
-        self, kind: Kind, text: str, within: Collection[str] | None = None
+        self,
+        kind: Kind,
+        text: str,
+        within: Collection[str] | None = None,
+        *,
+        preferred_only: bool = False,
     ) -> frozenset[str]:
-        """The concepts of the kind that have the normalised text as a label (DESIGN 6.1)."""
+        """The concepts of the kind that have the normalised text as a label (DESIGN 6.1).
+
+        With `preferred_only` only the primary (Hungarian or English preferred) labels count.
+        """
         key = normalise_label(text)
         if not key:
             return frozenset()
-        rows = self._query("SELECT uri FROM label WHERE kind = ? AND norm = ?", (kind, key))
+        sql = "SELECT uri FROM label WHERE kind = ? AND norm = ?"
+        if preferred_only:
+            sql += " AND preferred = 1"
+        rows = self._query(sql, (kind, key))
         found = frozenset(uri for (uri,) in rows)
         return found if within is None else found & frozenset(within)
 

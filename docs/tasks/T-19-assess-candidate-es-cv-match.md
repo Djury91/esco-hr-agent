@@ -62,7 +62,9 @@ Nem része a kártyának:
   **együtt** egy kinyerést futtat, akkor is, ha a két `Send`-ág egyszerre indul (T-17 AC-10).
 - **AC-12:** `features` bővül `cv_match`-csel; a T-06 `unavailable` ága továbbra is a `cv_skills` és
   `interview_prep` szándékokra érvényes.
-- **AC-13:** A `plan.subtasks` (T-06) megfelel a `cv_match` nyomkövetésének (CV-nként egy értékelés). Folytatás után (`select_occupation` interrupt) a `cv_match` ág a választott foglalkozással fut,
+- **AC-13:** A `plan.subtasks` (T-06) megfelel a `cv_match` nyomkövetésének (CV-nként egy értékelés). Hiányzó CV vagy
+  hiányzó munkakör esetén (AC-9) a lista csak a `válasz` lépés, keresés és értékelés nélkül; a `build_subtasks` a hiányzó
+  munkakört nem látja, ezért ezt a `plan` hiányzó bemenet ága kezeli. Folytatás után (`select_occupation` interrupt) a `cv_match` ág a választott foglalkozással fut,
   és a `plan` nem fut újra.
 
 ## Tesztterv

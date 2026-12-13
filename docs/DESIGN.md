@@ -192,7 +192,7 @@ nyomkövetési eseményt (`TraceEvent`) fűz a `trace` mezőhöz.
 | 1 | `guard_input` | Az egyetlen kapu, amelyen át szöveg a modellhez juthat: itt történik a személyes adatok maszkolása, a védett tulajdonságok eltávolítása, az injekciógyanús sorok megjelölése és a hosszkorlátok ellenőrzése. | `request` | `masked_message`, `masked_cvs`, `pii_report`, `input_status` | 0 |
 | 2 | `plan` | A kérés osztályozása és felbontása részfeladatokra; ez az ágens autonóm döntése. A modell javasol, a kód ellenőrzi és fordítja le végrehajtható tervvé. | `masked_message`, `request.cv_ids`, `request.session_occupation_uri`, `request.intent_hint` | `plan` | 1 (0, ha a felület gombja küldi a szándékot) |
 | 3 | `resolve_occupation` | A munkaköri szövegből ESCO-foglalkozásjelöltek a RAG-algráffal. | `masked_message`, `plan.job_title` | `occupation_rag`, `rag_traces` | 0 (+1 újrafogalmazás, ha az első keresés `insufficient`) |
-| 4 | `select_occupation` | A foglalkozás rögzítése: automatikusan csak determinisztikus pontos címkeegyezésnél (`exact`); minden más esetben **visszakérdez** az 5 jelöltből (`interrupt`, zárt választék, LLM nélkül; STATUS Q31, Q43); korábbi választásnál újrahasznosít. Betölti a foglalkozás készséglistáit. | `occupation_rag`, `request.session_occupation_uri` | `selected_occupation`, `clarification` | 0 |
+| 4 | `select_occupation` | A foglalkozás rögzítése: automatikusan csak determinisztikus pontos címkeegyezésnél (`exact`), ha a munkakörnév a felhasználó szövegében is szerepel (Q96); minden más esetben **visszakérdez** az 5 jelöltből (`interrupt`, zárt választék, LLM nélkül; STATUS Q31, Q43); korábbi választásnál újrahasznosít. Betölti a foglalkozás készséglistáit. | `occupation_rag`, `request.session_occupation_uri` | `selected_occupation`, `clarification` | 0 |
 | 5 | `assess_candidate` | Jelöltenként, **párhuzamosan** (`Send`): készségek kinyerése sorhivatkozással, a hibás elemek kiszűrése kóddal, ESCO-normalizálás a RAG-algráffal, háromállapotú készséglista a korábbi megerősítésekkel (ADR-013). | `CandidateTask` (cv_id, maszkolt CV, foglalkozás, mód, megerősítések) | `candidates` (reducerrel összefésülve), `rag_traces` | jelöltenként 2 (0, ha a kinyerés a gyorsítótárban van) |
 | 6 | `prepare_interview` | Kérdések azokra a készségekre, amelyekre nincs bizonyíték a CV-ben; a kért nap ellenőrzése (8.4), közös időpont keresése, meghívó-piszkozat sablonból. | `candidates`, `selected_occupation`, `plan.constraints` | `interview` | 1 |
 | 7 | `approve_and_send` | **Sárga lámpa**: a piszkozatot ember hagyja jóvá (`interrupt`); csak jóváhagyás után hívja a küldő eszközt. | `interview` | `approval`, `sent` | 0 |
@@ -214,6 +214,7 @@ megkötéseit (például „jövő kedd délután”). A kód
 - a megkötéseket csak `interview_prep`-nél tartja meg, és összeveti az üzenet szövegével (8.4);
 - a keresés szövegét maga állítja elő: `job_profile`-nál a felhasználó teljes maszkolt üzenete,
   különben a `job_title`;
+- a megcélzott jelöltet sorszámból fordítja vissza: a modell csak `cv-1`, `cv-2` címkéket lát, valódi azonosítót nem;
 - ebből állítja össze a részfeladatok listáját.
 
 Érvénytelen kimenetnél egy javítási kísérlet jön, utána biztonságos alapértelmezés (sablonos „nem
@@ -228,13 +229,15 @@ egy címkét javasol (`plan.intent`), amelyet a router az engedélyezett halmazz
 |---|---|---|
 | `guard_input` | `input_status == "rejected"` (üres, túl hosszú, túl sok CV, olvashatatlan fájl) | `compose_answer` |
 | `guard_input` | egyébként | `plan` |
-| `plan` | végzetes hiba (`errors` utolsó eleme `fatal`), vagy `intent == out_of_scope` | `compose_answer` |
+| bármelyik | végzetes hiba (`errors` bármelyik eleme `fatal`) | `compose_answer` |
+| `plan` | `intent == out_of_scope` | `compose_answer` |
 | `plan` | a szándékhoz hiányzik a CV vagy a munkakör | `compose_answer` (megmondja, mi hiányzik) |
 | `plan` | `job_profile`, vagy `cv_match` / `interview_prep` új munkakörnévvel (`job_title`) | `resolve_occupation` |
 | `plan` | `cv_match` vagy `interview_prep`, nincs új munkakörnév, de van `session_occupation_uri` | `select_occupation` |
+| `plan` | `request.reselect` („módosítom”), bármelyik fenti szándéknál | `resolve_occupation` (a listához új találatok kellenek) |
 | `plan` | `cv_skills` | `assess_candidate` × N (`Send`) |
 | `resolve_occupation` | `occupation_rag.verdict == "insufficient"` (az újrapróbálás után is) | `compose_answer` („nem találtam megbízható ESCO-egyezést”) |
-| `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`: visszakérdez) |
+| `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`, `reselect`, vagy ha a `job_title` nincs a szövegben: visszakérdez) |
 | `select_occupation` | a felhasználó az „egyik sem” lehetőséget választotta | `compose_answer` |
 | `select_occupation` | `job_profile` | `compose_answer` |
 | `select_occupation` | `cv_match` / `interview_prep` CV-vel | `assess_candidate` × N (`Send`) |
@@ -265,6 +268,11 @@ Három emberi pont van. Kettő megállítja a futást (`interrupt`), a harmadik 
 Az S2 mérés szerint folytatáskor a megszakított csomópont **az elejéről fut újra**. Ezért mindkét
 csomópontban az `interrupt()` előtti rész olcsó, determinisztikus és mellékhatásmentes, a küldés
 pedig az `interrupt()` visszatérése után történik, a piszkozat hash-ével idempotensen.
+
+A folytatási értéket az `interrupt(payload, response_schema=…)` ellenőrzi, nem az utána álló kód. Mérés (T-06,
+LangGraph 1.3.3): ha a csomópont az `interrupt()` visszatérése után dob hibát, a LangGraph a hibás értéket eltárolja, és
+minden későbbi folytatásnál újra azt adja vissza, újraindítás után is. A séma által visszautasított érték nem tér vissza, de
+a következő folytatásig a checkpointban marad; ezért az API a folytatás előtt maga is ellenőrzi (T-23).
 
 ### 4.4 Futás, szál, munkamenet
 
@@ -329,6 +337,9 @@ Nyers személyes adat (név, e-mail, telefonszám, születési dátum) **soha ne
 így a checkpointokba sem. A nyers CV és a nyers üzenet az API tárában marad, a gráf csak az
 azonosítójukat kapja (14. fejezet).
 
+A checkpoint csak a felsorolt saját típusainkat tölti vissza (szigorú lista). A LangGraph 1.3.3 a fel nem soroltakat ma csak
+naplózza, szigorú módban pedig nyers szótárként adja vissza. A lista teljességét teszt őrzi.
+
 ### 5.2 RAG-állapot (`RagState`)
 
 | Mező | Típus | Író | Reducer |
@@ -343,7 +354,7 @@ azonosítójukat kapja (14. fejezet).
 | `candidates` | `list[Hit]` (fúzionált lista, top-k; találatonként `uri`, `rrf_score`, `dense_cos`, a három lista rangja) | `hybrid_retrieve` | felülírás |
 | `degraded` | `bool` (a sűrű lista nem volt elérhető) | `hybrid_retrieve` | felülírás |
 | `verdict` | `Literal["exact", "ambiguous", "insufficient"]` | `grade` | felülírás |
-| `result` | `RagResult` (ítélet, legfeljebb 5 találat URI-val, címkével, koszinusszal, nyelvjelzővel; `degraded`; `exact` esetén az egyező címke is) | `grade` | felülírás |
+| `result` | `RagResult` (ítélet, legfeljebb 5 találat URI-val, címkével, koszinusszal, nyelvjelzővel; `degraded`; `exact` esetén az egyező címke is; `trace`: a kipróbált lekérdezések és találatok, ebből lesz a fő állapot `rag_traces` mezője) | `grade` | felülírás |
 | `trace` | `list[TraceEvent]` | minden csomópont | hozzáfűzés |
 
 ## 6. A RAG-algráf
@@ -398,17 +409,27 @@ alternatív címkéjét tartalmazza. A `grade` a lekérdezés normalizált vált
 veti össze vele. `exact` csak akkor, ha az egyező változatok **pontosan egy** fogalomra mutatnak
 (és `filter_uris` esetén az a szűrt halmazban van). Foglalkozásnál csak az **elsődleges** magyar vagy
 angol címke számít (STATUS Q95); készségnél minden címke. Ha az egyezés több fogalomra mutat, vagy
-foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül, és az egyező
+foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül (akkor is, ha az egyik
+bemenet egy foglalkozás elsődleges, a másik egy másik foglalkozás mellékcímkéje), és az egyező
 fogalmak állnak a felajánlott jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a
 fúzionált sorrend szerint). Ok, a teljes v1.2.1 kiadáson mérve: 3 039 foglalkozásból 570 magyar elsődleges
 címkéje más foglalkozásnál is szerepel („könyvelő”: 6), és ebből 566-nál csak egynek az elsődleges címkéje;
 fordítva, az „asszisztens” egyetlen foglalkozás mellékcímkéje, és tévesen „reklámügyintéző-asszisztens”
 lenne belőle.
 
+Címkeegyezést csak az eredeti bemenet adhat. Az újrapróbálásnál a modell által átfogalmazott szavak csak a
+keresésbe mennek: ha köztük véletlenül egy elsődleges címke van, az is csak `ambiguous`, mert a modell tippjét
+ember nélkül nem fogadjuk el.
+
+A kereső kimenetét a kód ellenőrzi. Ha egy találat nincs a katalógusban, más fajtájú, vagy kívül esik a szűrőn, akkor az
+index nem illik a katalógushoz, és a keresés „nem elérhető” hibát ad, nem hiányos listát.
+
 Az `exact` fogalom az eredmény első helyére kerül, mögötte a fúzionált lista, hogy a felület az
 alternatívákat is mutathassa. Foglalkozásnál a
 `plan` rövid munkakörnevét (`job_title`) vetjük össze a címkékkel, ezért a pontos egyezés egy hosszú
-álláshirdetésen is működik (STATUS Q45); az egyezést kód dönti el, nem a modell.
+álláshirdetésen is működik (STATUS Q45); az egyezést kód dönti el, nem a modell. Ha a `job_title` szavai (szótövezve)
+nincsenek benne a felhasználó üzenetében, a modell félreolvashatta a munkakört: ilyenkor a `select_occupation` pontos
+egyezésnél is visszakérdez (STATUS Q96).
 
 ### 6.2 Miért így
 
@@ -541,8 +562,9 @@ végigmutatható.
   kimondja. Az állandó rész elöl áll, a változó a végén. Ez ma nem gyorsít, mert a
   prompt-gyorsítótár ki van kapcsolva (ADR-012), de a visszakapcsolásához kell.
 - **Nem megbízható szöveg címkézve** kerül a promptba (`<cv>…</cv>`, `<message>…</message>`),
-  azzal az utasítással, hogy adatként kezelje. Ez nem garancia, csak kockázatcsökkentés; a
-  garanciát kód adja (14.2).
+  azzal az utasítással, hogy adatként kezelje. A blokkot egy közös függvény (`tagged`) készíti, amely a szövegben a
+  `<` és `>` jelet kicseréli, így a szöveg nem tudja lezárni a saját blokkját. Ez nem garancia, csak
+  kockázatcsökkentés; a garanciát kód adja (14.2).
 
 ### 8.1 Hívások, tokenkeretek, időkorlátok
 
@@ -810,7 +832,8 @@ lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik
 - **Foglalkozás-megerősítés** (`interrupt`; STATUS Q43): 5 jelölt választógombbal, mindegyiknél a
   magyar név, az ISCO-kód, a leírás első mondata és az ESCO-link, plusz az „egyik sem” lehetőség.
   Pontos címkeegyezésnél nincs kérdés, de az elfogadott foglalkozás mellett ott a **„módosítom”**
-  gomb: ugyanezt a listát nyitja meg, és a választás új futást indít LLM-es tervezés nélkül.
+  gomb: új futást indít LLM-es tervezés nélkül, és ugyanezt a listát nyitja meg. A lista elején a korábban elfogadott
+  foglalkozás áll, mert a keresés annak címkéjét is megkapja.
 - **Jóváhagyás** (`interrupt`): a piszkozat szerkeszthető szövege, a felismert nap visszaigazolása
   (8.4), „Jóváhagyom és elküldöm” / „Elutasítom” gombok.
 - **Készség-megerősítés:** külön táblázat, lásd 11.3.
@@ -1276,7 +1299,9 @@ src/esco_hr_agent/
   retrieval/             # BM25, beágyazó (ONNX), Qdrant-tár, súlyozott RRF-fúzió, pontos címkeegyezés
   rag/                   # RAG-algráf: állapot, csomópontok, gráf
   extraction/            # CV-kinyerés: sorszámozás, folytató hívás, eldobási szabályok, gyorsítótár (ADR-013)
-  graph/                 # fő gráf: állapot, csomópontok, routerek, gráfépítés, reducerek
+  domain.py              # a közös adatmodellek (kérés, terv, jelölt, válasz); minden csomag ezt használja
+  trace.py               # nyomkövetési esemény és a csomópont-dekorátor
+  graph/                 # fő gráf: állapot, csomópontok, routerek, gráfépítés, reducerek, checkpoint-típusok
   tools/                 # skill_gap, compare_candidates, find_interview_slots, invitation (draft, send), esco_lookup, cv_text
   guards/                # PII-maszkolás, injekciójelzés, hivatkozás-ellenőrzés (8.3), megkötések (8.4), tiltott kifejezések
   api/                   # FastAPI app, sémák, SSE, munkamenet- és CV-tár

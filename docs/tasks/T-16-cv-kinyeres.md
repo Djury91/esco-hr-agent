@@ -33,7 +33,7 @@ Nem része a kártyának:
 
 - **AC-1:** A séma: `{"skills": [{"line": int, "hu_term": str, "en_term": str}]}`, legfeljebb 15 elem
   (`SkillRef`, `ExtractionLines`); az Ollama-séma `maxItems=15`-tel. A hívás `num_predict=640`.
-- **AC-2:** A prompt a számozott sorokat `<cv>…</cv>` közé teszi, adatként; az utasítás kimondja a magyar
+- **AC-2:** A prompt a számozott sorokat `<cv>…</cv>` közé teszi, adatként (a T-04 `tagged` függvényével); az utasítás kimondja a magyar
   kimenetet (`hu_term`) és az angol megfelelőt (`en_term`). A prompt fájl a
   `spikes/llm-hu-quality/fixtures_v3/prompts/extract_skills.v3.md` tartalma (verzió: `v3`).
 - **AC-3:** A kód kidobja az elemet, ha: a `line` nem létezik; a sor helyőrzőt tartalmaz (`[NÉV_1]`…); a
