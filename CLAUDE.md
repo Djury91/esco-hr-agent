@@ -50,6 +50,7 @@ conventional style with a scope: `feat(rag): …`.
 | `uv run poe check` | Lint, format check, mypy (strict), tests. **Done means this is green.** |
 | `uv run poe test` | Tests with the mock LLM |
 | `uv run poe test-llm` | Tests against the real local model (slow, one at a time) |
+| `uv run poe test-manual` | Tests marked `embed`, `docker` or `network` (need the embedder file, Docker or internet) |
 
 More commands (ingest, eval, calibrate, loadtest) arrive with their phases; add them here.
 

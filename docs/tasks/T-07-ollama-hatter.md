@@ -80,6 +80,13 @@ Nem része a kártyának:
   szerepel; itt az ADR szerint érvényesül.
 - A kalibrált sebességek (prefill, decode) a `Settings`-ből jönnek; a T-37 felülírhatja őket egy
   kalibrációs fájllal.
+- A T-03 szerződése: a háttér ad `model` és `digest` tulajdonságot; az üzeneteket a `LlmRequest.messages()`, a
+  becslés alapját a `LlmRequest.characters()` és az `estimate_tokens` adja; hibánál
+  `LlmUnavailable(reason, server_errors=, elapsed_ms=, queue_ms=)`. A `reason` és a `ServerError.message` nem
+  tartalmazhat promptot vagy modellválaszt (a naplóba is bekerül). Az AC-7 számlálóihoz a `RawChat` és a
+  `LlmCallRecord` új mezőket kap.
+- A `LlmContextOverflow` már létezik (`llm/base.py`, T-03); a háttér dobja, a hívás elküldése előtt. Ha a javító
+  hívás lépi túl a keretet, a kliens `LlmInvalidOutput`-ot ad belőle; ezt a T-03 tesztje bizonyítja.
 
 ## Napló
 

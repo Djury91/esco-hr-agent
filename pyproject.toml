@@ -5,8 +5,12 @@ description = "Agentic RAG HR assistant on ESCO data: job descriptions, CV match
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
-# Runtime dependencies are chosen and pinned in phase F1 (see docs/DESIGN.md).
-dependencies = []
+# Version ranges follow DESIGN 18; the exact versions are pinned in uv.lock.
+dependencies = [
+    "httpx>=0.29.0",
+    "langgraph>=1.3,<1.4",
+    "pydantic>=2.14,<3",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -21,8 +25,16 @@ dev = [
     "poethepoet>=0.30",
     "pre-commit>=4.0",
     "pytest>=8.3",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
 ]
+# Filled by later cards (embedder and index, API, UI); the Docker `ui` target installs only `ui`.
+ml = []
+api = []
+ui = []
+
+[tool.uv]
+default-groups = ["dev", "ml", "api", "ui"]
 
 [tool.ruff]
 line-length = 100
@@ -39,10 +51,16 @@ strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# Real-LLM tests are slow on CPU: they run only when asked for (`poe test-llm`; a later -m wins).
-addopts = ["--strict-markers", "-ra", "-m", "not llm"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Slow or environment-bound tests run only when asked for (`poe test-llm`, `poe test-manual`):
+# the last `-m` on the command line wins over the one in addopts.
+addopts = ["--strict-markers", "-ra", "-m", "not llm and not embed and not docker and not network"]
 markers = [
     "llm: calls the real local model through Ollama (slow on CPU; one run at a time)",
+    "embed: needs the embedder model file (downloaded separately)",
+    "docker: needs Docker or running containers (Ollama, Qdrant)",
+    "network: needs internet access (ESCO API, model download)",
 ]
 
 [tool.poe.tasks]
@@ -51,4 +69,5 @@ format = { cmd = "ruff format .", help = "Format the code" }
 typecheck = { cmd = "mypy", help = "Type check (strict)" }
 test = { cmd = "pytest", help = "All tests with the mock LLM" }
 test-llm = { cmd = "pytest -m llm", help = "Tests against the real local model (slow)" }
+test-manual = { cmd = "pytest -m \"embed or docker or network\"", help = "Tests that need the embedder file, Docker or the network" }
 check = { sequence = ["lint", { cmd = "ruff format --check ." }, "typecheck", "test"], help = "Everything CI runs" }

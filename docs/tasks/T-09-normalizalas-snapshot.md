@@ -85,6 +85,9 @@ Nem része a kártyának:
   `data/snapshot/` mappát.
 - Ez a kártya véglegesíti a snapshot sémáját (T-02 modellek); a fixture és a valódi fájl ugyanazt a
   sémát használja.
+- A T-02 katalógusa hibával leáll, ha egy foglalkozásnál egy készség kétszer szerepel, ezért az ismétlődést itt
+  kell összevonni. A nem létező készségre mutató kapcsolat az AC-6 szerint hiba (a v1.2.1-ben 0 ilyen van).
+- Másik gépen újraépítve a `content_sha256`-ot kell összevetni, nem a tömörített fájl hash-ét (T-02).
 
 ## Napló
 

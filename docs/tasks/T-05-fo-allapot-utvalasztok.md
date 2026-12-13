@@ -96,6 +96,9 @@ Nem része a kártyának:
   a `guard_input` olvassa ki a tárból, ugyanúgy, mint a CV-ket.
 - `ChatRequest.confirmations`: kulcs `(cv_id, occupation_uri, skill_uri)`, érték `has`/`has_not` és a
   `line` (DESIGN 11.3).
+- A hívásrekordokat a T-03 `recording_calls()` kontextuskezelőjével gyűjtsd: csomópontonként saját lista, így a
+  párhuzamos `Send`-ágak rekordjai nem keverednek. A rekord `outcome` mezője (`ok`/`invalid`/`unavailable`) is
+  kerüljön a nyomkövetésbe.
 
 ## Napló
 

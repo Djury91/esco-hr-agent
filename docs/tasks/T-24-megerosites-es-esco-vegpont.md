@@ -52,7 +52,7 @@ Nem része a kártyának:
   `None`.
 - **AC-8:** Ismeretlen `occupation_uri` vagy a munkamenet foglalkozásától eltérő URI: 422; ismeretlen
   munkamenet: 404.
-- **AC-9:** `esco_lookup(uri, catalogue)` a T-02 `OccupationRecord`/`SkillRecord`-ot adja; ismeretlen URI
+- **AC-9:** `esco_lookup(uri, catalogue)` a T-02 `Occupation`/`Skill` rekordját adja; ismeretlen URI
   `UnknownUri`.
 - **AC-10:** `GET /v1/esco/{kind}?uri=` a rekordot adja JSON-ban (címkék, leírás, kötelező/opcionális
   készségek, `lang_fallback`, a rekord ESCO-linkje); `kind` csak `occupation` vagy `skill`.

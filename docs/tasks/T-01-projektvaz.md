@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | – |
-| Állapot | new |
+| Állapot | done |
 | Ág | `feat/t-01-projektvaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.1 (állandók), 8, 12.3, 13 (nem támogatott beállítás), 17, 18; ADR-008, ADR-012 |
 
@@ -103,4 +103,5 @@ Nem része a kártyának:
 
 ## Napló
 
-- (üres)
+- 2026-12-13, implementer (solo): tesztek előbb (`test_config.py`, `test_markers.py`, `conftest.py`), utána `config.py`, `pyproject.toml` (függőségek, csoportok, `asyncio_mode`, jelölők, `poe test-manual`), `check.yml` (commit-hashre rögzített actionök, uv 0.13.5), `.gitignore`, `CLAUDE.md`. Eredmény: `uv run poe check` zöld (58 teszt, 4 kimaradt jelölt); `poe test-llm` 1, `poe test-manual` 3 mintatesztet választ ki. A telepített `langgraph` 1.3.3 (a DESIGN 18 1.3.2-t ír; a tartományon belül van). A jelölt mintatesztek (`test_sample_*`) azért vannak, hogy a két parancs ne a 5-ös kilépési kóddal álljon meg, amíg nincs valódi jelölt teszt. Leggyengébb pont: a CI-t még nem futtatta valódi PR, és a YAML-ellenőrzés szövegmintákra épül (nincs YAML-elemző a függőségek közt); javítás: az első PR-en megnézni a futást.
+- 2026-12-13 – átnézés (code-reviewer) és javítás (vezénylő): a végtelen és az üres érték hiba; a szolgáltatáscímben gépnév kell, jelszó nem lehet, és a hibaüzenet sem ismétli meg. A meglévő tesztek mellé 12 új eset.

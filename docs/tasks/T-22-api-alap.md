@@ -72,6 +72,11 @@ Nem része a kártyának:
   `ConfigError` (T-01).
 - **AC-13:** `GET /v1/sessions/{id}` a munkamenet összegzését adja (CV-k aliasszal és hash-sel, választott
   foglalkozás) nyers CV-szöveg nélkül.
+- **AC-14 (negatív, adatvédelem):** A `create_app` kikapcsolja a LangSmith-nyomkövetést (DESIGN 14.1).
+  `LANGSMITH_TRACING=true` és `LANGCHAIN_TRACING_V2=true` mellett is hamis a
+  `langsmith.utils.tracing_is_enabled()`, és egy gráffutás alatt nem indul hálózati hívás a LangSmith felé.
+- **AC-15 (negatív):** A szerver indító belépési pontja `ConfigError` esetén egy érthető sort ír a hibakimenetre
+  (nyomkövetési lista nélkül), és nem nulla kóddal lép ki.
 
 ## Tesztterv
 
@@ -90,6 +95,8 @@ Nem része a kártyának:
 | AC-11 | `tests/api/test_sessions.py` | injektált óra, 24 óra után | mock |
 | AC-12 | `tests/api/test_ready.py` | `mock: true`; `normal` + mock → hiba | mock |
 | AC-13 | `tests/api/test_sessions.py` | összegzés | mock |
+| AC-14 | `tests/api/test_app_startup.py` | mindkét változó `true`; futás közben is | mock |
+| AC-15 | `tests/api/test_app_startup.py` | rossz beállítás: üzenet és kilépési kód | mock |
 
 Fixture: `tests/api/conftest.py`: `app_client` (mock LLM, `HashEmbedder`, memóriabeli Qdrant, T-02 mini-index,
 ideiglenes `app-state`).

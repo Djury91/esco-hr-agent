@@ -40,7 +40,7 @@ Nem része a kártyának:
 - **AC-2 (A, 4 kérdés):** `intent: job_profile`; `gold.occupation_uris` egy URI; `gold.job_title` (a rövid munkakörnév, amelyet egy jó
   `plan` kiolvasna; a 15.2 „a `job_title` helyessége” mérőszámhoz, a B kérdéseknél és az E 1. kérdésnél is
   kötelező); `gold.expect_exact` igaz/hamis
-  (jelölt, hogy pontos címkeegyezés várható-e). A négyből legalább egy `expect_exact: true`, legalább egy
+  (jelölt, hogy pontos egyezés várható-e az elsődleges címkével; STATUS Q95). A négyből legalább egy `expect_exact: true`, legalább egy
   hosszabb álláshirdetés-szerű szöveg (a `job_title` pontos egyezés próbája; STATUS Q45).
 - **AC-3 (B, 2 kérdés):** kétértelmű munkakör; `gold.occupation_uris` **több** elfogadható URI (legalább 2);
   mind a felkínált opciók között kell lenniük.
