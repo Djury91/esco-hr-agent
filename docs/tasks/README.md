@@ -75,3 +75,7 @@ a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 | P25 | Ha a felhasználó szövege és a kiemelt munkakörnév két különböző foglalkozásra mutat, akkor sincs automatikus egyezés, ha csak az egyik elsődleges címke. | 6.1 | T-04 |
 | P26 | A katalógushoz nem illő találat (ismeretlen, más fajtájú, szűrőn kívüli URI) „nem elérhető” hiba, nem csendes eldobás. | 6.1 | T-04, T-12 |
 | P27 | A nem megbízható szöveg blokkját egy közös függvény (`tagged`) készíti, amely nem engedi a blokk lezárását a szövegből. | 8 | T-04, T-06, T-16 |
+| P28 | Végzetes hiba után minden router a `compose_answer`-hez megy, nem csak a `plan` utáni. | 4.3 | T-05, T-06 |
+| P29 | A „módosítom” új keresést futtat. Eddig a `select_occupation`-re ment, ahol az új futásban nincs lista, ezért ugyanazt a foglalkozást fogadta volna el újra. | 4.3, 11.2 | T-05, T-06, T-23 |
+| P30 | A közös adatmodellek a `domain.py`-ba kerülnek, mert a `guards/`, a `tools/` és az `api/` is használja őket. | 17 | T-05 |
+| P31 | A checkpoint szigorú típuslistával dolgozik, és az állapot típusai pontosan visszatöltődnek. | 5.1 | T-05, T-22 |

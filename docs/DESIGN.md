@@ -228,13 +228,15 @@ egy címkét javasol (`plan.intent`), amelyet a router az engedélyezett halmazz
 |---|---|---|
 | `guard_input` | `input_status == "rejected"` (üres, túl hosszú, túl sok CV, olvashatatlan fájl) | `compose_answer` |
 | `guard_input` | egyébként | `plan` |
-| `plan` | végzetes hiba (`errors` utolsó eleme `fatal`), vagy `intent == out_of_scope` | `compose_answer` |
+| bármelyik | végzetes hiba (`errors` bármelyik eleme `fatal`) | `compose_answer` |
+| `plan` | `intent == out_of_scope` | `compose_answer` |
 | `plan` | a szándékhoz hiányzik a CV vagy a munkakör | `compose_answer` (megmondja, mi hiányzik) |
 | `plan` | `job_profile`, vagy `cv_match` / `interview_prep` új munkakörnévvel (`job_title`) | `resolve_occupation` |
 | `plan` | `cv_match` vagy `interview_prep`, nincs új munkakörnév, de van `session_occupation_uri` | `select_occupation` |
+| `plan` | `request.reselect` („módosítom”), bármelyik fenti szándéknál | `resolve_occupation` (a listához új találatok kellenek) |
 | `plan` | `cv_skills` | `assess_candidate` × N (`Send`) |
 | `resolve_occupation` | `occupation_rag.verdict == "insufficient"` (az újrapróbálás után is) | `compose_answer` („nem találtam megbízható ESCO-egyezést”) |
-| `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`: visszakérdez) |
+| `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`, vagy `reselect`: visszakérdez) |
 | `select_occupation` | a felhasználó az „egyik sem” lehetőséget választotta | `compose_answer` |
 | `select_occupation` | `job_profile` | `compose_answer` |
 | `select_occupation` | `cv_match` / `interview_prep` CV-vel | `assess_candidate` × N (`Send`) |
@@ -328,6 +330,9 @@ munkamenetből jön, így egy következő futás már a megerősített állapotb
 Nyers személyes adat (név, e-mail, telefonszám, születési dátum) **soha nem kerül az állapotba**,
 így a checkpointokba sem. A nyers CV és a nyers üzenet az API tárában marad, a gráf csak az
 azonosítójukat kapja (14. fejezet).
+
+A checkpoint csak a felsorolt saját típusainkat tölti vissza (szigorú lista). A LangGraph 1.3.3 a fel nem soroltakat ma csak
+naplózza, szigorú módban pedig nyers szótárként adja vissza. A lista teljességét teszt őrzi.
 
 ### 5.2 RAG-állapot (`RagState`)
 
@@ -819,7 +824,8 @@ lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik
 - **Foglalkozás-megerősítés** (`interrupt`; STATUS Q43): 5 jelölt választógombbal, mindegyiknél a
   magyar név, az ISCO-kód, a leírás első mondata és az ESCO-link, plusz az „egyik sem” lehetőség.
   Pontos címkeegyezésnél nincs kérdés, de az elfogadott foglalkozás mellett ott a **„módosítom”**
-  gomb: ugyanezt a listát nyitja meg, és a választás új futást indít LLM-es tervezés nélkül.
+  gomb: új futást indít LLM-es tervezés nélkül, és ugyanezt a listát nyitja meg. A lista elején a korábban elfogadott
+  foglalkozás áll, mert a keresés annak címkéjét is megkapja.
 - **Jóváhagyás** (`interrupt`): a piszkozat szerkeszthető szövege, a felismert nap visszaigazolása
   (8.4), „Jóváhagyom és elküldöm” / „Elutasítom” gombok.
 - **Készség-megerősítés:** külön táblázat, lásd 11.3.
@@ -1285,7 +1291,9 @@ src/esco_hr_agent/
   retrieval/             # BM25, beágyazó (ONNX), Qdrant-tár, súlyozott RRF-fúzió, pontos címkeegyezés
   rag/                   # RAG-algráf: állapot, csomópontok, gráf
   extraction/            # CV-kinyerés: sorszámozás, folytató hívás, eldobási szabályok, gyorsítótár (ADR-013)
-  graph/                 # fő gráf: állapot, csomópontok, routerek, gráfépítés, reducerek
+  domain.py              # a közös adatmodellek (kérés, terv, jelölt, válasz); minden csomag ezt használja
+  trace.py               # nyomkövetési esemény és a csomópont-dekorátor
+  graph/                 # fő gráf: állapot, csomópontok, routerek, gráfépítés, reducerek, checkpoint-típusok
   tools/                 # skill_gap, compare_candidates, find_interview_slots, invitation (draft, send), esco_lookup, cv_text
   guards/                # PII-maszkolás, injekciójelzés, hivatkozás-ellenőrzés (8.3), megkötések (8.4), tiltott kifejezések
   api/                   # FastAPI app, sémák, SSE, munkamenet- és CV-tár

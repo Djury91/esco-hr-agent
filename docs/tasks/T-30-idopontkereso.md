@@ -39,7 +39,7 @@ Nem része a kártyának:
   Hétvégén nincs időpont.
 - **AC-3:** Puffer: minden interjúztató meglévő foglalt idősávja előtt és után 15 perc szabad idő kell; a puffer
   nélküli rés nem javasolható.
-- **AC-4:** Időtartam: alap 60 perc; más érték (`interview_options.duration`) átadható; a rés pontosan akkora, hogy
+- **AC-4:** Időtartam: alap 60 perc; más érték (`interview_options.duration_min`) átadható; a rés pontosan akkora, hogy
   az időtartam és a két puffer belefér.
 - **AC-5:** Magyar munkaszüneti napok: a `holidays_hu(year)` a fix ünnepeket (jan. 1., márc. 15., máj. 1.,
   aug. 20., okt. 23., nov. 1., dec. 25., dec. 26.), nagypénteket, húsvéthétfőt, pünkösdhétfőt adja; az

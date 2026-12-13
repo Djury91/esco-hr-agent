@@ -86,6 +86,10 @@ Nem része a kártyának:
   foglalkozás keresése → A jelölt értékelése → B jelölt értékelése → interjú-előkészítés → jóváhagyás → válasz.
   Tiszta függvény, a négy szándékra és a hatókörön kívüli kérésre is kész; a lista megfelel a tényleges útvonalnak
   (a `job_profile` e2e teszt a nyomkövetéssel veti össze; a T-19 és a T-33 a saját útvonalával).
+- **AC-17 („módosítom”):** `request.reselect` mellett a `resolve_occupation` ugyanazzal az üzenettel keres, és ha van
+  `session_occupation_uri`, annak elsődleges címkéje az `exact_terms`. Így a lista elején a korábban elfogadott
+  foglalkozás áll, mögötte ugyanazok az alternatívák, LLM-hívás nélkül. A `select_occupation` ilyenkor `exact` ítéletnél
+  is megszakít, és a listát mutatja; korábbi választást nem vesz át csendben.
 
 ## Tesztterv
 
@@ -107,9 +111,10 @@ Nem része a kártyának:
 | AC-14 | `tests/graph/test_skeleton_e2e.py` | trace-események száma | mock |
 | AC-15 | `tests/graph/test_skeleton_e2e.py` | `FakeRetriever` `ToolUnavailable`-t dob | mock |
 | AC-16 | `tests/graph/test_nodes_plan.py`, `tests/graph/test_skeleton_e2e.py` | minden szándék, 0–5 CV; egyezés a nyomkövetéssel | mock |
+| AC-17 | `tests/graph/test_skeleton_e2e.py` | pontos egyezés után `reselect`; ugyanaz a lista; 0 LLM-hívás | mock |
 
 Fixture: `InMemoryRawStore` (`tests/support/graph.py`), T-02 mini-katalógus (`mini_catalogue`), `FakeRetriever` (T-04), `MockBackend` szkriptek,
-`InMemorySaver` checkpointer (a pontos nevet a telepített LangGraph-ban ellenőrizd).
+`InMemorySaver(serde=checkpoint_serializer())` (T-05).
 
 ## Megjegyzések az implementálónak
 
