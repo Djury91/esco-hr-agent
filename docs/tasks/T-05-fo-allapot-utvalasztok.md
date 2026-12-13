@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-01, T-03, T-04 |
-| Állapot | new |
+| Állapot | tests-ready |
 | Ág | `feat/cs-02-jaro-vaz` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2, 4.3, 5.1, 13 (Hurok); ADR-001, ADR-011; `langgraph-patterns` skill |
 
@@ -26,7 +26,8 @@ Módosítható fájlok:
 - `src/esco_hr_agent/graph/__init__.py`, `state.py` (`AgentState`, reducerek), `routers.py`, `checkpoint.py`
 - `src/esco_hr_agent/rag/state.py`, `retrieval/base.py` (`QueryVariants`), `trace.py`, `llm/base.py`: csak a dataclass
   dekorátor cseréje (AC-11)
-- `tests/graph/test_domain.py`, `test_state.py`, `test_routers.py`, `test_trace.py`, `test_checkpoint.py`
+- `tests/graph/test_domain.py`, `test_state.py`, `test_routers.py`, `test_graph_trace.py`, `test_checkpoint.py`,
+  `tests/support/graph_state.py`
 
 Nem része a kártyának:
 
@@ -64,7 +65,9 @@ Nem része a kártyának:
 - **AC-8:** `cv_match` / `interview_prep` korábbi `session_occupation_uri`-val és új munkakörnév
   nélkül → `select_occupation`; új `job_title`-lel → `resolve_occupation`; `job_profile` mindig
   `resolve_occupation`. `request.reselect` (a „módosítom” gomb) mellett mindhárom szándék
-  `resolve_occupation`: a választólistához új találatok kellenek, mert az új futás állapota üres.
+  `resolve_occupation`: a választólistához új találatok kellenek, mert az új futás állapota üres. Az üres vagy csak
+  szóközből álló `job_title` nem új munkakörnév. A hiányzó CV és a hiányzó munkakör (se `job_title`, se
+  `session_occupation_uri`) `reselect` mellett is `compose_answer`.
 - **AC-9:** `route_after_select`: „egyik sem” vagy `job_profile` → `compose_answer`;
   `cv_match`/`interview_prep` CV-vel → `assess_candidate` (fan-out); `interview_prep` CV nélkül →
   `prepare_interview`. `route_after_assess`: `interview_prep` → `prepare_interview`, egyébként
@@ -93,7 +96,7 @@ Nem része a kártyának:
 | AC-2 | `tests/graph/test_domain.py` | modellek alapértékei; `PiiFinding` nem fogad értéket | mock |
 | AC-3 | `tests/graph/test_state.py` | fordított érkezési sorrend; duplikált `cv_id` | mock |
 | AC-4 | `tests/graph/test_state.py` | két frissítés összefűzése | mock |
-| AC-5 | `tests/graph/test_trace.py` | egymás utáni és párhuzamos csomópontok a fordított gráfban; nincs keveredő hívásrekord | mock |
+| AC-5 | `tests/graph/test_graph_trace.py` | egymás utáni és párhuzamos csomópontok a fordított gráfban; nincs keveredő hívásrekord | mock |
 | AC-6 | `tests/graph/test_routers.py` | a 4.3 minden sora táblázatos teszttel; `Send`-ek sorrendje | mock |
 | AC-7 | `tests/graph/test_routers.py` | fatal; out_of_scope; hiányzó CV; hiányzó munkakör; ismeretlen címke | mock |
 | AC-8 | `tests/graph/test_routers.py` | session URI-val/nélkül; `reselect` mindhárom szándékkal | mock |
@@ -191,7 +194,12 @@ def checkpoint_serializer() -> JsonPlusSerializer
 - `candidate_sends`: `Send("assess_candidate", CandidateTask(...))` a `request.cv_ids` sorrendjében, ismételt azonosító
   egyszer. `match` módban a `selected_occupation`-nel, és csak az adott CV-re és foglalkozásra szóló megerősítésekkel;
   `skills_only` módban foglalkozás és megerősítés nélkül. Ha egy `cv_id`-hez nincs maszkolt CV, az `KeyError`: egy jelölt
-  nem tűnhet el csendben (a `guard_input` ilyenkor már elutasította a kérést, T-15 AC-8).
+  nem tűnhet el csendben (a `guard_input` ilyenkor már elutasította a kérést, T-15 AC-8). Az alias a különböző CV-ket
+  számolja. `match` módban `selected_occupation` nélkül `ValueError`.
+- Zárt hibázás: `input_status` nélkül a `route_after_guard`, `occupation_rag` nélkül a `route_after_resolve`, CV nélküli
+  `cv_match`-nél a `route_after_select` is `compose_answer`-t ad.
+- `PiiFinding`: a helyőrző fajtája egyezik a `kind`-dal; a `source` pontosan `message` vagy `cv:<cv_id>`, ahol az
+  azonosító csak betűt (ékezet nélkül), számot, `-` és `_` jelet tartalmaz.
 - `route_after_select`: ha nincs `selected_occupation` („egyik sem”), `compose_answer`.
 - `route_after_prepare`: `approve_and_send` csak akkor, ha az `interview.draft` megvan.
 - A router a tiltott `intent`-et `Plan.model_construct(...)`-tal kapja a tesztben: a modell maga már elutasítaná, a router
@@ -213,4 +221,5 @@ def checkpoint_serializer() -> JsonPlusSerializer
 
 ## Napló
 
-- (üres)
+- 2026-12-13, tesztíró: megírtam a T-05 bukó tesztjeit (`tests/graph/` 5 fájl, 468 teszt, és a `tests/support/graph_state.py`; az AC-5 fájlja `test_graph_trace.py`, mert a `tests/unit/test_trace.py` mellé második `test_trace.py` nem fér). A régi tesztek zöldek (506), az újak a hiányzó `esco_hr_agent.domain` miatt buknak; egy kidobható megvalósításon (a repón kívül) mind zöld, mypy tiszta, és a 62 hibás változat mindegyikén elbuknak (első körben kettő túlélt, a tesztet kiegészítettem). Leggyengébb pont: a `compile` a LangGraph-ban magától felveszi a séma típusait a checkpointer listájára, ezért a megszakítás-folytatás teszt egymagában nem veszi észre egy hiányzó `CHECKPOINT_TYPES` elemet; azt a közvetlen szerializáló teszt és a típusbejárás (AC-12) fogja meg. A nyitott pontok (üres munkakörnév, `reselect` munkakör nélkül, hiányzó `input_status`, ismételt `cv_id` utáni alias, a helyőrző fajtája és `kind` egyezése) a tesztelő jelentésében vannak, döntésre várnak.
+- 2026-12-13, vezénylő: a tesztíró 9 nyitott pontját a javaslata szerint eldöntöttem (mind a zártabb hibázás felé), a kártyába írtam, és a hozzájuk tartozó teszteket pontosítottam.

@@ -192,7 +192,7 @@ nyomkövetési eseményt (`TraceEvent`) fűz a `trace` mezőhöz.
 | 1 | `guard_input` | Az egyetlen kapu, amelyen át szöveg a modellhez juthat: itt történik a személyes adatok maszkolása, a védett tulajdonságok eltávolítása, az injekciógyanús sorok megjelölése és a hosszkorlátok ellenőrzése. | `request` | `masked_message`, `masked_cvs`, `pii_report`, `input_status` | 0 |
 | 2 | `plan` | A kérés osztályozása és felbontása részfeladatokra; ez az ágens autonóm döntése. A modell javasol, a kód ellenőrzi és fordítja le végrehajtható tervvé. | `masked_message`, `request.cv_ids`, `request.session_occupation_uri`, `request.intent_hint` | `plan` | 1 (0, ha a felület gombja küldi a szándékot) |
 | 3 | `resolve_occupation` | A munkaköri szövegből ESCO-foglalkozásjelöltek a RAG-algráffal. | `masked_message`, `plan.job_title` | `occupation_rag`, `rag_traces` | 0 (+1 újrafogalmazás, ha az első keresés `insufficient`) |
-| 4 | `select_occupation` | A foglalkozás rögzítése: automatikusan csak determinisztikus pontos címkeegyezésnél (`exact`); minden más esetben **visszakérdez** az 5 jelöltből (`interrupt`, zárt választék, LLM nélkül; STATUS Q31, Q43); korábbi választásnál újrahasznosít. Betölti a foglalkozás készséglistáit. | `occupation_rag`, `request.session_occupation_uri` | `selected_occupation`, `clarification` | 0 |
+| 4 | `select_occupation` | A foglalkozás rögzítése: automatikusan csak determinisztikus pontos címkeegyezésnél (`exact`), ha a munkakörnév a felhasználó szövegében is szerepel (Q96); minden más esetben **visszakérdez** az 5 jelöltből (`interrupt`, zárt választék, LLM nélkül; STATUS Q31, Q43); korábbi választásnál újrahasznosít. Betölti a foglalkozás készséglistáit. | `occupation_rag`, `request.session_occupation_uri` | `selected_occupation`, `clarification` | 0 |
 | 5 | `assess_candidate` | Jelöltenként, **párhuzamosan** (`Send`): készségek kinyerése sorhivatkozással, a hibás elemek kiszűrése kóddal, ESCO-normalizálás a RAG-algráffal, háromállapotú készséglista a korábbi megerősítésekkel (ADR-013). | `CandidateTask` (cv_id, maszkolt CV, foglalkozás, mód, megerősítések) | `candidates` (reducerrel összefésülve), `rag_traces` | jelöltenként 2 (0, ha a kinyerés a gyorsítótárban van) |
 | 6 | `prepare_interview` | Kérdések azokra a készségekre, amelyekre nincs bizonyíték a CV-ben; a kért nap ellenőrzése (8.4), közös időpont keresése, meghívó-piszkozat sablonból. | `candidates`, `selected_occupation`, `plan.constraints` | `interview` | 1 |
 | 7 | `approve_and_send` | **Sárga lámpa**: a piszkozatot ember hagyja jóvá (`interrupt`); csak jóváhagyás után hívja a küldő eszközt. | `interview` | `approval`, `sent` | 0 |
@@ -236,7 +236,7 @@ egy címkét javasol (`plan.intent`), amelyet a router az engedélyezett halmazz
 | `plan` | `request.reselect` („módosítom”), bármelyik fenti szándéknál | `resolve_occupation` (a listához új találatok kellenek) |
 | `plan` | `cv_skills` | `assess_candidate` × N (`Send`) |
 | `resolve_occupation` | `occupation_rag.verdict == "insufficient"` (az újrapróbálás után is) | `compose_answer` („nem találtam megbízható ESCO-egyezést”) |
-| `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`, vagy `reselect`: visszakérdez) |
+| `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`, `reselect`, vagy ha a `job_title` nincs a szövegben: visszakérdez) |
 | `select_occupation` | a felhasználó az „egyik sem” lehetőséget választotta | `compose_answer` |
 | `select_occupation` | `job_profile` | `compose_answer` |
 | `select_occupation` | `cv_match` / `interview_prep` CV-vel | `assess_candidate` × N (`Send`) |
@@ -421,7 +421,9 @@ index nem illik a katalógushoz, és a keresés „nem elérhető” hibát ad, 
 Az `exact` fogalom az eredmény első helyére kerül, mögötte a fúzionált lista, hogy a felület az
 alternatívákat is mutathassa. Foglalkozásnál a
 `plan` rövid munkakörnevét (`job_title`) vetjük össze a címkékkel, ezért a pontos egyezés egy hosszú
-álláshirdetésen is működik (STATUS Q45); az egyezést kód dönti el, nem a modell.
+álláshirdetésen is működik (STATUS Q45); az egyezést kód dönti el, nem a modell. Ha a `job_title` szavai (szótövezve)
+nincsenek benne a felhasználó üzenetében, a modell félreolvashatta a munkakört: ilyenkor a `select_occupation` pontos
+egyezésnél is visszakérdez (STATUS Q96).
 
 ### 6.2 Miért így
 

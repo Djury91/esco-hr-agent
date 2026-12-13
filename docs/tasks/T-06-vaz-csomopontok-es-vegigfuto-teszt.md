@@ -26,6 +26,7 @@ Módosítható fájlok:
   `settings`, `clock`, `features`; a `RawStore` protokoll: `get_text(ref) -> str`, üzenetre és CV-re is), `build.py` (`build_graph(deps, checkpointer)`), `messages.py` (magyar sablonszövegek)
 - `src/esco_hr_agent/graph/nodes/__init__.py`, `guard.py`, `plan.py`, `resolve.py`, `select.py`,
   `compose.py`
+- `src/esco_hr_agent/graph/job_title.py` (AC-18), `pyproject.toml`, `uv.lock` (`PyStemmer==3.2.1` a fő függőségek közé)
 - `src/esco_hr_agent/prompts/plan.v1.md`
 - `tests/graph/test_skeleton_e2e.py`, `tests/graph/test_nodes_plan.py`, `tests/graph/test_nodes_select.py`,
   `tests/support/graph.py` (gráf-összeállító segéd)
@@ -90,6 +91,12 @@ Nem része a kártyának:
   `session_occupation_uri`, annak elsődleges címkéje az `exact_terms`. Így a lista elején a korábban elfogadott
   foglalkozás áll, mögötte ugyanazok az alternatívák, LLM-hívás nélkül. A `select_occupation` ilyenkor `exact` ítéletnél
   is megszakít, és a listát mutatja; korábbi választást nem vesz át csendben.
+- **AC-18 (negatív, garancia; STATUS Q96):** Ha a modell által kiemelt `plan.job_title` nincs benne a felhasználó maszkolt
+  üzenetében, a `select_occupation` `exact` ítéletnél is megszakít, és a listát mutatja (ugyanaz az ág, mint az AC-17-nél);
+  a keresés maga nem változik. Az ellenőrzés tiszta függvény: `job_title_in_text(job_title, text) -> bool`
+  (`graph/job_title.py`): a munkakörnév **minden** szavának magyar szótöve (Snowball, `PyStemmer`) szerepel a szöveg
+  szótövei között. „Szakácsot keresek” → „szakács” igen; „pékségbe eladót keresek” → „pék” nem. `job_title` nélkül
+  (gombbal küldött szándék) nincs mit ellenőrizni.
 
 ## Tesztterv
 
@@ -112,6 +119,7 @@ Nem része a kártyának:
 | AC-15 | `tests/graph/test_skeleton_e2e.py` | `FakeRetriever` `ToolUnavailable`-t dob | mock |
 | AC-16 | `tests/graph/test_nodes_plan.py`, `tests/graph/test_skeleton_e2e.py` | minden szándék, 0–5 CV; egyezés a nyomkövetéssel | mock |
 | AC-17 | `tests/graph/test_skeleton_e2e.py` | pontos egyezés után `reselect`; ugyanaz a lista; 0 LLM-hívás | mock |
+| AC-18 | `tests/graph/test_job_title.py`, `tests/graph/test_skeleton_e2e.py` | ragozott alakok; összetett szó eleje; több szó; a modell félreolvassa a munkakört → kérdez | mock |
 
 Fixture: `InMemoryRawStore` (`tests/support/graph.py`), T-02 mini-katalógus (`mini_catalogue`), `FakeRetriever` (T-04), `MockBackend` szkriptek,
 `InMemorySaver(serde=checkpoint_serializer())` (T-05).
@@ -126,6 +134,9 @@ Fixture: `InMemoryRawStore` (`tests/support/graph.py`), T-02 mini-katalógus (`m
 - A `plan` promptja: kiindulás `spikes/llm-hu-quality/fixtures/prompts/plan.v1.md`, de a DESIGN 8.1
   szerint a kimenet csak `intent`, `job_title`, `target_candidate`, `constraints` (a `job_text` mező
   kimarad).
+- Az AC-18 szótövezője mérve (2026-12-13): 32 ragozott példából 31-et felismer, 11 félrevezető párból 10-et kiszűr; a 3 038
+  ESCO-foglalkozásnév gépiesen képzett tárgyesetéből 97%-ot ismer fel. Ismert kivételek: „pincért” (fölöslegesen kérdez),
+  „vezető” a „vezetői asszisztenst” szövegben (átengedi).
 - A magyar sablonszövegek a `graph/messages.py`-ban állandók; a „hiányzik” szó sehol nem szerepel
   (STATUS Q69). A `compose_answer` itt sablon; az LLM-összefoglaló a T-21-ben jön.
 - A `select_occupation` `OccupationRef`-et ad (URI, magyar név, ISCO, kötelező és opcionális
