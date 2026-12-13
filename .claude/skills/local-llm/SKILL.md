@@ -5,15 +5,14 @@ description: How this repo calls the local LLM through Ollama on CPU, gets struc
 
 # Local LLM
 
-> **Status:** rules are fixed below. The pinned model tags, digests and verified client
-> snippets are added in phase F1 after the model spikes.
+> The model tag and digest are in `src/esco_hr_agent/config.py`; ADR-007 holds the choice and its
+> measurements.
 
 ## Rules
 
-- **One interface, several backends.** Code depends on a small `LLM` protocol (e.g.
-  `generate_structured(prompt, schema) -> model`, `generate_text(prompt) -> str`), never on a
-  vendor client directly. Backends: `ollama` (real) and `mock` (deterministic, scripted per
-  test). Selected by `LLM_BACKEND`.
+- **One interface, several backends.** Code depends on `LLMClient` (`llm/client.py`:
+  `generate_structured`, `generate_text`), never on a vendor client directly. Backends: `ollama`
+  (real) and `mock` (deterministic, scripted per test). Selected by `LLM_BACKEND`.
 - **Structured output first.** Every decision the graph takes from the model (route label,
   extracted skills, plan) comes back as JSON validated by a Pydantic schema. Small models are
   unreliable at native tool calling; we do not depend on it.
@@ -21,13 +20,13 @@ description: How this repo calls the local LLM through Ollama on CPU, gets struc
   attempt, then the node takes its safe fallback route and records why in the trace.
 - **Fail closed.** If the model is unreachable or times out, the user sees an honest
   "temporarily unavailable" message. Never return invented text, and never let the mock
-  backend run outside tests and demo mode.
+  backend run outside the test, demo and load-test modes (`config.py` enforces this).
 - **Determinism:** temperature 0 and a fixed seed for everything evaluated. Record the model
   tag and digest with every eval and load-test run.
 - **Budget the context.** CPU prefill is slow: keep prompts short, pass only the top
-  reranked chunks, and cap `num_ctx`. Count prompt and output tokens per call in the trace.
-- **Prompts are versioned files** (`prompts/<name>.v1.md`). Change a prompt by adding a new
-  version; eval runs record which version ran.
+  hits, and cap `num_ctx`. Count prompt and output tokens per call in the trace.
+- **Prompts are versioned files** (`src/esco_hr_agent/prompts/<name>.v1.md`). Change a prompt by
+  adding a new version; eval runs record which version ran.
 - **Hungarian output:** prompts state the answer language explicitly. Hungarian quality is a
   measured model-selection criterion, not an assumption.
 

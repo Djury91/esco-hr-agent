@@ -5,9 +5,8 @@ description: The LangGraph conventions of this repo (state schema, node function
 
 # LangGraph patterns
 
-> **Status:** conventions are fixed below. Verified code snippets are added in phase F1, once
-> the LangGraph version is pinned (see `examples/`). Until then, verify every API against the
-> installed package before using it.
+> LangGraph 1.3.x is pinned. Working examples of these patterns are in `src/esco_hr_agent/graph/`
+> and `src/esco_hr_agent/rag/`. For an API they do not use, read the installed package.
 
 ## Conventions
 
@@ -26,7 +25,7 @@ description: The LangGraph conventions of this repo (state schema, node function
 - **Trace:** each node appends one trace event: node name, start/end time, LLM calls, prompt
   and output tokens. The UI and the load-test analysis both read this.
 - **Subgraph:** the RAG subgraph is compiled separately and has its own tests; the main graph
-  calls it through a single node.
+  calls it only through `search_esco`.
 - **Human approval:** actions with side effects (sending an invitation) stop at an interrupt;
   they resume only with an explicit approval value. A checkpointer is required for this.
 - **Check a resume value inside `interrupt()`**, with `response_schema=<Pydantic model>` (see

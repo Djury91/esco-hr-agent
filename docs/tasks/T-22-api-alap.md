@@ -57,7 +57,8 @@ Nem része a kártyának:
 - **AC-7:** `GET /health` mindig `{"status": "ok"}`, ha a folyamat fut.
 - **AC-8:** `GET /ready` 200, ha minden igaz: katalógus betöltve és a kiadás `v1.2.1`; a beágyazó
   modellfájl SHA-256-ja egyezik (T-11 `verify_model_files`); az index elérhető (a Qdrant-gyűjtemény létezik, és a
-  pontjainak száma megegyezik a katalógus fogalmainak számával: így a félbemaradt betöltés is kiderül);
+  katalógus minden fogalmának van pontja: `HybridRetriever.check_points` mindkét fajtára, így a félbemaradt betöltés is
+  kiderül);
   az LLM elérhető és bemelegített, a digest egyezik (T-07). Egyébként 503 és a hiányzó feltétel
   megnevezve (`reasons: [...]`).
 - **AC-9 (negatív):** Hiányzó vagy más kiadású katalógus → az API elindul, de `/ready` 503 a megnevezett
@@ -115,6 +116,12 @@ ideiglenes `app-state`).
   újraindításán át megmarad a munkamenet 24 órára).
 - A `Deps.features` (T-06) a `create_app`-ban a kártyák szerinti halmazra áll (1. szelet: `job_profile`,
   `cv_match`).
+- A T-11-ből: a `verify_model_files` teljes SHA-256-ot számol: kb. 0,35 s gyorsítótárból, kb. 11 s első, hideg
+  olvasáskor. Háttérszálon fusson, amíg a `/ready` hamis. Egy `OnnxE5Embedder` példány megosztható a kérések között
+  (`threads=QUERY_THREADS`); a `ModelFileError` a `/ready` oka.
+- A T-12-ből: a `/ready` a `retriever.unavailable_reason(kind)` és a `retriever.check_points(kind)` alapján dönt. Az
+  utóbbi első hívása a teljes gyűjteményt végigolvassa (kb. 0,5 s); a sikeres ellenőrzést megjegyzi, a sikertelent
+  megismétli, tehát a `/ready` újrahívható. Az elavult (más tartalmú) pontot nem veszi észre, azt az `ingest` javítja.
 
 ## Napló
 

@@ -88,6 +88,8 @@ def test_places_and_switches_have_defaults() -> None:
 
     assert settings.ollama_url.startswith("http")
     assert settings.qdrant_url.startswith("http")
+    # "localhost" costs 2 s per request on Windows (see the comment in the settings).
+    assert "localhost" not in settings.qdrant_url + settings.ollama_url
     assert settings.data_dir == Path("./data")
     assert settings.state_dir == Path("./app-state")
     assert settings.extraction_cache == "on"

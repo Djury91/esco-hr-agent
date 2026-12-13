@@ -1,6 +1,6 @@
 # Tervezési dokumentum: HR-asszisztens ESCO-adatokon
 
-> **Állapot:** jóváhagyva, 2026-12-13 (STATUS Q90); az F1 mérései lezárva. A STATUS Q1–Q95
+> **Állapot:** jóváhagyva, 2026-12-13 (STATUS Q90); az F1 mérései lezárva. A STATUS Q1–Q97
 > döntései be vannak építve, nyitott kérdés nincs ([20.2](#202-nyitott-kérdések)). A döntések
 > indoklása az [ADR-ekben](adr/README.md), a mérések a [spikes/](../spikes/README.md) alatt vannak. Ahol egy szám
 > mérésből származik, ott a forrását is megadjuk; ahol becslés, ott ezt kiírjuk.
@@ -408,7 +408,9 @@ kifejezésekkel keres: új fejlesztői CV-ken kell majd újraillesztni, az M1 12
 alternatív címkéjét tartalmazza. A `grade` a lekérdezés normalizált változatait (`raw`, `hu`, `en`)
 veti össze vele. `exact` csak akkor, ha az egyező változatok **pontosan egy** fogalomra mutatnak
 (és `filter_uris` esetén az a szűrt halmazban van). Foglalkozásnál csak az **elsődleges** magyar vagy
-angol címke számít (STATUS Q95); készségnél minden címke. Ha az egyezés több fogalomra mutat, vagy
+angol címke számít (STATUS Q95); készségnél minden címke. A páros magyar nevek („pincér/pincérnő”, 13 foglalkozás)
+mindkét tagja elsődleges névnek számít, ha más foglalkozásnak nincs ilyen címkéje (STATUS Q97); a „titkár” vagy a
+„hostess” más foglalkozásnak is neve, ott marad a választás. Ha az egyezés több fogalomra mutat, vagy
 foglalkozásnál csak mellékcímkével egyezik, az ítélet `ambiguous`, a küszöbtől függetlenül (akkor is, ha az egyik
 bemenet egy foglalkozás elsődleges, a másik egy másik foglalkozás mellékcímkéje), és az egyező
 fogalmak állnak a felajánlott jelöltek elején (előbb az elsődleges címkével egyezők, azon belül a
@@ -770,18 +772,18 @@ kiadás vagy egy új nyelv csak a megváltozott rekordokat dolgozza fel újra.
    indul, nem a 28 perces letöltésből (a snapshot a repóba kerül, 7,6 MB gzip; STATUS Q7).
 5. **Katalógus**: `data/index/catalogue.sqlite` (fogalmak, címkék, kapcsolatok), csak olvasható
    az API számára. Az URI-validálás és a `skill_gap` ebből dolgozik.
-6. **Lexikai index**: két BM25-index (`bm25s`, PyStemmer `hungarian` és `english`; a mezőket a
-   6.3 adja), fájlba mentve. Építése mindkét fajtára együtt legfeljebb 1,4 s változatonként (E1).
+6. **Lexikai index**: fajtánként két BM25-index, összesen négy fájl (`bm25s`, PyStemmer `hungarian` és `english`; a
+   mezőket a 6.3 adja; a szóstatisztika fajtánkénti, ahogy az R1 mérte). Építése mindkét fajtára együtt legfeljebb 1,4 s változatonként (E1).
 7. **Sűrű index**: `labels_desc` dokumentumok (6.3) beágyazása az `intfloat/multilingual-e5-small`
-   fp32 modellel (ADR-008). A modellfájlt az `ingest` tölti le egyszer a `./data/models` alá, és a
+   fp32 modellel (ADR-008). A modellfájlt az `ingest --download-model` tölti le egyszer a `./data/models` alá, és a
    SHA-256-ját minden betöltés előtt ellenőrizzük (STATUS Q47). Futás **8 szálon**
    (STATUS Q26: a betöltés egyedül fut), 32-es, hossz szerint rendezett kötegekben. Qdrant-gyűjtemény
    `esco_v1_2_1__<modell>-<revízió>-<pontosság>-<dokumentum>` néven (például
    `esco_v1_2_1__e5small-614241f6-fp32-labels_desc`), 384 dimenzió, koszinusz, pont-azonosító =
    `uuid5(uri)`, payload = metaadatok. Upsert csak megváltozott `content_hash` esetén. Mért költség
    (E1, referenciagép, Docker nélkül): a teljes, 16 978 dokumentumos építés 8 szálon becslés
-   szerint 8,1 perc (4 szálon 15,0 perc becsült, 11,8 perc valós a benchmark-dokumentumokon), a
-   folyamat csúcsmemóriája kb. 1,7 GB. Ez a 15 perces korlát alatt van, ezért előre számolt
+   szerint 8,1 perc (4 szálon 15,0 perc becsült, 11,8 perc valós a benchmark-dokumentumokon). **A kész
+   betöltő mért ideje 9,1 perc, csúcsmemóriája 2,2 GiB** (`docs/measurements/ingest.md`). Ez a 15 perces korlát alatt van, ezért előre számolt
    vektorokat nem szállítunk (STATUS Q16 tartalékútja nem kell). A konténeren belüli sebességet
    a `calibrate` méri.
 8. **Jelentés**: darabszámok, idők, lefedettség, a gyűjtemény neve, a beágyazó modell
@@ -982,7 +984,7 @@ marad, cserehelyet használ, vagy egy konténer memóriahiány miatt leáll:
 2. `memory=7GB`: a Windows-oldalon az M1 C futása alatt 2,5–5,4 GB RAM volt szabad, a commit 67%
    alatt, tehát 1 GB többlet várhatóan belefér.
 
-Az egyszer futó `ingest` csúcsa kb. 1,7 GB (E1), de az LLM-mel nem egyszerre fut. Lemezigény: kb.
+Az egyszer futó `ingest` csúcsa 2,2 GiB (`docs/measurements/ingest.md`), de az LLM-mel nem egyszerre fut. Lemezigény: kb.
 11 GB (képek, modellek, index; becslés).
 
 ### 12.3 Hardverprofilok (`HW_PROFILE`)

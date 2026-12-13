@@ -21,16 +21,13 @@ English as a marked fallback.
 - The `/search` `offset` is a **page index**. The API's own `_links` drop the version pin: never
   follow them, build every request with `selectedVersion=v1.2.1`.
 
-## Measured facts (from an earlier extraction of release v1.2.0)
+## The API
 
-- The REST API (`https://ec.europa.eu/esco/api`) needs **no login and no key**; 8 parallel
-  requests ran with 0 errors.
+- The REST API (`https://ec.europa.eu/esco/api`) needs **no login and no key**.
 - One `/resource/occupation?uri=…` request returns **all release languages at once**
   (`preferredLabel`, `alternativeLabel`, `description` as language-keyed maps), plus
   `hasEssentialSkill` / `hasOptionalSkill` links and the ISCO code. No separate relation CSV
   and no per-language requests are needed.
-- v1.2.0 full extraction: **3 039 occupations, 13 492 skills, 128 987 occupation–skill
-  relations** (after de-duplication), 17 151 requests in about 20 minutes.
 
 ## Traps (each one silently produces an incomplete catalogue)
 

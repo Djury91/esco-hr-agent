@@ -246,6 +246,22 @@ def test_exists_with_and_without_a_kind(catalogue: Catalogue) -> None:
     assert not catalogue.exists("")
 
 
+def test_uris_of_lists_the_uris_of_one_kind_sorted(catalogue: Catalogue) -> None:
+    records = fixture.mini_records()
+    for kind in ("occupation", "skill"):
+        expected = tuple(sorted(r.uri for r in records if r.kind == kind))
+        assert catalogue.uris_of(kind) == expected
+    assert len(catalogue.uris_of("occupation")) == fixture.OCCUPATION_COUNT
+    assert len(catalogue.uris_of("skill")) == fixture.SKILL_COUNT
+
+
+def test_uris_of_on_a_closed_catalogue_is_an_error(tmp_path: Path) -> None:
+    opened = Catalogue.open(built(tmp_path), expected_release=RELEASE)
+    opened.close()
+    with pytest.raises(CatalogueClosedError):
+        opened.uris_of("skill")
+
+
 def test_skills_of_gives_essential_and_optional_separately_in_order(
     catalogue: Catalogue,
 ) -> None:
@@ -593,3 +609,81 @@ def test_a_label_that_is_both_primary_and_alternative_of_one_concept_is_primary(
         assert opened.exact_matches("occupation", "szakács", preferred_only=True) == {fixture.COOK}
         assert opened.exact_matches("occupation", "cook", preferred_only=True) == {fixture.COOK}
         assert opened.exact_matches("occupation", "chef", preferred_only=True) == frozenset()
+
+
+# STATUS Q97: paired names ("pincér/pincérnő")
+
+
+def _renamed(names: dict[str, str], alternatives: dict[str, list[str]]) -> list[Occupation | Skill]:
+    """The mini records with other Hungarian names for some concepts."""
+    changed: list[Occupation | Skill] = []
+    for record in fixture.mini_records():
+        label = record.preferred_label
+        if record.uri in names:
+            label = label.model_copy(update={"hu": names[record.uri]})
+        labels = LabelLists(
+            hu=alternatives.get(record.uri, list(record.alt_labels.hu)), en=record.alt_labels.en
+        )
+        changed.append(record.model_copy(update={"preferred_label": label, "alt_labels": labels}))
+    return changed
+
+
+def _primary(tmp_path: Path, records: list[Occupation | Skill], text: str, kind: Kind) -> set[str]:
+    path = tmp_path / "paired.sqlite"
+    build_catalogue(records, path, RELEASE)
+    with Catalogue.open(path, expected_release=RELEASE) as opened:
+        return set(opened.exact_matches(kind, text, preferred_only=True))
+
+
+@pytest.mark.parametrize("text", ["pincér", "Pincérnő", "pincér/pincérnő"])
+def test_both_names_of_a_pair_are_primary_names(tmp_path: Path, text: str) -> None:
+    records = _renamed({fixture.WAITER: "pincér/pincérnő"}, {fixture.WAITER: ["pincér"]})
+    assert _primary(tmp_path, records, text, "occupation") == {fixture.WAITER}
+
+
+@pytest.mark.parametrize("others_primary", [True, False])
+@pytest.mark.parametrize("reverse", [True, False])
+def test_a_half_name_that_another_occupation_also_has_is_not_primary(
+    tmp_path: Path, others_primary: bool, reverse: bool
+) -> None:
+    """ "portás" is also the name of another occupation, so the user is still asked."""
+    names = {fixture.WAITER: "portás/portásnő"}
+    alternatives: dict[str, list[str]] = {}
+    if others_primary:
+        names[fixture.COOK] = "portás"
+    else:
+        alternatives[fixture.COOK] = ["portás"]
+    records = _renamed(names, alternatives)
+    if reverse:
+        records.reverse()
+
+    expected = {fixture.COOK} if others_primary else set()
+    assert _primary(tmp_path, records, "portás", "occupation") == expected
+    assert _primary(tmp_path, records, "portásnő", "occupation") == {fixture.WAITER}
+    with Catalogue.open(tmp_path / "paired.sqlite", expected_release=RELEASE) as opened:
+        assert opened.exact_matches("occupation", "portás") == {fixture.COOK, fixture.WAITER}
+
+
+def test_two_pairs_that_share_a_name_are_both_offered(tmp_path: Path) -> None:
+    records = _renamed({fixture.WAITER: "host/hostess", fixture.COOK: "gazda/hostess"}, {})
+    assert _primary(tmp_path, records, "hostess", "occupation") == set()
+    assert _primary(tmp_path, records, "gazda", "occupation") == {fixture.COOK}
+
+
+@pytest.mark.parametrize(
+    ("name", "part"),
+    [
+        ("üzemek irányítója/vezetője", "vezetője"),  # a phrase, not a pair of names
+        ("a/b/c", "a"),
+    ],
+)
+def test_only_a_pair_of_single_words_is_split(tmp_path: Path, name: str, part: str) -> None:
+    records = _renamed({fixture.WAITER: name}, {fixture.WAITER: []})
+    assert _primary(tmp_path, records, part, "occupation") == set()
+    assert _primary(tmp_path, records, name, "occupation") == {fixture.WAITER}
+
+
+def test_a_skill_name_is_never_split(tmp_path: Path) -> None:
+    records = _renamed({fixture.SKILL_SERVE_CUSTOMERS: "be/ki"}, {})
+    assert _primary(tmp_path, records, "be", "skill") == set()
+    assert _primary(tmp_path, records, "be/ki", "skill") == {fixture.SKILL_SERVE_CUSTOMERS}

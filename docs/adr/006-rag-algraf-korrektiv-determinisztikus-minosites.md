@@ -2,7 +2,7 @@
 
 - **Állapot:** Elfogadva, 2026-12-12: szerkezet, pontszám és küszöbök (R1; STATUS Q31, Q32, Q35,
   Q36, Q38, Q39, Q43, Q44, Q46); 2026-12-13: külön küszöb a `cv_match`-hez (M1; STATUS Q50, Q78),
-  foglalkozásnál csak az elsődleges címke `exact` (STATUS Q95)
+  foglalkozásnál csak az elsődleges címke `exact` (STATUS Q95), a páros nevek mindkét tagjával (STATUS Q97)
 - **Dátum:** 2026-12-11 (a küszöbök és a `rerank` csomópont elhagyása: 2026-12-12)
 - **Kapcsolódik:** DESIGN 4.3, 5.2, 6., 11.3 fejezet, ADR-004, ADR-008, ADR-009, ADR-013; mérés:
   [`spikes/reranker/`](../../spikes/reranker/README.md) (R1, 5. fejezet),
@@ -95,7 +95,7 @@ foglalkozás 50,6% [42,8; 57,8], készség 49,0% [39,0; 59,0].
   570 foglalkozás magyar elsődleges címkéje más foglalkozásnál is szerepel, és ebből 566-nál csak egynek az
   elsődleges címkéje, tehát a régi szabály fölöslegesen kérdezett volna. Fordítva, 37 206 címke egyetlen
   foglalkozás mellékcímkéje, és ezek közt van téves megfelelés is (területfejlesztő → ingatlanfejlesztő). Az
-  ára egy kattintás olyankor, amikor a felhasználó mellékcímkét ír be („pincér”).
+  ára egy kattintás olyankor, amikor a felhasználó mellékcímkét ír be („titkárnő”).
 - A pontos címkeegyezés aránya az R1 készletein nem mérhető (a lekérdezések szerkezetükből
   adódóan nem címkék); CV-említéseken 1,1% (3/265, M1), foglalkozásnévre az F4 méri.
 - Az algráf külön lefordított gráf, saját tesztekkel; a fő gráf a `search_esco` függvényen át

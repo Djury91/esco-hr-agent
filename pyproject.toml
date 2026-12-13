@@ -30,7 +30,13 @@ dev = [
     "ruff>=0.8",
 ]
 # Filled by later cards (embedder and index, API, UI); the Docker `ui` target installs only `ui`.
-ml = []
+ml = [
+    "bm25s==0.3.17",
+    "numpy==2.5.5",
+    "onnxruntime==1.32.0",
+    "qdrant-client==1.20.1",
+    "tokenizers==0.23.3",
+]
 api = []
 ui = []
 
@@ -55,6 +61,16 @@ strict = true
 module = "Stemmer"
 ignore_missing_imports = true
 
+# bm25s ships no type information either.
+[[tool.mypy.overrides]]
+module = "bm25s"
+ignore_missing_imports = true
+
+# onnxruntime ships no type information either.
+[[tool.mypy.overrides]]
+module = "onnxruntime"
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
@@ -62,6 +78,12 @@ asyncio_default_fixture_loop_scope = "function"
 # Slow or environment-bound tests run only when asked for (`poe test-llm`, `poe test-manual`):
 # the last `-m` on the command line wins over the one in addopts.
 addopts = ["--strict-markers", "-ra", "-m", "not llm and not embed and not docker and not network"]
+# The in-memory Qdrant client (tests) says once that it ignores payload indexes and `exact`; a
+# real server does both, which is what the code asks for.
+filterwarnings = [
+    "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
+    "ignore:Local mode performs exact:UserWarning",
+]
 markers = [
     "llm: calls the real local model through Ollama (slow on CPU; one run at a time)",
     "embed: needs the embedder model file (downloaded separately)",
@@ -76,5 +98,5 @@ typecheck = { cmd = "mypy", help = "Type check (strict)" }
 test = { cmd = "pytest", help = "All tests with the mock LLM" }
 test-llm = { cmd = "pytest -m llm", help = "Tests against the real local model (slow)" }
 test-manual = { cmd = "pytest -m \"embed or docker or network\"", help = "Tests that need the embedder file, Docker or the network" }
-ingest = { cmd = "python -m esco_hr_agent.ingest.cli", help = "ESCO ingestion: `fetch` downloads, `check` verifies the raw folder, `snapshot` builds data/snapshot" }
+ingest = { cmd = "python -m esco_hr_agent.ingest.cli", help = "ESCO ingestion: without arguments builds data/index and the Qdrant collection from the snapshot; `fetch`, `check` and `snapshot` make the snapshot" }
 check = { sequence = ["lint", { cmd = "ruff format --check ." }, "typecheck", "test"], help = "Everything CI runs" }

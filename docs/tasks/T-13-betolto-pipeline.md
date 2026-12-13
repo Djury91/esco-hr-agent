@@ -7,8 +7,8 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-09, T-10, T-11, T-12 |
-| Állapot | new |
-| Ág | `feat/t-13-betolto-pipeline` |
+| Állapot | done |
+| Ág | `feat/cs-04-kereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.2 (5.–8. lépés), 12.1 (`ingest`), 13; ADR-003, ADR-008; STATUS Q26, Q47 |
 
 ## Cél
@@ -23,6 +23,7 @@ Módosítható fájlok:
 
 - `src/esco_hr_agent/ingest/pipeline.py`, `report.py`, `ingest/cli.py` (az `all`, `catalogue`,
   `lexical`, `dense` alparancsok)
+- `src/esco_hr_agent/esco/catalogue.py` (`Catalogue.uris_of`) és `tests/unit/test_catalogue.py` (a megjegyzések szerint)
 - `CLAUDE.md` („Commands” tábla: az `ingest` leírása)
 - `tests/ingest/test_pipeline.py`, `tests/ingest/test_pipeline_real.py` (`embed` jelölő)
 
@@ -34,7 +35,7 @@ Nem része a kártyának:
 ## Elfogadási kritériumok
 
 - **AC-1:** A szakaszok sorrendje: snapshot-ellenőrzés → katalógus (`data/index/catalogue.sqlite`) →
-  lexikai index (két BM25-fájl) → sűrű index (beágyazás, Qdrant-gyűjtemény) → jelentés. Az alapértelmezett
+  lexikai index (négy BM25-fájl: fajta × nyelv) → sűrű index (beágyazás, Qdrant-gyűjtemény) → jelentés. Az alapértelmezett
   forrás a repóbeli snapshot (`SnapshotSource`).
 - **AC-2:** Minden szakasz idempotens: a kimenetét a verzió és a tartalom-hash azonosítja
   (`data/index/manifest.json`). Változatlan bemenetnél a második futás minden szakaszt kihagy
@@ -80,6 +81,34 @@ Nem része a kártyának:
 - A `docs/measurements/ingest.md` a kézi futás eredménye (idő, csúcsmemória, hardverprofil); a kártya
   naplója hivatkozza.
 
+- A T-10-ből: a `Bm25Index.save` fájlonként atomi; a négy fájl összetartozása, a manifest utolsóként írása és a
+  félbemaradt `.<név>.*.tmp` fájlok törlése a pipeline dolga. Az `.npz` bájtjai nem reprodukálhatók (zip-időbélyeg),
+  ezért az idempotencia a bemenet tartalom-hash-ére épül, nem az indexfájl hash-ére.
+- A T-11-ből: `ensure_model_files(data_dir, client)` szinkron `httpx.Client`-et kér, saját időkorlátokkal (olvasás 60 s;
+  a httpx alapértéke 5 s). Nincs benne újrapróbálás: a pipeline hívja újra, legfeljebb háromszor. Kemény leállítás után
+  `.<fájlnév>.*.part` maradhat (akár 470 MB), ezt a pipeline törli. A sűrű szakasz előtt `verify_model_files`, utána
+  `OnnxE5Embedder.from_files(..., threads=INGEST_THREADS)`.
+- A T-12-ből: a sűrű szakasz lépései: `embedder_collection_name(release, embedder)` → `ensure_collection()` →
+  `stored_hashes()` (a változatlan rekordot nem kell beágyazni) → `upsert_if_changed(points)` → `delete_stale(uris)` →
+  `compare({uri: content_hash(record)})`, amelynek `is_complete` értéke igaz kell legyen. A törlés az írás **után** jön, így
+  egy megszakadt futás nem hagy üres indexet. `CollectionMismatch`: hibaüzenet, a gyűjteményt az üzemeltető törli.
+- A `HybridRetriever` és a T-22 a katalógus URI-jait fajtánként várja: ide kell egy `Catalogue.uris_of(kind)`
+  (`src/esco_hr_agent/esco/catalogue.py` + teszt), ez ennek a kártyának a része.
+- A Qdrant címe `127.0.0.1`, nem `localhost` (Windowson kérésenként 2 s különbség, lásd `config.py`).
+
 ## Napló
 
-- (üres)
+- 2026-12-13, implementer (solo, a tesztek előbb): `ingest/pipeline.py`, `ingest/report.py`, a CLI új alparancsai
+  (`all`, `catalogue`, `lexical`, `dense`; argumentum nélkül `all`; `all --stage X` ismételhető), `Catalogue.uris_of(kind)`
+  (rendezett `tuple`). `poe check` zöld: 1728 sikeres, 23 kijelölés nélkül (+47 teszt: 45 a `test_pipeline.py`-ban, 2 a katalógusban).
+  Az AC-9 kézi (a tulajdonos futtatja): `uv run pytest -m "embed and docker" tests/ingest/test_pipeline_real.py -s`.
+  Az idempotencia a tartalomból jön: a szakasz bemeneti kulcsa a snapshot tartalom-hash-éből, a szakasz moduljainak
+  forrás-hash-éből (sorvég-független) és a könyvtárverziókból áll; a kimeneti fájlok SHA-256-ja a manifestben van, és
+  a tartalom is egyeznie kell a snapshottal (URI-k); a sűrű szakasz mindig a Qdranttól kérdez. Amit nem vesz észre:
+  a beágyazó kódjának vagy az ONNX-futtatónak a változása azonos modellrögzítés mellett; a szerveren módosított
+  vektor ép payloaddal; a megnevezetteken (`bm25s`, `PyStemmer`, `numpy`) kívüli könyvtár változása. Ilyenkor az
+  üzemeltető törli a gyűjteményt vagy az indexmappát. Legfőbb gyenge pont: nincs zár két egyidejű futás ellen.
+- 2026-12-13, vezénylő: átnézés és **AC-9 valódi modellel, valódi Qdranttal**: teljes építés 9,1 és 9,4 perc (két futás), csúcsmemória 2,2 GiB, változatlan második futás 5,6 s (`docs/measurements/ingest.md`). Leállított Qdrantnál a várt üzenet és a 2-es kilépési kód jött, a kész szakaszok megmaradtak. A kész kereső valódi kérdésekre is kipróbálva.
+  - **Javítva:** a hátralévő idő a rekordszámból 3 percet ígért a 9 helyett; most a szöveghosszból számol. A tartalom-hash számítása egy helyen van (`esco/snapshot.py::snapshot_content`), nem két példányban. A `poe` súgója és a CLAUDE.md pontosítva.
+  - **Nyitva hagyva:** nincs zár két egyidejű betöltés ellen (a T-28 jegyzete: a compose-ban egyetlen `ingest` fusson).
+- 2026-12-13, code-reviewer (a teljes csomag, „összevonható javítások után”; 28 beépített hibából 23-at elkaptak a tesztek) és vezénylő: négy védelem teszt nélkül volt (a fájl-hash, a lexikai tartalom, a bejegyzés törlése újraépítés előtt, a végső teljesség): mind kapott tesztet. A részfutás jelentése most megnevezi a nem futott szakaszokat, és figyelmeztet, ha az index nem teljes. A zár hiánya marad (T-28 jegyzet).

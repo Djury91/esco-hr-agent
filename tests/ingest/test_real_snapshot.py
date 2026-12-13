@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from esco_hr_agent.esco.catalogue import normalise_label
+from esco_hr_agent.esco.catalogue import Catalogue, build_catalogue, normalise_label
 from esco_hr_agent.esco.models import Occupation, Skill
 from esco_hr_agent.esco.snapshot import SnapshotManifest, read_snapshot
 from esco_hr_agent.esco.snapshot_build import snapshot_paths
@@ -160,3 +160,22 @@ def test_every_hungarian_name_matches_when_it_is_typed_with_a_plain_hyphen(
     assert len(special) >= TYPED_WITH_OTHER_HYPHENS
     for name in special:
         assert normalise_label(name) == normalise_label(name.replace("\u2011", "-"))
+
+
+def test_the_paired_occupation_names_of_the_real_catalogue(
+    records: list[Occupation | Skill], tmp_path: Path
+) -> None:
+    """STATUS Q97 on the real data: one half of the pair is enough, unless it is ambiguous."""
+    path = tmp_path / "catalogue.sqlite"
+    build_catalogue(records, path, RELEASE)
+    with Catalogue.open(path, expected_release=RELEASE) as catalogue:
+
+        def names(text: str) -> list[str]:
+            found = catalogue.exact_matches("occupation", text, preferred_only=True)
+            return [catalogue.display_name(uri)[0] for uri in found]
+
+        assert names("pincér") == names("pincérnő") == ["pincér/pincérnő"]
+        assert names("szülésznő") == ["szülész/szülésznő"]
+        assert names("házigazda") == ["házigazda/háziasszony"]
+        assert names("titkár") == []  # also a name of "igazgatási asszisztens"
+        assert names("hostess") == []  # also a name of three other occupations

@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–3. csomag kész; következik a 4. csomag (T-10–T-13) | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–4. csomag kész; következik az 5. csomag (T-14, T-15, T-20) | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -27,10 +27,10 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
 | T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
-| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | new | `feat/t-10-bm25-es-fuzio` | – |
-| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-11-beagyazo` | – |
-| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/t-12-qdrant-es-hibrid-kereso` | – |
-| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | new | `feat/t-13-betolto-pipeline` | – |
+| T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
+| T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
+| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
+| T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
 | T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/t-14-pii-maszkolas` | – |
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/t-15-guard-input` | – |
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | new | `feat/t-16-cv-kinyeres` | – |
@@ -171,12 +171,16 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q94 | A terv 21 apró pontosítása (`docs/tasks/README.md`, P1–P21) bekerül a DESIGN megnevezett fejezeteibe | F2 |
 | Q95 | Foglalkozásnál a pontos egyezés (`exact`) csak az **elsődleges** címkére érvényes: ha a beírt szó pontosan egy foglalkozás elsődleges címkéje, a rendszer elfogadja; ha csak mellékcímke, visszakérdez, és az egyező foglalkozások állnak a lista elején. Ok: ma a „könyvelő” fölöslegesen visszakérdez (570 ilyen címke, ebből 566-ot a szabály megold), az „asszisztens” viszont kérdés nélkül „reklámügyintéző-asszisztens” lesz. Érinti: DESIGN 6.1, ADR-006, T-04. | F3, a T-04 előtt |
 | Q96 | A modell által kiemelt munkakörnév (`job_title`) csak akkor adhat automatikus egyezést, ha a szavai a felhasználó szövegében is szerepelnek, ragozva is („szakácsot” → „szakács”). Ha nem, a keresés ugyanúgy lefut, de a felhasználó választ. Kód ellenőrzi (magyar szótövező), modellhívás nélkül. Érinti: DESIGN 4.2, 4.3, 6.1, T-06 AC-18. | F3, a T-06 előtt |
+| Q97 | Az ESCO 13 foglalkozást páros néven tart nyilván („pincér/pincérnő”). A pár mindkét tagja elsődleges névnek számít, így a „Pincért keresek” kérésre a rendszer nem kérdez vissza. Ha egy tag más foglalkozásnak is neve, akár mellékneve („portás”, „titkár”, „hostess”), marad a visszakérdezés. A Q95 kiegészítése. Érinti: DESIGN 6.1, ADR-006, a katalógus címketáblája. | F3, a T-13 előtt |
+| Q98 | Az ágensleírások javítása a 2026-12-13-i audit szerint (12 fájl): a skillek valóban betöltődnek (`Skill` eszköz, `skills:` mező), csomagszintű átnézés találati korlát nélkül, a Q89 szabálya az evaluatornál, elavult állítások (reranker, `examples/`, modellcímke, PATH) törölve. | F3 |
+| Q99 | A code-reviewer a repón kívüli másolatban hibákat építhet be, hogy kiderüljön, elkapják-e a tesztek. A repót továbbra sem módosíthatja. | F3, a 4. csomag átnézésétől |
+| Q100 | A mock LLM a terheléses tesztben is futhat; a `local-llm` skill szövege a DESIGN-t és a `config.py`-t követi. | F4 |
+| Q101 | Munkamegosztás: ágens kapja az M kártyát, a garancia-tesztek írását, a csomag átnézését és a hosszú mérést; az S kártyát, az átnézés javításait és az egyfájlos munkát a fő munkamenet végzi, ugyanazokkal a szabályokkal. | F3, az 5. csomagtól |
 
 ### Nyitott
 
 | ID | Javaslat | Hol |
 |---|---|---|
-| Q97 | Az ESCO 13 foglalkozást páros néven tart nyilván („pincér/pincérnő”, „titkár/titkárnő”, „portás/portásnő”). Javaslat: a pár mindkét tagja számítson elsődleges névnek, így a „Pincért keresek” kérésre a rendszer nem kérdez vissza fölöslegesen. Ha egy tag más foglalkozásnak is neve („portás”), marad a visszakérdezés. A Q95 szabályának kiegészítése | T-13 előtt |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -186,6 +190,6 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 
 1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
 2. **F2 lezárva** (Q91–Q94): 48 kártya, 19 munkacsomag, a terv 21 pontosítása átvezetve a DESIGN-ba.
-3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag) és a valódi ESCO-adat (3. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
+3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag), a valódi ESCO-adat (3. csomag) és a hibrid kereső a betöltővel (4. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
 4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9,5 óra, két éjszaka (DESIGN 15.4, 16.1).
 5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

@@ -10,9 +10,9 @@ description: How the load test, the hardware calibration and the hardware profil
 ## Separate work from speed
 
 - **Work metrics** are the same on every machine: LLM calls, prompt tokens and output tokens
-  per request, retrieval and rerank calls per request. Report them per route.
-- **Speed metrics** depend on the hardware: prefill tokens/s, decode tokens/s, embedding and
-  rerank throughput. The calibration step measures them.
+  per request, retrieval calls per request. Report them per route.
+- **Speed metrics** depend on the hardware: prefill tokens/s, decode tokens/s, embedding
+  throughput. The calibration step measures them.
 - Expected latency ≈ Σ over LLM calls (prompt_tokens / prefill_tps + output_tokens /
   decode_tps) + retrieval + overhead. Report the prediction next to the measurement.
 

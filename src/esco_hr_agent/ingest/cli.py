@@ -3,9 +3,11 @@
 Commands: `fetch` downloads the pinned ESCO release into the raw folder (resumable, about 28
 minutes for the full release at 6 parallel requests), `check` verifies a raw folder offline and
 writes nothing, `snapshot` checks the raw folder, normalises it and writes the snapshot (the
-earlier one stays untouched if anything fails). The exit code is 0 on success, 1 if concepts
-failed or a check failed, and 2 if the run had to stop. Later stages (T-13) add their commands
-here.
+earlier one stays untouched if anything fails). `all` (also what a bare `ingest` runs) builds the
+catalogue, the BM25 files and the Qdrant collection from the snapshot, stage by stage and
+idempotently; `catalogue`, `lexical` and `dense` run one stage (`all --stage X` does the same). The
+exit code is 0 on success, 1 if concepts failed or a check failed, and 2 if the run had to stop
+(a Hungarian message on stderr, never a traceback).
 """
 
 import argparse
@@ -13,7 +15,7 @@ import asyncio
 import os
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 import httpx
@@ -26,11 +28,18 @@ from esco_hr_agent.esco.snapshot import SnapshotError
 from esco_hr_agent.esco.snapshot_build import BuildResult, build_snapshot
 from esco_hr_agent.esco.source import RawDirSource
 from esco_hr_agent.esco.verify import VerifyReport
+from esco_hr_agent.ingest import pipeline
+from esco_hr_agent.ingest.report import format_report
+from esco_hr_agent.retrieval.model_files import ModelFileError
+from esco_hr_agent.retrieval.vector_store import VectorStoreError
 
 EXIT_OK = 0
 EXIT_FAILED = 1
 EXIT_STOPPED = 2
 EXIT_INTERRUPTED = 130
+
+ConfigHook = Callable[[pipeline.PipelineConfig], pipeline.PipelineConfig]
+_MODEL_HINT = "A modellfájl letöltése (hálózat kell): uv run poe ingest dense --download-model"
 
 _STOP_HINT = (
     "Leállítás: Ctrl+C abban a konzolban, ahol a parancs fut. Windowson a `uv run` megszakítása "
@@ -52,7 +61,7 @@ def _positive(text: str) -> int:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ingest", description="Az ESCO-adat betöltése.")
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command")
     fetch_cmd = commands.add_parser(
         "fetch", help="a rögzített ESCO-kiadás letöltése", epilog=_STOP_HINT
     )
@@ -79,7 +88,31 @@ def _build_parser() -> argparse.ArgumentParser:
     snapshot_cmd.add_argument("--release", type=_release, default=fetch.DEFAULT_RELEASE)
     snapshot_cmd.add_argument("--raw", type=Path, help="nyers mappa (alapból DATA_DIR/raw/esco/…)")
     snapshot_cmd.add_argument("--out", type=Path, help="snapshot-mappa (alapból DATA_DIR/snapshot)")
+    _add_pipeline_commands(commands.add_parser)
     return parser
+
+
+def _add_pipeline_commands(add_parser: Callable[..., argparse.ArgumentParser]) -> None:
+    all_cmd = add_parser(
+        "all",
+        help="a teljes betöltés a snapshotból (argumentum nélkül is ez fut)",
+        epilog="A kész szakaszokat kihagyja; megszakítás után onnan folytatja.",
+    )
+    all_cmd.add_argument(
+        "--stage",
+        action="append",
+        metavar="SZAKASZ",
+        help=f"csak ez a szakasz ({', '.join(pipeline.STAGES)}); többször is megadható",
+    )
+    stage_cmds = {
+        stage: add_parser(stage, help=f"csak a(z) {stage} szakasz") for stage in pipeline.STAGES
+    }
+    for command in (all_cmd, stage_cmds["dense"]):
+        command.add_argument(
+            "--download-model",
+            action="store_true",
+            help="a hiányzó vagy hibás modellfájl letöltése (legfeljebb háromszor próbálja)",
+        )
 
 
 def _default_out(release: str) -> Path:
@@ -195,6 +228,20 @@ def _run_snapshot(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _run_pipeline(args: argparse.Namespace, config_hook: ConfigHook | None) -> int:
+    stages: Sequence[str] = (
+        (args.stage or pipeline.STAGES) if args.command == "all" else (args.command,)
+    )
+    config = pipeline.PipelineConfig.from_settings(
+        Settings.from_env(os.environ), download_model=getattr(args, "download_model", False)
+    )
+    if config_hook is not None:
+        config = config_hook(config)
+    report = pipeline.run_pipeline(config, stages, log=lambda message: print(message, flush=True))
+    print(format_report(report))
+    return EXIT_OK
+
+
 def _tolerate_any_character() -> None:
     """Never let a console without Hungarian letters turn a message into a traceback."""
     for stream in (sys.stdout, sys.stderr):
@@ -203,24 +250,48 @@ def _tolerate_any_character() -> None:
             reconfigure(errors="replace")
 
 
-def main(argv: Sequence[str] | None = None, *, client: httpx.AsyncClient | None = None) -> int:
-    """Run one command; `client` lets tests serve the ESCO API from memory."""
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    client: httpx.AsyncClient | None = None,
+    config_hook: ConfigHook | None = None,
+) -> int:
+    """Run one command; a bare `ingest` runs `all`.
+
+    `client` lets tests serve the ESCO API from memory, `config_hook` lets them put an embedder
+    and a Qdrant client into the pipeline configuration.
+    """
     _tolerate_any_character()
-    args = _build_parser().parse_args(argv)
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if args.command is None:
+        args = parser.parse_args(["all"])
     try:
         if args.command == "fetch":
             return _run_fetch(args, client)
         if args.command == "snapshot":
             return _run_snapshot(args)
-        return _run_check(args)
-    except (fetch.FetchError, ConfigError, IngestError, SnapshotError) as exc:
+        if args.command == "check":
+            return _run_check(args)
+        return _run_pipeline(args, config_hook)
+    except ModelFileError as exc:
+        print(f"HIBA: {exc}\n{_MODEL_HINT}", file=sys.stderr)
+        return EXIT_STOPPED
+    except (
+        fetch.FetchError,
+        ConfigError,
+        IngestError,
+        SnapshotError,
+        pipeline.PipelineError,
+        VectorStoreError,
+    ) as exc:
         print(f"HIBA: {exc}", file=sys.stderr)
         return EXIT_STOPPED
     except KeyboardInterrupt:
         resume = (
             "A korábbi snapshot változatlan."
             if args.command == "snapshot"
-            else ("A következő futás onnan folytatja.")
+            else "A kész szakaszok megmaradnak; a következő futás onnan folytatja."
         )
         print(f"Megszakítva. {resume}", file=sys.stderr)
         return EXIT_INTERRUPTED
