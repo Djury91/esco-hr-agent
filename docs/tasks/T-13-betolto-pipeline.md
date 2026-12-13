@@ -87,6 +87,13 @@ Nem része a kártyának:
   a httpx alapértéke 5 s). Nincs benne újrapróbálás: a pipeline hívja újra, legfeljebb háromszor. Kemény leállítás után
   `.<fájlnév>.*.part` maradhat (akár 470 MB), ezt a pipeline törli. A sűrű szakasz előtt `verify_model_files`, utána
   `OnnxE5Embedder.from_files(..., threads=INGEST_THREADS)`.
+- A T-12-ből: a sűrű szakasz lépései: `embedder_collection_name(release, embedder)` → `ensure_collection()` →
+  `stored_hashes()` (a változatlan rekordot nem kell beágyazni) → `upsert_if_changed(points)` → `delete_stale(uris)` →
+  `compare({uri: content_hash(record)})`, amelynek `is_complete` értéke igaz kell legyen. A törlés az írás **után** jön, így
+  egy megszakadt futás nem hagy üres indexet. `CollectionMismatch`: hibaüzenet, a gyűjteményt az üzemeltető törli.
+- A `HybridRetriever` és a T-22 a katalógus URI-jait fajtánként várja: ide kell egy `Catalogue.uris_of(kind)`
+  (`src/esco_hr_agent/esco/catalogue.py` + teszt), ez ennek a kártyának a része.
+- A Qdrant címe `127.0.0.1`, nem `localhost` (Windowson kérésenként 2 s különbség, lásd `config.py`).
 
 ## Napló
 

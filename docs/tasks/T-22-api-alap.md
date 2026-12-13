@@ -118,6 +118,8 @@ ideiglenes `app-state`).
 - A T-11-ből: a `verify_model_files` teljes SHA-256-ot számol: kb. 0,35 s gyorsítótárból, kb. 11 s első, hideg
   olvasáskor. Háttérszálon fusson, amíg a `/ready` hamis. Egy `OnnxE5Embedder` példány megosztható a kérések között
   (`threads=QUERY_THREADS`); a `ModelFileError` a `/ready` oka.
+- A T-12-ből: a `/ready` a `store.check_config()`, a `store.compare(...)` és a `retriever.unavailable_reason(kind)`
+  alapján dönt. A `compare` a teljes gyűjteményt végigolvassa (0,5 s), ezért induláskor fut, nem kérésenként.
 
 ## Napló
 

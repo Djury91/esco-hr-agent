@@ -29,7 +29,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
 | T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
 | T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
-| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/cs-04-kereso` | – |
+| T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | implemented | `feat/cs-04-kereso` | 2026-12-13, implementer |
 | T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | new | `feat/cs-04-kereso` | – |
 | T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | new | `feat/t-14-pii-maszkolas` | – |
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | new | `feat/t-15-guard-input` | – |

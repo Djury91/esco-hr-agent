@@ -22,6 +22,7 @@ from collections.abc import Collection, Iterable
 from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
+from threading import Lock
 from typing import Literal, Self, get_args
 
 import bm25s
@@ -71,17 +72,22 @@ class Tokenizer:
     `\\w` does not match the non-breaking hyphen (U+2011) nor the plain one, so a label written
     with either gives the same tokens. Pasted text may hold decomposed accents or soft hyphens,
     which `\\w` would cut a word at, so both are undone first (the catalogue has neither).
+
+    Safe to share between threads: a PyStemmer instance "must not be called concurrently", so a
+    lock lets one thread at a time use it (stemming a query takes microseconds).
     """
 
     def __init__(self, lang: Lang) -> None:
         _check_lang(lang)
         self._stop_words = _STOP_WORDS[lang]
         self._stemmer = Stemmer.Stemmer(_STEMMER_NAMES[lang])
+        self._stemmer_lock = Lock()
 
     def __call__(self, text: str) -> list[str]:
         clean = unicodedata.normalize("NFC", text).replace(_SOFT_HYPHEN, "").lower()
         words = [word for word in _TOKEN.findall(clean) if word not in self._stop_words]
-        return list(self._stemmer.stemWords(words))
+        with self._stemmer_lock:
+            return list(self._stemmer.stemWords(words))
 
 
 class _Meta(BaseModel):

@@ -85,8 +85,10 @@ class Settings(_Frozen):
     prefill_tokens_per_s: float = Field(default=36, gt=0)
     decode_tokens_per_s: float = Field(default=8.8, gt=0)
 
-    ollama_url: str = "http://localhost:11434"
-    qdrant_url: str = "http://localhost:6333"
+    # Not "localhost": on Windows it tries IPv6 first, which costs 2 s per new connection, and the
+    # Qdrant client opens one for every request to a local host (measured: 2 070 ms against 3 ms).
+    ollama_url: str = "http://127.0.0.1:11434"
+    qdrant_url: str = "http://127.0.0.1:6333"
     data_dir: Path = Path("./data")
     state_dir: Path = Path("./app-state")
     extraction_cache: Literal["on", "off"] = "on"

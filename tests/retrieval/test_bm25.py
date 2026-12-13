@@ -3,7 +3,9 @@
 import os
 import pickle
 import random
+import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -376,3 +378,26 @@ def test_a_duplicate_uri_is_an_error() -> None:
     record = _skill("http://example.test/skill/1", "kávé")
     with pytest.raises(ValueError, match="kétszer"):
         Bm25Index.build([record, record], "hu")
+
+
+def test_one_thread_at_a_time_uses_the_stemmer() -> None:
+    """PyStemmer: an instance "must not be called concurrently"; searches share the tokenizer."""
+    tokenizer = Tokenizer("hu")
+    active = 0
+    overlaps = 0
+
+    class SlowStemmer:
+        def stemWords(self, words: list[str]) -> list[str]:  # noqa: N802 - the library's name
+            nonlocal active, overlaps
+            active += 1
+            overlaps += active > 1
+            time.sleep(0.005)
+            active -= 1
+            return words
+
+    tokenizer._stemmer = SlowStemmer()
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(tokenizer, ["szakács konyha"] * 24))
+
+    assert overlaps == 0
+    assert results == [["szakács", "konyha"]] * 24
