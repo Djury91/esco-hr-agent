@@ -130,6 +130,19 @@ class LlmUnavailable(LlmError):  # noqa: N818 - the name is fixed by DESIGN 13 a
         self.calls: tuple[LlmCallRecord, ...] = ()
 
 
+class LlmContextOverflow(LlmError):  # noqa: N818 - the name is fixed by the card T-07
+    """Prompt and answer budget together do not fit the context window; nothing was sent."""
+
+    def __init__(
+        self, prompt_name: str, *, prompt_tokens: int, num_predict: int, num_ctx: int
+    ) -> None:
+        super().__init__(
+            f"{prompt_name}: about {prompt_tokens} prompt tokens + {num_predict} output tokens "
+            f"do not fit into num_ctx={num_ctx}"
+        )
+        self.prompt_name = prompt_name
+
+
 class LlmInvalidOutput(LlmError):  # noqa: N818 - the name is fixed by the card
     """The answer was invalid twice (original and repair). Carries no prompt and no answer text.
 
@@ -172,6 +185,7 @@ def recording_calls() -> Iterator[list[LlmCallRecord]]:
 
     A task started with `asyncio.create_task` copies the context, so a branch that wraps its
     work in this manager gets a log of its own that no other branch writes to.
+    `asyncio.to_thread` copies it too; a bare `threading.Thread` does not, so its calls are lost.
     """
     log: list[LlmCallRecord] = []
     token = call_log.set(log)

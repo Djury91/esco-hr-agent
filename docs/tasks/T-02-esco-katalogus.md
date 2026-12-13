@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-02-esco-katalogus` |
 | Design-hivatkozás | `docs/DESIGN.md` § 6.1 (pontos címkeegyezés), 6.3, 7 (`esco_lookup`), 10.2 (2., 4., 5. lépés), 13; ADR-003, ADR-004 |
 
@@ -42,7 +42,8 @@ Nem része a kártyának:
   hiányzó `uri` validációs hiba.
 - **AC-3:** `write_snapshot(records, path)` determinisztikus: két írás bájtra azonos fájlt ad
   (gzip szint 9, `mtime=0`, rekordok `(kind, uri)` szerint rendezve), és egy manifestet ad vissza
-  (`sha256`, darabszám foglalkozásra és készségre, `release`, bájtméret).
+  (`sha256` a fájlé, `content_sha256` a tömörítetlen tartalomé, darabszám foglalkozásra és készségre, `release`,
+  bájtméret). Gépek között a `content_sha256` azonos; a tömörített bájtok a zlib változatától is függnek.
 - **AC-4 (negatív):** `read_snapshot(path, expected_sha256=...)` `SnapshotError`-t dob, ha a hash
   nem egyezik vagy a fájl sérült.
 - **AC-5:** `build_catalogue(records, path, release)` SQLite-fájlt épít (fogalmak, címkék,
@@ -99,3 +100,4 @@ alakúak). A `tests/support/esco.py` `mini_records()` és `mini_catalogue(tmp_pa
 
 - 2026-12-13 – implementer (solo): tesztek előbb, majd kód (`esco/models.py`, `snapshot.py`, `catalogue.py`, fixture: 5 foglalkozás, 26 készség, 17,9 KB). `uv run poe check` zöld, 160 teszt. Eltérés: a `write_snapshot` kapott egy kötelező `release` kulcsszavas paramétert (a manifestnek kell); az `OccupationRecord`/`SkillRecord` helyett `Occupation`/`Skill` az egyetlen név. Leggyengébb pont: a katalógus egy kapcsolaton, egy zár alatt szolgál ki minden szálat, ezért a lekérdezések sorba állnak (ma elhanyagolható költség); a gzip-bájtok egyezése Windows és Linux között csak azonos zlib esetén garantált, ezt csak a tömörítetlen tartalom tesztje bizonyítja. Javítás: ha mérés mutatja, szálankénti csak olvasható kapcsolat; a snapshot hash-ét a T-09 a manifesttel őrzi.
 - 2026-12-13 – vezénylő (átnézés): a címkeegyezés a magyar idézőjeleket is levágja; egy rekordolvasó maradt; a két kapcsolótábla `WITHOUT ROWID` (120 MB helyett 79 MB). Próba a teljes valódi kiadáson (v1.2.1, referenciagép, a repón kívül): 3 039 foglalkozás és 13 939 készség, 0 sémahiba, snapshot 7,6 MB, katalógusépítés 2 s, egy címkekeresés 44 µs. A foglalkozások 19%-ánál (570) a magyar elsődleges címke több foglalkozást ad; ebből 566-nál csak egynek ez az elsődleges címkéje (STATUS Q95).
+- 2026-12-13 – átnézés (code-reviewer) és javítás (vezénylő): kétszer szereplő vagy nem létező készségre mutató kapcsolatnál az építés érthető hibával leáll; a sérült katalógus lekérdezéskor is `CatalogueCorruptError`; új `content_sha256` a manifestben, rögzített értékű teszttel. A teljes v1.2.1 az új szabályokkal is felépül.

@@ -85,8 +85,8 @@ Nem része a kártyának:
   `LlmUnavailable(reason, server_errors=, elapsed_ms=, queue_ms=)`. A `reason` és a `ServerError.message` nem
   tartalmazhat promptot vagy modellválaszt (a naplóba is bekerül). Az AC-7 számlálóihoz a `RawChat` és a
   `LlmCallRecord` új mezőket kap.
-- A `LlmContextOverflow` a `LlmError` alosztálya. A javító hívás a hibás választ is visszaküldi, ezért hosszú,
-  levágott válasznál ez lépheti túl a keretet: a kliens ilyenkor `LlmInvalidOutput`-ot ad, az első hívás rekordjával.
+- A `LlmContextOverflow` már létezik (`llm/base.py`, T-03); a háttér dobja, a hívás elküldése előtt. Ha a javító
+  hívás lépi túl a keretet, a kliens `LlmInvalidOutput`-ot ad belőle; ezt a T-03 tesztje bizonyítja.
 
 ## Napló
 

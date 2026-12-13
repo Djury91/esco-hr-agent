@@ -584,7 +584,7 @@ Négy szabály tartja kicsiben a hívásokat:
 | Több hívás egyszerre (3 CV) | A kliens saját sorában várnak; egyszerre annyi megy ki, amennyi az `OLLAMA_NUM_PARALLEL` (alapból 1). Az időkorlát a kiküldéskor indul, a várakozás külön mező a nyomkövetésben (`queue_ms`). |
 | HTTP 5xx (például az ismétlési hurok, ADR-007) | **Egy** azonnali újrapróbálás ugyanazzal a kéréssel. A második 5xx után zárt hibázás, javítási kísérlet nélkül. Minden 5xx bekerül a nyomkövetésbe (`server_errors`: kód, hibaüzenet, elvesztett idő), és az „ágens lépései” panelen is látszik (STATUS Q73). |
 | Időtúllépés, kapcsolati hiba, 4xx | Zárt hibázás, újrapróbálás nélkül. |
-| Érvénytelen JSON vagy séma | Egy javítási kísérlet, utána a csomópont biztonságos útja (13. fejezet). |
+| Érvénytelen JSON vagy séma, levágott válasz | Egy javítási kísérlet, utána a csomópont biztonságos útja (13. fejezet). Az ellenőrzés szigorú: nincs típusátalakítás (`"1"` nem szám), nincs `NaN`, kétszer megadott kulcs vagy a JSON után álló szöveg. Ha a javító hívás már nem férne bele a `num_ctx`-be, az is érvénytelen kimenet. |
 | A prompt és a kimeneti keret együtt nem fér bele a `num_ctx`-be | A hívás el sem indul; hiba. |
 | Induláskor | Egy rövid bemelegítő hívás; a `/ready` csak utána igaz (hideg betöltés: 14 s, L2). |
 

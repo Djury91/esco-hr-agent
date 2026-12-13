@@ -102,9 +102,8 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
   hordozza (T-23).
 - Az `Answer` szakaszai (`sections`) listában vannak, hogy a felület külön megjeleníthesse a táblázatot és
   a szöveget.
-- A `generate_text` a tokenkeretnél levágott választ is visszaadja (T-03). Az összefoglalónál az utolsó,
-  befejezetlen mondatot el kell dobni; ehhez a `done_reason` kell, tehát a `generate_text` visszatérési értéke
-  itt bővülhet.
+- A `generate_text` a tokenkeretnél levágott választ `truncated=True` jelzővel adja vissza (T-03). Az
+  összefoglalónál ilyenkor az utolsó, befejezetlen mondatot el kell dobni.
 
 ## Napló
 

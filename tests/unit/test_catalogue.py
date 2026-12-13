@@ -444,3 +444,49 @@ def test_closing_while_threads_read_fails_cleanly(tmp_path: Path) -> None:
         futures = [pool.submit(work, number) for number in range(100)]
         opened.close()
         assert {future.result() for future in futures} <= {"ok", "closed"}
+
+
+# Broken data (negative)
+
+
+def occupation_with(essential: list[str]) -> Occupation:
+    return Occupation.model_validate(
+        {
+            "uri": "o",
+            "preferred_label": {"hu": "a"},
+            "esco_code": "1",
+            "essential_skills": essential,
+        }
+    )
+
+
+def test_a_skill_listed_twice_fails_the_build_with_a_clear_error(tmp_path: Path) -> None:
+    skill = Skill.model_validate({"uri": "s", "preferred_label": {"hu": "b"}})
+    with pytest.raises(ValueError, match="kétszer"):
+        build_catalogue([occupation_with(["s", "s"]), skill], tmp_path / "c.sqlite", RELEASE)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_relation_to_an_unknown_skill_fails_the_build(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="ismeretlen készség") as error:
+        build_catalogue([occupation_with(["missing"])], tmp_path / "c.sqlite", RELEASE)
+    assert "missing" in str(error.value)
+
+
+def test_a_relation_to_an_occupation_fails_the_build(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="ismeretlen készség"):
+        build_catalogue([occupation_with(["o"])], tmp_path / "c.sqlite", RELEASE)
+
+
+def test_a_damaged_catalogue_is_a_catalogue_error_at_query_time(tmp_path: Path) -> None:
+    path = built(tmp_path)
+    connection = sqlite3.connect(path)
+    connection.execute("UPDATE concept SET record = '{}'")
+    connection.execute("DROP TABLE label")
+    connection.commit()
+    connection.close()
+    with Catalogue.open(path, expected_release=RELEASE) as opened:
+        with pytest.raises(CatalogueCorruptError):
+            opened.get_occupation(fixture.COOK)
+        with pytest.raises(CatalogueCorruptError):
+            opened.exact_matches("occupation", "szakács")

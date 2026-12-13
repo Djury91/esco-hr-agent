@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-03-llm-mag` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8 (bevezető, Promptok, 8.2 utolsó előtti sorai), 13; ADR-002, ADR-007; `local-llm` skill |
 
@@ -36,7 +36,8 @@ Nem része a kártyának:
   `async chat(request, json_schema | None) -> RawChat`. A `RawChat` tartalmazza: `content`,
   `done_reason`, `prompt_tokens`, `output_tokens`, `queue_ms`, `duration_ms`, `server_errors`.
 - **AC-2:** `LLMClient(backend).generate_structured(request, schema)` érvényes JSON-ra a Pydantic
-  modellt adja `StructuredResult(value, calls)` alakban; `generate_text(request)` szöveget ad.
+  modellt adja `StructuredResult(value, calls)` alakban; `generate_text(request)` a szöveget
+  `TextResult(text, truncated, calls)` alakban adja.
 - **AC-3:** Érvénytelen JSON vagy séma esetén **egy** javító hívás megy (`repair_json.v1`: az
   előző válasz és a hiba szövege visszaküldve). Ha a javított válasz is érvénytelen,
   `LlmInvalidOutput` jön. Javítás után nincs második javítás (DESIGN 13: „Hurok”).
@@ -93,3 +94,4 @@ Fixture: `tests/support/llm.py` ad egy `scripted_client(responses)` segédet.
 ## Napló
 
 - 2026-12-13, implementáló (solo): a tesztek előbb, aztán a kód; `poe check` zöld (226 teszt). A hívás-rekord kapott egy `outcome` mezőt (`ok`/`invalid`/`unavailable`), az `LlmRequest` egy `history` mezőt a javító hívás üzeneteihez, a háttér `model`/`digest` tulajdonságokat. A wheel tartalmazza a `prompts/repair_json.v1.md`-t. Leggyengébb pont: a `repair_text` a Pydantic hibaüzenetét adja vissza a modellnek, és egyedi validátor hibaüzenete tartalmazhat bemeneti értéket; javítás: a validátorok üzenete ne idézze a bemenetet (T-16/T-18 sémáinál ellenőrizni).
+- 2026-12-13 – átnézés (code-reviewer) és javítás (vezénylő): szigorú JSON- és típusellenőrzés (`strict_json.py`); a modell által kitalált kulcsnév nem kerül a hibaüzenetbe; `LlmContextOverflow`; `TextResult.truncated`; a megkülönböztetett unió sémájában sem marad hivatkozás. Próba: a mérésekből megmaradt 571 érvényes valódi modellválaszt az új ellenőrzés is mind elfogadja.

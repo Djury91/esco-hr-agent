@@ -12,6 +12,7 @@ from support.llm import make_request, scripted_client
 from esco_hr_agent.config import Settings
 from esco_hr_agent.llm.base import (
     LlmCallRecord,
+    LlmContextOverflow,
     LlmInvalidOutput,
     LlmRequest,
     LlmUnavailable,
@@ -77,9 +78,11 @@ async def test_free_text_is_returned_as_it_is() -> None:
     llm = scripted_client({"summary.v1": ["Szabad szöveg."]})
 
     with recording_calls() as log:
-        text = await llm.client.generate_text(make_request("summary.v1"))
+        result = await llm.client.generate_text(make_request("summary.v1"))
 
-    assert text == "Szabad szöveg."
+    assert result.text == "Szabad szöveg."
+    assert not result.truncated
+    assert list(result.calls) == list(log)
     assert [record.prompt_name for record in log] == ["summary.v1"]
 
 
@@ -313,7 +316,7 @@ async def test_an_unexpected_key_name_stays_out_of_the_error_but_not_out_of_the_
     with pytest.raises(LlmInvalidOutput) as caught:
         await llm.client.generate_structured(make_request(), Answer)
 
-    assert caught.value.path.endswith("<extra>")
+    assert caught.value.path == "<key>"
     assert MARKER not in str(caught.value)
     assert MARKER in llm.backend.calls[1].history[1].content
 
@@ -339,3 +342,95 @@ async def test_create_llm_mock_has_no_script() -> None:
 def test_create_llm_ollama_is_not_implemented_and_does_not_fall_back() -> None:
     with pytest.raises(NotImplementedError, match="T-07"):
         create_llm(Settings(llm_backend="ollama", app_mode="normal"))
+
+
+async def test_a_cut_off_text_is_marked_truncated() -> None:
+    llm = scripted_client({"summary.v1": [MockReply("Félbehagyott mon", done_reason="length")]})
+
+    result = await llm.client.generate_text(make_request("summary.v1"))
+
+    assert result.truncated
+
+
+class Numbers(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    n: int = 0
+    f: float = 0.0
+    b: bool = False
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        '{"n": "1"}',
+        '{"n": true}',
+        '{"n": 1.5}',
+        '{"b": "yes"}',
+        '{"b": 1}',
+        '{"f": "0.5"}',
+        '{"f": NaN}',
+        '{"f": -Infinity}',
+        '{"f": 1e999}',
+        '{"n": 1, "n": 2}',
+        '{"n": 1} and more text',
+        '{"n": ' + "9" * 5000 + "}",
+        "[" * 100_000,
+        "",
+    ],
+)
+async def test_loose_or_odd_json_is_not_coerced(answer: str) -> None:
+    llm = scripted_client({"plan.v1": [answer, '{"n": 3}']})
+
+    result = await llm.client.generate_structured(make_request(), Numbers)
+
+    assert result.value.n == 3
+    assert result.calls[0].outcome == "invalid"
+    assert len(llm.backend.calls) == 2
+
+
+async def test_a_whole_number_is_fine_for_a_float() -> None:
+    llm = scripted_client({"plan.v1": ['{"f": 1}']})
+
+    result = await llm.client.generate_structured(make_request(), Numbers)
+
+    assert result.value.f == 1.0
+
+
+class Inner(BaseModel):
+    count: int
+
+
+class Outer(BaseModel):
+    by_name: dict[str, Inner]
+
+
+async def test_a_key_chosen_by_the_model_stays_out_of_the_error() -> None:
+    bad = json.dumps({"by_name": {MARKER: {"count": "x"}}})
+    llm = scripted_client({"plan.v1": [bad, bad]})
+
+    with pytest.raises(LlmInvalidOutput) as caught:
+        await llm.client.generate_structured(make_request(), Outer)
+
+    assert caught.value.path == "by_name.<key>.count"
+    assert MARKER not in repr(caught.value)
+
+
+async def test_a_repair_that_does_not_fit_the_context_is_invalid_output() -> None:
+    overflow = LlmContextOverflow("plan.v1", prompt_tokens=3900, num_predict=640, num_ctx=4096)
+    llm = scripted_client({"plan.v1": [MockReply("{", done_reason="length"), overflow]})
+
+    with recording_calls() as log, pytest.raises(LlmInvalidOutput) as caught:
+        await llm.client.generate_structured(make_request(), Answer)
+
+    assert caught.value.kind == "truncated"
+    assert [record.outcome for record in caught.value.calls] == ["invalid"]
+    assert list(log) == list(caught.value.calls)
+
+
+async def test_a_first_call_that_does_not_fit_the_context_is_raised_as_it_is() -> None:
+    overflow = LlmContextOverflow("plan.v1", prompt_tokens=4000, num_predict=640, num_ctx=4096)
+    llm = scripted_client({"plan.v1": [overflow]})
+
+    with pytest.raises(LlmContextOverflow, match="4000"):
+        await llm.client.generate_structured(make_request(), Answer)

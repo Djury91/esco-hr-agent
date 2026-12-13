@@ -1,8 +1,10 @@
 """The deterministic ESCO snapshot: gzip-compressed JSONL with a manifest (DESIGN 10.2, ADR-003).
 
-The same records always give the same bytes on every platform: records sorted by
-`(kind, uri)`, one canonical JSON object per line, UTF-8, line ending `\\n`, gzip level 9,
-modification time 0 and no file name in the gzip header.
+The same records always give the same content on every platform: records sorted by
+`(kind, uri)`, one canonical JSON object per line, UTF-8, line ending `\\n`. The manifest names it
+with `content_sha256`. The file around it is gzip level 9, modification time 0, no file name; its
+bytes are the same for every run with the same zlib, but another zlib build may compress
+differently, so `sha256` identifies one written file (the committed one), not the content.
 """
 
 import gzip
@@ -26,12 +28,14 @@ class SnapshotError(Exception):
 
 
 class SnapshotManifest(BaseModel):
-    """What a written snapshot contains; `sha256` is the hash of the written file."""
+    """What a written snapshot contains. `sha256` is the hash of the written (compressed) file,
+    `content_sha256` of the uncompressed lines."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     release: str
     sha256: str
+    content_sha256: str
     occupations: int
     skills: int
     size_bytes: int
@@ -68,11 +72,13 @@ def write_snapshot(
     if len(set(keys)) != len(keys):
         raise SnapshotError("A snapshotban ismétlődő (fajta, URI) pár van.")
     text = "".join(record_to_line(record) + "\n" for record in ordered)
-    data = _gzip_bytes(text.encode("utf-8"))
+    content = text.encode("utf-8")
+    data = _gzip_bytes(content)
     _replace_atomically(path, data)
     return SnapshotManifest(
         release=release,
         sha256=hashlib.sha256(data).hexdigest(),
+        content_sha256=hashlib.sha256(content).hexdigest(),
         occupations=sum(isinstance(record, Occupation) for record in ordered),
         skills=sum(isinstance(record, Skill) for record in ordered),
         size_bytes=len(data),

@@ -212,3 +212,32 @@ def test_all_bad_variables_are_reported_together() -> None:
 def test_config_error_is_not_a_validation_error() -> None:
     assert not issubclass(ConfigError, ValidationError)
     assert issubclass(ConfigError, Exception)
+
+
+@pytest.mark.parametrize(
+    ("variable", "value"),
+    [
+        ("TEMPERATURE", "inf"),
+        ("TEMPERATURE", "nan"),
+        ("PREFILL_TOKENS_PER_S", "inf"),
+        ("DECODE_TOKENS_PER_S", "1e400"),
+        ("LLM_MODEL", ""),
+        ("LLM_MODEL", "  "),
+        ("DATA_DIR", ""),
+        ("NUM_CTX", ""),
+        ("OLLAMA_URL", "http://"),
+        ("QDRANT_URL", "http://:6333"),
+    ],
+)
+def test_unusable_values_are_rejected(variable: str, value: str) -> None:
+    with pytest.raises(ConfigError, match=variable):
+        Settings.from_env({variable: value})
+
+
+@pytest.mark.parametrize("url", ["ftp://user:titok@host", "http://user:titok@host:11434"])
+def test_a_password_in_a_url_is_rejected_and_not_echoed(url: str) -> None:
+    with pytest.raises(ConfigError, match="OLLAMA_URL") as error:
+        Settings.from_env({"OLLAMA_URL": url})
+
+    assert "titok" not in str(error.value)
+    assert "host" in str(error.value)

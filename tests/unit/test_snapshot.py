@@ -13,6 +13,8 @@ from esco_hr_agent.esco.models import Occupation, Skill, record_to_line
 from esco_hr_agent.esco.snapshot import SnapshotError, read_snapshot, write_snapshot
 
 RELEASE = fixture.MINI_RELEASE
+# SHA-256 of the fixture's uncompressed lines; change it only together with the fixture.
+GOLDEN = "0575b9b2ac87c5cfe6483d289bbb61156cb216928cd9b6d9cca87f68199aab97"
 
 
 def write(tmp_path: Path, name: str = "snapshot.jsonl.gz") -> Path:
@@ -153,3 +155,10 @@ def test_invalid_json_is_refused(tmp_path: Path) -> None:
     path.write_bytes(gzip.compress(b"not json\n"))
     with pytest.raises(SnapshotError, match=r"1\. sor"):
         read_snapshot(path)
+
+
+def test_the_content_hash_of_the_fixture_is_the_same_on_every_platform(tmp_path: Path) -> None:
+    manifest = write_snapshot(fixture.mini_records(), tmp_path / "s.jsonl.gz", release="v1.2.1")
+
+    assert manifest.content_sha256 == GOLDEN
+    assert manifest.sha256 != manifest.content_sha256

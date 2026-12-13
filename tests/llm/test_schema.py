@@ -1,6 +1,7 @@
 """`ollama_schema`: every `$ref` inlined (T-03, AC-10)."""
 
 import json
+from typing import Annotated, Literal
 
 import pytest
 from pydantic import BaseModel, Field
@@ -59,3 +60,24 @@ def test_the_model_schema_is_not_mutated() -> None:
 def test_recursive_model_raises_instead_of_looping() -> None:
     with pytest.raises(RecursiveSchemaError, match="Tree"):
         ollama_schema(Tree)
+
+
+class Cat(BaseModel):
+    kind: Literal["cat"]
+
+
+class Dog(BaseModel):
+    kind: Literal["dog"]
+
+
+class Owner(BaseModel):
+    pet: Annotated[Cat | Dog, Field(discriminator="kind")]
+    discriminator: str
+
+
+def test_a_discriminated_union_leaves_no_reference_behind() -> None:
+    schema = ollama_schema(Owner)
+
+    assert "$defs" not in json.dumps(schema)
+    assert len(schema["properties"]["pet"]["oneOf"]) == 2
+    assert schema["properties"]["discriminator"]["type"] == "string"

@@ -2,8 +2,10 @@
 
 Rules: invalid JSON or a schema mismatch (or a cut-off answer) gets exactly one repair call,
 never a second one. `LlmUnavailable` is re-raised as it is: no repair, no retry (retries on 5xx
-belong to the backend), and never a switch to the mock backend. Every call leaves an
-`LlmCallRecord`, failed ones too, in the result and in the `call_log` of the current context.
+belong to the backend), and never a switch to the mock backend. Every call that was sent leaves
+an `LlmCallRecord`, failed ones too, in the result and in the `call_log` of the current context.
+
+An answer is taken literally: strict types (`"1"` is not a number), no duplicate keys, no `NaN`.
 """
 
 from dataclasses import dataclass, field, replace
@@ -17,6 +19,7 @@ from esco_hr_agent.llm.base import (
     ChatTurn,
     LLMBackend,
     LlmCallRecord,
+    LlmContextOverflow,
     LlmInvalidOutput,
     LlmRequest,
     LlmUnavailable,
@@ -24,7 +27,8 @@ from esco_hr_agent.llm.base import (
     call_log,
 )
 from esco_hr_agent.llm.prompts import load_prompt
-from esco_hr_agent.llm.schema import ollama_schema
+from esco_hr_agent.llm.schema import ollama_schema, property_names
+from esco_hr_agent.llm.strict_json import json_problem
 
 _MAX_REPAIR_ERRORS = 5
 _TRUNCATED = "the answer was cut off at the token limit; answer shorter"
@@ -35,6 +39,16 @@ class StructuredResult[M: BaseModel]:
     """A validated answer and the records of the calls that produced it (1 or 2)."""
 
     value: M
+    calls: tuple[LlmCallRecord, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class TextResult:
+    """A free-text answer. `truncated` means it was cut off at the token limit: the caller must
+    not present it as complete."""
+
+    text: str
+    truncated: bool
     calls: tuple[LlmCallRecord, ...]
 
 
@@ -55,12 +69,12 @@ class LLMClient:
     def __init__(self, backend: LLMBackend) -> None:
         self._backend = backend
 
-    async def generate_text(self, request: LlmRequest) -> str:
-        """Free text; the call record goes to the `call_log`."""
+    async def generate_text(self, request: LlmRequest) -> TextResult:
+        """Free text, marked if it was cut off; there is nothing to validate or to repair."""
         calls: list[LlmCallRecord] = []
         raw = await self._chat(request, None, calls, repaired=False)
         self._note(calls, request, raw, repaired=False, outcome="ok")
-        return raw.content
+        return TextResult(raw.content, raw.done_reason == "length", tuple(calls))
 
     async def generate_structured[M: BaseModel](
         self, request: LlmRequest, schema: type[M]
@@ -72,7 +86,11 @@ class LLMClient:
         if isinstance(first, BaseModel):
             return StructuredResult(first, tuple(calls))
         repair_request = _repair_request(request, first)
-        second = await self._attempt(repair_request, json_schema, schema, calls, repaired=True)
+        try:
+            second = await self._attempt(repair_request, json_schema, schema, calls, repaired=True)
+        except LlmContextOverflow:
+            # The bad answer is sent back, so a long one may leave no room for the repair.
+            second = first
         if isinstance(second, BaseModel):
             return StructuredResult(second, tuple(calls))
         raise LlmInvalidOutput(request.prompt_name, second.path, second.kind, tuple(calls))
@@ -87,7 +105,7 @@ class LLMClient:
         repaired: bool,
     ) -> M | _Problem:
         raw = await self._chat(request, json_schema, calls, repaired=repaired)
-        checked = _check(raw, schema)
+        checked = _check(raw, schema, json_schema)
         outcome: CallOutcome = "invalid" if isinstance(checked, _Problem) else "ok"
         self._note(calls, request, raw, repaired=repaired, outcome=outcome)
         return checked
@@ -144,39 +162,45 @@ class LLMClient:
             log.append(record)
 
 
-def _check[M: BaseModel](raw: RawChat, schema: type[M]) -> M | _Problem:
-    """Parse the answer strictly: no code-fence stripping, no guessing (ADR-002)."""
+def _check[M: BaseModel](
+    raw: RawChat, schema: type[M], json_schema: dict[str, Any]
+) -> M | _Problem:
+    """Parse the answer strictly: no code-fence stripping, no coercion, no guessing (ADR-002)."""
     if raw.done_reason == "length":
         return _Problem("$", "truncated", _TRUNCATED, raw.content)
+    reason = json_problem(raw.content)
+    if reason is not None:
+        return _not_json(reason, raw.content)
     try:
-        return schema.model_validate_json(raw.content)
+        return schema.model_validate_json(raw.content, strict=True)
     except ValidationError as error:
         errors = error.errors(include_url=False, include_context=False, include_input=False)
-    return _problem_of(errors, raw.content)
+    return _problem_of(errors, raw.content, property_names(json_schema))
 
 
-def _problem_of(errors: list[ErrorDetails], answer: str) -> _Problem:
+def _not_json(reason: str, answer: str) -> _Problem:
+    return _Problem("$", "not_json", f"the answer is not valid JSON ({reason})", answer)
+
+
+def _problem_of(errors: list[ErrorDetails], answer: str, names: frozenset[str]) -> _Problem:
     first = errors[0]
     if first["type"] == "json_invalid":
-        text = f"the answer is not valid JSON ({first['msg']})"
-        return _Problem("$", "not_json", text, answer)
+        return _not_json(first["msg"], answer)
     listed = "; ".join(
         f"{_path(error['loc']) or '$'}: {error['msg']}" for error in errors[:_MAX_REPAIR_ERRORS]
     )
     text = f"the JSON does not match the required shape: {listed}"
-    return _Problem(_safe_path(first), first["type"], text, answer)
+    return _Problem(_safe_path(first["loc"], names), first["type"], text, answer)
 
 
 def _path(loc: tuple[int | str, ...]) -> str:
     return ".".join(str(part) for part in loc)
 
 
-def _safe_path(error: ErrorDetails) -> str:
-    """The field path for logs. The name of an unexpected key comes from the model: hide it."""
-    loc = error["loc"]
-    if error["type"] == "extra_forbidden":
-        loc = (*loc[:-1], "<extra>")
-    return _path(loc) or "$"
+def _safe_path(loc: tuple[int | str, ...], names: frozenset[str]) -> str:
+    """The field path for logs. Only positions and field names of our own schema are shown: any
+    other key was written by the model and may hold text from the CV."""
+    return _path(tuple(p if isinstance(p, int) or p in names else "<key>" for p in loc)) or "$"
 
 
 def _repair_request(request: LlmRequest, problem: _Problem) -> LlmRequest:

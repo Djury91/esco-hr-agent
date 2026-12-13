@@ -24,11 +24,24 @@ def ollama_schema(model: type[BaseModel]) -> dict[str, Any]:
     return resolved
 
 
+def property_names(schema: dict[str, Any]) -> frozenset[str]:
+    """Every field name that occurs in an inlined schema, at any depth."""
+    names: set[str] = set(schema.get("properties", {}))
+    for value in schema.values():
+        for child in value if isinstance(value, list) else [value]:
+            if isinstance(child, dict):
+                names |= property_names(child)
+    return frozenset(names)
+
+
 def _inline(node: Any, defs: dict[str, Any], active: tuple[str, ...]) -> Any:
     if isinstance(node, list):
         return [_inline(item, defs, active) for item in node]
     if not isinstance(node, dict):
         return node
+    if "oneOf" in node:
+        # The mapping of a discriminated union points into `$defs`; Ollama does not use it.
+        node = {key: value for key, value in node.items() if key != "discriminator"}
     if "$ref" not in node:
         return {key: _inline(value, defs, active) for key, value in node.items()}
     name = _definition_name(node["$ref"], defs)

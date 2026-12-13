@@ -68,7 +68,7 @@ Nem része a kártyának:
 
 ## Megjegyzések az implementálónak
 
-- A modell digestje a `Settings`-ből jön (T-01); mock háttérnél egy rögzített `mock-digest` érték, hogy a
+- A modell digestje a `Settings`-ből jön (T-01); mock háttérnél a háttér rögzített `digest` értéke (`"mock"`, T-03), hogy a
   tesztek kulcsa stabil legyen.
 - Az eredmény sorosítása a T-16 `ExtractionResult` Pydantic-modelljéből (`model_dump_json`).
 - Az ikerpár-teszt (T-15) bájtra azonos maszkolt szövegéből azonos kulcs és így azonos eredmény következik;

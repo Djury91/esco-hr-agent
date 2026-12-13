@@ -6,9 +6,11 @@ names the variable; nothing falls back silently. The RAG constants are fitted va
 deliberately not readable from the environment.
 """
 
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Literal, Self
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 from pydantic_core import ErrorDetails
@@ -25,7 +27,7 @@ class ConfigError(Exception):
 
 
 class _Frozen(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
 
 
 class FusionWeights(_Frozen):
@@ -94,8 +96,11 @@ class Settings(_Frozen):
     @field_validator("ollama_url", "qdrant_url")
     @classmethod
     def _http_url(cls, value: str) -> str:
-        if not value.startswith(("http://", "https://")):
-            raise ValueError("http:// vagy https:// kezdetű cím kell")
+        parts = urlsplit(value)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            raise ValueError("http:// vagy https:// kezdetű cím kell, gépnévvel")
+        if "@" in parts.netloc:
+            raise ValueError("a címben nem lehet felhasználónév vagy jelszó")
         return value
 
     @field_validator("hw_profile")
@@ -126,6 +131,11 @@ class Settings(_Frozen):
         values: dict[str, Any] = {
             name: env[name.upper()] for name in cls._env_fields() if name.upper() in env
         }
+        empty = [name.upper() for name, value in values.items() if not value.strip()]
+        if empty:
+            raise ConfigError(
+                f"Üres érték: {', '.join(empty)}. Adj meg értéket, vagy töröld a változót."
+            )
         try:
             return cls.model_validate(values)
         except ValidationError as error:
@@ -142,7 +152,8 @@ def _describe(errors: list[ErrorDetails]) -> str:
 
 def _describe_one(error: ErrorDetails) -> str:
     variable = str(error["loc"][0]).upper()
-    value = error["input"]
+    # Whatever stands before an `@` may be a password: never repeat it.
+    value = re.sub(r"\S*@", "***@", str(error["input"]))
     if error["type"] == "literal_error":
         reason = f"megengedett értékek: {error.get('ctx', {}).get('expected')}"
     else:

@@ -19,6 +19,8 @@ from pathlib import Path
 from types import TracebackType
 from typing import Any, NamedTuple, Self
 
+from pydantic import ValidationError
+
 from esco_hr_agent.esco.models import Kind, Occupation, Skill, parse_record, record_to_line
 
 # `WITHOUT ROWID` stores each row once, inside its primary key; on the full release it makes the
@@ -63,7 +65,7 @@ class CatalogueReleaseError(CatalogueError):
 
 
 class CatalogueCorruptError(CatalogueError):
-    """The file is not a catalogue (not SQLite, or the meta table is missing)."""
+    """The file is not a catalogue (not SQLite, or no meta table), or its content is damaged."""
 
 
 class CatalogueClosedError(CatalogueError):
@@ -120,12 +122,16 @@ def _insert_all(
         "INSERT INTO label VALUES (?, ?, ?)",
         [(record.kind, key, record.uri) for record in records for key in _label_keys(record)],
     )
+    skill_uris = {record.uri for record in records if isinstance(record, Skill)}
     for record in records:
         if isinstance(record, Occupation):
-            _insert_relations(connection, record)
+            _insert_relations(connection, record, skill_uris)
 
 
-def _insert_relations(connection: sqlite3.Connection, occupation: Occupation) -> None:
+def _insert_relations(
+    connection: sqlite3.Connection, occupation: Occupation, skill_uris: set[str]
+) -> None:
+    """Every relation must point to a skill of the same snapshot, once."""
     both = set(occupation.essential_skills) & set(occupation.optional_skills)
     if both:
         raise ValueError(
@@ -133,6 +139,12 @@ def _insert_relations(connection: sqlite3.Connection, occupation: Occupation) ->
         )
     links = [(uri, 1) for uri in occupation.essential_skills]
     links += [(uri, 0) for uri in occupation.optional_skills]
+    linked = {uri for uri, _ in links}
+    if len(linked) != len(links):
+        raise ValueError(f"{occupation.uri}: ugyanaz a készség kétszer szerepel a listában.")
+    if linked - skill_uris:
+        unknown = ", ".join(sorted(linked - skill_uris))
+        raise ValueError(f"{occupation.uri}: ismeretlen készségre mutat ({unknown}).")
     connection.executemany(
         "INSERT INTO relation VALUES (?, ?, ?, ?)",
         [(occupation.uri, uri, flag, number) for number, (uri, flag) in enumerate(links)],
@@ -225,13 +237,19 @@ class Catalogue:
         with self._lock:
             if self._connection is None:
                 raise CatalogueClosedError("A katalógus le van zárva.")
-            return [tuple(row) for row in self._connection.execute(sql, parameters).fetchall()]
+            try:
+                return self._connection.execute(sql, parameters).fetchall()
+            except sqlite3.DatabaseError as error:
+                raise CatalogueCorruptError(f"A katalógus sérült: {error}.") from error
 
     def _record(self, uri: str, kind: Kind) -> Occupation | Skill:
         rows = self._query("SELECT record FROM concept WHERE uri = ? AND kind = ?", (uri, kind))
         if not rows:
             raise UnknownUri(uri, kind)
-        return parse_record(rows[0][0])
+        try:
+            return parse_record(rows[0][0])
+        except ValidationError as error:
+            raise CatalogueCorruptError(f"A katalógus sérült rekordja: {uri}.") from error
 
     def get_occupation(self, uri: str) -> Occupation:
         """The occupation record; a missing URI or a skill URI raises `UnknownUri`."""

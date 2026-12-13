@@ -5,7 +5,7 @@ order, one per call of that prompt. The repair call of the client has the *same 
 as the call it repairs (its `history` is not empty), so it takes the next answer of the same
 list: `{"plan.v1": [bad_answer, good_answer]}` scripts a repair that succeeds, and
 `{"plan.v1": [bad_answer, bad_answer]}` one that fails. An item is a string (JSON text, done
-reason `stop`), a `MockReply` (to choose the done reason) or an `LlmUnavailable` (raised).
+reason `stop`), a `MockReply` (to choose the done reason) or an `LlmError` (raised).
 
 Instead of a list a prompt name can map to a function `LlmRequest -> str`. Branches that run
 in parallel finish in no fixed order, so such a function must take the answer from the request
@@ -21,7 +21,13 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Self
 
-from esco_hr_agent.llm.base import LlmRequest, LlmUnavailable, RawChat, estimate_tokens
+from esco_hr_agent.llm.base import (
+    LlmError,
+    LlmRequest,
+    LlmUnavailable,
+    RawChat,
+    estimate_tokens,
+)
 
 
 class UnscriptedCall(Exception):  # noqa: N818 - the name is fixed by the card
@@ -36,7 +42,7 @@ class MockReply:
     done_reason: str | None = "stop"
 
 
-ScriptItem = str | MockReply | LlmUnavailable
+ScriptItem = str | MockReply | LlmError
 Script = Sequence[ScriptItem] | Callable[[LlmRequest], str]
 
 
@@ -86,7 +92,7 @@ class MockBackend:
         item = self._next(request)
         if self._delay_s is not None:
             await asyncio.sleep(self._delay_s(request))
-        if isinstance(item, LlmUnavailable):
+        if isinstance(item, LlmError):
             raise item
         reply = item if isinstance(item, MockReply) else MockReply(item)
         return RawChat(
