@@ -9,6 +9,15 @@ ESCO (European Skills, Competences, Qualifications and Occupations) is the EU's 
 multilingual classification. We use the **Hungarian (`hu`)** texts as the primary corpus, with
 English as a marked fallback.
 
+## The pinned release: v1.2.1 (full fetch of 2026-12-11, `spikes/esco-fetch/README.md`)
+
+- **3 039 occupations, 13 939 skills**; every concept has a `hu` and an `en` preferred label and
+  description. Hungarian alternative labels: 87% of the occupations, 14% of the skills.
+- 17 013 requests, 0 errors, 28 minutes at 6 parallel requests; 425 MB raw.
+- `hiddenLabel` is always empty; no skill is essential and optional for the same occupation.
+- The `/search` `offset` is a **page index**. The API's own `_links` drop the version pin: never
+  follow them, build every request with `selectedVersion=v1.2.1`.
+
 ## Measured facts (from an earlier extraction of release v1.2.0)
 
 - The REST API (`https://ec.europa.eu/esco/api`) needs **no login and no key**; 8 parallel
@@ -22,7 +31,7 @@ English as a marked fallback.
 
 ## Traps (each one silently produces an incomplete catalogue)
 
-1. **Pin the release.** Always pass `selectedVersion=…` (e.g. `v1.2.0`). Without it, two runs
+1. **Pin the release.** Always pass `selectedVersion=v1.2.1`. Without it, two runs
    can return two different corpora.
 2. **The ISCO tree is not the full list.** Walking `taxonomy` → `narrowerConcept` →
    `narrowerOccupation` reached only ~58% of occupations in an earlier measurement. Also follow

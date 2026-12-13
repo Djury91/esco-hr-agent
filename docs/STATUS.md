@@ -25,8 +25,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
 | T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
 | T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
-| T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-08-esco-letolto` | – |
-| T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | new | `feat/t-09-normalizalas-snapshot` | – |
+| T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/cs-03-esco-adat` | – |
+| T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | new | `feat/cs-03-esco-adat` | – |
 | T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | new | `feat/t-10-bm25-es-fuzio` | – |
 | T-11 | Beágyazó (e5-small ONNX) és a modellfájl letöltése, ellenőrzése (1. szelet, solo) | M | T-01 | new | `feat/t-11-beagyazo` | – |
 | T-12 | Qdrant-tár és a hibrid kereső (1. szelet, solo) | M | T-04, T-10, T-11 | new | `feat/t-12-qdrant-es-hibrid-kereso` | – |

@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-02, T-08 |
 | Állapot | new |
-| Ág | `feat/t-09-normalizalas-snapshot` |
+| Ág | `feat/cs-03-esco-adat` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.2 (2., 3., 4. lépés, `Source` protokoll), 13 (katalógus); ADR-003; STATUS Q7, Q17 |
 
 ## Cél
@@ -23,7 +23,7 @@ Módosítható fájlok:
 - `src/esco_hr_agent/esco/normalise.py`, `verify.py`, `snapshot_build.py`, `source.py`
   (`Source` protokoll, `SnapshotSource`, `RawDirSource`; DESIGN 17: az `esco/` a forrás-adapterek és
   a normalizálás helye), `src/esco_hr_agent/ingest/cli.py` (`snapshot` alparancs)
-- `data/snapshot/esco-v1.2.1-hu-en.jsonl.gz`, `data/snapshot/esco-v1.2.1-hu-en.manifest.json`
+- `data/snapshot/esco-v1.2.1-hu-en.jsonl.gz`, `data/snapshot/esco-v1.2.1-hu-en.manifest.json`, `data/snapshot/README.md`
 - `.pre-commit-config.yaml` (a `check-added-large-files` 500 KB-os korlátja alól csak a `data/snapshot/` kivétel;
   a korlát máshol marad)
 - `tests/ingest/test_normalise.py`, `tests/ingest/test_verify.py`, `tests/ingest/test_snapshot_build.py`,
@@ -58,6 +58,9 @@ Nem része a kártyának:
 - **AC-10 (kézi):** A snapshotot a helyi nyers adatból az implementáló építi:
   `uv run poe ingest snapshot --raw data/raw/esco/v1.2.1`, majd commitolja. A spike-beli hash
   (`346f8d6f…`) csak akkor egyezik, ha a séma is azonos; az új hash a naplóba kerül.
+- **AC-11:** A `data/snapshot/README.md` (magyarul) tartalmazza az ESCO forrásmegjelölést és az „átalakított változat”
+  jelölést a DESIGN 12 láblécszövegével, a kiadást, a tartalmat (`hu`+`en` részhalmaz) és az újraépítés parancsát: a repó
+  nyilvános, ezért a jelölés az adattal együtt kerül ki, nem csak a fő README-vel (T-48).
 
 ## Tesztterv
 
@@ -73,6 +76,7 @@ Nem része a kártyának:
 | AC-8 | `tests/ingest/test_snapshot_build.py` | mindkét `Source`; sérült snapshot hash | mock |
 | AC-9 | `tests/ingest/test_real_snapshot.py` | méret, hash, darabszámok | mock (repóbeli fájl) |
 | AC-10 | – | kézi build és commit | – |
+| AC-11 | `tests/ingest/test_real_snapshot.py` | a forrásmegjelölés kulcsszavai | mock (repóbeli fájl) |
 
 ## Megjegyzések az implementálónak
 

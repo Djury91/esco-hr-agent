@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-01 |
 | Állapot | new |
-| Ág | `feat/t-08-esco-letolto` |
+| Ág | `feat/cs-03-esco-adat` |
 | Design-hivatkozás | `docs/DESIGN.md` § 10.1, 10.2 (1. lépés); ADR-003; `esco-data` skill |
 
 ## Cél
@@ -82,6 +82,8 @@ oldalméret 2, 28 nyelvű mezők, `hasEssentialSkill`/`hasOptionalSkill` hivatko
 - Kiindulás (másolni, nem importálni): `spikes/esco-fetch/fetch.py` (`Api`, `enumerate_kind`,
   `get_page`, `worker`, `write_manifest`, `check`, `remove_stale_temp_files`) és a README 4. fejezete
   (a csapdák). A spike-ban a `Progress` és `report_run` kimenete is hasznos.
+- A `check` a meglévő helyi letöltést (`data/raw/esco/v1.2.1/`, a spike manifestjével) is elfogadja; ezt kézzel futtatva
+  igazold, a mappába írás nélkül.
 - 6 párhuzamos kérés alapból. Az egy-futásos kérésszám (17 013) és az idő (28 perc) a DESIGN 10.2 szerinti
   mért érték, nem teszt.
 - Windows: a `uv run` leállítása nem állítja le a gyerekfolyamatot (E0 3. csapda); ezt a README-ben ne
