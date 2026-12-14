@@ -123,6 +123,8 @@ Nem része a kártyának:
 - A T-22-ből: az API indítása `python -m esco_hr_agent.api.app`; a konténerben `API_HOST=0.0.0.0` kell (az alap `127.0.0.1`), a port `API_PORT` (alap 8000). A `STATE_DIR` az `app-state` kötetre mutasson: ott van a
   `cv_store.sqlite` és a `checkpoints.sqlite`. Az `api` kép a `ml` és az `api` függőségi csoportot telepíti.
 - A `/ready` a legelső indításkor a modellfájl ellenőrzése (hidegen kb. 11 s) és a bemelegítés (legfeljebb 120 s) után lesz 200: a healthcheck `start_period` értéke ezt fedje le.
+- A szerver leálláskor 5 s után szakítja meg a nyitott folyamokat (`api/app.py`), utána zárja a fájljait: az `api` szolgáltatás `stop_grace_period`
+  értéke legalább 15 s legyen, hogy a Docker ne lője le közben.
 
 ## Napló
 

@@ -40,7 +40,7 @@ from support.assess import (
     match_rig,
     task_of,
 )
-from support.esco import COOK, COOK_ESSENTIAL
+from support.esco import COOK, COOK_ESSENTIAL, WAITER
 from support.extraction import answer, skill
 from support.graph import GraphRig
 from support.matching import NOT_IN_CATALOGUE, has, has_not, occupation_ref
@@ -740,3 +740,94 @@ async def test_ac10_the_injected_line_is_not_in_a_continuation_call_either(
     assert _extract_calls(rig) == calls
     assert "kötelező készségei mind megvannak" not in everything_sent(rig.backend)
     assert occupation_ref(esco_catalogue, COOK).uri == COOK
+
+
+# --- T-24 AC-15: the assessment knows the occupation it was made for ----------------------------
+
+
+def _partial_case() -> CvCase:
+    base = detailed_cv("cv-1", "alfa", calls=2)
+    return dataclasses.replace(base, pages=(base.pages[0], LlmUnavailable("down")))
+
+
+STATUS_CASES = [
+    pytest.param(kitchen_cv("cv-1", "alfa"), None, "ok", id="ok"),
+    pytest.param(_partial_case(), None, "partial", id="a continuation call failed"),
+    pytest.param(headers_only_cv("cv-1", "alfa"), None, "unreadable", id="unreadable"),
+    pytest.param(
+        dataclasses.replace(kitchen_cv("cv-1", "alfa"), pages=(LlmUnavailable("down"),)),
+        None,
+        "llm_error",
+        id="the model is down",
+    ),
+    pytest.param(
+        kitchen_cv("cv-1", "alfa"),
+        {"alfa-hobbi": ToolUnavailable("search_esco", "az index leállt")},
+        "llm_error",
+        id="the node failed with an exception",
+    ),
+]
+
+
+@pytest.mark.parametrize(("case", "scripted", "status"), STATUS_CASES)
+async def test_t24_ac15_every_branch_fills_in_the_occupation_it_assessed_for(
+    esco_catalogue: Catalogue, case: CvCase, scripted: dict[str, Any] | None, status: str
+) -> None:
+    rig = _rig(esco_catalogue, case, scripted=scripted)
+
+    assessment = _only(await _assess(rig, task_of(esco_catalogue, case)))
+
+    assert assessment.status == status
+    assert assessment.occupation_uri == COOK
+
+
+async def test_t24_ac15_the_field_is_the_occupation_of_the_task_not_a_constant(
+    esco_catalogue: Catalogue,
+) -> None:
+    # no skill of the cook that the waiter lacks may be offered: the search would be refused
+    case = case_of("cv-1", "alfa", [EXACT_S1, EXACT_S3])
+    rig = _rig(esco_catalogue, case)
+    task = task_of(esco_catalogue, case).model_copy(
+        update={"occupation": occupation_ref(esco_catalogue, WAITER)}
+    )
+
+    assessment = _only(await _assess(rig, task))
+
+    assert assessment.occupation_uri == WAITER
+    links = esco_catalogue.skills_of(WAITER)
+    assert [row.uri for row in assessment.rows] == [*links.essential, *links.optional]
+
+
+@pytest.mark.parametrize(
+    "case",
+    [kitchen_cv("cv-1", "alfa"), headers_only_cv("cv-1", "alfa")],
+    ids=["readable", "unreadable"],
+)
+async def test_t24_ac15_without_an_occupation_the_field_is_none(
+    esco_catalogue: Catalogue, case: CvCase
+) -> None:
+    rig = _rig(esco_catalogue, case)
+    task = task_of(esco_catalogue, case).model_copy(
+        update={"mode": "skills_only", "occupation": None}
+    )
+
+    assessment = _only(await _assess(rig, task))
+
+    assert assessment.occupation_uri is None
+    assert (assessment.rows, assessment.gap) == ((), None)
+
+
+def test_t24_ac15_an_assessment_written_before_the_field_existed_loads_with_none() -> None:
+    old = '{"cv_id": "cv-1", "alias": "A jelölt", "status": "ok"}'
+
+    loaded = CandidateAssessment.model_validate_json(old)
+
+    assert loaded.occupation_uri is None
+    assert CandidateAssessment.model_validate_json(loaded.model_dump_json()) == loaded
+
+
+def test_t24_ac15_the_occupation_survives_a_round_trip_through_json() -> None:
+    stamped = CandidateAssessment(cv_id="cv-1", alias="A jelölt", status="ok", occupation_uri=COOK)
+
+    assert CandidateAssessment.model_validate_json(stamped.model_dump_json()) == stamped
+    assert stamped.occupation_uri == COOK

@@ -42,5 +42,8 @@ desktop.ini
 # The task description PDF stays local
 *.pdf
 
+# Working copies of parallel agents (git worktrees)
+.claude/worktrees/
+
 # Claude Code local settings
 .claude/settings.local.json

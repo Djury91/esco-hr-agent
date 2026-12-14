@@ -42,6 +42,19 @@ múlik, hogy a rendszer nem talál ki készséget, nem enged ki személyes adato
 jóváhagyás nélkül. A többi kártyánál az implementáló maga írja a teszteket, a kód előtt (`solo`).
 Az M méretű kártyát az implementer ágens készíti el, az S méretűt a vezénylő (STATUS Q101).
 
+**Két szál** (STATUS Q114, Q115): egyszerre legfeljebb két csomag készül, külön munkapéldányban (git worktree) és külön
+ágon. Próba: a 10. és a 12. csomag. Az összevonás egyesével megy, utána a másik ág a friss `main`-re kerül. Visszaállunk egy
+szálra, ha az összevonásnál kézzel kell ütközést feloldani, vagy a párhuzamos futás miatt buknak tesztek.
+
+| 1. szál | 2. szál |
+|---|---|
+| T-25, T-26, T-27, T-28 (felület, Docker) | T-30, T-32, T-31, T-33, T-34 (interjú, PDF) |
+| T-40, T-41, T-42 (értékelő kód) | T-45, T-46 (terheléses kód) |
+
+Sorban, csendes gépen: T-29, T-37, T-44, T-47 és minden valódi modellfutás. Egyszerre csak egy: teljes `poe check`,
+Docker- és indexépítés, mutációs futás (Q116); két szál alatt az ágens csak a kártyája tesztjeit futtatja, a teljes ellenőrzést a vezénylő. Közös fájlok, amelyekre összevonáskor figyelni kell:
+`pyproject.toml`, `uv.lock`, `llm/demo_mock.py` (T-25, T-33).
+
 ## Pontosítások a tervhez (STATUS Q94)
 
 A kártyák írásakor és átnézésekor ezek a hézagok derültek ki a DESIGN.md-ben. 2026-12-13-án bekerültek

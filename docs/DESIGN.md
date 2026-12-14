@@ -824,7 +824,7 @@ nem.
 | `POST /v1/sessions` | Új munkamenet; visszaadja a `session_id`-t. |
 | `DELETE /v1/sessions/{id}` | Törli a munkamenetet, a feltöltött CV-ket, a hozzájuk tartozó kinyerési gyorsítótárat, a megerősítéseket és a checkpointokat. |
 | `POST /v1/sessions/{id}/cvs` | CV feltöltése (PDF vagy szöveg). Visszaad: `cv_id`, alias, oldalszám, becsült feldolgozási idő. |
-| `POST /v1/sessions/{id}/messages` | Új üzenet; **SSE-folyamot** ad vissza (lásd lent). |
+| `POST /v1/sessions/{id}/messages` | Új üzenet; **SSE-folyamot** ad vissza (lásd lent). Egy munkamenetben egyszerre egy futás mehet, a második kérés 409 (a kérdésre váró futás nem számít futónak). |
 | `POST /v1/runs/{thread_id}/resume` | Megszakított futás folytatása (`clarify` vagy `approval` érték, validálva). SSE. |
 | `PUT /v1/sessions/{id}/confirmations` | Készség-megerősítések mentése kötegben; LLM nélkül újraszámol, és a friss listát adja vissza (11.3). |
 | `GET /v1/sessions/{id}/cvs/{cv_id}/masked` | A maszkolt, számozott CV a megerősítési táblázat mellé (11.3). |
@@ -836,15 +836,19 @@ nem.
 SSE-események: `node_start`, `node_end` (időtartam, LLM-hívások, tokenek, újrapróbálások), `rag`
 (lekérdezések, találatok pontszámmal, ítélet), `candidate` (egy jelölt eredménye, amint elkészül),
 `interrupt` (típus és payload), `final` (válasz, hivatkozások, állapot), `error` (kód, üzenet). A
-gráf `astream`-mel fut `updates` és `custom` módban, `subgraphs=True` mellett, hogy a RAG-algráf
-lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik meg).
+gráf `astream`-mel fut `updates` és `tasks` módban, `subgraphs=True` mellett, hogy a RAG-algráf
+lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik meg). A `node_end` összegei a
+gyorsítótárból jött hívásokat nem számolják. A záró esemény akkor megy ki, amikor a szál már szabad. Ha a kliens bontja a kapcsolatot, vagy
+törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyamok 5 másodpercet kapnak, utána a futások leállnak.
 
 ### 11.2 Felület (Streamlit)
 
 - **Csevegés** a fő sávban, magyarul.
 - **Oldalsáv:** CV-feltöltés (és a beépített szintetikus minták közül választás), interjúztatói
   naptár kiválasztása, a futó modell és a hardverprofil kiírása, gyorsgombok a négy használati
-  esetre (ezek `intent_hint`-et küldenek). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV).
+  esetre (ezek `intent_hint`-et küldenek; a CV-illesztés és az interjú gombja a már kiválasztott
+  foglalkozásra szól, addig tiltott, és megnevezi azt, mert hinttel a terv nem olvassa ki az üzenetből az új
+  foglalkozást, STATUS Q113). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV).
 - **„Az ágens lépései” panel:** a csomópontok sorrendje élőben, időtartammal, LLM-hívásokkal,
   tokenekkel, várakozással és újrapróbálással; a `Send`-ágak jelöltenként.
 - **„RAG eredmény” panel:** a kipróbált lekérdezések, a találatok (név, URI, rang, koszinusz-

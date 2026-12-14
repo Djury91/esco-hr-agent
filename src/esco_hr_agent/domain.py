@@ -226,7 +226,11 @@ class SkillGapResult(_Model):
 
 
 class CandidateAssessment(_Model):
-    """The result for one CV; the reducer keeps one per `cv_id`, in upload order."""
+    """The result for one CV; the reducer keeps one per `cv_id`, in upload order.
+
+    `occupation_uri` is the occupation the rows were built for (`None`: none, or saved before the
+    field existed), so a later change of the session's occupation cannot reuse them (T-24).
+    """
 
     cv_id: str
     alias: str
@@ -237,6 +241,7 @@ class CandidateAssessment(_Model):
     unread_lines: tuple[int, ...] = ()
     drops: dict[str, int] = Field(default_factory=dict)
     gap: SkillGapResult | None = None
+    occupation_uri: str | None = None
 
 
 class CandidateTask(_Model):

@@ -40,8 +40,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | done | `feat/cs-07-ertekeles-es-valasz` | 2026-12-14, csomag-átnézés után |
 | T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | done | `feat/cs-08-modell-es-api` | 2026-12-14, csomag-átnézés után |
-| T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
-| T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | new | `feat/t-24-megerosites-es-esco-vegpont` | – |
+| T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | done | `feat/cs-09-futtatas-es-megerosites` | 2026-12-14, csomag-átnézés után |
+| T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | done | `feat/cs-09-futtatas-es-megerosites` | 2026-12-14, csomag-átnézés után |
 | T-25 | Bemutató önéletrajzok és a bemutató mock háttér (1. szelet, solo) | M | T-03, T-04, T-06, T-15, T-16, T-21 | new | `feat/t-25-bemutato-cv-k-es-mock` | – |
 | T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet, solo) | M | T-23, T-25 | new | `feat/t-26-felulet-alap` | – |
 | T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet, solo) | M | T-24, T-26 | new | `feat/t-27-felulet-keszseg-megerosites` | – |
@@ -186,12 +186,15 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q109 | A `cv_skills`-nél sem ír a modell összefoglalót: az is személyről szólna, ugyanazzal a hibalehetőséggel. A válasz a CV-nkénti táblázat, kódból. | T-34, DESIGN 4.2, 8.3, 9.1 |
 | Q110 | A Q105 szigorítása: egy- és kétszavas kifejezésnél minden szó legyen benne a CV-sorban, hosszabbnál legalább a fele. Egy téves automatikus megerősítés rosszabb, mint egy plusz kattintás. | T-18, ADR-006, ADR-013, DESIGN 6.2 |
 | Q111 | A 8. csomag lezárása a megszakítás után a megszokott rendben: teljes `poe check`, a T-22 commitja, közös átnézés, javítások, push, PR, zöld CI után összevonás. | F3, 8. csomag |
+| Q112 | A Q110 pontosítása (beépítve): a kétbetűs nevek (`C#`, `R`, `3D`, `10`) hosszabb kifejezésnél is kellenek a CV-sorban; csak a névelő, kötőszó, igekötő és rag hagyható ki. | T-18, ADR-013, DESIGN 6.2 |
+| Q113 | A felület gyorsgombjai a már kiválasztott foglalkozásra szólnak: a CV-illesztés és az interjú gombja addig tiltott, amíg nincs ilyen, és a gomb megnevezi, melyikre indul. A beírt szöveg mindig gomb nélküli kérés, ezt a modell értelmezi. Ok: gombnál a terv modell nélkül készül, és az üzenetben megnevezett új foglalkozást nem veszi észre. | T-26 |
+| Q114 | Két szál: egyszerre legfeljebb két ágens, külön munkapéldányban (git worktree), és a vezénylő ellenőrzése közben is fut a következő független kártya. Sorban marad: valódi modell, mérés (T-29, T-37, T-44, T-47), összevonás. Becslés 22 kártyára, kártyánként 35 perc ellenőrzéssel: 27 óra helyett kb. 15; a harmadik ágens nem gyorsít. | CLAUDE.md, `docs/tasks/README.md` |
+| Q115 | Próba a 10. (T-25–T-27) és a 12. csomagon (T-30–T-32); visszaállás az egy szálra, ha az összevonásnál ütközést kell kézzel feloldani, vagy a párhuzamos futás miatt tesztek buknak. | `docs/tasks/README.md` |
+| Q116 | A gép terhelése a korlát, a használati keret nem: a nehéz lépések (teljes `poe check`, Docker- és indexépítés, mutációs futás, modellfutás, mérés) külön, egyesével futnak. | CLAUDE.md, `docs/tasks/README.md` |
 
 ### Nyitott
 
-| Azonosító | Javaslat | Hol |
-|---|---|---|
-| Q112 | A Q110 pontosítása (beépítve): a kétbetűs nevek (`C#`, `R`, `3D`, `10`) hosszabb kifejezésnél is kellenek a CV-sorban; csak a névelő, kötőszó, igekötő és rag hagyható ki. | T-18, ADR-013, DESIGN 6.2 |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
@@ -201,6 +204,6 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 
 1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
 2. **F2 lezárva** (Q91–Q94): 48 kártya, 19 munkacsomag, a terv 21 pontosítása átvezetve a DESIGN-ba.
-3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag), a valódi ESCO-adat (3. csomag) a hibrid kereső a betöltővel (4. csomag) és a három őr (maszkolás, bemeneti kapu, hivatkozás-ellenőrző; 5. csomag), a CV-illesztés a válasszal (6–7. csomag), a modell-háttér és az API alapja (8. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
+3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag), a valódi ESCO-adat (3. csomag) a hibrid kereső a betöltővel (4. csomag) és a három őr (maszkolás, bemeneti kapu, hivatkozás-ellenőrző; 5. csomag), a CV-illesztés a válasszal (6–7. csomag), a modell-háttér és az API alapja (8. csomag), az üzenet, a futás és a készség-megerősítés végpontjai (9. csomag) kész. Innen két szálon megy tovább (Q114–Q116): 1. szál a felület és a Docker (T-25–T-28), 2. szál az interjú (12. csomag, `feat/cs-12-idopont-meghivo-kerdesek`). Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
 4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 8,5 óra, két éjszaka (DESIGN 15.4, 16.1).
 5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

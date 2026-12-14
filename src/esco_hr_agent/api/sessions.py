@@ -2,9 +2,11 @@
 
 `DELETE` and the expiry job both call `erase_session`, so what one removes the other removes: the
 CVs, the messages, the confirmations (the store), the entries of the extraction cache and the
-checkpoints of every thread of the session. The order is chosen for a cut run: the thread ids are
-read from the session first and the session leaves the store last, so a failure in between leaves
-a session that a second call erases completely.
+checkpoints of every thread of the session. The order is chosen for a cut run: the runs of the
+session are stopped first and waited for (a run that is still alive would write a checkpoint after
+the delete, with nobody to own it), then the thread ids are read from the session and the session
+leaves the store last, so a failure in between leaves a session that a second call erases
+completely.
 """
 
 import asyncio
@@ -42,14 +44,16 @@ async def delete_session(session: LiveSession, runtime: RuntimeDep) -> Response:
 
 async def erase_session(runtime: Runtime, session_id: str) -> None:
     """Remove everything of the session; an unknown id is nothing to do."""
-    session = runtime.store.get_session(session_id, expired_too=True)
-    if session is None:
-        return
-    for thread_id in session.thread_ids:
-        await runtime.checkpointer.adelete_thread(thread_id)
-    await _flush_checkpoint_log(runtime)
-    runtime.cache.drop_session(session_id)
-    await asyncio.to_thread(runtime.store.delete_session, session_id)
+    with runtime.runs.erasing(session_id):  # from now on no run of the session can start
+        await runtime.runs.stop_session(session_id)
+        session = runtime.store.get_session(session_id, expired_too=True)
+        if session is None:
+            return
+        for thread_id in session.thread_ids:
+            await runtime.checkpointer.adelete_thread(thread_id)
+        await _flush_checkpoint_log(runtime)
+        runtime.cache.drop_session(session_id)
+        await asyncio.to_thread(runtime.store.delete_session, session_id)
 
 
 async def _flush_checkpoint_log(runtime: Runtime) -> None:

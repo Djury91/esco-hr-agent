@@ -7,6 +7,7 @@ the write-ahead log, and the API alone would never show it.
 import hashlib
 import logging
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Annotated, Any
 
@@ -23,7 +24,8 @@ from api.api_rig import (
     runtime_of,
     wait_for,
 )
-from esco_hr_agent.api.cv_store import CvStore, StoredCv
+from api.confirm_rig import Overlap
+from esco_hr_agent.api.cv_store import CvStore, Session, StoredCv, UnknownSession
 from esco_hr_agent.api.deps import owned_cv
 from esco_hr_agent.domain import CandidateAssessment, Confirmation
 from esco_hr_agent.extraction.cache import cache_key, session_scope
@@ -416,5 +418,176 @@ def test_the_contact_is_the_first_address_of_the_cv(world: World) -> None:
 
         assert store.resolve_contact(with_two.cv_id) == "zoltan.elso@example.hu"
         assert store.resolve_contact(with_none.cv_id) is None
+    finally:
+        store.close()
+
+
+# T-24 AC-16: merging decisions into the session, under the lock of the store
+
+OTHER_OCCUPATION = "http://data.europa.eu/esco/occupation/fixture-0002"
+OTHER_SKILL = "http://data.europa.eu/esco/skill/fixture-0002"
+
+
+def _decision(cv_id: str, skill: str, decision: str, occupation: str = OCCUPATION) -> Confirmation:
+    line = 2 if decision == "has" else None
+    return Confirmation(
+        cv_id=cv_id,
+        occupation_uri=occupation,
+        skill_uri=skill,
+        decision=decision,  # type: ignore[arg-type]
+        line=line,
+    )
+
+
+def test_t24_ac16_a_merge_replaces_by_key_and_keeps_every_other_decision(world: World) -> None:
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        session = store.create_session()
+        sid = session.session_id
+        cv_id = store.add_cv(sid, "Szakács", "0", limit=5).cv_id
+        other_cv = store.add_cv(sid, "Pincér", "1", limit=5).cv_id
+        store.set_occupation(sid, OCCUPATION)
+        store.put_assessment(sid, CandidateAssessment(cv_id=cv_id, alias="A jelölt", status="ok"))
+        old = _decision(cv_id, SKILL, "has")
+        kept = [
+            _decision(cv_id, OTHER_SKILL, "has_not"),  # another skill
+            _decision(other_cv, SKILL, "has_not"),  # another CV
+            _decision(cv_id, SKILL, "has_not", OTHER_OCCUPATION),  # another occupation
+        ]
+        store.set_confirmations(sid, (old, *kept))
+        before = store.get_session(sid)
+        assert before is not None
+        new = _decision(cv_id, SKILL, "has_not")
+
+        merged = store.merge_confirmations(sid, (new,))
+
+        assert isinstance(merged, Session)
+        assert len(merged.confirmations) == 4
+        assert set(merged.confirmations) == {new, *kept}
+        assert merged == store.get_session(sid)
+        # nothing but the confirmations moved
+        assert merged == Session(
+            session_id=before.session_id,
+            created_at=before.created_at,
+            cvs=before.cvs,
+            occupation_uri=OCCUPATION,
+            confirmations=merged.confirmations,
+            assessments=before.assessments,
+            thread_count=before.thread_count,
+            message_refs=before.message_refs,
+        )
+    finally:
+        store.close()
+
+
+def test_t24_ac16_a_merge_of_new_keys_adds_to_what_is_there_and_nothing_changes_for_no_items(
+    world: World,
+) -> None:
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        sid = store.create_session().session_id
+        cv_id = store.add_cv(sid, "Szakács", "0", limit=5).cv_id
+        first, second = _decision(cv_id, SKILL, "has"), _decision(cv_id, OTHER_SKILL, "has_not")
+
+        store.merge_confirmations(sid, (first,))
+        merged = store.merge_confirmations(sid, (second,))
+        unchanged = store.merge_confirmations(sid, ())
+
+        assert set(merged.confirmations) == {first, second}
+        assert unchanged == merged
+    finally:
+        store.close()
+
+
+def test_t24_ac16_a_merge_is_written_to_the_file(world: World) -> None:
+    path = world.state_dir / "cv_store.sqlite"
+    store = CvStore(path, ttl_hours=24, clock=world.clock)
+    try:
+        sid = store.create_session().session_id
+        cv_id = store.add_cv(sid, "Szakács", "0", limit=5).cv_id
+        kept = _decision(cv_id, SKILL, "has")
+        store.merge_confirmations(sid, (kept,))
+    finally:
+        store.close()
+
+    reopened = CvStore(path, ttl_hours=24, clock=world.clock)
+    try:
+        session = reopened.get_session(sid)
+        assert session is not None and session.confirmations == (kept,)
+    finally:
+        reopened.close()
+
+
+def test_t24_ac16_a_merge_into_an_unknown_or_expired_session_raises_unknown_session(
+    world: World,
+) -> None:
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        sid = store.create_session().session_id
+        cv_id = store.add_cv(sid, "Szakács", "0", limit=5).cv_id
+        item = _decision(cv_id, SKILL, "has")
+
+        with pytest.raises(UnknownSession):
+            store.merge_confirmations("nincs-ilyen", (item,))
+        world.clock.advance(25)
+        with pytest.raises(UnknownSession):
+            store.merge_confirmations(sid, (item,))
+        assert store.get_session(sid, expired_too=True) is not None
+        stored = store.get_session(sid, expired_too=True)
+        assert stored is not None and stored.confirmations == ()  # nothing slipped in
+    finally:
+        store.close()
+
+
+def test_t24_ac16_a_merge_that_cannot_be_written_changes_nothing_in_memory(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        sid = store.create_session().session_id
+        cv_id = store.add_cv(sid, "Szakács", "0", limit=5).cv_id
+        kept = _decision(cv_id, SKILL, "has")
+        store.merge_confirmations(sid, (kept,))
+        with monkeypatch.context() as patch:
+            patch.setattr(store, "_connection", _NoCommit(store._connection))
+            with pytest.raises(sqlite3.OperationalError):
+                store.merge_confirmations(sid, (_decision(cv_id, OTHER_SKILL, "has_not"),))
+
+        session = store.get_session(sid)
+        assert session is not None and session.confirmations == (kept,)
+    finally:
+        store.close()
+
+
+def test_t24_ac16_two_merges_at_the_same_time_lose_no_decision(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        sid = store.create_session().session_id
+        cv_id = store.add_cv(sid, "Szakács", "0", limit=5).cv_id
+        first, second = _decision(cv_id, SKILL, "has"), _decision(cv_id, OTHER_SKILL, "has_not")
+        overlap = Overlap(store, monkeypatch)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            try:
+                one = pool.submit(store.merge_confirmations, sid, (first,))
+                wait_for(lambda: overlap.held.is_set() or one.done(), "the first merge to write")
+                reached = overlap.held.is_set()
+                if not reached:
+                    one.result()  # the merge failed: say why
+                assert reached, "the first merge never reached the file"
+                two = pool.submit(store.merge_confirmations, sid, (second,))
+                wait_for(
+                    lambda: overlap.second_save_arrived or two.done(), "the second merge to arrive"
+                )
+            finally:
+                overlap.release()
+            one.result()
+            two.result()
+
+        session = store.get_session(sid)
+        assert session is not None
+        assert set(session.confirmations) == {first, second}
+        assert len(session.confirmations) == 2
     finally:
         store.close()

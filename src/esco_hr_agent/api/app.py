@@ -2,12 +2,14 @@
 
 `create_app` refuses an unsupported setting at once (a `ConfigError`), switches the LangSmith
 tracing off in code and returns the app. The lifespan opens the raw store and the checkpointer,
-starts the two background tasks (readiness and expiry) and, on the way out, stops them and closes
-everything it opened, also when the start failed half-way (`AsyncExitStack`). The data (catalogue,
-index, model files) may be missing: the app starts, and `/ready` says what is missing.
+starts the two background tasks (readiness and expiry) and, on the way out, stops the runs and
+the tasks and closes everything it opened, also when the start failed half-way (`AsyncExitStack`).
+The data (catalogue, index, model files) may be missing: the app starts, and `/ready` says what is
+missing.
 """
 
 import asyncio
+import logging
 import os
 import sys
 from collections.abc import AsyncIterator, Callable, Mapping
@@ -20,7 +22,7 @@ from fastapi import FastAPI
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from starlette.responses import JSONResponse
 
-from esco_hr_agent.api import routes_cv, sessions
+from esco_hr_agent.api import confirmations, routes_cv, routes_esco, routes_runs, sessions
 from esco_hr_agent.api.cv_store import CvStore
 from esco_hr_agent.api.deps import DepsOverride, Runtime, RuntimeDep
 from esco_hr_agent.api.errors import install_error_handling
@@ -40,17 +42,23 @@ _TRACING_VARIABLES = (
 )
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 8000
+#: seconds; `docker stop` kills the process after ten
+_SHUTDOWN_GRACE_S = 5
 
 
 def create_app(settings: Settings, deps_override: DepsOverride | None = None) -> FastAPI:
     """The application over `settings`; raises `ConfigError` for an unsupported setting."""
     checked = _validated(settings)
     _disable_tracing()
+    _quiet_libraries()
     override = deps_override or DepsOverride()
     app = FastAPI(title="ESCO HR asszisztens", lifespan=_lifespan(checked, override))
     install_error_handling(app)
     app.include_router(sessions.router)
     app.include_router(routes_cv.router)
+    app.include_router(routes_runs.router)
+    app.include_router(confirmations.router)
+    app.include_router(routes_esco.router)
     app.add_api_route("/health", _health)
     app.add_api_route("/ready", _ready)
     return app
@@ -71,6 +79,12 @@ def _disable_tracing() -> None:
     for name in _TRACING_VARIABLES:
         os.environ[name] = "false"
     langsmith.configure(enabled=False)
+
+
+def _quiet_libraries() -> None:
+    """No library may log what it stores: at DEBUG `aiosqlite` prints the SQL with its values, that
+    is the checkpoints, and the checkpoint of a failed task holds the text of the exception."""
+    logging.getLogger("aiosqlite").setLevel(logging.WARNING)
 
 
 async def _health() -> Health:
@@ -118,12 +132,23 @@ async def _start(settings: Settings, override: DepsOverride, stack: AsyncExitSta
         qdrant=override.qdrant,
     )
     stack.callback(readiness.close)
-    runtime = Runtime(settings, store, cache, checkpointer, llm, readiness)
+    runtime = Runtime(
+        settings,
+        store,
+        cache,
+        checkpointer,
+        llm,
+        readiness,
+        model=backend.model,
+        ping_s=override.ping_s,
+    )
     runtime.tasks = [
         asyncio.create_task(readiness.run_forever(override.poll_s)),
         asyncio.create_task(sessions.expire_forever(runtime, override.poll_s)),
     ]
     stack.push_async_callback(_stop, runtime.tasks)
+    # Last in, first out: the runs end before the tasks, the checkpoint file and the store close.
+    stack.push_async_callback(runtime.runs.stop_all)
     return runtime
 
 
@@ -153,7 +178,14 @@ def main(env: Mapping[str, str] | None = None) -> int:
         print(f"Hiba: {error}", file=sys.stderr)
         return 2
     # No access log: the session id is in the address, and whoever knows it reaches the session.
-    uvicorn.run(app, host=values.get("API_HOST", _DEFAULT_HOST), port=port, access_log=False)
+    # The server waits this long for open streams; then the lifespan stops the runs that are left.
+    uvicorn.run(
+        app,
+        host=values.get("API_HOST", _DEFAULT_HOST),
+        port=port,
+        access_log=False,
+        timeout_graceful_shutdown=_SHUTDOWN_GRACE_S,
+    )
     return 0
 
 

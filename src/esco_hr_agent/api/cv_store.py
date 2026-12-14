@@ -18,7 +18,7 @@ write treat a session as gone when its time is up, before the expiry job removes
 import secrets
 import sqlite3
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
@@ -54,6 +54,10 @@ CREATE TABLE IF NOT EXISTS messages (
 _CONFIRMATIONS = TypeAdapter(tuple[Confirmation, ...])
 _ASSESSMENTS = TypeAdapter(tuple[CandidateAssessment, ...])
 _HOUR_S = 3600
+
+
+def _decision_key(item: Confirmation) -> tuple[str, str, str]:
+    return item.cv_id, item.occupation_uri, item.skill_uri
 
 
 class UnknownSession(KeyError):  # noqa: N818 - a lookup failure, like `KeyError`
@@ -201,6 +205,19 @@ class CvStore:
     def set_confirmations(self, session_id: str, confirmations: tuple[Confirmation, ...]) -> None:
         """Replace the confirmations of the session."""
         self._update(session_id, confirmations=confirmations)
+
+    def merge_confirmations(self, session_id: str, items: Sequence[Confirmation]) -> Session:
+        """Add decisions to the session; one with the same key replaces the old one.
+
+        The key is the CV, the occupation and the skill. The session is read, merged and written
+        under one lock, so two saves at the same time lose no decision. Returns the new state.
+        """
+        with self._lock:
+            session = self._live(session_id)
+            incoming = {_decision_key(item): item for item in items}
+            kept = [item for item in session.confirmations if _decision_key(item) not in incoming]
+            merged = (*kept, *incoming.values())
+            return self._saved(replace(session, confirmations=merged))
 
     def put_assessment(self, session_id: str, assessment: CandidateAssessment) -> None:
         """Keep the latest assessment of a CV; the order of the CVs is the order of the upload."""

@@ -84,6 +84,9 @@ Nem része a kártyának:
 - A kliens az `intent_hint`-et nem küldi (a `plan` is mérendő); ha a keverékben a gombbal indított szándék is
   szerepelne, az külön kapcsoló.
 - A `percentiles` algoritmusát egy helyen kell megadni, hogy a T-46 jelentése ugyanazt használja.
+- A T-23-ból: a `GET /v1/runs/{thread_id}` `trace` listájában a gyorsítótárból jött hívás is szerepel, az eredeti időkkel és tokenekkel, `cache_hit: true` jelzéssel: a kliens ezeket hagyja ki az összegekből. A `node_end` összegei már nélkülük készülnek. Ha a kliens bontja a kapcsolatot (időkorlát), a futás leáll, és a modell sora felszabadul.
+- Egy munkamenetben egyszerre egy futás mehet (T-23, 409): minden párhuzamos kérés saját munkamenetet kap. A `GET /v1/runs/{thread_id}` 503-at ad,
+  ha a szolgáltatás közben nem kész (például leállt a Qdrant): ez újrapróbálható, nem a futás hibája.
 
 ## Napló
 

@@ -1,6 +1,36 @@
-"""The bodies of the answers of the API (DESIGN 11.1). None of them carries the text of a CV."""
+"""The bodies of the requests and answers of the API (DESIGN 11.1). None carries the text of a CV.
 
-from pydantic import BaseModel, ConfigDict
+The views of a run (`TraceView`, `RagTraceView`, `CandidateView`, ...) are built from named fields,
+one by one, never by dumping a state or an update: a field that is not named here cannot leave the
+server, whatever a node puts into the state later. A view never holds the raw message, the text of
+a CV or the text of an exception. The events of the stream (`NodeStart`, ..., `RunError`) share one
+base, `StreamEvent`, so that the encoder needs nothing but the class.
+"""
+
+from collections.abc import Sequence
+from datetime import datetime
+from typing import Any, ClassVar, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from esco_hr_agent.domain import (
+    Answer,
+    CandidateAssessment,
+    Comparison,
+    ErrorEvent,
+    InterviewOptions,
+    MaskedCv,
+    Plan,
+    RunStatus,
+    SchedulingConstraints,
+    SkillGapResult,
+    SkillRow,
+)
+from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, PreferredLabel
+from esco_hr_agent.llm.base import LlmCallRecord, ServerError
+from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
+from esco_hr_agent.retrieval.base import QueryVariants
+from esco_hr_agent.trace import TraceEvent
 
 
 class _Body(BaseModel):
@@ -41,3 +71,555 @@ class CvUploaded(_Body):
     alias: str
     pages: int
     estimated_seconds: int
+
+
+# --- the requests ------------------------------------------------------------------------------
+
+#: the intents a button may name; `out_of_scope` is a verdict of the plan, never a request
+IntentHint = Literal["job_profile", "cv_match", "cv_skills", "interview_prep"]
+
+
+class _Request(BaseModel):
+    """A request body: no unknown field, no coercion (`"true"` is not a boolean)."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+
+
+class MessageBody(_Request):
+    """`POST /v1/sessions/{id}/messages`; `cv_ids` left out means every CV of the session."""
+
+    message: str
+    cv_ids: list[str] | None = None
+    intent_hint: IntentHint | None = None
+    interview_options: InterviewOptions | None = None
+    reselect: bool = False
+
+    @field_validator("message")
+    @classmethod
+    def _not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("the message is empty")
+        return value
+
+
+class ClarifyValue(_Request):
+    """The answer to the question of the occupation: an offered URI or `none`."""
+
+    choice: str
+
+
+class ResumeBody(_Request):
+    """`POST /v1/runs/{thread_id}/resume`: exactly one of the two values."""
+
+    clarify: ClarifyValue | None = None
+    approval: dict[str, Any] | None = None
+
+    @model_validator(mode="after")
+    def _exactly_one(self) -> Self:
+        if (self.clarify is None) == (self.approval is None):
+            raise ValueError("exactly one of clarify and approval is needed")
+        return self
+
+
+class ConfirmationItem(_Request):
+    """One decision of a batch. A `has` names the CV line that shows the skill."""
+
+    cv_id: str
+    skill_uri: str
+    decision: Literal["has", "has_not"]
+    line: int | None = None
+
+
+class ConfirmationsBody(_Request):
+    """`PUT /v1/sessions/{id}/confirmations`: the decisions of one occupation, as one batch."""
+
+    occupation_uri: str
+    items: list[ConfirmationItem] = Field(min_length=1)
+
+
+# --- the views of a run ------------------------------------------------------------------------
+
+RunState = Literal["running", "paused", "finished", "failed"]
+
+
+class ServerErrorView(_Body):
+    code: int
+    lost_ms: int
+
+    @classmethod
+    def of(cls, error: ServerError) -> Self:
+        return cls(code=error.code, lost_ms=error.lost_ms)
+
+
+class LlmCallView(_Body):
+    """One model call: the numbers of the load test and the evaluation, never the prompt."""
+
+    prompt_name: str
+    prompt_tokens: int
+    output_tokens: int
+    queue_ms: int
+    duration_ms: int
+    repaired: bool
+    cache_hit: bool
+    outcome: str
+    model: str
+    digest: str
+    server_errors: list[ServerErrorView]
+    prompt_eval_duration: int
+    eval_duration: int
+    load_duration: int
+
+    @classmethod
+    def of(cls, record: LlmCallRecord) -> Self:
+        return cls(
+            prompt_name=record.prompt_name,
+            prompt_tokens=record.prompt_tokens,
+            output_tokens=record.output_tokens,
+            queue_ms=record.queue_ms,
+            duration_ms=record.duration_ms,
+            repaired=record.repaired,
+            cache_hit=record.cache_hit,
+            outcome=record.outcome,
+            model=record.model,
+            digest=record.digest,
+            server_errors=[ServerErrorView.of(error) for error in record.server_errors],
+            prompt_eval_duration=record.prompt_eval_duration,
+            eval_duration=record.eval_duration,
+            load_duration=record.load_duration,
+        )
+
+
+class TraceView(_Body):
+    """One node run of the trace (`TraceEvent`)."""
+
+    node: str
+    started_at: datetime
+    ended_at: datetime
+    elapsed_ms: int
+    llm_calls: list[LlmCallView]
+
+    @classmethod
+    def of(cls, event: TraceEvent) -> Self:
+        return cls(
+            node=event.node,
+            started_at=event.started_at,
+            ended_at=event.ended_at,
+            elapsed_ms=event.elapsed_ms,
+            llm_calls=[LlmCallView.of(call) for call in event.llm_calls],
+        )
+
+
+class QueryView(_Body):
+    raw: str
+    hu: str
+    en: str
+
+    @classmethod
+    def of(cls, query: QueryVariants) -> Self:
+        return cls(raw=query.raw, hu=query.hu, en=query.en)
+
+
+class HitView(_Body):
+    """A hit with its dense cosine (`None` when the dense search did not find it)."""
+
+    uri: str
+    label: str
+    lang: str
+    cos: float | None
+
+    @classmethod
+    def of(cls, hit: RagHit) -> Self:
+        return cls(uri=hit.uri, label=hit.label, lang=hit.lang, cos=hit.cos)
+
+
+class RagAttemptView(_Body):
+    query: QueryView
+    hits: list[HitView]
+
+    @classmethod
+    def of(cls, attempt: RagAttempt) -> Self:
+        return cls(
+            query=QueryView.of(attempt.query), hits=[HitView.of(hit) for hit in attempt.hits]
+        )
+
+
+class RagCore(_Body):
+    """What one search tried and what it decided."""
+
+    query: str
+    kind: str
+    verdict: str
+    attempts: list[RagAttemptView]
+
+    @classmethod
+    def fields_of(cls, trace: RagTrace) -> dict[str, Any]:
+        return {
+            "query": trace.query,
+            "kind": trace.kind,
+            "verdict": trace.verdict,
+            "attempts": [RagAttemptView.of(attempt) for attempt in trace.attempts],
+        }
+
+
+class RagTraceView(RagCore):
+    """A search of the run with the node events of its subgraph."""
+
+    events: list[TraceView]
+
+    @classmethod
+    def of(cls, trace: RagTrace) -> Self:
+        events = [TraceView.of(event) for event in trace.events]
+        return cls(**cls.fields_of(trace), events=events)
+
+
+class RowView(_Body):
+    """One skill of the occupation for one candidate: the state and the evidence lines."""
+
+    uri: str
+    label: str
+    lang: str
+    required: bool
+    state: str
+    origin: str | None
+    evidence_lines: list[int]
+
+    @classmethod
+    def of(cls, row: SkillRow) -> Self:
+        return cls(
+            uri=row.uri,
+            label=row.label,
+            lang=row.lang,
+            required=row.required,
+            state=row.state,
+            origin=row.origin,
+            evidence_lines=list(row.evidence_lines),
+        )
+
+
+class GapView(_Body):
+    """The skill gap of a candidate: URIs and the coverage, which is `None` while undecided."""
+
+    essential_matched: list[str]
+    essential_pending: list[str]
+    essential_not_found: list[str]
+    optional_matched: list[str]
+    optional_pending: list[str]
+    optional_not_found: list[str]
+    unknown_skills: list[str]
+    essential_coverage: float | None
+
+    @classmethod
+    def of(cls, gap: SkillGapResult) -> Self:
+        return cls(
+            essential_matched=list(gap.essential_matched),
+            essential_pending=list(gap.essential_pending),
+            essential_not_found=list(gap.essential_not_found),
+            optional_matched=list(gap.optional_matched),
+            optional_pending=list(gap.optional_pending),
+            optional_not_found=list(gap.optional_not_found),
+            unknown_skills=list(gap.unknown_skills),
+            essential_coverage=gap.essential_coverage,
+        )
+
+
+class CandidateView(_Body):
+    """The result for one CV. The lines the model read (`mentions`) stay on the server."""
+
+    cv_id: str
+    alias: str
+    status: str
+    unread_lines: list[int]
+    drops: dict[str, int]
+    rows: list[RowView]
+    gap: GapView | None
+
+    @classmethod
+    def of(cls, candidate: CandidateAssessment) -> Self:
+        return cls(
+            cv_id=candidate.cv_id,
+            alias=candidate.alias,
+            status=candidate.status,
+            unread_lines=list(candidate.unread_lines),
+            drops=dict(candidate.drops),
+            rows=[RowView.of(row) for row in candidate.rows],
+            gap=GapView.of(candidate.gap) if candidate.gap is not None else None,
+        )
+
+
+class SectionView(_Body):
+    title: str
+    text: str
+
+
+class CitationView(_Body):
+    number: int
+    text: str
+    uri: str | None
+
+
+class ComparisonRowView(_Body):
+    cv_id: str
+    alias: str
+    coverage: float
+    rank: int
+    tied: bool
+
+
+class ConfirmationWarning(_Body):
+    """A decision that rests on a line the guard marked as an injection suspect (DESIGN 11.3)."""
+
+    cv_id: str
+    skill_uri: str
+    warning: Literal["injection_suspect"]
+
+
+class ConfirmationsView(_Body):
+    """The refreshed list after a save: every CV assessed for the occupation, in upload order."""
+
+    occupation_uri: str
+    candidates: list[CandidateView]
+    comparison: list[ComparisonRowView] | None
+    warnings: list[ConfirmationWarning]
+
+    @classmethod
+    def of(
+        cls,
+        occupation_uri: str,
+        candidates: Sequence[CandidateAssessment],
+        comparison: Comparison | None,
+        warnings: Sequence[ConfirmationWarning],
+    ) -> Self:
+        return cls(
+            occupation_uri=occupation_uri,
+            candidates=[CandidateView.of(candidate) for candidate in candidates],
+            comparison=_comparison_rows(comparison),
+            warnings=list(warnings),
+        )
+
+
+class MaskedLineView(_Body):
+    number: int
+    text: str
+
+
+class MaskedCvView(_Body):
+    """The CV as the model got it: masked, in numbered lines."""
+
+    cv_id: str
+    alias: str
+    lines: list[MaskedLineView]
+    injection_lines: list[int]
+    header_lines: list[int]
+
+    @classmethod
+    def of(cls, alias: str, cv: MaskedCv) -> Self:
+        return cls(
+            cv_id=cv.cv_id,
+            alias=alias,
+            lines=[MaskedLineView(number=n, text=cv.lines[n]) for n in sorted(cv.lines)],
+            injection_lines=list(cv.injection_lines),
+            header_lines=list(cv.header_lines),
+        )
+
+
+class AnswerView(_Body):
+    """The answer; `dropped_count` is how many sentences the code left out (not the sentences)."""
+
+    text: str
+    sections: list[SectionView]
+    citations: list[CitationView]
+    dropped_count: int
+    comparison: list[ComparisonRowView] | None
+
+    @classmethod
+    def of(cls, answer: Answer) -> Self:
+        return cls(
+            text=answer.text,
+            sections=[SectionView(title=s.title, text=s.text) for s in answer.sections],
+            citations=[
+                CitationView(number=c.number, text=c.text, uri=c.uri) for c in answer.citations
+            ],
+            dropped_count=answer.dropped_count,
+            comparison=_comparison_rows(answer.comparison),
+        )
+
+
+def _comparison_rows(comparison: Comparison | None) -> list[ComparisonRowView] | None:
+    if comparison is None:
+        return None
+    return [
+        ComparisonRowView(
+            cv_id=row.cv_id, alias=row.alias, coverage=row.coverage, rank=row.rank, tied=row.tied
+        )
+        for row in comparison.rows
+    ]
+
+
+class ErrorView(_Body):
+    """A failure or note a node recorded; `message` is a fixed text, never an exception text."""
+
+    code: str
+    node: str
+    message: str
+    fatal: bool
+
+    @classmethod
+    def of(cls, error: ErrorEvent) -> Self:
+        return cls(code=error.code, node=error.node, message=error.message, fatal=error.fatal)
+
+
+class PlanView(_Body):
+    intent: str
+    job_title: str | None
+    target_candidate: str | None
+    constraints: SchedulingConstraints | None
+    subtasks: list[str]
+    source: str
+
+    @classmethod
+    def of(cls, plan: Plan) -> Self:
+        return cls(
+            intent=plan.intent,
+            job_title=plan.job_title,
+            target_candidate=plan.target_candidate,
+            constraints=plan.constraints,
+            subtasks=list(plan.subtasks),
+            source=plan.source,
+        )
+
+
+class ModelView(_Body):
+    """The label and the digest of the model this server runs."""
+
+    label: str
+    digest: str
+
+
+class InterruptView(_Body):
+    """The open question of a paused run: its type and the payload the node offered."""
+
+    type: str
+    payload: dict[str, Any]
+
+
+class RunView(_Body):
+    """`GET /v1/runs/{thread_id}`: where the run is and everything it recorded."""
+
+    thread_id: str
+    state: RunState
+    status: RunStatus | None
+    plan: PlanView | None
+    trace: list[TraceView]
+    rag_traces: list[RagTraceView]
+    errors: list[ErrorView]
+    model: ModelView
+    interrupt: InterruptView | None
+
+
+# --- the ESCO records -------------------------------------------------------------------------
+
+
+class SkillRef(_Body):
+    """A skill of an occupation: the label to show and its language."""
+
+    uri: str
+    label: str
+    lang: str
+
+
+class _EscoRecordView(_Body):
+    """What an occupation and a skill share; `label` is in `display_lang` (`en` if no Hungarian)."""
+
+    uri: str
+    label: str
+    display_lang: str
+    preferred_label: PreferredLabel
+    alt_labels: LabelLists
+    description: Description
+    lang_fallback: list[FallbackField]
+    esco_link: str
+
+
+class OccupationView(_EscoRecordView):
+    kind: Literal["occupation"] = "occupation"
+    isco_code: str | None
+    essential_skills: list[SkillRef]
+    optional_skills: list[SkillRef]
+
+
+class SkillView(_EscoRecordView):
+    kind: Literal["skill"] = "skill"
+    skill_type: str | None
+    reuse_level: str | None
+
+
+# --- the events of the stream ------------------------------------------------------------------
+
+
+class StreamEvent(_Body):
+    """One event of the SSE stream. `name` is the `event:` line; every event names its thread."""
+
+    name: ClassVar[str]
+    thread_id: str
+
+
+class NodeStart(StreamEvent):
+    """A node started; `parent` is the node whose subgraph it runs in (`None`: the main graph)."""
+
+    name: ClassVar[str] = "node_start"
+    node: str
+    parent: str | None
+
+
+class NodeEnd(StreamEvent):
+    """A node ended. The calls of the node include those of its subgraph, which come in their own
+    `node_end` events too: sum them per level, not across levels. The sums leave out the calls
+    that came from the cache (`cache_hit`). `retries` counts the repair calls and the 5xx answers
+    that were tried again."""
+
+    name: ClassVar[str] = "node_end"
+    node: str
+    parent: str | None
+    elapsed_ms: int | None
+    llm_calls: list[LlmCallView]
+    prompt_tokens: int
+    output_tokens: int
+    retries: int
+
+
+class RagEvent(StreamEvent, RagCore):
+    """One search of the run finished: queries, hits with their scores, the verdict."""
+
+    name: ClassVar[str] = "rag"
+
+
+class CandidateEvent(StreamEvent):
+    """The result of one candidate, as soon as it is ready."""
+
+    name: ClassVar[str] = "candidate"
+    candidate: CandidateView
+
+
+class InterruptEvent(StreamEvent):
+    """The run stopped for a question; resume it with `POST /v1/runs/{thread_id}/resume`."""
+
+    name: ClassVar[str] = "interrupt"
+    type: str
+    payload: dict[str, Any]
+
+
+class FinalEvent(StreamEvent):
+    """The end of a run that answered."""
+
+    name: ClassVar[str] = "final"
+    status: RunStatus
+    answer: AnswerView
+    errors: list[ErrorView]
+
+
+class RunError(StreamEvent):
+    """The end of a run that did not answer: a fixed code and a fixed Hungarian message."""
+
+    name: ClassVar[str] = "error"
+    code: str
+    message: str

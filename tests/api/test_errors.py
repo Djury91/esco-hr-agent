@@ -107,7 +107,11 @@ def test_an_unexpected_error_is_a_fixed_500_and_the_log_has_the_type_only(
     assert all(r.exc_info is None and r.exc_text is None for r in records)
 
 
-def test_the_server_is_started_without_an_access_log(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_server_is_started_without_an_access_log_and_does_not_wait_for_streams_to_end(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without a limit the server waits for every open stream before it stops the runs, and a
+    container is killed before that (`docker stop` gives it ten seconds)."""
     calls: list[dict[str, Any]] = []
     monkeypatch.setattr(uvicorn, "run", lambda app, **options: calls.append(options))
 
@@ -116,4 +120,6 @@ def test_the_server_is_started_without_an_access_log(monkeypatch: pytest.MonkeyP
     )
 
     assert code == 0
-    assert calls == [{"host": "0.0.0.0", "port": 9000, "access_log": False}]
+    assert calls == [
+        {"host": "0.0.0.0", "port": 9000, "access_log": False, "timeout_graceful_shutdown": 5}
+    ]

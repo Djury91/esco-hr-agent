@@ -65,6 +65,10 @@ async def _extraction(deps: Deps, task: CandidateTask) -> ExtractionResult:
     return await extract_cached(task.cv, deps.llm, deps.extraction_cache, scope=scope)
 
 
+def _occupation_uri(task: CandidateTask) -> str | None:
+    return None if task.occupation is None else task.occupation.uri
+
+
 def _without_result(
     task: CandidateTask, status: Literal["unreadable", "llm_error"], result: ExtractionResult | None
 ) -> CandidateAssessment:
@@ -75,6 +79,7 @@ def _without_result(
         status=status,
         unread_lines=() if result is None else result.unread_lines,
         drops={} if result is None else dict[str, int](result.drops.items()),
+        occupation_uri=_occupation_uri(task),
     )
 
 
@@ -105,6 +110,7 @@ async def _assessment(
         unread_lines=result.unread_lines,
         drops=dict[str, int](result.drops.items()),
         gap=gap,
+        occupation_uri=_occupation_uri(task),
     )
 
 
