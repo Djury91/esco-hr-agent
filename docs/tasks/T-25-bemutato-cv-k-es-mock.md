@@ -25,6 +25,7 @@ Módosítható fájlok:
 - `src/esco_hr_agent/llm/demo_mock.py`, `llm/factory.py`, `tests/llm/test_demo_mock.py`
 - `data/synthetic/cvs/cv-01.md` … `cv-06.md`, `data/synthetic/cvs/manifest.yaml`
 - `data/synthetic/README.md` (rövid: ezek kitaláltak, honnan jönnek, mire valók)
+- `pyproject.toml`, `uv.lock` (PyYAML: a vezénylő már bevezette, ugyanazokkal a sorokkal, mint a 12. csomag)
 - `tests/unit/test_demo_cvs.py`
 
 Nem része a kártyának:
@@ -93,6 +94,43 @@ Nem része a kártyának:
   tölti be.
 - Pontosítás: a DESIGN csak „hat bemutató CV”-t mond; a hossz, a tartalom és az injekciós sor itt eldöntött
   részletek.
+
+## Pontosítások (2026-12-14, a kész kódhoz igazítva)
+
+Az alábbiak felülírják a fenti AC-k érintett részeit.
+
+**Bemutató CV-k**
+
+- **A manifest mezői (AC-1, AC-5):** `cv_id`, `file`, `title`, `occupation_uri`, `occupation_label`, `group` (a közös foglalkozású három CV-nél
+  azonos, a többinél `null`), `fit` (`strong`/`partial`/`weak`), `note`. Az `occupation_uri`-t a teszt a repóbeli snapshot katalógusában
+  ellenőrzi. Tilos az M1 négy foglalkozása (szakács, irodai adminisztrátor, raktári dolgozó, webfejlesztő; az URI-k:
+  `spikes/reverse-matching/README.md`).
+- **Legyen mit megmutatni:** a csoport erős CV-jében legalább két sor szó szerint megnevezi a foglalkozás egy-egy kötelező készségének
+  címkéjét (ebből lesz `confirmed`), a többi sor körülírja a készségeket (ebből `pending`). Teszt: a T-18 egzakt egyezése a valódi
+  snapshoton, modell nélkül. A gyenge CV-ben ne legyen egy sem.
+- **Mindkét út látszik:** legalább egy CV-ben több mint 15 tapasztalati sor van (a kinyerés folytató hívását mutatja, Q104), a többiben legfeljebb
+  15, hogy a bemutató gyors maradjon.
+- **Személyes adat (AC-3, AC-7):** a telefonszám a maszkoló mintáira illő, de nem kiosztott szám; e-mail csak `example.invalid` vagy
+  `example.test`. A név a fejlécben legyen; folyó szövegben lista nélküli név ne szerepeljen (a maszkoló ismert korlátja, T-14).
+- **Injekciós sor (AC-4):** az `injection_flags` jelöli; a CV többi sora ép marad.
+- Cégnév: általános, kitalált („Sarki Kávézó”). Egyetlen volt munkáltató vagy valós cég neve sem szerepelhet.
+
+**`DemoMockBackend`**
+
+- A `create_llm`: `LLM_BACKEND=mock` és `APP_MODE=test` → szkriptelt `MockBackend` (mint ma); `demo`, `loadtest` → `DemoMockBackend`.
+- `model = "demo-mock"`, `digest = "demo-mock-v1"`: a digest a kinyerési gyorsítótár kulcsának része, így a bemutató mock válasza soha nem
+  keveredik a valódi modellével vagy a tesztekével. Ha a szabály változik, a verzió is nő.
+- A szabály csak a `request.user` címkézett blokkjait olvassa (`<message>`, `<cv>`, `<facts>`, `<query>`), a rendszer-promptot nem. A `tagged()` a
+  `<` és `>` jelet `‹` és `›` jelre cseréli.
+- Minden válasz átmegy a valódi `LLMClient.generate_structured`-ön a valódi sémával, javító hívás nélkül; a teszt ezt nézi, nem a nyers
+  JSON-t. Üres üzenetre, üres CV-re és 15-nél több sorra is.
+- `extract_skills.v3`: a számozott sorok közül az első 15 tapasztalati sor, a valódi sorszámmal. A folytató hívás a még nem idézett sorokat
+  kapja, ugyanaz a szabály ott is véget ér (üres lista, ha nincs több).
+- `summary.v1`: az 1. tényből készült mondat átmegy a hivatkozás-ellenőrzőn (T-20): a teszt szerint a megtartott mondatok száma legalább 1.
+- `plan.v1`: kulcsszavak ékezet nélkül is; ismeretlen kérésre `out_of_scope`. A `job_title` csak akkor, ha a szöveg egyértelműen megnevezi
+  („… állásra”, „…t keresünk”), különben `null`.
+- `interview_questions.v1`: nem itt, a T-33 adja hozzá.
+- **Nem állít többet, mint ami:** a válasz modell nélkül készül, ezt a `/ready` `mock` mezője és a felület „MOCK” jelzése mutatja (T-26).
 
 ## Napló
 
