@@ -168,16 +168,43 @@ async def test_ac7_no_unread_sendable_line_means_no_continuation() -> None:
     assert done.result.unread_lines == ()
 
 
-async def test_ac7_a_second_full_answer_leaves_the_rest_unread_and_starts_no_third_call() -> None:
+async def test_ac7_a_second_full_answer_starts_a_third_call_with_what_is_left() -> None:
+    """STATUS Q104: the most detailed CVs need a third call."""
     cv = cv_small()
-    second = full_answer(items(6, 15, "c"))
-    done = await run(cv, [_first_cites_3_and_4(), second])
+    second = full_answer(items(6, 7, "c"), items(10, 8, "d"))
+    third = answer(skill(12, "vezetés", "leadership"))
+    done = await run(cv, [_first_cites_3_and_4(), second, third])
     result = done.result
-    assert len(done.requests) == 2  # a third call would hit an unscripted prompt and raise
+    assert [request.user for request in done.requests[1:]] == [
+        user_message([6, 9, 10, 11, 12], cv),
+        user_message([9, 11, 12], cv),
+    ]
+    assert (result.status, result.unread_lines) == ("ok", ())
+    assert [m.line for m in result.mentions[15:]] == [6] * 7 + [10] * 8 + [12]
+    assert len(result.calls) == 3
+
+
+async def test_ac7_a_third_full_answer_leaves_the_rest_unread_and_starts_no_fourth_call() -> None:
+    script = [
+        _first_cites_3_and_4(),
+        full_answer(items(6, 15, "c")),
+        full_answer(items(9, 15, "d")),
+    ]
+    done = await run(cv_small(), script)
+    result = done.result
+    assert len(done.requests) == 3  # a fourth call would hit an unscripted prompt and raise
     assert result.status == "ok"
-    assert result.unread_lines == (9, 10, 11, 12)
+    assert result.unread_lines == (10, 11, 12)
     for number in NEVER_SENT_AGAIN:
         assert number not in result.unread_lines
+
+
+async def test_ac7_the_third_call_can_only_cite_a_line_it_was_sent() -> None:
+    second = full_answer(items(6, 15, "c"))
+    third = answer(skill(6, "vezetés", "leadership"), skill(9, "leltározás", "stocktaking"))
+    result = (await run(cv_small(), [_first_cites_3_and_4(), second, third])).result
+    assert [m.line for m in result.mentions[30:]] == [9]
+    assert result.drops["invalid_line"] == 1
 
 
 async def test_ac7_a_second_full_answer_that_covers_every_line_leaves_nothing_unread() -> None:
@@ -214,6 +241,15 @@ async def test_ac8_a_failed_continuation_keeps_the_first_answer_and_is_partial(e
     assert result.unread_lines == (6, 9, 10, 11, 12)
     assert set(result.drops) == {"invalid_line", "placeholder", "injection", "duplicate"}
     assert len(done.requests) == 2
+
+
+@pytest.mark.parametrize("error", ERRORS.values(), ids=ERRORS.keys())
+async def test_ac8_a_failed_third_call_keeps_the_first_two_answers(error: Any) -> None:
+    second = full_answer(items(6, 15, "c"))
+    result = (await run(cv_small(), [_first_cites_3_and_4(), second, error])).result
+    assert result.status == "partial"
+    assert [m.line for m in result.mentions] == [3] * 8 + [4] * 7 + [6] * 15
+    assert result.unread_lines == (9, 10, 11, 12)
 
 
 async def test_ac8_a_partial_result_keeps_the_drops_of_the_first_answer() -> None:

@@ -162,6 +162,14 @@ def test_every_hungarian_name_matches_when_it_is_typed_with_a_plain_hyphen(
         assert normalise_label(name) == normalise_label(name.replace("\u2011", "-"))
 
 
+def test_every_occupation_has_an_essential_skill(records: list[Occupation | Skill]) -> None:
+    """The coverage is a share of the essential skills, so it needs at least one (T-19, T-21)."""
+    occupations = [record for record in records if isinstance(record, Occupation)]
+
+    assert len(occupations) == EXPECTED_COUNTS["occupation"]
+    assert [o.uri for o in occupations if not o.essential_skills] == []
+
+
 def test_the_paired_occupation_names_of_the_real_catalogue(
     records: list[Occupation | Skill], tmp_path: Path
 ) -> None:

@@ -2,13 +2,24 @@
 
 The model only named the skills; the verdict of each mention and its candidate list come from
 `search_esco`, that is from code. A search failure is not swallowed: it is the caller's decision.
+
+An exact label match confirms a skill without a human, and the model chose the matched term. So
+the code also looks for the term in the cited line; without it the skill is only offered (Q105).
 """
 
+import re
 from collections.abc import Sequence
+from typing import Final
 
 from esco_hr_agent.domain import Mention, OccupationRef
 from esco_hr_agent.extraction.schemas import ExtractedMention
+from esco_hr_agent.guards.pii_text import fold
 from esco_hr_agent.rag.search import SearchEsco
+
+#: a word with the signs that are part of a name: `C++`, `C#`, also in `C#-ban` and `C++11`,
+#: but not the plus between two words (`PHP+MySQL`)
+_WORD: Final = re.compile(r"[^\W_]+(?:[+#]++(?![^\W\d_]))?")
+_MIN_STEM: Final = 4
 
 
 async def normalise_mentions(
@@ -35,11 +46,31 @@ async def _normalised(
         exact_terms=(item.hu_term, item.en_term),
         en_query=item.en_term,
     )
+    verdict, candidates = result.verdict, result.hits
+    if verdict == "exact" and not (
+        _names(item.text, item.hu_term) or _names(item.text, item.en_term)
+    ):
+        verdict, candidates = "ambiguous", candidates[:1]
     return Mention(
         line=item.line,
         text=item.text,
         hu_term=item.hu_term,
         en_term=item.en_term,
-        verdict=result.verdict,
-        candidates=result.hits,
+        verdict=verdict,
+        candidates=candidates,
     )
+
+
+def _names(line: str, term: str) -> bool:
+    """Whether the line holds at least half of the words of the term, in any inflected form."""
+    present = _WORD.findall(fold(line))
+    words = _WORD.findall(fold(term))
+    words = [word for word in words if len(word) > 2] or words  # not `és`, `a`, `of`
+    found = sum(any(_same_stem(word, other) for other in present) for word in words)
+    return bool(words) and 2 * found >= len(words)
+
+
+def _same_stem(word: str, other: str) -> bool:
+    """The same word, or the same first two thirds of `word`: `követése` and `követem`."""
+    stem = word[: -(-2 * len(word) // 3)]
+    return word == other or (len(stem) >= _MIN_STEM and other.startswith(stem))

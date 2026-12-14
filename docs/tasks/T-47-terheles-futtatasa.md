@@ -43,7 +43,7 @@ Nem része a kártyának:
 - **AC-3 (negatív):** A jelentésben nincs olyan szám, amely mellett hiányzik a hardverprofil és a modell digestje;
   a statikus teszt minden táblázatsor mellett keresi ezeket (vagy a szakasz fejlécében közös jelölést).
 - **AC-4:** A T3/T4 az O1-et méri: a keverék átlagos ideje gyorsítótár nélkül és vele, a képlet várt értékével
-  (192 s → 51 s) összevetve.
+  (179 s → 38 s) összevetve.
 - **AC-5:** A T6 és T7 a T3 **ugyanazon 10 kérésén** mér; a jelentés a T-46 `decide_cache_switch` és
   `decide_mmap_switch` kimenetét idézi az indoklással (a mért számokkal), és kimondja: a váltás **javaslat**,
   a döntés a vezénylőé.

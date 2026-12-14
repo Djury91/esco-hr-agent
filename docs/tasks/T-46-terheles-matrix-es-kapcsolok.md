@@ -35,8 +35,8 @@ Nem része a kártyának:
 - **AC-1:** A mátrix (DESIGN 16.1): T1 mock, 200 kérés, párhuzamosság 1, 2, 4, 8; T3 valódi, **gyorsítótár nélkül**,
   50 kérés, 1; T4 valódi, gyorsítótárral, 50 kérés, 1; T5 valódi, gyorsítótárral, 2 × 20 kérés, párhuzamosság 2 és 4; T6
   valódi, `LLAMA_ARG_CACHE_RAM=1024`, 10 kérés, 1 (a T3 ugyanazon 10 kérése); T7 valódi, `use_mmap: true`, 10 kérés, 1
-  (ugyanazon a 10 kérésen). A valódi modell összesen 160 kérés; becsült idő: T3 2,7 óra, T4 0,7, T5 0,6, T6 0,5, T7 0,5
-  (összesen 5,0 óra).
+  (ugyanazon a 10 kérésen). A valódi modell összesen 160 kérés; becsült idő: T3 2,5 óra, T4 0,5, T5 0,4, T6 0,5, T7 0,5
+  (összesen 4,4 óra).
 - **AC-2:** Minden futás indulás előtt kiírja a becsült időt (16.1), a `ResumableRun` (T-29) rövid részekre bontja,
   és megszakítás után folytatható; egyszerre csak egy valódi-modelles futás (`RunLock`), memória-őr (T-29).
 - **AC-3 (negatív):** A T6 és T7 a T3 **ugyanazon 10 kérésén** megy (azonos `seed` és azonos kéréssorozat; a teszt
@@ -47,7 +47,7 @@ Nem része a kártyának:
 - **AC-5:** A jelentés (`docs/measurements/loadtest.md`, magyar): útvonalanként p50/p95/p99; átvitel; hibaarány;
   5xx-ek és újrapróbálások; első hasznos tartalom ideje; csomópontonkénti időarány; prefill/decode arány; `queue_ms`;
   konténerenkénti memória és a Windows commit (T-29 pillanatképek); a **szűk keresztmetszet megnevezve
-  bizonyítékkal**; az **O1** és **O2** optimalizáció a várt (192 s → 51 s a keverék átlagára; a közös előtag prefillje
+  bizonyítékkal**; az **O1** és **O2** optimalizáció a várt (179 s → 38 s a keverék átlagára; a közös előtag prefillje
   47%-kal rövidebb) és a mért hatásával; az O5 „mérve, elvetve”.
 - **AC-6:** A jelentés minden számhoz kiírja a hardverprofilt (T-29), a modell digestjét, a beállításokat; és hogy a
   felhasználó gondolkodási ideje kimarad.

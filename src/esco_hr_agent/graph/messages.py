@@ -16,6 +16,8 @@ ERROR_LLM_UNAVAILABLE = "llm_unavailable"
 ERROR_NOT_AVAILABLE = "not_available_in_this_version"
 ERROR_SEARCH_UNAVAILABLE = "search_unavailable"
 ERROR_UNKNOWN_SESSION_OCCUPATION = "unknown_session_occupation"
+ERROR_CANDIDATE_FAILED = "candidate_failed"
+ERROR_UNKNOWN_URI = "unknown_uri"
 
 LLM_UNAVAILABLE = "A nyelvi modell átmenetileg nem elérhető, kérlek próbáld újra később."
 NOT_AVAILABLE = "Ez a funkció ebben a változatban még nem érhető el."
@@ -24,13 +26,17 @@ UNKNOWN_SESSION_OCCUPATION = (
     "A korábban választott foglalkozást nem találom a katalógusban. "
     "Kérlek indíts új keresést, és válaszd ki újra a foglalkozást."
 )
+CANDIDATE_FAILED = "Egy jelölt értékelése nem sikerült, kérlek próbáld újra később."
 GENERAL_UNAVAILABLE = "A szolgáltatás átmenetileg nem elérhető, kérlek próbáld újra később."
+UNKNOWN_URI = "Néhány ESCO-elem nem szerepel a katalógusban, ezért kihagytam a válaszból."
 
 ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
     ERROR_LLM_UNAVAILABLE: (LLM_UNAVAILABLE, "unavailable"),
     ERROR_NOT_AVAILABLE: (NOT_AVAILABLE, "unavailable"),
     ERROR_SEARCH_UNAVAILABLE: (SEARCH_UNAVAILABLE, "unavailable"),
     ERROR_UNKNOWN_SESSION_OCCUPATION: (UNKNOWN_SESSION_OCCUPATION, "no_result"),
+    ERROR_CANDIDATE_FAILED: (CANDIDATE_FAILED, "unavailable"),
+    ERROR_UNKNOWN_URI: (UNKNOWN_URI, "done"),
 }
 
 
@@ -42,6 +48,11 @@ def error_text(code: str) -> tuple[str, RunStatus]:
 def fatal_error(code: str, node: str) -> ErrorEvent:
     """A fatal `ErrorEvent`; its message is the answer text, never the user's or the model's."""
     return ErrorEvent(code=code, node=node, message=error_text(code)[0], fatal=True)
+
+
+def note_error(code: str, node: str) -> ErrorEvent:
+    """A non-fatal `ErrorEvent`; its message is a fixed text, never the cause or the content."""
+    return ErrorEvent(code=code, node=node, message=error_text(code)[0], fatal=False)
 
 
 # --- the input guard ------------------------------------------------------------------------------
@@ -107,6 +118,14 @@ NONE_CHOSEN = (
     "Ha szeretnéd, fogalmazd át a kérésedet, és újra keresek."
 )
 
+# --- the request is incomplete -------------------------------------------------------------------
+
+NEEDS_CV = "Az összevetéshez önéletrajz is kell: kérlek tölts fel legalább egyet."
+NEEDS_JOB = (
+    "Az összevetéshez munkakör is kell: kérlek írd le, milyen munkakörre keresel embert, "
+    "vagy válassz ki egyet."
+)
+
 # --- the question of `select_occupation` ----------------------------------------------------------
 
 CHOICE_QUESTION = "Melyik foglalkozásra gondolsz? Válassz egyet, vagy jelöld meg, hogy egyik sem."
@@ -117,25 +136,209 @@ SECTION_OCCUPATION = "Foglalkozás"
 SECTION_ESSENTIAL = "Kötelező készségek"
 SECTION_OPTIONAL = "Opcionális készségek"
 NO_SKILLS = "Az ESCO ehhez a foglalkozáshoz nem sorol fel ilyen készséget."
+ENGLISH_NAME = "(angol megnevezés)"
 
 
-def occupation_lines(label: str, isco_code: str, uri: str) -> str:
-    """The name, the ISCO code (if there is one) and the ESCO URI of an occupation."""
-    lines = [f"Név: {label}"]
+def occupation_lines(label: str, isco_code: str, uri: str, english: bool, description: str) -> str:
+    """The name, the ISCO code, the ESCO URI and the description (each only if there is one)."""
+    lines = [f"Név: {label} {ENGLISH_NAME}" if english else f"Név: {label}"]
     if isco_code:
         lines.append(f"ISCO-kód: {isco_code}")
     lines.append(f"ESCO: {uri}")
+    if description:
+        lines.append(f"Leírás: {description}")
     return "\n".join(lines)
 
 
-def skill_line(label: str, uri: str) -> str:
-    """One skill of the list, with its ESCO URI."""
-    return f"- {label} ({uri})"
+def skill_line(label: str, uri: str, english: bool) -> str:
+    """One skill of the list, with its ESCO URI; a name without a Hungarian form says so."""
+    name = f"{label} {ENGLISH_NAME}" if english else label
+    return f"- {name} ({uri})"
 
 
 def titled(title: str, body: str) -> str:
     """A section of the answer text."""
     return f"{title}:\n{body}"
+
+
+# --- the match of the candidates ------------------------------------------------------------------
+
+NOT_FOUND_IN_CV = "nem találtam rá bizonyítékot a CV-ben"
+CANDIDATE_UNREADABLE = (
+    "Az önéletrajz olvashatatlan, nem maradt benne feldolgozható szöveg, "
+    "ezért a jelölt nem értékelhető."
+)
+CANDIDATE_NOT_ASSESSED = "Az értékelés nem sikerült, ezért a jelölt nem értékelhető."
+
+
+PENDING_NOTE = (
+    "A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, "
+    "és döntsd el, hogy bizonyítják-e a készséget."
+)
+
+
+def _numbered(numbers: tuple[int, ...]) -> str:
+    """CV line numbers as words: `3.`, `3. és 5.`, `3., 5. és 9.`."""
+    marked = [f"{number}." for number in numbers]
+    if len(marked) < 2:
+        return "".join(marked)
+    return f"{', '.join(marked[:-1])} és {marked[-1]}"
+
+
+def skill_counts(confirmed: int, pending: int, not_found: int) -> str:
+    """The counts of the essential skills by state, in one line."""
+    return (
+        f"Kötelező készségek: {confirmed} megerősítve, {pending} megerősítésre vár, "
+        f"{not_found} esetben {NOT_FOUND_IN_CV}."
+    )
+
+
+def confirmed_row(label: str, uri: str, lines: tuple[int, ...]) -> str:
+    """An essential skill with evidence; the lines of the CV are named."""
+    return f"- {label} ({uri}): megerősítve, a CV {_numbered(lines)} sora alapján"
+
+
+def pending_row(label: str, uri: str, lines: tuple[int, ...]) -> str:
+    """An essential skill that waits for a person; `PENDING_NOTE` says that nothing is decided."""
+    return f"- {label} ({uri}): megerősítésre vár, a CV {_numbered(lines)} sora lehet rá bizonyíték"
+
+
+def not_found_row(label: str, uri: str) -> str:
+    """An essential skill without evidence in the CV."""
+    return f"- {label} ({uri}): {NOT_FOUND_IN_CV}"
+
+
+def half_read_note(unread_lines: tuple[int, ...]) -> str:
+    """Why there is no coverage for a CV that was not read to the end or has no skill."""
+    if not unread_lines:
+        return "Nem találtam készséget ebben a CV-ben, ezért nem számolok lefedettséget."
+    where = f"{len(unread_lines)} sorát nem tudtam feldolgozni ({_numbered(unread_lines)} sor)"
+    return f"A CV {where}, ezért nem számolok lefedettséget."
+
+
+def injection_note(lines: tuple[int, ...]) -> str:
+    """The lines that look like an instruction to the model; they were left out."""
+    return (
+        f"Utasításnak tűnő sor a CV-ben: {_numbered(lines)} sor. "
+        "Nem adtam át a modellnek, és nem vettem figyelembe."
+    )
+
+
+def _percent(matched: int, total: int) -> int:
+    """The share as a whole percent, rounded half up, from the two counts and nothing else."""
+    return (200 * matched + total) // (2 * total)
+
+
+def coverage_line(matched: int, total: int) -> str:
+    """The coverage of a candidate: the one sentence its section and the order share."""
+    return (
+        f"{matched} / {total} kötelező készségre van megerősített bizonyíték "
+        f"({_percent(matched, total)}%)"
+    )
+
+
+def coverage_sentence(matched: int, total: int) -> str:
+    """The coverage as the first line of the section of a candidate."""
+    return f"{coverage_line(matched, total)}."
+
+
+def interview_question(label: str) -> str:
+    """The template question under a skill without evidence."""
+    return f"Dolgozott már olyan helyzetben, ahol erre volt szükség: {label}? Mondana rá példát?"
+
+
+# --- the comparison -------------------------------------------------------------------------------
+
+SECTION_COMPARISON = "Összehasonlítás"
+TIE = "holtverseny"
+COMPARISON_NOTE = "A sorrend csak a megerősített kötelező készségekből számol, a döntés a tiéd."
+REASON_SEPARATOR = "; "
+#: the letters said with a vowel first ("az A", "az F", but "a B", "a H")
+_VOWEL_LETTERS = frozenset("AEFILMNORSUXY")
+
+
+def comparison_row(rank: int, alias: str, matched: int, total: int, tied: bool) -> str:
+    """One candidate of the order; a tie is marked on every candidate that shares the rank."""
+    line = f"{rank}. {alias}: {coverage_line(matched, total)}"
+    return f"{line}, {TIE}" if tied else line
+
+
+def _the(alias: str) -> str:
+    """The alias with its article: `az A jelölt`, `a B jelölt`."""
+    return f"{'az' if alias[:1] in _VOWEL_LETTERS else 'a'} {alias}"
+
+
+def reason_waiting(alias: str, rows: int, half_read: bool) -> str:
+    """Why a candidate has no number: rows wait for the decision of the user.
+
+    With `half_read` the decision alone gives no number either, so the sentence says that too.
+    """
+    waiting = f"{_the(alias)}nél még {rows} sor vár döntésre"
+    return f"{waiting}, és a CV-jét nem tudtam teljesen feldolgozni" if half_read else waiting
+
+
+def reason_not_assessed(alias: str) -> str:
+    """Why a candidate has no number: there is nothing to assess."""
+    return f"{_the(alias)} nem értékelhető"
+
+
+def reason_half_read(alias: str) -> str:
+    """Why a candidate has no number: the CV was not read to the end."""
+    return f"{_the(alias)} CV-jét nem tudtam teljesen feldolgozni"
+
+
+def reason_no_skill(alias: str) -> str:
+    """Why a candidate has no number: no skill came out of the CV."""
+    return f"{_the(alias)} CV-jében nem találtam készséget"
+
+
+def no_comparison(reasons: str) -> str:
+    """The sentence that stands for the order while some candidate has no number."""
+    return f"{reasons[:1].upper()}{reasons[1:]}, ezért nem hasonlítom össze a jelölteket."
+
+
+# --- the summary ----------------------------------------------------------------------------------
+
+SECTION_SUMMARY = "Összefoglaló"
+SOURCES = "Források"
+SUMMARY_UNAVAILABLE = (
+    "Az összefoglalót most nem tudtam elkészíteni, ezért csak a táblázatot mutatom."
+)
+
+
+def source_line(number: int, text: str) -> str:
+    """One line of the list of sources: the number the summary cites and the fact behind it."""
+    return f"[{number}] {text}"
+
+
+# --- the facts of the summary (the model reads them, the user sees them as sources) ---------------
+
+
+def fact_occupation(label: str, isco_code: str) -> str:
+    """The name of the occupation, with its ISCO code if it has one."""
+    if isco_code:
+        return f"A foglalkozás neve: {label}, ISCO-kódja: {isco_code}"
+    return f"A foglalkozás neve: {label}"
+
+
+def fact_description(text: str) -> str:
+    """The first sentences of the description of the occupation."""
+    return f"A foglalkozás leírása: {text}"
+
+
+def fact_essential_count(count: int) -> str:
+    """How many essential skills the occupation has."""
+    return f"A kötelező készségek száma: {count}"
+
+
+def fact_optional_count(count: int) -> str:
+    """How many optional skills the occupation has."""
+    return f"Az opcionális készségek száma: {count}"
+
+
+def fact_essential_skill(label: str) -> str:
+    """One essential skill of the occupation."""
+    return f"Kötelező készség: {label}"
 
 
 # --- the subtasks of the plan (DESIGN 4.2) --------------------------------------------------------

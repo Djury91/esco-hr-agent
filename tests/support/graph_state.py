@@ -301,6 +301,7 @@ def full_task() -> CandidateTask:
         mode="match",
         occupation=occupation(),
         confirmations=(confirmation("cv-a"), confirmation("cv-a", skill_uri=SKILL_2, line=None)),
+        session_id="sess-1",
     )
 
 
@@ -362,8 +363,8 @@ def full_state() -> AgentState:
             interview_options=InterviewOptions(
                 interviewers=("Teszt Anna", "Teszt Pál"), duration_min=45, highlighted=(SKILL_1,)
             ),
-            summary_requested=True,
             reselect=True,
+            session_id="sess-1",
         ),
         "masked_message": "Szakácsot keresünk, [NÉV_1] ajánlásával.",
         "masked_cvs": {"cv-a": _full_cv("cv-a"), "cv-b": masked_cv("cv-b")},

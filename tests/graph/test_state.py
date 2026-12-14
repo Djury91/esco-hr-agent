@@ -26,6 +26,7 @@ from esco_hr_agent.domain import (
     Answer,
     ApprovalDecision,
     CandidateAssessment,
+    CandidateTask,
     ChatRequest,
     Clarification,
     ErrorEvent,
@@ -385,3 +386,9 @@ async def test_two_branches_for_the_same_cv_leave_one_candidate_in_a_graph() -> 
     final = await graph.compile().ainvoke({"request": ChatRequest(message_ref="m")})
 
     assert [c.cv_id for c in final["candidates"]] == [IDS[0]]
+
+
+def test_no_field_of_a_candidate_task_is_a_field_of_the_state() -> None:
+    """LangGraph makes a channel of every field of the `Send` input too (T-19), so a shared name
+    would silently be one channel for two things."""
+    assert set(CandidateTask.model_fields) & set(AgentState.__annotations__) == set()

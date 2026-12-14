@@ -40,7 +40,7 @@ Nem része a kártyának:
   munkamenethez tartozik, és `has` esetén a megadott `line` létezik a maszkolt CV-ben. **Egyetlen hibás
   elem az egész köteget 422-vel utasítja vissza, és egyetlen elem sem mentődik.**
 - **AC-3:** Az újraszámítás **nem hív LLM-et** (a mock hívásnaplója 0 új hívást mutat), a mentett
-  `CandidateAssessment`-ből és a megerősítésekből számol (T-18 `build_rows` és `gap_of_rows`).
+  `CandidateAssessment`-ből és a megerősítésekből számol (T-18 `build_rows` és `gap_of_rows(…, complete=fully_read(assessment))`).
 - **AC-4:** A döntések a munkamenetben maradnak (`cv_id` + foglalkozás + készség kulccsal), a következő
   futás a `request.confirmations`-ben megkapja őket; ugyanazon kulcs újabb döntése felülír.
 - **AC-5:** „Később” (nincs döntés) elemet a végpont nem fogad (a kliens csak `has`/`has_not` elemet küld; a
@@ -48,8 +48,8 @@ Nem része a kártyának:
 - **AC-6:** Az injekciógyanús sor megadható `has` mellé, de a válasz az elemhez `warning:
   "injection_suspect"` jelzést ad (a felület figyelmeztetést mutat; DESIGN 11.3).
 - **AC-7:** Ha egy jelöltnél nincs több függő kötelező sor, a válasz `gap.essential_coverage` értéke szám
-  (3 tizedes); ha minden jelöltnél így van és legalább kettő van, a `comparison` kitöltött; különben
-  `None`.
+  (3 tizedes), kivéve a félig olvasott CV-t: ott minden döntés után is `None` (STATUS Q103). Ha minden jelöltnél van szám, és legalább kettő
+  jelölt van, a `comparison` kitöltött; különben `None`.
 - **AC-8:** Ismeretlen `occupation_uri` vagy a munkamenet foglalkozásától eltérő URI: 422; ismeretlen
   munkamenet: 404.
 - **AC-9:** `esco_lookup(uri, catalogue)` a T-02 `Occupation`/`Skill` rekordját adja; ismeretlen URI

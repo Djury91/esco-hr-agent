@@ -53,7 +53,7 @@ from esco_hr_agent.domain import ChatRequest, MaskedCv, PiiKind
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.nodes.guard import make_guard_input
 from esco_hr_agent.graph.state import AgentState
-from support.graph import stored_bytes
+from support.graph import build_deps, stored_bytes
 from support.pii_cases import leaks
 
 MESSAGE_REF = "msg-1"
@@ -108,7 +108,7 @@ class GuardRun:
 def guard_deps(store: SpyRawStore, settings: Settings | None = None) -> Deps:
     """The `Deps` of the guard: only the raw store and the settings are real."""
     nothing: Any = _Untouchable()
-    return Deps(
+    return build_deps(
         llm=nothing,
         catalogue=nothing,
         search=nothing,

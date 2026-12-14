@@ -1,0 +1,288 @@
+{
+ "profile:szakács:0": {
+  "held_out": false,
+  "text": "A szakács foglalkozás ISCO-kódja 5120, a leírása alapján a szakácsok élelmiszert készítenek és mutatnak be [1]. A szakács foglalkozáshoz 15 kötelező készség tartozik, melyek között szerepel az élelmiszerekre vonatkozó biztonsági előírásoknak való megfelelés [5]. Emellett 35 opcionális készség is megtervezhető [4]. A szakács ellenőrzi a készletkiszerelteket, felelős az élelmiszerek tárolásáért és alkalmaz ételkészítési technikákat [6, 7, 8, 9].\n",
+  "done": "stop",
+  "in": 624,
+  "out": 156,
+  "s": 36.6,
+  "facts": {
+   "1": "A foglalkozás neve: szakács, ISCO-kódja: 5120",
+   "2": "A foglalkozás leírása: A szakácsok olyan gasztronómiai szakemberek, akik képesek – általában háztartási és intézményi környezetben – élelmiszert készíteni és bemutatni.",
+   "3": "A kötelező készségek száma: 15",
+   "4": "Az opcionális készségek száma: 35",
+   "5": "Kötelező készség: az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel",
+   "6": "Kötelező készség: beszerzi a készleteket",
+   "7": "Kötelező készség: élelmiszer-nyersanyag tárolásáért felel",
+   "8": "Kötelező készség: ellenőrzi a megrendelt konyhai készletek kiszállítását",
+   "9": "Kötelező készség: ételkészítési technikákat alkalmaz",
+   "10": "Kötelező készség: csapatban dolgozik a vendéglátás területén",
+   "11": "Kötelező készség: átadja az ételkészítésre szolgáló munkaterületet",
+   "12": "Kötelező készség: újramelegítési technikákat alkalmaz"
+  }
+ },
+ "profile:raktári árukezelő:0": {
+  "held_out": false,
+  "text": "A raktári árukezelő foglalkozás ISCO-kódja 9333, a leírása szerint a megrendeléseket kézzel készíti, szállítmányokat gyűjt és áthelyez. A foglalkozáshoz 25 kötelező és 6 opcionális készség tartozik, melyek között szerepel a szállítmányok mérése, a raktári nyilvántartás működtetése, a szállítmányok ellenőrzése, valamint a raktár fizikai állapotának fenntartása [1, 3, 5, 6, 7, 8, 9, 10, 11, 12].",
+  "done": "stop",
+  "in": 640,
+  "out": 158,
+  "s": 28.7,
+  "facts": {
+   "1": "A foglalkozás neve: raktári árukezelő, ISCO-kódja: 9333",
+   "2": "A foglalkozás leírása: A raktári árukezelők a megrendeléseket kézzel készítik el. Összegyűjtik a megrendelt szállítmányokat, és ezeket áthelyezik a kézbesítési platformhoz feldolgozásra, illetve hogy a kereskedelmi ágazatban az ügyfelek felvehessék őket.",
+   "3": "A kötelező készségek száma: 25",
+   "4": "Az opcionális készségek száma: 6",
+   "5": "Kötelező készség: leméri a szállítmányokat",
+   "6": "Kötelező készség: raktári nyilvántartási rendszereket működtet",
+   "7": "Kötelező készség: szállítmányokat ellenőriz",
+   "8": "Kötelező készség: fenntartja a raktár fizikai állapotát",
+   "9": "Kötelező készség: csomagolóberendezést használ",
+   "10": "Kötelező készség: hangvezérelt kiszedőrendszereket működtet",
+   "11": "Kötelező készség: az árukat egymásra pakolja",
+   "12": "Kötelező készség: a raktárak biztonságára vonatkozó előírások"
+  }
+ },
+ "profile:webfejlesztő:0": {
+  "held_out": false,
+  "text": "A webfejlesztő foglalkozás ISCO-kódja 2513, a leírása szerint interneten hozzáférhető szoftvereket fejlesztenek, valósítanak meg és dokumentálnak [2]. A foglalkozáshoz 26 kötelező készség tartozik, melyek között az alkalmazásspecifikus interfész használatát, doménnév-szolgáltatásokat, jelölő nyelvek használatát, e-szolgáltatásokat, számítógépes programozást, szoftver-hibakeresést, programtervezési minták alkalmazását és vizuális terv létrehozását [1, 5-12] tartalmaz. Az opcionális készségek száma 77 [4].",
+  "done": "stop",
+  "in": 591,
+  "out": 175,
+  "s": 27.6,
+  "facts": {
+   "1": "A foglalkozás neve: webfejlesztő, ISCO-kódja: 2513",
+   "2": "A foglalkozás leírása: A webfejlesztők a rendelkezésre bocsátott terveken alapuló, interneten hozzáférhető szoftvereket fejlesztenek, valósítanak meg és dokumentálnak.",
+   "3": "A kötelező készségek száma: 26",
+   "4": "Az opcionális készségek száma: 77",
+   "5": "Kötelező készség: alkalmazásspecifikus interfészt használ",
+   "6": "Kötelező készség: doménnév-szolgáltatás",
+   "7": "Kötelező készség: jelölő nyelveket használ",
+   "8": "Kötelező készség: e-szolgáltatásokat használ",
+   "9": "Kötelező készség: számítógépes programozás",
+   "10": "Kötelező készség: szoftver-hibakeresést végez",
+   "11": "Kötelező készség: programtervezési mintákat alkalmaz",
+   "12": "Kötelező készség: vizuális tervet hoz létre adott követelmények alapján"
+  }
+ },
+ "profile:irodai ügyintéző:0": {
+  "held_out": false,
+  "text": "Az irodai ügyintéző foglalkozás ISCO-kódja 4110, és 26 kötelező készség tartozik hozzá [3]. Az irodai ügyintézők irodai környezetben ügyviteli feladatokat végeznek, támogatva az üzleti tevékenységeket [2]. A kötelező készségek között szerepel az ügyfelekkel való kommunikáció [5], táblázatkezelő programok használata [6], belső közlemények terjesztése [7], dokumentumok katalogizálása [8], üzleti dokumentumok rendszereztetése [9], különböző kommunikációs csatornák használata [10], tartalmak formázása [11] és utasítások feldolgozása [12].",
+  "done": "stop",
+  "in": 599,
+  "out": 183,
+  "s": 29.2,
+  "facts": {
+   "1": "A foglalkozás neve: irodai ügyintéző, ISCO-kódja: 4110",
+   "2": "A foglalkozás leírása: Az irodai ügyintézők irodai környezetben felmerülő irodai és ügyviteli feladatok ellátásáért felelnek, és egy-egy szervezeti egységen belül támogatják az üzleti tevékenységeket.",
+   "3": "A kötelező készségek száma: 26",
+   "4": "Az opcionális készségek száma: 22",
+   "5": "Kötelező készség: az ügyfelekkel kommunikál",
+   "6": "Kötelező készség: táblázatkezelő programot használ",
+   "7": "Kötelező készség: belső közleményeket terjeszt",
+   "8": "Kötelező készség: dokumentumokat katalogizál",
+   "9": "Kötelező készség: üzleti dokumentumokat rendszerez",
+   "10": "Kötelező készség: különböző kommunikációs csatornákat használ",
+   "11": "Kötelező készség: tartalmat a formához igazít",
+   "12": "Kötelező készség: feldolgozza a kapott utasításokat"
+  }
+ },
+ "profile:raktárvezető:0": {
+  "held_out": false,
+  "text": "A raktárvezető foglalkozás ISCO-kódja 1324, a leírása szerint a raktárlétesítményekért felelősséget vállal, irányítja a műveleteket és a személyzetet [2]. A foglalkozáshoz 40 kötelező készség tartozik, melyek között megtalálható a problémák megoldása [5], a raktárműveletek végrehajtása [6], a biztonsági eljárások érvényesítése [8] és a raktár fizikai állapotának fenntartása [11] [1]. Tizennyolc opcionális készség is rendelkezésre áll [4].",
+  "done": "stop",
+  "in": 613,
+  "out": 154,
+  "s": 27.6,
+  "facts": {
+   "1": "A foglalkozás neve: raktárvezető, ISCO-kódja: 1324",
+   "2": "A foglalkozás leírása: A raktárkezelők felelősséget vállalnak a raktárlétesítményekért. Irányítják a műveleteket és a személyzetet.",
+   "3": "A kötelező készségek száma: 40",
+   "4": "Az opcionális készségek száma: 14",
+   "5": "Kötelező készség: megoldást talál a problémákra",
+   "6": "Kötelező készség: raktárműveletek",
+   "7": "Kötelező készség: felügyeli a hozzáadott értéket előállító raktári tevékenységeket",
+   "8": "Kötelező készség: raktárműveletek során érvényesíti a biztonsági eljárásokat",
+   "9": "Kötelező készség: munkavállalókat mentorál",
+   "10": "Kötelező készség: utasításokat ad a személyzetnek",
+   "11": "Kötelező készség: fenntartja a raktár fizikai állapotát",
+   "12": "Kötelező készség: megtervezi a kapacitásra vonatkozó jövőbeli igényeket"
+  }
+ },
+ "match:szakács:1": {
+  "held_out": false,
+  "text": "A szakács foglalkozásnak 8 / 15 kötelező készségre van megerősített bizonyíték [2]. A jelölt nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre [3]: ellenőrzi a megrendelt konyhai készletek kiszállítását, ételkészítési technikákat alkalmaz, újramelegítési technikákat alkalmaz. Ez a készségek száma 53% [2].",
+  "done": "stop",
+  "in": 428,
+  "out": 108,
+  "s": 18.3,
+  "facts": {
+   "1": "A foglalkozás neve: szakács",
+   "2": "A jelölt: 8 / 15 kötelező készségre van megerősített bizonyíték (53%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: ellenőrzi a megrendelt konyhai készletek kiszállítását, ételkészítési technikákat alkalmaz, újramelegítési technikákat alkalmaz"
+  }
+ },
+ "match:raktári árukezelő:2": {
+  "held_out": false,
+  "text": "A raktári árukezelő pozícióra két jelöltet értékeltek. Az első jelölt 15 / 25 kötelező készségre rendelkezik megerősített bizonyítékot [2], ami 60%-nak felel meg. A CV-ben nem találtam bizonyítékot a raktári árukezelő készségekre, mint például a hangvezérelt kiszedőrendszerek működtetése [3]. A második jelölt 8 / 25 kötelező készségre van megerősítve [4], ami 32%-nak felel meg, és szintén nem találtam bizonyítékot a CV-ben a szükséges készségekre [3, 4].",
+  "done": "stop",
+  "in": 537,
+  "out": 170,
+  "s": 30.6,
+  "facts": {
+   "1": "A foglalkozás neve: raktári árukezelő",
+   "2": "A jelölt: 15 / 25 kötelező készségre van megerősített bizonyíték (60%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: hangvezérelt kiszedőrendszereket működtet, az árukat egymásra pakolja, a raktárak biztonságára vonatkozó előírások",
+   "4": "B jelölt: 8 / 25 kötelező készségre van megerősített bizonyíték (32%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: leméri a szállítmányokat, fenntartja a raktár fizikai állapotát, hangvezérelt kiszedőrendszereket működtet"
+  }
+ },
+ "match:webfejlesztő:3": {
+  "held_out": false,
+  "text": "A webfejlesztő pozícióra három jelöltet vizsgáltunk. Az első jelölt 10/26 kötelező készségre rendelkezik megerősített bizonyítékot [2], míg a CV-ben nem található bizonyíték az alkalmazásspecifikus interfész használatára, a szoftver-hibakeresésre, vagy a programtervezési minták alkalmazására [3]. A második jelölt szintén 10/26 kötelező készségre van megerősítve [2], de a CV-ben nem található bizonyíték az alkalmazásspecifikus interfész használatára, az e-szolgáltatások használatára, vagy a szoftver-hibakeresésre [5]. A harmadik jelölt 18/26 kötelező készségre van megerősítve [6], de a CV-ben nem található bizonyíték a doménnév-szolgáltatás, az e-szolgáltatások használata, vagy a vizuális terv létrehozatalára [7",
+  "done": "length",
+  "in": 617,
+  "out": 240,
+  "s": 40.7,
+  "facts": {
+   "1": "A foglalkozás neve: webfejlesztő",
+   "2": "A jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték (38%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: alkalmazásspecifikus interfészt használ, szoftver-hibakeresést végez, programtervezési mintákat alkalmaz",
+   "4": "B jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték (38%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: alkalmazásspecifikus interfészt használ, e-szolgáltatásokat használ, szoftver-hibakeresést végez",
+   "6": "C jelölt: 18 / 26 kötelező készségre van megerősített bizonyíték (69%)",
+   "7": "C jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: doménnév-szolgáltatás, e-szolgáltatásokat használ, vizuális tervet hoz létre adott követelmények alapján"
+  }
+ },
+ "match:irodai ügyintéző:5": {
+  "held_out": false,
+  "text": "<facts>[1] Az irodai ügyintéző pozícióhoz 26 kötelező készség tartozik [2]. [2] A jelölt 21 készségre rendelkezik megerősített bizonyítékokkal (81%) [2]. [3] A jelölt CV-jében nem található bizonyíték a különböző kommunikációs csatornákat használó, utasításokat feldolgozó, irodai rendszereket használó készségekre [3]. [4] B jelölt 13 készségre van megerősítve (50%) [4]. [5] B jelölt CV-jében nem található bizonyíték az ügyfelekkel való kommunikációra, dokumentum katalogizálására, vagy a különböző kommunikációs csatornákat használó készségekre [5]. [6] C jelölt 5 készségre van megerősítve (19%) [6]. [7] C jelölt CV-jében nem található bizonyíték az ügyfelekkel való kommunikációra, táblázatke",
+  "done": "length",
+  "in": 788,
+  "out": 240,
+  "s": 39.4,
+  "facts": {
+   "1": "A foglalkozás neve: irodai ügyintéző",
+   "2": "A jelölt: 21 / 26 kötelező készségre van megerősített bizonyíték (81%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: különböző kommunikációs csatornákat használ, feldolgozza a kapott utasításokat, irodai rendszereket használ",
+   "4": "B jelölt: 13 / 26 kötelező készségre van megerősített bizonyíték (50%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: az ügyfelekkel kommunikál, dokumentumokat katalogizál, különböző kommunikációs csatornákat használ",
+   "6": "C jelölt: 5 / 26 kötelező készségre van megerősített bizonyíték (19%)",
+   "7": "C jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: az ügyfelekkel kommunikál, táblázatkezelő programot használ, belső közleményeket terjeszt",
+   "8": "D jelölt: 16 / 26 kötelező készségre van megerősített bizonyíték (62%)",
+   "9": "D jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: belső közleményeket terjeszt, dokumentumokat katalogizál, üzleti dokumentumokat rendszerez",
+   "10": "E jelölt: 13 / 26 kötelező készségre van megerősített bizonyíték (50%)",
+   "11": "E jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: az ügyfelekkel kommunikál, belső közleményeket terjeszt, dokumentumokat katalogizál"
+  }
+ },
+ "profile:pincér/pincérnő:0": {
+  "held_out": true,
+  "text": "A foglalkozás neve pincér/pincérnő, az ISCO-kódja 5131 [1]. A munkakör leírása, hogy a pincérek/pincérnők vendégeket látnak el [2]. A foglalkozáshoz 29 tiszteletben tartandó készség tartozik [3], melyek között szerepel a személyi higiéniai előírások betartása [5], az élelmiszerekre vonatkozó előírásoknak való megfelelés [6], valamint az alkoholtartalmú italok kezelése [7] [7]. Tizennyolc opcionális készség is megtervezhető [4].\n",
+  "done": "stop",
+  "in": 671,
+  "out": 155,
+  "s": 27.5,
+  "facts": {
+   "1": "A foglalkozás neve: pincér/pincérnő, ISCO-kódja: 5131",
+   "2": "A foglalkozás leírása: A pincérek/pincérnők a rendelés szerinti ételekkel és italokkal látják el vendégeket. A pincérek/pincérnők általában éttermekben, bárokban és szállodákban dolgoznak. Többek között asztalt terítenek, ételeket és italokat szolgálnak fel, valamint a fizetési tranzakciókat intézik.",
+   "3": "A kötelező készségek száma: 29",
+   "4": "Az opcionális készségek száma: 14",
+   "5": "Kötelező készség: tiszteletben tartja a személyi higiéniai előírásokat",
+   "6": "Kötelező készség: az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel",
+   "7": "Kötelező készség: alkoholtartalmú italok",
+   "8": "Kötelező készség: kapcsolatot tart fenn a vásárlókkal",
+   "9": "Kötelező készség: ételek tálalásáért felel",
+   "10": "Kötelező készség: szakszerűen felszolgálja a borokat",
+   "11": "Kötelező készség: különleges alkalmakra illő ételeket ajánl",
+   "12": "Kötelező készség: kiszolgálja a VIP vendégeket"
+  }
+ },
+ "profile:villanyszerelő:0": {
+  "held_out": true,
+  "text": "A villanyszerelő foglalkozás ISCO-kódja 7411, a foglalkozás leírása az elektromos áramkörök szerelését, javítását, valamint az elektromos berendezések telepítését és karbantartását jelenti [2]. A villanyszerelői munkához 21 kötelező készség szükséges [3], melyek között szerepel az épületrendszerek ellenőrzési technológiái, a berendezések hibás működésének megszüntetése, az elektromos készletek ellenőrzése, a berendezések karbantartása, az elektromos berendezések tesztelése, a vezetékek összekötése, az építőbrigádban való munka és az elektromos és elektronikai berendezések üzembehelyezése [1, 5, 6, 7, 8, 9, 10, 11, 12].",
+  "done": "stop",
+  "in": 638,
+  "out": 211,
+  "s": 30.3,
+  "facts": {
+   "1": "A foglalkozás neve: villanyszerelő, ISCO-kódja: 7411",
+   "2": "A foglalkozás leírása: A villanyszerelők elektromos áramköröket és huzalozási rendszereket szerelnek fel és javítanak. Emellett telepítik és karbantartják az elektromos berendezéseket és gépeket. Ilyen munkákra szinte bármilyen típusú létesítményben, bel- és kültéri környezetben is sor kerülhet.",
+   "3": "A kötelező készségek száma: 21",
+   "4": "Az opcionális készségek száma: 34",
+   "5": "Kötelező készség: épületrendszerek ellenőrzési technológiái",
+   "6": "Kötelező készség: megszünteti a berendezések hibás működését",
+   "7": "Kötelező készség: ellenőrzi az elektromos készleteket",
+   "8": "Kötelező készség: karbantartja az elektromos berendezéseket",
+   "9": "Kötelező készség: elektromos berendezéseket tesztel",
+   "10": "Kötelező készség: összeköti a vezetéket",
+   "11": "Kötelező készség: építőbrigádban dolgozik",
+   "12": "Kötelező készség: elektromos és elektronikai berendezéseket helyez üzembe"
+  }
+ },
+ "profile:könyvelő:0": {
+  "held_out": true,
+  "text": "A könyvelő foglalkozás ISCO-kódja 2411, a kötelező készségek száma 26 [2]. A feladatkörbe tartozik a számviteli osztályok eljárásainak ismerete [4], adóbevallási formanyomtatványok készítése [5], adó kiszámítása [6], a könyvelés szabályainak ismerete [7], a pénzügyi osztályok eljárásainak ismerete [8], pénzügyi kimutatások készítése és értelmezése [9], csalások észlelése [10], számviteli mérleg készítése [11] és pénzügyi beszámolókat értelmez [12].",
+  "done": "stop",
+  "in": 546,
+  "out": 159,
+  "s": 25.5,
+  "facts": {
+   "1": "A foglalkozás neve: könyvelő, ISCO-kódja: 2411",
+   "2": "A kötelező készségek száma: 26",
+   "3": "Az opcionális készségek száma: 31",
+   "4": "Kötelező készség: a számviteli osztályok eljárásai",
+   "5": "Kötelező készség: adóbevallási formanyomtatványokat készít",
+   "6": "Kötelező készség: kiszámítja az adót",
+   "7": "Kötelező készség: a könyvelés szabályai",
+   "8": "Kötelező készség: a pénzügyi osztályok eljárásai",
+   "9": "Kötelező készség: pénzügyi kimutatások",
+   "10": "Kötelező készség: csalások észlelése",
+   "11": "Kötelező készség: számviteli mérleget készít",
+   "12": "Kötelező készség: pénzügyi beszámolókat értelmez"
+  }
+ },
+ "profile:recepciós:0": {
+  "held_out": true,
+  "text": "A recepciós foglalkozás ISCO-kódja 4226, a kötelező készségek száma 13 [3]. A recepciósok felelősek az üzleti vállalkozások recepciójáért, beleértve a telefon fogadását, vendégfogadást, információtováldást és ügyfélszolgálatot [1, 2]. Az opcionális készségek száma 22 [4]. A kötelező készségek közé tartozik az ügyfelekkel való kommunikáció [5], szóbeli utasítások közlése [6], ügyfélszolgálat [7], belső közlemények terjesztése [8], vendégek üdvözlése [9], naplóvezetése [10], vendégfogadó tér rendezése [11] és üzenet közvetítése [12].",
+  "done": "stop",
+  "in": 631,
+  "out": 199,
+  "s": 29.4,
+  "facts": {
+   "1": "A foglalkozás neve: recepciós, ISCO-kódja: 4226",
+   "2": "A foglalkozás leírása: A recepciósok az üzleti vállalkozások recepciójáért felelnek. Felveszik a telefont, fogadják – üdvözlik a vendégeket, információt továbbítanak, válaszolnak a megkeresésekre, és instrukciókat adnak a látogatóknak. Az ügyfelek és a vásárlók velük találkoznak először, ha felkeresik a vállalkozást.",
+   "3": "A kötelező készségek száma: 13",
+   "4": "Az opcionális készségek száma: 22",
+   "5": "Kötelező készség: az ügyfelekkel kommunikál",
+   "6": "Kötelező készség: szóbeli utasításokat közöl",
+   "7": "Kötelező készség: ügyfélszolgálat",
+   "8": "Kötelező készség: belső közleményeket terjeszt",
+   "9": "Kötelező készség: üdvözli a vendégeket",
+   "10": "Kötelező készség: naplókat vezet",
+   "11": "Kötelező készség: rendben tartja a vendégfogadó teret",
+   "12": "Kötelező készség: üzeneteket közvetít"
+  }
+ },
+ "profile:szoftverfejlesztő:0": {
+  "held_out": true,
+  "text": "A szoftverfejlesztő foglalkozás ISCO-kódja 2512, melynek leírása a programozási nyelvek és eszközök segítségével a specifikációk alapján szoftverrendszerek megvalósítása [2]. A foglalkozáshoz 24 kötelező készség tartozik, melyek között az alkalmazásspecifikus interfészek használata [5], automatikus migrációs módszerek fejlesztése [6], a vevő szükségleteinek azonosítása [7], számítógéppel támogatott szoftver tervezési eszközök használata [8], tervezési elvek [9], számítógépes programozás [10], szoftver-hibakeresés [11] és programtervezési minták alkalmazása [12] is szerepel.",
+  "done": "stop",
+  "in": 614,
+  "out": 192,
+  "s": 31.0,
+  "facts": {
+   "1": "A foglalkozás neve: szoftverfejlesztő, ISCO-kódja: 2512",
+   "2": "A foglalkozás leírása: A szoftverfejlesztők a programozási nyelvek, eszközök és platformok felhasználásával a specifikációkon és kialakításokon alapuló valamennyi szoftverrendszert megvalósítják vagy programozzák.",
+   "3": "A kötelező készségek száma: 24",
+   "4": "Az opcionális készségek száma: 84",
+   "5": "Kötelező készség: alkalmazásspecifikus interfészt használ",
+   "6": "Kötelező készség: automatikus migrációs módszereket fejleszt",
+   "7": "Kötelező készség: azonosítja a vevő szükségleteit",
+   "8": "Kötelező készség: számítógéppel támogatott szoftver tervezési eszközöket használ",
+   "9": "Kötelező készség: tervezési elvek",
+   "10": "Kötelező készség: számítógépes programozás",
+   "11": "Kötelező készség: szoftver-hibakeresést végez",
+   "12": "Kötelező készség: programtervezési mintákat alkalmaz"
+  }
+ }
+}

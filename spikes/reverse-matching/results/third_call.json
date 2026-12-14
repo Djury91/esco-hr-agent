@@ -1,0 +1,75 @@
+{
+ "about": "2026-12-14, STATUS Q104: up to three extraction calls per CV with the product's masking, numbering, prompt v3 and continuation rule (Q80) on three M1 dev CVs. wall_s of the first web-developer-strong call includes about 18 s of waiting for another request.",
+ "model": "gemma3:4b-it-q4_K_M",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 4096,
+  "num_thread": 4,
+  "num_predict": 640
+ },
+ "hardware": "i7-1165G7, 4 cores, 16 GB RAM, no GPU; Ollama 0.40.21 in a 6 GB WSL VM",
+ "cvs": {
+  "warehouse-worker-strong": {
+   "calls": [
+    {
+     "content": "{\"skills\": [\n  {\"line\": 4, \"hu_term\": \"logisztikai tapasztalat\", \"en_term\": \"logistics experience\"},\n  {\"line\": 4, \"hu_term\": \"targoncavezetői jogosítvány\", \"en_term\": \"forklift license\"},\n  {\"line\": 7, \"hu_term\": \"targoncavezérlés\", \"en_term\": \"forklift operation\"},\n  {\"line\": 8, \"hu_term\": \"raktárirányítás\", \"en_term\": \"warehouse management\"},\n  {\"line\": 9, \"hu_term\": \"vonalkódolvasó\", \"en_term\": \"barcode scanner\"},\n  {\"line\": 10, \"hu_term\": \"raktárirányítási rendszer\", \"en_term\": \"warehouse management system\"},\n  {\"line\": 11, \"hu_term\": \"árátvétel\", \"en_term\": \"goods receipt\"},\n  {\"line\": 12, \"hu_term\": \"sérüléskezelés\", \"en_term\": \"damage handling\"},\n  {\"line\": 13, \"hu_term\": \"extra párnázás\", \"en_term\": \"extra padding\"},\n  {\"line\": 14, \"hu_term\": \"sztreccsfólia\", \"en_term\": \"stretch film\"},\n  {\"line\": 15, \"hu_term\": \"címkenyomtató\", \"en_term\": \"label printer\"},\n  {\"line\": 16, \"hu_term\": \"szállítólevelek\", \"en_term\": \"shipping documents\"},\n  {\"line\": 17, \"hu_term\": \"raktap Mérleg\", \"en_term\": \"pallet measurement\"},\n  {\"line\": 18, \"hu_term\": \"fuvarozók\", \"en_term\": \"carriers\"},\n  {\"line\": 19, \"hu_term\": \"leltár\", \"en_term\": \"inventory management/stocktaking\"}\n  ]}",
+     "done": "stop",
+     "in": 1472,
+     "out": 465,
+     "wall_s": 85.2
+    },
+    {
+     "content": "{\"skills\": [\n  {\"line\": 20, \"hu_term\": \"heti beosztás készítése\", \"en_term\": \"schedule creation\"},\n  {\"line\": 21, \"hu_term\": \"rendelés összekészítési idő rövidítése\", \"en_term\": \"order fulfillment time reduction\"},\n  {\"line\": 22, \"hu_term\": \"fuvarozókkal egyeztetés\", \"en_term\": \"logistics coordination\"},\n  {\"line\": 24, \"hu_term\": \"súlyos áru mozgatás\", \"en_term\": \"heavy item handling\"},\n  {\"line\": 25, \"hu_term\": \"visszárut kezelés\", \"en_term\": \"returned goods management\"},\n  {\"line\": 26, \"hu_term\": \"raktári rendezés\", \"en_term\": \"warehouse organization\"},\n  {\"line\": 28, \"hu_term\": \"csomagküldés\", \"en_term\": \"package delivery\"},\n  {\"line\": 30, \"hu_term\": \"targoncavezetői jogosítvány\", \"en_term\": \"trolley driver license\"},\n  {\"line\": 31, \"hu_term\": \"munkavédelmi oktatás\", \"en_term\": \"workplace safety training\"},\n  {\"line\": 33, \"hu_term\": \"Excel használat\", \"en_term\": \"Excel proficiency\"},\n  {\"line\": 34, \"hu_term\": \"nem képezik\", \"en_term\": \"does not involve\"},\n  {\"line\": 35, \"hu_term\": \"vámügyintézői képesítés\", \"en_term\": \"customs handling certification\"},\n  {\"line\": 36, \"hu_term\": \"felszerelések kezelése\", \"en_term\": \"equipment management\"},\n  {\"line\": 23, \"hu_term\": \"kommunikáció\", \"en_term\": \"communication\"}\n]}",
+     "done": "stop",
+     "in": 714,
+     "out": 457,
+     "wall_s": 60.0
+    }
+   ]
+  },
+  "web-developer-strong": {
+   "calls": [
+    {
+     "content": "{\"skills\": [\n  {\"line\": 7, \"hu_term\": \"PHP programozás\", \"en_term\": \"PHP programming\"},\n  {\"line\": 7, \"hu_term\": \"Laravel framework\", \"en_term\": \"Laravel framework\"},\n  {\"line\": 7, \"hu_term\": \"Vue.js\", \"en_term\": \"Vue.js\"},\n  {\"line\": 8, \"hu_term\": \"Figma\", \"en_term\": \"Figma\"},\n  {\"line\": 8, \"hu_term\": \"HTML5\", \"en_term\": \"HTML5\"},\n  {\"line\": 8, \"hu_term\": \"SCSS\", \"en_term\": \"SCSS\"},\n  {\"line\": 9, \"hu_term\": \"REST API integráció\", \"en_term\": \"REST API integration\"},\n  {\"line\": 9, \"hu_term\": \"JSON naplózás\", \"en_term\": \"JSON logging\"},\n  {\"line\": 10, \"hu_term\": \"Composer\", \"en_term\": \"Composer\"},\n  {\"line\": 10, \"hu_term\": \"npm\", \"en_term\": \"npm\"},\n  {\"line\": 11, \"hu_term\": \"MVC architektúra\", \"en_term\": \"MVC architecture\"},\n  {\"line\": 11, \"hu_term\": \"Repository mintázat\", \"en_term\": \"Repository pattern\"},\n  {\"line\": 11, \"hu_term\": \"Factory mintázat\", \"en_term\": \"Factory pattern\"},\n  {\"line\": 12, \"hu_term\": \"Xdebug\", \"en_term\": \"Xdebug\"},\n  {\"line\": 12, \"hu_term\": \"Böngésző fejlesztői eszközök\", \"en_term\": \"Browser developer tools (DevTools)\"}\n]}",
+     "done": "stop",
+     "in": 1402,
+     "out": 425,
+     "wall_s": 85.3
+    },
+    {
+     "content": "{\"skills\": [\n    {\"line\": 4, \"hu_term\": \"bemutatóoldalak készítése\", \"en_term\": \"presentation page creation\"},\n    {\"line\": 4, \"hu_term\": \"webshopok készítése\", \"en_term\": \"webshop creation\"},\n    {\"line\": 4, \"hu_term\": \"belső admin felületek készítése\", \"en_term\": \"internal admin interface creation\"},\n    {\"line\": 13, \"hu_term\": \"MySQL adatbázisok lekérdezése\", \"en_term\": \"MySQL database querying\"},\n    {\"line\": 14, \"hu_term\": \"Joomla átállás WordPressre\", \"en_term\": \"Joomla migration to WordPress\"},\n    {\"line\": 15, \"hu_term\": \"feladatlisták készítése\", \"en_term\": \"task list creation\"},\n    {\"line\": 16, \"hu_term\": \"folyamatábrák készítése\", \"en_term\": \"process flow diagrams\"},\n    {\"line\": 17, \"hu_term\": \"próbaverziók készítése\", \"en_term\": \"prototype creation\"},\n    {\"line\": 18, \"hu_term\": \"visszajelzés gyűjtés\", \"en_term\": \"feedback collection\"},\n    {\"line\": 19, \"hu_term\": \"névszerver beállítások\", \"en_term\": \"DNS settings\"},\n    {\"line\": 20, \"hu_term\": \"SQL injection védelem\", \"en_term\": \"SQL injection protection\"},\n    {\"line\": 20, \"hu_term\": \"XSS védelem\", \"en_term\": \"XSS protection\"},\n    {\"line\": 21, \"hu_term\": \"WCAG 2.1 AA\", \"en_term\": \"WCAG 2.1 AA\"},\n    {\"line\": 22, \"hu_term\": \"Jira, Confluence\", \"en_term\": \"Jira, Confluence\"},\n    {\"line\": 22, \"hu_term\": \"GitLab\", \"en_term\": \"GitLab - Merge Requests\" }\n    ]}",
+     "done": "stop",
+     "in": 1009,
+     "out": 503,
+     "wall_s": 73.5
+    },
+    {
+     "content": "{\"skills\": [\n  {\"line\": 24, \"hu_term\": \"WordPress weboldal fejlesztés\", \"en_term\": \"WordPress website development\"},\n  {\"line\": 25, \"hu_term\": \"API integráció\", \"en_term\": \"API integration\"},\n  {\"line\": 26, \"hu_term\": \"Iroda hálózat karbantartás\", \"en_term\": \"Office network maintenance\"},\n  {\"line\": 28, \"hu_term\": \"Szoftverfejlesztői eszközök\", \"en_term\": \"Software development tools\"},\n  {\"line\": 30, \"hu_term\": \"Gazdaságinformatikus diplomás\", \"en_term\": \"Business Informatics degree\"},\n  {\"line\": 32, \"hu_term\": \"Angol nyelvtudás\", \"en_term\": \"English language proficiency\"},\n  {\"line\": 34, \"hu_term\": \"TypeScript ismeret\", \"en_term\": \"TypeScript knowledge\"},\n  {\"line\": 35, \"hu_term\": \"Python szkriptek\", \"en_term\": \"Python scripting\"},\n  {\"line\": 28, \"hu_term\": \"Docker\", \"en_term\": \"Docker\"},\n  {\"line\": 28, \"hu_term\": \"GitLab CI\", \"en_term\": \"GitLab CI\"},\n  {\"line\": 28, \"hu_term\": \"Postman\", \"en_term\": \"Postman\"},\n  {\"line\": 28, \"hu_term\": \"Figma\", \"en_term\": \"Figma\"},\n  {\"line\": 28, \"hu_term\": \"PhpStorm\", \"en_term\": \"PhpStorm\"},\n  {\"line\": 28, \"hu_term\": \"VS Code\", \"en_term\": \"VS Code\"},\n  {\"line\": 32, \"hu_term\": \"B2 szintű angol\", \"en_term\": \"B2 level English\"}\n]}",
+     "done": "stop",
+     "in": 555,
+     "out": 457,
+     "wall_s": 57.5
+    }
+   ]
+  },
+  "office-clerk-strong": {
+   "calls": [
+    {
+     "content": "{\"skills\": [\n  {\"line\": 7, \"hu_term\": \"telefonon érkező hívások fogadása\", \"en_term\": \"handling incoming calls\"},\n  {\"line\": 8, \"hu_term\": \"ügyfélkérdésre válaszolás\", \"en_term\": \"responding to customer inquiries\"},\n  {\"line\": 9, \"hu_term\": \"megrendelés állásának tájékoztatás\", \"en_term\": \"providing order status updates\"},\n  {\"line\": 10, \"hu_term\": \"postát és csomagokat átvétel\", \"en_term\": \"receiving and sorting mail and packages\"},\n  {\"line\": 11, \"hu_term\": \"árjegyzetek szerkesztése\", \"en_term\": \"editing quotes and price lists\"},\n  {\"line\": 12, \"hu_term\": \"hivatalos e-mailek és levelek írása\", \"en_term\": \"writing official emails and letters\"},\n  {\"line\": 13, \"hu_term\": \"szóbeli kérések feljegyzése\", \"en_term\": \"recording verbal requests\"},\n  {\"line\": 14, \"hu_term\": \"Excelben beszerzési és szabadság-nyilvántartás\", \"en_term\": \"managing purchase and leave records in Excel\"},\n  {\"line\": 15, \"hu_term\": \"vagyatirányítási rendszerbe számladokumentumok rögzítése\", \"en_term\": \"entering invoices into the ERP system\"},\n  {\"line\": 16, \"hu_term\": \"számlázóprogramban kiállítás\", \"en_term\": \"issuing invoices in the billing software\"},\n  {\"line\": 17, \"hu_term\": \"dokumentum-iktatás új rendjének kialakítása\", \"en_term\": \"establishing a new document filing system\"},\n  {\"line\": 18, \"hu_term\": \"napi papírok lefűzése\", \"en_term\": \"filing daily paperwork\"},\n  {\"line\": 19, \"hu_term\": \"papíralapú archívum beszkennelése\", \"en_term\": \"scanning paper archives\"},\n  {\"line\": 20, \"hu_term\": \"tárgyalóterem-foglalás szervezése\", \"en_term\": \"organizing meeting room bookings\"},\n  {\"line\": 21, \"hu_term\": \"irodaszer és kávékészlet kezelése\", \"en_term\": \"managing office supplies and coffee supplies\"}\n]}",
+     "done": "stop",
+     "in": 1344,
+     "out": 599,
+     "wall_s": 92.1
+    },
+    {
+     "content": "{\"skills\": [\n  {\"line\": 4, \"hu_term\": \"irodaadminisztráció\", \"en_term\": \"office administration\"},\n  {\"line\": 22, \"hu_term\": \"hírleveles készítés\", \"en_term\": \"newsletter creation\"},\n  {\"line\": 23, \"hu_term\": \"adatvédelem\", \"en_term\": \"data protection\"},\n  {\"line\": 24, \"hu_term\": \"szabályzat oktatás\", \"en_term\": \"policy training\"},\n  {\"line\": 25, \"hu_term\": \"naptárkezelés\", \"en_term\": \"calendar management\"},\n  {\"line\": 27, \"hu_term\": \"ügyfélkommunikáció\", \"en_term\": \"customer service\"},\n  {\"line\": 29, \"hu_term\": \"szakképzési tanúság\", \"en_term\": \"vocational qualification\"},\n  {\"line\": 31, \"hu_term\": \"gépelem\", \"en_term\": \"typing\"},\n  {\"line\": 32, \"hu_term\": \"könyvelési támogatás\", \"en_term\": \"accounting support\"},\n  {\"line\": 33, \"hu_term\": \"könyvelői képzés\", \"en_term\": \"accounting training\"},\n  {\"line\": 34, \"hu_term\": \"levelezéskezelés\", \"en_term\": \"mailing list management\"},\n  {\"line\": 22, \"hu_term\": \"Outlook\", \"en_term\": \"Outlook\"},\n  {\"line\": 25, \"hu_term\": \"naptár\", \"en_term\": \"calendar\"},\n  {\"line\": 27, \"hu_term\": \"telefon\", \"en_term\": \"telephone\"}\n]}",
+     "done": "stop",
+     "in": 650,
+     "out": 423,
+     "wall_s": 53.8
+    }
+   ]
+  }
+ }
+}

@@ -68,8 +68,8 @@ class ChatRequest(_Model):
     confirmations: tuple[Confirmation, ...] = ()
     intent_hint: Intent | None = None
     interview_options: InterviewOptions | None = None
-    summary_requested: bool = False
     reselect: bool = False
+    session_id: str | None = None
 
 
 # --- the input guard (written by `guard_input`) ------------------------------------------------
@@ -251,6 +251,7 @@ class CandidateTask(_Model):
     mode: Literal["skills_only", "match"]
     occupation: OccupationRef | None = None
     confirmations: tuple[Confirmation, ...] = ()
+    session_id: str | None = None
 
 
 # --- the interview (written by `prepare_interview` and `approve_and_send`) ---------------------
@@ -346,7 +347,12 @@ class Citation(_Model):
 
 
 class Answer(_Model):
-    """The Hungarian answer; sentences without a verified citation are listed in `dropped`."""
+    """The Hungarian answer.
+
+    `dropped` holds one reason for each sentence of the summary that the code left out, never the
+    sentence itself: the whole answer goes to the client. `citations` are the facts that the kept
+    sentences cite, with the numbers they had in the prompt.
+    """
 
     text: str
     sections: tuple[AnswerSection, ...] = ()

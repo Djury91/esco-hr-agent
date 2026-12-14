@@ -77,7 +77,7 @@ Nem része a kártyának:
   mondja ki; a második, vak címkézés a jövőbeli munka).
 - A D foglalkozását úgy válaszd, hogy a kötelező készségek száma legalább 8 legyen (a megerősítési lista
   érdemben nagy legyen).
-- A kategóriák és a becsült idő: 15.4 (C 3 × 174 s, D 2 × 418 s); ne készíts hosszabb CV-t a 6 000 karakteres
+- A kategóriák és a becsült idő: 15.4 (C 3 × 142 s, D 2 × 387 s); ne készíts hosszabb CV-t a 6 000 karakteres
   korlátnál.
 
 ## Napló

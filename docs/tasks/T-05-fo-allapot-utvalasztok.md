@@ -41,8 +41,7 @@ Nem része a kártyának:
   `rag_traces`, `errors`. A `status` értékei: `done`, `no_result`, `needs_input`, `unavailable`,
   `rejected`.
 - **AC-2:** A modellek: `ChatRequest` (`message_ref`, `cv_ids`, `session_occupation_uri`, `confirmations`,
-  `intent_hint`, `interview_options`, és két új, jelölt mező: `summary_requested: bool = False`,
-  `reselect: bool = False`), `Plan` (`intent`, `job_title`, `target_candidate`, `constraints`,
+  `intent_hint`, `interview_options`, `reselect: bool = False`, `session_id: str | None = None`), `Plan` (`intent`, `job_title`, `target_candidate`, `constraints`,
   `subtasks`, `source`: `llm`/`hint`/`fallback`), `MaskedCv`, `PiiFinding` (típus,
   helyőrző, forrás; **érték nélkül**), `InputStatus`, `OccupationRef`, `Clarification`, `ErrorEvent`
   (`code`, `node`, `message`, `fatal`), `CandidateAssessment`, `SkillGapResult` (mezők a DESIGN 5.1
@@ -123,7 +122,7 @@ class InterviewOptions: interviewers: tuple[str, ...] = (); duration_min: int = 
 class ChatRequest:
     message_ref: str; cv_ids: tuple[str, ...] = (); session_occupation_uri: str | None = None
     confirmations: tuple[Confirmation, ...] = (); intent_hint: Intent | None = None
-    interview_options: InterviewOptions | None = None; summary_requested: bool = False; reselect: bool = False
+    interview_options: InterviewOptions | None = None; reselect: bool = False; session_id: str | None = None
 
 class InputStatus: status: Literal["ok", "rejected"]; reason: str | None = None       # magyar szöveg, tartalom nélkül
 class PiiFinding: kind: PiiKind; placeholder: str; source: str     # source: "message" vagy "cv:<cv_id>"
@@ -226,3 +225,4 @@ def checkpoint_serializer() -> JsonPlusSerializer
 - 2026-12-13, implementáló: elkészült a `domain.py`, a `graph/` (állapot, routerek, szigorú checkpoint-lista) és a nyolc típus dekorátorcseréje; a 478 új teszt és a teljes `poe check` zöld, a teszteken csak az importsorrend változott. A `route_after_approve` nem ellenőrzi a végzetes hibát, mert úgyis `compose_answer`-t ad (halott ág lenne). Leggyengébb pont: a `frozen` csak sekély, a `MaskedCv.lines` és a `drops` szótára módosítható marad; javítás: `MappingProxyType`-os mező vagy egy csak olvasható szótártípus egy későbbi kártyában.
 - 2026-12-13, vezénylő: a kódot átnéztem, a `poe check` zöld (985 teszt). A `rag/__init__.py` már nem tölti be a gráfépítőt, így a `domain` LangGraph nélkül importálható (teszt őrzi). Elfogadott korlát: a befagyasztott modellek szótármezői (`MaskedCv.lines`, `drops`) elvben módosíthatók; a csomópontok nem írják a bemenetüket (`langgraph-patterns`).
 - 2026-12-13, vezénylő: a csomag átnézése rendben találta: az állapot minden útvonalon azonosan jön vissza a checkpointból, és végzetes hibánál minden útválasztó a válaszhoz megy.
+- 2026-12-14, vezénylő: a `ChatRequest.summary_requested` mezőt a Q107 törölte (a modell nem ír a jelöltek összevetéséről).

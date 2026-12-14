@@ -91,7 +91,12 @@ def _plan_update(
     known = (
         request.session_occupation_uri is not None and not request.reselect and job_title is None
     )
-    subtasks = build_subtasks(intent if available else "out_of_scope", cv_count, known)
+    no_job = job_title is None and not request.session_occupation_uri
+    if intent == "cv_match" and no_job:
+        # the router sends this request to the question in the answer: no search, no assessment
+        subtasks: tuple[str, ...] = (messages.SUBTASK_ANSWER,)
+    else:
+        subtasks = build_subtasks(intent if available else "out_of_scope", cv_count, known)
     plan = Plan(
         intent=intent,
         job_title=job_title,

@@ -2,7 +2,7 @@
 
 The model proposes `{line, hu_term, en_term}` items; the code decides which survive and takes the
 evidence text from the CV itself. A full answer (15 items, the cap of the schema) may have left
-lines unread, so one continuation call carries the uncited lines; it is never followed by a third.
+lines unread, so a continuation call carries the uncited lines; a CV gets three calls at most.
 Failures are closed: an LLM error is a status, never a guess, and any other exception is a bug
 that must surface.
 """
@@ -38,6 +38,8 @@ from esco_hr_agent.llm.prompts import Prompt, load_prompt, tagged
 PROMPT_NAME = "extract_skills"
 PROMPT_VERSION = 3
 NUM_PREDICT = 640
+#: the first call and at most two continuations (STATUS Q104)
+MAX_CALLS = 3
 
 _DROP_ORDER: tuple[DropReason, ...] = ("invalid_line", "placeholder", "injection", "duplicate")
 
@@ -117,7 +119,7 @@ def _readable_lines(cv: MaskedCv) -> list[int]:
 
 
 def _prompt() -> Prompt:
-    """The prompt of both calls, and the one the cache key names."""
+    """The prompt of every call, and the one the cache key names."""
     return load_prompt(PROMPT_NAME, PROMPT_VERSION)
 
 
@@ -161,32 +163,27 @@ def _result(
     )
 
 
-async def _continue(
-    cv: MaskedCv, llm: LLMClient, first: _Answer, tally: _Tally, unread: list[int]
-) -> ExtractionResult:
-    """The one continuation call, on the lines the full first answer did not cite."""
-    second = await _ask(llm, numbered_lines(cv, unread))
-    if isinstance(second, _Failure):
-        return _result("partial", tally, unread, (*first.calls, *second.calls))
-    tally.add(second.skills, unread)
-    left = [number for number in unread if number not in second.cited] if second.is_full else []
-    return _result("ok", tally, left, (*first.calls, *second.calls))
-
-
 async def extract(cv: MaskedCv, llm: LLMClient) -> ExtractionResult:
     """The skill mentions of `cv`, each tied to a line of the CV, or a closed failure status."""
-    readable = _readable_lines(cv)
     tally = _Tally(cv)
-    if not readable:
+    unread = _readable_lines(cv)
+    if not unread:
         return _result("unreadable", tally, (), ())
-    first = await _ask(llm, numbered_prompt_text(cv))
-    if isinstance(first, _Failure):
-        return _result("llm_error", tally, (), first.calls)
-    tally.add(first.skills, cv.lines)
-    unread = [number for number in readable if number not in first.cited]
-    if first.is_full and unread:
-        return await _continue(cv, llm, first, tally, unread)
-    return _result("ok", tally, (), first.calls)
+    text, sent = numbered_prompt_text(cv), list(cv.lines)
+    calls: tuple[LlmCallRecord, ...] = ()
+    for number in range(MAX_CALLS):
+        answer = await _ask(llm, text)
+        calls += answer.calls
+        if isinstance(answer, _Failure):
+            failed_first = number == 0
+            status: ExtractionStatus = "llm_error" if failed_first else "partial"
+            return _result(status, tally, () if failed_first else unread, calls)
+        tally.add(answer.skills, sent)
+        unread = [line for line in unread if line not in answer.cited]
+        if not answer.is_full or not unread:  # a shorter answer means the model saw every line
+            return _result("ok", tally, (), calls)
+        text, sent = numbered_lines(cv, unread), unread
+    return _result("ok", tally, unread, calls)
 
 
 async def extract_cached(

@@ -96,3 +96,4 @@ Nem része a kártyának:
     nem kerül lemezre, más munkamenet nem látja, és a kinyerés közben törölt munkamenet után nem marad semmi.
   - **Két eseményhurok:** a zár egy másik hurok várakozóját soha nem ébresztette volna fel. Most minden huroknak saját zára van; legrosszabb esetben két kinyerés fut.
   - **A kulcs ötödik tagja** a `RULES_VERSION`: a bemutató CV-k tára túléli a kódfrissítést, ezért az eldobási szabályok változásakor emelni kell.
+- 2026-12-14, vezénylő: a `RULES_VERSION` 2 (Q104: harmadik kinyerési hívás). A futás közbeni hatókör mindig a munkameneté, `demo`-ba csak a `warm-cache` ír (T-19 AC-1b).

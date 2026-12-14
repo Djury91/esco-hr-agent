@@ -1,6 +1,6 @@
 # ADR-013: Készségkinyerés a CV-ből és illesztés a foglalkozáshoz
 
-- **Állapot:** Elfogadva, 2026-12-13 (L1, M1; STATUS Q50, Q51, Q58, Q68, Q69, Q78–Q82)
+- **Állapot:** Elfogadva, 2026-12-13 (L1, M1; STATUS Q50, Q51, Q58, Q68, Q69, Q78–Q82); módosítva 2026-12-14 (Q102–Q105)
 - **Dátum:** 2026-12-13
 - **Kapcsolódik:** DESIGN 4.2, 5.1, 6., 8., 9. és 11.3 fejezet, ADR-006, ADR-007, ADR-010, ADR-012;
   mérés: [`spikes/llm-hu-quality/`](../../spikes/llm-hu-quality/README.md) (L1, „v3”),
@@ -35,12 +35,22 @@ A CV számozott sorokban megy a modellhez (`12| …`). A modell csak **hivatkozi
 A 15-ös korlát valóban elfogy: az M1 12 CV-jéből 11-nél. Ezért (STATUS Q58, Q80):
 
 - ha az érvényes válasz **pontosan 15 elemet** ad, és maradt olyan sor, amelyre nem hivatkozott, a
-  kód **egy** folytató hívást indít;
+  kód folytató hívást indít;
 - a folytató hívás **minden** olyan sort megkap, amelyre az első válasz nem hivatkozott, az eredeti
   sorszámmal. Kimaradnak a fejlécsorok, a helyőrzős sorok és az injekciógyanús sorok;
-- egy CV-hez legfeljebb egy folytató hívás tartozik. Ha a végén is marad olvasatlan sor és a
-  második válasz is elérte a 15 elemet, a felület kiírja: „A CV N sorát nem dolgoztam fel”, és
-  megmutatja őket.
+- egy CV-hez **legfeljebb két folytató hívás**, azaz összesen három hívás tartozik (STATUS Q104). A második
+  folytatás csak azokat a sorokat kapja, amelyekre az előző sem hivatkozott;
+- egy folytató válasz csak olyan sorra hivatkozhat, amelyet megkapott;
+- ha a harmadik válasz is elérte a 15 elemet, és még mindig marad olvasatlan sor, a felület kiírja: „A CV N sorát
+  nem dolgoztam fel”, és megmutatja őket. Ilyenkor, és minden más félig olvasott CV-nél, **nincs lefedettségi szám
+  és nincs sorrend** (STATUS Q103). Ez az eredmény bekerül a gyorsítótárba, a hibás hívás miatt félbemaradt (`partial`,
+  Q102) nem: itt minden hívás sikerült, az ismétlés újabb három hívás lenne, és semmi nem ígéri, hogy tovább jut.
+
+**Miért kellett a harmadik hívás.** Az M1 válaszaiban (régi szabály) 13 próba-CV-ből 3-nál a második hívás után is
+maradt 3–11 olvasatlan sor, és ez a négy „strong” CV közül három: a kimaradt készségek miatt a legrészletesebb
+önéletrajz járt volna rosszabbul. Az új szabállyal újramérve (2026-12-14, gemma3, i7-1165G7) kettőnél a második hívás
+végzett; a `web-developer-strong`-nál 8 sor maradt volna ki, és a harmadik hívás 57,5 s alatt mindet elolvasta, 15 új
+említéssel (`spikes/reverse-matching/results/third_call.json`). A többi tíz CV-t az új szabállyal az F4 méri.
 
 **Fejlécsor** (kódnak eldönthető szabály): `#` jellel kezdődik, vagy a normalizált szövege benne van
 egy rögzített listában („tapasztalat”, „tanulmányok”, „nyelvek”, „készségek”, „egyéb” és társaik).
@@ -117,6 +127,13 @@ különbség nagy része tehát a küszöbből jött.
 Ezért a termék **nem önállóan ítél**: az A kimenete egy **megerősítési lista**, amelyet ember néz át.
 Megerősítés előtt a lefedettség közel nulla (265 említésből 3 pontos címkeegyezés), ezért addig a
 felület nem számol lefedettséget, és nem rangsorol (DESIGN 11.3).
+
+**A pontos egyezéshez a sornak is meg kell neveznie a készséget** (STATUS Q105). A kifejezést a modell írja, tehát egy
+rossz sorhoz írt, de létező ESCO-címke ember nélkül megerősítené a készséget. Ezért a kód a kifejezést a hivatkozott
+sorban is megkeresi: a szavainak legalább fele, a szó első kétharmada szerint, legyen benne. Ha nincs, az az egy készség
+megerősítésre vár. Az M1 válaszain ez a gemma3 3 pontos egyezéséből 2-t érint (az egyik „bizonyíték” egy munkahely
+címsora volt), a qwen3 4 egyezéséből 2-t. Mind a 7 helyes készség volt, tehát a szabály ára itt néhány plusz kattintás, nem
+elveszett készség.
 
 ## 3. döntés: a `cv_match` saját küszöbe, `tau_low` = 0,835
 

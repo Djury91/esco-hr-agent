@@ -33,7 +33,7 @@ Nem része a kártyának:
 ## Elfogadási kritériumok
 
 - **AC-1:** `POST /v1/sessions/{id}/messages` törzse: `message`, opcionális `cv_ids`, `intent_hint`,
-  `interview_options`, `summary_requested`, `reselect`. A nyers üzenet a tárba kerül (T-22), a gráf a `message_ref` azonosítót kapja. A
+  `interview_options`, `reselect`. A nyers üzenet a tárba kerül (T-22), a gráf a `message_ref` azonosítót kapja. A
   válasz `text/event-stream`. A munkamenet adja a
   `session_occupation_uri`-t, a megerősítéseket és a CV-ket (ha a kérés nem ad `cv_ids`-t, az összes
   feltöltött CV, feltöltési sorrendben).

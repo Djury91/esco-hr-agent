@@ -1,15 +1,36 @@
 """The skill gap and the coverage of one candidate, computed by code (T-18, DESIGN 7, 11.3).
 
 The guarantee lives here: a pending skill is never a gap, and there is no coverage number while
-an essential skill is pending. Everything else (rows, graph, answer) goes through this module.
+an essential skill is pending or a part of the CV is unread. Everything else (rows, graph,
+answer) goes through this module.
 """
 
 from collections.abc import Collection, Sequence
+from typing import Protocol
 
 from esco_hr_agent.domain import SkillGapResult, SkillRow
 from esco_hr_agent.esco.catalogue import Catalogue
 
 COVERAGE_PLACES = 3
+
+
+class Reading(Protocol):
+    """How far a CV was read: an `ExtractionResult` or a `CandidateAssessment`."""
+
+    @property
+    def status(self) -> str: ...
+    @property
+    def unread_lines(self) -> tuple[int, ...]: ...
+    @property
+    def mentions(self) -> Sequence[object]: ...
+
+
+def fully_read(reading: Reading) -> bool:
+    """Whether a missing skill says something about the CV (STATUS Q103).
+
+    It does not if a call failed, if lines are left unread, or if the model found not one skill.
+    """
+    return reading.status == "ok" and not reading.unread_lines and bool(reading.mentions)
 
 
 def skill_gap(
@@ -43,12 +64,16 @@ def skill_gap(
 
 
 def gap_of_rows(
-    occupation_uri: str, rows: Sequence[SkillRow], catalogue: Catalogue
+    occupation_uri: str, rows: Sequence[SkillRow], catalogue: Catalogue, *, complete: bool
 ) -> SkillGapResult:
-    """The gap of three-state rows: the one way the graph and the API compute coverage."""
+    """The gap of three-state rows: the one way the graph and the API compute coverage.
+
+    `complete` is `fully_read(...)` of the CV; without it the lists stay, but there is no number.
+    """
     confirmed = [row.uri for row in rows if row.state == "confirmed"]
     pending = [row.uri for row in rows if row.state == "pending"]
-    return skill_gap(occupation_uri, confirmed, pending, catalogue)
+    gap = skill_gap(occupation_uri, confirmed, pending, catalogue)
+    return gap if complete else gap.model_copy(update={"essential_coverage": None})
 
 
 def _split(
