@@ -18,6 +18,7 @@ from esco_hr_agent.domain import (
 )
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph import messages
+from esco_hr_agent.tools.questions import template_question
 from esco_hr_agent.tools.skill_gap import fully_read
 
 _STATES = ("confirmed", "pending", "not_found")
@@ -107,7 +108,7 @@ def _row_lines(row: SkillRow, *, asks: bool) -> list[str]:
     """The line of a row; under a skill without evidence the question for the interview."""
     line = _row_line(row)
     if asks and row.state == "not_found":
-        return [line, f"{_INDENT}{messages.interview_question(row.label)}"]
+        return [line, f"{_INDENT}{template_question(row.label)}"]
     return [line]
 
 

@@ -271,12 +271,18 @@ class Slot(_Model):
 
 
 class InvitationDraft(_Model):
-    """The invitation text with a placeholder recipient; `draft_hash` ties an approval to it."""
+    """The invitation text with a placeholder recipient; `draft_hash` ties an approval to it.
+
+    `cv_id` names the candidate whose address is looked up at sending (`None` on the route without
+    a CV); `slot` is the interview time. Both are part of the hash.
+    """
 
     draft_id: str
+    cv_id: str | None
     subject: str
     body: str
     recipient_placeholder: str
+    slot: Slot
     draft_hash: str
 
 

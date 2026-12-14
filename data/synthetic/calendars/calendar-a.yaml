@@ -1,0 +1,12 @@
+# Kitalált, szintetikus naptár (nincs rajta valós név). Heti ismétlődő foglalt sávok és
+# néhány egyedi dátum; így a bemutató bármelyik napon ugyanúgy működik.
+owner: Interjúztató A
+weekly:
+  - hétfő 09:00–10:30
+  - kedd 13:00–14:00
+  - szerda 08:30–09:30
+  - csütörtök 14:00–15:30
+  - péntek 10:00–11:00
+dates:
+  - 2026-12-15 08:00–12:00
+  - 2027-03-30 15:00–16:00

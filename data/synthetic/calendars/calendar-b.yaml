@@ -1,0 +1,11 @@
+# Kitalált, szintetikus naptár (nincs rajta valós név).
+owner: Interjúztató B
+weekly:
+  - hétfő 08:00–09:00
+  - hétfő 13:00–15:00
+  - kedd 10:00–11:30
+  - szerda 14:00–16:00
+  - csütörtök 09:00–10:00
+  - péntek 13:00–14:30
+dates:
+  - 2026-12-15 12:00–17:00

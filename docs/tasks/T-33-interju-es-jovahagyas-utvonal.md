@@ -110,6 +110,27 @@ Fixture: T-30 naptárak, T-25 demo CV-k vagy a T-15 kis CV-k, rögzített `today
   LangGraph 1.3.x-ben ellenőrizendő.
 - A `compose_answer` interjú-szakasza sablonból készül (nincs összefoglaló az `interview_prep`-nél, DESIGN 9.1).
 - A T-23-ból: a `resume` törzse elfogadja az `approval` értéket, de a végpont egyelőre 422 `not_supported`-tal válaszol (`api/routes_runs.py` `_resume_value`). Ez a kártya köti be: a `draft_hash` és a döntés ellenőrzése a folytatás **előtt** fut, hogy elutasított érték ne kerüljön a checkpointba (minta: a `clarify` ága és a `test_resume.py` AC-6 tesztje).
+- A T-30-ból: `find_interview_slots(calendars, window, duration_min, buffer_min, constraint, holidays)`; az ablak
+  `default_window(now)` (holnap 00:00-tól 14 nap), a naptárakat a `load_calendar(path)` adja (`data/synthetic/calendars/`). A
+  `CalendarError` végzetes hiba, nem „nincs közös idő”. Az üres naptárlista `ValueError`: ha a felhasználó nem választott
+  interjúztatót, mindhárom naptár számít. A `duration_min` határát (15–240 perc) az API-n kell ellenőrizni, mert a nem pozitív érték a
+  keresőben kivétel. Az áthelyezett munka- és pihenőnapok ismert korlát.
+- A T-32-ből: a megkötés a nyers javaslatból és az üzenetből készül (`resolve_constraints(…, intent=…)`), gombnál javaslat nélkül; a
+  `plan` ma eldobja a `constraints` mezőt, ezt itt kell bekötni. A `not_used` része a visszaigazolásnak.
+- A T-31 átnézéséből: (1) `OutboxBusyError` (a fájl 10 másodpercig zárt volt): semmi nem íródott be, a válasz „A meghívót most nem tudtam elküldeni, próbálja újra.”, és
+  ugyanaz a jóváhagyás újra beküldhető. (2) A `with_body` `ValueError`-t ad üres törzsre és nem kódolható karakterre is (magányos surrogate): ebből 422 legyen,
+  a hibaszövegben a levél nélkül. (3) Az interjúztatók számát az API korlátozza (legfeljebb 5). (4) Egy teszt két külön **folyamatból** küldi ugyanazt a jóváhagyott
+  piszkozatot: egy bejegyzés, két azonos nyugta (a T-31 csak szálakkal próbálta).
+- A T-31-ből: a `draft_id` a futás szálából és a `cv_id`-ből áll, hogy két munkamenet piszkozata soha ne kapjon azonos hash-t. Szerkesztett
+  törzsnél a csomópont előbb a **látott** piszkozat hash-ét veti össze a döntéssel, aztán `with_body`, és az új hash-sel küld.
+  `NoRecipient` esetén a válasz: „A meghívót nem küldtem el: a CV-ben nincs e-mail-cím.”, a jóváhagyott szöveg megjelenik, hogy
+  másolható legyen. CV nélküli útvonalon nincs kinek küldeni: kérdések és időpontok készülnek, piszkozat és jóváhagyás nem (ez
+  felülírja az AC-8 „CV nélkül” esetét: ott az a bizonyítandó, hogy az outbox üres és nincs megszakítás).
+- A munkamenet törlése és lejárata hívja az `Outbox.forget_candidates`-t (`api/sessions.py`); a hatókör ezzel bővül.
+- A T-31-ből: a munkamenet törlésének sorrendje: a futás leállítása és megvárása, utána `Outbox.forget_candidates`, különben egy éppen futó küldés a törlés
+  után írná be a címet. A szerkesztett törzs hosszát az API korlátozza. Teszt kell arra, hogy a nyers cím a checkpoint fájljában sincs benne.
+- A T-32-ből: a `confirmation_text` a fel nem használt részeket is felsorolja, ezt akkor is ki kell írni, ha nincs nap, napszak és hét („kedden este” kérésnél
+  is nappali időpontok jönnek). A `mismatch` és a `replaced` a nyomkövetésbe kerül, a `fallback_reason` a válasz megjegyzésébe.
 
 ## Napló
 

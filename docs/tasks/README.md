@@ -42,9 +42,10 @@ múlik, hogy a rendszer nem talál ki készséget, nem enged ki személyes adato
 jóváhagyás nélkül. A többi kártyánál az implementáló maga írja a teszteket, a kód előtt (`solo`).
 Az M méretű kártyát az implementer ágens készíti el, az S méretűt a vezénylő (STATUS Q101).
 
-**Két szál** (STATUS Q114, Q115): egyszerre legfeljebb két csomag készül, külön munkapéldányban (git worktree) és külön
+**Két szál** (STATUS Q114, Q115, Q117): egyszerre legfeljebb két csomag készül, külön munkapéldányban (git worktree) és külön
 ágon. Próba: a 10. és a 12. csomag. Az összevonás egyesével megy, utána a másik ág a friss `main`-re kerül. Visszaállunk egy
-szálra, ha az összevonásnál kézzel kell ütközést feloldani, vagy a párhuzamos futás miatt buknak tesztek.
+szálra, ha az összevonásnál kódban vagy tesztben kell kézzel ütközést feloldani, vagy a párhuzamos futás miatt buknak tesztek. A
+kártyák és a STATUS szövegének ütközése nem ok.
 
 | 1. szál | 2. szál |
 |---|---|
