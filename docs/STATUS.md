@@ -47,9 +47,9 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet, solo) | M | T-24, T-26 | new | `feat/t-27-felulet-keszseg-megerosites` | – |
 | T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | new | `feat/t-28-docker-es-compose` | – |
 | T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | new | `feat/t-29-memoria-meres` | – |
-| T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | new | `feat/t-30-idopontkereso` | – |
-| T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | new | `feat/t-31-meghivo-es-kimeno-level` | – |
-| T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18 | new | `feat/t-32-interju-megkotesek-es-kerdesek` | – |
+| T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | implemented (2026-12-14) | `feat/cs-12-idopont-meghivo-kerdesek` | – |
+| T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | new | `feat/cs-12-idopont-meghivo-kerdesek` | – |
+| T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18, T-30 | new | `feat/cs-12-idopont-meghivo-kerdesek` | – |
 | T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | new | `feat/t-33-interju-es-jovahagyas` | – |
 | T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-34-cv-skills-es-pdf` | – |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |

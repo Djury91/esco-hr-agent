@@ -1,0 +1,9 @@
+# Kitalált, szintetikus naptár (nincs rajta valós név).
+owner: Interjúztató C
+weekly:
+  - hétfő 11:00–12:00
+  - kedd 08:00–09:30
+  - szerda 10:30–12:00
+  - csütörtök 11:00–12:30
+  - péntek 08:00–09:00
+  - péntek 15:00–16:30

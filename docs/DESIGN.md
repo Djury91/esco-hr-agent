@@ -1368,6 +1368,7 @@ Dockerfile, compose.yaml, compose.mock.yaml, compose.dev.yaml
 | `qdrant-client` / Qdrant szerver | 1.20.1 / `v1.20.3` | |
 | `bm25s` / `PyStemmer` | 0.3.17 / 3.2.1 | |
 | `onnxruntime` / `tokenizers` | 1.32.0 / 0.23.3 | beágyazó; az E1 és az R1 ezen futott |
+| `PyYAML` / `tzdata` | 6.0.4 / 2026.6 | a minta-naptárak (csak biztonságos betöltő); időzóna-adatok: Windowson és a vékony Docker-képben nincs rendszerszintű |
 | `pypdf` | 7.3 | BSD; a PyMuPDF AGPL licence miatt kimarad |
 | Ollama | `ollama/ollama:0.40.21` @ `sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd` | az L1, L2 és M1 ezen futott |
 | ESCO | v1.2.1 | S1 |

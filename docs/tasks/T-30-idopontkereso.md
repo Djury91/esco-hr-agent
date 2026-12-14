@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/t-30-idopontkereso` |
 | Design-hivatkozás | `docs/DESIGN.md` § 7 (`find_interview_slots`), 8.4, 15.1 (E); STATUS Q56 |
 
@@ -23,6 +23,7 @@ Módosítható fájlok:
 - `src/esco_hr_agent/tools/slots.py`, `tools/calendars.py`, `tools/holidays_hu.py`
 - `data/synthetic/calendars/calendar-a.yaml`, `calendar-b.yaml`, `calendar-c.yaml`,
   `data/synthetic/calendars/README.md`
+- `pyproject.toml`, `uv.lock` (PyYAML közvetlen függőség: `pyyaml>=6.0.4,<7`; dev: `types-pyyaml>=6.0.12`)
 - `tests/tools/test_slots.py`, `tests/tools/test_holidays.py`, `tests/tools/test_calendars.py`
 
 Nem része a kártyának:
@@ -85,6 +86,51 @@ Nem része a kártyának:
 - A húsvét számítása: Meeus/Jones/Butcher algoritmus; ne adj hozzá új függőséget.
 - A naptárfájlok kitalált, szintetikus adatok; nincs rajtuk valós név.
 
+## Pontosítások (2026-12-14)
+
+Az alábbiak felülírják a fenti AC-k érintett részeit.
+
+- **AC-5:** december 24. 2026-tól munkaszüneti nap (2026. évi LXXII. törvény,
+  https://njt.jog.gov.hu/jogszabaly/2026-72-00-00), előtte nem. A teszt „ma” napja 2026-12-14, az ablak 14 nap, így a
+  december 24. benne van: tesztelni kell. Az évenkénti rendelet áthelyezett pihenő- és munkanapjai ismert korlátot
+  jelentenek; a hívó a `holidays` paraméterrel adhat további napokat a `holidays_hu` **mellé**, nem helyette.
+- **AC-1/AC-11:** a `window` kicsi, fagyasztott modell két időzónás `datetime`-mal (`start`, `end`); `start` előtt
+  soha nincs javaslat. `default_window(now)` a következő naptári nap 00:00-jától (Europe/Budapest)
+  `DEFAULT_WINDOW_DAYS = 14` napot fed le. Időzóna nélküli `datetime`-ot a függvény érthető hibával elutasítja.
+- **AC-6:** a megkötés saját, fagyasztott modell a `slots.py`-ban: napok halmaza (ugyanazok az angol literálok, mint a
+  `SchedulingConstraints.weekday`-nél), `part` vagy `None`, opcionális első és utolsó dátum. Hétvégi nap nem ad
+  időpontot és nem hiba. Az időpont teljes egészében a napszakon belül van: 08:00–12:00, 12:00–17:00.
+- **AC-3/AC-4:** a puffer az interjúztatók foglalt sávjai körül van, nem a munkanap szélén. Az átfedő és az
+  érintkező sávokat kezelni kell. Nem pozitív időtartam és negatív puffer hiba.
+- **AC-9:** először naponta az első szabad rés; csak ha háromnál kevesebb napnak van, jönnek további, nem átfedő
+  időpontok, a legkorábbiak. Az eredmény mindig kezdés szerint rendezett.
+- **AC-8:** a `CalendarError` a naptár nevét és a sor számát adja (PyYAML csomópont-jelölők); lefedi a hibás YAML-t,
+  ismeretlen napnevet, hibás időt, záró ≤ kezdő sávot, ismeretlen kulcsot, hiányzó tulajdonost és az ismétlődő
+  kulcsot. Nem találgat, és nem mutat többet a fájlból a szükségesnél. Csak biztonságos betöltő.
+- **Üres naptárlista:** `ValueError` (az üres lista „közös” időt állítana, amit senkinek sincs).
+- **Ellenőrzés:** a teljes `poe check`-et a koordinátor futtatja a hand-off után (a CPU szűk keresztmetszet).
+
 ## Napló
 
-- (üres)
+- 2026-12-14, implementáló (solo): megépült a `holidays_hu` (Meeus/Jones/Butcher húsvét, dec. 24. 2026-tól), a
+  `calendars` (`Calendar`, `WeeklyBand`, `DatedBand`, `load_calendar`, `CalendarError`; `yaml.compose` +
+  `SafeLoader`, csomópont-jelölőkből sor szám, a hibaüzenet nem idéz a fájlból, csak a kifogásolt szót) és a `slots`
+  (`Window`, `DayConstraint`, `default_window`, `find_interview_slots`); három szintetikus naptár és magyar README.
+  A teszt először íródott (91 teszt a `tests/tools/`-ban), a húsvét-számítás elsőre hibás volt, a 2038-as eset fogta meg.
+  Döntések: a `Window.end` kizárólagos; üres `weekdays` = minden nap; a puffer a foglalt sávok körül van, a sávokat
+  egyesítjük (átfedő, érintkező, egymásba ágyazott); a rések `duration_min` hosszú, egymás után illesztett
+  szeletekre bomlanak, az első szelet a nap „első szabad rése”, a kiegészítők a többi szelet legkorábbijai; a
+  „nem átfedő” így magától teljesül. A naptárak 2027 minden hetén ≥ 2 napon adnak közös időt; a heti legfeljebb egy
+  hétköznapi ünnep miatt 2027-ben egy hét sem gyengébb (a teszt ezt ki is mondja, és megszámolja). A 2026-12-15 két egyedi
+  sáv miatt teljesen foglalt (A és B), ez a napot kiejtő esetet teszteli.
+  Eltérések a kártyától: (1) `tzdata>=2025.2` új közvetlen függőség a `pyproject.toml`-ban és `uv.lock`-ban: Windowson
+  (és vékony Docker-képben) nincs rendszer-időzónaadatbázis, a `ZoneInfo("Europe/Budapest")` enélkül hibázik; a zárolás
+  csak ezt, a `pyyaml`-t és a `types-pyyaml`-t adta hozzá, meglévő verzió nem mozdult. (2) A `Slot.start` a
+  `window.start` percére is kezdődhet (pl. 10:07), kerekítés nincs.
+  Gyenge pont: az évenkénti rendelet áthelyezett pihenő-/munkanapjai nincsenek modellezve (csak a `holidays`
+  paraméterrel pótolhatók), és az ablak-kezdetű, kerekítetlen kezdés (T-32/T-33 `default_window`-t ad, az éjfél, így
+  a gyakorlatban kerek). A teljes `uv run poe check` még nyitott: a koordinátor futtatja a hand-off után; itt csak a saját
+  tesztek (91 zöld), a `ruff check`, a `ruff format --check` és a `mypy` futott.
+- 2026-12-14, vezénylő (átnézés): a kód rendben. Független ellenőrzés: 1500 véletlen eset (1–3 naptár, véletlen sávok, ablak, megkötés,
+  puffer) percenként számoló, a modul résszámítását nem használó összevetéssel; minden javaslat érvényes, nincs átfedés, és naponta a
+  legkorábbi szabad rés jön elsőként. A `tzdata` indokolt, a DESIGN 18-ba bekerült. A T-33 kártya megkapta az átveendő pontokat.
