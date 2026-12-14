@@ -109,7 +109,8 @@ ideiglenes `app-state`).
   `checkpoint_serializer()`-ével (nélküle a saját típusaink nem tölthetők vissza szigorú módban); az import- és a
   példányosítási mintát a telepített 3.2.0-ban ellenőrizd. Törléskor a szál azonosítóit
   (`thread_id`) a munkamenet jegyzi; a checkpoint-törlés API-ját is a telepített verzióban nézd meg.
-- A `thread_id` alakja: `<session_id>:<n>` (egy üzenet egy futás; DESIGN 4.4).
+- A `thread_id` alakja: `<session_id>:<n>` (egy üzenet egy futás; DESIGN 4.4). A `ChatRequest.session_id` mezőt az API **mindig** kitölti (T-19 AC-1b): nélküle a
+  kinyerés nem kerül gyorsítótárba, és minden üzenet újra percekig számol. Ezt itt vagy a T-23-ban teszt bizonyítsa: a második üzenet 0 kinyerést indít.
 - Pontosítás: a DESIGN 13 „az API el sem indul (`/ready` hamis, ok megnevezve)” két dolgot kever; ez a kártya a
   `/ready` hamis állapotát valósítja meg a hiányzó adatokra, az indítási hibát a nem támogatott beállításra.
 - A CV-tár egy memóriabeli térkép egy fájlalapú, a `app-state` kötetben mentett SQLite-tal (a konténer

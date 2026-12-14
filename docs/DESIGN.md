@@ -293,7 +293,7 @@ az API tölti ki a futás indításakor, és a gráf csak olvassa.
 
 | Mező | Típus | Író | Reducer |
 |---|---|---|---|
-| `request` | `ChatRequest` (`message_ref`: a nyers üzenet azonosítója az API tárában, `cv_ids`, `session_occupation_uri`, `confirmations`, `intent_hint`, `interview_options`: interjúztatók, időtartam, legfeljebb 5 kiemelt készség; `summary_requested`: összefoglaló kérése; `reselect`: a „módosítom” gomb) | bemenet | – |
+| `request` | `ChatRequest` (`message_ref`: a nyers üzenet azonosítója az API tárában, `session_id`: a gyorsítótár hatóköre, `cv_ids`, `session_occupation_uri`, `confirmations`, `intent_hint`, `interview_options`: interjúztatók, időtartam, legfeljebb 5 kiemelt készség; `summary_requested`: összefoglaló kérése; `reselect`: a „módosítom” gomb) | bemenet | – |
 | `masked_message` | `str` | `guard_input` | felülírás |
 | `masked_cvs` | `dict[str, MaskedCv]` (maszkolt, számozott sorok; SHA-256; `injection_lines`, `pii_counts`) | `guard_input` | felülírás |
 | `pii_report` | `list[PiiFinding]` (típus, helyőrző, forrás; **érték nélkül**) | `guard_input` | felülírás |
@@ -312,7 +312,7 @@ az API tölti ki a futás indításakor, és a gráf csak olvassa.
 | `rag_traces` | `list[RagTrace]` (lekérdezések, kísérletek, találatok pontszámmal, ítélet) | `resolve_occupation`, `assess_candidate` | hozzáfűzés |
 | `errors` | `list[ErrorEvent]` (kód, csomópont, üzenet, `fatal`) | bármely csomópont | hozzáfűzés |
 
-A jelöltenkénti ág bemenete nem a teljes állapot, hanem egy `CandidateTask` (`cv_id`, maszkolt CV,
+A jelöltenkénti ág bemenete nem a teljes állapot, hanem egy `CandidateTask` (`cv_id`, `session_id`, maszkolt CV,
 `OccupationRef | None`, megerősítések, mód: `skills_only` vagy `match`). A kimenet a
 `CandidateAssessment`:
 

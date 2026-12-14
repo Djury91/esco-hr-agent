@@ -8,7 +8,7 @@
 | Típus | normál |
 | Függ ettől | T-06, T-18, T-19, T-20 |
 | Állapot | new |
-| Ág | `feat/t-21-compose-answer` |
+| Ág | `feat/cs-07-ertekeles-es-valasz` (7. csomag) |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (8.), 5.1 (`answer`), 8.1 (`summary.v1`), 8.3, 9.1, 11.3, 13, 14.3; ADR-001, ADR-013 |
 
 ## Cél
@@ -60,7 +60,8 @@ Nem része a kártyának:
   sorrenddel; alatta a nem talált készségek, mindegyik mellett a sablonos interjúkérdéssel („Dolgozott
   már olyan helyzetben, ahol erre volt szükség: {készség}? Mondana rá példát?”).
 - **AC-9 (negatív):** Ha van függő kötelező sor, a `comparison` `None`, és a szöveg: „A B jelöltnél még 5 sor
-  vár döntésre, ezért nem hasonlítom össze a jelölteket.” (az alias és a szám a valós érték).
+  vár döntésre, ezért nem hasonlítom össze a jelölteket.” (az alias és a szám a valós érték). Félig olvasott CV-nél (STATUS Q103) függő sor nélkül
+  is `None`; a százalék helyén: „A CV 3 sorát nem tudtam feldolgozni, ezért nem számolok lefedettséget”, a sorok számával és sorszámával.
 - **AC-10 (negatív, tiltott szó):** A válasz egyetlen mondata sem tartalmaz tiltott kifejezést; a sablonok
   fix szövegei tesztelve (nincs „hiányzik” sem a készségekre: „nem találtam rá bizonyítékot a CV-ben”,
   STATUS Q69).

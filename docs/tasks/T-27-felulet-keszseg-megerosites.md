@@ -53,6 +53,9 @@ Nem része a kártyának:
   összehasonlító táblázat csak akkor jelenik meg, ha legalább két jelölt van és **mindegyiknél** nulla a függő
   kötelező sor. Addig: „A B jelöltnél még 5 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.” (valós
   alias és szám).
+- **AC-10b (negatív):** Félig olvasott CV-nél (STATUS Q103) a döntések után sincs szám: „A CV 3 sorát nem tudtam feldolgozni, ezért nem számolok
+  lefedettséget”, és a fel nem dolgozott sorok a CV-nézetben megjelölve. Ha egyetlen készség sem jött ki: „Nem találtam készséget ebben a CV-ben, ezért nem számolok
+  lefedettséget.” Összehasonlítás ilyenkor sincs, és a felület megnevezi, melyik jelölt miatt.
 - **AC-11:** Az összehasonlító táblázat a kötelező lefedettség szerint csökken, azonos értéknél holtversenyt ír,
   az opcionális készségek mellette láthatók, de nem döntenek; a **„Összefoglaló kérése”** gomb
   `summary_requested=true`-val új kérést küld (egy LLM-hívás, kb. 31 s, ezt kiírja).
@@ -74,6 +77,7 @@ Nem része a kártyának:
 | AC-8 | `tests/ui/test_confirmations.py` | figyelmeztetés | mock |
 | AC-9 | `tests/ui/test_confirmations.py` | lefedettség és interjúkérdés | mock |
 | AC-10 | `tests/ui/test_comparison.py` | függő sor → nincs szám, nincs táblázat; üzenet | mock |
+| AC-10b | `tests/ui/test_comparison.py` | olvasatlan sorok; nulla készség | mock |
 | AC-11 | `tests/ui/test_comparison.py` | sorrend; holtverseny; összefoglaló kérése | mock |
 | AC-12 | `tests/ui/test_confirmations.py` | tiltott szavak a kimenetben | mock |
 | AC-13 | `tests/ui/test_confirmations.py` | 422 | mock |
