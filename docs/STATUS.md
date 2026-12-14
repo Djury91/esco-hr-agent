@@ -194,7 +194,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| Azonosító | Kérdés | Javaslat |
+|---|---|---|
+| Q117 | Folytatódjon-e a két szál? A 12. csomag `main`-re tételekor egy ütközést kézzel kellett feloldani (a T-33 kártyában két megjegyzés került ugyanarra a helyre, kódot és tesztet nem érintett), a Q115 szerint ez visszaállási ok. | Folytatódjon; a visszaállás feltétele a kódban vagy tesztben kézzel feloldott ütközés legyen, a kártyák és a STATUS ütközése ne. A döntésig nem indul új párhuzamos ágens. |
 
 ### A felhasználó teendője (nem döntés)
 
