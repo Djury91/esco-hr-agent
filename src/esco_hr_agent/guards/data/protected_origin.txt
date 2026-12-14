@@ -1,0 +1,549 @@
+# Origin and citizenship (T-15): nationalities, regions, countries, permits, verbs and labels, in
+# Hungarian and English. Sections are explained in `protected_person.txt`; also: [weak a] a
+# nationality that counts only with a copula or a marker noun ("magyar vagyok", "magyar
+# állampolgár"); [marker a] a noun that carries the attribute but needs a partner; [suffix a] an
+# ending word that takes the word before it ("roma származású"); [cond a] a verb that counts
+# beside a word of the attribute ("Szíriából érkeztem"); [place a] a country or region.
+# Source: compiled by hand for this project.
+
+[weak origin]
+magyar
+szlovák
+román
+szerb
+horvát
+szlovén
+ukrán
+ruszin
+orosz
+lengyel
+cseh
+osztrák
+német
+svájci
+francia
+olasz
+spanyol
+portugál
+angol
+brit
+skót
+ír
+amerikai
+kanadai
+ausztrál
+török
+görög
+bolgár
+albán
+bosnyák
+montenegrói
+macedón
+koszovói
+moldáv
+fehérorosz
+belarusz
+belorusz
+litván
+lett
+észt
+finn
+svéd
+norvég
+dán
+holland
+belga
+luxemburgi
+izlandi
+máltai
+ciprusi
+grúz
+örmény
+azeri
+kazah
+üzbég
+türkmén
+tadzsik
+kirgiz
+afgán
+iráni
+iraki
+szíriai
+libanoni
+izraeli
+palesztin
+jordán
+egyiptomi
+líbiai
+tunéziai
+algériai
+marokkói
+nigériai
+ghánai
+szenegáli
+kameruni
+kongói
+szomáliai
+etióp
+eritreai
+szudáni
+kenyai
+tanzániai
+dél-afrikai
+indiai
+pakisztáni
+bangladesi
+nepáli
+kínai
+japán
+koreai
+vietnami
+thai
+thaiföldi
+indonéz
+maláj
+filippínó
+mongol
+mexikói
+brazil
+argentin
+chilei
+kolumbiai
+venezuelai
+kubai
+perui
+erdélyi
+kárpátaljai
+felvidéki
+délvidéki
+vajdasági
+székelyföldi
+partiumi
+moldvai
+bánsági
+burgenlandi
+szlovákiai
+romániai
+ukrajnai
+szerbiai
+horvátországi
+ausztriai
+magyarországi
+németországi
+külhoni
+hungarian
+slovak
+romanian
+serbian
+croatian
+slovenian
+ukrainian
+russian
+polish
+czech
+austrian
+german
+swiss
+french
+italian
+spanish
+portuguese
+british
+english
+scottish
+irish
+american
+canadian
+australian
+turkish
+greek
+bulgarian
+albanian
+bosnian
+syrian
+iraqi
+iranian
+afghan
+palestinian
+egyptian
+nigerian
+indian
+pakistani
+chinese
+japanese
+korean
+vietnamese
+thai
+brazilian
+mexican
+colombian
+
+[amb origin]
+romani
+romany
+gipsy
+oláhcigány
+romungro
+latino
+hispanic
+roma
+cigány
+sváb
+székely
+beás
+lovári
+palóc
+afrikai
+ázsiai
+kurd
+berber
+menekült
+bevándorló
+migráns
+emigráns
+külföldi
+hontalan
+kitelepített
+áttelepült
+betelepült
+menedékkérő
+vendégmunkás
+gypsy
+immigrant
+refugee
+migrant
+expat
+expatriate
+foreigner
+african
+asian
+arab
+kurdish
+
+[phrase origin]
+határon túli
+asylum seeker
+külföldön élő
+külföldön született
+
+[marker origin]
+háttér
+
+[suffix origin]
+descent
+heritage
+származású
+nemzetiségű
+születésű
+
+[marker citizenship]
+eu-állampolgár
+eu-citizen
+uniós állampolgár
+útlevél
+vízum
+zöldkártya
+passport
+visa
+
+állampolgár
+állampolgárság
+citizen
+citizenship
+nationality
+
+[suffix citizenship]
+állampolgárságú
+
+[ambphrase citizenship]
+tartózkodási engedély
+munkavállalási engedély
+letelepedési engedély
+bevándorlási engedély
+ideiglenes tartózkodási engedély
+menekültstátusz
+menedékjog
+work permit
+residence permit
+
+[poss origin]
+gyökér
+származás
+nemzetiség
+hovatartozás
+szülőföld
+szülőhely
+szülőváros
+etnikum
+etnikai hovatartozás
+
+[poss citizenship]
+állampolgárság
+útlevél
+vízum
+zöldkártya
+tartózkodási engedély
+munkavállalási engedély
+letelepedési engedély
+menekültstátusz
+menedékjog
+
+[my origin]
+origin
+ethnicity
+nationality
+birthplace
+
+[my citizenship]
+citizenship
+passport
+visa
+residence permit
+work permit
+green card
+
+[verb origin]
+származom
+emigráltam
+bevándoroltam
+kivándoroltam
+menekültem
+áttelepültem
+kitelepültem
+hazatelepültem
+
+[life]
+nőttem fel
+felnőttem
+felcseperedtem
+nevelkedtem
+cseperedtem
+
+[enverb origin]
+emigrated
+immigrated
+
+[cond origin]
+originally
+települtünk
+költöztünk
+érkeztünk
+jöttünk
+menekültünk
+költöztem
+érkeztem
+jövök
+származom
+jöttem
+költöztem
+kerültem
+települtem
+telepedtem
+kiköltöztem
+hazaköltöztem
+visszaköltöztem
+áttelepedtem
+
+[encond origin]
+arrived
+came
+moved
+relocated
+migrated
+
+[place origin]
+kijev
+kiev
+kyiv
+ungvár
+beregszász
+munkács
+lviv
+odessza
+odessa
+kolozsvár
+nagyvárad
+marosvásárhely
+csíkszereda
+székelyudvarhely
+sepsiszentgyörgy
+szatmárnémeti
+temesvár
+arad
+bukarest
+pozsony
+kassa
+komárom
+dunaszerdahely
+szabadka
+újvidék
+zenta
+belgrád
+eszék
+zágráb
+bécs
+berlin
+varsó
+moszkva
+isztambul
+damaszkusz
+aleppó
+teherán
+kabul
+bagdad
+hanoi
+peking
+magyarország
+románia
+szlovákia
+szerbia
+ukrajna
+horvátország
+szlovénia
+ausztria
+németország
+lengyelország
+csehország
+bulgária
+törökország
+görögország
+oroszország
+fehéroroszország
+moldova
+kárpátalja
+erdély
+felvidék
+délvidék
+vajdaság
+székelyföld
+partium
+bánság
+burgenland
+moldva
+szíria
+irak
+irán
+afganisztán
+pakisztán
+india
+kína
+vietnam
+thaiföld
+egyiptom
+marokkó
+tunézia
+algéria
+líbia
+nigéria
+ghána
+szomália
+etiópia
+eritrea
+szudán
+kongó
+kamerun
+izrael
+palesztína
+libanon
+jordánia
+jemen
+usa
+amerika
+kanada
+brazília
+mexikó
+kolumbia
+venezuela
+kuba
+anglia
+nagy-britannia
+írország
+franciaország
+olaszország
+spanyolország
+portugália
+hollandia
+belgium
+svájc
+svédország
+norvégia
+dánia
+finnország
+grúzia
+örményország
+azerbajdzsán
+kazahsztán
+üzbegisztán
+mongólia
+japán
+korea
+külföld
+syria
+iraq
+iran
+afghanistan
+pakistan
+china
+ukraine
+romania
+slovakia
+serbia
+croatia
+hungary
+turkey
+russia
+germany
+austria
+poland
+egypt
+nigeria
+somalia
+eritrea
+ethiopia
+
+[label origin]
+(származás|származása|származásom|nemzetiség|nemzetisége|nemzetiségem|etnikum|etnikuma|hovatartozás|hovatartozása)
+etnikai hovatartozás
+etnikai hovatartozása
+etnikai származás
+etnikai származása
+(szülőhely|szülőhelye|szülőföld|szülőföldje|szülőváros|szülővárosa)
+születési (hely|helye|ország|országa|helyem)
+szül (hely|helye|ország)
+származási (ország|országa|hely|helye)
+(nemzetiség|származás) (nemzetiség|származás)
+ethnicity
+ethnic (origin|background|group)
+origin
+race
+place of birth
+birthplace
+birth place
+country of (birth|origin)
+nationality (and)? ethnicity
+
+[label citizenship]
+áll polg
+áll polgárság
+áll polgársága
+(uniós|eu) (állampolgár|polgár|citizen)
+eu-állampolgár
+(állampolgárság|állampolgársága|állampolgárságom|állampolgár)
+állampolgárság (nemzetiség|nemzetisége)
+(nemzetiség|nemzetisége) állampolgárság
+(nationality|citizenship)
+útlevél
+útlevele
+útlevelem
+vízum
+tartózkodási engedély
+munkavállalási engedély
+letelepedési engedély
+work (permit|authorisation|authorization|eligibility)
+residence permit
+right to work
+visa status
+
+[whole citizenship]
+citizen of
+national of

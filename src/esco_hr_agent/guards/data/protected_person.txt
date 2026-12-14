@@ -1,0 +1,156 @@
+# Age and gender (T-15): words, possessives, verbs and field labels, Hungarian and English.
+#
+# Sections: [state a] a word that says the attribute by itself; [amb a] the same, but also an
+# ordinary word, so it counts alone only beside another protected piece; [poss a] a noun whose
+# first-person possessive form (any case) says it; [verb a] a first-person verb; [phrase a] words
+# in a row; [label a] a field label. Entries are compared without case and accents.
+# Source: compiled by hand for this project.
+
+[amb age]
+időskorú
+nyugdíj előtti
+kezdő felnőtt
+millennial
+senior citizen
+idősebb
+fiatalabb
+pályakezdő
+fiatal
+idős
+öreg
+középkorú
+nyugdíjas
+nyugdíjkorú
+tinédzser
+kamasz
+fiatalkorú
+serdülő
+huszonéves
+tizenéves
+harmincas
+negyvenes
+ötvenes
+hatvanas
+hetvenes
+nyolcvanas
+huszas
+húszas
+young
+old
+elderly
+retired
+middle-aged
+teenager
+teen
+pensioner
+senior-aged
+
+[poss age]
+nyugdíjazás
+születési év
+születési idő
+születési dátum
+életkor
+életév
+születésnap
+
+[phrase age]
+világra jöttem
+jöttem a világra
+a világra jöttem
+nyugdíj előtt
+nyugdíjba vonult
+nyugdíjba ment
+nyugdíjba vonultam
+nyugdíjba mentem
+years of age
+
+[amb gender]
+transz
+meleg
+leszbikus
+homoszexuális
+biszexuális
+aszexuális
+gay
+lesbian
+bisexual
+trans
+fiatalember
+legény
+kisasszony
+girl
+guy
+boy
+fiú
+lány
+srác
+nő
+férfi
+hölgy
+úriember
+asszony
+woman
+man
+male
+female
+lady
+gentleman
+nonbinary
+non-binary
+transgender
+
+[state gender]
+nőnemű
+hímnemű
+transznemű
+
+[phrase gender]
+she her
+he him
+they them
+
+[label age]
+(életkor|életkora|életkorom|kor|kora|korom|életéve|életéveim|age|aged)
+kor nem
+(születési|szül) (dátum|dátuma|dátumom|idő|ideje|időm|év|éve|évem|nap|napja)
+szül (dát|dátum|idő|év|nap)
+születésnap
+születésnapja
+születésnapom
+(date|year|day) of birth
+birth (date|year|day)
+birthday
+dob
+yob
+
+[label birth]
+született
+születtem
+szül
+born
+(születési|szül) (idő|ideje|dátum) (és)? (hely|helye)
+(születési|szül) (hely|helye) (és)? (idő|ideje|dátum)
+szül (hely|helye) (idő|ideje|dátum)
+szül (idő|ideje|dátum) (hely|helye)
+(születési|szül) idő hely
+date and place of birth
+birth date and place
+
+[label gender]
+(pronouns|névmás|névmások|megszólítás)
+nem (férfi|nő) (férfi|nő)
+(nem|neme|nemem|gender|sex)
+nem gender
+gender nem
+
+[whole age]
+láttam meg a napvilágot
+nyugdíj előtt állok
+korosztályba tartozom
+korosztályhoz tartozom
+korosztály tagja vagyok
+korhatár előtt állok
+nyugdíjkorhatár előtt
+közeledem a nyugdíjhoz
+retirement age

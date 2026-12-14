@@ -1,42 +1,107 @@
-"""`guard_input`: the one gate every user text passes before the model (DESIGN 4.2, T-06 AC-12).
+"""`guard_input`: the one gate every user text passes before the model (DESIGN 4.2, T-15).
 
-THIS IS THE SKELETON OF THE GUARD, not the finished one. It only checks the length of the
-message. In this card `masked_message` is still the RAW text of an accepted message: the PII
-masking, the removal of protected attributes, the injection marks and the CVs come with T-14 and
-T-15, and until then nothing here may be taken for privacy protection. A rejected message is
-never copied into the state: the reason is a fixed text that names the limit and quotes nothing.
+In this order, and the first failure is the only reason given: the number of CVs, the message
+(empty, too long), then every CV in the order of the request (unknown, unreadable, too long). A
+rejection carries a fixed Hungarian reason that quotes no input. What is accepted leaves masked:
+the message with the PII masked (T-14) and without hidden characters, every CV with the protected
+attributes removed first and the PII masked after, in numbered lines, with injection lines and
+headers marked. No model, no catalogue, no search: the guard is plain code.
 """
 
 from typing import Any
 
-from esco_hr_agent.domain import InputStatus
+from esco_hr_agent.domain import InputStatus, MaskedCv, PiiFinding
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.nodes import Node
 from esco_hr_agent.graph.state import AgentState
+from esco_hr_agent.guards.characters import without_hidden
+from esco_hr_agent.guards.cv_lines import build_masked_cv
+from esco_hr_agent.guards.limits import (
+    check_cv,
+    check_cv_count,
+    check_message,
+    check_raw_cv,
+    distinct,
+    is_plain_id,
+    rejected,
+)
+from esco_hr_agent.guards.pii import mask_pii
+from esco_hr_agent.guards.protected import remove_protected
 from esco_hr_agent.trace import traced
 
 GUARD_INPUT = "guard_input"
 
 
-def check_message(text: str, limit: int) -> InputStatus:
-    """`rejected` for a message without words or longer than `limit`; nothing is cut off."""
-    if not text.strip():
-        return InputStatus(status="rejected", reason=messages.EMPTY_MESSAGE)
-    if len(text) > limit:
-        return InputStatus(status="rejected", reason=messages.message_too_long(limit))
-    return InputStatus(status="ok")
+class _RejectionError(Exception):
+    """Raised by the helpers to stop at the first reason."""
+
+    def __init__(self, status: InputStatus) -> None:
+        super().__init__(status.reason)
+        self.status = status
+
+
+def _read(deps: Deps, ref: str) -> str:
+    """The raw text, or a rejection for a reference the store does not know."""
+    try:
+        return deps.raw_store.get_text(ref)
+    except KeyError:
+        raise _RejectionError(rejected(messages.REJECTED)) from None
+
+
+def _mask_cv(deps: Deps, cv_id: str) -> tuple[MaskedCv, list[PiiFinding]]:
+    """One CV, masked and checked; protected attributes go before the masking, so the numbering
+    of the placeholders is the same for two CVs that differ only in those attributes."""
+    if not is_plain_id(cv_id):
+        raise _RejectionError(rejected(messages.UNKNOWN_CV_ID))
+    try:
+        raw = deps.raw_store.get_text(cv_id)
+    except KeyError:
+        raise _RejectionError(rejected(messages.unknown_cv(cv_id))) from None
+    status = check_raw_cv(cv_id, raw, deps.settings.max_cv_chars)
+    if status is not None:
+        raise _RejectionError(status)
+    cleaned, _ = remove_protected(raw)
+    result = mask_pii(cleaned, source=f"cv:{cv_id}")
+    cv = build_masked_cv(cv_id, result.text, dict(result.counts))
+    status = check_cv(cv, deps.settings.max_cv_chars)
+    if status is not None:
+        raise _RejectionError(status)
+    return cv, list(result.findings)
+
+
+def _guard(request_message: str, cv_ids: list[str], deps: Deps) -> dict[str, Any]:
+    status = check_cv_count(cv_ids, deps.settings.max_cvs)
+    if status is not None:
+        raise _RejectionError(status)
+    message = _read(deps, request_message)
+    status = check_message(message, deps.settings.max_message_chars)
+    if status is not None:
+        raise _RejectionError(status)
+    masked = mask_pii(message, source="message")
+    findings = list(masked.findings)
+    cvs: dict[str, MaskedCv] = {}
+    for cv_id in cv_ids:
+        cvs[cv_id], found = _mask_cv(deps, cv_id)
+        findings += found
+    return {
+        "masked_message": without_hidden(masked.text),
+        "masked_cvs": cvs,
+        "pii_report": findings,
+        "input_status": InputStatus(status="ok"),
+    }
 
 
 def make_guard_input(deps: Deps) -> Node:
-    """The node, with the raw store and the length limit of `deps`."""
+    """The node, with the raw store and the limits of `deps`."""
 
     @traced(GUARD_INPUT)
     async def guard_input(state: AgentState) -> dict[str, Any]:
-        text = deps.raw_store.get_text(state["request"].message_ref)
-        status = check_message(text, deps.settings.max_message_chars)
-        if status.status == "rejected":
-            return {"input_status": status}
-        return {"masked_message": text, "input_status": status}
+        request = state["request"]
+        try:
+            update = _guard(request.message_ref, distinct(request.cv_ids), deps)
+        except _RejectionError as stop:
+            return {"input_status": stop.status}
+        return update
 
     return guard_input

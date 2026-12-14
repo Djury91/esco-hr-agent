@@ -327,6 +327,8 @@ async def test_an_intent_that_is_not_built_yet_says_so_and_searches_nothing(
     esco_catalogue: Catalogue, intent: str, by_hint: bool
 ) -> None:
     rig = _rig(esco_catalogue, plan_json(intent, "szakács"))
+    for cv_id in ("cv-a", "cv-b"):  # the guard rejects an id the store does not know (T-15)
+        rig.raw.put(cv_id, "Szakács, HACCP")
     fields: dict[str, Any] = {"cv_ids": ("cv-a", "cv-b")}
     if by_hint:
         fields["intent_hint"] = intent

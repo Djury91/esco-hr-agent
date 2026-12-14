@@ -1,0 +1,33 @@
+# Hungarian given names that are also a word, a town, a tool or a family name.
+#
+# Source: compiled by hand for this project, see `first_names_hu.txt` (T-14, P13). They count as a
+# given name only directly beside a common family name (`family_names_hu.txt`).
+Ada
+Alex
+Alma
+Barna
+Gyula
+Hajnal
+Ibolya
+Ida
+Jázmin
+Kata
+Lea
+Lia
+Lukács
+Maja
+Martin
+Max
+Milán
+Mira
+Mór
+Noé
+Panna
+Rózsa
+Simon
+Soma
+Szabolcs
+Szilárd
+Vera
+Viola
+Virág

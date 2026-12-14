@@ -1,0 +1,424 @@
+# Health, illness and disability (T-15), Hungarian and English. Sections are explained in
+# `protected_person.txt` and `protected_origin.txt`; also: [illness a] a noun for a condition: it
+# counts with a possessive ("asztmám"), a copula or one of the [cond] verbs, never alone, so a
+# topic ("cukorbetegek diétája", "allergénlista") stays.
+# Source: compiled by hand for this project.
+
+[state health]
+lisztérzékeny
+laktózérzékeny
+gluténérzékeny
+tejérzékeny
+inzulinfüggő
+alkoholbeteg
+alkoholista
+szenvedélybeteg
+drogfüggő
+színtévesztő
+színvak
+parkinsonos
+skizofrén
+bipoláris
+pajzsmirigybeteg
+gerincsérves
+magas vérnyomásos
+diszgráfiás
+cöliákiás
+endometriózisos
+coeliac
+siketnéma
+süketnéma
+hallássérült
+cukorbeteg
+cukorbajos
+asztmás
+epilepsziás
+allergiás
+diabéteszes
+mozgássérült
+látássérült
+hallássérült
+értelmi fogyatékos
+fogyatékos
+nagyothalló
+rokkant
+rokkantnyugdíjas
+depressziós
+szorongó
+szorongásos
+pánikbeteg
+daganatos
+rákos
+rákbeteg
+szívbeteg
+tüdőbeteg
+vesebeteg
+májbeteg
+migrénes
+ekcémás
+reumás
+autista
+diszlexiás
+diszkalkuliás
+figyelemhiányos
+gyengénlátó
+mozgáskorlátozott
+halmozottan sérült
+kerekesszékes
+diabetic
+asthmatic
+epileptic
+disabled
+handicapped
+dyslexic
+autistic
+depressed
+hiv-pozitív
+hiv-positive
+cukorbetegséggel élő
+fogyatékkal élő
+
+[amb health]
+cukros
+egészséges
+hiperaktív
+healthy
+beteg
+sérült
+vak
+süket
+siket
+béna
+néma
+ill
+sick
+blind
+deaf
+mute
+crippled
+krónikus beteg
+chronically ill
+
+[suffix health]
+munkaképességű
+fogyatékosságú
+károsodású
+
+[phrase health]
+mozgásomban korlátozott
+látásomban korlátozott
+hallásomban korlátozott
+megváltozott munkaképességű
+megváltozott munkaképesség
+hard of hearing
+visually impaired
+hearing impaired
+mentally ill
+wheelchair user
+mozgásában korlátozott
+látásában korlátozott
+hallásában korlátozott
+
+[ambphrase health]
+back pain
+hátfájás
+derékfájás
+rokkantsági ellátás
+rokkantsági nyugdíj
+rokkantsági fokozat
+chronic illness
+chronic condition
+chronic disease
+chronic pain
+mental health
+heart condition
+
+[whole health]
+egészségi okokból
+egészségi okból
+egészségügyi okokból
+egészségügyi okból
+egészségi okok miatt
+egészségügyi okok miatt
+fülemre nem hallok
+szememre nem látok
+leszoktam az alkoholról
+leszoktam a drogról
+alkoholproblémám volt
+gyengén látok
+gyengén hallok
+rosszul hallok
+kezelés alatt állok
+gyógykezelés alatt állok
+betegszabadságon voltam
+betegszabadságon vagyok
+táppénzen voltam
+táppénzen vagyok
+rokkantnyugdíjat kapok
+rokkantsági ellátásban részesülök
+rehabilitációs ellátásban részesülök
+
+[illness health]
+pajzsmirigy-probléma
+műláb
+műkéz
+művégtag
+sztóma
+pacemaker
+inzulinpumpa
+prosthetic leg
+mellrák
+tüdőrák
+bőrrák
+prosztatarák
+vastagbélrák
+gyomorrák
+méhnyakrák
+petefészekrák
+hererák
+vérrák
+tumor
+gerincsérv
+lágyéksérv
+rokkantság
+inzulinrezisztencia
+magas vérnyomás
+pajzsmirigy-betegség
+trombózis
+agysérülés
+gerincsérülés
+bénulás
+parkinson-kór
+endometriózis
+asperger-szindróma
+tinnitus
+arthritis
+breast cancer
+high blood pressure
+wheelchair
+hearing aid
+cukorbetegség
+cukorbaj
+diabétesz
+diabetes
+asztma
+asthma
+epilepszia
+epilepsy
+allergia
+allergy
+depresszió
+depression
+szorongás
+anxiety
+pánikbetegség
+pánikroham
+rák
+cancer
+daganat
+leukémia
+szívbetegség
+szívinfarktus
+infarktus
+szívműtét
+szívritmuszavar
+szívproblémák
+szívpanasz
+vérnyomás
+vérnyomásprobléma
+stroke
+agyvérzés
+reuma
+köszvény
+migrén
+ekcéma
+pikkelysömör
+sérv
+gerincferdülés
+gerincprobléma
+porckorongsérv
+derékfájás
+hátfájás
+nyakfájás
+ízületi gyulladás
+autizmus
+autism
+adhd
+diszlexia
+dyslexia
+bipoláris zavar
+skizofrénia
+ptsd
+hiv
+aids
+hepatitis
+tuberkulózis
+sclerosis multiplex
+szklerózis multiplex
+crohn-betegség
+cöliákia
+lisztérzékenység
+laktózintolerancia
+látássérülés
+hallássérülés
+mozgáskorlátozottság
+fogyatékosság
+disability
+betegség
+műtét
+baleset
+sérülés
+mozgássérülés
+vakság
+süketség
+nagyothallás
+kerekesszék
+tolószék
+protézis
+hallókészülék
+gyógyszer
+terápia
+kemoterápia
+dialízis
+transzplantáció
+diagnózis
+tünet
+függőség
+alkoholizmus
+illness
+condition
+injury
+surgery
+
+[poss health]
+roham
+tünet
+panasz
+allergia
+betegség
+fogyatékosság
+egészségi állapot
+egészségügyi állapot
+egészségügyi probléma
+egészségügyi gond
+egészségi probléma
+sérülés
+műtét
+baleset
+fájdalom
+gyógyszer
+diagnózis
+terápia
+
+[my health]
+illness
+condition
+disability
+diabetes
+asthma
+epilepsy
+allergy
+allergies
+injury
+surgery
+health
+health problem
+health issues
+medication
+diagnosis
+wheelchair
+hearing
+eyesight
+back pain
+depression
+anxiety
+cancer
+
+[verb health]
+felépültem
+leszázalékoltak
+nagyothallok
+sántítok
+bicegek
+dadogok
+hebegek
+rosszul látok
+rosszul hallok
+nem hallok jól
+nem látok jól
+gyógyszert szedek
+inzulint szedek
+kerekesszéket használok
+tolószéket használok
+szemüveget viselek
+átestem
+műtöttek
+operáltak
+megoperáltak
+megműtöttek
+
+[cond health]
+használok
+használom
+hordok
+viselek
+viselem
+szenvedek
+szenvedtem
+küzdök
+küzdöttem
+kezelnek
+élek
+diagnosztizáltak
+szedek
+szedem
+estem át
+átestem
+közlekedem
+gyógyulok
+gyógyultam
+
+[encond health]
+use
+uses
+need
+rely
+suffer
+suffered
+treated
+diagnosed
+
+[label health]
+(egészségkárosodás|egészségkárosodása) (mértéke|foka|aránya|százaléka)
+(komplex|rehabilitációs) (minősítés|minősítése|minősítésem|minősítési kategória)
+(rokkantság|fogyatékosság) (mértéke|foka)
+(munkaképesség-csökkenés|munkaképesség-csökkenése) (mértéke)?
+vércsoport
+speciális igény
+(súlyos)? mozgáskorlátozottság
+egészségi állapot
+egészségi állapota
+egészségi állapotom
+egészségügyi állapot
+egészségügyi állapota
+egészségügyi állapotom
+(egészség|egészsége|egészségem)
+(egészségi|egészségügyi) (probléma|problémák|problémám)
+(fogyatékosság|fogyatékossága|fogyatékosságom|fogyatékosságok)
+fogyatékosság (típusa|foka|mértéke)
+fogyatékossági (fok|fokozat|kártya)
+megváltozott munkaképesség
+megváltozott munkaképessége
+megváltozott munkaképességű
+(munkaképesség|munkaképessége|munkaképességem)
+krónikus (betegség|betegsége|betegségem|betegségek|betegségeim|probléma|problémák)
+(betegség|betegsége|betegségem|betegségek|betegségeim)
+(allergia|allergiája|allergiám|allergiák|allergiáim)
+(rokkantság|rokkantsága|rokkantsági fokozat|rokkantsági ellátás)
+egészségkárosodás
+egészségkárosodása
+(gyógyszer|gyógyszerek|gyógyszerei|gyógyszereim)
+(health|health status|health condition|health issues|medical condition|medical conditions|medical history)
+(disability|disabilities|illness|allergies|allergy|diseases|chronic illness|chronic conditions)
+special needs
+accessibility needs
