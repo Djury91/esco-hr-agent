@@ -28,8 +28,8 @@ COOK_SKILLS = frozenset((*COOK_ESSENTIAL, *COOK_OPTIONAL))
 
 
 def extracted(line: int, hu: str, en: str = NO_LABEL, text: str | None = None) -> ExtractedMention:
-    """A kept mention of T-16; `text` is the CV line."""
-    return ExtractedMention(line=line, text=text or f"CV-sor {line}", hu_term=hu, en_term=en)
+    """A kept mention of T-16; `text` is the CV line, which names both terms unless given."""
+    return ExtractedMention(line=line, text=text or f"{hu}; {en}", hu_term=hu, en_term=en)
 
 
 # --- AC-1: what is searched, and how ------------------------------------------------------------
@@ -170,6 +170,40 @@ async def test_ac2_exact_label_of_either_term_wins_over_the_cosine(
 
     assert mention.verdict == "exact"
     assert mention.candidates[0].uri == S4  # the matched skill is the first candidate
+
+
+@pytest.mark.parametrize(
+    ("line", "hu_term", "en_term", "verdict"),
+    [
+        pytest.param("Receptek pontos követése", "receptek követése", NO_LABEL, "exact", id="all"),
+        pytest.param("Recepteket követtem", "receptek követése", NO_LABEL, "exact", id="inflected"),
+        pytest.param("RECEPTEK alapján főztem", "receptek követése", NO_LABEL, "exact", id="half"),
+        pytest.param("I follow recipes", NO_LABEL, "follow recipes", "exact", id="English line"),
+        pytest.param(
+            "### Szakács, Étterem", "receptek követése", NO_LABEL, "ambiguous", id="title"
+        ),
+        pytest.param("Recepciós voltam", "receptek követése", NO_LABEL, "ambiguous", id="prefix"),
+        pytest.param(
+            "Szerinti és szerint", "recept szerinti főzés", NO_LABEL, "ambiguous", id="one of three"
+        ),
+    ],
+)
+async def test_ac2_an_exact_label_counts_only_if_the_line_names_it(
+    esco_catalogue: Catalogue, line: str, hu_term: str, en_term: str, verdict: str
+) -> None:
+    """STATUS Q105: the model chose the term, so the code looks for it in the cited CV line."""
+    rig = make_rig(esco_catalogue, default=found(S3, S4, cos=STRONG))
+
+    (mention,) = await normalise_mentions(
+        [extracted(3, hu_term, en_term, text=line)],
+        occupation_ref(esco_catalogue, COOK),
+        rig.search,
+    )
+
+    assert mention.verdict == verdict
+    assert mention.candidates[0].uri == S4
+    if verdict == "ambiguous":  # only the named skill waits for the human, not the other hits
+        assert len(mention.candidates) == 1
 
 
 async def test_ac2_two_terms_naming_two_skills_are_ambiguous(esco_catalogue: Catalogue) -> None:

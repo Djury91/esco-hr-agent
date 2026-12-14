@@ -60,19 +60,19 @@ Nem része a kártyának:
   sorszámmal, kihagyva a fejléc-, helyőrzős és injekciós sorokat (ADR-013). A folytató hívás
   `num_predict=640`. Hivatkozott az a sor, amelynek a száma a validált első válaszban szerepel, akkor is, ha az elemet a
   kód eldobta. A folytató hívás üzenete ugyanaz az alak (`tagged`), csak ezekkel a sorokkal.
-- **AC-7:** Kevesebb mint 15 elemnél, vagy ha nincs hivatkozatlan sor, folytató hívás nincs. Soha nem
-  indul második folytató hívás; ha a második válasz is 15 elemű és marad olvasatlan sor, azok
-  szerepelnek az `unread_lines`-ban (a `status` ekkor is `ok`). Ha a második válasz 15-nél kevesebb elemű, az
-  `unread_lines` üres: a modell látta az összes sort.
-- **AC-8 (negatív):** Ha a folytató hívás `LlmUnavailable`, `LlmInvalidOutput` vagy `LlmContextOverflow`: az első válasz
-  megmarad, `status == "partial"`, a folytató hívásnak szánt összes sor az `unread_lines`-ban. Ha az **első** hívás
+- **AC-7:** Kevesebb mint 15 elemnél, vagy ha nincs hivatkozatlan sor, folytató hívás nincs. Ha a második válasz is 15
+  elemű és marad olvasatlan sor, **egy harmadik, utolsó hívás** indul csak ezekkel a sorokkal (STATUS Q104). Negyedik soha
+  nincs: ami a harmadik 15 elemű válasz után is kimarad, az `unread_lines`-ba kerül (a `status` ekkor is `ok`). Ha az
+  utolsó válasz 15-nél kevesebb elemű, az `unread_lines` üres: a modell látta az összes sort.
+- **AC-8 (negatív):** Ha egy folytató hívás `LlmUnavailable`, `LlmInvalidOutput` vagy `LlmContextOverflow`: az addigi válaszok
+  megmaradnak, `status == "partial"`, a hibás hívásnak szánt összes sor az `unread_lines`-ban. Ha az **első** hívás
   hibázik (ugyanez a három hiba): `status == "llm_error"` (nem 0% lefedettség), a `mentions` és az `unread_lines` üres.
   Más kivételt (például a mock `UnscriptedCall`-ját) a kód nem nyel el.
 - **AC-9 (negatív):** Üres vagy csak fejléc/helyőrző sorokból álló CV: `status == "unreadable"`, 0 LLM-hívás.
   Ugyanez, ha a fejlécen és a helyőrzősön kívül csak injekciógyanús sor van. Egy érvényes, üres válasz viszont `ok`, 0 említéssel.
 - **AC-10:** Az eredmény `ExtractionResult(status, mentions, unread_lines, drops, calls)`, fagyasztott Pydantic-modell, amely
   a `model_dump_json` és a `model_validate_json` után önmagával egyenlő (T-17). A `calls` **minden** hívás rekordja, a
-  javításoké és a hibásaké is, sorrendben: javítás nélkül `ok` mellett 1 vagy 2, legfeljebb 4.
+  javításoké és a hibásaké is, sorrendben: javítás nélkül `ok` mellett 1–3, legfeljebb 6.
 - **AC-11:** A hívások a T-03 kliensen át mennek; érvénytelen JSON egyszeri javítással (a javítás nem
   számít folytató hívásnak).
 
@@ -142,3 +142,5 @@ CV-k); a mock-szkriptek a tesztben vannak.
   mostani szabályával (Q80: a folytatás minden kimaradt sort megkap). Kettőnél a második hívás végez (14 elem). A `web-developer-strong`-nál 8 sor maradna olvasatlanul;
   egy harmadik hívás 57,5 s alatt mindet elolvasta, 15 új említéssel (WordPress, Docker, TypeScript, Python, API-integráció, angol nyelvtudás). A többi tíz CV-t
   az új szabállyal nem futtattuk.
+- 2026-12-14, vezénylő: Q104 beépítve, előbb a tesztek. Az `extract` egy ciklus legfeljebb három hívással (`MAX_CALLS`); a régi AC-7 teszt („nincs harmadik
+  hívás”) a döntés miatt változott. A gyorsítótár `RULES_VERSION` értéke 2.

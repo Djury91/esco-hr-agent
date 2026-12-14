@@ -319,7 +319,7 @@ A jelöltenkénti ág bemenete nem a teljes állapot, hanem egy `CandidateTask` 
 | Mező | Tartalom |
 |---|---|
 | `cv_id`, `alias` | „A jelölt”, „B jelölt”… |
-| `status` | `ok` / `partial` (a folytató hívás hibázott) / `unreadable` / `llm_error` |
+| `status` | `ok` / `partial` (egy folytató hívás hibázott) / `unreadable` / `llm_error` |
 | `mentions` | a kinyert említések: `line`, a sor szövege, `hu_term`, `en_term`, ítélet, jelöltek koszinusszal |
 | `rows` | készségenként egy sor: URI, név, kötelező vagy opcionális, állapot (`confirmed` / `pending` / `not_found`), eredet (`exact` / `user`), bizonyító sorok |
 | `unmatched` | az `insufficient` ítéletű említések |
@@ -330,7 +330,9 @@ A jelöltenkénti ág bemenete nem a teljes állapot, hanem egy `CandidateTask` 
 `SkillGapResult`: `essential_matched`, `essential_pending`, `essential_not_found`, ugyanez
 `optional_…` előtaggal, és `essential_coverage: float | None`. **A lefedettség `None`, amíg az
 `essential_pending` nem üres** (STATUS Q44). Csak az `exact` és az ember által megerősített készség
-számít megtaláltnak; a függő soha nem számít hiánynak (ADR-006, STATUS Q32). A `confirmations` a
+számít megtaláltnak; a függő soha nem számít hiánynak (ADR-006, STATUS Q32). **Félig olvasott CV-nél
+sincs szám** (STATUS Q103): ha egy hívás hibázott, olvasatlan sor maradt, vagy egyetlen készség sem jött ki,
+a listák megvannak, de az `essential_coverage` `None`. A `confirmations` a
 munkamenetből jön, így egy következő futás már a megerősített állapotból indul.
 
 Nyers személyes adat (név, e-mail, telefonszám, születési dátum) **soha nem kerül az állapotba**,
@@ -487,7 +489,9 @@ félen (foglalkozás 180, készség 100 lekérdezés).
   illesztettük, és a szűrtben is ezeket használjuk; a szűrt mód küszöbe az M1-ből jön.
 - **Csak a pontos egyezés és az emberi megerősítés számít.** Az `ambiguous` találatot a felület
   „megerősítésre vár” jelzéssel, a CV sorával mutatja. Az M1-ben CV-említésnél a pontos egyezés ritka
-  (265-ből 3), ezért megerősítés előtt nem közlünk lefedettséget (11.3).
+  (265-ből 3), ezért megerősítés előtt nem közlünk lefedettséget (11.3). A kifejezést a modell választja, ezért az
+  `exact` csak akkor számít megerősítésnek, ha a kifejezés szavainak legalább fele, szótő szerint, a hivatkozott
+  CV-sorban is megvan; különben az az egy készség megerősítésre vár (STATUS Q105).
 - **Költség.** Egy lekérdezés teljes visszakeresése (BM25 hu+en, lekérdezés-beágyazás, sűrű
   keresés, fúzió) 10,3 / 16,6 ms p50 / p95 4 szálon (E1, 450 lekérdezés); ezt a
   lekérdezés-beágyazás (9,5 / 15,9 ms) uralja. Az LLM-hívásokhoz képest elhanyagolható.
@@ -518,7 +522,7 @@ Mindegyik tiszta függvény vagy egy befecskendezett tárolón dolgozik, így eg
 |---|---|---|---|---|
 | `search_esco` | visszakeresés (a RAG-algráf) | `query: str`, `kind`, `filter_uris: list[str] \| None`; `exact_terms` (a pontos egyezéshez: `job_title`, illetve a magyar és az angol kifejezés), `en_query` (az angol listának) | `RagResult` | nincs index → `ToolUnavailable` |
 | `esco_lookup` | katalógus-lekérdezés | `uri: str` | `Occupation` vagy `Skill` (címkék, leírás, kötelező/opcionális készségek) | ismeretlen URI → `UnknownUri` |
-| `skill_gap` | **számítás** | `occupation_uri`, `confirmed_uris: set[str]`, `pending_uris: set[str]` | `SkillGapResult` (5.1): `essential_matched`, `essential_pending`, `essential_not_found`, ugyanez `optional_…`; `essential_coverage` (0–1, 3 tizedes), vagy `None`, ha van függő kötelező készség | ismeretlen foglalkozás → `UnknownUri`; ismeretlen készség-URI-k kihagyva és listázva |
+| `skill_gap` | **számítás** | `occupation_uri`, `confirmed_uris: set[str]`, `pending_uris: set[str]` | `SkillGapResult` (5.1): `essential_matched`, `essential_pending`, `essential_not_found`, ugyanez `optional_…`; `essential_coverage` (0–1, 3 tizedes), vagy `None`, ha van függő kötelező készség | ismeretlen foglalkozás → `UnknownUri`; ismeretlen készség-URI-k kihagyva és listázva. A gráf és az API a `gap_of_rows(…, complete=…)` burkolót hívja, amely félig olvasott CV-nél elveszi a számot (Q103) |
 | `compare_candidates` | **számítás** | jelöltenként `SkillGapResult` | sorrend a kötelező lefedettség szerint, holtversennyel; `None`, ha kettőnél kevesebb jelölt van, vagy bármelyiknél `None` a lefedettség | – |
 | `find_interview_slots` | **számítás** | interjúztatók foglaltsága, munkaidő (08:00–17:00, Europe/Budapest), időtartam (alap 60 perc), puffer (15 perc), időablak (alap: 14 nap), jelölti megkötés (pl. kedd délután; délelőtt 8–12, délután 12–17 óra), magyar munkaszüneti napok | legfeljebb 3 `Slot` (kezdet, vég, résztvevők), kezdés szerint rendezve | nincs közös idő → üres lista (nem hiba) |
 | `extract_cv_text` | átalakítás | PDF (≤ 2 MB, ≤ 5 oldal) vagy szöveg | nyers szöveg + oldalszám | titkosított, kép alapú, túl nagy → `UnreadableDocument` |
@@ -676,7 +680,8 @@ CPU-n a késleltetést szinte teljesen az LLM-hívások száma és mérete hatá
 ### 9.1 Hívásszámok
 
 „Alap” a szokásos út; „max” minden javítással, újrafogalmazással és folytató hívással. A szokásos
-kinyerés **két hívás**: a folytató hívás az M1 12 CV-jéből 11-nél kellett (ADR-013). Egy 5xx utáni
+kinyerés **két hívás**: a folytató hívás az M1 12 CV-jéből 11-nél kellett (ADR-013). A legrészletesebb CV-knél egy
+harmadik is indul (STATUS Q104); ez CV-nként +1 hívás és kb. 1 perc, mérve 57,5 s. Egy 5xx utáni
 újrapróbálás bármelyik híváshoz egyet adhat hozzá; ezt a táblázat nem számolja (az M1 26 kinyerési
 hívásából egyszer fordult elő).
 
@@ -685,13 +690,13 @@ hívásából egyszer fordult elő).
 | Elutasított bemenet | 0 | 0 | sablonos válasz |
 | `out_of_scope` | 1 | 2 | `plan`; a válasz sablon |
 | `job_profile` | 2 | 5 | `plan`, `summary`; max: +2 javítás, +újrafogalmazás. A foglalkozás-választás LLM nélküli, a folytatás nem futtatja újra a `plan`-t |
-| `cv_skills`, N CV | 2N + 2 | 4N + 3 | `plan`, CV-nként kinyerés + folytatás, `summary` |
-| `cv_match`, N CV, a megerősítési listáig | 2N + 1 | 4N + 4 | `plan`, kinyerések; összefoglaló nincs |
+| `cv_skills`, N CV | 2N + 2 | 6N + 3 | `plan`, CV-nként kinyerés + folytatás, `summary` |
+| `cv_match`, N CV, a megerősítési listáig | 2N + 1 | 6N + 4 | `plan`, kinyerések; összefoglaló nincs |
 | `cv_match`, összefoglaló a megerősítés után | 1 | 1 | gombbal kérhető; a kinyerés gyorsítótárból jön |
-| `interview_prep`, 1 CV | 4 | 10 | `plan`, kinyerés + folytatás, kérdések; a piszkozat és a válasz sablon |
+| `interview_prep`, 1 CV | 4 | 12 | `plan`, kinyerés + folytatás, kérdések; a piszkozat és a válasz sablon |
 | `interview_prep`, CV nélkül | 2 | 6 | `plan`, kérdések a foglalkozás kötelező készségeire |
 | Gombbal indított szándék (`intent_hint`) | −1 | −2 | a `plan` LLM nélkül fut |
-| Kész kinyerés a gyorsítótárban | −2N | −4N | |
+| Kész kinyerés a gyorsítótárban | −2N | −6N | |
 | LLM nem elérhető | 0 | 0 | sablonos „átmenetileg nem elérhető” válasz |
 
 Az összefoglaló két útvonalról kikerült. A `cv_match`-ben a megerősítés **előtt** nincs mit
@@ -864,7 +869,7 @@ tempójában dolgozik, és több részletben is menthet.
 
 | Állapot | Mikor | Felirat |
 |---|---|---|
-| `confirmed` | pontos címkeegyezés, vagy a felhasználó megerősítette | „megvan” |
+| `confirmed` | pontos címkeegyezés, amelyet a hivatkozott sor is megnevez (Q105), vagy a felhasználó megerősítette | „megvan” |
 | `pending` | legalább egy említés top-5 jelöltje között szerepel, de még nincs döntés | „megerősítésre vár” |
 | `not_found` | egy említés sem javasolta, vagy a felhasználó szerint a sor nem bizonyítja | „nem találtam rá bizonyítékot a CV-ben” |
 
@@ -891,7 +896,9 @@ gondolkodás nélkül. Az M1 adatain ez **CV-nként átlag 16 kötelező sor** (
 kötelező készségre van megerősített bizonyíték (38%)”, és alatta azok, amelyekre nincs, mindegyik
 mellett az interjúkérdéssel (7. fejezet). Az **összehasonlító táblázat csak akkor** jelenik meg, ha
 legalább két jelölt van, és **mindegyiknél** nulla a függő kötelező sor. Addig a helyén ez áll: „A
-B jelöltnél még 5 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.” A sorrend a kötelező
+B jelöltnél még 5 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.” Félig olvasott CV-nél (5.1) a
+százalék helyén ez áll: „A CV 3 sorát nem tudtam feldolgozni, ezért nem számolok lefedettséget”, a sorokkal együtt,
+és összehasonlítás sincs. A sorrend a kötelező
 lefedettség szerint csökken, azonos értéknél holtversenyt ír. Az összefoglaló szöveg ekkor kérhető
 (egy LLM-hívás, kb. 31 s).
 
@@ -1023,7 +1030,7 @@ kell, saját `tau_low`-t, saját gyűjteményt és VNNI-ellenőrzést kíván (A
 | Az LLM nem érhető el vagy időtúllépés | A csomópont `fatal` hibát ír; a router a `compose_answer`-be visz, amely **LLM nélkül**, sablonból mondja: „A nyelvi modell átmenetileg nem elérhető, kérlek próbáld újra később.” Mock-háttérre nincs automatikus átállás. |
 | Az LLM-szerver 5xx hibát ad | Egy újrapróbálás; a második után zárt hibázás, mint fent. Minden 5xx látszik a nyomkövetésben (8.2, STATUS Q73). |
 | Érvénytelen JSON vagy séma | Egy javítási kísérlet; utána biztonságos útvonal: `plan` → „nem értettem” válasz; kinyerés → a jelölt `llm_error` állapotú, „nem értékelhető” (nem 0%-os!); kérdések → sablonos kérdések, jelezve. |
-| A kinyerés folytató hívása hibázik | Az első válasz megmarad, a jelölt `partial` állapotú, és a felület kiírja, hány CV-sor maradt feldolgozatlan. |
+| A kinyerés egyik folytató hívása hibázik | Az addigi válaszok megmaradnak, a jelölt `partial` állapotú, és a felület kiírja, mely CV-sorok maradtak feldolgozatlanul. Lefedettség és sorrend nincs (Q103); a következő futás újrapróbálja (Q102). |
 | Egy jelölt hibázik a több közül | A többi eredménye megmarad; összehasonlítás nincs, amíg nem minden jelölt értékelhető és megerősített. |
 | Nincs megbízható ESCO-egyezés (a fúzionált első találat koszinusza `< tau_low`, az újrapróbálás után is) | „Nem találtam megbízható ESCO-egyezést”, a gyenge találatok **nélkül**, átfogalmazási tippel. Készségnél az említés az `unmatched` listába kerül, és nem számít a lefedettségbe. |
 | Nem pontos egyezésű találat | Soha nem fogadjuk el ember nélkül: foglalkozásnál visszakérdezés 5 jelöltből, készségnél „megerősítésre vár” (ADR-006). |

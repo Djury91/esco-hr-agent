@@ -41,7 +41,7 @@ Nem része a kártyának:
   jelölt (alias), kérdések és forrásuk, a visszaigazolt nap szövege, időpontok, piszkozat és `draft_hash`.
 - **AC-2:** Az `interview_prep` útvonal 1 CV-vel: `plan` → `resolve_occupation` → `select_occupation` →
   `assess_candidate` → `prepare_interview` → `approve_and_send` → `compose_answer` (a hívásszám a DESIGN 9.1
-  szerint: alap 4, azaz `plan`, kinyerés + folytatás, kérdések).
+  szerint: alap 4, azaz `plan`, kinyerés + folytatás, kérdések; részletes CV-nél +1 folytatás, Q104).
 - **AC-3:** CV nélkül (`interview_prep`): `select_occupation` után közvetlen `prepare_interview`: a kérdések a
   foglalkozás kötelező készségeire (2 hívás: `plan`, kérdések); nincs jelölt, ezért az alias „jelölt” helyőrző.
 - **AC-4:** `approve_and_send`: az `interrupt()` előtti rész olcsó, determinisztikus, mellékhatásmentes; az

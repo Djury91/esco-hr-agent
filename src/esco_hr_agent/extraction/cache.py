@@ -30,7 +30,7 @@ _SESSION: Final = "session:"
 _FILE: Final = "extraction_cache.sqlite"
 #: raise it when `extract.py` would make another result of the same model and text (the drop
 #: rules, the continuation, `NUM_PREDICT`): the demo entries outlive an update of the code
-RULES_VERSION = 1
+RULES_VERSION = 2
 _log = logging.getLogger(__name__)
 
 

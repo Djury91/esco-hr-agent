@@ -17,6 +17,7 @@ from support.matching import (
     SHARED,
     State,
     cv,
+    exact_mention,
     extended_catalogue,
     has,
     has_not,
@@ -25,13 +26,17 @@ from support.matching import (
 )
 from support.rag import STRONG, WEAK, found, make_rig
 
-from esco_hr_agent.domain import SkillGapResult, SkillRow
+from esco_hr_agent.domain import CandidateAssessment, SkillGapResult, SkillRow
 from esco_hr_agent.esco.catalogue import Catalogue, UnknownUri
 from esco_hr_agent.extraction.normalise import normalise_mentions
 from esco_hr_agent.extraction.rows import build_rows
-from esco_hr_agent.extraction.schemas import ExtractedMention
+from esco_hr_agent.extraction.schemas import (
+    ExtractedMention,
+    ExtractionResult,
+    ExtractionStatus,
+)
 from esco_hr_agent.tools.compare import CandidateGap, compare_candidates
-from esco_hr_agent.tools.skill_gap import gap_of_rows, skill_gap
+from esco_hr_agent.tools.skill_gap import fully_read, gap_of_rows, skill_gap
 
 FOREIGN = skill(10)  # a waiter skill, not a cook skill
 
@@ -295,7 +300,7 @@ def test_ac14_each_state_goes_to_its_own_list(wide: Catalogue) -> None:
     states: tuple[State, ...] = ("confirmed", "pending", "not_found") * 3
     rows = [row(uri, s) for uri, s in zip((*COOK_ESSENTIAL, *COOK_OPTIONAL), states, strict=True)]
 
-    result = gap_of_rows(COOK, rows, wide)
+    result = gap_of_rows(COOK, rows, wide, complete=True)
 
     ess, opt = COOK_ESSENTIAL, COOK_OPTIONAL
     assert result.essential_matched == (ess[0], ess[3])
@@ -314,14 +319,62 @@ def test_ac14_a_not_found_row_is_not_pending(wide: Catalogue) -> None:
     states: tuple[State, ...] = ("confirmed", "confirmed", *(("not_found",) * 4))
     rows = [row(uri, s) for uri, s in zip(COOK_ESSENTIAL, states, strict=True)]
 
-    assert gap_of_rows(COOK, rows, wide).essential_coverage == 0.333
+    assert gap_of_rows(COOK, rows, wide, complete=True).essential_coverage == 0.333
 
 
 def test_ac14_one_pending_row_means_no_coverage(wide: Catalogue) -> None:
     states: tuple[State, ...] = (*(("confirmed",) * 5), "pending")
     rows = [row(uri, s) for uri, s in zip(COOK_ESSENTIAL, states, strict=True)]
 
-    assert gap_of_rows(COOK, rows, wide).essential_coverage is None
+    assert gap_of_rows(COOK, rows, wide, complete=True).essential_coverage is None
+
+
+def test_ac14_a_half_read_cv_has_no_coverage_but_keeps_its_lists(wide: Catalogue) -> None:
+    """STATUS Q103: a skill on an unread line would look like a gap."""
+    states: tuple[State, ...] = ("confirmed", "confirmed", *(("not_found",) * 4))
+    rows = [row(uri, s) for uri, s in zip(COOK_ESSENTIAL, states, strict=True)]
+
+    whole = gap_of_rows(COOK, rows, wide, complete=True)
+    half = gap_of_rows(COOK, rows, wide, complete=False)
+
+    assert (whole.essential_coverage, half.essential_coverage) == (0.333, None)
+    assert half.model_copy(update={"essential_coverage": 0.333}) == whole
+
+
+MENTION = ExtractedMention(line=3, text="a", hu_term="b", en_term="c")
+
+
+@pytest.mark.parametrize(
+    ("status", "unread", "mentions", "expected"),
+    [
+        pytest.param("ok", (), (MENTION,), True, id="read to the end"),
+        pytest.param("ok", (9, 12), (MENTION,), False, id="lines left after the last call"),
+        pytest.param("partial", (9,), (MENTION,), False, id="a continuation failed"),
+        pytest.param("partial", (), (MENTION,), False, id="a failure alone is enough"),
+        pytest.param("ok", (), (), False, id="not one skill in the whole CV"),
+        pytest.param("llm_error", (), (), False, id="the model failed"),
+        pytest.param("unreadable", (), (), False, id="nothing to read"),
+    ],
+)
+def test_ac14_when_a_cv_counts_as_fully_read(
+    status: ExtractionStatus,
+    unread: tuple[int, ...],
+    mentions: tuple[ExtractedMention, ...],
+    expected: bool,
+) -> None:
+    extraction = ExtractionResult(
+        status=status, mentions=mentions, unread_lines=unread, drops={}, calls=()
+    )
+    assessment = CandidateAssessment(
+        cv_id="cv_a",
+        alias="A jelölt",
+        status=status,
+        mentions=tuple(exact_mention(m.line, COOK_ESSENTIAL[0]) for m in mentions),
+        unread_lines=unread,
+    )
+
+    assert fully_read(extraction) is expected
+    assert fully_read(assessment) is expected  # T-24 recomputes from the stored assessment
 
 
 # --- the chain ----------------------------------------------------------------------------------
@@ -332,7 +385,9 @@ async def test_chain_mentions_rows_gap_decisions_gap(esco_catalogue: Catalogue) 
     occupation = occupation_ref(esco_catalogue, COOK)
     masked = cv()
     extracted = [
-        ExtractedMention(line=3, text="a", hu_term="Receptek követése", en_term="follow recipes"),
+        ExtractedMention(
+            line=3, text="Receptek követése", hu_term="Receptek követése", en_term="follow recipes"
+        ),
         ExtractedMention(line=4, text="b", hu_term="konyhai gépek", en_term="kitchen machines"),
         ExtractedMention(line=5, text="c", hu_term="ez semmi", en_term="nothing"),
     ]
@@ -355,14 +410,14 @@ async def test_chain_mentions_rows_gap_decisions_gap(esco_catalogue: Catalogue) 
     assert {by_uri[s3].state, by_uri[s6].state} == {"pending"}
     assert by_uri[s1].state == "not_found"  # only an insufficient mention named it
 
-    before = gap_of_rows(COOK, first_rows, esco_catalogue)
+    before = gap_of_rows(COOK, first_rows, esco_catalogue, complete=True)
     assert before.essential_coverage is None  # two essential skills wait for a decision
     assert set(before.essential_pending) == {s3, s6}
     assert set(before.essential_not_found) == {s1, s2, s5}  # a pending skill is no gap
 
     decisions = (has(s3, 4), has_not(s6))
     second_rows = build_rows(masked, mentions, occupation, decisions, esco_catalogue)
-    after = gap_of_rows(COOK, second_rows, esco_catalogue)
+    after = gap_of_rows(COOK, second_rows, esco_catalogue, complete=True)
 
     assert after.essential_pending == ()
     assert set(after.essential_matched) == {s4, s3}

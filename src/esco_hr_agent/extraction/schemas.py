@@ -56,7 +56,7 @@ class ExtractionResult(_Strict):
     """What `extract` returns.
 
     `unread_lines` are the lines the model never looked at (the lines of a failed continuation
-    call, or what a full second answer left uncited). `drops` counts the items the code threw
+    call, or what a full last answer left uncited). `drops` counts the items the code threw
     away, by reason; `calls` holds the record of every model call, failed and repaired ones too.
     """
 
