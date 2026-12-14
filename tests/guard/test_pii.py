@@ -498,6 +498,9 @@ def test_ac10_a_word_that_only_looks_like_an_inflected_name_stays(line: str, sou
         "Kovács Annáéknak",
         "Nagy Balázséknál",
         "Nagy Balázsékról",
+        "Nagy Zoltánékéi",
+        "Tóth Ildikóéké",
+        "Tóth Ildikóékét",
         # a short name with a short suffix: the family name beside it decides
         "Kiss Évát",
         "Nagy Pálra",

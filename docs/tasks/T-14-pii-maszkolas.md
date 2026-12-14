@@ -133,3 +133,6 @@ megadja a nyers szöveget és az eltávolítandó értékeket.
   kimaradt az „-ék” és az „-é” rag („Kiss Tamásék”), pedig ezek minden névhez járnak. Javítva, teszttel. Ugyanaz a mérés két régebbi rést is mutatott:
   az „-éknál”, „-ékról” és társaik minden névnél átcsúsztak, és a hárombetűs nevek rövid raggal akkor is, ha ott a családnév („Kiss Évát”, „Nagy Pálra”).
   Most 14 ragozott alakból és 462 névből egy helyes alak sem marad bent. Túlmaszkolás: 5671 valódi szövegen (ESCO-leírások és a fejlesztői CV-k) egyetlen eltérés sincs.
+- 2026-12-14, vezénylő, a saját javítás utólagos átnézése: a dupla birtokrag („Zoltánékéi”, „Ildikóéké”) még bent maradt; javítva, teszttel, az 5671 valódi szövegen most sincs
+  eltérés. **További ismert korlátok (nem javítjuk):** csupa kisbetűvel írt név az üzenetben („kiss évát”: a `kiss` és a `nagy` köznév is), listán nem szereplő becenév
+  („Évike”, „Palit”), ritka rag („Tamásostul”). A rövid nevek miatt néhány hely- vagy cégnév is eltűnik („Nagy Éden Étterem”): ez a biztonságosabb irány.

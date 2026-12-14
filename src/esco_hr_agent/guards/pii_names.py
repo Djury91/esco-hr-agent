@@ -98,7 +98,7 @@ _JOB: Final = re.compile(
 _SUFFIX: Final = re.compile(
     r"[tneai]|nak|nek|[vj]al|[vj]el|ra|re|ba|be|ban|ben|rol|bol|tol|hoz|hez|nal|nel|ert|ig|ne|kent"
     r"|[eao]k|ja|je|jat|jet|[aeou]t|(?:ek|ak)(?:kel|kal|hez|hoz|re|ra|nek|nak|et|at|t"
-    r"|nal|nel|ba|be|ban|ben|bol|rol|tol|ert|ig)"
+    r"|nal|nel|ba|be|ban|ben|bol|rol|tol|ert|ig|e|ei)"
     r"|ne(?:nak|nek|val|vel|hez|re|t)|(?<=x)sz[ae]l"
 )
 #: `-val`, `-vel` after a consonant: Péterrel, Tamással, Balázzsal, Györggyel
