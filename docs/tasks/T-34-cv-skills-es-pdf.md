@@ -80,6 +80,8 @@ Fixture: `tests/fixtures/pdf/` — a tesztben generált (pl. `reportlab`-szerű 
 
 - A T-19-ből: a `candidate_sends` a `cv_skills` útvonalra már jó, de a `build.py` `plan` elágazásának céllistájából az `assess_candidate` hiányzik; a csomópont `skills_only`
   módban üres `rows`-t és `None` `gap`-et ad. A `build_facts`-ot nem kell bővíteni (Q109).
+- A T-22-ből: a feltöltés a `api/routes_cv.py`-ban van, ma csak `text/plain` és `application/json` jön át (más: 415), 1 MB törzskorláttal. A PDF-hez a 2 MB-os korlát külön, a tartalom típusa szerint járjon, a szövegé
+  maradjon 1 MB. A `python-multipart` már telepítve van az `api` csoportban.
 
 ## Napló
 

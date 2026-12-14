@@ -37,7 +37,13 @@ ml = [
     "qdrant-client==1.20.1",
     "tokenizers==0.23.3",
 ]
-api = []
+api = [
+    "aiosqlite>=0.22.1",
+    "fastapi==0.167.*",
+    "langgraph-checkpoint-sqlite==3.2.0",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.57.0",
+]
 ui = []
 
 [tool.uv]

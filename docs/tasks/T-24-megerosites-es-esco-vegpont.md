@@ -96,6 +96,8 @@ Nem része a kártyának:
   teljes kötegre (AC-2, 422). A `has` sorát és készségét a `build_rows` ellenőrzi (`InvalidConfirmation`).
 - A megerősítés kulcsa `(cv_id, occupation_uri, skill_uri)`; a döntés a `line`-t is tárolja
   (a bizonyító sor).
+- A T-22-ből: a `/masked` végpont őre az `owned_cv` (404 idegen `cv_id`-ra), a megerősítéseket a `store.set_confirmations` menti (a teljes listát cseréli, blokkol: `asyncio.to_thread`), a maszkolt CV-t a
+  `graph/nodes/guard.py` `masked_cv_or_none` függvénye adja, ugyanazt a szöveget, amelyet a modell kapott.
 
 ## Napló
 

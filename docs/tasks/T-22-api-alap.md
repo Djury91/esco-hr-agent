@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-07, T-11, T-12, T-15, T-17 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-08-modell-es-api` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.4, 11.1, 12.1, 13 (indítási hibák), 14.1 (Adatáramlás, Megőrzés); ADR-011 |
 
@@ -140,3 +140,10 @@ ideiglenes `app-state`).
 ## Napló
 
 - 2026-12-14, vezénylő: a kártya a kész kódhoz igazítva: `features` a `/ready`-ben (T-26 várja), méretkorlát, AC-16, leállítás, a bemelegítés ismétlése (T-07).
+- 2026-12-14, implementáló (solo): a tesztek előbb készültek (`tests/api/`: 71 teszt, minden AC-ra; a kód nélkül `ModuleNotFoundError`-ral buktak), aztán a kód (`src/esco_hr_agent/api/`: `app`, `deps`, `ready`, `cv_store`, `sessions`, `routes_cv`, `errors`, `schemas`). `poe check` zöld (6 820 teszt). Telepítve: `fastapi 0.167.0`, `starlette 1.10.0`, `uvicorn 0.57.0`, `langgraph-checkpoint-sqlite 3.2.0`, `aiosqlite 0.22.1`, `python-multipart 0.0.34`. A kártyán kívül: `graph/nodes/guard.py` (a CV maszkolása külön függvény lett, `masked_cv_or_none`, hogy a feltöltés pontosan azt a szöveget keresse a gyorsítótárban, amelyet a modell kap; a viselkedés nem változott).
+  Eldöntött, amit a kártya nem mondott ki: (1) a `POST` válaszai 201, a `DELETE` 204; (2) a lejárat a létrehozástól számít 24 órát (nem a használattól), és a lejárt munkamenet minden olvasónak 404 még a törlő feladat előtt; (3) a munkamenet a `cv_store.sqlite`-ban él (memóriatérkép + fájl, olvasás zár nélkül), a checkpoint a `checkpoints.sqlite`-ban; mindkettőn `secure_delete`, és a checkpoint-törlés után `wal_checkpoint(TRUNCATE)` üríti a naplót (a tesztek a fájlok bájtjait nézik); (4) a törlés sorrendje: checkpointok, gyorsítótár, végül a tár, így a félbeszakadt törlés újrafuttatható; (5) a `DepsOverride` (`deps.py`) adja a tesztnek a beágyazót, a Qdrant-klienst, a háttérszolgáltatást, a modellleírást, az órát és a körök közti szünetet; (6) a `/ready` négy feltételt ellenőriz (katalógus + kiadás, modellfájl, index, LLM), a háttérben, körönként újra, amíg nem sikerül; az LLM állapotát a háttérből olvassa (`is_ready`), ez az utolsó bemelegítés eredménye: a később leálló modellt nem látja, akkor a futás áll le zárt hibával; (7) a szerver `API_HOST` (alap: `127.0.0.1`) és `API_PORT` (alap: 8000) változót olvas, mert a konténerben `0.0.0.0` kell (T-28); (8) a `create_app` a beállítást újra érvényesíti (`model_copy` kikerüli a validátorokat), ezért kap `ConfigError`-t a `qint8` és a `high`; (9) az `owned_cv` függőség a 404-et adja idegen `cv_id`-ra, de a T-22-ben még nincs útvonal, amely használná (T-23, T-24); a teszt próbaútvonallal bizonyítja.
+  Gyenge pont: a törlés és egy éppen futó gráf versenye. Ha a törlés közben fut egy futás, az a checkpointot a törlés után újra létrehozhatja (maszkolt adat, de gazda nélkül). Javítás: a T-23 futásonként jegyezze a futó feladatot, és a törlés előbb azt állítsa le; erre ott kell teszt. Állapot: implemented.
+- 2026-12-14, vezénylő: átnéztem, és valódi szerverként is elindítottam (valódi index, Qdrant, gemma3; szándékosan rossz `HTTP_PROXY`). Igazolva: törlés után a CV szövege egyik fájlban sincs benne, a naplóban és a 422-es válaszban sem;
+  a `/ready` közben is azonnal válaszol. Talált hibák, előbb teszttel javítva: a Qdrant-kliens a környezeti proxyn át ment, ezért az index sosem lett kész (közös `connect` a betöltőnek és az API-nak, proxy nélkül); az üzenet most
+  megnevezi a Qdrant címét; a `MAX_CVS` 5 fölött indítási hiba, nem csendes vágás; egy váratlan hiba vagy egy beragadt bemelegítés nem
+  tartja fel a többi ellenőrzést (két külön ciklus). A javítás után a `/ready` 20,6 s alatt lett kész (bemelegedett konténerekkel). Tudatosan marad: egy már sikeres ellenőrzés nem ismétlődik (a később leálló Qdrantot a keresés jelzi, zárt hibával).

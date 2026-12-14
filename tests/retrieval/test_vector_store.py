@@ -5,9 +5,12 @@ indexes, the exact flag doing work, a filter of 13 939 ids over the wire) is in
 `test_vector_store_server.py`.
 """
 
+import threading
 import uuid
 from collections.abc import Collection
 from dataclasses import replace
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -15,6 +18,7 @@ import pytest
 from qdrant_client import QdrantClient, models
 from support.esco import MINI_RELEASE, mini_records
 
+import esco_hr_agent
 from esco_hr_agent.esco.models import Kind, Occupation, Skill
 from esco_hr_agent.retrieval.documents import dense_text
 from esco_hr_agent.retrieval.embedder import HashEmbedder, Vectors
@@ -25,6 +29,7 @@ from esco_hr_agent.retrieval.vector_store import (
     PointInput,
     VectorStore,
     collection_name,
+    connect,
     content_hash,
     embedder_collection_name,
     point_from_record,
@@ -606,3 +611,49 @@ def test_the_vectors_call_leaves_out_unknown_uris() -> None:
 
     assert list(found) == [points[0].uri]
     assert found[points[0].uri].shape == (384,)
+
+
+# The connection --------------------------------------------------------------------------------
+
+
+class _Answer(BaseHTTPRequestHandler):
+    def do_GET(self) -> None:
+        body = b'{"result": {"exists": true}, "status": "ok", "time": 0.0}'
+        self.send_response(200)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format: str, *args: Any) -> None:
+        pass
+
+
+def test_the_connection_ignores_the_proxy_of_the_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The queries go to the configured address only, and a proxy that is down changes nothing."""
+    for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy"):
+        monkeypatch.setenv(name, "http://127.0.0.1:9")
+    monkeypatch.delenv("NO_PROXY", raising=False)
+    monkeypatch.delenv("no_proxy", raising=False)
+    with HTTPServer(("127.0.0.1", 0), _Answer) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        client = connect(f"http://127.0.0.1:{server.server_port}", timeout_s=5)
+        try:
+            found = client.collection_exists("any")
+        finally:
+            client.close()
+            server.shutdown()
+
+    assert found is True
+
+
+def test_every_part_of_the_product_connects_through_the_same_function() -> None:
+    source = Path(esco_hr_agent.__file__).parent
+
+    callers = {
+        path.name for path in source.rglob("*.py") if "QdrantClient(" in path.read_text("utf-8")
+    }
+
+    assert callers == {"vector_store.py"}

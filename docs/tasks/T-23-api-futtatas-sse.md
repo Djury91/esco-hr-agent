@@ -101,6 +101,12 @@ Nem része a kártyának:
 - A 422-nek a T-06 `InvalidResumeValue`-ja az alapja; a hibatörzs csak a mezőt és az okot adja.
 - A terheléses és az értékelő kliens a `GET /v1/runs/{thread_id}`-ből olvassa a `queue_ms`-t és a tokenszámokat.
 
+- A T-22-ből készen áll (`api/cv_store.py`, `api/deps.py`): `store.add_message` (a `message_ref`), `store.next_thread_id`, `store.put_assessment`, `store.set_occupation`; a végpontok őrei: `live_session` (404), `owned_cv` (404 idegen
+  `cv_id`-ra), `ready_deps` (503 az okokkal). A tár írásai blokkolnak: `asyncio.to_thread`-ben hívd.
+- A `ChatRequest.session_id` mindig legyen kitöltve, különben a kinyerési gyorsítótár nem talál. Teszt: ugyanazzal a CV-vel a második üzenet 0 kinyerő hívást indít.
+- **A törlés és egy futó gráf versenye** (T-22): a törlés után a futás új checkpointot írhat, maszkolt adattal, gazda nélkül. Ezért a futó feladatot `thread_id` szerint jegyezni kell, és az `erase_session` (törlés és lejárat) előbb
+  leállítja és megvárja. Teszt: törlés futás közben, utána a checkpoint-fájlban sincs nyoma a szálnak.
+
 ## Napló
 
 - (üres)
