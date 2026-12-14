@@ -25,7 +25,7 @@ Módosítható fájlok:
 - `pyproject.toml`, `uv.lock` (`api` csoport: `fastapi==0.167.*`, `uvicorn`, `langgraph-checkpoint-sqlite==3.2.0`,
   `aiosqlite`, `python-multipart`)
 - `tests/api/test_app_startup.py`, `tests/api/test_sessions.py`, `tests/api/test_cv_upload.py`,
-  `tests/api/test_ready.py`, `tests/api/conftest.py`
+  `tests/api/test_ready.py`, `tests/api/test_errors.py`, `tests/api/conftest.py`
 
 Nem része a kártyának:
 
@@ -49,7 +49,7 @@ Nem része a kártyának:
   szöveg 422. A 6 000 karakternél hosszabb (maszkolás utáni) CV-t **nem** a feltöltés, hanem a
   `guard_input` utasítja el futáskor (T-15); a feltöltés ilyenkor elfogad. A nyers feltöltés méretkorlátját
   a DESIGN nem rögzíti; a keretrendszer alapkorlátja érvényes, és a teszt csak azt ellenőrzi, hogy
-  a 6 000 karakternél hosszabb CV feltölthető.
+  a 6 000 karakternél hosszabb CV feltölthető. Az 1 MB-nál nagyobb kéréstörzs 413 (a keretrendszernek nincs saját korlátja), a nem UTF-8 szöveg 422.
 - **AC-5:** A nyers CV és a nyers üzenet a tárban marad (munkamenethez kötve); az állapotba, a checkpointba és
   a naplóba nem kerül (a T-15 AC-10 teszt ezt az API-n át is bizonyítja). A tár `get_text(ref)` (T-06 `RawStore`
   protokoll) és `resolve_contact(cv_id)` (a küldéshez, T-31) metódusa a nyers adatot csak itt adja.
@@ -62,7 +62,7 @@ Nem része a kártyának:
   az LLM elérhető és bemelegített, a digest egyezik (T-07). Egyébként 503 és a hiányzó feltétel
   megnevezve (`reasons: [...]`).
 - **AC-9 (negatív):** Hiányzó vagy más kiadású katalógus → az API elindul, de `/ready` 503 a megnevezett
-  okkal; a futtató végpontok 503-at adnak (DESIGN 13: „az API el sem indul” – az „el sem indul” itt a
+  okkal; az üzenetet futtató végpontok (T-23) 503-at adnak, ehhez itt egy közös függőség készül (DESIGN 13: „az API el sem indul” – az „el sem indul” itt a
   `/ready` hamis állapotát jelenti).
 - **AC-10 (negatív):** Nem támogatott beállítás (`EMBEDDER_PRECISION=qint8`, `HW_PROFILE=high`) az **API
   indítási hibája** (a `create_app` `ConfigError`-t dob, a folyamat nem áll fel), és az üzenet megnevezi a
@@ -71,7 +71,7 @@ Nem része a kártyának:
   ugyanúgy mindent töröl, mint a `DELETE`.
 - **AC-12:** Mock módban (`LLM_BACKEND=mock`) a `/ready` az LLM-et készként jelzi, és a válasz tartalmazza a
   `mock: true` mezőt (a felület a „MOCK” jelzéshez használja; DESIGN 8); `normal` módban a mock indítása
-  `ConfigError` (T-01).
+  `ConfigError` (T-01). A `/ready` válasza mindig: `{"ready", "reasons", "mock", "features"}`; a `features` a `Deps.features` rendezett listája (a felület ebből tudja, mi érhető el, T-26).
 - **AC-13:** `GET /v1/sessions/{id}` a munkamenet összegzését adja (CV-k aliasszal és hash-sel, választott
   foglalkozás) nyers CV-szöveg nélkül.
 - **AC-14 (negatív, adatvédelem):** A `create_app` kikapcsolja a LangSmith-nyomkövetést (DESIGN 14.1).
@@ -79,6 +79,10 @@ Nem része a kártyának:
   `langsmith.utils.tracing_is_enabled()`, és egy gráffutás alatt nem indul hálózati hívás a LangSmith felé.
 - **AC-15 (negatív):** A szerver indító belépési pontja `ConfigError` esetén egy érthető sort ír a hibakimenetre
   (nyomkövetési lista nélkül), és nem nulla kóddal lép ki.
+
+- **AC-16 (negatív, adatvédelem):** A 422-es válasz és a napló nem tartalmazza a beküldött szöveget: a FastAPI alap hibakezelője az `input` mezőben visszaadná a nyers CV-t. A saját
+  kezelő csak a mező útvonalát és a hiba fajtáját írja ki. Váratlan kivételnél 500 rögzített szöveggel, a naplóban csak a kivétel típusa. A szerver hozzáférési naplója ki van kapcsolva,
+  mert a `session_id` az URL-ben áll, és aki ismeri, eléri a munkamenetet.
 
 ## Tesztterv
 
@@ -99,6 +103,7 @@ Nem része a kártyának:
 | AC-13 | `tests/api/test_sessions.py` | összegzés | mock |
 | AC-14 | `tests/api/test_app_startup.py` | mindkét változó `true`; futás közben is | mock |
 | AC-15 | `tests/api/test_app_startup.py` | rossz beállítás: üzenet és kilépési kód | mock |
+| AC-16 | `tests/api/test_errors.py` | hibás JSON, rossz mező, váratlan kivétel: a jelölőszöveg sehol | mock |
 
 Fixture: `tests/api/conftest.py`: `app_client` (mock LLM, `HashEmbedder`, memóriabeli Qdrant, T-02 mini-index,
 ideiglenes `app-state`).
@@ -129,6 +134,9 @@ ideiglenes `app-state`).
 - A T-17-ből: a gyorsítótár a törölt munkamenetek azonosítóját megjegyzi, hogy a kinyerés közben törölt munkamenet késve érkező eredménye ne maradjon
   meg. Ezért azonosítót soha nem szabad újra kiadni (véletlen, pl. UUID); a lista munkamenetenként néhány tíz bájt.
 
+- Leálláskor a `lifespan` minden saját háttérfeladatot leállít és megvár (bemelegítés, modellfájl-ellenőrzés, lejárat), és lezárja a checkpointert és a tárat.
+- A `/ready` gyors legyen: a lassú ellenőrzések (modellfájl, `check_points`, bemelegítés) háttérben futnak, a végpont az utolsó eredményt adja. Amíg nem futottak le, az ok: „még ellenőrzöm”.
+
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya a kész kódhoz igazítva: `features` a `/ready`-ben (T-26 várja), méretkorlát, AC-16, leállítás, a bemelegítés ismétlése (T-07).

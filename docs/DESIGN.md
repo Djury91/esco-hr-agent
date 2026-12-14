@@ -1054,7 +1054,7 @@ kell, saját `tau_low`-t, saját gyűjteményt és VNNI-ellenőrzést kíván (A
 | Nem támogatott beállítás (például qint8 beágyazó) | Az API el sem indul, és megnevezi a beállítást. |
 | Érvénytelen folytatási érték vagy megerősítés | 422; a futás szünetel tovább, a köteg egyetlen eleme sem mentődik. |
 | Jóváhagyás nélküli küldési kísérlet | A `send_invitation` `ApprovalRequired` hibát dob; teszt bizonyítja, hogy egyetlen útvonalon sem fut jóváhagyás nélkül. |
-| Hurok | A RAG `max_attempts`, a javítás legfeljebb 1, a folytató hívás CV-nként legfeljebb 1; a gráf `recursion_limit` értéke 25. |
+| Hurok | A RAG `max_attempts`, a javítás legfeljebb 1, a folytató hívás CV-nként legfeljebb 2 (Q104); a gráf `recursion_limit` értéke 25. |
 
 ## 14. Adatvédelem, méltányosság, jogi keret
 
