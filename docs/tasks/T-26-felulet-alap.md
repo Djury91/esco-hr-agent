@@ -107,6 +107,52 @@ Nem része a kártyának:
   újat indít, a szerver még egy pillanatig foglalt lehet: 409-re a kliens rövid szünettel legfeljebb 2 másodpercig újrapróbál, utána ezt írja
   ki: „Még fut az előző kérés.”
 
+## Pontosítások (2026-12-14, a kész kódhoz igazítva)
+
+Az alábbiak felülírják a fenti AC-k érintett részeit.
+
+**API-kiegészítés (ez a kártya végzi)**
+
+- A `/ready` ma nem adja meg a modellt és a hardverprofilt (AC-3 ezt kéri). Két új mező: `model` (`label`, `digest`; `ModelView`) és `hw_profile`.
+  Fájlok: `api/schemas.py`, `api/ready.py`, a meglévő `/ready` tesztek bővítése. Más API-változás nincs.
+
+**Mit küldenek a gombok**
+
+- **„Kit keresel?” (`job_profile`):** ennél a hintnél az egész üzenet a keresőkérdés, ezért állandó szöveg nem mehet. A gomb szövegmezőt nyit („Az állás
+  leírása”), és annak tartalmát küldi `intent_hint: job_profile`-lal. Üresen nem küld.
+- **`cv_match`, `interview_prep`:** állandó szöveg és hint; a foglalkozás a munkamenetből jön (Q113).
+- **„módosítom” (AC-8):** `reselect: true` mellett is az üzenet a keresőkérdés. A felület ezért azt az üzenetet küldi újra, amelyikből a foglalkozás
+  lett, és az előző futás szándékát adja hintnek (`plan.intent`); hint nélkül a modell újra tervezne. A „módosítom” saját felirata soha nem megy üzenetként.
+  Ha nincs korábbi választás, a szerver 422-t ad (`no_earlier_choice`).
+
+**Honnan jön az adat**
+
+- **A terv (AC-5) nem esemény:** a `GET /v1/runs/{thread_id}` `plan` mezőjében van. A panel futás közben lekéri, amikor a `plan` utáni csomópont indul; ha
+  még `null`, „Készül a terv…” áll ott, és a következő eseménynél újra próbálja. A záró esemény után egyszer mindenképp lekéri. Sikertelen lekérdezés nem
+  rontja el a választ.
+- **A kiválasztott foglalkozás:** a záró esemény után `GET /v1/sessions/{id}` (`occupation_uri`), a neve `GET /v1/esco/occupation?uri=` (`label`,
+  `display_lang`), URI-nként egyszer. Angol címkénél jelölés.
+- **A kérdés (AC-7):** az `interrupt` payloadja kész adat: `question`, `options` (`uri`, `label`, `lang`, `isco_code`, `summary`, `esco_link`), `allow_none`.
+  A felület semmit nem számol hozzá. Választás nélkül a „Folytatás” gomb tiltott, alapértelmezett választás nincs.
+- **Találatok (AC-6):** a rang a lista sorrendje; `cos` lehet `null` („csak kulcsszavas találat”).
+- **CV-feltöltés:** `text/plain` törzs; a 413, 415, 422 `detail`-je magyar mondat vagy lista, mindkettőt kezelni kell. `estimated_seconds: 0` = „már fel van
+  dolgozva”. Az aliast a szerver adja; a fájlnév nem jelenik meg és nem megy a szerverre (személynevet tartalmazhat).
+- **Minták:** a `manifest.yaml` olvasója `src/esco_hr_agent/samples.py` (a T-37 `warm-cache` is ezt használja); csak `yaml` és a szabványos könyvtár.
+
+**Streamlit-csapdák**
+
+- A szkript minden kattintásnál újraindul, és ez a futó folyamot is megszakítja (a szerver ilyenkor leállítja a futást). Ezért a küldés két lépés: a
+  kattintás a kérést a `session_state`-be teszi és újrarajzol; a következő rajzolás már tiltott gombokkal olvassa a folyamot; a végén újra engedélyez.
+  Kivételnél is engedélyeznie kell.
+- A `session_id` és a `thread_id` csak a `session_state`-ben van: nem kerül az URL-be, naplóba vagy a felületre (aki ismeri, eléri a munkamenetet). Lejárt
+  munkamenetnél (404) a felület újat nyit, és kiírja, hogy a CV-ket újra fel kell tölteni.
+- **Idegen szöveg:** a modelltől, CV-ből vagy üzenetből jövő szöveg nem mehet Markdownként a képernyőre (külső kép betöltése kiszivárogtathat). A válasz
+  szövegénél a Markdown-jeleket hatástalanítani kell, vagy `st.text` kell; `unsafe_allow_html` sehol. Kattintható csak az `esco_link` mezőből épített,
+  `https://esco.ec.europa.eu/` kezdetű cím. Teszt: `![x](http://…)` és `<img …>` a válaszban és egy címkében.
+- **Függőségek (AC-12):** a `ui` képben csak a `ui` csoport van, ezért az `ui` csomag és a `samples.py` nem importálhatja a `domain`, `config`, `api` modulokat
+  és a `pydantic`-ot sem; az események szótárak. A `ui` csoport: `streamlit`, `httpx`, `pyyaml`. Az `app.py`-t a `streamlit run` szkriptként
+  indítja: abszolút importok kellenek.
+
 ## Napló
 
 - (üres)

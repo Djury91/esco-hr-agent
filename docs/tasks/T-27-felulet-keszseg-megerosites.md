@@ -94,6 +94,19 @@ Nem része a kártyának:
   sorok és szám nélkül szerepel. A maszkolt CV-t a szerver minden hívásnál újra elkészíti (`no-store`): fülenként egyszer kérd le, ne
   minden újrarajzoláskor.
 
+## Pontosítások (2026-12-14, a kész kódhoz igazítva)
+
+- **A lista forrása:** a `final` esemény nem tartalmaz jelölteket. Futás közben a `candidate` események adják őket, elkészülésük sorrendjében; a felület a
+  `GET /v1/sessions/{id}` `cvs` listája szerint rendezi feltöltési sorrendbe (AC-2). Mentés után a `PUT` válasza az egyetlen forrás.
+- **Melyik foglalkozásé:** a táblázat megőrzi, melyik `occupation_uri`-hoz készült. Új illesztés indulásakor kiürül; ha a munkamenet foglalkozása közben
+  megváltozott (mentéskor 422, `other_occupation`), a felület új illesztést ajánl fel, és a régi táblázatot nem engedi menteni.
+- **Félbehagyott döntések:** a még el nem küldött gombállások a `session_state`-ben vannak, és sikertelen mentésnél megmaradnak (AC-13). Sikeres mentés után a
+  szerver sorai az érvényesek.
+- **Több bizonyíték egy sorhoz:** az `evidence_lines` több sort is felsorolhat. „Igen” mellett a felhasználó választ közülük; alapértelmezés az első.
+  `not_found` készségnél nincs alapértelmezett sor.
+- **Visszavonás:** már elmentett döntés megváltoztatható az ellenkezőjére; törlés nincs, ezt a felület nem ígéri.
+- **Idegen szöveg:** a CV sorai `st.text`-tel jelennek meg, soha nem Markdownként (T-26).
+
 ## Napló
 
 - (üres)

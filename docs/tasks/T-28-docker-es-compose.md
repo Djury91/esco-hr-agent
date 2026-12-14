@@ -126,6 +126,11 @@ Nem része a kártyának:
 - A szerver leálláskor 5 s után szakítja meg a nyitott folyamokat (`api/app.py`), utána zárja a fájljait: az `api` szolgáltatás `stop_grace_period`
   értéke legalább 15 s legyen, hogy a Docker ne lője le közben.
 
+## Pontosítás a T-26-ból
+
+- A `ui` kép a `data/synthetic/cvs/` mappát csak olvasásra kapja (a beépített minták listája a felületen). A képben csak a `ui` csoport van; a csomag a `src`
+  mappából, a közös függőségek (`langgraph`, `pydantic`) telepítése nélkül töltődik be. Teszt: a kész képben `import esco_hr_agent.ui.app` lefut.
+
 ## Napló
 
 - (üres)

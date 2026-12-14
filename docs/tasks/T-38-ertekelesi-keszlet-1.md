@@ -102,6 +102,11 @@ Nem része a kártyának:
 - Pontosítás: a DESIGN nem rögzíti a kérdések YAML-sémáját és a CV-k darabszámát; ez a kártya vezeti be.
 - A szivárgási szabály a kérdéskészlet **védelme**: ne fűzd be az eval szövegeit promptba.
 
+## Pontosítás a T-25-ből
+
+- A kizárt foglalkozásokat a `data/synthetic/cvs/manifest.yaml`-ból kell olvasni, nem kézzel felsorolni (ma: bolti eladó, fodrász, gépkocsi- és kisteherautó-vezető, könyvelő).
+  A T-39 kilenc CV-jére ugyanez áll.
+
 ## Napló
 
 - (üres)

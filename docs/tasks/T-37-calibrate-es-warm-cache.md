@@ -88,6 +88,11 @@ Nem része a kártyának:
 - A T-17 `extract_cached` a `scope="demo"`-t kapja a `warm-cache`-ben; a futásidejű kérések `session:<id>`-t.
 - A szkript a modellt nem tölti le; az `ollama-init` dolga.
 
+## Pontosítás a T-25-ből
+
+- Modell nélkül a `warm-cache` `LLM_BACKEND=mock`, `APP_MODE=demo` mellett fut (a `test` módban szkriptelt mock van, az minden hívásnál hibát ad). A gyorsítótár kulcsában
+  benne van a modell kivonata (`demo-mock-v1`), ezért a mock és a valódi modell eredménye nem keveredik.
+
 ## Napló
 
 - (üres)

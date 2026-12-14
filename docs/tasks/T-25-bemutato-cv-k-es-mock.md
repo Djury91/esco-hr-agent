@@ -7,8 +7,8 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-03, T-04, T-06, T-15, T-16, T-21 |
-| Állapot | new |
-| Ág | `feat/t-25-bemutato-cv-k-es-mock` |
+| Állapot | implemented |
+| Ág | `feat/cs-10-felulet` |
 | Design-hivatkozás | `docs/DESIGN.md` § 11.2 (oldalsáv), 12.1 (hat bemutató CV), 14.1, 15.1; ADR-013 (fejlesztői készlet); CLAUDE.md (Synthetic CVs only) |
 
 ## Cél
@@ -134,4 +134,33 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
 
 ## Napló
 
-- (üres)
+- 2026-12-14, implementáló (solo, tesztek előbb): a hat CV, a `manifest.yaml`, a `data/synthetic/README.md`, a
+  `DemoMockBackend` (`llm/demo_mock.py`), a gyár (`llm/factory.py`: `test` → szkriptelt mock, `demo`/`loadtest` →
+  `DemoMockBackend`) és a `llm/__init__.py` exportja kész. Tesztek: `tests/unit/test_demo_cvs.py`,
+  `tests/llm/test_demo_mock.py`, segéd: `tests/support/demo.py`. Egyetlen meglévő teszt sem változott.
+  - **Foglalkozások** (a snapshotból, nem az M1 négy): bolti eladó (a csoport: cv-01 erős 6, cv-02 részleges 2,
+    cv-03 gyenge 0 megerősített kötelező készség), fodrász (cv-04, 5), gépkocsi- és kisteherautó-vezető (cv-05, 2),
+    könyvelő (cv-06, 6; 22 tapasztalati sor, ezért kétszeri kinyerő hívás). A számokat a `test_the_fit_of_every_cv_is_measured_by_the_real_exact_match`
+    méri a valódi snapshot katalógusán, a valódi guarddal, kinyeréssel, címkekereséssel és sorokkal, modell nélkül.
+  - **Döntések, amelyeket a kártya nem hozott meg.** (1) A `hu_term` a sor szavai a `:`, `;` vagy gondolatjel előtt
+    (legfeljebb 100 karakter): így egy `Kasszát működtet: ...` sor szó szerint a címke, és a T-18 egzakt egyezése
+    megerősíti. (2) „Tapasztalati sor” = felsorolásjeles sor vagy legalább 3 szavas mondat, a `#` fejléc és a
+    helyőrzős sor nem. (3) `job_title`: a `... állásra` előtti szó, vagy a `...t keresek/keresünk` előtti szó
+    tárgyrag nélkül; egy `-i` végű jelző (`bolti`) hozzátartozik. Általános szavak (`munkatárs`, `kolléga`)
+    nem cím. (4) `target_candidate` és `constraints` mindig `null`: az ütemezés és a jelölt-hivatkozás a T-30/T-33 dolga.
+    (5) `rewrite_query.v1` üres kérésre `[""]`-t ad (a séma 1 elemet kér; a hívó üres szót eldob). (6) `summary.v1`
+    az 1. tény nélkül üres szöveget ad, nem talál ki mondatot. (7) A `DemoMockBackend` nem tárolja a hívásait
+    (nincs `calls`), mert a terheléses teszt órákig futhat. (8) A `llm` csomag a `domain` alatt van (körkörös import),
+    ezért a helyőrző-mintát a `demo_mock.py` megismétli, és a fejlécet csak a `#` jelzi.
+  - **Leggyengébb pont:** a szabály a sort nem érti: a „2020 óta: Hajsziget Fodrászszalon” sorból is „készség” lesz
+    (`2020 óta`), és a `job_title` egy szó (a `gépkocsi- és kisteherautó-vezető` nem találja meg a címkét). A bemutató
+    ettől nem hazudik, mert minden találatot a kód ellenőriz, de a „részleges” és „függőben” kép szegényebb, mint a modellé.
+    Javítás: a T-37 melegítő és a T-44 mérés előtt a kinyerésből az évszámos fejléc-sorokat egy kis szabállyal kihagyni.
+- 2026-12-14, vezénylő átnézés (a hat CV, a jegyzék, a mock és a tesztek végigolvasva, saját mondatokkal kipróbálva), teszt előbb:
+  - **Szűrési hiány a cv-02-ben:** a „Tizenkét évig a gyerekekkel voltam otthon” és „a gyerekek már iskolások” átment a védett adatok szűrőjén (T-15),
+    tehát a gyermekre utaló adat eljutott volna a modellhez. A CV szövege maradt, a szűrő bővült (`protected_family.txt`), mert ilyen mondat valódi
+    önéletrajzban is áll. Új teszt: a hat bemutató CV-ben a kapu után nem marad családi állapotra, gyermekre, vallásra vagy életkorra utaló szó.
+  - **Évszámos fejléc:** a „2020 óta: Hajsziget Fodrászszalon” és a „2017–2020: …” sorból már nem lesz álkészség.
+  - **Hétköznapi kérések:** „Keresek egy könyvelőt”, „Kell egy pincér”, „Szakácsra lenne szükségem”, „Fodrászt vennék fel” (`job_profile`), „Írj kérdéseket
+    a jelölthöz” (`interview_prep`), „Mit tud a jelölt?” (`cv_skills`); a „gépkocsi- és kisteherautó-vezetőt” teljes névként jut a keresőhöz.
+  - **Marad, okkal:** a bemutató mock összefoglalója egy mondat (az 1. tény); a „balesetem nem volt” kivétele (T-15, ismert korlát).

@@ -178,3 +178,6 @@ Nem része a kártyának:
   - **Láthatatlan és hasonmás karakterek:** közös modul (`characters.py`). Az injekciójelzés, a hamis sorszám és a maszkolás is az olvasható alakot nézi; új minták: „disregard / forget … above”, „felejts el minden…”, „system prompt”. Az üzenet láthatatlan karakterek nélkül kerül az állapotba (bemásolt hirdetésben csak a modell által olvasott szöveg is lehet).
   - **Nyers CV felső korlátja:** a korlát tízszerese (60 000 karakter) fölött a kapu a maszkolás előtt elutasít.
   - **Nem javítva, okkal:** ártatlan sor is kaphat injekciójelzést (`AI: TensorFlow`, `System: SAP`). A jelzés zártan hibázik: a sor a promptból kimarad, de a felület mutatja, és az ember jelölhet rá készséget (DESIGN 14.2/4, T-27 AC-4); az arányát a T-41 méri. A `limits.py` a `graph/messages.py`-ból veszi a szövegeket: nincs körkörös import, marad. Az üzenetben álló védett elvárás („csak 30 év alatti nőt”): T-48, korlátok.
+- 2026-12-14 (T-25 átnézése): a szűrő bővült a „(otthon|itthon) voltam / maradtam a gyerekekkel” és „a gyerekek már iskolások / óvodások / nagyok” mondatokkal.
+  **Ismert korlát:** a „balesetem nem volt” egészségi adatként kiesik, pedig sofőrnél szakmai állítás. Ártalmatlan irányba hibázik (a tagmondat kimarad, ESCO-készség
+  nem tartozik hozzá); az arányt a T-41 méri.
