@@ -2,8 +2,9 @@
 
 Every check that can refuse the request comes before anything is written: the session and the
 thread (404), the readiness (503), the size and the shape of the body (413, 422), the CVs (422),
-the state of the thread (409) and the choice against the offered options (422). Only then is the
-message kept in the store and the run started. The answers name a field and a rule, never a value.
+another run of the session (409), the state of the thread (409) and the choice against the offered
+options (422). Only then is the message kept in the store and the run started. The answers name a
+field and a rule, never a value.
 """
 
 import asyncio
@@ -59,7 +60,10 @@ async def post_message(
     cv_ids = _cv_ids(session, body)
     hint = _intent_hint(session, body)
     try:
+        runtime.runs.check_free(session.session_id)
         ref, thread_id = await asyncio.to_thread(_keep, runtime.store, session.session_id, body)
+    except RunRefused as error:
+        raise refusal(error) from None
     except UnknownSession:
         raise HTTPException(status_code=404, detail=UNKNOWN_SESSION) from None
     chat = ChatRequest(

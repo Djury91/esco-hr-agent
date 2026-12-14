@@ -824,7 +824,7 @@ nem.
 | `POST /v1/sessions` | Új munkamenet; visszaadja a `session_id`-t. |
 | `DELETE /v1/sessions/{id}` | Törli a munkamenetet, a feltöltött CV-ket, a hozzájuk tartozó kinyerési gyorsítótárat, a megerősítéseket és a checkpointokat. |
 | `POST /v1/sessions/{id}/cvs` | CV feltöltése (PDF vagy szöveg). Visszaad: `cv_id`, alias, oldalszám, becsült feldolgozási idő. |
-| `POST /v1/sessions/{id}/messages` | Új üzenet; **SSE-folyamot** ad vissza (lásd lent). |
+| `POST /v1/sessions/{id}/messages` | Új üzenet; **SSE-folyamot** ad vissza (lásd lent). Egy munkamenetben egyszerre egy futás mehet, a második kérés 409 (a kérdésre váró futás nem számít futónak). |
 | `POST /v1/runs/{thread_id}/resume` | Megszakított futás folytatása (`clarify` vagy `approval` érték, validálva). SSE. |
 | `PUT /v1/sessions/{id}/confirmations` | Készség-megerősítések mentése kötegben; LLM nélkül újraszámol, és a friss listát adja vissza (11.3). |
 | `GET /v1/sessions/{id}/cvs/{cv_id}/masked` | A maszkolt, számozott CV a megerősítési táblázat mellé (11.3). |
@@ -839,7 +839,7 @@ SSE-események: `node_start`, `node_end` (időtartam, LLM-hívások, tokenek, ú
 gráf `astream`-mel fut `updates` és `tasks` módban, `subgraphs=True` mellett, hogy a RAG-algráf
 lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik meg). A `node_end` összegei a
 gyorsítótárból jött hívásokat nem számolják. A záró esemény akkor megy ki, amikor a szál már szabad. Ha a kliens bontja a kapcsolatot, vagy
-törli a munkamenetet, a futás leáll.
+törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyamok 5 másodpercet kapnak, utána a futások leállnak.
 
 ### 11.2 Felület (Streamlit)
 

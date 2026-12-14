@@ -133,3 +133,14 @@ Nem része a kártyának:
   (3) Új teszt: a törlés közben érkező üzenet 404-et kap, és nem hagy nyomot (a védelem megvolt, de a bekötését nem őrizte teszt). 12 saját mutánsból 12-t elkapnak a tesztek.
   **Éles próba** valódi uvicornnal, a teljes indexszel és a gemma3-mal (a kártya gyenge pontja ezzel lezárva): a kinyerés közben bontott kapcsolat után a futás 0,02 s múlva `failed`, és a következő hívás 0 ms-ot vár a modell sorában; a fel nem ajánlott választás 422, utána a jó választás végigfut; a második illesztés a gyorsítótárból 0,4 s a 22 s helyett; a törlés futás közben 0,6 s, a fájlokban, a folyamban és a naplóban nem marad nyers adat. Idők ezen a gépen: foglalkozásprofil 41 s (terv 12 s, összefoglaló 29 s), egy rövid CV illesztése 22 s.
   Amit az éles próba megmutatott: gombbal indított kérésnél (`intent_hint`) a terv modell nélkül készül, ezért az üzenetben megnevezett új foglalkozást senki nem olvassa ki. „Illik-e a szakács állásra?” + `cv_match` gomb a munkamenet korábbi foglalkozásával („recepciós”) számolt. Ez a terv szerinti működés; a felületnek kell kizárnia (T-26, STATUS Q113).
+- 2026-12-14, a 9. csomag közös átnézése (code-reviewer, csak olvasva): nincs akadály, adatszivárgást és munkamenetek közti átlátást nem talált.
+  Javítva, mindegyikhez előbb a bukó teszt:
+  (1) Az első lépése előtt leállított futás folyama soha nem zárult le, csak `: ping` jött; most ez is `run_stopped` hibával végződik.
+  (2) A szerver leálláskor korlát nélkül várt a nyitott folyamokra, így a futások leállítására nem került sor. Mérés valódi uvicornon, beragadt
+  modellhívással: korlát nélkül 12 s után sem állt le, 5 s korláttal 5,3 s alatt igen, és a modellhívás is megszakadt.
+  (3) Egy munkamenetben egyszerre egy futás mehet (409). Két párhuzamos futásnál a korábban indult, de később végző visszaírta a felhasználó
+  régi foglalkozását, és egy dupla kattintás két teljes kinyerést indított volna. Két pontosan egyszerre érkező kérés közül a vesztes üzenete
+  bent marad a tárban, futás nélkül; a munkamenettel együtt törlődik.
+  Elfogadva, javítás nélkül: a `rag` esemény a keresett szöveget (foglalkozásprofilnál a maszkolt üzenetet) visszaadja a gazdájának; a
+  `GET /v1/runs` a kész állapothoz kötött (503), a T-45 kliense ezt kezelje; az üzenet a kérés elején olvasott döntésekkel indul, a felület a
+  mentés válasza után küldi a következő kérést.

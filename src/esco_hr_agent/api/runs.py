@@ -126,7 +126,7 @@ async def read_run(runtime: Runtime, deps: Deps, thread_id: str) -> RunView:
 def start_run(
     runtime: Runtime, deps: Deps, session_id: str, thread_id: str, graph_input: GraphInput
 ) -> RunStream:
-    """Register the thread and start its task; `RunRefused` if another run holds the thread."""
+    """Register the thread and start its task; `RunRefused` if the session has a run already."""
     run = runtime.runs.claim(session_id, thread_id)
     return launch_run(runtime, deps, run, graph_input)
 
@@ -137,6 +137,8 @@ def launch_run(runtime: Runtime, deps: Deps, run: ActiveRun, graph_input: GraphI
         graph = main_graph(runtime, deps)
         config = run_config(runtime, run.thread_id)
         runtime.runs.launch(run, lambda active: _drive(runtime, graph, active, graph_input, config))
+        if run.task is not None:
+            run.task.add_done_callback(lambda _task: _end_stream(run))
     except BaseException:
         runtime.runs.abandon(run)
         raise
@@ -170,7 +172,7 @@ async def _drive(
         if not closing:
             closing = [await _finish(runtime, graph, run, config)]
     except asyncio.CancelledError:
-        closing = [RunError(thread_id=run.thread_id, code="run_stopped", message=RUN_STOPPED)]
+        closing = [_stopped(run.thread_id)]
         raise
     except Exception as error:  # the run ends with an event, whatever went wrong
         # The type only: the text of an error may hold a CV, and the thread id is a secret.
@@ -181,6 +183,17 @@ async def _drive(
         for event in closing:
             run.emit(event)
         run.close()
+
+
+def _end_stream(run: ActiveRun) -> None:
+    """A task cancelled before its first step never enters `_drive`: the stream ends here."""
+    if not run.closed:
+        run.emit(_stopped(run.thread_id))
+        run.close()
+
+
+def _stopped(thread_id: str) -> RunError:
+    return RunError(thread_id=thread_id, code="run_stopped", message=RUN_STOPPED)
 
 
 def _failure(thread_id: str, error: Exception) -> RunError:

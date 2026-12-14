@@ -38,7 +38,7 @@ from esco_hr_agent.retrieval.model_files import E5_SMALL_FP32, ModelSpec
 UNKNOWN_SESSION = "Ismeretlen vagy lejárt munkamenet."
 UNKNOWN_CV = "Ismeretlen önéletrajz ebben a munkamenetben."
 UNKNOWN_RUN = "Ismeretlen vagy lejárt futás."
-RUN_BUSY = "Ezen a szálon már fut egy kérés."
+RUN_BUSY = "Ebben a munkamenetben már fut egy kérés."
 SHUTTING_DOWN = "A szolgáltatás leáll, kérlek próbáld újra később."
 #: a request body may be 1 MB at most; the framework has no limit of its own
 MAX_BODY_BYTES: Final = 1024 * 1024
@@ -74,19 +74,22 @@ class RunRefused(Exception):  # noqa: N818 - a refusal, not an error class by na
 class ActiveRun:
     """One registered run: its thread, its session, its event queue and its task.
 
-    `task` is `None` while the request is still being checked. `events` ends with `None`.
+    `task` is `None` while the request is still being checked. `events` ends with `None`, and
+    `closed` says that it has been put there.
     """
 
     thread_id: str
     session_id: str
     events: asyncio.Queue[StreamEvent | None] = field(default_factory=asyncio.Queue)
     task: asyncio.Task[None] | None = None
+    closed: bool = False
 
     def emit(self, event: StreamEvent) -> None:
         self.events.put_nowait(event)
 
     def close(self) -> None:
         """Tell the reader that no event follows."""
+        self.closed = True
         self.events.put_nowait(None)
 
     def cancel(self) -> None:
@@ -107,13 +110,21 @@ class RunRegistry:
         return thread_id in self._runs
 
     def claim(self, session_id: str, thread_id: str) -> ActiveRun:
-        """Register the thread before anything is checked or written: one run per thread."""
-        self._check_open(session_id)
-        if thread_id in self._runs:
-            raise RunRefused("busy")
+        """Register the thread before its run is checked or written; see `check_free`."""
+        self.check_free(session_id)
         run = ActiveRun(thread_id, session_id)
         self._runs[thread_id] = run
         return run
+
+    def check_free(self, session_id: str) -> None:
+        """`RunRefused` unless a run of the session can start now: one run per session.
+
+        Two runs would race for the occupation of the session, and the one that started earlier but
+        ends later would put the old choice back. A question that waits is not a run.
+        """
+        self._check_open(session_id)
+        if any(run.session_id == session_id for run in self._runs.values()):
+            raise RunRefused("busy")
 
     def abandon(self, run: ActiveRun) -> None:
         """Give a claim back that was never launched (the request was refused)."""

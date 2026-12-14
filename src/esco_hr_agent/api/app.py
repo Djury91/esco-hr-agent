@@ -42,6 +42,8 @@ _TRACING_VARIABLES = (
 )
 _DEFAULT_HOST = "127.0.0.1"
 _DEFAULT_PORT = 8000
+#: seconds; `docker stop` kills the process after ten
+_SHUTDOWN_GRACE_S = 5
 
 
 def create_app(settings: Settings, deps_override: DepsOverride | None = None) -> FastAPI:
@@ -176,7 +178,14 @@ def main(env: Mapping[str, str] | None = None) -> int:
         print(f"Hiba: {error}", file=sys.stderr)
         return 2
     # No access log: the session id is in the address, and whoever knows it reaches the session.
-    uvicorn.run(app, host=values.get("API_HOST", _DEFAULT_HOST), port=port, access_log=False)
+    # The server waits this long for open streams; then the lifespan stops the runs that are left.
+    uvicorn.run(
+        app,
+        host=values.get("API_HOST", _DEFAULT_HOST),
+        port=port,
+        access_log=False,
+        timeout_graceful_shutdown=_SHUTDOWN_GRACE_S,
+    )
     return 0
 
 

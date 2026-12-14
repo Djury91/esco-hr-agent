@@ -35,8 +35,10 @@ from api.run_rig import (
     until,
     upload,
 )
-from esco_hr_agent.api.deps import ActiveRun, RunRefused, RunRegistry
+from esco_hr_agent.api.deps import RUN_BUSY, ActiveRun, RunRefused, RunRegistry
+from esco_hr_agent.api.runs import RUN_STOPPED, start_run
 from esco_hr_agent.api.schemas import StreamEvent
+from esco_hr_agent.domain import ChatRequest
 
 NAME = "Kiss Jolán"
 EMAIL = "jolan.kiss@example.hu"
@@ -259,6 +261,80 @@ async def test_the_run_is_over_when_its_last_event_goes_out(
     closing = [(name, active) for name, active in seen if name in ("interrupt", "final", "error")]
     assert closing == [("interrupt", False), ("final", False), ("error", False)]
     assert all(active for name, active in seen if name.startswith("node_"))
+
+
+async def test_ac10_a_run_that_is_stopped_before_its_first_step_still_ends_its_stream(
+    world: World,
+) -> None:
+    """The task is cancelled before it ever ran, so nothing inside it can close the queue."""
+    backend = scripted(world, plans=plans_for("job_profile"))
+    async with serving(world, ping_s=0.01) as served:
+        runtime, session_id = served.runtime, await served.session()
+        deps = runtime.readiness.deps
+        assert deps is not None
+        request = ChatRequest(message_ref="m", session_id=session_id)
+
+        stream = start_run(runtime, deps, session_id, f"{session_id}:1", {"request": request})
+        await runtime.runs.stop_session(session_id)  # no turn of the loop in between
+
+        async def read() -> str:
+            return "".join([str(chunk) async for chunk in stream.body_iterator])
+
+        events = parse_sse(await asyncio.wait_for(read(), 5))
+        assert [(e.name, e.data["code"], e.data["message"]) for e in events] == [
+            ("error", "run_stopped", RUN_STOPPED)
+        ]
+        assert not runtime.runs.is_active(f"{session_id}:1")
+        assert backend.calls == []
+
+
+# --- one run at a time in a session ------------------------------------------------------------
+
+
+async def test_a_second_message_during_a_run_is_409_and_leaves_nothing(world: World) -> None:
+    """Two runs of a session would race for its occupation: the slower one, started earlier, would
+    put the old choice back. Other sessions are not held up."""
+    backend = stuck(world, plans=plans_for("job_profile", 3))
+    async with serving(world) as served:
+        session_id, other = await served.session(), await served.session()
+        first = served.post_message(session_id)
+        await until(lambda: backend.entered, "the first run to be in the model call")
+
+        second = await asyncio.wait_for(served.post_message(session_id, f"{MESSAGE}. {WORD}"), 5)
+
+        assert (second.status_code, second.json()) == (409, {"detail": RUN_BUSY})
+        assert WORD.encode() not in state_bytes(world.state_dir)
+        session = served.runtime.store.get_session(session_id)
+        assert session is not None and session.thread_ids == (f"{session_id}:1",)
+
+        elsewhere = served.post_message(other)
+        await until(lambda: served.runtime.runs.is_active(f"{other}:1"), "the other session to run")
+        backend.release.set()
+        assert names(parse_sse((await first).text))[-1] == "final"
+        assert names(parse_sse((await elsewhere).text))[-1] == "final"
+        assert names(await served.message(session_id))[-1] == "final"
+
+
+async def test_a_question_that_waits_is_not_a_run_but_its_answer_waits_for_the_running_one(
+    world: World,
+) -> None:
+    backend = stuck(world, plans=plans_for("job_profile", 2))
+    backend.let_through = 1
+    async with serving(world) as served:
+        session_id = await served.session()
+        question = await served.message(session_id, ASK)
+        path = f"/v1/runs/{thread_of(question)}/resume"
+        choice = {"clarify": {"choice": option_uris(question[-1])[0]}}
+
+        running = served.post_message(session_id)  # the open question does not refuse it
+        await until(lambda: backend.entered, "the second message to be in the model call")
+        refused = await asyncio.wait_for(served.http.post(path, json=choice), 5)
+        assert refused.status_code == 409
+
+        backend.release.set()
+        assert names(parse_sse((await running).text))[-1] == "final"
+        answered = await served.http.post(path, json=choice)  # the question is still open
+        assert names(parse_sse(answered.text))[-1] == "final"
 
 
 # --- AC-17: a dropped connection, the shutdown ---------------------------------------------------
