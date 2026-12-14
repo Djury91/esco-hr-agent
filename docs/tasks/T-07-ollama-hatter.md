@@ -105,3 +105,6 @@ Nem része a kártyának:
   8 s után megszakított hívás után a szerver azonnal szabad (a következő hívás 1,2 s). Előbb teszttel javítva: a HTTP-kliens hívásonként 0,4–0,5 s-ig olvasta a tanúsítványokat, közben az eseményhurok állt, és ez
   sorban állásnak látszott (most egyszer olvassa, a `queue_ms` üres sornál 0); a bemelegítő hívás saját, 120 s-os korlátot kapott a modell betöltése miatt; a kapcsolódás korlátja 10 s; az AC-9 teszt nem `docker` jelölésű,
   hogy a `poe test-manual` ne indítson modellt. 27 szándékosan elrontott változatból 24-et elsőre elkaptak a tesztek, a maradék 3-ra új teszt készült.
+- 2026-12-14, vezénylő: a 8. csomag átnézése szerint a digestet csak a bemelegítés ellenőrzi. Ha az Ollamán futás közben cserélnek modellt, a rekord a beállított digestet mutatja. A compose minden indításkor ellenőriz (T-28), az
+  értékelés pedig a részek előtt és után az `/api/tags`-ból olvassa (T-40). A `test_the_retry_gets_a_new_time_limit` határai a Windows időzítőjéhez igazítva (egyszer 188 ms-ot mért 190 helyett); amit bizonyít, az maradt: a két próba
+  együtt hosszabb egy korlátnál.

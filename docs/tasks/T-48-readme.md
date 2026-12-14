@@ -101,6 +101,7 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   mondatokon kb. minden negyedik védett adat bent maradt; a számok a két kártya naplójában.
 - A korlátok között szerepeljen az is, hogy a felhasználó **üzenetéből** a védett elvárás („csak 30 év alatti nőt”) nem
   kerül ki: a modell látja, de a pontszámba nem számíthat, mert az csak ESCO-készségből készül.
+- A korlátok között szerepeljen, hogy a prototípus egy gépre készült: nincs bejelentkezés, és a munkamenetek száma nincs korlátozva (T-22); a portok ezért csak `127.0.0.1`-en érhetők el.
 
 ## Napló
 

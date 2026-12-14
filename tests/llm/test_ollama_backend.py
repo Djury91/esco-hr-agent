@@ -500,8 +500,10 @@ async def test_the_retry_gets_a_new_time_limit(monkeypatch: pytest.MonkeyPatch) 
     raw = await backend(server).chat(request_of(), None)
 
     assert raw.content == ANSWER
-    assert raw.server_errors[0].lost_ms >= 190
-    assert raw.duration_ms >= 380
+    # The timer of Windows may wake up to 16 ms early. Both attempts together took longer than one
+    # limit (300 ms): that is what the test is about.
+    assert raw.server_errors[0].lost_ms >= 160
+    assert raw.duration_ms >= 320
 
 
 async def test_a_retry_does_not_wait_in_the_queue_again() -> None:
@@ -569,6 +571,7 @@ async def test_other_failures_are_unavailable_after_one_try(step: Step) -> None:
         httpx.Response(200, json=reply_body(done_reason=3)),
         httpx.Response(200, json=reply_body(eval_count="7")),
         httpx.Response(200, json=reply_body(eval_count=True)),
+        httpx.Response(200, json=reply_body(eval_count=-1)),
         httpx.Response(200, json={"error": MARKER}),
     ],
 )

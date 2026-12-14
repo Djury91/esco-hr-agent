@@ -6,8 +6,9 @@ the write-ahead log, and the API alone would never show it.
 
 import hashlib
 import logging
+import sqlite3
 from dataclasses import dataclass
-from typing import Annotated
+from typing import Annotated, Any
 
 import pytest
 from fastapi import Depends
@@ -22,7 +23,7 @@ from api.api_rig import (
     runtime_of,
     wait_for,
 )
-from esco_hr_agent.api.cv_store import StoredCv
+from esco_hr_agent.api.cv_store import CvStore, StoredCv
 from esco_hr_agent.api.deps import owned_cv
 from esco_hr_agent.domain import CandidateAssessment, Confirmation
 from esco_hr_agent.extraction.cache import cache_key, session_scope
@@ -102,10 +103,11 @@ def test_a_deleted_session_is_404(app_client: TestClient) -> None:
 def test_an_expired_session_is_404_before_the_job_even_runs(world: World) -> None:
     with running(world, poll_s=3600) as client:
         session_id = create_session(client)
-        world.clock.advance(23.9)
+        created = world.clock.now
+        world.clock.now = created + 24 * 3600 - 1
         assert client.get(f"/v1/sessions/{session_id}").status_code == 200
 
-        world.clock.advance(0.2)
+        world.clock.now = created + 24 * 3600
 
         assert client.get(f"/v1/sessions/{session_id}").status_code == 404
         assert client.post(f"/v1/sessions/{session_id}/cvs", content="x").status_code == 404
@@ -138,7 +140,7 @@ def test_the_cv_of_another_session_is_404_like_an_unknown_one(world: World) -> N
 def test_the_summary_has_the_aliases_and_hashes_but_no_text(app_client: TestClient) -> None:
     session_id = create_session(app_client)
     first = CV_TEXT.format(email=EMAIL, word="ELSO")
-    second = CV_TEXT.format(email="mas@example.hu", word="MASODIK")
+    second = CV_TEXT.format(email="mas@example.hu", word="MASODIK") + "\n "
     upload(app_client, session_id, first)
     upload(app_client, session_id, second)
     runtime_of(app_client).store.set_occupation(session_id, OCCUPATION)
@@ -313,3 +315,106 @@ def test_a_session_lives_through_a_restart_and_expires_after_it(world: World) ->
 
         wait_for(lambda: not text_is_kept(client, cv_id), "the job to remove the old session")
         assert not files_hold(world, "ZEBRAKEKSZ")
+
+
+def test_one_session_that_cannot_be_erased_does_not_stop_the_expiry_job(
+    world: World, caplog: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with running(world) as client:
+        stuck, other = seed(client, "ZEBRAKEKSZ"), seed(client, "PINGVINKEKSZ")
+        checkpointer = runtime_of(client).checkpointer
+        real_delete = checkpointer.adelete_thread
+
+        async def failing(thread_id: str) -> None:
+            if thread_id in stuck.threads:
+                raise OSError(f"részlet: {thread_id}")
+            await real_delete(thread_id)
+
+        monkeypatch.setattr(checkpointer, "adelete_thread", failing)
+        world.clock.advance(25)
+
+        wait_for(lambda: not text_is_kept(client, other.cv_id), "the other session to be removed")
+        assert text_is_kept(client, stuck.cv_id)
+        monkeypatch.undo()
+        wait_for(lambda: not text_is_kept(client, stuck.cv_id), "the next round to remove it")
+        assert_erased(client, world, stuck)
+
+    lines = [r.getMessage() for r in caplog.records if "expiry_failed" in r.getMessage()]
+    assert set(lines) == {"expiry_failed: OSError"}
+
+
+def test_a_delete_that_cannot_empty_the_checkpoint_log_fails_and_can_be_repeated(
+    world: World,
+) -> None:
+    """Another reader of the file (a backup, a viewer) keeps the log, and the log has the rows."""
+    with running(world) as client:
+        mine = seed(client, "ZEBRAKEKSZ")
+        saver = runtime_of(client).checkpointer
+
+        async def do_not_wait() -> None:
+            await saver.conn.execute("PRAGMA busy_timeout=0")
+
+        on_app_loop(client, do_not_wait)
+        reader = sqlite3.connect(world.state_dir / "checkpoints.sqlite")
+        try:
+            reader.execute("BEGIN")
+            reader.execute("SELECT count(*) FROM checkpoints").fetchone()
+            blocked = client.delete(f"/v1/sessions/{mine.session_id}")
+        finally:
+            reader.close()
+        repeated = client.delete(f"/v1/sessions/{mine.session_id}")
+
+        assert blocked.status_code == 500
+        assert repeated.status_code == 204
+        assert_erased(client, world, mine)
+
+
+# The store alone
+
+
+class _NoCommit:
+    """A connection whose transactions fail at the end, as on a full disk."""
+
+    def __init__(self, real: sqlite3.Connection) -> None:
+        self._real = real
+
+    def __enter__(self) -> None:
+        self._real.__enter__()
+
+    def __exit__(self, *_error: object) -> None:
+        self._real.rollback()
+        raise sqlite3.OperationalError("database or disk is full")
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._real, name)
+
+
+def test_a_session_that_could_not_be_written_is_not_in_memory_either(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        with monkeypatch.context() as patch:
+            patch.setattr(store, "_connection", _NoCommit(store._connection))
+            with pytest.raises(sqlite3.OperationalError):
+                store.create_session()
+        world.clock.advance(25)
+
+        assert store.expired_ids() == []
+    finally:
+        store.close()
+
+
+def test_the_contact_is_the_first_address_of_the_cv(world: World) -> None:
+    """The one that became `[EMAIL_1]`; the invitation goes there."""
+    store = CvStore(world.state_dir / "cv_store.sqlite", ttl_hours=24, clock=world.clock)
+    try:
+        session = store.create_session()
+        text = "Kiss Jolán\nzoltan.elso@example.hu\nReferencia: anna.masodik@example.hu"
+        with_two = store.add_cv(session.session_id, text, "0", limit=5)
+        with_none = store.add_cv(session.session_id, "Kiss Jolán\nSzakács", "1", limit=5)
+
+        assert store.resolve_contact(with_two.cv_id) == "zoltan.elso@example.hu"
+        assert store.resolve_contact(with_none.cv_id) is None
+    finally:
+        store.close()

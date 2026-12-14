@@ -280,7 +280,7 @@ class OllamaBackend:
             verify=self._tls,
             trust_env=False,
             follow_redirects=False,
-            # the whole call has its own limit; only a host that does not answer fails sooner
+            # `_Call` limits every attempt; only a host that does not answer fails sooner
             timeout=httpx.Timeout(None, connect=_CONNECT_TIMEOUT_S),
         )
 

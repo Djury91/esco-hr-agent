@@ -74,7 +74,7 @@ def _text_of(body: bytes, content_type: str | None) -> str:
             status_code=415, detail="Csak text/plain vagy application/json tartalom fogadható."
         )
     try:
-        decoded = body.decode("utf-8")
+        decoded = body.decode("utf-8-sig")  # without the mark that Windows editors put first
     except UnicodeDecodeError:
         raise HTTPException(status_code=422, detail="A CV szövege nem UTF-8 kódolású.") from None
     if kind == _PLAIN:
@@ -87,15 +87,18 @@ def _text_of(body: bytes, content_type: str | None) -> str:
 
 
 def _keep(runtime: Runtime, session_id: str, text: str) -> tuple[str, str, int]:
-    """Store the CV and estimate its extraction. Blocking: the hash, the file and the masking."""
+    """Estimate the extraction, then store the CV: a failed estimate must not leave a CV behind
+    that the client knows nothing about. Blocking: the hash, the file and the masking."""
+    seconds = _estimated_seconds(runtime, session_id, text)
     sha256 = hashlib.sha256(text.encode("utf-8")).hexdigest()
     cv = runtime.store.add_cv(session_id, text, sha256, limit=runtime.settings.max_cvs)
-    return cv.cv_id, cv.alias, _estimated_seconds(runtime, session_id, cv.cv_id, text)
+    return cv.cv_id, cv.alias, seconds
 
 
-def _estimated_seconds(runtime: Runtime, session_id: str, cv_id: str, text: str) -> int:
+def _estimated_seconds(runtime: Runtime, session_id: str, text: str) -> int:
     """0 when the extraction of this very text, as the model would get it, is in the cache."""
-    masked = masked_cv_or_none(cv_id, text, runtime.settings.max_cv_chars)
+    # The CV has no id yet, and the key of the cache does not hold one.
+    masked = masked_cv_or_none("cv_new", text, runtime.settings.max_cv_chars)
     if masked is not None:
         key = cache_key(masked, load_prompt(PROMPT_NAME, PROMPT_VERSION), runtime.llm.digest)
         if runtime.cache.get(key, scope=session_scope(session_id)) is not None:

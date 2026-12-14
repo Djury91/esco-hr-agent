@@ -133,6 +133,8 @@ rossz sorhoz írt, de létező ESCO-címke ember nélkül megerősítené a kés
 sorban is megkeresi: egy- és kétszavas kifejezésnél minden szava, hosszabbnál legalább a szavai fele, a szó első kétharmada szerint,
 legyen benne. Ha nincs, az az egy készség megerősítésre vár. Az első változat (Q105) rövid kifejezésnél is beérte a szavak
 felével, így a „Microsoft Office használat” sor megerősíthette volna a „Microsoft Excel”-t; ezt a Q110 zárta le.
+A legfeljebb kétbetűs szavak közül csak egy rövid lista (névelő, kötőszó, igekötő, rag) hagyható ki. A többi név (`C#`, `R`, `3D`,
+`10`), és a kifejezés hosszától függetlenül kell (Q112): nélküle a „Java programozás” sor megerősítette a „C# programozás”-t.
 Az ára: az M1 válaszain mind a 7 pontos egyezés (gemma3 3, qwen3 4) emberre vár, pedig mind helyes készség volt (az egyik
 „bizonyíték” viszont egy munkahely címsora). A ragozott ige sem mindig egyezik: a „követtem” nem nevezi meg a „követése” szót.
 Elveszett készség nincs, csak plusz kattintás.

@@ -23,12 +23,12 @@ from api.api_rig import (
 from esco_hr_agent.api.app import create_app
 from esco_hr_agent.api.deps import ready_deps
 from esco_hr_agent.config import ConfigError
-from esco_hr_agent.esco.catalogue import build_catalogue
+from esco_hr_agent.esco.catalogue import Catalogue, CatalogueError, build_catalogue
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.ingest.pipeline import CATALOGUE_FILE
 from esco_hr_agent.llm.mock import MockBackend
 from esco_hr_agent.retrieval.embedder import HashEmbedder
-from esco_hr_agent.retrieval.model_files import model_directory
+from esco_hr_agent.retrieval.model_files import ModelSpec, model_directory
 from esco_hr_agent.retrieval.vector_store import connect, embedder_collection_name, point_id
 
 
@@ -227,6 +227,94 @@ def test_a_warm_up_that_hangs_does_not_hold_up_the_other_checks(world: World) ->
         settled_reasons(client, "katalógus hiányzik")
         build_catalogue(mini_records(), world.index_dir / CATALOGUE_FILE, MINI_RELEASE)
         wait_for(lambda: reasons_of(client) == [hanging], "only the model to be missing")
+
+
+def test_the_endpoints_wait_for_the_model_even_if_the_index_is_ready(world: World) -> None:
+    """The usual order of a start: the data is checked long before the model is warm."""
+    app = world.app(override=world.override(llm_backend=HangingBackend(fails=1)))
+
+    def probe(deps: Annotated[Deps, Depends(ready_deps)]) -> dict[str, bool]:
+        return {"ran": deps is not None}
+
+    app.add_api_route("/_probe", probe)
+    with TestClient(app) as client:
+        settled_reasons(client, "bemelegítő")
+        response = client.get("/_probe")
+        deps = runtime_of(client).readiness.deps
+
+    assert deps is None
+    assert response.status_code == 503
+    assert "A modell még nem melegedett be" in response.json()["detail"]
+
+
+def test_a_check_that_passed_is_not_repeated(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hashing the real model file takes 11 s of a CPU that the model needs."""
+    calls: list[Path] = []
+
+    def counted(data_dir: Path, spec: ModelSpec) -> None:
+        calls.append(data_dir)
+
+    monkeypatch.setattr("esco_hr_agent.api.ready.verify_model_files", counted)
+    backend = WarmingBackend(fails=20)  # twenty more rounds of the same length
+
+    with running(world, llm_backend=backend):
+        pass
+
+    assert len(calls) == 1
+
+
+def test_what_a_check_opens_after_the_shutdown_is_closed(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A check runs in a thread, and cancelling its task does not stop the thread."""
+    started, go_on, opened = threading.Event(), threading.Event(), list[Catalogue]()
+    real_open = Catalogue.open
+
+    def slow_open(path: Path, *, expected_release: str) -> Catalogue:
+        started.set()
+        assert go_on.wait(10)
+        opened.append(real_open(path, expected_release=expected_release))
+        return opened[0]
+
+    monkeypatch.setattr("esco_hr_agent.api.ready.Catalogue.open", slow_open)
+    with TestClient(world.app()) as client:
+        assert started.wait(10)
+        readiness = runtime_of(client).readiness
+        readiness.close()
+        go_on.set()
+        wait_for(lambda: len(opened) == 1, "the check to end")
+        wait_for(lambda: _is_closed(opened[0]), "the catalogue to be closed")
+
+
+def test_a_qdrant_connection_made_after_the_shutdown_is_closed(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started, go_on, closed = threading.Event(), threading.Event(), threading.Event()
+
+    class Client:
+        def close(self) -> None:
+            closed.set()
+
+    def slow_connect(url: str, timeout_s: int) -> Client:
+        started.set()
+        assert go_on.wait(10)
+        return Client()
+
+    monkeypatch.setattr("esco_hr_agent.api.ready.connect", slow_connect)
+    with TestClient(world.app(override=world.override(qdrant=None))) as client:
+        assert started.wait(10)
+        runtime_of(client).readiness.close()
+        go_on.set()
+
+        assert closed.wait(10)
+
+
+def _is_closed(catalogue: Catalogue) -> bool:
+    try:
+        catalogue.uris_of("skill")
+    except CatalogueError:
+        return True
+    return False
 
 
 def test_a_collection_with_a_hole_is_named(world: World) -> None:

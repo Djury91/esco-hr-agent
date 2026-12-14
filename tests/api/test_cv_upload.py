@@ -4,6 +4,7 @@ The limit of 6 000 characters belongs to `guard_input` and not to the upload (AC
 accepts a CV that the guard will reject at run time, so the user is told by the run and in words.
 """
 
+import json
 import logging
 from collections.abc import Iterator
 from typing import Any
@@ -144,6 +145,40 @@ def test_a_body_without_a_length_is_cut_at_the_limit_too(app_client: TestClient)
     response = app_client.post(URL.format(session_id), content=chunks(), headers=PLAIN)
 
     assert response.status_code == 413
+    assert app_client.get(f"/v1/sessions/{session_id}").json()["cvs"] == []
+
+
+def test_the_byte_order_mark_of_a_windows_file_is_not_part_of_the_cv(
+    app_client: TestClient,
+) -> None:
+    """The guard would mark the first line as suspicious: a hidden character in it."""
+    session_id = new_session(app_client)
+
+    plain = post_text(app_client, session_id, CV.encode("utf-8-sig"))
+    in_json = app_client.post(
+        URL.format(session_id),
+        content=json.dumps({"text": CV}).encode("utf-8-sig"),
+        headers={"content-type": "application/json"},
+    )
+
+    store = runtime_of(app_client).store
+    assert store.get_text(plain.json()["cv_id"]) == CV
+    assert store.get_text(in_json.json()["cv_id"]) == CV
+
+
+def test_a_failed_estimate_keeps_no_cv(
+    app_client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The client gets no `cv_id` then, so the CV must not take one of the five places."""
+    session_id = new_session(app_client)
+
+    def broken(*_args: object) -> None:
+        raise RuntimeError("a fault in the masking")
+
+    monkeypatch.setattr("esco_hr_agent.api.routes_cv.masked_cv_or_none", broken)
+    response = post_text(app_client, session_id, CV)
+
+    assert response.status_code == 500
     assert app_client.get(f"/v1/sessions/{session_id}").json()["cvs"] == []
 
 

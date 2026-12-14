@@ -232,6 +232,18 @@ async def test_ac2_an_exact_label_counts_only_if_the_line_names_it(
         pytest.param("Microsoft Excel használat", "Microsoft Excel", True, id="maker and product"),
         pytest.param("Excel és Word", "Word és Excel", True, id="the short word does not count"),
         pytest.param("Word használat", "Word és Excel", False, id="one of two with a short word"),
+        pytest.param("Java programozás", "C# programozás", False, id="another language"),
+        pytest.param("C# programozás", "C# programozás", True, id="a short name is there"),
+        pytest.param("Angol nyelv, felsőfok", "R nyelv", False, id="not the language R"),
+        pytest.param("Windows Server", "Windows 10", False, id="another version"),
+        pytest.param("finn nyelven beszél", "ír finn nyelven", False, id="speaks, not writes"),
+        pytest.param(
+            "create virtual environments", "create 3D environments", False, id="long term, no 3D"
+        ),
+        pytest.param("3D environments, create", "create 3D environments", True, id="3D is there"),
+        pytest.param("menüt tervez", "menüt tervez ki", True, id="a verb particle may be missing"),
+        pytest.param("Customer insight", "customer's insight", True, id="the English 's"),
+        pytest.param("a Go nyelv", "A", True, id="a name that is also an article"),
     ],
 )
 async def test_ac2_the_line_must_hold_the_whole_name(

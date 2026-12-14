@@ -147,3 +147,9 @@ ideiglenes `app-state`).
   a `/ready` közben is azonnal válaszol. Talált hibák, előbb teszttel javítva: a Qdrant-kliens a környezeti proxyn át ment, ezért az index sosem lett kész (közös `connect` a betöltőnek és az API-nak, proxy nélkül); az üzenet most
   megnevezi a Qdrant címét; a `MAX_CVS` 5 fölött indítási hiba, nem csendes vágás; egy váratlan hiba vagy egy beragadt bemelegítés nem
   tartja fel a többi ellenőrzést (két külön ciklus). A javítás után a `/ready` 20,6 s alatt lett kész (bemelegedett konténerekkel). Tudatosan marad: egy már sikeres ellenőrzés nem ismétlődik (a később leálló Qdrantot a keresés jelzi, zárt hibával).
+- 2026-12-14, vezénylő: a 8. csomag átnézése után javítva, előbb a tesztek: a Windowsos szövegfájl láthatatlan kezdő jele (BOM) a CV első sorát utasításgyanússá tette, és más gyorsítótár-kulcsot adott; ha a
+  becslés hibázott, a CV bent maradt, de a kliens nem kapott azonosítót; ha a checkpoint-napló nem üríthető (más olvassa a fájlt), a törlés most hibát ad, és megismételhető, nem jelent be sikert; a leállás alatt megnyíló
+  katalógus és Qdrant-kapcsolat is lezárul; a fájlba ki nem írt munkamenet a memóriába sem kerül. Új teszt védi, hogy a végpontok a modellre is várnak, hogy egy beragadt munkamenet nem állítja le a lejáratot, és hogy a meghívó az
+  első e-mail-címre menne.
+  Elfogadott maradék: a rossz tartalmú modellfájlt 30 másodpercenként újraolvassa (kb. 11 s); ilyenkor a szolgáltatás úgysem kész, tehát futást nem lassít. A `charset` paramétert nem nézi: a bájtok döntenek, ami nem
+  UTF-8, azt 422-vel elutasítja. A munkamenetek száma nincs korlátozva (T-48, korlátok).

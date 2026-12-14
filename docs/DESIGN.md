@@ -491,8 +491,8 @@ félen (foglalkozás 180, készség 100 lekérdezés).
   „megerősítésre vár” jelzéssel, a CV sorával mutatja. Az M1-ben CV-említésnél a pontos egyezés ritka
   (265-ből 3), ezért megerősítés előtt nem közlünk lefedettséget (11.3). A kifejezést a modell választja, ezért az
   `exact` csak akkor számít megerősítésnek, ha a kifejezést, szótő szerint, a hivatkozott CV-sor is tartalmazza
-  (egy- és kétszavas kifejezésnél minden szót, hosszabbnál legalább a szavak felét); különben az az egy készség
-  megerősítésre vár (STATUS Q105, Q110).
+  (egy- és kétszavas kifejezésnél minden szót, hosszabbnál legalább a szavak felét; a kétbetűs neveket, mint a `C#` vagy a
+  `3D`, mindig); különben az az egy készség megerősítésre vár (STATUS Q105, Q110, Q112).
 - **Költség.** Egy lekérdezés teljes visszakeresése (BM25 hu+en, lekérdezés-beágyazás, sűrű
   keresés, fúzió) 10,3 / 16,6 ms p50 / p95 4 szálon (E1, 450 lekérdezés); ezt a
   lekérdezés-beágyazás (9,5 / 15,9 ms) uralja. Az LLM-hívásokhoz képest elhanyagolható.

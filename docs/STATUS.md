@@ -189,7 +189,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 ### Nyitott
 
-Nincs nyitott tétel.
+| Azonosító | Javaslat | Hol |
+|---|---|---|
+| Q112 | A Q110 pontosítása (beépítve): a kétbetűs nevek (`C#`, `R`, `3D`, `10`) hosszabb kifejezésnél is kellenek a CV-sorban; csak a névelő, kötőszó, igekötő és rag hagyható ki. | T-18, ADR-013, DESIGN 6.2 |
 
 ### A felhasználó teendője (nem döntés)
 

@@ -96,6 +96,7 @@ Nem része a kártyának:
   jóváhagyásig); egy külön lépés hagyja jóvá és ellenőrzi az outboxot.
 - Kiindulás: `spikes/reverse-matching/` (`method_a.py::run`, `m1_common.py` — a futtatás és az eredményrögzítés
   mintája), de a harness az API-t hívja.
+- A modell digestjét az AC-7-hez minden rész előtt és után az Ollama `/api/tags` végpontjából olvasd, ne a beállításból: az API a digestet csak a bemelegítéskor ellenőrzi (T-07 napló).
 
 ## Napló
 

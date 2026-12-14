@@ -10,8 +10,9 @@ write changes nothing). The write methods block: the API calls them in a worker 
 survives a restart, so a session lives its 24 hours across one.
 
 Delete means delete. `secure_delete` makes SQLite overwrite what a `DELETE` frees with zeros, and
-the file uses the default rollback journal (no WAL file keeps old pages). A session is expired for
-every reader when its time is up, before the expiry job removes it.
+the file uses the default rollback journal (no WAL file keeps old pages). `get_session` and every
+write treat a session as gone when its time is up, before the expiry job removes it; `get_text` and
+`resolve_contact` read by reference, so the caller checks the session first (`live_session`).
 """
 
 import secrets
@@ -153,10 +154,8 @@ class CvStore:
     def create_session(self) -> Session:
         """A new, empty session with an id nobody can guess."""
         session = Session(secrets.token_urlsafe(32), self._clock())
-        with self._lock, self._connection:
-            self._write_session(session)
-            self._sessions[session.session_id] = session
-        return session
+        with self._lock:
+            return self._saved(session)
 
     def add_cv(self, session_id: str, text: str, sha256: str, *, limit: int) -> StoredCv:
         """Keep the raw text of a CV as the next one of the session."""

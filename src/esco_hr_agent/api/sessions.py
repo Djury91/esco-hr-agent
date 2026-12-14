@@ -53,10 +53,16 @@ async def erase_session(runtime: Runtime, session_id: str) -> None:
 
 
 async def _flush_checkpoint_log(runtime: Runtime) -> None:
-    """Fold the write-ahead log into the file and empty it: the log keeps the deleted rows."""
+    """Fold the write-ahead log into the file and empty it: the log keeps the deleted rows.
+
+    Raises if another reader of the file keeps the log: the session stays and is erased again by
+    the next `DELETE` or by the expiry job.
+    """
     saver = runtime.checkpointer
     async with saver.lock, saver.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)") as cursor:
-        await cursor.fetchone()
+        row = await cursor.fetchone()
+    if row is None or row[0] != 0:  # (busy, pages in the log, pages moved)
+        raise RuntimeError("the checkpoint log could not be emptied")
 
 
 async def expire_forever(runtime: Runtime, poll_s: float) -> None:

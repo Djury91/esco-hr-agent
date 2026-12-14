@@ -98,6 +98,7 @@ class Readiness:
         self._catalogue: Catalogue | None = None
         self._results: dict[str, str | None] = {}
         self._deps: Deps | None = None
+        self._closed = False
 
     @property
     def deps(self) -> Deps | None:
@@ -129,7 +130,11 @@ class Readiness:
         )
 
     def close(self) -> None:
-        """Close what the checks opened (the injected parts belong to whoever injected them)."""
+        """Close what the checks opened (the injected parts belong to whoever injected them).
+
+        A check that is still running in its thread closes by itself what it opens after this.
+        """
+        self._closed = True
         if self._catalogue is not None:
             self._catalogue.close()
         if self._owns_qdrant and self._qdrant is not None:
@@ -165,6 +170,8 @@ class Readiness:
             self._catalogue = Catalogue.open(path, expected_release=DEFAULT_RELEASE)
         except CatalogueError as error:
             return str(error)
+        if self._closed:
+            self._catalogue.close()
         return None
 
     def _verify_model(self) -> str | None:
@@ -198,6 +205,8 @@ class Readiness:
             )
         if self._qdrant is None:
             self._qdrant = connect(self._settings.qdrant_url, _QDRANT_TIMEOUT_S)
+            if self._closed:
+                self._qdrant.close()
         store = VectorStore(
             self._qdrant,
             embedder_collection_name(DEFAULT_RELEASE, self._embedder),
