@@ -110,6 +110,13 @@ Fixture: T-30 naptárak, T-25 demo CV-k vagy a T-15 kis CV-k, rögzített `today
   LangGraph 1.3.x-ben ellenőrizendő.
 - A `compose_answer` interjú-szakasza sablonból készül (nincs összefoglaló az `interview_prep`-nél, DESIGN 9.1).
 - A T-23-ból: a `resume` törzse elfogadja az `approval` értéket, de a végpont egyelőre 422 `not_supported`-tal válaszol (`api/routes_runs.py` `_resume_value`). Ez a kártya köti be: a `draft_hash` és a döntés ellenőrzése a folytatás **előtt** fut, hogy elutasított érték ne kerüljön a checkpointba (minta: a `clarify` ága és a `test_resume.py` AC-6 tesztje).
+- A T-30-ból: `find_interview_slots(calendars, window, duration_min, buffer_min, constraint, holidays)`; az ablak
+  `default_window(now)` (holnap 00:00-tól 14 nap), a naptárakat a `load_calendar(path)` adja (`data/synthetic/calendars/`). A
+  `CalendarError` végzetes hiba, nem „nincs közös idő”. Az üres naptárlista `ValueError`: ha a felhasználó nem választott
+  interjúztatót, mindhárom naptár számít. A `duration_min` határát (15–240 perc) az API-n kell ellenőrizni, mert a nem pozitív érték a
+  keresőben kivétel. Az áthelyezett munka- és pihenőnapok ismert korlát.
+- A T-32-ből: a megkötés a nyers javaslatból és az üzenetből készül (`resolve_constraints(…, intent=…)`), gombnál javaslat nélkül; a
+  `plan` ma eldobja a `constraints` mezőt, ezt itt kell bekötni. A `not_used` része a visszaigazolásnak.
 
 ## Napló
 
