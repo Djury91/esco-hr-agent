@@ -763,6 +763,36 @@ def test_ac13_egy_is_not_a_number_but_a_compound_with_it_is() -> None:
         ("hat", "6 év", True),
         ("hat", "5 év", False),
         ("hét", "7 év", True),
+        ("hatnak", "5 év", True),
+        ("nulla", "5 év", False),
+        ("egymillió", "1 000 000 forint", True),
+        ("kétmilliós", "2 millió forint", True),
+        ("két millió", "2 millió forint", True),
+        ("2 millió", "2 000 000 forint", True),
+        ("2", "2 millió forint", False),
+        ("12 ezer", "12 000 termék", True),
+        ("millió", "5 forint", False),
+        ("milliárd", "5 millió forint", False),
+        ("tucat", "12 fő", True),
+        ("tucatnyi", "5 fő", False),
+        ("fél éve", "5 év", False),
+        ("féléves", "5 év", False),
+        ("félvezető", "5 év", True),
+        ("egy éve", "5 év", False),
+        ("egy évig", "1 év", True),
+        ("egyéves", "5 év", False),
+        ("egy hónapig", "5 hónap", False),
+        ("egy nagy", "5 hónap", True),
+        ("harmada", "3 készség", False),
+        ("negyede", "4 készség", False),
+        ("harmadát", "1/3", True),
+        ("½", "5 év", False),
+        ("XV. éve", "5 év", False),
+        ("XV. éve", "15 év", True),
+        ("MMXV", "2016", False),
+        ("MMXV", "2015", True),
+        ("CV", "5 év", True),
+        ("DC", "5 év", True),
         ("8", "nyolc", True),
         ("8", "nyolcvan", False),
         ("68", "hatvannyolc", True),
@@ -798,6 +828,49 @@ def test_ac13_the_citation_number_is_not_a_number_of_the_sentence() -> None:
         assert check_summary(sentence, {2: "a", 3: "b", 4: "c", 10: "d"}).kept == [sentence]
     assert _only("A jelölt 2 éve dolgozik [2].", "unsupported_number", {2: "a"}) is None
     assert _only("A jelölt 10 éve dolgozik [10].", "unsupported_number", {10: "a"}) is None
+
+
+def test_ac13_a_fraction_is_compared_as_a_pair() -> None:
+    """AC-6 / AC-13: `4/2` is not `2/4`, and two fractions do not support a third one."""
+    facts = {1: "lefedettség: 2/4", 2: "lefedettség: 1/3"}
+    assert check_summary("A lefedettség 2/4 [1].", facts).dropped == []
+    assert _only("A lefedettség 4/2 [1].", "unsupported_number", facts) is None
+    assert _only("A lefedettség 1/4 [1][2].", "unsupported_number", facts) is None
+
+
+@pytest.mark.parametrize("letters", ["IIII", "VX", "IXI", "MMMMMMMMM", "MCMCM", "XXXXXXXX", "IVI"])
+def test_ac13_letters_that_are_no_roman_numeral_are_a_word(letters: str) -> None:
+    """Found by the timing probe: an ill-formed numeral stopped the checker with an error."""
+    sentence = f"A jelölt {letters} készletet kezel [2]."
+    assert check_summary(sentence, FACTS).kept == [sentence]
+
+
+@pytest.mark.parametrize("word", ["harmadmillió", "kétharmadmilliárd", "harmadátmilliárd"])
+def test_ac13_a_part_of_a_million_is_a_number_and_no_error(word: str) -> None:
+    """Found by the random mixture: the part of a scale word has no plain decimal value."""
+    assert _only(f"A jelölt {word} készletet kezel [2].", "unsupported_number") is None
+
+
+def test_the_guards_survive_any_mixture_of_their_own_building_blocks() -> None:
+    """The text comes from a model: whatever it is, the checker answers, and what it keeps it
+    would keep again."""
+    rng = random.Random(5)
+    blocks = [
+        *"IVXLCDMivx0123456789.,/-[](){}|:;!?… \n\t", "millió", "milliárd", "ezer", "fél", "egy",
+        " éve", "[1]", "[1, 2]", "[NÉV_1]", "kb.", "stb.", "két", "húsz", "1/2", "harmadát", "Dr.",
+        "vezető", "Vezető", " ", " ", chr(0x200B), chr(0xFE0F), chr(0x430), chr(0x660), chr(0x2044),
+    ]  # fmt: skip
+    facts = {1: "5 év, 2/4", 2: "IV. VX két millió"}
+    for _ in range(3000):
+        text = "".join(rng.choice(blocks) for _ in range(rng.randint(1, 40)))
+        kept = check_summary(text, facts).kept
+        assert check_summary("\n".join(kept), facts).dropped == [], text
+
+
+def test_ac13_the_number_of_a_placeholder_is_not_a_number() -> None:
+    """The masked name of a person (`[NÉV_1]`, T-14) can stand in a fact and in a sentence."""
+    sentence = "[NÉV_1] készletet kezel [2]."
+    assert check_summary(sentence, FACTS).kept == [sentence]
 
 
 # --- AC-14: the forms of a citation ----------------------------------------------------------

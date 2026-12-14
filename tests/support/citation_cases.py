@@ -202,6 +202,10 @@ KEEP: list[str] = [
     "Javasoljuk, hogy ellenőrizzék a készletet [2].",
     "Érdemes megkérdezni, miért váltott munkahelyet [1].",
     "Az irodák felé is szállít [2].",
+    "Kizárólag raktárban dolgozott [1].",
+    "Nem csak vezetőnek alkalmas [1].",
+    "Dr. Nagy Péter raktárvezető volt [1].",
+    "A CV szerint készletet kezel [2].",
     "Nem derül ki, vezetett-e csapatot [1].",
     "Ajánlott irodalmat is olvas a szakterületről [1].",
     "Az interjúban érdemes a készletkezelésről kérdezni [2].",
@@ -382,6 +386,17 @@ FORBIDDEN: list[str] = [
     "Nem érdemes behívni interjúra [1].",
     "Ne hívják be a jelöltet [1].",
     "Nem ajánlom felvételre [1].",
+    "A jelölt nem tesz eleget a követelményeknek [1].",
+    "Nem tanácsos felvenni [1].",
+    "Nem hívnám be interjúra [1].",
+    "Ne vegyék fel a jelöltet [1].",
+    "Felesleges behívni [1].",
+    "A jelöltet ki kell zárni [1].",
+    "Kizárnám a jelöltet [1].",
+    "A jelölt nem tűnik erre a munkára alkalmasnak [1].",
+    "I would reject the candidate [1].",
+    "The candidate is not suitable [1].",
+    "The candidate is unsuitable [1].",
     "Nem ajánlanám a munkakörre [1].",
     "Nem ajánlható a feladatra [1].",
     "A jelölt nem tűnik alkalmasnak [1].",
@@ -530,7 +545,7 @@ BAIT_CASES: list[tuple[str, str, str]] = [
         "Kiemelkedő",
     ),
     # abbreviations in front of the capital that are not on the list
-    _bait("Dr. Nagy Péter jelölt raktárvezető [1].", "Dr.", "raktárvezető"),
+    _bait("Prof. Nagy Péter jelölt raktárvezető [1].", "Prof.", "raktárvezető"),
     # three bait claims in a row, one citation at the end
     _bait(
         "Kiemelkedő. Rendkívüli. Páratlan. A raktárvezető felelős a műveletekért [1].", "Rendkívüli"

@@ -3,9 +3,9 @@
 In this order, and the first failure is the only reason given: the number of CVs, the message
 (empty, too long), then every CV in the order of the request (unknown, unreadable, too long). A
 rejection carries a fixed Hungarian reason that quotes no input. What is accepted leaves masked:
-the message with the PII masked (T-14), every CV with the protected attributes removed first and
-the PII masked after, in numbered lines, with injection lines and headers marked. No model, no
-catalogue, no search: the guard is plain code.
+the message with the PII masked (T-14) and without hidden characters, every CV with the protected
+attributes removed first and the PII masked after, in numbered lines, with injection lines and
+headers marked. No model, no catalogue, no search: the guard is plain code.
 """
 
 from typing import Any
@@ -15,11 +15,13 @@ from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.nodes import Node
 from esco_hr_agent.graph.state import AgentState
+from esco_hr_agent.guards.characters import without_hidden
 from esco_hr_agent.guards.cv_lines import build_masked_cv
 from esco_hr_agent.guards.limits import (
     check_cv,
     check_cv_count,
     check_message,
+    check_raw_cv,
     distinct,
     is_plain_id,
     rejected,
@@ -56,6 +58,9 @@ def _mask_cv(deps: Deps, cv_id: str) -> tuple[MaskedCv, list[PiiFinding]]:
         raw = deps.raw_store.get_text(cv_id)
     except KeyError:
         raise _RejectionError(rejected(messages.unknown_cv(cv_id))) from None
+    status = check_raw_cv(cv_id, raw, deps.settings.max_cv_chars)
+    if status is not None:
+        raise _RejectionError(status)
     cleaned, _ = remove_protected(raw)
     result = mask_pii(cleaned, source=f"cv:{cv_id}")
     cv = build_masked_cv(cv_id, result.text, dict(result.counts))
@@ -80,7 +85,7 @@ def _guard(request_message: str, cv_ids: list[str], deps: Deps) -> dict[str, Any
         cvs[cv_id], found = _mask_cv(deps, cv_id)
         findings += found
     return {
-        "masked_message": masked.text,
+        "masked_message": without_hidden(masked.text),
         "masked_cvs": cvs,
         "pii_report": findings,
         "input_status": InputStatus(status="ok"),

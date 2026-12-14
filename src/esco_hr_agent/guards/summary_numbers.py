@@ -6,15 +6,19 @@ them are a code (`B2`, `ISO9001`): it equals only itself and is no support for t
 
 A numeral word is read by a closed grammar. Some numerals are also the start of ordinary words
 (`ötlet`, `hatás`, `kétség`, `százalék`, `hétfő`), so these accept only listed endings; a word that
-starts with `három` or `tizenkettő` cannot be anything else. `egy` is an article, not a number.
-When a word can be both (`hat`, `hét`), it is a number: a true sentence that is dropped costs less
-than a false one that is kept.
+starts with `három` or `tizenkettő` cannot be anything else. `egy` is an article, except before a
+unit of time (`egy éve`). When a word can be both (`hat`, `hét`), it is a number: a true sentence
+that is dropped costs less than a false one that is kept. The unit is not compared (`5 év` supports
+`5 hónap`): that is measured in F4.
 """
 
 import re
 import unicodedata
+from decimal import Decimal
 from functools import lru_cache
 from typing import Final
+
+from esco_hr_agent.guards.characters import latin_look_alikes, without_hidden
 
 _UNITS: Final = {
     "kettő": 2, "kette": 2, "két": 2, "három": 3, "harmad": 3, "hárma": 3, "négy": 4, "negyed": 4,
@@ -66,15 +70,44 @@ _IRREGULAR: Final = {
 }  # fmt: skip
 #: parts of a whole: a fact must say the same part
 _PARTS: Final = {"másfél": "1.5", "kétharmad": "2/3", "háromnegyed": "3/4", "egyharmad": "1/3"}
-_HALF: Final = frozenset({"fele", "felét", "felében", "feléből", "felének", "felével", "felére"})
+_HALF: Final = re.compile(r"fél(?:év\w*|órás|napos|millió\w*)?|fel(?:e|ét|ében|éből|ének|ével|ére)")
+#: `harmada`, `negyedét`: the part, not the ordinal (`harmadik`)
+_PART: Final = re.compile(
+    r"(?P<n>harmad|negyed|ötöd|hatod|heted|nyolcad|kilenced|tized)(?:a|e|á\w{1,3}|é\w{1,3})"
+)
+_PART_OF: Final = {
+    "harmad": 3, "negyed": 4, "ötöd": 5, "hatod": 6, "heted": 7, "nyolcad": 8, "kilenced": 9,
+    "tized": 10,
+}  # fmt: skip
+_SCALES: Final = {"ezer": 1000, "millió": 10**6, "milliárd": 10**9}
+_SCALED_WORD: Final = re.compile(r"(?P<times>\w{0,40}?)(?P<scale>millió|milliárd)\w{0,12}")
+_COUNTS: Final = {"nulla": "0", "tucat": "12", "tucatnyi": "12"}
 _MAX_WORD: Final = 60
 
+#: `egy éve` is an amount of time, `egy raktár` is not an amount
+_ONE: Final = re.compile(
+    r"\begy(?=\s?(?:év(?:e|ig|et|es|en|re|ben|vel|nyi|i)?|hónap\w{0,4}"
+    r"|nap(?:ja|ig|os|ot|pal|nyi|ra)?|hét|hete|hétig|hetet|hetes|héttel)\b)"
+)
+_PLACEHOLDER: Final = re.compile(r"\[[^\W\d_]{1,12}_[0-9]{1,6}\]")
+#: Roman numerals: of I, V and X, or a year; `CV`, `DC` and `MI` are words
+_ROMAN: Final = re.compile(
+    r"\b(?=[IVX]{2,8}\b|M[MDCLXVI]{3,14}\b)"
+    r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})(?<=[MDCLXVI])\b"
+)
+_ROMAN_DIGITS: Final = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
 _NUMBER: Final = re.compile(
     r"(?<![^\W\d_])(?P<code>[^\W\d_]{1,12}[0-9]+)"
     r"|(?<![0-9])(?P<grouped>[0-9]{1,3}(?:[ .][0-9]{3})+)(?![0-9])"
     r"|(?P<plain>[0-9]+(?:[.,][0-9]+)?)"
 )
+_SCALED: Final = re.compile(
+    r"(?<![\w.,])(?P<times>[0-9]{1,9}(?:[.,][0-9]{1,6})?)\s{0,3}(?P<scale>ezer|millió|milliárd)\w{0,12}"
+)
+#: a scale word that no number stands before: `milliós`, `ezer`
+_BARE_SCALE: Final = re.compile(r"\b(?P<scale>ezer\b|millió|milliárd)\w{0,12}")
 _WORD: Final = re.compile(r"[^\W\d_]+")
+_FRACTION: Final = re.compile(r"(?<![0-9/])([0-9]{1,4})\s?/\s?([0-9]{1,4})(?![0-9/])")
 
 
 def _small_value(text: str) -> int:
@@ -95,18 +128,38 @@ def _tail_fits(stem: str, tail: str) -> bool:
     return tail in _CASES or _HEADS.fullmatch(tail) is not None
 
 
+def _times(number: str, scale: str) -> str:
+    """`2.5` and `millió` -> `2500000`."""
+    return _canonical(format(Decimal(number.replace(",", ".")) * _SCALES[scale], "f"))
+
+
+def _part(word: str) -> str | None:
+    """A part of a whole: `felét` -> `0.5`, `harmada` -> `1/3`, `kétharmadát` -> `2/3`."""
+    if _HALF.fullmatch(word):
+        return "0.5"
+    for part, value in _PARTS.items():
+        if word.startswith(part):
+            return value
+    found = _PART.fullmatch(word)
+    return f"1/{_PART_OF[found['n']]}" if found else None
+
+
 @lru_cache(maxsize=1 << 14)
 def numeral(word: str) -> str | None:
     """The number (or the part of a whole) a lowercase word says: `nyolcéves` -> `8`, or None."""
     if len(word) > _MAX_WORD:
         return None
-    if word in _HALF:
-        return "1/2"
-    for part, value in _PARTS.items():
-        if word.startswith(part):
-            return value
     if word in _IRREGULAR:
         return str(_IRREGULAR[word])
+    if word in _COUNTS:
+        return _COUNTS[word]
+    scaled = _SCALED_WORD.fullmatch(word)
+    if scaled:
+        times = (numeral(scaled["times"]) if scaled["times"] else None) or "1"
+        return _times("1" if "/" in times else times, scaled["scale"])
+    part = _part(word)
+    if part is not None:
+        return part
     found = _NUMERAL.fullmatch(word)
     if found is None:
         return None
@@ -126,22 +179,53 @@ def _canonical(digits: str) -> str:
     return (whole.lstrip("0") or "0") + (f".{fraction}" if fraction else "")
 
 
-def _ascii_digits(text: str) -> str:
-    """Every decimal digit as 0-9, compatibility forms folded, invisible characters dropped."""
-    folded = unicodedata.normalize("NFKC", text)
+def _plain_text(text: str) -> str:
+    """What is read: no hidden characters, plain letters, every decimal digit as 0-9."""
+    folded = unicodedata.normalize("NFKC", without_hidden(text))
     if folded.isascii():
         return folded
-    return "".join(
-        str(unicodedata.decimal(char)) if char.isdecimal() else char
-        for char in folded
-        if unicodedata.category(char) != "Cf"
+    return latin_look_alikes(
+        "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in folded)
+    )
+
+
+def _roman(digits: str) -> str:
+    """`XV` -> `15`; the pattern has checked the form."""
+    values = [_ROMAN_DIGITS[digit] for digit in digits]
+    later = [*values[1:], 0]
+    return str(sum(v if v >= after else -v for v, after in zip(values, later, strict=True)))
+
+
+def fractions(text: str) -> frozenset[str]:
+    """The fractions written in digits, as ordered pairs: `2 / 4` -> `2/4`."""
+    clean = _PLACEHOLDER.sub(" ", _plain_text(text)).replace("\u2044", "/")
+    return frozenset(
+        f"{_canonical(one)}/{_canonical(other)}" for one, other in _FRACTION.findall(clean)
     )
 
 
 def numbers(text: str) -> frozenset[str]:
     """Every number of `text`, written in digits, in words or as a part of a code."""
-    clean = _ascii_digits(text).casefold()
     found: set[str] = set()
+
+    def in_digits(match: re.Match[str]) -> str:
+        """A numeral word as digits between spaces; a part of a whole is noted and goes."""
+        value = None if _BARE_SCALE.fullmatch(match[0]) else numeral(match[0])
+        if value is None:
+            return match[0]
+        if "/" in value:
+            found.add(value)
+            return " "
+        return f"  {value}  "
+
+    def scaled(match: re.Match[str]) -> str:
+        found.add(_times(match.groupdict().get("times") or "1", match["scale"]))
+        return "  "
+
+    clean = _PLACEHOLDER.sub(" ", _plain_text(text))
+    clean = _ROMAN.sub(lambda match: f"  {_roman(match[0])}  ", clean).casefold()
+    clean = _SCALED.sub(scaled, _ONE.sub("  1  ", clean))
+    clean = _BARE_SCALE.sub(scaled, _SCALED.sub(scaled, _WORD.sub(in_digits, clean)))
     for match in _NUMBER.finditer(clean):
         if match["code"]:
             found.add(match["code"])
@@ -149,8 +233,4 @@ def numbers(text: str) -> frozenset[str]:
             found.add(_canonical(re.sub(r"[ .]", "", match["grouped"])))
         else:
             found.add(_canonical(match["plain"]))
-    for word in set(_WORD.findall(clean)):
-        value = numeral(word)
-        if value is not None:
-            found.add(value)
     return frozenset(found)

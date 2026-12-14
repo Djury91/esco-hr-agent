@@ -7,7 +7,10 @@ nothing the system must not say (a rejection). Everything else is dropped with t
 
 A missed sentence boundary would let a claim without a source hide behind the citation of its
 neighbour, so an uncertain place is a boundary. That can drop a true sentence; it cannot keep a
-false one. What it does not see: a clause without a source inside a cited sentence (measured in F4).
+false one. The text is judged and shown without hidden characters (`guards/characters.py`).
+
+What it does not see (measured in F4): a clause without a source inside a cited sentence, and a
+judgement in words that are not on the list of forbidden phrases, which is a list and no more.
 
 Every step looks at a bounded number of characters around a mark, so the cost grows linearly.
 """
@@ -20,7 +23,8 @@ from enum import StrEnum
 from itertools import accumulate
 from typing import Final, NamedTuple
 
-from esco_hr_agent.guards.summary_numbers import numbers
+from esco_hr_agent.guards.characters import BLANK, latin_look_alikes, without_hidden
+from esco_hr_agent.guards.summary_numbers import fractions, numbers
 
 NOTICE_NOTHING_KEPT: Final = (
     "Az összefoglalót nem tudtam forrással alátámasztani, ezért csak a táblázatot mutatom."
@@ -72,25 +76,54 @@ _OPENING: Final = re.compile(rf"[„“\"'{_QUOTE}»«(\[*_–—\-•>#`\s]*")
 #: opening marks that cannot be closing ones: they show a boundary even without a space before them
 _SURE_OPENING: Final = frozenset("„([–—•#")
 _CLOSING: Final = frozenset(")”“\"»«*_'`" + _QUOTE)
-_ABBREVIATIONS: Final = frozenset({"pl", "kb", "ún", "ill", "max", "min"})
-_MAX_ABBREVIATION: Final = 3
+#: the full stop of these is never a boundary
+_ABBREVIATIONS: Final = frozenset({"pl", "kb", "ún", "ill", "max", "min", "dr", "id", "ifj", "özv"})
+#: the full stop of these is no boundary before a lowercase word (`kft`, `stb` have no vowel)
+_SHORTENED: Final = frozenset({
+    "okl", "prof", "old", "fej", "inc", "tel", "ford", "ált", "isk", "kir", "ker", "közp",
+    "jan", "febr", "márc", "ápr", "máj", "jún", "júl", "aug", "szept", "okt", "nov", "dec",
+})  # fmt: skip
+_VOWELS: Final = frozenset("aáeéiíoóöőuúüű")
+_MAX_WORD_READ: Final = 7
 #: `vezető.Targoncát` and `vezető.A csapat` miss a space; `Node.Js`, `ASP.NET`, `B.Sc` are names
-_NEXT_WORD: Final = re.compile(r"[^\W\d_]{1,4}")
-_NAME_ENDINGS: Final = frozenset({"js", "net", "io", "ai", "hu", "com"})
-_MIN_WORD_BEFORE: Final = 3
+_NEXT_WORD: Final = re.compile(r"[^\W\d_]{1,5}")
+_NAME_ENDINGS: Final = frozenset({"js", "net", "io", "ai", "hu", "eu", "com", "org", "html"})
+_MIN_WORD: Final = 3
 _LOOK_BACK: Final = 8
+#: the number of a list item (`2. A jelölt ...`) is no sentence and no claim
+_LIST_MARKER: Final = re.compile(r"\s*(?:[\-*•–>]\s+)?[0-9]{1,2}[.)]\s+")
+#: full-width and small forms of the closing marks, and the space that is none
+_PLAIN_MARKS: Final = str.maketrans(
+    {0xFF0E: ".", 0x3002: ".", 0xFF61: ".", 0xFE52: ".", 0x2024: ".", 0xFF01: "!", 0xFE57: "!"}
+    | {0xFF1F: "?", 0xFE56: "?", ord(BLANK): " "}
+)
 
 
 def _last_word(line: str, end: int) -> str:
-    """The last letters before `end`, at most one more than the longest abbreviation."""
+    """The last letters before `end`, in lowercase: at most `_MAX_WORD_READ` of them."""
     start = end
-    while start > 0 and end - start <= _MAX_ABBREVIATION and line[start - 1].isalpha():
+    while start > 0 and end - start < _MAX_WORD_READ and line[start - 1].isalpha():
         start -= 1
     return line[start:end].casefold()
 
 
 def _is_abbreviation(line: str, mark: re.Match[str]) -> bool:
     return mark[0] == "." and _last_word(line, mark.start()) in _ABBREVIATIONS
+
+
+def _is_whole_word(word: str) -> bool:
+    """Whether a full stop after `word` ends a sentence rather than an abbreviation."""
+    return len(word) >= _MIN_WORD and word not in _SHORTENED and not _VOWELS.isdisjoint(word)
+
+
+def _without_list_marker(line: str) -> str:
+    """The line without its list number; `3. helyen végzett` is an ordinal and stays."""
+    marker = _LIST_MARKER.match(line)
+    if marker is None:
+        return line
+    opening = _OPENING.match(line, marker.end())
+    first = line[opening.end() : opening.end() + 1] if opening else ""
+    return line[marker.end() :] if first.isupper() else line
 
 
 def _follows_citation(line: str, at: int) -> bool:
@@ -131,22 +164,28 @@ class _Line:
         """Whether a new sentence starts at `after`, when no citation decides it."""
         if _is_abbreviation(self.line, mark):
             return False
-        first = self.line[after]
-        touching = after == end
-        if touching and first not in _SURE_OPENING:
-            # no space: `2.5`, `Node.js`, `vezető.Targoncát`
-            following = _NEXT_WORD.match(self.line, after)
-            return (
-                first.isupper()
-                and following is not None
-                and following[0].casefold() not in _NAME_ENDINGS
-                and len(_last_word(self.line, mark.start())) >= _MIN_WORD_BEFORE
-            )
+        word = _last_word(self.line, mark.start())
+        if after == end and self.line[after] not in _SURE_OPENING:
+            return self._misses_space(word, after)
         opening = _OPENING.match(self.line, after)
         at = opening.end() if opening else after
         if at >= len(self.line):
             return False
-        return self.line[at].isupper() or self.line[at].isdigit() or first == "["
+        first = self.line[at]
+        if first.isupper() or first.isdigit() or self.line[after] == "[":
+            return True
+        return first.isalpha() and (mark[0] != "." or _is_whole_word(word))
+
+    def _misses_space(self, word: str, after: int) -> bool:
+        """`vezető.Targoncát`, `vezető.szakács`, `vezető.5 éve`; not `2.5`, `Node.js`, `B.Sc`."""
+        if self.line[after].isdigit():
+            return _is_whole_word(word)
+        following = _NEXT_WORD.match(self.line, after)
+        if following is None or following[0].casefold() in _NAME_ENDINGS:
+            return False
+        if following[0][0].isupper():
+            return len(word) >= _MIN_WORD
+        return len(following[0]) >= _MIN_WORD and _is_whole_word(word)
 
     def sentences(self) -> list[_Sentence]:
         """The sentences; only the last one can be unfinished."""
@@ -160,6 +199,8 @@ class _Line:
             sources = _CITATIONS.match(self.line, self._skip_space(end))
             if sources is not None:
                 end, cited = self._skip_closing(sources.end()), True
+                again = _MARKS.match(self.line, end)  # `…, stb. [1].`
+                end = self._skip_closing(again.end()) if again else end
             after = self._skip_space(end)
             if after >= size:
                 finished = cited or not _is_abbreviation(self.line, mark)
@@ -172,16 +213,20 @@ class _Line:
 
 
 def _split(text: str) -> list[_Sentence]:
+    read = without_hidden(text).translate(_PLAIN_MARKS)
     return [
         sentence
-        for line in text.splitlines()
+        for line in read.splitlines()
         if line.strip()
-        for sentence in _Line(line).sentences()
+        for sentence in _Line(_without_list_marker(line)).sentences()
     ]
 
 
 def split_sentences(text: str) -> list[str]:
-    """The sentences of `text`, stripped, in order; a line break always ends a sentence."""
+    """The sentences of `text` in order, without hidden characters, outer spaces and list numbers.
+
+    A line break always ends a sentence.
+    """
     return [sentence.text for sentence in _split(text)]
 
 
@@ -191,9 +236,12 @@ def split_sentences(text: str) -> list[str]:
 _FORBIDDEN: Final = re.compile(
     r"(?:el|vissza)utasit"
     r"|alkalmatlan"
-    r"|\bnem (?:(?:is|lenne|volna|volt|tunik|igazan|feltetlenul|eleg|teljesen|kifejezetten) ){0,2}"
-    r"(?:javas(?:ol|l)|alkalmas|ajanl|megfelel|felel meg|erdemes)"
-    r"|\bne (?:hivja|vegye|alkalmazza|valassza)"
+    r"|\bnem (?!csak |csupan )(?:\w+ ){0,4}"
+    r"(?:javas(?:ol|l)|alkalmas|ajanl|megfelel|felel meg|erdemes|tanacsos|tesz eleget|hiv\w* be\b)"
+    r"|\bne (?:hiv|vegy|alkalmazz|valassz)"
+    r"|\bkizar(?!olag)|\bki (?:kell|kellene|lehet) zarni"
+    r"|\bfelesleges (?:behiv|meghiv|felven)"
+    r"|\breject|\bunsuitable|\bunfit\b|\bnot (?:\w+ ){0,2}(?:suitable|recommend)"
     r"|\bel (?:\w+ ){0,2}utasit(?!as)"
     r"|\butasit(?!as)\w* (?:\w+ ){0,2}el\b"
 )
@@ -202,12 +250,8 @@ _MAX_CITATION_DIGITS: Final = 9
 
 def _fold(text: str) -> str:
     """Lowercase, no accents, no invisible characters, every run of white space one space."""
-    decomposed = unicodedata.normalize("NFKD", text)
-    bare = "".join(
-        char
-        for char in decomposed
-        if not unicodedata.combining(char) and unicodedata.category(char) != "Cf"
-    )
+    decomposed = unicodedata.normalize("NFKD", latin_look_alikes(without_hidden(text)))
+    bare = "".join(char for char in decomposed if not unicodedata.combining(char))
     return " ".join(bare.casefold().split())
 
 
@@ -220,28 +264,42 @@ def _cited(sentence: str) -> list[int | None]:
     ]
 
 
+class _Support(NamedTuple):
+    """What a fact holds for the sentences that cite it."""
+
+    numbers: frozenset[str]
+    fractions: frozenset[str]
+
+
 class _Checker:
     """Judges sentences against one set of facts; the numbers of a fact are read once."""
 
     def __init__(self, facts: Mapping[int, str]) -> None:
         self._facts = facts
-        self._numbers: dict[int, frozenset[str]] = {}
+        self._support: dict[int, _Support] = {}
 
-    def _supports(self, number: int) -> frozenset[str]:
-        if number not in self._numbers:
-            self._numbers[number] = numbers(self._facts[number])
-        return self._numbers[number]
+    def _read(self, number: int) -> _Support:
+        if number not in self._support:
+            fact = self._facts[number]
+            self._support[number] = _Support(numbers(fact), fractions(fact))
+        return self._support[number]
+
+    def _is_supported(self, sentence: str, cited: set[int]) -> bool:
+        """Every number stands in a cited fact; a fraction as the same pair, if they have one."""
+        claim = _CITATION.sub(" ", sentence)
+        facts = [self._read(number) for number in cited]
+        pairs = frozenset[str]().union(*(fact.fractions for fact in facts))
+        known = pairs.union(*(fact.numbers for fact in facts))
+        return numbers(claim) <= known and (not pairs or fractions(claim) <= pairs)
 
     def reasons(self, sentence: _Sentence) -> tuple[DropReason, ...]:
         """Every reason to drop the sentence, in the order of `DropReason`; empty when it stays."""
         cited = _cited(sentence.text)
         known = {number for number in cited if number is not None and number in self._facts}
-        claimed = numbers(_CITATION.sub(" ", sentence.text))
-        supported = frozenset[str]().union(*(self._supports(number) for number in known))
         failed = {
             DropReason.NO_CITATION: not cited,
             DropReason.UNKNOWN_CITATION: any(number not in known for number in cited),
-            DropReason.UNSUPPORTED_NUMBER: not claimed <= supported,
+            DropReason.UNSUPPORTED_NUMBER: not self._is_supported(sentence.text, known),
             DropReason.TRUNCATED: not sentence.finished,
             DropReason.FORBIDDEN_PHRASE: _FORBIDDEN.search(_fold(sentence.text)) is not None,
         }

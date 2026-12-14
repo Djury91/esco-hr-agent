@@ -30,7 +30,8 @@ to them; the card log repeats them):
   never quotes the raw text.
 * **Unreadable** = nothing but whitespace, invisible characters and placeholders is left after
   masking and removal.
-* **The message** is only masked (T-14), exactly `mask_pii(message, source="message")`. Protected
+* **The message** is only masked (T-14), exactly `mask_pii(message, source="message")`, and loses
+  its invisible characters (text only the model would read; the package review). Protected
   attributes are not removed from it and injection marks are not applied to it: it is the user's
   own job description (DESIGN 4.2: `plan` reads the job from it; 14.2 item 3: routing comes from
   it), and the card's removal and marks are about CVs.

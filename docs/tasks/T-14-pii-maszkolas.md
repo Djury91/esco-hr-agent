@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-01 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-05-vedelem` |
 | Design-hivatkozás | `docs/DESIGN.md` § 14.1, 5.1 (`PiiFinding`, `pii_counts`); PRINCIPLES 6 |
 
@@ -26,6 +26,8 @@ Módosítható fájlok:
   csak a `PII_SOURCE` minta nyilvánossá tétele
   (DESIGN 17: a `guards/` a maszkolás és az ellenőrzők helye)
 - `tests/guard/test_pii.py`, `tests/guard/test_pii_false_negatives.py`, `tests/support/pii_cases.py`
+- az átnézés után: `src/esco_hr_agent/guards/characters.py`, `tests/guard/test_characters.py` (közös a T-15-tel és a
+  T-20-szal)
 
 Nem része a kártyának:
 
@@ -125,3 +127,4 @@ megadja a nyers szöveget és az eltávolítandó értékeket.
   - **Téves kitakarás, mérve:** a teljes magyar ESCO-szövegen (51 160 szöveg, 4,28 millió karakter) 3 kitakarás, ebből kettő valódi személynév. Az ESCO-megnevezésekre teszt is van. A 17 szintetikus CV-n minden név, e-mail és telefon eltűnt, más nem változott.
   - **Kimaradás, őszintén:** a javítások után írt, előre nem látott harmadik körben 40 példából elsőre 16-ban maradt valami; a javítás után 8-ban. Ez szándékosan nehéz példasor, nem arány valódi CV-ken.
   - **Ismert korlátok (nem javítjuk):** lista nélküli név folyó szövegben, címke nélkül; üzenetbe (nem CV-ként) bemásolt önéletrajz első sora; címke nélküli `88.04.17.` és `36 év`; utcanév közterület-jelleg nélkül („Alsószéktó 112.”); szóközökkel széttört e-mail; nullát helyettesítő O betű; bankszámlaszám (nincs rá fajta).
+- 2026-12-14, vezénylő: az 5. csomag átnézésének javítása. A maszkolás csak hat láthatatlan karaktert ismert, ezért például egy U+FE0F vagy U+200E az e-mail címben, a telefonszámban vagy a névben bent hagyta az adatot; a teljes szélességű (`＠`) és a cirill hasonmás betű is. Most a közös `characters.py` mondja meg, mit olvas az ember. 25 ilyen karakter van a tesztben, minden őrre. Ismert korlát marad: cégnév elején álló utónév („Anna Presszó”) helyőrző lesz; az illesztés ebből nem számol, csak a bizonyító sor lesz szegényebb.

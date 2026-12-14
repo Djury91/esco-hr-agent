@@ -9,6 +9,8 @@ from esco_hr_agent.graph import messages
 from esco_hr_agent.guards.pii_text import build_view
 
 _PLACEHOLDER: Final = re.compile(r"\[[A-ZÁÉÍÓÖŐÚÜŰ]+_\d+\]")
+#: how many times longer than the limit a raw CV may be (blank lines, protected fields)
+RAW_FACTOR: Final = 10
 _PLAIN_ID: Final = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -46,6 +48,16 @@ def is_plain_id(cv_id: str) -> bool:
 def has_content(masked_text: str) -> bool:
     """Whether anything but spaces, bullets and placeholders is left."""
     return any(char.isalnum() for char in _PLACEHOLDER.sub("", masked_text))
+
+
+def check_raw_cv(cv_id: str, raw: str, limit: int) -> InputStatus | None:
+    """A rejection for a raw text so long that no masking could bring it under `limit`.
+
+    It is checked before the masking, whose time grows with the raw text.
+    """
+    if len(raw) > limit * RAW_FACTOR:
+        return rejected(messages.cv_too_long(cv_id, limit))
+    return None
 
 
 def check_cv(cv: MaskedCv, limit: int) -> InputStatus | None:

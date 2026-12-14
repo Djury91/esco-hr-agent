@@ -3,17 +3,21 @@
 A field is a protected label followed by a colon and a value ("Nem: nő", "Szül. idő: 1979.02.28",
 "Gyermek(ek): 1 fő"). The label is found by looking back from a colon over a few words and
 comparing them with the label lists of `data/protected_*.txt`; the value runs to the next field,
-the next list separator or the end of the sentence. Every step looks at a bounded number of
-tokens, so a hostile line stays linear.
+the next list separator or the end of the sentence. A value that is one thing (an age, a gender)
+also ends at its first comma, any other before a comma that work follows: in `Kor: 34 év, Python`
+the language is not part of the age. What comes after is judged as a clause of its own. Every step
+looks at a bounded number of tokens, so a hostile line stays linear.
 """
 
 import re
 from bisect import bisect_right
 from functools import cache
+from itertools import takewhile
 from typing import Final, NamedTuple
 
 from esco_hr_agent.guards.pii_text import fold
-from esco_hr_agent.guards.protected_words import lexicon, word_set
+from esco_hr_agent.guards.protected_words import lexicon, readings, word_set
+from esco_hr_agent.guards.summary_numbers import numeral
 
 WORD, NUM, PUNCT = "word", "num", "punct"
 _APOSTROPHES: Final = "'" + chr(0x2019)
@@ -26,6 +30,17 @@ _ORDINAL_DIGITS: Final = 2
 _NO: Final = "nem"
 _BORN: Final = "szul"
 _MAX_GENDER_WORDS: Final = 3
+#: attributes whose value is one thing; a health or children field can be a list of protected ones
+_ONE_VALUE: Final = frozenset(
+    {"age", "gender", "marital_status", "religion", "citizenship", "children"}
+)
+#: a date of birth can be followed by the place, so its field is not one thing
+_BIRTH_LABELS: Final = ("szul", "birth", "born", "date", "dob")
+_WORK: Final = re.compile(
+    r"(?:tapasztalat|gyakorlat(?!i)|vegzettseg|szakkepz|jogositvany|experience|skills|qualif)\w*"
+)
+_WORK_REACH: Final = 12
+_VALUE_REACH: Final = 3
 
 
 class Tok(NamedTuple):
@@ -128,7 +143,58 @@ def _next_label_comma(tokens: list[Tok], index: int, colons: list[int]) -> bool:
     return all(tokens[i].kind == WORD for i in range(index + 1, colons[after]))
 
 
-def _value_end(tokens: list[Tok], colon: int, limit: int, colons: list[int]) -> int:
+def _work_follows(tokens: list[Tok], comma: int) -> bool:
+    """Whether the item after the comma says work: `, 5 év raktári tapasztalat`."""
+    for token in tokens[comma + 1 : comma + 1 + _WORK_REACH]:
+        if token.text in (",", ";", "|", "."):
+            return False
+        if token.kind == WORD and _WORK.fullmatch(token.folded):
+            return True
+    return False
+
+
+def _is_listed(token: Tok) -> bool:
+    """Whether the word is, or starts, something protected (`nős`, `élettársi kapcsolat`)."""
+    return token.kind == WORD and (bool(readings(token.text)) or token.folded in lexicon().phrases)
+
+
+def _is_number(token: Tok) -> bool:
+    return token.kind == NUM or numeral(token.text.casefold()) is not None
+
+
+def _protected_item(tokens: list[Tok], comma: int) -> bool:
+    """Whether the item after the comma is wholly protected: `, szerb`, `, born in Arad`."""
+    item = tokens[comma + 1 : comma + 1 + _VALUE_REACH]
+    if not item or item[0].folded.startswith(_BIRTH_LABELS):
+        return bool(item)
+    if item[0].folded in lexicon().phrases:
+        return True
+    words = [token for token in takewhile(lambda each: each.kind != PUNCT, item)]
+    return bool(words) and all(map(_is_listed, words))
+
+
+def _is_one_value(tokens: list[Tok], label: int, colon: int, attr: str) -> bool:
+    """Whether the field holds one plain value: `34 év`, `nős`; not `Házastárs: Tóth Zoltán`."""
+    if attr not in _ONE_VALUE or tokens[label].folded.startswith(_BIRTH_LABELS):
+        return False
+    value = tokens[colon + 1 : colon + 1 + _VALUE_REACH]
+    if attr == "children":  # `Gyermekek száma: 2`, not their names and ages
+        return len(value) > 1 and _is_number(value[0]) and value[1].text == ","
+    return attr == "gender" or any(map(_is_number if attr == "age" else _is_listed, value))
+
+
+def _ends_value(tokens: list[Tok], comma: int, colon: int, one_value: bool) -> bool:
+    """Whether the value of the field is complete at this comma."""
+    after = tokens[min(comma + 1, len(tokens) - 1)]
+    if tokens[comma].end == after.start or _protected_item(tokens, comma):
+        return False  # `34,5`; `magyar, szerb`
+    started = any(token.kind != PUNCT for token in tokens[colon + 1 : comma][:_VALUE_REACH])
+    return started and (one_value or _work_follows(tokens, comma))
+
+
+def _value_end(
+    tokens: list[Tok], colon: int, limit: int, colons: list[int], *, one_value: bool
+) -> int:
     """The index after the last token of the value that starts after `colon`."""
     last, depth = colon + 1, 0
     for index in range(colon + 1, limit):
@@ -136,6 +202,8 @@ def _value_end(tokens: list[Tok], colon: int, limit: int, colons: list[int]) -> 
         if token.text in _LIST_BREAKS or is_sentence_end(tokens, index):
             break
         if token.text == "," and _next_label_comma(tokens, index, colons):
+            break
+        if token.text == "," and depth == 0 and _ends_value(tokens, index, colon, one_value):
             break
         depth += (token.text == "(") - (token.text == ")")
         if depth < 0:
@@ -176,7 +244,8 @@ def find_fields(tokens: list[Tok]) -> list[Field]:
     fields: list[Field] = []
     for number, ((first, attr), colon) in enumerate(found):
         limit = found[number + 1][0][0] if number + 1 < len(found) else len(tokens)
-        last = _value_end(tokens, colon, limit, colons)
+        one_value = _is_one_value(tokens, first, colon, attr)
+        last = _value_end(tokens, colon, limit, colons, one_value=one_value)
         if _is_sentence(tokens, first, colon, last):
             continue
         attrs = _birth_attrs(tokens, colon + 1, last) if attr == "birth" else frozenset({attr})

@@ -112,12 +112,15 @@ class _Line:
     # --- the units of a token range -----------------------------------------------------------
 
     def units(self, low: int, high: int, depth: int) -> list[_Unit]:
+        """The units in order. Every branch moves `index` on, so the loop ends on any text."""
         found: list[_Unit] = []
         index = low
         while index < high:
-            if index in self.fields and self.fields[index].last <= high:
-                found.append(self._field_unit(self.fields[index]))
-                index = self.fields[index].last
+            if index in self.fields:
+                # a field can run past the end of its parenthesis: `(Kor: szül.))`
+                last = min(self.fields[index].last, high)
+                found.append(self._field_unit(self.fields[index]._replace(last=last)))
+                index = last
             elif index in self.pairs and self.pairs[index] < high:
                 found.append(self._group_unit(index, self.pairs[index], depth))
                 index = self.pairs[index] + 1

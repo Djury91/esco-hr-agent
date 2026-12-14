@@ -8,7 +8,8 @@ attach word. The same words without such a structure are about the work and stay
 ("Cukorbetegek diétás étrendje", "Református Általános Iskola").
 
 The result is a `Verdict`: the whole clause goes, only some words (a modifier such as `34 éves`
-in "Egy 34 éves szakács vagyok") go, or the clause is `pending` (a word that is only sometimes
+in "Egy 34 éves szakács vagyok", a circumstance such as `Gyermekem születése után` in front of what
+the applicant did) go, or the clause is `pending` (a word that is only sometimes
 protected, such as `nő`, that goes when its neighbour in a list does).
 """
 
@@ -73,6 +74,18 @@ _HALF: Final = frozenset({"felig", "reszben", "half"})
 _FAMILY_ATTRS: Final = frozenset({"origin", "religion"})
 #: words that may stay alone before a removed chain without meaning anything ("Tíz éve")
 _TIME_WORDS: Final = frozenset({"eve", "evek", "ota", "honapja", "honap", "mulva", "ev", "reg"})
+#: `Gyermekeim mellett végeztem el …`: when it was, not what it was
+_CIRCUMSTANCE: Final = frozenset({"mellett", "utan", "elott", "ota", "kozben", "alatt", "idejen"})
+_EVENTS: Final = frozenset(
+    {"szuletese", "nevelese", "gondozasa", "apolasa", "gondozas", "nevelo", "halala", "betegsege"}
+)
+_CIRCUMSTANCE_KINDS: Final = frozenset({"poss", "kin", "phrase", "whole"})
+#: `After my daughter was born I …`, `While raising my two sons I …`
+_ENGLISH_LEAD: Final = frozenset(
+    {"after", "before", "since", "while", "when", "raising", "having", "caring", "for"}
+)
+_BORN: Final = ("was", "born")
+_MIN_REST: Final = 2
 _YEAR: Final = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
 _YEAR_REACH: Final = 40
 
@@ -421,7 +434,52 @@ class _Clause(ClauseWords):
             ]
         return found
 
+    # --- a circumstance of the work -----------------------------------------------------------
+
+    def _circumstances(self) -> list[Chunk]:
+        """The protected pieces that only say when: `A két kisfiam nevelése közben`."""
+        found: list[Chunk] = []
+        for chunk in self.chunks:
+            if chunk.kind not in _CIRCUMSTANCE_KINDS:
+                continue
+            first, last = chunk.first, chunk.last
+            low = found[-1].last if found else 0
+            if self._at(first - 1) in _ENGLISH_LEAD:
+                while first > low and self._at(first - 1) in _ENGLISH_LEAD:
+                    first -= 1
+                last += len(_BORN) if tuple(self.fold[last : last + 2]) == _BORN else 0
+            else:
+                last += self._at(last) in _EVENTS
+                if self._at(last) not in _CIRCUMSTANCE:
+                    continue
+                last += 1
+                while first > low and (
+                    self._neutral(first - 1) or self._is_numeral(first - 1, only_ages=False)
+                ):
+                    first -= 1
+            found.append(chunk._replace(first=first, last=last))
+        return found
+
+    def _without_circumstances(self) -> Verdict | None:
+        """Only the circumstances go, when what is left says work and nothing protected."""
+        found = self._circumstances()
+        if not found:
+            return None
+        gone = {index for chunk in found for index in range(chunk.first, chunk.last)}
+        rest = [word for index, word in enumerate(self.words) if index not in gone]
+        passed = self.glue | word_set("copula")
+        if sum(word.folded not in passed for word in rest) < _MIN_REST:
+            return None
+        if _Clause(self.text, rest).judged().kind != NONE_VERDICT:
+            return None
+        spans = tuple((self.words[c.first].start, self.words[c.last - 1].end) for c in found)
+        return Verdict(MODS_VERDICT, frozenset(c.attr for c in found), spans)
+
     def verdict(self) -> Verdict:
+        """The verdict; a circumstance of the work goes alone."""
+        return self._without_circumstances() or self.judged()
+
+    def judged(self) -> Verdict:
         """The clause as a whole, in the order: said whole, copula, list item, modifiers."""
         if self._mothers_name():
             return Verdict(WHOLE_VERDICT, frozenset({"mothers_name"}))

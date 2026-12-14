@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-05, T-06, T-14 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-05-vedelem` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (1.), 4.3, 5.1, 8.1 (bemeneti korlátok), 13, 14.1–14.3; ADR-013 (Amit a kód eldob) |
 
@@ -26,6 +26,8 @@ Módosítható fájlok:
 - `src/esco_hr_agent/graph/messages.py` (az elutasítás szövegei)
 - `src/esco_hr_agent/guards/pii_patterns.py` (az `is_experience` közös lett a T-14-gyel)
 - `src/esco_hr_agent/graph/nodes/guard.py` (a T-06 minimális változatának cseréje)
+- az átnézés után: `src/esco_hr_agent/guards/characters.py`, `tests/guard/test_characters.py` (közös a T-14-gyel és
+  a T-20-szal)
 - `tests/support/guard.py`, `tests/support/protected_cases.py`, `tests/support/injection_cases.py`
 - `tests/graph/test_skeleton_e2e.py` (a váz egy tesztje: a két CV bekerül a nyers tárba)
 - `tests/guard/test_protected.py`, `tests/guard/test_injection.py`, `tests/guard/test_cv_lines.py`,
@@ -162,3 +164,17 @@ Nem része a kártyának:
   - **Lassú bemenet:** tagolatlan, ismétlődő szövegen (`szülési szabadság` ×10 000, `anyám Erdély` ×12 000, `fotó` ×30 000) az idő négyzetesen nőtt, percekig futott volna. A mondatrész tényeit most egyszer számoljuk; 21 ilyen minta közül a leglassabb 1,7 s (kb. 170 000 karakter), hét bekerült a tesztbe.
   - `protected_clause.py` kettévált (`protected_chunks.py`: mi védett; `protected_clause.py`: rólam szól-e).
   - **Ismert korlátok:** magában álló szám zárójelben (`Szakács (39)`), `Sz.: Miskolc, 1988.`, `I am an Indian national with …`, `Raised Catholic`, `Vesebetegség miatt …`, politikai nézet (nincs a DESIGN 14.3 listáján); a nemi irányultság szavai a nemhez számítanak. Következmény: a kivétel a méltányosság egyik rétege, nem a biztosítéka. Az illesztés védett adat nélkül is csak ESCO-készséget és bizonyító sort lát (T-16–T-18); ami bent marad, azt a modell olvashatja, a pontszámba nem számít. A friss mondatokon mért arány helye: T-41 (mérő) és T-48 (README, korlátok).
+- 2026-12-14, vezénylő: az 5. csomag átnézésének javításai (előbb a tesztek):
+  - **Végtelen ciklus:** a `(Kor: szül.))` típusú sorban (egy mező túlfut a zárójelén) a `remove_protected` soha nem állt meg, vagyis egyetlen CV megakaszthatta volna a kiszolgálót. Az eredeti kódban is benne volt; a tesztek, a mérőkészletek és az átnéző 6 000 véletlen bemenete sem találta meg, az én célzott keverékem 60 000-ből háromszor. A ciklus minden ága most továbblép, 20 000 véletlen sor bekerült a tesztbe.
+  - **A kivétel elvitte a szakmai részt** (az átnéző 5. találata, súlyosabb, mint ahogy a fenti korlát írta): `Kor: 34 év, Python, SQL` egésze üres sor lett, és a „Gyermekeim mellett végeztem el az Excel-tanfolyamot” is. Így éppen az veszített bizonyítékot, aki a családját említi. Most a mező ott ér véget, ahol az értéke, és a körülmény (`… mellett / születése után / óta / közben`) egyedül megy ki, ha a maradék szakmai és nem védett. A „miatt” kivétel: ott az ok maga a védett adat, ezért az egész megy.
+
+    | Saját készlet (szivárog / szakmai veszteség) | A javítás előtt | Első futás a javítás után | Végül |
+    |---|---|---|---|
+    | 39 mondat, a javítás előtt írva | 4 / 22 | 2 / 0 | 0 / 0 |
+    | 36 mondat, a javítás után írva (**vak**) | 1 / 25 | **2 / 4** | 0 / 0 |
+
+    A korábbi három készlet számai nem romlottak (1, 2 és 5 szivárgás).
+  - **A `Nem: nő, 12 év vezetői tapasztalat` sorban bent maradt a nem:** javítva, a mezőt már csak az első vesszőig nézi.
+  - **Láthatatlan és hasonmás karakterek:** közös modul (`characters.py`). Az injekciójelzés, a hamis sorszám és a maszkolás is az olvasható alakot nézi; új minták: „disregard / forget … above”, „felejts el minden…”, „system prompt”. Az üzenet láthatatlan karakterek nélkül kerül az állapotba (bemásolt hirdetésben csak a modell által olvasott szöveg is lehet).
+  - **Nyers CV felső korlátja:** a korlát tízszerese (60 000 karakter) fölött a kapu a maszkolás előtt elutasít.
+  - **Nem javítva, okkal:** ártatlan sor is kaphat injekciójelzést (`AI: TensorFlow`, `System: SAP`). A jelzés zártan hibázik: a sor a promptból kimarad, de a felület mutatja, és az ember jelölhet rá készséget (DESIGN 14.2/4, T-27 AC-4); az arányát a T-41 méri. A `limits.py` a `graph/messages.py`-ból veszi a szövegeket: nincs körkörös import, marad. Az üzenetben álló védett elvárás („csak 30 év alatti nőt”): T-48, korlátok.

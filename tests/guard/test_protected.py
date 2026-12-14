@@ -5,6 +5,7 @@ The cases are many and freely worded (see `tests/support/protected_cases.py` for
 what "tidy" means and the other decisions); the loops report every failing case, not the first.
 """
 
+import random
 import time
 from collections.abc import Mapping
 from pathlib import Path
@@ -344,7 +345,30 @@ _HOSTILE = {
     "copulas": "vagyok x református y " * 6_000,
     "English copulas": "I am x young y " * 10_000,
     "conditions": "élek asztma " * 12_000,
+    "circumstances": "két gyermekem mellett " * 8_000,
+    "English circumstances": "after my daughter was born " * 6_000,
+    "values without end": "Kor: 34 " + ", x " * 25_000,
+    "protected values": "Állampolgárság: " + "magyar, szerb, " * 8_000,
 }
+
+
+@pytest.mark.parametrize("line", [":( : nő Kor:szül.)) :", "nős :(( szül. ) : :", "(Kor: szül.))"])
+def test_ac1_any_mixture_of_labels_and_brackets_comes_to_an_end(line: str) -> None:
+    """A field that ran past its closing bracket kept the loop on one token for ever."""
+    assert _remove(f"Szakács\n{line}\nPék")[0].splitlines()[0] == "Szakács"
+
+
+def test_ac1_the_loop_over_a_line_always_moves_on() -> None:
+    """The same with random lines: every one is answered, and cleaning again finds nothing new
+    to loop on. A hang would show as the time limit of the CI job, so the count is moderate."""
+    rng = random.Random(15)
+    blocks = [
+        "(", ")", "(", ")", ":", ",", ".", ";", "|", "-", "Kor:", "Nem:", "nő", "34", "szül.",
+        "Családi állapot:", "nős", "Egészség: jó", "Eger", "Python", "gyermekem", "mellett", " ",
+    ]  # fmt: skip
+    for _ in range(20_000):
+        line = "".join(rng.choice(blocks) + rng.choice(["", " "]) for _ in range(rng.randint(1, 9)))
+        _remove(line)
 
 
 @pytest.mark.parametrize("name", list(_HOSTILE))

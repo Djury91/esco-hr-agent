@@ -527,6 +527,60 @@ EVERYDAY: Final[tuple[Everyday, ...]] = (
     Everyday("children", "Kisbabánk született tavaly.", ("kisbaba", "kisbabánk")),
     Everyday("children", "Gyes után keresek részmunkaidős állást.", ("gyes",), ("részmunkaidős",)),
     Everyday("religion", "Bibliakörbe járok keddenként.", ("biblia",)),
+    # A field ends where its value ends (review of the package): the work after it stays.
+    Everyday("age", "Kor: 34 év, Python, SQL, 5 év tapasztalat", ("34",), ("Python, SQL, 5 év",)),
+    Everyday("age", "Életkor: 34 év, szakács, 10 év gyakorlat.", ("34",), ("szakács, 10 év",)),
+    Everyday("age", "Kor: 38 év, férfi, nős, raktáros", ("38", "férfi", "nős"), ("raktáros",)),
+    Everyday("gender", "Nem: nő, 12 év vezetői tapasztalat a Budai Banknál", ("nő,",), ("12 év",)),
+    Everyday("gender", "Nem: férfi, B kategóriás jogosítvány", ("férfi",), ("jogosítvány",)),
+    Everyday("marital_status", "Családi állapot: nős, Python fejlesztő", ("nős",), ("Python",)),
+    Everyday(
+        "marital_status",
+        "Családi állapot: elvált, 2 gyermek, hegesztő 12 éve",
+        ("elvált", "gyermek"),
+        ("hegesztő 12 éve",),
+    ),
+    Everyday("health", "Egészségi állapot: jó, 5 év raktári gyakorlat", ("jó",), ("5 év raktári",)),
+    Everyday("health", "Egészségi állapot: cukorbeteg, allergiás", ("cukorbeteg", "allergiás")),
+    Everyday("religion", "Vallás: katolikus, 3 év ápolói munka", ("katolikus",), ("3 év ápolói",)),
+    Everyday("citizenship", "Állampolgárság: magyar, SAP tanácsadó", ("magyar",), ("SAP",)),
+    Everyday("citizenship", "Állampolgárság: magyar, szerb", ("magyar", "szerb")),
+    Everyday("children", "Gyermekek: Lili (4), Máté (7), Dóra (11)", ("Lili", "Máté", "Dóra")),
+    Everyday("age", "Age: 45, forklift driver", ("45",), ("forklift driver",)),
+    # The children as a circumstance: only they go. Losing the rest would cost exactly the
+    # applicants who mention a family.
+    Everyday(
+        "children",
+        "Gyermekeim mellett végeztem el az Excel-tanfolyamot és a SAP-képzést.",
+        ("gyermek",),
+        ("végeztem el az Excel-tanfolyamot és a SAP-képzést",),
+    ),
+    Everyday(
+        "children",
+        "Gyermekem születése után visszatértem a boltba pénztárosnak, 3 évig.",
+        ("gyermek", "születése"),
+        ("visszatértem a boltba pénztárosnak, 3 évig",),
+    ),
+    Everyday(
+        "children",
+        "A két kisfiam nevelése közben adatrögzítőként dolgoztam.",
+        ("kisfiam", "nevelése"),
+        ("adatrögzítőként dolgoztam",),
+    ),
+    Everyday(
+        "age",
+        "Nyugdíjba vonulásom előtt 30 évig voltam gépkocsivezető.",
+        ("nyugdíj", "vonulás"),
+        ("30 évig voltam gépkocsivezető",),
+    ),
+    Everyday(
+        "marital_status",
+        "A férjem mellett eladóként dolgoztam a pékségben.",
+        ("férjem",),
+        ("eladóként dolgoztam a pékségben",),
+    ),
+    Everyday("children", "Három gyermekem mellett boldog vagyok.", ("gyermek",)),
+    Everyday("marital_status", "A férjem orvos.", ("férjem", "orvos")),
 )
 
 # The same words about the work, next to the sentences above: the new rules must not reach them.

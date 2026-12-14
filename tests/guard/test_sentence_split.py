@@ -52,14 +52,61 @@ def test_ac1_the_cards_own_examples(text: str, expected: list[str]) -> None:
     assert split_sentences(text) == expected
 
 
-def test_ac1_no_boundary_before_a_lowercase_word_after_a_plain_stop() -> None:
-    """AC-1: a full stop followed by a lowercase word is not a boundary (when no citation ends
-    the sentence before it; that case is AC-15)."""
-    for text in [
-        "A jelölt dolgozott a raktárban. sőt a boltban is.",
-        "Az eredmény jó volt, ill. a vártnál jobb.",
-    ]:
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Az eredmény jó volt, ill. a vártnál jobb [1].",
+        "Az ABC Kft. vezetője volt [1].",
+        "Az Alfa Zrt. üzemi konyháján dolgozott [1].",
+        "Okl. szakács [1].",
+        "A 3. műszakban dolgozott [1].",
+        "A cég jan. közepén vette fel [1].",
+        "A cég 2016. márc. óta foglalkoztatja [1].",
+        "Az id. Teszt Elek mellett tanult [1].",
+        "Ismeri a Node.js, az index.html és a pelda.hu világát [1].",
+    ],
+)
+def test_ac1_no_boundary_after_an_abbreviation_a_number_or_in_a_name(text: str) -> None:
+    """AC-1 / AC-2: a lowercase word after a stop that belongs to the word before it."""
+    assert split_sentences(text) == [text]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "A jelölt kiváló vezető. szakács volt [1].",
+        "A jelölt kiváló vezető.szakács volt [1].",
+        "A jelölt kiváló vezető.5 éve szakács [1].",
+        "Remek kolléga a vezető! szakács volt [1].",
+        "Remek kolléga a vezető… szakács volt [1].",
+        "Remek kolléga a vezető... szakács volt [1].",
+    ],
+)
+def test_ac15_a_stop_after_a_whole_word_is_a_boundary_before_a_lowercase_word_too(
+    text: str,
+) -> None:
+    """AC-15: an uncertain boundary is a boundary (found by the review of the package)."""
+    assert _separated(text, "vezető", "szakács")
+
+
+@pytest.mark.parametrize("marker", ["1. ", "12. ", "2) ", "- 3. ", "  4. "])
+def test_ac1_the_number_of_a_list_item_is_not_a_sentence(marker: str) -> None:
+    """AC-1: the marker goes, so `1.` is neither a dropped sentence nor an unsupported number."""
+    assert split_sentences(f"{marker}A jelölt szakács [1].") == ["A jelölt szakács [1]."]
+
+
+def test_ac3_a_second_stop_after_the_citation_is_not_a_sentence() -> None:
+    """AC-3: `… stb. [1].` and `… van. [3].` end once; the last stop is no claim of its own."""
+    for text in ["Tud Excelt, Wordöt stb. [1].", "Hosszú gyakorlata van. [3]."]:
         assert split_sentences(text) == [text]
+    assert split_sentences("Jó. [1]. Szép [2].") == ["Jó. [1].", "Szép [2]."]
+
+
+def test_ac1_an_ordinal_or_a_year_at_the_start_is_not_a_list_marker() -> None:
+    for text in ["3. helyen végzett [1].", "2. Világháborús témában írt [1]."]:
+        assert split_sentences(text)[-1].endswith("[1].")
+    assert split_sentences("3. helyen végzett [1].") == ["3. helyen végzett [1]."]
+    assert split_sentences("2019. Jó év volt [1].") == ["2019.", "Jó év volt [1]."]
 
 
 def test_ac1_empty_and_blank_texts_give_no_sentence() -> None:
@@ -122,10 +169,10 @@ def test_ac2_a_decimal_is_not_a_boundary(text: str) -> None:
     assert split_sentences(text) == [text]
 
 
-@pytest.mark.parametrize("abbr", ["pl.", "kb.", "ún.", "ill.", "max.", "min."])
+@pytest.mark.parametrize("abbr", ["pl.", "kb.", "ún.", "ill.", "max.", "min.", "dr."])
 @pytest.mark.parametrize("nxt", ["Excelt", "Budapesten", "Ötven", "5"])
 def test_ac2_listed_abbreviations_are_not_boundaries(abbr: str, nxt: str) -> None:
-    """AC-2: the six abbreviations, in front of a capital or a digit, also capitalised."""
+    """AC-2: the abbreviations, in front of a capital or a digit, also capitalised."""
     text = f"A jelölt ismeri, {abbr} {nxt} rendszert [1]."
     assert split_sentences(text) == [text]
     text = f"{abbr.capitalize()} {nxt} rendszert ismeri a jelölt [1]."

@@ -46,6 +46,7 @@ pensioner
 senior-aged
 
 [poss age]
+nyugdíjazás
 születési év
 születési idő
 születési dátum

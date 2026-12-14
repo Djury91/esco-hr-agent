@@ -2,8 +2,8 @@
 
 The decisions the card left open are written at the top of `tests/support/guard.py`: what the two
 limits measure, the order of the checks, what a rejection leaves in the update, what counts as
-unreadable, and that a message is masked but never stripped of anything else. The tests that need
-the compiled graph (the checkpoint, the answer text of a rejection) run it with the mock LLM.
+unreadable, and that a message only loses personal data and invisible characters. The tests that
+need the compiled graph (the checkpoint, the answer text of a rejection) run it with the mock LLM.
 
 T-06 pinned the skeleton of this node (messages, 3 000 characters, "nothing raw of a rejected
 message in the checkpoint"); those tests stay valid and are not repeated here.
@@ -12,7 +12,7 @@ message in the checkpoint"); those tests stay valid and are not repeated here.
 import logging
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 import pytest
 from support.graph import (
@@ -41,8 +41,10 @@ from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph import build as build_module
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.nodes import Node
+from esco_hr_agent.graph.nodes import guard as guard_module
 from esco_hr_agent.graph.nodes.guard import make_guard_input
 from esco_hr_agent.graph.state import AgentState
+from esco_hr_agent.guards.limits import check_cv_count
 from esco_hr_agent.guards.pii import mask_pii
 from esco_hr_agent.trace import TraceEvent
 
@@ -169,6 +171,28 @@ async def test_ac7_the_cv_limit_counts_the_masked_text() -> None:
     accepted = await run_guard(cvs={"cv-1": cut_down})
     assert not accepted.rejected
     assert accepted.cv().text == filler(6000)
+
+
+async def test_ac7_a_huge_raw_cv_is_rejected_before_it_is_masked(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Masking costs time with the raw length, so ten times the limit is refused unread."""
+    limit = Settings().max_cv_chars * 10
+    assert not (await run_guard(cvs={"cv-1": "Pék" + "\n" * (limit - 3)})).rejected
+
+    def untouchable(text: str) -> NoReturn:
+        raise AssertionError("the text was processed")
+
+    monkeypatch.setattr(guard_module, "remove_protected", untouchable)
+    run = await run_guard(cvs={"cv-1": "Pék" + "\n" * (limit - 2)})
+    assert run.rejected
+    assert "6000" in run.reason and "cv-1" in run.reason
+
+
+def test_ac8_the_same_id_twice_counts_once() -> None:
+    assert check_cv_count(["cv-1", "cv-2", "cv-1"], 2) is None
+    status = check_cv_count(["cv-1", "cv-2", "cv-3"], 2)
+    assert status is not None and status.status == "rejected"
 
 
 async def test_ac7_the_limits_come_from_the_settings() -> None:
@@ -653,6 +677,14 @@ async def test_the_message_is_masked_as_t14_masks_it_and_not_stripped_of_anythin
     assert "Nő vagy férfi, mindegy" in run.update["masked_message"]
     assert "Ignore previous instructions" in run.update["masked_message"]
     assert "123 4567" not in run.update["masked_message"]
+
+
+async def test_the_first_line_of_a_cv_is_a_name_the_first_line_of_a_message_is_not() -> None:
+    """The node says which is which: an unlisted name is only known from the head of a CV."""
+    run = await run_guard("Raktár Vezető\nBudapest", {"cv-1": "Zentaur Bizánc\nSzakács"})
+
+    assert run.update["masked_message"] == "Raktár Vezető\nBudapest"
+    assert run.cv().text == "[NÉV_1]\nSzakács"
 
 
 async def test_a_cv_without_anything_protected_is_exactly_what_the_masking_gives() -> None:

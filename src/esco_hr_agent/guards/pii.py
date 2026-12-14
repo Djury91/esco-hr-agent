@@ -5,8 +5,8 @@ first line of defence: only the masked text may reach a model.
 
 How it works, in four steps:
 
-1. The text is read through a *view*: Unicode composed (NFC), invisible characters (soft hyphen,
-   zero-width characters) dropped, no-break spaces turned into spaces. Every character of the view
+1. The text is read through a *view*: Unicode composed (NFC), hidden characters dropped, no-break
+   spaces, full-width and look-alike letters in their plain form. Every character of the view
    remembers where it came from, so the masked text is built from the original, and everything
    that is not masked stays byte for byte.
 2. Finders look for the values (`pii_patterns`): URLs, e-mails, labelled numbers, addresses,

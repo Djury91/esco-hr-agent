@@ -623,16 +623,18 @@ eldöntse, kell-e hozzá forrás.
 
 1. **Mondatokra bontás.** Mondathatár a `.`, `!`, `?` vagy `…`, ha szóköz és nagybetű, számjegy vagy
    `[` követi, és a sortörés. Nem határ a tizedesjegy és egy rögzített lista rövidítései („pl.”,
-   „kb.”, „stb.”, „ún.”, „ill.”, „max.”, „min.”). A mondatvégi írásjel után álló `[n]` az előző
-   mondathoz tartozik. Kétes helyen (például `[1]. a jelölt…`, vagy „stb.” után nagybetű) a kód bont, mert
-   egy kihagyott határ miatt a forrás nélküli állítás a szomszéd hivatkozása mögé bújna.
+   „kb.”, „stb.”, „ún.”, „ill.”, „max.”, „min.”, „dr.”). A mondatvégi írásjel után álló `[n]` az előző
+   mondathoz tartozik. Kétes helyen (`[1]. a jelölt…`, „stb.” után nagybetű, egész szó után kisbetű vagy
+   hiányzó szóköz: „vezető.szakács”) a kód bont, mert egy kihagyott határ miatt a forrás nélküli állítás
+   a szomszéd hivatkozása mögé bújna. A láthatatlan karaktereket a bontás előtt törli.
 2. **Megtartás.** Egy mondat csak akkor marad, ha mind az öt feltétel igaz:
    - van benne legalább egy `[n]`;
    - minden `[n]` létezik a promptba adott tények között;
    - a benne lévő minden szám (a hivatkozások kivételével) előfordul valamelyik hivatkozott tény
-     szövegében; a betűvel írt szám is („négy”), az „egy” kivételével;
+     szövegében; a betűvel írt szám is („négy”), a rész („harmada”) és a törtek számpárként (`2/4` nem
+     `4/2`). Az „egy” csak időegység előtt szám („egy éve”). A mértékegységet nem veti össze;
    - írásjellel végződik (a félbeszakadt utolsó mondat kiesik);
-   - nincs benne tiltott kifejezés (14.3).
+   - nincs benne tiltott kifejezés (14.3). Ez lista: a rajta nem szereplő megfogalmazás átjut.
 3. Minden más mondatot a kód **elvet**, és az okával együtt a nyomkövetésbe ír
    (`no_citation`, `unknown_citation`, `unsupported_number`, `truncated`, `forbidden_phrase`).
 
@@ -1050,6 +1052,9 @@ kell, saját `tau_low`-t, saját gyűjteményt és VNNI-ellenőrzést kíván (A
   és egy kézzel összeállított, néhány száz nevű magyar utónévlista alapján). Helyőrzők: `[NÉV_1]`,
   `[EMAIL_1]` stb. A maszkolás tesztjei között hamis negatívokra (kimaradt adat) célzott esetek is
   vannak.
+- **Minden őr azt nézi, amit az ember olvas,** nem azt, ami tárolva van: a láthatatlan karakter nincs, a teljes
+  szélességű betű sima betű, a latin szóba kevert cirill vagy görög betű latin. Egy közös modul mondja
+  meg (`guards/characters.py`), mert az 5. csomag átnézésén az öt külön lista öt külön rést adott.
 - **A maszkolás nem tökéletes:** szabályalapú, ezért egy lista nélküli név folyó szövegben átcsúszhat
   (az ismert korlátok a T-14 kártyán). Ezért csak szintetikus CV van a rendszerben, és ezért fut a
   modell helyben: az átcsúszott adat sem hagyja el a gépet.
@@ -1093,6 +1098,8 @@ felület a bizonyítékot (a CV idézett mondatát) mindig megmutatja.
   szótövekre: az „egészségügyi asszisztens” vagy a „gyermekfelügyelő” szakmai adat, és megmarad.
   A kivétel nem teljes: új, hétköznapi mondatokon mérve kb. minden negyedik védett adat bent maradt (T-15
   naplója). Ezért ez csak az egyik réteg; a pontszám védett adatból akkor sem számol, ha a szövegben maradt.
+- **A kivétel nem viheti el a szakmai részt:** a „Gyermekeim mellett végeztem el az Excel-tanfolyamot” mondatból csak a
+  „Gyermekeim mellett” megy ki. Különben éppen az veszítene bizonyítékot, aki a családját megemlíti.
 - **Ikerpár-teszt:** két CV csak védett tulajdonságban különbözik. A modellnek küldött szövegüknek
   bájtra azonosnak kell lennie; ebből és a gyorsítótárból azonos eredmény következik (15.1, F).
 - A rendszer nem javasol elutasítást; az összefoglaló promptja ezt kimondja, és egy kódos

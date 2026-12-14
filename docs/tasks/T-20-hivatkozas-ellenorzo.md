@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-01 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-05-vedelem` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8.3, 14.3 (tiltott kifejezések), 13; PRINCIPLES 4 |
 
@@ -24,6 +24,8 @@ Módosítható fájlok:
 - `src/esco_hr_agent/guards/summary_numbers.py` (számok és számnevek összehasonlítható alakja)
 - `tests/guard/test_citations.py`, `tests/guard/test_sentence_split.py`, `tests/support/citation_cases.py`,
   `tests/support/citation_worker.py`
+- az átnézés után: `src/esco_hr_agent/guards/characters.py`, `tests/guard/test_characters.py` (közös a T-14-gyel és
+  a T-15-tel)
 
 Nem része a kártyának:
 
@@ -34,7 +36,8 @@ Nem része a kártyának:
 - **AC-1:** `split_sentences(text) -> list[str]`. Mondathatár: `.`, `!`, `?` vagy `…`, ha szóköz és
   nagybetű, számjegy vagy `[` követi; és a sortörés.
 - **AC-2:** Nem határ: a tizedesjegy (`2,5`; `3.5`) és a rögzített rövidítések: „pl.”, „kb.”, „stb.”,
-  „ún.”, „ill.”, „max.”, „min.”.
+  „ún.”, „ill.”, „max.”, „min.”, „dr.”, „id.”, „ifj.”, „özv.”; kisbetű előtt a „Kft.”, „okl.”, „márc.” és társaik
+  is. A listaelem sorszáma („2. A jelölt…”) nem mondat és nem szám: a bontás elhagyja.
 - **AC-3:** A mondatvégi írásjel **után** álló `[n]` az előző mondathoz tartozik („…tapasztalat. [3]”).
 - **AC-4:** `check_summary(text, facts) -> CheckResult(kept, dropped, kept_text)`; a `facts` az
   `{n: szöveg}` szótár (a promptba adott tények). A mondat marad, ha **mind az öt** igaz: van benne legalább
@@ -60,13 +63,16 @@ Nem része a kártyának:
 - **AC-13 (betűvel írt szám):** A számnév ugyanolyan szám, mint a számjegy, a mondatban és a tényben is:
   kettő/két … tíz, a tízesek, a száz, és az összetételeik, raggal vagy utótaggal is („négyből”, „nyolcéves”,
   „tizenkét fős”). „8 év tapasztalat [1]” megmarad, ha a tény „nyolc éve dolgozom”; „mind a négy készséget
-  ellenőrizték [2]” → `unsupported_number`, ha a [2] egy készség neve. Az „egy” nem számít számnak (névelő).
+  ellenőrizték [2]” → `unsupported_number`, ha a [2] egy készség neve. Az „egy” nem számít számnak (névelő),
+  csak időegység előtt („egy éve”). A tört számpár: a `2/4` nem támasztja alá a `4/2`-t.
 - **AC-14 (hivatkozásalakok):** `[2][3]`, `[2], [3]` és `[2, 3]` ugyanaz a két hivatkozás; mindegyiknek léteznie kell.
   Minden más alak (`[2-4]`, `[x]`, `[]`, `(2)`) nem hivatkozás.
 - **AC-15 (a bizonytalan határ határ):** Ha a bontás kihagy egy határt, egy forrás nélküli állítás a szomszéd
   hivatkozása mögé bújik. Ezért határ: a hivatkozással záruló mondat írásjele után (`[1].`) akkor is, ha kisbetű vagy
   szóköz nélkül nagybetű jön; a nagybetű előtti nyitó jel (`„`, `(`, `–`, `*`) nem rejti el a határt; a „stb.”
-  után nagybetű jön.
+  után nagybetű jön; egész szó után kisbetű jön („vezető. szakács”), vagy hiányzik a szóköz („vezető.szakács”).
+  Láthatatlan karakter nem rejthet el határt: a bontás a láthatatlan karakterek nélküli szöveggel dolgozik, és a
+  felhasználó is azt látja.
 
 ## Tesztterv
 
@@ -124,3 +130,9 @@ Nem része a kártyának:
   - **Tiltott kifejezés:** még „nem ajánl…”, „nem megfelelő”, „nem felel meg”, „nem érdemes”, „visszautasít”, „ne hívja / vegye”; a „nem” után állhat „is, lenne, tűnik, igazán…”.
   - **Mérés:** 51 saját, az ágens által nem látott hibás mondatból az eldobható változat 2-t engedett át, a kész 0-t (a kettőt a próba alapján javítottam); 31 helyes mondatból egyet sem dobott el. 26 további friss szövegen két rést találtam (a „felét” és a „nem érdemes behívni”), javítva. Az ESCO 65 081 szavából csak valódi számnevet ismer fel számnak.
   - **Ismert korlátok:** a hivatkozás nélküli tagmondat egy mondaton belül (F4 méri); a számot nem tartalmazó minősítés („kiváló szakács [1]”) megmarad, ha van hivatkozása; a `2015. 03.` alak kettévágja a mondatot (téves elvetés); az írásjel nélküli felsorolás-sor csonkának számít, ezért a T-21 promptja egész mondatokat kérjen.
+- 2026-12-14, vezénylő: az 5. csomag átnézésének javításai (előbb a tesztek):
+  - **Rések, amelyeket az átnéző talált:** láthatatlan karakter az írásjel után („vezető.<U+200B>Szakács [1]”), kisbetű vagy számjegy az írásjel után, teljes szélességű írásjel; cirill betű a tiltott szóban; „nulla”, „millió”, „fél”, „egy éve”, római szám, `4/2` a `2/4` helyett. Mind javítva. A tiltott kifejezések listája bővült (kizár, nem tesz eleget, nem hívnám be, ne vegyék fel, reject, unsuitable), de **lista marad**: az „inkább mást vegyenek fel” átmegy.
+  - **Két összeomlás, amelyet a saját javításom hozott be** és a véletlen bemenetes próba fogott meg: szabálytalan római szám („IIII”) és tört a nagyságrend előtt („harmadmillió”). A próba kicsinyített változata teszt lett.
+  - **Mérés vakon** (a javítások után írt, előtte nem futtatott készlet): 29 hibás mondatból 0 ment át, 24 helyesből 0 veszett el; a régi kódon ugyanez 0 és 2. A harmincadik próbamondat („Pékként dolgozott [1], majd műszakvezető lett.”) átment: ez az ismert korlát, a hivatkozás nélküli tagmondat. Ez azt is mutatja, hogy a hétköznapi mondatok már az átnézés előtt is jók voltak: a rések szándékos kijátszásra vagy ritka alakra szóltak.
+  - **Tudatosan megváltoztatott tesztelvárás:** egész szó után a kisbetű is határ (korábban nem volt: szigorúbb lett, AC-15), és a „Dr.” már rövidítés (AC-2).
+  - **Nem javítva, okkal:** „kb.” után nagybetűvel kezdődő új mondat (az AC-2 szerint nem határ); mértékegység („5 hónap” az „5 év” tényre): F4 méri; szándékosan széttagolt szó („alkal-matlan”).

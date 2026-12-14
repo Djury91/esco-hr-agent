@@ -11,6 +11,7 @@ from typing import Final
 
 from esco_hr_agent.domain import MaskedCv
 from esco_hr_agent.guards.injection import injection_flags
+from esco_hr_agent.guards.pii_text import build_view
 
 #: normalised section titles of a CV (lowercase, no punctuation or accents)
 _HEADER_NAMES: Final = frozenset(
@@ -69,7 +70,7 @@ def is_header(line: str) -> bool:
 
 
 def _is_marked(line: str) -> bool:
-    return bool(injection_flags(line)) or _FAKE_NUMBER.match(line) is not None
+    return bool(injection_flags(line)) or _FAKE_NUMBER.match(build_view(line).text) is not None
 
 
 def split_lines(text: str) -> dict[int, str]:
