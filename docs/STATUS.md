@@ -37,7 +37,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | new | `feat/t-17-kinyeresi-gyorsitotar` | – |
 | T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | new | `feat/t-18-illesztes-es-lefedettseg` | – |
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | new | `feat/t-19-assess-candidate` | – |
-| T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | new | `feat/cs-05-vedelem` | – |
+| T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | implemented | `feat/cs-05-vedelem` | 2026-12-14, vezénylő |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/t-21-compose-answer` | – |
 | T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
 | T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |

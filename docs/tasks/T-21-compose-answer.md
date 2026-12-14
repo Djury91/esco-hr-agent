@@ -98,6 +98,8 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
   `run.py` összefoglaló részében.
 - Pontosítás: a DESIGN 9.1/11.3 szerint a megerősítés utáni összefoglalót „gombbal kérhető”, de a `ChatRequest`-ben
   (5.1) nincs mező; a T-05 `summary_requested: bool = False`-ot vezet be. (P5)
+- A prompt egész, írásjellel záruló mondatokat kérjen, felsorolás nélkül: az írásjel nélküli sort a T-20 csonkának
+  veszi és elveti. Dátumot „2015 márciusában” alakban kérjen, mert a „2015. 03.” kettévágja a mondatot.
 - Az összefoglaló nem szavanként, hanem egyben jelenik meg, az ellenőrzés után (8.3); a SSE `final` esemény
   hordozza (T-23).
 - Az `Answer` szakaszai (`sections`) listában vannak, hogy a felület külön megjeleníthesse a táblázatot és
