@@ -846,7 +846,9 @@ törli a munkamenetet, a futás leáll.
 - **Csevegés** a fő sávban, magyarul.
 - **Oldalsáv:** CV-feltöltés (és a beépített szintetikus minták közül választás), interjúztatói
   naptár kiválasztása, a futó modell és a hardverprofil kiírása, gyorsgombok a négy használati
-  esetre (ezek `intent_hint`-et küldenek). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV).
+  esetre (ezek `intent_hint`-et küldenek; a CV-illesztés és az interjú gombja a már kiválasztott
+  foglalkozásra szól, addig tiltott, és megnevezi azt, mert hinttel a terv nem olvassa ki az üzenetből az új
+  foglalkozást, STATUS Q113). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV).
 - **„Az ágens lépései” panel:** a csomópontok sorrendje élőben, időtartammal, LLM-hívásokkal,
   tokenekkel, várakozással és újrapróbálással; a `Send`-ágak jelöltenként.
 - **„RAG eredmény” panel:** a kipróbált lekérdezések, a találatok (név, URI, rang, koszinusz-

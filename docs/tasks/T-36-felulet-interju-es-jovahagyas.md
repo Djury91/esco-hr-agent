@@ -52,6 +52,7 @@ Nem része a kártyának:
 - **AC-9:** A kiküldött meghívók listája (`/v1/outbox`) megjelenik egy „Kimenő levelek (mock)” fülön.
 - **AC-10:** A négy gyorsgomb mind elérhető (T-26 AC-4 letiltása megszűnik, ha a `/ready` `features` mind a négyet
   tartalmazza).
+  A foglalkozáshoz kötött tiltás (T-26 AC-14) marad.
 - **AC-11 (negatív):** A felület nem mutat nyers e-mailt a jóváhagyási lapon: csak a címzett-helyőrzőt.
 
 ## Tesztterv

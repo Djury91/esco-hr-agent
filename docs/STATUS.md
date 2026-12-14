@@ -186,13 +186,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q109 | A `cv_skills`-nél sem ír a modell összefoglalót: az is személyről szólna, ugyanazzal a hibalehetőséggel. A válasz a CV-nkénti táblázat, kódból. | T-34, DESIGN 4.2, 8.3, 9.1 |
 | Q110 | A Q105 szigorítása: egy- és kétszavas kifejezésnél minden szó legyen benne a CV-sorban, hosszabbnál legalább a fele. Egy téves automatikus megerősítés rosszabb, mint egy plusz kattintás. | T-18, ADR-006, ADR-013, DESIGN 6.2 |
 | Q111 | A 8. csomag lezárása a megszakítás után a megszokott rendben: teljes `poe check`, a T-22 commitja, közös átnézés, javítások, push, PR, zöld CI után összevonás. | F3, 8. csomag |
+| Q112 | A Q110 pontosítása (beépítve): a kétbetűs nevek (`C#`, `R`, `3D`, `10`) hosszabb kifejezésnél is kellenek a CV-sorban; csak a névelő, kötőszó, igekötő és rag hagyható ki. | T-18, ADR-013, DESIGN 6.2 |
+| Q113 | A felület gyorsgombjai a már kiválasztott foglalkozásra szólnak: a CV-illesztés és az interjú gombja addig tiltott, amíg nincs ilyen, és a gomb megnevezi, melyikre indul. A beírt szöveg mindig gomb nélküli kérés, ezt a modell értelmezi. Ok: gombnál a terv modell nélkül készül, és az üzenetben megnevezett új foglalkozást nem veszi észre. | T-26 |
 
 ### Nyitott
 
-| Azonosító | Javaslat | Hol |
-|---|---|---|
-| Q112 | A Q110 pontosítása (beépítve): a kétbetűs nevek (`C#`, `R`, `3D`, `10`) hosszabb kifejezésnél is kellenek a CV-sorban; csak a névelő, kötőszó, igekötő és rag hagyható ki. | T-18, ADR-013, DESIGN 6.2 |
-| Q113 | A felület gyorsgombjai a már kiválasztott foglalkozásra szólnak: a CV-illesztés és az interjú gombja addig tiltott, amíg nincs ilyen, és a gomb megnevezi, melyikre indul. A beírt szöveg mindig gomb nélküli kérés, ezt a modell értelmezi. Ok: gombnál a terv modell nélkül készül, és az üzenetben megnevezett új foglalkozást nem veszi észre. | T-26 |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
