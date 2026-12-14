@@ -50,8 +50,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
-| T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | new | `feat/t-33-interju-es-jovahagyas` | – |
-| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-34-cv-skills-es-pdf` | – |
+| T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | A lépés (gráf) implemented (2026-12-15) | `feat/cs-13-interju` | – |
+| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/cs-13-interju` | – |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
 | T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | new | `feat/t-36-felulet-interju` | – |
 | T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | new | `feat/t-37-calibrate-es-warm-cache` | – |
@@ -196,6 +196,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q119 | Jóváhagyáskor a levél szerkeszthető, de az „Időpont: …” sora nem; másik időpont új kéréssel kérhető. Így nem mehet meghívó olyan időpontra, amelyet a kód nem ellenőrzött. | T-33, T-36 |
 | Q120 | 2026-12-15-től ideiglenesen, a felhasználó visszavonásáig a vezénylő saját javaslatai automatikusan elfogadottak; mindegyik „automatikusan elfogadva (Q120)” jelölést kap. Törlésre, jogosultságra és a tiltott műveletekre nem vonatkozik. | minden kártya |
 | Q121 | Automatikusan elfogadva (Q120): a hosszú, valódi modelles próbák külön ablakban futnak, amikor egyik ágens sem dolgozik: a valódi modelles tesztek, a kézi tesztek (beágyazó, Qdrant, hálózat), és az első teljes próba a kész felületen. Hiba esetén kártya születik belőle. | T-27 és T-33 (A) után |
+| Q122 | Automatikusan elfogadva (Q120): a T-34 (készséglista és PDF-feltöltés) a 13. csomagba kerül, a T-33 API-lépése elé, hogy a 2. szál ne várjon a 10. csomagra. A 14. csomagban a T-36 marad. | T-33, T-34, T-36 |
 
 ### Nyitott
 

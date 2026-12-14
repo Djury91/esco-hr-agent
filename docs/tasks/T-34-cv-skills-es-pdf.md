@@ -83,6 +83,26 @@ Fixture: `tests/fixtures/pdf/` — a tesztben generált (pl. `reportlab`-szerű 
 - A T-22-ből: a feltöltés a `api/routes_cv.py`-ban van, ma csak `text/plain` és `application/json` jön át (más: 415), 1 MB törzskorláttal. A PDF-hez a 2 MB-os korlát külön, a tartalom típusa szerint járjon, a szövegé
   maradjon 1 MB. A `python-multipart` már telepítve van az `api` csoportban.
 
+## Pontosítások (2026-12-15, a kész kódhoz igazítva)
+
+Az alábbiak felülírják a fenti AC-k érintett részeit.
+
+- **Sorrend (Q122):** a kártya a 13. csomagban készül, a T-33 gráf-lépése után, a T-33 API-lépése előtt. Ezért a `features` itt `cv_skills`-szel bővül, az `interview_prep` a T-33 B lépésében kerül
+  bele; az AC-9 „mind a négy” része ott teljesül.
+- **`cv_skills` a gráfban:** a `plan` elágazásának céllistájába az `assess_candidate` is bekerül (`graph/build.py`). CV nélkül a `plan.subtasks` és a nyomkövetés egyezzen (csak „válasz”). Az
+  `interview_prep` és a `cv_match` útvonala nem változhat.
+- **A válasz** sablonból készül, jelöltenként egy szakasz: készség neve, a CV-sor száma, az ESCO-link, „javaslat” felirat; angol nevű készségnél az „angol megnevezés” jelzés. Egy említésnél az első
+  (legjobb) jelölt a javaslat; ugyanaz a készség több sorból egyszer szerepel, minden sorszámmal. Az `insufficient` említések külön listában. Félig olvasott és olvashatatlan CV-nél ugyanazok a mondatok, mint a
+  `cv_match`-nél (`graph/messages.py`, `graph/render.py`). A „hiányzik” szó tiltott, a hangnem tegező. Hivatkozás csak a katalógusban létező URI-ra.
+- **Az API-ban:** a `CandidateView` kap egy `suggested` listát (`uri`, `label`, `lang`, `lines`, `exact`), amely csak `cv_skills` futásnál kitöltött, és egy `unmatched` listát (`text`, `line`); ebből rajzol a
+  T-36. Az említés szövege (`text`) a maszkolt CV-ből való. A `rows` és a `gap` ilyenkor üres marad.
+- **PDF-feltöltés:** `multipart/form-data`, egyetlen `file` mező, vagy `application/pdf` törzs. A PDF korlátja 2 MB, a többi törzsé 1 MB marad; a korlát olvasás közben él (`read_body` mintájára), nem utólag. A
+  típust a tartalom dönti el (`%PDF-`), nem a fájlnév és nem a fejléc. A fájlnév sehova nem kerül (személynév lehet benne): sem a naplóba, sem a válaszba.
+- **A kinyerés munkaszálon fut**, és védett a „PDF-bomba” ellen: a kicsomagolt szöveg legfeljebb `max_cv_chars` többszöröse (konstans, indoklással), és időkorlátja is van. A `pypdf` bármely kivétele
+  `UnreadableDocument("corrupt")` lesz, a kivétel szövege nélkül. A 7.3-as `pypdf` korlátait a telepített csomagban ellenőrizd.
+- **Oldaltörés és sorok:** a kinyert szöveg ugyanazon a normalizáláson megy át, mint a beillesztett (a CV-sorok számozása erre épül); az `ő` és `ű` külön ékezettel írt alakja is.
+- **Teszt-PDF-ek:** a tesztben készülnek, ha lehet, új függőség nélkül (kézi PDF-bájtok, a titkosítás a `pypdf` írójával).
+
 ## Napló
 
 - (üres)

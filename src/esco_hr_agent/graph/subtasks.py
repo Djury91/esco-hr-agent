@@ -32,12 +32,17 @@ _APPROVAL = NODE_SUBTASK[APPROVE_AND_SEND]
 _ANSWER = NODE_SUBTASK[COMPOSE_ANSWER]
 
 
-def build_subtasks(intent: Intent, cv_count: int, has_occupation: bool) -> tuple[str, ...]:
+def build_subtasks(
+    intent: Intent, cv_count: int, has_occupation: bool, target_position: int = 0
+) -> tuple[str, ...]:
     """The steps of the request, last the answer.
 
     `has_occupation` means the occupation of an earlier turn is used and nothing is searched; a
     job profile ignores it, because it always searches. `cv_count` is the number of distinct
-    CVs; more than five raises `ValueError` (there is no alias for a sixth candidate).
+    CVs; more than five raises `ValueError` (there is no alias for a sixth candidate), except for
+    an interview. An interview is about one candidate (Q118): with any CV it rates and approves
+    the one at `target_position` (0-based, among the uploads); without a CV it has nobody to write
+    to and no approval step.
     """
     search = () if has_occupation else (_SEARCH,)
     if intent == "out_of_scope":
@@ -50,13 +55,10 @@ def build_subtasks(intent: Intent, cv_count: int, has_occupation: bool) -> tuple
         if cv_count == 0:
             return (_ANSWER,)
         return (*search, *_per_candidate(cv_count, messages.subtask_assess), _ANSWER)
-    return (
-        *search,
-        *_per_candidate(cv_count, messages.subtask_assess),
-        _INTERVIEW,
-        _APPROVAL,
-        _ANSWER,
-    )
+    if cv_count == 0:
+        return (*search, _INTERVIEW, _ANSWER)
+    assess = messages.subtask_assess(candidate_alias(target_position))
+    return (*search, assess, _INTERVIEW, _APPROVAL, _ANSWER)
 
 
 def _per_candidate(cv_count: int, step: Callable[[str], str]) -> tuple[str, ...]:

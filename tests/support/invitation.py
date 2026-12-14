@@ -14,6 +14,7 @@ import time
 import traceback
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
+from datetime import time as time_of_day
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -21,6 +22,7 @@ from zoneinfo import ZoneInfo
 from pydantic import BaseModel
 
 from esco_hr_agent.domain import ApprovalDecision, InvitationDraft, Slot
+from esco_hr_agent.tools.calendars import Calendar, WeeklyBand
 from esco_hr_agent.tools.invitation import draft_invitation
 from esco_hr_agent.tools.outbox import Outbox
 
@@ -167,3 +169,27 @@ def missing_from(needles: Iterable[str], haystack: str) -> list[str]:
 def present_in(needles: Iterable[str], haystack: str) -> list[str]:
     """The needles that the haystack contains (the leak list; it must be empty)."""
     return [needle for needle in needles if needle in haystack]
+
+
+# --- interviewer calendars (T-33 tests) --------------------------------------------------------
+
+OWNERS = ("Teszt Anna", "Teszt Pál", "Teszt Géza")
+WORKDAYS = range(5)
+
+
+def free_calendars(owners: Iterable[str] = OWNERS) -> tuple[Calendar, ...]:
+    """One calendar per owner without a single busy band: every working time is common."""
+    return tuple(Calendar(owner=owner) for owner in owners)
+
+
+def busy_mornings(owner: str, until: time_of_day = time_of_day(12)) -> Calendar:
+    """A calendar that is busy from 08:00 to `until` on every working day."""
+    bands = tuple(WeeklyBand(day, time_of_day(8), until) for day in WORKDAYS)
+    return Calendar(owner=owner, weekly=bands)
+
+
+def always_busy(owner: str) -> Calendar:
+    """A calendar that is busy for the whole working time of every working day."""
+    return Calendar(
+        owner=owner, weekly=tuple(WeeklyBand(d, time_of_day(8), time_of_day(17)) for d in WORKDAYS)
+    )

@@ -34,6 +34,7 @@ from esco_hr_agent.llm.base import LLMBackend
 from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.retrieval.embedder import Embedder
 from esco_hr_agent.retrieval.model_files import E5_SMALL_FP32, ModelSpec
+from esco_hr_agent.tools.outbox import Outbox
 
 UNKNOWN_SESSION = "Ismeretlen vagy lejárt munkamenet."
 UNKNOWN_CV = "Ismeretlen önéletrajz ebben a munkamenetben."
@@ -182,6 +183,8 @@ class RunRegistry:
 class Runtime:
     """Everything the lifespan opened. `tasks` are the background tasks it stops at shutdown.
 
+    `outbox` is the file of "sent" letters (`app-state/outbox.sqlite`); the lifespan closes it.
+
     `model` is the label of the backend; `graph` is the compiled graph and the `Deps` it was
     built from (`runs.main_graph`).
     """
@@ -192,6 +195,7 @@ class Runtime:
     checkpointer: AsyncSqliteSaver
     llm: LLMClient
     readiness: Readiness
+    outbox: Outbox
     model: str = ""
     ping_s: float = 15.0
     tasks: list[asyncio.Task[None]] = field(default_factory=list)

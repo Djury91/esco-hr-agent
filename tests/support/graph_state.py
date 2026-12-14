@@ -104,9 +104,11 @@ def confirmation(
     )
 
 
-def plan_of(intent: str, job_title: str | None = None) -> Plan:
-    """A validated plan (an unknown `intent` raises)."""
-    return Plan.model_validate({"intent": intent, "job_title": job_title, "source": "llm"})
+def plan_of(intent: str, job_title: str | None = None, target: str | None = None) -> Plan:
+    """A validated plan (an unknown `intent` raises); `target` is the named candidate's CV id."""
+    return Plan.model_validate(
+        {"intent": intent, "job_title": job_title, "target_candidate": target, "source": "llm"}
+    )
 
 
 def unchecked_plan(intent: object) -> Plan:
@@ -160,11 +162,13 @@ def make_state(
     errors: Sequence[ErrorEvent] = (),
     plan: Plan | None = None,
     with_masked_cvs: bool = True,
+    target: str | None = None,
 ) -> AgentState:
     """A state as a router sees it: the request, the plan, and only what is asked for.
 
     `intent=None` leaves the plan out; `plan` replaces it (for an unchecked intent). The masked
-    CVs exist for every id in `cv_ids` unless `with_masked_cvs` is false.
+    CVs exist for every id in `cv_ids` unless `with_masked_cvs` is false. `target` is the CV id
+    the plan names for an interview (Q118).
     """
     request = ChatRequest(
         message_ref="msg-1",
@@ -177,7 +181,7 @@ def make_state(
     if plan is not None:
         state["plan"] = plan
     elif intent is not None:
-        state["plan"] = plan_of(intent, job_title)
+        state["plan"] = plan_of(intent, job_title, target)
     if with_masked_cvs:
         state["masked_cvs"] = {cv_id: masked_cv(cv_id) for cv_id in dict.fromkeys(cv_ids)}
     if selected is not None:

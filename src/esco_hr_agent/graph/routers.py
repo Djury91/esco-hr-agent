@@ -6,7 +6,8 @@ allowed set, so a thin or odd state ends in `compose_answer` and never raises. T
 exception is `candidate_sends`, which raises for a CV without a masked text and for a match
 without an occupation: a candidate must never vanish silently.
 
-The routers return the target of DESIGN 4.3 even when the node is not built yet (T-06).
+An interview is about one candidate (Q118): with several CVs and no valid `target_candidate` in
+the plan the routes end in the answer, so no CV is read that is not needed.
 """
 
 from typing import Literal, get_args
@@ -45,12 +46,29 @@ def _is_new_job_title(job_title: str | None) -> bool:
     return job_title is not None and job_title.strip() != ""
 
 
-def candidate_sends(state: AgentState, mode: Literal["skills_only", "match"]) -> list[Send]:
-    """One `Send` per distinct CV of the request, in upload order.
+def interview_cv_id(state: AgentState) -> str | None:
+    """The CV an interview is about: the target of the plan, or the one CV that was uploaded.
 
-    In `match` mode each task carries the chosen occupation and only the confirmations of its own
-    CV for that occupation. Raises `KeyError` for a CV without a masked text and `ValueError` for
-    `match` without a chosen occupation.
+    `None` without a CV, and with several CVs when the plan names none of them (Q118). The plan
+    node fills `target_candidate` from the message; a value that is not one of the CVs of the
+    request counts for nothing, so a thin state never starts the work on the wrong person.
+    """
+    cv_ids = tuple(dict.fromkeys(state["request"].cv_ids))
+    plan = state.get("plan")
+    if plan is not None and plan.target_candidate in cv_ids:
+        return plan.target_candidate
+    return cv_ids[0] if len(cv_ids) == 1 else None
+
+
+def candidate_sends(
+    state: AgentState, mode: Literal["skills_only", "match"], only: str | None = None
+) -> list[Send]:
+    """One `Send` per distinct CV of the request, in upload order; with `only`, just that CV.
+
+    The alias of a CV is its place among all uploads, whether or not the others run. In `match`
+    mode each task carries the chosen occupation and only the confirmations of its own CV for that
+    occupation. Raises `KeyError` for a CV without a masked text and `ValueError` for `match`
+    without a chosen occupation.
     """
     occupation = state.get("selected_occupation") if mode == "match" else None
     if mode == "match" and occupation is None:
@@ -59,6 +77,8 @@ def candidate_sends(state: AgentState, mode: Literal["skills_only", "match"]) ->
     masked_cvs = state.get("masked_cvs", {})
     sends: list[Send] = []
     for position, cv_id in enumerate(dict.fromkeys(request.cv_ids)):
+        if only is not None and cv_id != only:
+            continue
         confirmations = (
             tuple(
                 confirmation
@@ -105,6 +125,8 @@ def route_after_plan(state: AgentState) -> str | list[Send]:
         return RESOLVE_OCCUPATION
     if intent == "cv_match" and not request.cv_ids:
         return COMPOSE_ANSWER
+    if intent == "interview_prep" and request.cv_ids and interview_cv_id(state) is None:
+        return COMPOSE_ANSWER
     plan = state["plan"]
     new_title = _is_new_job_title(plan.job_title)
     if not new_title and not request.session_occupation_uri:
@@ -123,13 +145,19 @@ def route_after_resolve(state: AgentState) -> str:
 
 
 def route_after_select(state: AgentState) -> str | list[Send]:
-    """Fan out to the candidates, or go to the interview; "none of these" ends in the answer."""
+    """Fan out to the candidates, or go to the interview; "none of these" ends in the answer.
+
+    An interview reads only the CV it is about; without a valid one it ends in the answer.
+    """
     if has_fatal_error(state):
         return COMPOSE_ANSWER
     intent = _intent(state)
     if state.get("selected_occupation") is None or intent not in ("cv_match", "interview_prep"):
         return COMPOSE_ANSWER
     if state["request"].cv_ids:
+        if intent == "interview_prep":
+            target = interview_cv_id(state)
+            return COMPOSE_ANSWER if target is None else candidate_sends(state, "match", target)
         return candidate_sends(state, "match")
     return PREPARE_INTERVIEW if intent == "interview_prep" else COMPOSE_ANSWER
 

@@ -16,6 +16,7 @@ results and never waits. Before a check has run its reason is "Még ellenőrzöm
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
+from datetime import datetime
 from typing import Protocol, get_args, runtime_checkable
 
 from qdrant_client import QdrantClient
@@ -42,6 +43,8 @@ from esco_hr_agent.retrieval.vector_store import (
     connect,
     embedder_collection_name,
 )
+from esco_hr_agent.tools.calendars import Calendar, CalendarError, load_calendar
+from esco_hr_agent.tools.outbox import Outbox
 
 #: what this build can do (the first slice): the job profile and the CV match
 FEATURES: frozenset[Intent] = frozenset({"job_profile", "cv_match"})
@@ -82,6 +85,9 @@ class Readiness:
         llm: LLMClient,
         cache: ExtractionCache,
         raw_store: RawStore,
+        outbox: Outbox,
+        contact_of: Callable[[str], str | None],
+        now: Callable[[], datetime],
         model_spec: ModelSpec,
         embedder: Embedder | None = None,
         qdrant: QdrantClient | None = None,
@@ -91,6 +97,9 @@ class Readiness:
         self._llm = llm
         self._cache = cache
         self._raw_store = raw_store
+        self._outbox = outbox
+        self._contact_of = contact_of
+        self._now = now
         self._spec = model_spec
         self._embedder = embedder
         self._qdrant = qdrant
@@ -247,7 +256,24 @@ class Readiness:
             settings=self._settings,
             features=FEATURES,
             extraction_cache=self._cache,
+            outbox=self._outbox,
+            calendars=self._calendars(),
+            contact_of=self._contact_of,
+            now=self._now,
         )
+
+    def _calendars(self) -> tuple[Calendar, ...]:
+        """The synthetic interviewer calendars, read once; none if they cannot be read.
+
+        Nothing uses them while `interview_prep` is not in `FEATURES`, so a missing folder or a
+        broken file does not stop the service yet. Turning that into a reason is the API step.
+        """
+        folder = self._settings.data_dir / "synthetic" / "calendars"
+        try:
+            return tuple(load_calendar(path) for path in sorted(folder.glob("*.yaml")))
+        except CalendarError as error:
+            _log.warning("calendars_unreadable: %s", type(error).__name__)
+            return ()
 
     # Reading
 

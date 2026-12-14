@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-19, T-21, T-23, T-30, T-31, T-32 |
-| Állapot | new |
+| Állapot | implemented (A lépés) |
 | Ág | `feat/t-33-interju-es-jovahagyas` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (6., 7.), 4.3, 5.1 (`interview`, `approval`, `sent`), 8.4, 9.1, 13 (Jóváhagyás nélküli küldés), 11.1 (`/v1/outbox`); ADR-010; `langgraph-patterns` skill |
 
@@ -143,7 +143,7 @@ Az alábbiak felülírják a fenti AC-k érintett részeit. A kártya két lép�
   „a második jelölt / önéletrajz”, „2. jelölt”, „cv-2”, ragozva is. A modell `target_candidate` értéke csak összevetés: ha az üzenetben nincs ilyen szó, kiesik.
 - A függvény: `candidate_positions(message: str) -> tuple[int, ...]`, a megnevezett jelöltek sorszáma 1-től, ismétlés nélkül, az üzenet sorrendjében; a CV-k számát nem ismeri. A `plan`
   akkor fogadja el, ha pontosan egy sorszám van, és van ilyen CV; egyetlen feltöltött CV-nél a sorszám nem számít. Teszt: `tests/graph/test_candidate_ref.py`.
-- Több CV és nincs megnevezett jelölt (vagy kettő is van): `needs_input`, keresés és kinyerés nélkül: „Melyik jelölttel készüljön az interjú? Írja meg például így: a B jelölttel.”
+- Több CV és nincs megnevezett jelölt (vagy kettő is van): `needs_input`, keresés és kinyerés nélkül: „Melyik jelölttel készüljön az interjú? Írd meg például így: a B jelölttel.”
   Így nem fut percekig tartó kinyerés olyan CV-n, amelyre nincs szükség.
 - A `plan` a feloldott azonosítót írja a `Plan.target_candidate` mezőbe (egy CV-nél is). A `candidate_sends` `interview_prep`-nél csak ezt az egy ágat indítja; az alias a feltöltési
   sorrend szerinti marad („B jelölt”). A `build_subtasks` is ezt az egy jelöltet sorolja; CV nélkül nincs „jóváhagyás” lépés, hiányzó munkakörnél csak „válasz”.
@@ -174,10 +174,24 @@ Az alábbiak felülírják a fenti AC-k érintett részeit. A kártya két lép�
 - Az `interrupt()` visszatérése után **semmi nem dobhat kivételt**, mert a LangGraph a folytatási értéket eltárolja, és minden későbbi folytatásnál újra azt adná vissza. A küldés várható hibái
   a válaszba kerülnek, a `sent` üres marad:
   - `NoRecipient`: „A meghívót nem küldtem el: a CV-ben nincs e-mail-cím.”, és a jóváhagyott szöveg megjelenik, hogy másolható legyen;
-  - `OutboxBusyError`: „A meghívót most nem tudtam elküldeni. Kérje újra az interjú előkészítését.” (a fenti, T-31-ből jövő „ugyanaz a jóváhagyás újra beküldhető” megjegyzés ezzel érvényét veszti);
+  - `OutboxBusyError`: „A meghívót most nem tudtam elküldeni. Kérd újra az interjú előkészítését.” (a fenti, T-31-ből jövő „ugyanaz a jóváhagyás újra beküldhető” megjegyzés ezzel érvényét veszti);
   - az időpont a jóváhagyásig elmúlt (a munkamenet 24 óráig él): „A meghívót nem küldtem el: az időpont már elmúlt.”;
   - `ApprovalRequired`: `fatal` hibajegyzet, ilyen csak programhibánál fordulhat elő.
 - A küldés munkaszálon fut (`asyncio.to_thread`), mert a zárt fájlra 10 másodpercig várhat. Ha a kapcsolat küldés közben szakad meg, és a felhasználó újra folytat, a `find` az első nyugtát adja.
+
+**A tesztek átnézése után eldöntve (2026-12-15)**
+
+- **A szerkesztett levél hibája az `interrupt()`-on belül derül ki** (`response_schema`), tehát `InvalidResumeValue("edited_body", …)`, és a futás szünetel tovább: a felhasználó kijavíthatja
+  a szöveget. Okok: `empty`, `not_encodable` (magányos surrogate), `time_line_changed`. Elutasításnál a szöveg nem számít. A szabály egy helyen él, a `tools/invitation.py`-ban
+  (`edited_body_problem(draft, body) -> str | None`), mert az API (B lépés) is ezt hívja a folytatás előtt.
+- **Az időpont sora:** pontosan egy olyan sor lehet, amely (kis- és nagybetűtől, sor eleji szóköztől függetlenül) „Időpont:”-tal kezdődik, és az a piszkozaté. Egy második, más időpontot mondó sor
+  ugyanaz a hiba, mint az átírt.
+- **„A jelölt” és a névelő:** az „A” csak akkor a jelölt betűje, ha „az” áll előtte, vagy ha nagybetűs a mondat közepén, és az üzenet nem csupa nagybetű. Mondat elején névelő: ilyenkor több CV-nél
+  visszakérdezünk, ez olcsóbb, mint rossz emberrel készített interjú. A `b`, `c`, `d` kisbetűvel is betű; az „a” és az „e” kisbetűvel soha („az a jelölt, aki…”, „e jelölttel”).
+- **A payload kulcsai:** `questions` elemei `skill_uri`, `skill_label`, `question`, `source`; `slots` elemei `start`, `end` (ISO szöveg) és `participants`. Az API és a T-36 ezt kapja.
+- **Megjegyzések a nyomkövetéshez:** eltérő modelljavaslatnál `constraint_mismatch`, kicserélt kérdésnél `questions_replaced` kódú, nem végzetes `ErrorEvent` (`note_error`), rögzített szöveggel, a
+  kérdés nélkül. A `fallback_reason` a válasz megjegyzése.
+- Zárt hibázás: ha egy interjúnál több CV mellett nincs `target_candidate`, a `route_after_select` is a válaszra megy.
 
 **API (B lépés)**
 
@@ -194,4 +208,13 @@ Az alábbiak felülírják a fenti AC-k érintett részeit. A kártya két lép�
 
 ## Napló
 
-- (üres)
+- 2026-12-15, test-engineer: az A lépés (gráf) tesztjei elkészültek: `test_candidate_ref`, `test_prepare_node`, `test_approve_node`, `test_interview_e2e`, `test_never_send_without_approval`, a `test_nodes_plan` és a `test_routers` bővítése, `tests/support/interview.py`. Egy eldobható megvalósítással (a tárolón kívül) 632 teszt zöld; a tárolóban hiányzó modulok miatt buknak. Leggyengébb pont: a szerkesztett levél hibáját (`time_line_changed`) a tesztek `InvalidResumeValue(edited_body, time_line_changed)` vagy üres `sent` mellett is elfogadják, mert a kártya a csomópont-szintű viselkedést nem rögzíti.
+- 2026-12-15, vezénylő, a tesztek átnézése: a nyitva hagyott pontok eldöntve (fent), a tesztek ehhez szigorítva: a hibás szerkesztés kizárólag `InvalidResumeValue`, a futás szünetel tovább, és
+  utána a jó jóváhagyás elküldi a levelet; új esetek a második időpont-sorra, a `\r\n` sorvégre, a névelőre, a payload kulcsaira és a két megjegyzésre.
+- 2026-12-15, implementáló (A lépés, gráf): kész a `graph/candidate_ref.py`, a `nodes/prepare.py`, a `nodes/approve.py`; módosult a `plan` (célzott jelölt kódból, nyers javaslat csak interjúnál), a `compose` (interjú-szakasz sablonból, modellhívás nélkül), a `build` (nyolc csomópont), a `routers` (`interview_cv_id`, az interjú csak a megnevezett CV-t olvassa), a `subtasks`, a `messages`, a `Deps` (outbox, calendars, contact_of, now) és a `tools/invitation.py` (`edited_body_problem`). A `select.py`-ból közös lett a `refused_resume` (a `ValidationError` → `InvalidResumeValue`). Döntések: a hibás szerkesztés és a hash eltérése az `interrupt()` `response_schema`-jában derül ki; a küldés hibái (`no_recipient`, `outbox_busy`, `send_time_passed`) nem végzetes `ErrorEvent`ek, a `compose` ezekből mondja meg, miért nem ment ki a levél, `ApprovalRequired` `send_refused` végzetes hiba; a szerkesztett levél sorvége `\n`-re alakul, és az új hash-sel megy ki; az időpont-sor ellenőrzése NFKC + rejtett karakterek nélkül, `splitlines`-szal (egy második sor is hiba). Bekötés (csak ami a `Deps` új mezőihez kellett): `api/ready.py` `Readiness` kap `outbox`, `contact_of`, `now` paramétert, a `_build_deps` a `data_dir/synthetic/calendars/*.yaml` fájlokat olvassa be (hiba vagy hiányzó mappa: üres lista és egy figyelmeztetés, a `/ready` nem változik); `api/app.py` megnyitja és bezárja a `state_dir/outbox.sqlite` fájlt, az óra a `DepsOverride.clock` Europe/Budapest időben; `api/deps.py` `Runtime.outbox`. A `FEATURES` változatlan (nincs `interview_prep`). A B lépésnek még tesztelnie kell: a hiányzó vagy hibás naptármappa mint `/ready` ok (ha a funkció be van kapcsolva), az outbox fájl megnyitása/zárása a lifespanban, `GET /v1/outbox`, `GET /v1/interviewers`, a `resume` `approval` ága a futás előtt (`edited_body_problem` hívása), az `interview_options` ellenőrzése, a `final` esemény `interview` mezője, az `erase_session` és a `forget_candidates`. Parancsok: `uv run pytest tests/graph tests/api tests/tools/test_invitation*.py -q` → `1620 passed in 164.04s`; `uv run ruff check .` → `All checks passed!`; `uv run ruff format --check .` → `419 files already formatted`; `uv run mypy` → `Success: no issues found in 240 source files`. Mutáció: 24 szándékos változtatás a küldést, a megnevezett jelöltet és az időpont-sort őrző kódon; 19-et a meglévő tesztek, 5-öt (az időpont pontos kezdete, a `strict` alak, a `\r\n` sorvég, a rejtett karakteres és a teljes szélességű második időpont-sor) csak az új `tests/graph/test_interview_gaps.py` fogott meg. Leggyengébb pont: az időpont-sor védelme szövegalapú („Időpont:” kezdetű sorok egyezése), így egy olyan átfogalmazás, amely nem ezzel a szóval kezdődik, de másik időpontot mond („Találkozunk szerdán 12-kor.”), átmegy; javítás: a szerkesztett törzsből a kód a kiadott időpontot egy másik, egyértelműen kijelölt mezőből állítaná össze (nem szerkeszthető sor), vagy a szerkesztés csak a megszólításra és az aláírásra korlátozódna.
+- 2026-12-15, vezénylő, az A lépés átnézése: négy hiba javítva, tesztekkel előbb (26 bukott). (1) A névolvasó „a B és C jelölttel” szövegből csak a C-t látta, és visszakérdezés nélkül vele indult
+  volna az interjú; „ne a B jelölttel” esetén B-vel. Most a felsorolás minden neve számít (két név: visszakérdezés), a kizárt név nem, és a különálló ékezettel írt szöveg is olvasható. (2) Ha a
+  levél kiment, de a folyamat a checkpoint előtt leállt, és a folytatás az időpont után jött, a válasz „nem küldtem el” lett volna; most az első nyugtát adja. (3) Betelt lemeznél kivétel keletkezett a
+  jóváhagyás után; most `outbox_busy` megjegyzés. (4) Az időpontkeresés a kérdések modellhívása elé került, hogy a hibája ne egy percnyi várakozás után derüljön ki.
+  Ismert korlát, a T-36-nak: az átírt levél más szavakkal mondhat más időpontot („Találkozzunk szerdán 12-kor”); ezt a jóváhagyó ember látja, a felület tegye a levél mellé az érvényes időpontot.
+- 2026-12-15, vezénylő: `uv run poe check` az A lépés után: ruff és formázás tiszta, mypy „no issues found in 240 source files”, „8381 passed, 24 deselected in 355.61s”.

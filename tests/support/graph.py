@@ -5,9 +5,11 @@ compiled main graph over an `InMemorySaver` with the strict checkpoint serialize
 `rig.backend.calls` and `rig.retriever.calls` afterwards to see what the graph asked.
 """
 
+import dataclasses
 import json
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from langchain_core.runnables import RunnableConfig
@@ -25,8 +27,11 @@ from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.llm.mock import MockBackend, Script
 from esco_hr_agent.rag.search import make_search_esco
 from esco_hr_agent.retrieval.base import RetrievalOutput
+from esco_hr_agent.tools.calendars import Calendar
+from esco_hr_agent.tools.outbox import Outbox
 from support.esco import CASHIER, COOK, DEVELOPER, SHOP_ASSISTANT, WAITER
 from support.fakes import FakeRetriever
+from support.invitation import Clock, Resolver, free_calendars
 from support.rag import found
 
 PLAN = "plan.v1"
@@ -86,16 +91,43 @@ class GraphRig:
     backend: MockBackend
     retriever: FakeRetriever
     raw: InMemoryRawStore
+    outbox: Outbox
+    clock: Clock
+    contacts: Resolver
 
     def restarted(self) -> MainGraph:
         """A new compiled graph over the same saver: what a restarted process would have."""
         return build_graph(self.deps, self.saver)
 
 
+#: the fields of the interview step (T-33); they are given to `Deps` only when it has them
+INTERVIEW_DEPS = ("outbox", "calendars", "contact_of", "now")
+
+
 def build_deps(*, extraction_cache: ExtractionCache | None = None, **fields_of_deps: Any) -> Deps:
-    """`Deps` of the given fields; the extraction cache is `NoCache` unless a test names one."""
+    """`Deps` of the given fields; the extraction cache is `NoCache` unless a test names one.
+
+    The fields of the interview step (`INTERVIEW_DEPS`) that a test does not name get a harmless
+    default: an in-memory outbox, three free calendars, no addresses and the fixed "today"
+    2026-12-14 (Europe/Budapest). They are skipped while `Deps` does not have them, so the same
+    helper works before and after the card that adds them.
+    """
     cache = extraction_cache if extraction_cache is not None else NoCache()
-    return Deps(extraction_cache=cache, **fields_of_deps)
+    known = {field.name for field in dataclasses.fields(Deps)}
+    given = {
+        name: value
+        for name, value in fields_of_deps.items()
+        if name in known or name not in INTERVIEW_DEPS
+    }
+    if "outbox" in known and "outbox" not in given:
+        given["outbox"] = Outbox(Path(":memory:"), clock=Clock())
+    if "calendars" in known and "calendars" not in given:
+        given["calendars"] = free_calendars()
+    if "contact_of" in known and "contact_of" not in given:
+        given["contact_of"] = Resolver({})
+    if "now" in known and "now" not in given:
+        given["now"] = Clock()
+    return Deps(extraction_cache=cache, **given)
 
 
 def make_graph_rig(
@@ -108,8 +140,16 @@ def make_graph_rig(
     settings: Settings | None = None,
     features: frozenset[Intent] = JOB_PROFILE_ONLY,
     extraction_cache: ExtractionCache | None = None,
+    outbox: Outbox | None = None,
+    calendars: Sequence[Calendar] | None = None,
+    contacts: Resolver | None = None,
+    clock: Clock | None = None,
 ) -> GraphRig:
     """The main graph over the fakes. `backend` replaces the scripted mock (for `unavailable`).
+
+    The interview step gets `outbox` (in memory unless given), `calendars` (three free ones),
+    `contacts` (the address look-up, a recording `Resolver`) and `clock` (a settable "now",
+    2026-12-14 10:00 in Budapest). Without a `Deps` field for them they only sit in the rig.
 
     `extraction_cache` is the cache the nodes get (`NoCache` when omitted). The summary (T-21) has
     an answer in every rig, so a test of another step need not script it; whether it is asked at
@@ -123,7 +163,14 @@ def make_graph_rig(
         retriever=retriever, catalogue=catalogue, llm=client, rag=RagConstants()
     )
     raw = InMemoryRawStore()
+    the_clock = clock if clock is not None else Clock()
+    the_contacts = contacts if contacts is not None else Resolver({})
+    the_outbox = outbox if outbox is not None else Outbox(Path(":memory:"), clock=the_clock)
     deps = build_deps(
+        outbox=the_outbox,
+        calendars=tuple(calendars) if calendars is not None else free_calendars(),
+        contact_of=the_contacts,
+        now=the_clock,
         llm=client,
         catalogue=catalogue,
         search=search,
@@ -133,7 +180,10 @@ def make_graph_rig(
         extraction_cache=extraction_cache,
     )
     saver = InMemorySaver(serde=checkpoint_serializer())
-    return GraphRig(build_graph(deps, saver), deps, saver, mock, retriever, raw)
+    rig_graph = build_graph(deps, saver)
+    return GraphRig(
+        rig_graph, deps, saver, mock, retriever, raw, the_outbox, the_clock, the_contacts
+    )
 
 
 def config(thread: str = "t1") -> RunnableConfig:

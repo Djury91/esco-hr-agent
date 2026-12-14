@@ -26,8 +26,8 @@ használt.
 | 11 | T-28, T-29 | Docker, memóriamérés: **az 1. szelet kész** |
 | | **2. szelet** | |
 | 12 | T-30, **T-31**, **T-32** | időpontkereső, meghívó, interjúkérdések |
-| 13 | **T-33** | interjú és jóváhagyás végigfut |
-| 14 | T-34, T-36 | CV-készségek, PDF, felület: **a 2. szelet kész** |
+| 13 | **T-33**, T-34 | interjú és jóváhagyás végigfut; CV-készségek, PDF (Q122) |
+| 14 | T-36 | felület az interjúhoz és a CV-készségekhez: **a 2. szelet kész** |
 | | **3. szelet** | |
 | 15 | T-37, T-38, T-39 | kalibráció, a 16 értékelő kérdés |
 | 16 | T-40, T-41, T-42 | értékelő kód |
