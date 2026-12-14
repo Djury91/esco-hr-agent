@@ -33,7 +33,7 @@ Nem része a kártyának:
 ## Elfogadási kritériumok
 
 - **AC-1:** `assess_candidate(task: CandidateTask)`: a `guard_input` maszkolt CV-jén lefuttatja a T-17
-  `extract_cached` hívást, majd a T-18 normalizálást és a sorok építését, és egy `CandidateAssessment`-et
+  `extract_cached` hívást, majd a T-18 normalizálást, a sorok építését és a `gap_of_rows`-t, és egy `CandidateAssessment`-et
   ad (`cv_id`, `alias`, `status`, `mentions`, `rows`, `unmatched`, `unread_lines`, `drops`, `gap`). A
   megerősítéseket a `CandidateTask.confirmations` adja.
 - **AC-2:** Három CV `cv_match` kérésnél három `Send`-ág indul feltöltési sorrendben; a `candidates`
@@ -96,6 +96,10 @@ tesztben megadott `extract_skills.v3` válaszok); `InMemoryRawStore`.
 - A `rag_traces`-be minden említés keresése bekerül.
 - Pontosítás: egy `Send`-ág kivétele nem dönthet le más ágat: a csomópont minden `Exception`-t elkap, és
   `ErrorEvent(fatal=False)` + `status="llm_error"` jelölteket ír.
+
+- A T-18 átnézéséből: a gyorsítótár `scope` értékét a kód abból vezesse le, hogy a CV bemutató vagy feltöltött, ne a hívó válassza; tévedés esetén
+  a feltöltött CV szövege lemezre kerülne (T-17). Az `unmatched` az `insufficient` ítéletű említések listája.
+- Nyitott, a kártya előtt eldöntendő: Q103 (félig olvasott CV), Q104 (második folytató hívás, az AC-4 hívásszáma), Q105 (pontos egyezés feltétele).
 
 ## Napló
 

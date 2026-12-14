@@ -53,7 +53,7 @@ Nem része a kártyának:
 - **AC-7:** Idempotens és folytatható (`ResumableRun`, T-29): a már gyorsítótárban lévő CV-t kihagyja (0 LLM-hívás),
   megszakítás után a következő CV-vel folytatja; indulás előtt kiírja a becsült időt (kb. 2 perc / CV).
 - **AC-8 (negatív):** Mock módban (`LLM_BACKEND=mock`) a `warm-cache` kihagyja magát, kilépési kód 0, és kiírja,
-  hogy kihagyott. Hibás CV (`llm_error`) nem kerül a gyorsítótárba (T-17 AC-4), a parancs a hibát jelenti és
+  hogy kihagyott. Hibás vagy félbemaradt CV (`llm_error`, `partial`) nem kerül a gyorsítótárba (T-17 AC-4), a parancs a hibát jelenti és
   nem nulla kilépési kóddal végez, de a többi CV-t feldolgozza.
 - **AC-9 (valódi modell, kézi):** `uv run poe calibrate` a referenciagépen lefut; az értékek a
   `docs/measurements/calibration.md`-ben vannak a hardverprofillal. Egyszerre csak egy valódi-modelles futás.

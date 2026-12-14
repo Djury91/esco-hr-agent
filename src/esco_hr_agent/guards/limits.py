@@ -8,7 +8,7 @@ from esco_hr_agent.domain import InputStatus, MaskedCv
 from esco_hr_agent.graph import messages
 from esco_hr_agent.guards.pii_text import build_view
 
-_PLACEHOLDER: Final = re.compile(r"\[[A-ZÁÉÍÓÖŐÚÜŰ]+_\d+\]")
+PLACEHOLDER: Final = re.compile(r"\[[A-ZÁÉÍÓÖŐÚÜŰ]+_\d+\]")
 #: how many times longer than the limit a raw CV may be (blank lines, protected fields)
 RAW_FACTOR: Final = 10
 _PLAIN_ID: Final = re.compile(r"[A-Za-z0-9_-]+")
@@ -47,7 +47,7 @@ def is_plain_id(cv_id: str) -> bool:
 
 def has_content(masked_text: str) -> bool:
     """Whether anything but spaces, bullets and placeholders is left."""
-    return any(char.isalnum() for char in _PLACEHOLDER.sub("", masked_text))
+    return any(char.isalnum() for char in PLACEHOLDER.sub("", masked_text))
 
 
 def check_raw_cv(cv_id: str, raw: str, limit: int) -> InputStatus | None:
