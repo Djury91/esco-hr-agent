@@ -55,6 +55,16 @@ Nem része a kártyának:
 - **AC-11:** Üres szöveg: `kept == []`, `dropped == []`, és a „nem tudtam alátámasztani” üzenet.
 - **AC-12 (garancia):** Egy tulajdonság-alapú teszt (`hypothesis` nélkül, véletlen mondatkeverékkel,
   rögzített seeddel): a `kept_text` minden mondata az öt feltételnek megfelel.
+- **AC-13 (betűvel írt szám):** A számnév ugyanolyan szám, mint a számjegy, a mondatban és a tényben is:
+  kettő/két … tíz, a tízesek, a száz, és az összetételeik, raggal vagy utótaggal is („négyből”, „nyolcéves”,
+  „tizenkét fős”). „8 év tapasztalat [1]” megmarad, ha a tény „nyolc éve dolgozom”; „mind a négy készséget
+  ellenőrizték [2]” → `unsupported_number`, ha a [2] egy készség neve. Az „egy” nem számít számnak (névelő).
+- **AC-14 (hivatkozásalakok):** `[2][3]`, `[2], [3]` és `[2, 3]` ugyanaz a két hivatkozás; mindegyiknek léteznie kell.
+  Minden más alak (`[2-4]`, `[x]`, `[]`, `(2)`) nem hivatkozás.
+- **AC-15 (a bizonytalan határ határ):** Ha a bontás kihagy egy határt, egy forrás nélküli állítás a szomszéd
+  hivatkozása mögé bújik. Ezért határ: a hivatkozással záruló mondat írásjele után (`[1].`) akkor is, ha kisbetű vagy
+  szóköz nélkül nagybetű jön; a nagybetű előtti nyitó jel (`„`, `(`, `–`, `*`) nem rejti el a határt; a „stb.”
+  után nagybetű jön.
 
 ## Tesztterv
 
@@ -72,6 +82,9 @@ Nem része a kártyának:
 | AC-10 | `tests/guard/test_citations.py` | szöveg nincs az üzenetben | mock |
 | AC-11 | `tests/guard/test_citations.py` | üres | mock |
 | AC-12 | `tests/guard/test_citations.py` | véletlen keverék | mock |
+| AC-13 | `tests/guard/test_citations.py` | számnév a mondatban, a tényben, mindkettőben; „egy” | mock |
+| AC-14 | `tests/guard/test_citations.py` | három érvényes alak; négy nem hivatkozás | mock |
+| AC-15 | `tests/guard/test_sentence_split.py`, `test_citations.py` | elrejtett határok; a forrás nélküli fél kiesik | mock |
 
 ## Megjegyzések az implementálónak
 
@@ -79,9 +92,15 @@ Nem része a kártyának:
   ugyanígy kell számot keresni (a `2,5` és a `2.5` ugyanaz: normalizáld a tizedesjelet).
 - „Ragozva is” a tiltott kifejezés tövére egyezést jelent (`elutasít`, `alkalmatlan`, `nem javasolt`);
   a szótár állandó a kódban. Pontosítás: a DESIGN a „ragozva” kérdést nem mondja ki; a töves egyezés a
-  szigorúbb, ezt választja a kártya.
+  szigorúbb, ezt választja a kártya. Ugyanide tartozik az elváló igekötő („utasítsa el”, „el kell
+  utasítani”) és a „nem javaslom / nem javasolható / nem alkalmas / nem ajánlott”.
+- A valódi gemma3-kimenetek mintája: `spikes/llm-hu-quality/rating_items.json` (hat összefoglaló). Ezekben van
+  `[2], [3], [4]`, `[2][3][4]`, mondat közbeni hivatkozás („A B jelölt raktárvezetőként [1] dolgozik”) és betűvel
+  írt szám. A teszt ezekből is vegyen mintát.
+- **Ismert korlát** (nem a kártya dolga): egy mondaton belül a hivatkozás nélküli tagmondat („…[1], és kiváló
+  vezető.”) megmarad, mert a DESIGN mondatonként legalább egy hivatkozást kér. Az F4 hűség-ellenőrzése méri.
 - Az `Answer.dropped_count` és az okok a T-21-ben kerülnek az állapotba.
 
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya pontosítva a tesztek előtt (AC-13–AC-15), a hat valódi gemma3-összefoglaló alapján. Ok: a csak számjegyet figyelő szabály átengedné a „mind a négy készséget ellenőrizték [2]” mondatot, a kihagyott mondathatár pedig egy forrás nélküli állítást.

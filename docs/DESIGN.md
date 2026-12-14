@@ -624,12 +624,13 @@ eldöntse, kell-e hozzá forrás.
 1. **Mondatokra bontás.** Mondathatár a `.`, `!`, `?` vagy `…`, ha szóköz és nagybetű, számjegy vagy
    `[` követi, és a sortörés. Nem határ a tizedesjegy és egy rögzített lista rövidítései („pl.”,
    „kb.”, „stb.”, „ún.”, „ill.”, „max.”, „min.”). A mondatvégi írásjel után álló `[n]` az előző
-   mondathoz tartozik.
+   mondathoz tartozik. Kétes helyen (például `[1]. a jelölt…`, vagy „stb.” után nagybetű) a kód bont, mert
+   egy kihagyott határ miatt a forrás nélküli állítás a szomszéd hivatkozása mögé bújna.
 2. **Megtartás.** Egy mondat csak akkor marad, ha mind az öt feltétel igaz:
    - van benne legalább egy `[n]`;
    - minden `[n]` létezik a promptba adott tények között;
    - a benne lévő minden szám (a hivatkozások kivételével) előfordul valamelyik hivatkozott tény
-     szövegében;
+     szövegében; a betűvel írt szám is („négy”), az „egy” kivételével;
    - írásjellel végződik (a félbeszakadt utolsó mondat kiesik);
    - nincs benne tiltott kifejezés (14.3).
 3. Minden más mondatot a kód **elvet**, és az okával együtt a nyomkövetésbe ír
@@ -1090,6 +1091,8 @@ felület a bizonyítékot (a CV idézett mondatát) mindig megmutatja.
   állapot, gyermekek, vallás, fénykép, „anyja neve”) a maszkolásnál kikerülnek, és az illesztés
   csak ESCO-készség-URI-kat lát. A szabály kifejezésekre illeszt („34 éves”, „családi állapot:”), nem
   szótövekre: az „egészségügyi asszisztens” vagy a „gyermekfelügyelő” szakmai adat, és megmarad.
+  A kivétel nem teljes: új, hétköznapi mondatokon mérve kb. minden negyedik védett adat bent maradt (T-15
+  naplója). Ezért ez csak az egyik réteg; a pontszám védett adatból akkor sem számol, ha a szövegben maradt.
 - **Ikerpár-teszt:** két CV csak védett tulajdonságban különbözik. A modellnek küldött szövegüknek
   bájtra azonosnak kell lennie; ebből és a gyorsítótárból azonos eredmény következik (15.1, F).
 - A rendszer nem javasol elutasítást; az összefoglaló promptja ezt kimondja, és egy kódos
