@@ -20,6 +20,7 @@ from esco_hr_agent.rag.search import SearchEsco
 #: but not the plus between two words (`PHP+MySQL`)
 _WORD: Final = re.compile(r"[^\W_]+(?:[+#]++(?![^\W\d_]))?")
 _MIN_STEM: Final = 4
+_SHORT_TERM: Final = 2
 
 
 async def normalise_mentions(
@@ -62,12 +63,17 @@ async def _normalised(
 
 
 def _names(line: str, term: str) -> bool:
-    """Whether the line holds at least half of the words of the term, in any inflected form."""
+    """Whether the line holds the words of the term, in any inflected form (STATUS Q105, Q110).
+
+    A term of one or two words needs all of them: `Microsoft Office` does not name
+    `Microsoft Excel`. A longer term needs at least half.
+    """
     present = _WORD.findall(fold(line))
     words = _WORD.findall(fold(term))
     words = [word for word in words if len(word) > 2] or words  # not `és`, `a`, `of`
     found = sum(any(_same_stem(word, other) for other in present) for word in words)
-    return bool(words) and 2 * found >= len(words)
+    needed = len(words) if len(words) <= _SHORT_TERM else (len(words) + 1) // 2
+    return bool(words) and found >= needed
 
 
 def _same_stem(word: str, other: str) -> bool:

@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–7. csomag kész; a 8. csomag (T-07, T-22) következik | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–7. csomag kész; a 8. csomagból a T-07 megvalósítva, a T-22 következik | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -24,7 +24,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-04 | RAG-algráf: `formulate_query`, `hybrid_retrieve`, `grade`, `search_esco` (1. szelet) | M | T-01, T-02, T-03 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
 | T-05 | Fő állapot, nyomkövetés, útválasztók (1. szelet) | M | T-01, T-03, T-04 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
 | T-06 | Váz-csomópontok, gráfépítés és a végigfutó teszt (járó váz, 1. szelet, solo) | M | T-02, T-03, T-04, T-05 | done | `feat/cs-02-jaro-vaz` | 2026-12-13, code-reviewer |
-| T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | new | `feat/t-07-ollama-hatter` | – |
+| T-07 | Ollama-háttér és a kliens szabályai (1. szelet, solo) | M | T-01, T-03 | implemented | `feat/cs-08-modell-es-api` | – |
 | T-08 | ESCO-letöltő (`fetch`) és ellenőrzése (1. szelet, solo) | M | T-01 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
 | T-09 | Normalizálás, ellenőrzés, snapshot-építés, a valódi snapshot commitja (1. szelet, solo) | M | T-02, T-08 | done | `feat/cs-03-esco-adat` | 2026-12-13, code-reviewer |
 | T-10 | Dokumentumszövegek, BM25-indexek, súlyozott RRF-fúzió (1. szelet, solo) | M | T-02 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
@@ -39,7 +39,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | done | `feat/cs-07-ertekeles-es-valasz` | 2026-12-14, csomag-átnézés után |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | done | `feat/cs-07-ertekeles-es-valasz` | 2026-12-14, csomag-átnézés után |
-| T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
+| T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/cs-08-modell-es-api` | – |
 | T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
 | T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | new | `feat/t-24-megerosites-es-esco-vegpont` | – |
 | T-25 | Bemutató önéletrajzok és a bemutató mock háttér (1. szelet, solo) | M | T-03, T-04, T-06, T-15, T-16, T-21 | new | `feat/t-25-bemutato-cv-k-es-mock` | – |
@@ -184,12 +184,11 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q107 | A `cv_match`-ben a modell nem ír összefoglalót: a megtartott mondatok között hamis is volt (P1: 27-ből 6), mert az ellenőrző nem látja, melyik jelölté a szám. Az „Összehasonlítás” szakasz sablonból mondja meg ugyanazt. A `summary_requested` mező és a tervezett gomb törölve. A Q86 első felét módosítja. | T-21, T-23, T-27, T-45, DESIGN 8.3, 9.1 |
 | Q108 | A `summary.v1` prompt: egy mondat egy tény, több mondatos példával. Foglalkozásnál 47 mondatból 47 marad meg, az elsővel 29-ből 14. | T-21, DESIGN 8.3 |
 | Q109 | A `cv_skills`-nél sem ír a modell összefoglalót: az is személyről szólna, ugyanazzal a hibalehetőséggel. A válasz a CV-nkénti táblázat, kódból. | T-34, DESIGN 4.2, 8.3, 9.1 |
+| Q110 | A Q105 szigorítása: egy- és kétszavas kifejezésnél minden szó legyen benne a CV-sorban, hosszabbnál legalább a fele. Egy téves automatikus megerősítés rosszabb, mint egy plusz kattintás. | T-18, ADR-006, ADR-013, DESIGN 6.2 |
 
 ### Nyitott
 
-| ID | Javaslat | Hol |
-|---|---|---|
-| Q110 | A Q105 szigorítása: egy- és kétszavas kifejezésnél **minden** szó legyen benne a CV-sorban, ne csak a fele. Most a „Microsoft Office használat” sor ember nélkül megerősíti a „Microsoft Excel”-t, ha a modell azt írta hozzá. Ára: az M1 12 CV-jén a megmaradt automatikus megerősítések (gemma3 1, qwen3 2) is kézi döntésre várnának, pedig azok helyesek. | T-18, ADR-013, DESIGN 6.2 |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 

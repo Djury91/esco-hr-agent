@@ -1,6 +1,6 @@
 # ADR-013: Készségkinyerés a CV-ből és illesztés a foglalkozáshoz
 
-- **Állapot:** Elfogadva, 2026-12-13 (L1, M1; STATUS Q50, Q51, Q58, Q68, Q69, Q78–Q82); módosítva 2026-12-14 (Q102–Q105)
+- **Állapot:** Elfogadva, 2026-12-13 (L1, M1; STATUS Q50, Q51, Q58, Q68, Q69, Q78–Q82); módosítva 2026-12-14 (Q102–Q105, Q110)
 - **Dátum:** 2026-12-13
 - **Kapcsolódik:** DESIGN 4.2, 5.1, 6., 8., 9. és 11.3 fejezet, ADR-006, ADR-007, ADR-010, ADR-012;
   mérés: [`spikes/llm-hu-quality/`](../../spikes/llm-hu-quality/README.md) (L1, „v3”),
@@ -128,12 +128,14 @@ Ezért a termék **nem önállóan ítél**: az A kimenete egy **megerősítési
 Megerősítés előtt a lefedettség közel nulla (265 említésből 3 pontos címkeegyezés), ezért addig a
 felület nem számol lefedettséget, és nem rangsorol (DESIGN 11.3).
 
-**A pontos egyezéshez a sornak is meg kell neveznie a készséget** (STATUS Q105). A kifejezést a modell írja, tehát egy
+**A pontos egyezéshez a sornak is meg kell neveznie a készséget** (STATUS Q105, Q110). A kifejezést a modell írja, tehát egy
 rossz sorhoz írt, de létező ESCO-címke ember nélkül megerősítené a készséget. Ezért a kód a kifejezést a hivatkozott
-sorban is megkeresi: a szavainak legalább fele, a szó első kétharmada szerint, legyen benne. Ha nincs, az az egy készség
-megerősítésre vár. Az M1 válaszain ez a gemma3 3 pontos egyezéséből 2-t érint (az egyik „bizonyíték” egy munkahely
-címsora volt), a qwen3 4 egyezéséből 2-t. Mind a 7 helyes készség volt, tehát a szabály ára itt néhány plusz kattintás, nem
-elveszett készség.
+sorban is megkeresi: egy- és kétszavas kifejezésnél minden szava, hosszabbnál legalább a szavai fele, a szó első kétharmada szerint,
+legyen benne. Ha nincs, az az egy készség megerősítésre vár. Az első változat (Q105) rövid kifejezésnél is beérte a szavak
+felével, így a „Microsoft Office használat” sor megerősíthette volna a „Microsoft Excel”-t; ezt a Q110 zárta le.
+Az ára: az M1 válaszain mind a 7 pontos egyezés (gemma3 3, qwen3 4) emberre vár, pedig mind helyes készség volt (az egyik
+„bizonyíték” viszont egy munkahely címsora). A ragozott ige sem mindig egyezik: a „követtem” nem nevezi meg a „követése” szót.
+Elveszett készség nincs, csak plusz kattintás.
 
 ## 3. döntés: a `cv_match` saját küszöbe, `tau_low` = 0,835
 
