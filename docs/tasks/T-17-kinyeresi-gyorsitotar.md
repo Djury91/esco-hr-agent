@@ -7,7 +7,7 @@
 | Méret | S |
 | Típus | solo |
 | Függ ettől | T-16 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 9.3, 14.1 (Megőrzés), 16.1 (gyorsítótár nélkül is mér); ADR-013 (5. döntés); STATUS Q82 |
 
@@ -22,6 +22,7 @@ Módosítható fájlok:
 
 - `src/esco_hr_agent/extraction/cache.py`
 - `src/esco_hr_agent/extraction/extract.py` (egy `extract_cached(...)` burkoló; a T-16 függvényei változatlanok)
+- `src/esco_hr_agent/llm/client.py` (csak a `digest` tulajdonság: a kulcs a hívott modell digestjét kapja)
 - `tests/cv/test_cache.py`
 
 Nem része a kártyának:
@@ -84,3 +85,9 @@ Nem része a kártyának:
 
 - 2026-12-14, vezénylő: a kártya pontosítva a kész kód alapján (a kulcs a küldött szövegből készül; a `get` is kap `scope`-ot,
   mert az AC-8 enélkül nem teljesíthető; a hiba a naplóba kerül).
+- 2026-12-14, vezénylő (solo, előbb a tesztek): kész; 36 teszt a `tests/cv/test_cache.py`-ban, `poe check` zöld.
+  - **Működés:** a `demo` bejegyzések SQLite-ban, a munkameneteké csak memóriában; teszt nézi, hogy feltöltött CV szövege nem kerül lemezre. Elgépelt `scope` hiba, nem csendes lemezre írás. Kulcsonkénti zár: két egyszerre érkező kérésből egy kinyerés lesz.
+  - **A kártyán túl:** ha a munkamenetet a kinyerés közben (percek) törlik, a később megérkező eredmény nem kerül vissza a tárba.
+  - **Ellenőrzés:** 26 szándékosan elrontott változatból 25-öt fogtak meg a tesztek; a 26. egyenértékű az eredetivel.
+  - **Nyitott kérdés:** Q102 (a `partial` eredmény tárolása). A kód most az AC-4 szerint tárolja.
+  - **Gyenge pont:** az SQLite-hívás szinkron, az eseményhurkon fut. Egy bejegyzés néhány kB, ezért nem mérhető; ha másik folyamat (a `warm-cache` konténer) épp ír, legfeljebb 5 másodpercig vár.

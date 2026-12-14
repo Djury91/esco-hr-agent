@@ -69,6 +69,11 @@ class LLMClient:
     def __init__(self, backend: LLMBackend) -> None:
         self._backend = backend
 
+    @property
+    def digest(self) -> str:
+        """The digest of the model behind the client: a part of every cache key."""
+        return self._backend.digest
+
     async def generate_text(self, request: LlmRequest) -> TextResult:
         """Free text, marked if it was cut off; there is nothing to validate or to repair."""
         calls: list[LlmCallRecord] = []

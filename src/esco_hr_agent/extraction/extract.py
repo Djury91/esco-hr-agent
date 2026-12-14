@@ -8,10 +8,11 @@ that must surface.
 """
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from esco_hr_agent.domain import MaskedCv
 from esco_hr_agent.esco.catalogue import normalise_label
+from esco_hr_agent.extraction.cache import ExtractionCache, cache_key
 from esco_hr_agent.extraction.schemas import (
     MAX_ITEMS,
     DropReason,
@@ -29,9 +30,10 @@ from esco_hr_agent.llm.base import (
     LlmInvalidOutput,
     LlmRequest,
     LlmUnavailable,
+    call_log,
 )
 from esco_hr_agent.llm.client import LLMClient
-from esco_hr_agent.llm.prompts import load_prompt, tagged
+from esco_hr_agent.llm.prompts import Prompt, load_prompt, tagged
 
 PROMPT_NAME = "extract_skills"
 PROMPT_VERSION = 3
@@ -111,10 +113,15 @@ def _readable_lines(cv: MaskedCv) -> list[int]:
     ]
 
 
+def _prompt() -> Prompt:
+    """The prompt of both calls, and the one the cache key names."""
+    return load_prompt(PROMPT_NAME, PROMPT_VERSION)
+
+
 def _request(user_lines: str) -> LlmRequest:
     return LlmRequest(
         prompt_name=f"{PROMPT_NAME}.v{PROMPT_VERSION}",
-        system=load_prompt(PROMPT_NAME, PROMPT_VERSION).text,
+        system=_prompt().text,
         user=tagged("cv", "\n" + user_lines + "\n"),
         num_predict=NUM_PREDICT,
     )
@@ -177,3 +184,30 @@ async def extract(cv: MaskedCv, llm: LLMClient) -> ExtractionResult:
     if first.is_full and unread:
         return await _continue(cv, llm, first, tally, unread)
     return _result("ok", tally, (), first.calls)
+
+
+async def extract_cached(
+    cv: MaskedCv, llm: LLMClient, cache: ExtractionCache, *, scope: str
+) -> ExtractionResult:
+    """`extract`, or its stored result for the same sent text, prompt and model (T-17).
+
+    Two requests for the same key at the same time make one extraction: the second waits, then
+    finds the result, or makes its own call if the first one failed.
+    """
+    key = cache_key(cv, _prompt(), llm.digest)
+    async with cache.single_flight(key, scope=scope):
+        stored = cache.get(key, scope=scope)
+        if stored is not None:
+            return _as_hit(stored)
+        result = await extract(cv, llm)
+        cache.put(key, result, scope=scope)
+        return result
+
+
+def _as_hit(stored: ExtractionResult) -> ExtractionResult:
+    """The stored result with its calls marked as cache hits, in the log of the node too."""
+    calls = tuple(replace(call, cache_hit=True) for call in stored.calls)
+    log = call_log.get()
+    if log is not None:
+        log.extend(calls)
+    return stored.model_copy(update={"calls": calls})
