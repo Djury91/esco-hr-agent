@@ -465,6 +465,36 @@ def test_ac10_professional_text_is_returned_byte_for_byte(case: PiiCase) -> None
     assert not any(result.counts.values())
 
 
+@pytest.mark.parametrize(
+    "line",
+    [
+        "A Laravel-projektekben MVC-felépítéssel, repository mintával dolgozom.",
+        "Docker, Laravel Nova, Vue",
+        "Laravel MVC és Python",
+    ],
+)
+@pytest.mark.parametrize("source", ["cv:cv-a", "message"])
+def test_ac10_a_word_that_only_looks_like_an_inflected_name_stays(line: str, source: str) -> None:
+    """`Laravel` is not `Lara` + `-vel`: after a last vowel `a` the suffix is `-val`, always."""
+    assert mask_pii(line, source=source).text == line
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Kiss Larával",
+        "Kiss Annának",
+        "Kiss Petrához",
+        "Kiss Tamással",
+        "Kiss Alexszel",
+        "Vass Félixszel",
+    ],
+)
+def test_ac10_the_vowel_harmony_does_not_let_an_inflected_name_through(name: str) -> None:
+    text = mask_pii(f"Az egyeztetés ma {name} zajlott.", source="message").text
+    assert text == "Az egyeztetés ma [NÉV_1] zajlott."
+
+
 def test_ac10_a_whole_professional_cv_section_is_untouched() -> None:
     text = (
         "## Szakmai tapasztalat\n\n"

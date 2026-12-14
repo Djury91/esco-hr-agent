@@ -96,6 +96,8 @@ Nem része a kártyának:
   hány szakmai sor veszett el a kivétellel, és hány ártatlan sor kapott injekciójelzést (`AI: TensorFlow`).
 - A hivatkozás-ellenőrző (T-20) két ismert vakfoltját emberi mintán mérje: forrás nélküli tagmondat egy hivatkozott
   mondaton belül, és eltérő mértékegység („5 hónap” az „5 év” tényre).
+- A helyőrzős sor minden említése kiesik (ADR-013). A jelentés mérje, hány olyan sor esik ki így, amelyben szakmai tartalom
+  is van („[NÉV_2] mellett vezettem a raktárt”): a fejlesztői CV-kben ilyen nem volt, ezért az ára nem ismert.
 - Az `eval-check` skill szabályai (alapvonal, Wilson, kategóriánkénti bontás) a mérvadók.
 
 ## Napló

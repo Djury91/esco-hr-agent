@@ -98,13 +98,16 @@ _JOB: Final = re.compile(
 _SUFFIX: Final = re.compile(
     r"[tneai]|nak|nek|[vj]al|[vj]el|ra|re|ba|be|ban|ben|rol|bol|tol|hoz|hez|nal|nel|ert|ig|ne|kent"
     r"|[eao]k|ja|je|jat|jet|[aeou]t|(?:ek|ak)(?:kel|kal|hez|hoz|re|ra|nek|nak|et|at|t)"
-    r"|ne(?:nak|nek|val|vel|hez|re|t)"
+    r"|ne(?:nak|nek|val|vel|hez|re|t)|(?<=x)sz[ae]l"
 )
 #: `-val`, `-vel` after a consonant: Péterrel, Tamással, Balázzsal, Györggyel
 _WITH: Final = re.compile(
     r"(?P<stem>\w+?)(?P<double>ccs|ggy|lly|nny|ssz|tty|zzs|([bcdfghjklmnprstvwxz])\3)[ae]l"
 )
 _MAX_SUFFIX: Final = 6
+#: suffixes with a front vowel, and a stem they cannot follow: its last vowel is `a` or `á`
+_FRONT_SUFFIX: Final = re.compile(r"nek|[vj]el|\w+el|re|be|ben|hez|nel|e|je|jet|et|ek\w*")
+_BACK_STEM: Final = re.compile(r"\w*a[^\Waeiou]*")
 
 
 def _lines(name: str) -> Iterator[str]:
@@ -143,11 +146,18 @@ def _stems(word: str) -> Iterator[tuple[str, str]]:
         yield found["stem"] + found["double"][1:], found["double"] + "al"
 
 
+def _clashes(stem: str, suffix: str) -> bool:
+    """Against the vowel harmony: `Lara` gives `Larával`, so `Laravel` is another word."""
+    return bool(_FRONT_SUFFIX.fullmatch(suffix) and _BACK_STEM.fullmatch(stem))
+
+
 def _known_stem(word: str, names: frozenset[str]) -> str | None:
     """The listed name in `word`. A short name needs a long suffix: `Edén` is not `Ede`."""
     for part in word.split("-"):
         for stem, suffix in _stems(part):
-            if stem in names and (not suffix or len(stem) >= 4 or len(suffix) >= 3):
+            if stem not in names or _clashes(stem, suffix):
+                continue
+            if not suffix or len(stem) >= 4 or len(suffix) >= 3:
                 return stem
     return None
 
