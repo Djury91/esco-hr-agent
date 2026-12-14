@@ -214,7 +214,7 @@ def test_ac2_the_answer_is_not_shown_word_by_word() -> None:
         ("no_result", "Erre most nincs találat."),
         ("unavailable", "A szolgáltatás most nem tudott válaszolni."),
         ("needs_input", "A válaszhoz még kell valami tőled."),
-        ("rejected", "A bemenetet nem tudtam feldolgozni."),
+        ("rejected", "Ezt a kérést nem dolgoztam fel."),
     ],
 )
 def test_ac2_the_status_of_the_answer_gets_a_note(status: str, note: str) -> None:

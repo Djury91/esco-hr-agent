@@ -261,7 +261,7 @@ def test_ac4_the_functions_the_slice_does_not_have_are_disabled_and_say_why() ->
 
     assert skills.disabled and interview.disabled
     captions = values(app.sidebar.caption)
-    assert captions.count("Ez a funkció ebben a változatban még nem érhető el.") == 2
+    assert captions.count("Ez a gomb ebben a változatban még nem működik.") == 2
     assert not named(app, "Kit keresel?").disabled
 
 

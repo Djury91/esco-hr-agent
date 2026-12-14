@@ -219,3 +219,6 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
   gombban, súgóban, rádióban, feliratban, hibaüzenetben). Kép, kód, formázás és kifelé menő kérés nincs, **de a `www.evil.test` és az `a@evil.test` kattintható link lett**: a böngészőoldali kód a
   `\\` feloldása után is keresi a címeket. Javítás (teszt előbb, 6 bukott): a `www` és a `@` után is nulla szélességű szóköz áll; újramérve egyetlen link sincs. A böngésző két keresőmintáját a
   `test_safe_text.py` őrzi. Négy nem használt szöveg törölve.
+- 2026-12-15, vezénylő: a teljes `poe check` egy hibát adott: két felületi szöveg szó szerint megegyezett a `graph/messages.py` egy-egy mondatával (a tiltott gomb felirata és az elutasított
+  kérés jelzése), a T-19 tesztje viszont egy helyen engedi őket. A teszt jogos, a felület két saját, rövidebb szöveget kapott.
+- 2026-12-15, vezénylő: `uv run poe check` a javítás után, a 12. csomaggal közös kódon: ruff és formázás tiszta, mypy „no issues found in 262 source files”, „8417 passed, 24 deselected in 389.78s”.

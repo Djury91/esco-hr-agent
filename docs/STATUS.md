@@ -194,6 +194,8 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q117 | A két szál folytatódik. Egy szálra akkor állunk vissza, ha kódban vagy tesztben kell kézzel ütközést feloldani, vagy a párhuzamos futás miatt tesztek buknak; a kártyák és a STATUS szövegének ütközése nem ok (a Q115 pontosítása). | `docs/tasks/README.md` |
 | Q118 | Egy interjú egy jelöltről szól. Több önéletrajznál az, akit az üzenet megnevez („a B jelölttel”); ha nincs megnevezve, a rendszer visszakérdez, és addig semmit nem dolgoz fel (a DESIGN 4.3 pontosítása). | T-33, T-36, DESIGN 4.3 |
 | Q119 | Jóváhagyáskor a levél szerkeszthető, de az „Időpont: …” sora nem; másik időpont új kéréssel kérhető. Így nem mehet meghívó olyan időpontra, amelyet a kód nem ellenőrzött. | T-33, T-36 |
+| Q120 | 2026-12-15-től ideiglenesen, a felhasználó visszavonásáig a vezénylő saját javaslatai automatikusan elfogadottak; mindegyik „automatikusan elfogadva (Q120)” jelölést kap. Törlésre, jogosultságra és a tiltott műveletekre nem vonatkozik. | minden kártya |
+| Q121 | Automatikusan elfogadva (Q120): a hosszú, valódi modelles próbák külön ablakban futnak, amikor egyik ágens sem dolgozik: a valódi modelles tesztek, a kézi tesztek (beágyazó, Qdrant, hálózat), és az első teljes próba a kész felületen. Hiba esetén kártya születik belőle. | T-27 és T-33 (A) után |
 
 ### Nyitott
 

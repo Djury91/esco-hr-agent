@@ -59,7 +59,7 @@ QUICK_MATCH = "CV-k illesztése"
 QUICK_SKILLS = "CV-k készségei"
 QUICK_INTERVIEW = "Interjú előkészítése"
 NEEDS_OCCUPATION = "Előbb válassz foglalkozást: írd le, milyen munkakört keresel."
-FEATURE_UNAVAILABLE = "Ez a funkció ebben a változatban még nem érhető el."
+FEATURE_UNAVAILABLE = "Ez a gomb ebben a változatban még nem működik."
 MATCH_MESSAGE = "Illeszd a feltöltött önéletrajzokat a kiválasztott foglalkozáshoz."
 SKILLS_MESSAGE = "Mutasd meg, milyen készségek szerepelnek a feltöltött önéletrajzokban."
 INTERVIEW_MESSAGE = "Készítsd elő az interjút a kiválasztott foglalkozáshoz."
@@ -79,7 +79,7 @@ STATUS_NOTES = {
     "no_result": "Erre most nincs találat.",
     "needs_input": "A válaszhoz még kell valami tőled.",
     "unavailable": "A szolgáltatás most nem tudott válaszolni.",
-    "rejected": "A bemenetet nem tudtam feldolgozni.",
+    "rejected": "Ezt a kérést nem dolgoztam fel.",
 }
 CITATIONS_HEADER = "Források"
 OPEN_ESCO = "Megnyitás az ESCO oldalán"
