@@ -68,12 +68,16 @@ def description_of(catalogue: Catalogue, uri: str) -> str:
 
 
 def _first_sentences(text: str, limit: int) -> str:
-    """Whole sentences from the start of `text` while they fit in `limit` characters."""
+    """Whole sentences from the start of `text` while they fit in `limit` characters.
+
+    The first one stays even if it is longer (79 of 3039 occupations, 611 characters at most):
+    without it the model has nothing to say what the occupation does and makes it up.
+    """
     chosen: list[str] = []
     length = 0
     for sentence in split_sentences(text):
         grown = length + len(sentence) + (1 if chosen else 0)
-        if grown > limit:
+        if chosen and grown > limit:
             break
         chosen.append(sentence)
         length = grown

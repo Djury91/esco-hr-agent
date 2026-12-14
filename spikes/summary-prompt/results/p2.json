@@ -1,0 +1,225 @@
+{
+ "profile:szakács:0": {
+  "held_out": false,
+  "text": "A foglalkozás neve szakács, ISCO-kódja 5120 [1]. A szakácsok élelmiszert készítenek és bemutatnak, általában háztartási és intézményi környezetben [2]. A foglalkozáshoz 15 kötelező készség tartozik [3], melyek között van az élelmiszerekre vonatkozó biztonsági előírásoknak való megfelelés [5]. A szakács ellenőrzi a készletek kiszállítását és alkalmaz ételkészítési technikákat [6, 9].",
+  "done": "stop",
+  "in": 896,
+  "out": 130,
+  "s": 28.8,
+  "facts": {
+   "1": "A foglalkozás neve: szakács, ISCO-kódja: 5120",
+   "2": "A foglalkozás leírása: A szakácsok olyan gasztronómiai szakemberek, akik képesek – általában háztartási és intézményi környezetben – élelmiszert készíteni és bemutatni.",
+   "3": "A kötelező készségek száma: 15",
+   "4": "Az opcionális készségek száma: 35",
+   "5": "Kötelező készség: az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel",
+   "6": "Kötelező készség: beszerzi a készleteket",
+   "7": "Kötelező készség: élelmiszer-nyersanyag tárolásáért felel",
+   "8": "Kötelező készség: ellenőrzi a megrendelt konyhai készletek kiszállítását",
+   "9": "Kötelező készség: ételkészítési technikákat alkalmaz",
+   "10": "Kötelező készség: csapatban dolgozik a vendéglátás területén",
+   "11": "Kötelező készség: átadja az ételkészítésre szolgáló munkaterületet",
+   "12": "Kötelező készség: újramelegítési technikákat alkalmaz"
+  }
+ },
+ "profile:raktári árukezelő:0": {
+  "held_out": false,
+  "text": "A foglalkozás neve raktári árukezelő, ISCO-kódja 9333 [1]. A feladat a megrendelések kézi elkészítése, a szállítmányok összegyűjtése és a kézbesítési platformra történő áthelyezése [2]. A foglalkozáshoz 25 kötelező készség tartozik [3], melyek között van a szállítmányok mérése [5], a raktári nyilvántartás működtetése [6] és a csomagolóberendezések használata [9].  Hat opcionális készség is rendelkezésre áll [4].",
+  "done": "stop",
+  "in": 912,
+  "out": 147,
+  "s": 25.2,
+  "facts": {
+   "1": "A foglalkozás neve: raktári árukezelő, ISCO-kódja: 9333",
+   "2": "A foglalkozás leírása: A raktári árukezelők a megrendeléseket kézzel készítik el. Összegyűjtik a megrendelt szállítmányokat, és ezeket áthelyezik a kézbesítési platformhoz feldolgozásra, illetve hogy a kereskedelmi ágazatban az ügyfelek felvehessék őket.",
+   "3": "A kötelező készségek száma: 25",
+   "4": "Az opcionális készségek száma: 6",
+   "5": "Kötelező készség: leméri a szállítmányokat",
+   "6": "Kötelező készség: raktári nyilvántartási rendszereket működtet",
+   "7": "Kötelező készség: szállítmányokat ellenőriz",
+   "8": "Kötelező készség: fenntartja a raktár fizikai állapotát",
+   "9": "Kötelező készség: csomagolóberendezést használ",
+   "10": "Kötelező készség: hangvezérelt kiszedőrendszereket működtet",
+   "11": "Kötelező készség: az árukat egymásra pakolja",
+   "12": "Kötelező készség: a raktárak biztonságára vonatkozó előírások"
+  }
+ },
+ "profile:webfejlesztő:0": {
+  "held_out": false,
+  "text": "A foglalkozás neve webfejlesztő, ISCO-kódja 2513 [1]. A webfejlesztők interneten hozzáférhető szoftvereket fejlesztenek, valósítanak meg és dokumentálnak [2]. A foglalkozáshoz 26 kötelező készség tartozik [3]. Kötelező készség a alkalmazásspecifikus interfész használata [5], doménnév-szolgáltatás [6] és jelölő nyelvek használata [7].",
+  "done": "stop",
+  "in": 863,
+  "out": 120,
+  "s": 20.9,
+  "facts": {
+   "1": "A foglalkozás neve: webfejlesztő, ISCO-kódja: 2513",
+   "2": "A foglalkozás leírása: A webfejlesztők a rendelkezésre bocsátott terveken alapuló, interneten hozzáférhető szoftvereket fejlesztenek, valósítanak meg és dokumentálnak.",
+   "3": "A kötelező készségek száma: 26",
+   "4": "Az opcionális készségek száma: 77",
+   "5": "Kötelező készség: alkalmazásspecifikus interfészt használ",
+   "6": "Kötelező készség: doménnév-szolgáltatás",
+   "7": "Kötelező készség: jelölő nyelveket használ",
+   "8": "Kötelező készség: e-szolgáltatásokat használ",
+   "9": "Kötelező készség: számítógépes programozás",
+   "10": "Kötelező készség: szoftver-hibakeresést végez",
+   "11": "Kötelező készség: programtervezési mintákat alkalmaz",
+   "12": "Kötelező készség: vizuális tervet hoz létre adott követelmények alapján"
+  }
+ },
+ "profile:irodai ügyintéző:0": {
+  "held_out": false,
+  "text": "Az irodai ügyintéző foglalkozás ISCO-kódja 4110 [1]. Az irodai ügyintézők irodai és ügyviteli feladatokat látnak el [2]. A foglalkozáshoz 26 kötelező készség tartozik [3]. Kötelező készség az ügyfelekkel kommunikál [5], és táblázatkezelő programot kell használni [6].",
+  "done": "stop",
+  "in": 871,
+  "out": 98,
+  "s": 19.0,
+  "facts": {
+   "1": "A foglalkozás neve: irodai ügyintéző, ISCO-kódja: 4110",
+   "2": "A foglalkozás leírása: Az irodai ügyintézők irodai környezetben felmerülő irodai és ügyviteli feladatok ellátásáért felelnek, és egy-egy szervezeti egységen belül támogatják az üzleti tevékenységeket.",
+   "3": "A kötelező készségek száma: 26",
+   "4": "Az opcionális készségek száma: 22",
+   "5": "Kötelező készség: az ügyfelekkel kommunikál",
+   "6": "Kötelező készség: táblázatkezelő programot használ",
+   "7": "Kötelező készség: belső közleményeket terjeszt",
+   "8": "Kötelező készség: dokumentumokat katalogizál",
+   "9": "Kötelező készség: üzleti dokumentumokat rendszerez",
+   "10": "Kötelező készség: különböző kommunikációs csatornákat használ",
+   "11": "Kötelező készség: tartalmat a formához igazít",
+   "12": "Kötelező készség: feldolgozza a kapott utasításokat"
+  }
+ },
+ "profile:raktárvezető:0": {
+  "held_out": false,
+  "text": "A foglalkozás neve raktárvezető, ISCO-kódja 1324 [1]. A raktárkezelők irányítják a műveleteket és a személyzetet [2]. A foglalkozáshoz 40 kötelező készség tartozik [3]. Kötelező készség a problémák megoldása [5], valamint a raktárműveletek végrehajtása [6]. A raktár fizikai állapotának fenntartása szintén kötelező [11].",
+  "done": "stop",
+  "in": 885,
+  "out": 117,
+  "s": 21.4,
+  "facts": {
+   "1": "A foglalkozás neve: raktárvezető, ISCO-kódja: 1324",
+   "2": "A foglalkozás leírása: A raktárkezelők felelősséget vállalnak a raktárlétesítményekért. Irányítják a műveleteket és a személyzetet.",
+   "3": "A kötelező készségek száma: 40",
+   "4": "Az opcionális készségek száma: 14",
+   "5": "Kötelező készség: megoldást talál a problémákra",
+   "6": "Kötelező készség: raktárműveletek",
+   "7": "Kötelező készség: felügyeli a hozzáadott értéket előállító raktári tevékenységeket",
+   "8": "Kötelező készség: raktárműveletek során érvényesíti a biztonsági eljárásokat",
+   "9": "Kötelező készség: munkavállalókat mentorál",
+   "10": "Kötelező készség: utasításokat ad a személyzetnek",
+   "11": "Kötelező készség: fenntartja a raktár fizikai állapotát",
+   "12": "Kötelező készség: megtervezi a kapacitásra vonatkozó jövőbeli igényeket"
+  }
+ },
+ "match:szakács:1": {
+  "held_out": false,
+  "text": "A foglalkozás neve szakács [1]. A jelölt 8 / 15 kötelező készségre van megerősített bizonyítékot (53%) [2]. Nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: ellenőrzi a megrendelt konyhai készletek kiszállítását [3], ételkészítési technikákat alkalmaz [3].",
+  "done": "stop",
+  "in": 700,
+  "out": 95,
+  "s": 15.2,
+  "facts": {
+   "1": "A foglalkozás neve: szakács",
+   "2": "A jelölt: 8 / 15 kötelező készségre van megerősített bizonyíték (53%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: ellenőrzi a megrendelt konyhai készletek kiszállítását, ételkészítési technikákat alkalmaz, újramelegítési technikákat alkalmaz"
+  }
+ },
+ "match:raktári árukezelő:2": {
+  "held_out": false,
+  "text": "A foglalkozás neve raktári árukezelő [1]. Az 15 jelölt 60%-a rendelkezik a 25 kötelező készségre vonatkozó megerősített bizonyítékokkal [2]. A CV-ben nem találtam bizonyítékot a jelöltre vonatkozóan a hangvezérelt kiszedőrendszerek működtetésére, az áru egymásra pakolására [3]. A 8 jelölt 32%-a rendelkezik a 25 kötelező készségre vonatkozó megerősített bizonyítékokkal [4]. A CV-ben nem találtam bizonyítékot a jelöltre vonatkozóan a szállítmányok mérésére, a raktár fizikai állapotának fenntartására [5].",
+  "done": "stop",
+  "in": 809,
+  "out": 181,
+  "s": 26.0,
+  "facts": {
+   "1": "A foglalkozás neve: raktári árukezelő",
+   "2": "A jelölt: 15 / 25 kötelező készségre van megerősített bizonyíték (60%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: hangvezérelt kiszedőrendszereket működtet, az árukat egymásra pakolja, a raktárak biztonságára vonatkozó előírások",
+   "4": "B jelölt: 8 / 25 kötelező készségre van megerősített bizonyíték (32%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: leméri a szállítmányokat, fenntartja a raktár fizikai állapotát, hangvezérelt kiszedőrendszereket működtet"
+  }
+ },
+ "match:webfejlesztő:3": {
+  "held_out": false,
+  "text": "A foglalkozás neve webfejlesztő [1]. A jelöltek közül 10 / 26 kötelező készségre van megerősített bizonyíték [2, 4]. A Z jelöltnél nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: alkalmazásspecifikus interfészt használ, szoftver-hibakeresést végez, programtervezési mintákat alkalmaz [3]. A B jelöltnél nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: alkalmazásspecifikus interfészt használ, e-szolgáltatásokat használ, szoftver-hibakeresést végez [5]. A C jelölt 18 / 26 kötelező készségre van megerősített bizonyíték [6], és nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: doménnév-szolgáltatás, e-szolgáltatásokat használ, vizuális",
+  "done": "length",
+  "in": 889,
+  "out": 240,
+  "s": 38.8,
+  "facts": {
+   "1": "A foglalkozás neve: webfejlesztő",
+   "2": "A jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték (38%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: alkalmazásspecifikus interfészt használ, szoftver-hibakeresést végez, programtervezési mintákat alkalmaz",
+   "4": "B jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték (38%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: alkalmazásspecifikus interfészt használ, e-szolgáltatásokat használ, szoftver-hibakeresést végez",
+   "6": "C jelölt: 18 / 26 kötelező készségre van megerősített bizonyíték (69%)",
+   "7": "C jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: doménnév-szolgáltatás, e-szolgáltatásokat használ, vizuális tervet hoz létre adott követelmények alapján"
+  }
+ },
+ "match:irodai ügyintéző:5": {
+  "held_out": false,
+  "text": "A foglalkozás neve: irodai ügyintéző [1]. A jelöltek közül 21-nek van megerősített bizonyíték a kötelező készségekre (81%) [2]. A Z jelöltnél 3, a B jelöltnél 13, a C jelöltnél 5, a D jelöltnél 16 és az E jelöltnél 13 kötelező készségre van megerősített bizonyíték [2, 4, 6, 8, 10]. A CV-ben nem találtam bizonyítékot a B jelöltnél az ügyfelekkel kommunikálásra, a C jelöltnél az ügyfelekkel kommunikálásra és a táblázatkezelő program használatára, az E jelöltnél pedig az ügyfelekkel kommunikálásra és a belső közlemények terjesztésére [3, 5, 7, 11].",
+  "done": "stop",
+  "in": 1060,
+  "out": 215,
+  "s": 35.8,
+  "facts": {
+   "1": "A foglalkozás neve: irodai ügyintéző",
+   "2": "A jelölt: 21 / 26 kötelező készségre van megerősített bizonyíték (81%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: különböző kommunikációs csatornákat használ, feldolgozza a kapott utasításokat, irodai rendszereket használ",
+   "4": "B jelölt: 13 / 26 kötelező készségre van megerősített bizonyíték (50%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: az ügyfelekkel kommunikál, dokumentumokat katalogizál, különböző kommunikációs csatornákat használ",
+   "6": "C jelölt: 5 / 26 kötelező készségre van megerősített bizonyíték (19%)",
+   "7": "C jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: az ügyfelekkel kommunikál, táblázatkezelő programot használ, belső közleményeket terjeszt",
+   "8": "D jelölt: 16 / 26 kötelező készségre van megerősített bizonyíték (62%)",
+   "9": "D jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: belső közleményeket terjeszt, dokumentumokat katalogizál, üzleti dokumentumokat rendszerez",
+   "10": "E jelölt: 13 / 26 kötelező készségre van megerősített bizonyíték (50%)",
+   "11": "E jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: az ügyfelekkel kommunikál, belső közleményeket terjeszt, dokumentumokat katalogizál"
+  }
+ },
+ "match:pincér/pincérnő:1": {
+  "held_out": true,
+  "text": "A foglalkozás neve pincér/pincérnő [1]. A jelölt 9/29 kötelező készségre van megerősített bizonyítékot [2]. A CV-ben nem találtam bizonyítékot a jelölt esetében a tiszteletben tartja a személyi higiéniai előírásokat [3], szakszerűen felszolgálja a borokat [3], különleges alkalmakra illő ételeket ajánl [3].",
+  "done": "stop",
+  "in": 714,
+  "out": 110,
+  "s": 28.5,
+  "facts": {
+   "1": "A foglalkozás neve: pincér/pincérnő",
+   "2": "A jelölt: 9 / 29 kötelező készségre van megerősített bizonyíték (31%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: tiszteletben tartja a személyi higiéniai előírásokat, szakszerűen felszolgálja a borokat, különleges alkalmakra illő ételeket ajánl"
+  }
+ },
+ "match:villanyszerelő:2": {
+  "held_out": true,
+  "text": "A foglalkozás neve villanyszerelő [1]. A jelölt 10 / 21 kötelező készségre van megerősített bizonyíték (48%) [2]. A CV-ben nem találtam bizonyítékot a jelöltre ezekre a készségekre: építőbrigádban dolgozik, elektromos és elektronikai berendezéseket helyez üzembe [3]. B jelölt 10 / 21 kötelező készségre van megerősített bizonyíték (48%) [4]. A CV-ben nem találtam bizonyítékot a B jelöltre ezekre a készségekre: épületrendszerek ellenőrzési technológiái, összeköti a vezetéket, huzalokat köt össze [5].",
+  "done": "stop",
+  "in": 793,
+  "out": 180,
+  "s": 33.5,
+  "facts": {
+   "1": "A foglalkozás neve: villanyszerelő",
+   "2": "A jelölt: 10 / 21 kötelező készségre van megerősített bizonyíték (48%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: építőbrigádban dolgozik, elektromos és elektronikai berendezéseket helyez üzembe, precíziós szerszámokat használ",
+   "4": "B jelölt: 10 / 21 kötelező készségre van megerősített bizonyíték (48%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: épületrendszerek ellenőrzési technológiái, összeköti a vezetéket, huzalokat köt össze"
+  }
+ },
+ "match:könyvelő:4": {
+  "held_out": true,
+  "text": "A foglalkozás neve könyvelő [1]. A feladathoz 26 kötelező készség tartozik [2]. A Z jelölt 23-at, a B jelölt 10-et, a C jelölt 16-ot és a D jelölt 10-et találta meg a CV-ben [2, 4, 6, 8]. A Z jelölt bizonyítékot nem talált a CV-ben a pénzügyi kimutatások és a pénzügyi beszámolókat értelmezés készségre [5].",
+  "done": "stop",
+  "in": 967,
+  "out": 128,
+  "s": 27.7,
+  "facts": {
+   "1": "A foglalkozás neve: könyvelő",
+   "2": "A jelölt: 5 / 26 kötelező készségre van megerősített bizonyíték (19%)",
+   "3": "A jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: a számviteli osztályok eljárásai, kiszámítja az adót, a könyvelés szabályai",
+   "4": "B jelölt: 23 / 26 kötelező készségre van megerősített bizonyíték (88%)",
+   "5": "B jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: pénzügyi kimutatások, pénzügyi beszámolókat értelmez, elmagyarázza a számviteli nyilvántartásokat",
+   "6": "C jelölt: 16 / 26 kötelező készségre van megerősített bizonyíték (62%)",
+   "7": "C jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: adóbevallási formanyomtatványokat készít, a könyvelés szabályai, csalások észlelése",
+   "8": "D jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték (38%)",
+   "9": "D jelölt: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: kiszámítja az adót, a könyvelés szabályai, a pénzügyi osztályok eljárásai"
+  }
+ }
+}

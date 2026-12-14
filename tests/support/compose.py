@@ -56,6 +56,7 @@ ESS9 = _OCCUPATION.format("ess9")
 ESS10 = _OCCUPATION.format("ess10")
 ENGLISH_ONLY = _OCCUPATION.format("english")
 INJECTED = _OCCUPATION.format("injected")
+WORDY = _OCCUPATION.format("wordy")
 
 TITLES = {
     WIDE26: "széles próbamunka",
@@ -66,6 +67,7 @@ TITLES = {
     ESS10: "hosszú próbamunka",
     ENGLISH_ONLY: "trial worker",
     INJECTED: "címkés próbamunka",
+    WORDY: "bőbeszédű próbamunka",
 }
 ENGLISH_ONLY_NAME = TITLES[ENGLISH_ONLY]
 UNKNOWN_SKILL = "http://data.europa.eu/esco/skill/does-not-exist-t21"
@@ -87,6 +89,8 @@ SENTENCES_OF_ESS10 = tuple(
 )
 #: 200 characters, then 150: the second does not fit next to the first
 SENTENCES_OF_ESS9 = (sentence_of(200, "Cukros"), sentence_of(150, "Dagadó"))
+#: the first sentence alone is over 300 characters
+SENTENCES_OF_WORDY = (sentence_of(420, "Kelesztett"), sentence_of(60, "Nyújtott"))
 SHORT_DESCRIPTION = "Rövid, egy mondatos leírás."
 
 
@@ -135,6 +139,7 @@ def extra_records() -> list[Occupation | Skill]:
         _occupation(ESS10, "9006", 10, 2, " ".join(SENTENCES_OF_ESS10)),
         _occupation(ENGLISH_ONLY, "9007", 2, 0, SHORT_DESCRIPTION, english=True),
         _occupation(INJECTED, "9008", 2, 0, CLOSING_DESCRIPTION),
+        _occupation(WORDY, "9009", 2, 0, " ".join(SENTENCES_OF_WORDY)),
     ]
     return [*skills, _english_skill(), *occupations]
 

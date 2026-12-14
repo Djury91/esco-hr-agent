@@ -186,6 +186,8 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 | ID | Javaslat | Hol |
 |---|---|---|
+| Q107 | A `cv_match`-ben ne írjon összefoglalót a modell: a megtartott mondatok között hamis is van, mert az ellenőrző nem látja, melyik jelölté a szám (P1: 27-ből 6). Az „Összehasonlítás” szakasz sablonból ugyanazt megmondja. A `summary_requested` mező és a felület gombja törlődik. | T-21, T-23, T-27, T-45, DESIGN 4.2, 8.3, 9.1 |
+| Q108 | A `summary.v1.md` szövege a `spikes/summary-prompt/prompts/p3.txt` legyen: foglalkozásnál 47 mondatból 47 marad meg, a mostanival 29-ből 14. | T-21 |
 
 ### A felhasználó teendője (nem döntés)
 

@@ -39,7 +39,9 @@ from support.compose import (
     ESS10,
     SENTENCES_OF_ESS9,
     SENTENCES_OF_ESS10,
+    SENTENCES_OF_WORDY,
     WIDE_SKILLS,
+    WORDY,
     as_state,
     coverage_line,
     decided,
@@ -133,6 +135,19 @@ def test_ac1_the_description_is_cut_at_a_sentence_boundary_within_300_characters
     assert third[:20] not in cut and fourth[:20] not in cut
     assert long_first in long
     assert long_second[:20] not in long
+
+
+def test_ac1_the_first_sentence_stays_even_if_it_is_over_the_limit(
+    compose_catalogue: Catalogue,
+) -> None:
+    first, second = SENTENCES_OF_WORDY
+    assert len(first) > 300
+
+    facts = build_facts(_profile_state(compose_catalogue, WORDY), compose_catalogue)
+
+    # without a description the model makes up what the occupation does (spikes/summary-prompt)
+    assert first in facts[2].text
+    assert second[:20] not in facts[2].text
 
 
 @pytest.mark.parametrize(
