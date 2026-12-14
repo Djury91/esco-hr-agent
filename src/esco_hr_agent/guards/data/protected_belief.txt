@@ -1,0 +1,191 @@
+# Religion (T-15), Hungarian and English. Sections are explained in `protected_person.txt` and
+# `protected_origin.txt`. A denomination as part of an institution's name ("Református Általános
+# Iskola") is not the person's: see [institution] in `protected_common.txt`.
+# Source: compiled by hand for this project.
+
+[state religion]
+református
+katolikus
+evangélikus
+lutheránus
+baptista
+adventista
+metodista
+pünkösdi
+unitárius
+ortodox
+görögkatolikus
+izraelita
+mohamedán
+ateista
+agnosztikus
+vallástalan
+hitetlen
+anglikán
+mormon
+jehovista
+jehova tanúja
+lutheran
+baptist
+catholic
+protestant
+orthodox
+atheist
+agnostic
+anglican
+methodist
+
+[amb religion]
+keresztény
+protestáns
+zsidó
+muszlim
+buddhista
+hindu
+sikh
+taoista
+vallásos
+hívő
+istenhívő
+pogány
+christian
+jewish
+muslim
+buddhist
+hindu
+religious
+devout
+believer
+pious
+churchgoing
+
+[suffix religion]
+vallású
+hitű
+felekezetű
+
+[poss religion]
+vallás
+hit
+felekezet
+hitvallás
+vallási meggyőződés
+istenhit
+imádság
+böjt
+
+[my religion]
+religion
+faith
+beliefs
+belief
+religious beliefs
+congregation
+prayers
+
+[cond religion]
+megtartom
+tartom
+tartjuk
+viselek
+viselem
+hordok
+hordom
+ünneplem
+ünnepeljük
+élek
+éltem
+nevelést
+neveltek
+nevelt
+
+[verb religion]
+imádkozom
+imádkozok
+böjtölök
+áttértem
+megkeresztelkedtem
+megkeresztelték
+keresztelkedtem
+bérmálkoztam
+ministrálok
+megtértem
+
+[enverb religion]
+pray
+
+[whole religion]
+bibliakörbe járok
+bibliaórára járok
+hit gyülekezete tagja
+templomba járunk
+misére járunk
+mecsetbe járunk
+zsinagógába járunk
+imaházba járunk
+gyülekezetbe járunk
+istentiszteletre járunk
+gyülekezet tagja vagyok
+egyház tagja vagyok
+hitközség tagja vagyok
+gyülekezeti tag vagyok
+egyháztag vagyok
+presbiter vagyok
+observe the sabbath
+keep kosher
+templomba megyek
+misére megyek
+mecsetbe megyek
+zsinagógába megyek
+imádkozni járok
+templomba járok
+misére járok
+mecsetbe járok
+zsinagógába járok
+imaházba járok
+gyülekezetbe járok
+istentiszteletre járok
+hittanra járok
+istenben hiszek
+krisztusban hiszek
+allahban hiszek
+vallási okokból
+vallási okból
+vallási meggyőződésből
+vallási ünnepek miatt
+go to church
+attend church
+attend mass
+go to mosque
+go to synagogue
+go to temple
+pray five times
+
+[label religion]
+(vallás|vallása|vallásom|vallási hovatartozás|vallási hovatartozása|vallási meggyőződés|vallási meggyőződése)
+(felekezet|felekezete|felekezetem)
+felekezeti hovatartozás
+felekezeti hovatartozása
+(hit|hite|hitem|hitvallás|hitvallása)
+(vallás|felekezet) (felekezet|vallás)
+(religion|faith|religious affiliation|religious belief|religious beliefs|denomination)
+
+[illness religion]
+ramadán
+hidzsáb
+hijab
+burka
+csador
+kipa
+sábesz
+sabbat
+ramadan
+kippah
+turban
+turbán
+
+[encond religion]
+wear
+observe
+keep
+celebrate

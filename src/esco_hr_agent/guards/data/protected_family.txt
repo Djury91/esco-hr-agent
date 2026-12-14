@@ -1,0 +1,408 @@
+# Marital status, children and the mother's name (T-15), Hungarian and English. Sections are
+# explained in `protected_person.txt` and `protected_origin.txt`; also: [child a] a noun for a
+# child; it counts with a number or a [cond] verb ("két gyermek", "babát várok"); [kin a] a
+# relative who is not a spouse or a child: only the possessive word goes ("a szüleimmel élek"
+# loses "a szüleimmel"), the rest of the clause stays; [parent a] the parent words of "anyja
+# neve"; [my a] [mykin a] English nouns after "my"; [whole a] words in a row that make the clause
+# a statement about the person.
+# Source: compiled by hand for this project.
+
+[state marital_status]
+husband
+wife
+házas
+nős
+férjezett
+hajadon
+nőtlen
+egyedülálló
+elvált
+özvegy
+özvegyasszony
+agglegény
+szingli
+jegyes
+eljegyzett
+megözvegyült
+különélő
+férjnél
+married
+single
+divorced
+widowed
+widow
+widower
+engaged
+separated
+unmarried
+bejegyzett élettárs
+
+[phrase marital_status]
+élettársi kapcsolat
+élettársi kapcsolatban
+párkapcsolatban
+bejegyzett élettársi kapcsolat
+bejegyzett élettársi kapcsolatban
+civil partnership
+common-law partner
+
+[ambphrase marital_status]
+házasságban élő
+egyedül élő
+külön élő
+in a relationship
+
+[marker marital_status]
+házasság
+párkapcsolat
+
+[poss marital_status]
+férj
+feleség
+házastárs
+élettárs
+pár
+vőlegény
+menyasszony
+jegyes
+szerető
+hitves
+házasság
+válás
+párkapcsolat
+özvegység
+családi állapot
+családi státusz
+családi helyzet
+családi stát
+
+[my marital_status]
+husband
+wife
+spouse
+fiancé
+fiancée
+fiance
+fiancee
+girlfriend
+boyfriend
+ex-husband
+ex-wife
+marriage
+divorce
+
+[verb marital_status]
+elváltam
+megözvegyültem
+megházasodtam
+megnősültem
+házasodtam
+özvegyültem
+eljegyeztem
+
+[cond marital_status]
+élek
+élünk
+
+[whole marital_status]
+váltam el
+jegyben járok
+jegyben járunk
+nincs családom
+nincsen családom
+van családom
+családom van
+családot alapítok
+családot alapítottam
+családot szeretnék
+önálló családom
+eljegyeztük egymást
+egybekeltünk
+összeházasodtunk
+férjhez megyek
+férjhez ment
+férjhez mentem
+házasságot kötöttem
+feleségül vettem
+feleségül mentem
+egyedül élek
+külön élek
+válófélben vagyok
+özvegyen maradtam
+özvegyen élek
+párkapcsolatban élek
+élettársi kapcsolatban élek
+got married
+got divorced
+got engaged
+
+[label marital_status]
+(családi|csal) áll
+lánykori neve
+lánykori név
+családi (állapot|állapota|állapotom|stát|státusz|státusza|státuszom|helyzet|helyzete|helyzetem)
+családi st
+csal (állapot|áll|stát|st)
+(civil|polgári) (állapot|állapota|státusz|státusza)
+(házastárs|házastársa|házastársam|házastárs neve|házastársa neve)
+(férj|férje|férjem|feleség|felesége|feleségem|élettárs|élettársa|élettársam|vőlegény|menyasszony)
+(férj|feleség|házastárs|élettárs) neve
+(házasság|házassága)
+(hozzátartozó|hozzátartozója|hozzátartozók)
+(család|családja|családom|családtagok|családtagjai)
+leánykori név
+leánykori neve
+születési név
+születési neve
+(marital|civil|family|relationship) status
+marital
+spouse
+spouse name
+(husband|wife|partner) name
+maiden name
+
+[state children]
+csed
+kisgyermekes
+kétgyermekes
+háromgyermekes
+négygyermekes
+ötgyermekes
+gyermektelen
+nagycsaládos
+gyed
+gyes
+gyet
+gyedes
+gyeses
+kismama
+childless
+
+[amb children]
+gyerekes
+gyermekes
+családanya
+családapa
+nagymama
+nagypapa
+nagyapa
+nagyszülő
+nagyanya
+nagyi
+gyermekes
+anya
+apa
+anyuka
+apuka
+édesanya
+édesapa
+terhes
+várandós
+mother
+father
+parent
+mum
+mom
+dad
+pregnant
+expecting
+szülő
+
+[marker children]
+édesanyja
+édesapja
+anyja
+apja
+anyukája
+apukája
+szülője
+gondviselője
+
+[phrase children]
+gyesen
+gyedet
+gyeden
+gyesre
+gyedre
+gyesről
+gyedről
+gyest
+csedet
+cseden
+csedről
+gyermekgondozási szabadság
+gyermekgondozási díj
+gyermekgondozási segély
+szülési szabadság
+anyasági szabadság
+apasági szabadság
+szülői szabadság
+áldott állapot
+áldott állapotú
+maternity leave
+paternity leave
+parental leave
+childcare leave
+single parent
+single mother
+single father
+stay-at-home parent
+
+[child children]
+gyermek
+gyerek
+fiú
+lány
+kisfiú
+kislány
+kisgyermek
+lánygyermek
+fiúgyermek
+csecsemő
+baba
+unoka
+child
+kid
+son
+daughter
+baby
+toddler
+grandchild
+children
+kids
+sons
+daughters
+babies
+grandchildren
+
+[poss children]
+iker: ikreim, ikrem
+trónörökös
+gyerkőc
+poronty
+kamasz
+terhesség
+szülés
+baba
+kisbaba
+csemete
+gyermek
+gyerek
+fiú: fiam, fiaim
+lány
+kisfiú: kisfiam, kisfiaim
+kislány
+kisgyermek
+lánygyermek
+fiúgyermek
+unoka
+
+[my children]
+son
+daughter
+child
+children
+kids
+kid
+baby
+babies
+grandchildren
+grandson
+granddaughter
+stepson
+stepdaughter
+pregnancy
+
+[verb children]
+szültem
+megszültem
+szoptatok
+szoptattam
+adoptáltam
+felneveltem
+felnevelek
+örökbe fogadtam
+
+[cond children]
+nevelek
+nevelem
+várok
+várom
+eltartok
+eltartom
+szülök
+
+[encond children]
+raise
+raising
+raised
+
+[whole children]
+még egy babát
+még egy gyereket
+még egy gyermeket
+babát tervezünk
+babát tervezek
+gyereket tervezünk
+gyereket tervezek
+gyermeket tervezünk
+gyermeket tervezek
+gyermekvállalás előtt állok
+gyermeket várok
+babát várok
+gyesen vagyok
+gyedre mentem
+gyesre mentem
+gyermekgondozási szabadságra mentem
+terhes lettem
+kismama lettem
+anya lettem
+apa lettem
+
+[label mothers_name]
+(anyja|anyám|édesanyja|édesanyám|anyukám) (lánykori) (neve|nevem|név)?
+an
+a n
+(anyja|anyám|édesanyja|édesanyám|anyukám|anyuka|anyai) (leánykori|születési)? (neve|nevem|név|nevei)
+(apja|apám|édesapja|édesapám|szülei|szüleim|szülők|szülő) (neve|nevem|név|nevei)
+(anyja|édesanyja|anyám|édesanyám) leánykori
+(mother's|mothers|mother|father's|fathers|father|parents'|parents|parent's) (maiden|birth)? (name|names)
+mother (maiden|birth) name
+
+[label children]
+(gyermekek|gyerekek|gyermekeim|gyerekeim|gyermeke|gyermekei|gyermekeinek|gyerekeinek|gyermek|gyerek) (száma|létszáma)?
+gyermek ek
+gyerek ek
+(gyermekek|gyerekek|gyermekeim|gyerekeim) (neve|nevei|életkora|életkorai)
+(eltartott|eltartottak|eltartottaim|eltartottjai) (száma|létszáma)?
+(gyermek|gyerek|eltartott) (száma|létszáma)
+(children|kids|dependants|dependents|number of children|number of kids|number of dependants)
+(családi pótlék|családi adókedvezmény)
+
+[amb marital_status]
+családos
+párkapcsolatban élő
+mátka
+
+[kin mothers_name]
+anya: anyám, anyám
+apa: apám
+édesanya
+édesapa
+anyuka
+apuka
+szülő: szüleim, szülőm
+nagymama
+nagypapa
+nagyszülő: nagyszüleim
+testvér
+báty: bátyám, bátyáim
+nővér
+húg
+öcs: öcsém
+my parent: parent, parents
+my mother: mother
+my father: father
+my brother: brother
+my sister: sister
+my grandparent: grandparents, grandmother, grandfather

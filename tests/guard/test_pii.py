@@ -577,7 +577,7 @@ inputs = {
     "spaces": " " * n + "x",
     "tabs and digits": "1\t" * (n // 2),
     "dates": "1990.05." * (n // 8),
-    "invisible": "Ko­vács​" * (n // 7),
+    "invisible": "Ko\xadvács\u200b" * (n // 7),
     "word then spaces": "Anna" + " " * n + "Kovács",
 }
 report = {}

@@ -58,6 +58,35 @@ def message_too_long(limit: int) -> str:
     )
 
 
+def too_many_cvs(limit: int) -> str:
+    """The reason of a request with more CVs than `limit`."""
+    return f"Egyszerre legfeljebb {limit} önéletrajzot tudok összevetni: túl sok CV érkezett."
+
+
+def unknown_cv(cv_id: str) -> str:
+    """The reason of a CV id the store does not know; `cv_id` has been checked to be a plain id."""
+    return f"Nem találom a(z) {cv_id} azonosítójú önéletrajzot. Kérlek töltsd fel újra."
+
+
+UNKNOWN_CV_ID = "Az egyik önéletrajz azonosítója érvénytelen. Kérlek töltsd fel újra."
+
+
+def unreadable_cv(cv_id: str) -> str:
+    """The reason of a CV with no text left after masking."""
+    return (
+        f"A(z) {cv_id} önéletrajz olvashatatlan fájl: a személyes adatok kitakarása után "
+        "nem maradt benne szöveg."
+    )
+
+
+def cv_too_long(cv_id: str, limit: int) -> str:
+    """The reason of a CV whose masked text is longer than `limit`."""
+    return (
+        f"A(z) {cv_id} önéletrajz túl hosszú: legfeljebb {limit} karakter lehet. "
+        "A hosszabb szöveget nem vágjuk le, kérlek rövidítsd le."
+    )
+
+
 # --- the answers without a result -----------------------------------------------------------------
 
 NOT_UNDERSTOOD = (

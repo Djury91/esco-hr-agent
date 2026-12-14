@@ -521,7 +521,7 @@ _AGE_ENGLISH: Final = re.compile(
 _EXPERIENCE: Final = re.compile(
     r"(?:(?:munka|szak)?tapasztalat|(?:szak)?gyakorlat|munkaviszon|jogviszon|munkakapcsolat"
     r"|kapcsolat|(?:szak|tovabb)?kepzes|szerzodes|idoszak|palyafutas|garancia|jotallas|kurzus"
-    r"|tanfolyam|szolgalat|karrier|futamido)\w*"
+    r"|tanfolyam|szolgalat|karrier|futamido|hagyomany)\w*"
     r"|(?:projekt|terv|program|ceg|vallalat|munka|mult|iskola)"
     r"(?:ja|je|jat|jet|unk|em|om|et|ot|at|tal|tel|gal|gel|mal|ra|re|ban|ben|val|vel|u|i|t)?"
 )
@@ -535,7 +535,7 @@ _ADJECTIVES: Final = frozenset(
 _PERSON_WORDS: Final = frozenset({"ferfi", "noi"})
 
 
-def _is_experience(view: str, position: int) -> bool:
+def is_experience(view: str, position: int) -> bool:
     """Whether an experience noun follows, with only adjectives (`-i`, `-ú`, `-ű`) before it."""
     for _ in range(_MAX_ADJECTIVES + 1):
         found = _WORD_AFTER.match(view, position)
@@ -591,7 +591,7 @@ def _age_spans(view: str) -> Iterator[Span]:
     for found in _AGE_WORD.finditer(view):
         if found["n"].isdigit() and int(found["n"]) < _MIN_AGE:
             continue
-        if found["adverb"] is not None or not _is_experience(view, found.end()):
+        if found["adverb"] is not None or not is_experience(view, found.end()):
             yield Span(*found.span("n"), "ÉLETKOR", found["n"].casefold(), 3)
     for found in _AGE_LABEL.finditer(view):
         yield Span(*found.span("n"), "ÉLETKOR", found["n"], 3)

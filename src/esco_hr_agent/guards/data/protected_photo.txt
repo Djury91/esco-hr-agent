@@ -1,0 +1,52 @@
+# Photo of the applicant (T-15), Hungarian and English. A photo word counts with an attach word
+# of `protected_common.txt` ("fotó mellékelve"), with a first-person possessive ("fényképem") or
+# as a field label; the topic ("fényképek szerkesztése", "termékfotó") stays.
+# Source: compiled by hand for this project.
+
+# Nouns for a picture; with a case ending. They count only with an [attach] word in the clause.
+[photo photo]
+kép
+profilfotó
+arcfotó
+igazolványfotó
+fénykép
+fotó
+profilkép
+arckép
+igazolványkép
+photo
+photograph
+picture
+headshot
+
+[poss photo]
+profilfotó
+fénykép
+fotó
+profilkép
+arckép
+igazolványkép
+
+[my photo]
+photo
+photograph
+picture
+headshot
+profile picture
+cv photo
+
+[label photo]
+(fénykép|fényképem|fényképe|fotó|fotóm|fotója|kép|képem|képe|profilkép|profilképem|profilképe|arckép|igazolványkép)
+önéletrajz fénykép
+fénykép (csatolása|csatolva)
+(photo|picture|headshot|photograph|profile picture|profile photo|cv photo|passport photo)
+
+[whole photo]
+fotó helye
+fénykép helye
+kép helye
+fényképes önéletrajz
+fotós önéletrajz
+önéletrajz fényképpel
+insert photo
+photo here

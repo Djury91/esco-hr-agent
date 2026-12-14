@@ -97,6 +97,8 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
 - Nincs benne olyan állítás a rendszerről, amelyet nem mértünk vagy nem a DESIGN mond; a korlátok mondják ki,
   mit nem mértünk (pl. valódi felhasználói vizsgálat, κ = 0,47).
 - A „nem jogi tanács” kitétel kötelező (DESIGN 14.4).
+- A korlátok között szerepeljen a maszkolás (T-14) és a védett adatok kivételének (T-15) mért tökéletlensége: új
+  mondatokon kb. minden negyedik védett adat bent maradt; a számok a két kártya naplójában.
 
 ## Napló
 

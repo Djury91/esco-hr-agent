@@ -91,6 +91,8 @@ Nem része a kártyának:
   M1: ADR-013). Az értékek az ADR/DESIGN-ból, nem újraszámolva.
 - Pontosítás: a „hűség” és a „magyar nyelv” a DESIGN szerint emberi pontozás; a kód csak a mintalapot adja.
 - A kinyerés pontosság/visszahívás **URI-szinten** számol (a gold URI-halmaz és a `confirmed` + javasolt halmaz).
+- A védett adatok kivétele (T-15) új, hétköznapi mondatokon kb. 28 %-ban hagyott bent adatot (2026-12-14, 60
+  mondat). A jelentés a T-38/T-39 CV-inek szövegén is mérje: hány védett adat maradt a modellnek küldött szövegben.
 - Az `eval-check` skill szabályai (alapvonal, Wilson, kategóriánkénti bontás) a mérvadók.
 
 ## Napló
