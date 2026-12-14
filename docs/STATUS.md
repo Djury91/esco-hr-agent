@@ -35,7 +35,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | implemented | `feat/cs-06-cv-kinyeres` | 2026-12-14, vezénylő (átnézve) |
 | T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | implemented | `feat/cs-06-cv-kinyeres` | 2026-12-14, vezénylő |
-| T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | new | `feat/cs-06-cv-kinyeres` | 2026-12-14, vezénylő (kártya pontosítva) |
+| T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | implemented | `feat/cs-06-cv-kinyeres` | 2026-12-14, implementáló (133 teszt zöld, `poe check` zöld) |
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | new | `feat/t-19-assess-candidate` | – |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/t-21-compose-answer` | – |
@@ -176,12 +176,12 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q99 | A code-reviewer a repón kívüli másolatban hibákat építhet be, hogy kiderüljön, elkapják-e a tesztek. A repót továbbra sem módosíthatja. | F3, a 4. csomag átnézésétől |
 | Q100 | A mock LLM a terheléses tesztben is futhat; a `local-llm` skill szövege a DESIGN-t és a `config.py`-t követi. | F4 |
 | Q101 | Munkamegosztás: ágens kapja az M kártyát, a garancia-tesztek írását, a csomag átnézését és a hosszú mérést; az S kártyát, az átnézés javításait és az egyfájlos munkát a fő munkamenet végzi, ugyanazokkal a szabályokkal. | F3, az 5. csomagtól |
+| Q102 | A `partial` kinyerés (a folytató hívás hibázott) nem kerül a gyorsítótárba, hogy egy átmeneti hiba ne maradjon meg. Ára: hiba után a következő futás újra kb. 2 perc. | T-17, T-37, ADR-013 |
 
 ### Nyitott
 
 | ID | Javaslat | Hol |
 |---|---|---|
-| Q102 | A `partial` kinyerés (a folytató hívás hibázott) ne kerüljön a gyorsítótárba. Most a T-17 AC-4 szerint bekerül, így egy átmeneti hiba megmarad: bemutató CV-nél véglegesen, feltöltöttnél a munkamenet végéig. Ára: hiba után a következő futás újra kb. 2 perc. | T-17, T-37 |
 
 ### A felhasználó teendője (nem döntés)
 

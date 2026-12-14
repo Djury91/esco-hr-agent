@@ -40,7 +40,7 @@ Nem része a kártyának:
   munkamenethez tartozik, és `has` esetén a megadott `line` létezik a maszkolt CV-ben. **Egyetlen hibás
   elem az egész köteget 422-vel utasítja vissza, és egyetlen elem sem mentődik.**
 - **AC-3:** Az újraszámítás **nem hív LLM-et** (a mock hívásnaplója 0 új hívást mutat), a mentett
-  `CandidateAssessment`-ből és a megerősítésekből számol (T-18 sorok és `skill_gap`).
+  `CandidateAssessment`-ből és a megerősítésekből számol (T-18 `build_rows` és `gap_of_rows`).
 - **AC-4:** A döntések a munkamenetben maradnak (`cv_id` + foglalkozás + készség kulccsal), a következő
   futás a `request.confirmations`-ben megkapja őket; ugyanazon kulcs újabb döntése felülír.
 - **AC-5:** „Később” (nincs döntés) elemet a végpont nem fogad (a kliens csak `has`/`has_not` elemet küld; a

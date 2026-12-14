@@ -33,7 +33,7 @@ Nem része a kártyának:
 ## Elfogadási kritériumok
 
 - **AC-1:** `assess_candidate(task: CandidateTask)`: a `guard_input` maszkolt CV-jén lefuttatja a T-17
-  `extract_cached` hívást, majd a T-18 normalizálást és a sorok építését, és egy `CandidateAssessment`-et
+  `extract_cached` hívást, majd a T-18 normalizálást, a sorok építését és a `gap_of_rows`-t, és egy `CandidateAssessment`-et
   ad (`cv_id`, `alias`, `status`, `mentions`, `rows`, `unmatched`, `unread_lines`, `drops`, `gap`). A
   megerősítéseket a `CandidateTask.confirmations` adja.
 - **AC-2:** Három CV `cv_match` kérésnél három `Send`-ág indul feltöltési sorrendben; a `candidates`
