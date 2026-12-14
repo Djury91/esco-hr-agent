@@ -107,6 +107,21 @@ Nem része a kártyának:
 - **Visszavonás:** már elmentett döntés megváltoztatható az ellenkezőjére; törlés nincs, ezt a felület nem ígéri.
 - **Idegen szöveg:** a CV sorai `st.text`-tel jelennek meg, soha nem Markdownként (T-26).
 
+Pontosítások a T-26 után (2026-12-15):
+
+- **A táblázat saját memóriája:** a `UiData.candidates` minden új üzenetnél kiürül, ezért a táblázat nem állhat közvetlenül belőle: egy közbevetett kérdés elvinné a mentetlen
+  döntéseket. Új mező kell (pl. `UiData.table`): `occupation_uri`, jelöltek, összehasonlítás, figyelmeztetések, elmentetlen gombállások, lekért maszkolt CV-k. Csak egy sikeres
+  `cv_match` futás (`plan.intent`) tölti újra; más szándék (`cv_skills`, `interview_prep`) `candidate` eseményei nem. Új munkamenet, lejárt munkamenet és megváltozott foglalkozás törli.
+- **Az interjúkérdés szövege az API-ból jön:** a felület nem importálhat szerverkódot (T-26 AC-12), a sablon pedig egy helyen él (`tools/questions.py`, `template_question`). A `RowView`
+  kap egy `question: str | None` mezőt: csak kötelező, `not_found` sornál kitöltött. Módosul: `api/schemas.py`, `tests/api/test_confirmations.py` (csak bővítés).
+- **Hely:** a táblázat a csevegés alatt, teljes szélességben áll, nem a keskeny oszlopban. Egy jelöltnek kb. 60 sora van: az opcionálisak összecsukva, a CV-nézet a sorok mellett.
+- **Mentés gomb:** „Döntések mentése”, csak ha van elmentetlen döntés és nem fut kérés; mellette a számuk. Jelöltenként és az összes jelöltre egyszerre ugyanaz a köteg megy.
+- **Hangnem:** a felület és a válaszok tegeznek. Angol nevű készségnél ott áll az „angol megnevezés” jelzés, ahogy a foglalkozásnál.
+- **A T-26 átadásából:** (1) a tiltott funkció gombja ne nevezze meg a foglalkozást (`sidebar.py`, `_render_quick`); (2) egy teszt a `texts.py` összes szövegén és a kész oldalon nézi,
+  hogy a „hiányzik” és a „nem tudja” nem szerepel (AC-12); (3) a „Modell” sor frissül, ha a `/ready` válasza hiba után újra elérhető.
+- **Újrahasznosítandó:** `ui_data`, `chat.consume`/`_apply`, `chat.handle_error`, `ApiClient._call`, `safe_text.plain`, `payload.*`, a teszteknél `tests/ui/ui_rig.py`
+  (`FakeApi`, `open_app`, `live_tree`, `markdown_surfaces`).
+
 ## Napló
 
 - (üres)
