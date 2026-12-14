@@ -191,12 +191,11 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q114 | Két szál: egyszerre legfeljebb két ágens, külön munkapéldányban (git worktree), és a vezénylő ellenőrzése közben is fut a következő független kártya. Sorban marad: valódi modell, mérés (T-29, T-37, T-44, T-47), összevonás. Becslés 22 kártyára, kártyánként 35 perc ellenőrzéssel: 27 óra helyett kb. 15; a harmadik ágens nem gyorsít. | CLAUDE.md, `docs/tasks/README.md` |
 | Q115 | Próba a 10. (T-25–T-27) és a 12. csomagon (T-30–T-32); visszaállás az egy szálra, ha az összevonásnál ütközést kell kézzel feloldani, vagy a párhuzamos futás miatt tesztek buknak. | `docs/tasks/README.md` |
 | Q116 | A gép terhelése a korlát, a használati keret nem: a nehéz lépések (teljes `poe check`, Docker- és indexépítés, mutációs futás, modellfutás, mérés) külön, egyesével futnak. | CLAUDE.md, `docs/tasks/README.md` |
+| Q117 | A két szál folytatódik. Egy szálra akkor állunk vissza, ha kódban vagy tesztben kell kézzel ütközést feloldani, vagy a párhuzamos futás miatt tesztek buknak; a kártyák és a STATUS szövegének ütközése nem ok (a Q115 pontosítása). | `docs/tasks/README.md` |
 
 ### Nyitott
 
-| Azonosító | Kérdés | Javaslat |
-|---|---|---|
-| Q117 | Folytatódjon-e a két szál? A 12. csomag `main`-re tételekor egy ütközést kézzel kellett feloldani (a T-33 kártyában két megjegyzés került ugyanarra a helyre, kódot és tesztet nem érintett), a Q115 szerint ez visszaállási ok. | Folytatódjon; a visszaállás feltétele a kódban vagy tesztben kézzel feloldott ütközés legyen, a kártyák és a STATUS ütközése ne. A döntésig nem indul új párhuzamos ágens. |
+Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
