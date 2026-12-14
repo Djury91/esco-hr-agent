@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
 from esco_hr_agent.domain import Clarification, OccupationOption, OccupationRef
 from esco_hr_agent.esco.catalogue import Catalogue, UnknownUri
+from esco_hr_agent.esco.links import esco_link
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.job_title import job_title_in_text
@@ -34,7 +35,6 @@ from esco_hr_agent.trace import traced
 
 OCCUPATION_CHOICE = "occupation_choice"
 NONE_CHOICE = "none"
-ESCO_PORTAL = "https://esco.ec.europa.eu/hu/classification/occupation?uri="
 
 _BOUNDARY = re.compile(r"[.!?]+(?=\s)")
 _ABBREVIATIONS = frozenset({"pl", "stb", "ún", "kb", "ill", "vö", "ld", "dr", "nr", "kül", "ált"})
@@ -109,7 +109,7 @@ def _ends_sentence(text: str, boundary: re.Match[str]) -> bool:
     return not text[boundary.end() :].lstrip()[:1].islower()
 
 
-def _occupation_ref(catalogue: Catalogue, uri: str) -> OccupationRef:
+def occupation_ref(catalogue: Catalogue, uri: str) -> OccupationRef:
     """The chosen occupation with its skill URIs, from the catalogue; `UnknownUri` if not one."""
     record = catalogue.get_occupation(uri)
     skills = catalogue.skills_of(uri)
@@ -142,7 +142,8 @@ def _payload(options: tuple[OccupationOption, ...]) -> dict[str, Any]:
         "type": OCCUPATION_CHOICE,
         "question": messages.CHOICE_QUESTION,
         "options": [
-            {**option.model_dump(), "esco_link": f"{ESCO_PORTAL}{option.uri}"} for option in options
+            {**option.model_dump(), "esco_link": esco_link("occupation", option.uri)}
+            for option in options
         ],
         "allow_none": True,
     }
@@ -169,7 +170,7 @@ def make_select_occupation(deps: Deps) -> Node:
 
     def from_session(uri: str) -> dict[str, Any]:
         try:
-            return {"selected_occupation": _occupation_ref(deps.catalogue, uri)}
+            return {"selected_occupation": occupation_ref(deps.catalogue, uri)}
         except UnknownUri:
             error = messages.fatal_error(
                 messages.ERROR_UNKNOWN_SESSION_OCCUPATION, SELECT_OCCUPATION
@@ -184,7 +185,7 @@ def make_select_occupation(deps: Deps) -> Node:
         except ValidationError as error:
             raise _invalid_resume(error) from None
         chosen = (
-            None if answer.choice == NONE_CHOICE else _occupation_ref(deps.catalogue, answer.choice)
+            None if answer.choice == NONE_CHOICE else occupation_ref(deps.catalogue, answer.choice)
         )
         question = Clarification(
             question=messages.CHOICE_QUESTION, options=options, choice=answer.choice
@@ -199,7 +200,7 @@ def make_select_occupation(deps: Deps) -> Node:
             return from_session(request.session_occupation_uri)
         usable = _usable(result)
         if _is_certain(state, usable):
-            return {"selected_occupation": _occupation_ref(deps.catalogue, usable.hits[0].uri)}
+            return {"selected_occupation": occupation_ref(deps.catalogue, usable.hits[0].uri)}
         return ask(usable)
 
     return select_occupation

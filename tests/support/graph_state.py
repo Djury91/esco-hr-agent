@@ -268,6 +268,7 @@ def _assessments() -> list[CandidateAssessment]:
     first = CandidateAssessment(
         cv_id="cv-a",
         alias="A jelölt",
+        occupation_uri=COOK,
         status="partial",
         mentions=(_mention("ambiguous"),),
         rows=rows,

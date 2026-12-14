@@ -7,10 +7,11 @@ a CV or the text of an exception. The events of the stream (`NodeStart`, ..., `R
 base, `StreamEvent`, so that the encoder needs nothing but the class.
 """
 
+from collections.abc import Sequence
 from datetime import datetime
 from typing import Any, ClassVar, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from esco_hr_agent.domain import (
     Answer,
@@ -18,12 +19,14 @@ from esco_hr_agent.domain import (
     Comparison,
     ErrorEvent,
     InterviewOptions,
+    MaskedCv,
     Plan,
     RunStatus,
     SchedulingConstraints,
     SkillGapResult,
     SkillRow,
 )
+from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, PreferredLabel
 from esco_hr_agent.llm.base import LlmCallRecord, ServerError
 from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
 from esco_hr_agent.retrieval.base import QueryVariants
@@ -116,6 +119,22 @@ class ResumeBody(_Request):
         if (self.clarify is None) == (self.approval is None):
             raise ValueError("exactly one of clarify and approval is needed")
         return self
+
+
+class ConfirmationItem(_Request):
+    """One decision of a batch. A `has` names the CV line that shows the skill."""
+
+    cv_id: str
+    skill_uri: str
+    decision: Literal["has", "has_not"]
+    line: int | None = None
+
+
+class ConfirmationsBody(_Request):
+    """`PUT /v1/sessions/{id}/confirmations`: the decisions of one occupation, as one batch."""
+
+    occupation_uri: str
+    items: list[ConfirmationItem] = Field(min_length=1)
 
 
 # --- the views of a run ------------------------------------------------------------------------
@@ -346,6 +365,63 @@ class ComparisonRowView(_Body):
     tied: bool
 
 
+class ConfirmationWarning(_Body):
+    """A decision that rests on a line the guard marked as an injection suspect (DESIGN 11.3)."""
+
+    cv_id: str
+    skill_uri: str
+    warning: Literal["injection_suspect"]
+
+
+class ConfirmationsView(_Body):
+    """The refreshed list after a save: every CV assessed for the occupation, in upload order."""
+
+    occupation_uri: str
+    candidates: list[CandidateView]
+    comparison: list[ComparisonRowView] | None
+    warnings: list[ConfirmationWarning]
+
+    @classmethod
+    def of(
+        cls,
+        occupation_uri: str,
+        candidates: Sequence[CandidateAssessment],
+        comparison: Comparison | None,
+        warnings: Sequence[ConfirmationWarning],
+    ) -> Self:
+        return cls(
+            occupation_uri=occupation_uri,
+            candidates=[CandidateView.of(candidate) for candidate in candidates],
+            comparison=_comparison_rows(comparison),
+            warnings=list(warnings),
+        )
+
+
+class MaskedLineView(_Body):
+    number: int
+    text: str
+
+
+class MaskedCvView(_Body):
+    """The CV as the model got it: masked, in numbered lines."""
+
+    cv_id: str
+    alias: str
+    lines: list[MaskedLineView]
+    injection_lines: list[int]
+    header_lines: list[int]
+
+    @classmethod
+    def of(cls, alias: str, cv: MaskedCv) -> Self:
+        return cls(
+            cv_id=cv.cv_id,
+            alias=alias,
+            lines=[MaskedLineView(number=n, text=cv.lines[n]) for n in sorted(cv.lines)],
+            injection_lines=list(cv.injection_lines),
+            header_lines=list(cv.header_lines),
+        )
+
+
 class AnswerView(_Body):
     """The answer; `dropped_count` is how many sentences the code left out (not the sentences)."""
 
@@ -438,6 +514,43 @@ class RunView(_Body):
     errors: list[ErrorView]
     model: ModelView
     interrupt: InterruptView | None
+
+
+# --- the ESCO records -------------------------------------------------------------------------
+
+
+class SkillRef(_Body):
+    """A skill of an occupation: the label to show and its language."""
+
+    uri: str
+    label: str
+    lang: str
+
+
+class _EscoRecordView(_Body):
+    """What an occupation and a skill share; `label` is in `display_lang` (`en` if no Hungarian)."""
+
+    uri: str
+    label: str
+    display_lang: str
+    preferred_label: PreferredLabel
+    alt_labels: LabelLists
+    description: Description
+    lang_fallback: list[FallbackField]
+    esco_link: str
+
+
+class OccupationView(_EscoRecordView):
+    kind: Literal["occupation"] = "occupation"
+    isco_code: str | None
+    essential_skills: list[SkillRef]
+    optional_skills: list[SkillRef]
+
+
+class SkillView(_EscoRecordView):
+    kind: Literal["skill"] = "skill"
+    skill_type: str | None
+    reuse_level: str | None
 
 
 # --- the events of the stream ------------------------------------------------------------------

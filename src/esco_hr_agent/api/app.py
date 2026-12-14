@@ -22,7 +22,7 @@ from fastapi import FastAPI
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from starlette.responses import JSONResponse
 
-from esco_hr_agent.api import routes_cv, routes_runs, sessions
+from esco_hr_agent.api import confirmations, routes_cv, routes_esco, routes_runs, sessions
 from esco_hr_agent.api.cv_store import CvStore
 from esco_hr_agent.api.deps import DepsOverride, Runtime, RuntimeDep
 from esco_hr_agent.api.errors import install_error_handling
@@ -55,6 +55,8 @@ def create_app(settings: Settings, deps_override: DepsOverride | None = None) ->
     app.include_router(sessions.router)
     app.include_router(routes_cv.router)
     app.include_router(routes_runs.router)
+    app.include_router(confirmations.router)
+    app.include_router(routes_esco.router)
     app.add_api_route("/health", _health)
     app.add_api_route("/ready", _ready)
     return app

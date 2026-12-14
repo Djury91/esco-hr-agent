@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-18, T-22, T-23 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-09-futtatas-es-megerosites` |
 | Design-hivatkozás | `docs/DESIGN.md` § 7 (`esco_lookup`), 11.1, 11.3 (A végpont szerződése), 13 (422); STATUS Q44 |
 
@@ -86,7 +86,9 @@ Nem része a kártyának:
   foglalkozás nélkül futott vagy régi mentésből jött), amelyet az `assess_candidate` minden ágon kitölt. A végpont csak a
   kért foglalkozáshoz készült értékelésből számol. Ha a munkamenet foglalkozása közben megváltozott, és az új foglalkozáshoz
   még nem volt illesztés, a válasz 422 `not_assessed`, nem pedig „nem találtam rá bizonyítékot” sorok. A korábbi
-  foglalkozásra adott döntések megmaradnak, és visszaváltás után újra érvényesek.
+  foglalkozásra adott döntések megmaradnak, és visszaváltás után újra érvényesek. Ugyanígy `not_assessed` az olyan CV-re
+  küldött döntés, amelyet nem sikerült elolvasni (`unreadable`, `llm_error`): különben egyetlen döntéstől a többi
+  készsége „nem találtam rá bizonyítékot” sorrá válna. A listában ez a CV sorok és szám nélkül szerepel.
 - **AC-16 (negatív):** Két egyszerre érkező mentés közül egyik döntése sem veszik el: a beolvasztás a tárban, egy zár alatt
   történik (`CvStore.merge_confirmations(session_id, items) -> Session`, kulcs: `cv_id` + `occupation_uri` + `skill_uri`).
 
@@ -132,4 +134,58 @@ Nem része a kártyának:
 
 ## Napló
 
-- (üres)
+- 2026-12-14, test-engineer: a tesztek megírva, még nincs hozzájuk implementáció (104 új teszt).
+  Fájlok: `tests/api/test_confirmations.py` (50: AC-1–8, 13, 15, 16), `tests/api/test_esco_endpoint.py` (18: AC-10–12),
+  `tests/unit/test_esco_lookup.py` (12: AC-9), `tests/tools/test_registry.py` (8: AC-14), a meglévő
+  `tests/graph/test_assess_node.py` végére 10 (AC-15 mező), `tests/api/test_sessions.py` végére 6 (AC-16 tár);
+  közös segéd: `tests/api/confirm_rig.py` (tárba tett értékelések, `Overlap`: a két írás találkozása várakozás nélkül).
+  Hibaigazolás: a `test_confirmations` 50 tesztje mind elbukik (41 a hiányzó `CandidateAssessment.occupation_uri` miatt a
+  felvételnél, 8 a hiányzó útvonal 404-e miatt, 1 AttributeError), az `esco_endpoint` 18 tesztje 404-gyel, a
+  `test_esco_lookup` és a `test_registry` gyűjtéskor (`ModuleNotFoundError`), a `test_sessions` 6 és az
+  `test_assess_node` 10 új tesztje hiányzó metódus/mező miatt; a régi tesztek zöldek maradtak. Mivel a felvétel a
+  mező hiánya miatt a legtöbb tesztnél a végpont elé esik, a teszttörzseket egy eldobható, a repón kívüli referencia-
+  megvalósítással (scratchpad, nem része a repónak) futtattam: mind a 160 érintett teszt zöld, és 5 szándékos hiba
+  (zár nélküli beolvasztás, mentett sorok használata, bármely foglalkozás értékelése, félig olvasott CV száma, részleges
+  mentés visszautasításkor) mindegyikét elkapta legalább egy teszt.
+  Nyitott pontok (a kártya nem mondja ki, a jelöltet védő olvasatot választottam): (1) a `not_assessed` `loc`-ja
+  `["items", n, "cv_id"]`; (2) `duplicate`-nél a második előfordulás sorszáma szerepel, az elsőé nem kötelező; (3) olvashatatlan
+  (`unreadable`/`llm_error`) CV a listában szerepel, de szám és `not_found` sor nélkül; (4) a `line` kulcs mindig jelen van a
+  kérésben (`null`, ha nincs), és `has_not` mellé valós sor megadható; (5) az ESCO-link az URI-t kódolatlanul fűzi a
+  `?uri=` után, mint a `select.py` `ESCO_PORTAL`; (6) a `/v1/esco` 404 `detail`-je nem lehet a keretrendszer "Not Found" szövege.
+  Leggyengébb pont: az AC-16 tesztek a tár `_lock` és `_connection` mezőjét cserélik le, tehát egy másik néven elnevezett zárral
+  jó megvalósítás is elbukhat; javítás: ha az implementáló átnevezi, a `confirm_rig.Overlap` két sorát kell igazítani.
+- 2026-12-14, implementáló: kész, a 162 érintett teszt zöld (a tesztek nem módosultak). Megépült: `api/confirmations.py`
+  (`PUT …/confirmations`, `GET …/cvs/{cv_id}/masked`), `api/routes_esco.py` (`GET /v1/esco/{kind}`), `esco/links.py`,
+  `tools/esco_lookup.py`, `tools/registry.py` (`langchain_tools(deps)`), `CvStore.merge_confirmations`,
+  `CandidateAssessment.occupation_uri` (az `assess_candidate` minden ágon kitölti), a nézetek a `schemas.py`-ban; a
+  `select.py` `occupation_ref` nyilvános, az ESCO-linket az `esco/links.py` adja (a payload változatlan). A
+  `langchain-core` közvetlen függőség (`>=1.9.4,<1.10`); az `uv.lock` diffje két sor, verzió nem mozdult.
+  Döntések, amelyeket a kártya nem mondott ki: (1) a végpont a mentés pillanatában újra olvassa a munkamenetet egy
+  munkaszálban (a `LiveSession` csak a 404-sorrendet adja), és a foglalkozást, az elemeket és a beolvasztást ugyanabból az
+  állapotból ellenőrzi; (2) a maszkolt CV-t CV-nként egyszer maszkolja (`functools.cache`), ugyanazt használja az ellenőrzés,
+  a figyelmeztetés és az újraszámolás; (3) olyan CV, amelyet a védelem most elutasítana, `not_assessed`, a listában pedig sor
+  és szám nélkül áll (zárt hibázás); (4) egy elemnél a `unknown_cv` vagy a `not_assessed` az egyetlen hiba, a készséget és a
+  sort ilyenkor nem nézi; (5) `has_not` mellé adott valós sor eltárolódik, de a sor állapotát nem befolyásolja; (6) a
+  `/v1/esco` két nézetet ad (`OccupationView`, `SkillView`), a hivatkozott készségek nyelvjelzőjét a katalógus
+  `display_name`-je adja.
+  Eltérések: (a) `uv run poe check` a `lint` lépésnél elbukik a két tesztfájl import-sorrendje miatt
+  (`tests/tools/test_registry.py`, `tests/unit/test_esco_lookup.py`: az `esco_hr_agent.tools.esco_lookup` /
+  `…registry` import a harmadik fél csoportban áll, mert a modul íráskor még nem létezett; I001, `ruff check --fix`
+  egy lépésben javítja, jelentéstartalmat nem érint); a tesztet nem módosítottam. (a2) A `tests/graph/test_checkpoint.py::test_the_full_state_and_task_fill_every_field_of_every_type_the_state_can_hold`
+  elbukik, mert a `tests/support/graph_state.py` `full_state()` nem tölti ki az új `CandidateAssessment.occupation_uri` mezőt;
+  a fájl nincs a kártya listáján, ezért nem nyúltam hozzá (javítás: `occupation_uri=COOK` az első `CandidateAssessment`-hez). Egy
+  repón kívüli másolaton a két javítással a `ruff`, a `format` és a `test_checkpoint` zöld; a teljes futásban ez az egyetlen
+  bukó teszt (6987 sikeres, 1 bukó). (a3) Szándékos hibákkal ellenőrizve: a foglalkozás-szűrés kivétele a válasz listájából
+  (`_view`) egyik tesztet sem buktatta, mert a tesztek mindig egyetlen foglalkozáshoz értékelt CV-ket tartanak a tárban; hiányzó
+  teszt: egy CV a főzőre, egy a pincérre értékelve, a lista csak a kért foglalkozásé. (b) A `_parsed` segéd a `routes_runs.py`-ban és a `confirmations.py`-ban is megvan (a
+  `routes_runs.py` nincs a kártya fájljai között); javaslat: az `errors.py`-ba költöztetni.
+  Leggyengébb pont: az ellenőrzés és a beolvasztás két külön lépés, így egy közben érkező futás, amely átírja a CV
+  értékelését, a mentés után is kaphat döntést olyan CV-re, amely már nem ehhez a foglalkozáshoz értékelt; ez ártalmatlan
+  (a döntés kulcsa tartalmazza a foglalkozást, és a válasz az új állapotból számol), de a válaszból a CV ilyenkor hiányzik.
+  Javítás: a `merge_confirmations` fogadjon el egy ellenőrző függvényt, amely a zár alatt fut.
+- 2026-12-14, vezénylő (átnézés): a kód rendben, a teljes ellenőrzés két tesztoldali igazítás után zöld: importsorrend két új
+  tesztfájlban, és a `tests/support/graph_state.py` mintaállapota kitölti az új `occupation_uri` mezőt (az implementálónak ezeket
+  tiltottam, ezért jelezte). Pótoltam a jelentésében talált teszthiányt: más foglalkozáshoz értékelt CV nincs a listában, és nem
+  akadályozza az összehasonlítást (a szűrő kivételét most elkapja). A kétszer szereplő törzsellenőrzés az `api/errors.py`
+  `parsed_body` függvénye lett. A két lépés közti rés (fent, „leggyengébb pont”) marad: ártalmatlan, mert a döntés kulcsa
+  tartalmazza a foglalkozást.

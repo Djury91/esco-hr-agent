@@ -34,8 +34,17 @@ pays for a separate context: an M card, the tests of a guarantee card, the revie
 long measurement. It does S cards, the fixes after a review and single-file work itself, under the
 same rules (tests first, `poe check` green, a log entry in the card).
 
-It runs one agent at a time, checks the result, updates `docs/STATUS.md`, and only then starts the
-next. Agents never start other agents and never talk to each other: they hand over through files.
+At most **two agents run at the same time** (STATUS Q114), each on its own package, in its own git
+worktree and branch, on cards that do not depend on each other and share no source file. While the
+orchestrator checks one card, the next independent card may already run. Every result is checked
+before its card counts as a dependency of another one. One at a time, with nothing else running:
+real-model runs and measurements (T-29, T-37, T-44, T-47). One at a time, because the CPU is the
+limit (STATUS Q116): the full `poe check`, Docker builds, index builds and mutation runs. While a
+second agent works, an agent runs only the tests of its card, ruff and mypy, and the orchestrator
+runs the full check before the commit. One at a time: merges into `main`; the other branch is
+rebased after each. Only the orchestrator edits `docs/STATUS.md`. A test that fails
+while two checks run is repeated alone before it counts as a failure or as fine. Agents never start
+other agents and never talk to each other: they hand over through files.
 
 Phases, each ending with the user's approval: **F0** foundations → **F1** design
 (`docs/DESIGN.md`, ADRs) → **F2** task cards (`docs/tasks/`) → **F3** implementation in work

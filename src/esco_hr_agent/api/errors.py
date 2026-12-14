@@ -12,8 +12,9 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Any, cast
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from pydantic import BaseModel, ValidationError
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -25,6 +26,15 @@ _log = logging.getLogger(__name__)
 def problems(errors: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """The path and the kind of every error, nothing else (no input, no message)."""
     return [{"loc": _safe_path(error), "type": str(error["type"])} for error in errors]
+
+
+def parsed_body[M: BaseModel](model: type[M], body: bytes) -> M:
+    """The body as `model`; a 422 that names the fields and the rules, never the values."""
+    try:
+        return model.model_validate_json(body)
+    except ValidationError as error:
+        found = problems(error.errors(include_input=False, include_context=False))
+        raise HTTPException(status_code=422, detail=found) from None
 
 
 def _safe_path(error: Mapping[str, Any]) -> list[str | int]:

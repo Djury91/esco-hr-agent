@@ -88,6 +88,11 @@ Nem része a kártyának:
 - A „Később” nem küld elemet; csak az „igen” és „nem” döntéseket kell menteni.
 - Egy jelölt fülén a sorok sorrendje: kötelező `pending`, majd `not_found`, majd `confirmed`.
 - A CV-nézet a `GET /v1/sessions/{id}/cvs/{cv_id}/masked` végpontból épül (T-24 AC-13).
+- A T-24-ből: a mentés válasza `occupation_uri`, `candidates`, `comparison`, `warnings`; a 422 `detail`-je minden hibás elem helyét és kódját
+  adja (`["items", 3, "line"]`, `unknown_line`), ebből a felület a sorra tud mutatni. `not_assessed`: ehhez a foglalkozáshoz ezt a CV-t még
+  nem (vagy nem sikerült) kiértékelni; ilyenkor a táblázat helyén új illesztést kell felajánlani, nem üres listát. Az olvashatatlan CV
+  sorok és szám nélkül szerepel. A maszkolt CV-t a szerver minden hívásnál újra elkészíti (`no-store`): fülenként egyszer kérd le, ne
+  minden újrarajzoláskor.
 
 ## Napló
 

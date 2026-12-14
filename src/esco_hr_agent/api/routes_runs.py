@@ -11,7 +11,6 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
 from langgraph.types import Command
-from pydantic import BaseModel, ValidationError
 
 from esco_hr_agent.api.cv_store import CvStore, Session, UnknownSession
 from esco_hr_agent.api.deps import (
@@ -26,7 +25,7 @@ from esco_hr_agent.api.deps import (
     read_body,
     refusal,
 )
-from esco_hr_agent.api.errors import problems
+from esco_hr_agent.api.errors import parsed_body
 from esco_hr_agent.api.runs import (
     Question,
     launch_run,
@@ -56,7 +55,7 @@ _DEFAULT_RESELECT_INTENT: Intent = "job_profile"
 async def post_message(
     request: Request, session: LiveSession, runtime: RuntimeDep, deps: ReadyDeps
 ) -> RunStream:
-    body = _parsed(MessageBody, await read_body(request))
+    body = parsed_body(MessageBody, await read_body(request))
     cv_ids = _cv_ids(session, body)
     hint = _intent_hint(session, body)
     try:
@@ -83,7 +82,7 @@ async def post_message(
 async def resume_run(
     request: Request, thread: LiveThread, runtime: RuntimeDep, deps: ReadyDeps
 ) -> RunStream:
-    body = _parsed(ResumeBody, await read_body(request))
+    body = parsed_body(ResumeBody, await read_body(request))
     try:
         run = runtime.runs.claim(thread.session.session_id, thread.thread_id)
     except RunRefused as error:
@@ -102,15 +101,6 @@ async def resume_run(
 @router.get("/v1/runs/{thread_id}")
 async def get_run(thread: LiveThread, runtime: RuntimeDep, deps: ReadyDeps) -> RunView:
     return await read_run(runtime, deps, thread.thread_id)
-
-
-def _parsed[M: BaseModel](model: type[M], body: bytes) -> M:
-    """The body as `model`; a 422 that names the fields and the rules, never the values."""
-    try:
-        return model.model_validate_json(body)
-    except ValidationError as error:
-        found = problems(error.errors(include_input=False, include_context=False))
-        raise HTTPException(status_code=422, detail=found) from None
 
 
 def _cv_ids(session: Session, body: MessageBody) -> tuple[str, ...]:
