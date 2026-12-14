@@ -183,7 +183,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | ID | Javaslat | Hol |
 |---|---|---|
 | Q103 | Félig olvasott CV-nél (`partial`, olvasatlan sor maradt, vagy egyetlen készség sem jött ki) nincs lefedettségi szám és sorrend; a sorok látszanak, és a felület kiírja, mi maradt ki. Most ezek a készségek hiánynak látszanának. | T-18, T-19 |
-| Q104 | Ha a folytató hívás után is marad olvasatlan sor, induljon még egy (CV-nként legfeljebb három hívás). A 13 próba-CV-ből 3-at érint, mind „strong”; ára ott kb. 1 perc. Nélküle a Q103 épp a legrészletesebb CV-knél venné el a számot. | T-16, T-19, ADR-013, DESIGN 9.1 |
+| Q104 | Ha a folytató hívás után is marad olvasatlan sor, induljon még egy (CV-nként legfeljebb három hívás). Három „strong” próba-CV-n mérve egynél kellett: ott 8 sor maradt volna ki, a harmadik hívás 57,5 s alatt mindet elolvasta, 15 új említéssel. Nélküle a Q103 épp a legrészletesebb CV-knél venné el a számot. | T-16, T-19, ADR-013, DESIGN 9.1 |
 | Q105 | A pontos egyezés csak akkor számít megerősítettnek, ha a kifejezés legalább fele szótő szerint a hivatkozott CV-sorban is megvan; különben megerősítésre vár. Az M1-ben 7 pontos egyezésből 4-et érintene. | T-18, ADR-006, ADR-013 |
 
 ### A felhasználó teendője (nem döntés)

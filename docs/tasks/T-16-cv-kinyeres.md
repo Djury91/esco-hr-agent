@@ -138,3 +138,7 @@ CV-k); a mock-szkriptek a tesztben vannak.
   (fejléc, már olvasott sor). Ez most `invalid_line`. Az M1 válaszaiban ilyen nem volt, tehát nem vesz el semmit.
   **Mérés a mentett M1-válaszokon:** a 13 próba-CV-ből 3-nál (gemma3) a második hívás után is marad 3–11 olvasatlan sor, és ez a négy „strong” CV-ből három.
   Ezeknél az olvasatlan sorok készségei ma `not_found`-ként jelennének meg: a legrészletesebb önéletrajz jár rosszabbul. Javaslat: Q103, Q104.
+- 2026-12-14, vezénylő, mérés a valódi modellel (gemma3, i7-1165G7; nyers adat: `spikes/reverse-matching/results/third_call.json`): a fenti három CV a termék
+  mostani szabályával (Q80: a folytatás minden kimaradt sort megkap). Kettőnél a második hívás végez (14 elem). A `web-developer-strong`-nál 8 sor maradna olvasatlanul;
+  egy harmadik hívás 57,5 s alatt mindet elolvasta, 15 új említéssel (WordPress, Docker, TypeScript, Python, API-integráció, angol nyelvtudás). A többi tíz CV-t
+  az új szabállyal nem futtattuk.
