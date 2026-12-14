@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-01, T-03 |
 | Állapot | new |
-| Ág | `feat/t-07-ollama-hatter` |
+| Ág | `feat/cs-08-modell-es-api` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8 (Beállítások), 8.1 (időkorlát), 8.2, 13; ADR-007, ADR-012; `local-llm` skill |
 
 ## Cél
@@ -37,7 +37,7 @@ Nem része a kártyának:
 - **AC-2:** `call_timeout_s(prompt_tokens, num_predict, prefill_tps=36, decode_tps=8.8)` =
   `2 × (prompt / prefill + num_predict / decode)`, 10 másodpercre felfelé kerekítve, legalább 30 s
   (ADR-012). A DESIGN 8.1 táblázatának hat sora: (501, 120) → 60; (263, 80) → 40; (1 232, 640) →
-  220; (619, 640) → 180; (342, 400) → 110; (636, 240) → 90.
+  220; (619, 640) → 180; (342, 400) → 110; (772, 240) → 100.
 - **AC-3 (negatív):** Ha a `prompt_tokens_becslés + num_predict > num_ctx`, a hívás el sem indul,
   `LlmContextOverflow` jön (a becslő cserélhető; alap: `ceil(karakter / 2,87)`).
 - **AC-4:** Az időkorlát a kiküldéskor indul, nem a sorba állásnál. Három párhuzamos hívás
@@ -88,6 +88,13 @@ Nem része a kártyának:
 - A `LlmContextOverflow` már létezik (`llm/base.py`, T-03); a háttér dobja, a hívás elküldése előtt. Ha a javító
   hívás lépi túl a keretet, a kliens `LlmInvalidOutput`-ot ad belőle; ezt a T-03 tesztje bizonyítja.
 
+- **Adatvédelem:** a kliens nem használhat környezeti proxyt (`trust_env=False`) és nem követhet átirányítást: különben a prompt a gépen kívülre kerülhet. Erre teszt kell.
+- A hibatörzs szövege nem másolható a `ServerError.message`-be vagy a `reason`-be, mert bármit tartalmazhat: rögzített szöveg vagy ismert Ollama-hibák listája.
+- Az időkorlát az egész hívásra szól (nem olvasásonként), az 5xx utáni második kísérlet újat kap. 200-as, de nem JSON, hiányos vagy `done=false` válasz: `LlmUnavailable`.
+- Megszakított hívásnál (a felhasználó bezárja a kérést, a gráf leáll) a sorban lévő hely felszabadul, és a következő hívás elindul. A sor eseményhuroktól függetlenül működik
+  (a T-17 gyorsítótár zárának mintájára).
+- Az AC-9 valódi hívását a vezénylő futtatja; az implementáló konténert nem indít.
+
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya a mai kódhoz és a DESIGN 8.1 új számaihoz igazítva (AC-2 utolsó sora, adatvédelem, megszakítás).
