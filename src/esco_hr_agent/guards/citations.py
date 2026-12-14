@@ -320,8 +320,17 @@ def check_summary(text: str, facts: Mapping[int, str]) -> CheckResult:
     return CheckResult(kept, dropped, " ".join(kept))
 
 
-def notice(kept: Sequence[str], dropped: Sequence[Drop]) -> str:
-    """What the user reads about the dropped sentences; empty when there is nothing to say."""
+def cited_numbers(kept: Sequence[str]) -> tuple[int, ...]:
+    """The fact numbers that kept sentences cite, once each, in ascending order."""
+    numbers = {number for sentence in kept for number in _cited(sentence)}
+    return tuple(sorted(number for number in numbers if number is not None))
+
+
+def notice(kept: Sequence[str], dropped: Sequence[object]) -> str:
+    """What the user reads about the dropped sentences; empty when there is nothing to say.
+
+    Only the number of `dropped` is read, so a caller may pass the reasons alone.
+    """
     if not kept:
         return NOTICE_NOTHING_KEPT
     if not dropped:

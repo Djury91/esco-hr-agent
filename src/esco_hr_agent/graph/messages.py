@@ -17,6 +17,7 @@ ERROR_NOT_AVAILABLE = "not_available_in_this_version"
 ERROR_SEARCH_UNAVAILABLE = "search_unavailable"
 ERROR_UNKNOWN_SESSION_OCCUPATION = "unknown_session_occupation"
 ERROR_CANDIDATE_FAILED = "candidate_failed"
+ERROR_UNKNOWN_URI = "unknown_uri"
 
 LLM_UNAVAILABLE = "A nyelvi modell átmenetileg nem elérhető, kérlek próbáld újra később."
 NOT_AVAILABLE = "Ez a funkció ebben a változatban még nem érhető el."
@@ -27,6 +28,7 @@ UNKNOWN_SESSION_OCCUPATION = (
 )
 CANDIDATE_FAILED = "Egy jelölt értékelése nem sikerült, kérlek próbáld újra később."
 GENERAL_UNAVAILABLE = "A szolgáltatás átmenetileg nem elérhető, kérlek próbáld újra később."
+UNKNOWN_URI = "Néhány ESCO-elem nem szerepel a katalógusban, ezért kihagytam a válaszból."
 
 ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
     ERROR_LLM_UNAVAILABLE: (LLM_UNAVAILABLE, "unavailable"),
@@ -34,6 +36,7 @@ ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
     ERROR_SEARCH_UNAVAILABLE: (SEARCH_UNAVAILABLE, "unavailable"),
     ERROR_UNKNOWN_SESSION_OCCUPATION: (UNKNOWN_SESSION_OCCUPATION, "no_result"),
     ERROR_CANDIDATE_FAILED: (CANDIDATE_FAILED, "unavailable"),
+    ERROR_UNKNOWN_URI: (UNKNOWN_URI, "done"),
 }
 
 
@@ -47,8 +50,8 @@ def fatal_error(code: str, node: str) -> ErrorEvent:
     return ErrorEvent(code=code, node=node, message=error_text(code)[0], fatal=True)
 
 
-def candidate_error(code: str, node: str) -> ErrorEvent:
-    """A non-fatal `ErrorEvent` of one candidate; its message is a fixed text, never the cause."""
+def note_error(code: str, node: str) -> ErrorEvent:
+    """A non-fatal `ErrorEvent`; its message is a fixed text, never the cause or the content."""
     return ErrorEvent(code=code, node=node, message=error_text(code)[0], fatal=False)
 
 
@@ -133,20 +136,24 @@ SECTION_OCCUPATION = "Foglalkozás"
 SECTION_ESSENTIAL = "Kötelező készségek"
 SECTION_OPTIONAL = "Opcionális készségek"
 NO_SKILLS = "Az ESCO ehhez a foglalkozáshoz nem sorol fel ilyen készséget."
+ENGLISH_NAME = "(angol megnevezés)"
 
 
-def occupation_lines(label: str, isco_code: str, uri: str) -> str:
-    """The name, the ISCO code (if there is one) and the ESCO URI of an occupation."""
-    lines = [f"Név: {label}"]
+def occupation_lines(label: str, isco_code: str, uri: str, english: bool, description: str) -> str:
+    """The name, the ISCO code, the ESCO URI and the description (each only if there is one)."""
+    lines = [f"Név: {label} {ENGLISH_NAME}" if english else f"Név: {label}"]
     if isco_code:
         lines.append(f"ISCO-kód: {isco_code}")
     lines.append(f"ESCO: {uri}")
+    if description:
+        lines.append(f"Leírás: {description}")
     return "\n".join(lines)
 
 
-def skill_line(label: str, uri: str) -> str:
-    """One skill of the list, with its ESCO URI."""
-    return f"- {label} ({uri})"
+def skill_line(label: str, uri: str, english: bool) -> str:
+    """One skill of the list, with its ESCO URI; a name without a Hungarian form says so."""
+    name = f"{label} {ENGLISH_NAME}" if english else label
+    return f"- {name} ({uri})"
 
 
 def titled(title: str, body: str) -> str:
@@ -154,7 +161,7 @@ def titled(title: str, body: str) -> str:
     return f"{title}:\n{body}"
 
 
-# --- the match of the candidates (the template of T-19; T-21 replaces it) ------------------------
+# --- the match of the candidates ------------------------------------------------------------------
 
 NOT_FOUND_IN_CV = "nem találtam rá bizonyítékot a CV-ben"
 CANDIDATE_UNREADABLE = (
@@ -215,6 +222,129 @@ def injection_note(lines: tuple[int, ...]) -> str:
         f"Utasításnak tűnő sor a CV-ben: {_numbered(lines)} sor. "
         "Nem adtam át a modellnek, és nem vettem figyelembe."
     )
+
+
+def _percent(matched: int, total: int) -> int:
+    """The share as a whole percent, rounded half up, from the two counts and nothing else."""
+    return (200 * matched + total) // (2 * total)
+
+
+def coverage_line(matched: int, total: int) -> str:
+    """The coverage of a candidate: the one sentence the section, the fact and the table share."""
+    return (
+        f"{matched} / {total} kötelező készségre van megerősített bizonyíték "
+        f"({_percent(matched, total)}%)"
+    )
+
+
+def coverage_sentence(matched: int, total: int) -> str:
+    """The coverage as the first line of the section of a candidate."""
+    return f"{coverage_line(matched, total)}."
+
+
+def interview_question(label: str) -> str:
+    """The template question under a skill without evidence."""
+    return f"Dolgozott már olyan helyzetben, ahol erre volt szükség: {label}? Mondana rá példát?"
+
+
+# --- the comparison -------------------------------------------------------------------------------
+
+SECTION_COMPARISON = "Összehasonlítás"
+TIE = "holtverseny"
+COMPARISON_NOTE = "A sorrend csak a megerősített kötelező készségekből számol, a döntés a tiéd."
+REASON_SEPARATOR = "; "
+#: the letters said with a vowel first ("az A", "az F", but "a B", "a H")
+_VOWEL_LETTERS = frozenset("AEFILMNORSUXY")
+
+
+def comparison_row(rank: int, alias: str, matched: int, total: int, tied: bool) -> str:
+    """One candidate of the order; a tie is marked on every candidate that shares the rank."""
+    line = f"{rank}. {alias}: {coverage_line(matched, total)}"
+    return f"{line}, {TIE}" if tied else line
+
+
+def _the(alias: str) -> str:
+    """The alias with its article: `az A jelölt`, `a B jelölt`."""
+    return f"{'az' if alias[:1] in _VOWEL_LETTERS else 'a'} {alias}"
+
+
+def reason_waiting(alias: str, rows: int) -> str:
+    """Why a candidate has no number: rows wait for the decision of the user."""
+    return f"{_the(alias)}nél még {rows} sor vár döntésre"
+
+
+def reason_not_assessed(alias: str) -> str:
+    """Why a candidate has no number: there is nothing to assess."""
+    return f"{_the(alias)} nem értékelhető"
+
+
+def reason_half_read(alias: str) -> str:
+    """Why a candidate has no number: the CV was not read to the end."""
+    return f"{_the(alias)} CV-jét nem tudtam teljesen feldolgozni"
+
+
+def reason_no_skill(alias: str) -> str:
+    """Why a candidate has no number: no skill came out of the CV."""
+    return f"{_the(alias)} CV-jében nem találtam készséget"
+
+
+def no_comparison(reasons: str) -> str:
+    """The sentence that stands for the order while some candidate has no number."""
+    return f"{reasons[:1].upper()}{reasons[1:]}, ezért nem hasonlítom össze a jelölteket."
+
+
+# --- the summary ----------------------------------------------------------------------------------
+
+SECTION_SUMMARY = "Összefoglaló"
+SOURCES = "Források"
+SUMMARY_UNAVAILABLE = (
+    "Az összefoglalót most nem tudtam elkészíteni, ezért csak a táblázatot mutatom."
+)
+
+
+def source_line(number: int, text: str) -> str:
+    """One line of the list of sources: the number the summary cites and the fact behind it."""
+    return f"[{number}] {text}"
+
+
+# --- the facts of the summary (the model reads them, the user sees them as sources) ---------------
+
+
+def fact_occupation(label: str, isco_code: str) -> str:
+    """The name of the occupation, with its ISCO code if the fact is to carry it."""
+    if isco_code:
+        return f"A foglalkozás neve: {label}, ISCO-kódja: {isco_code}"
+    return f"A foglalkozás neve: {label}"
+
+
+def fact_description(text: str) -> str:
+    """The first sentences of the description of the occupation."""
+    return f"A foglalkozás leírása: {text}"
+
+
+def fact_essential_count(count: int) -> str:
+    """How many essential skills the occupation has."""
+    return f"A kötelező készségek száma: {count}"
+
+
+def fact_optional_count(count: int) -> str:
+    """How many optional skills the occupation has."""
+    return f"Az opcionális készségek száma: {count}"
+
+
+def fact_essential_skill(label: str) -> str:
+    """One essential skill of the occupation."""
+    return f"Kötelező készség: {label}"
+
+
+def fact_coverage(alias: str, matched: int, total: int) -> str:
+    """The coverage of one candidate."""
+    return f"{alias}: {coverage_line(matched, total)}"
+
+
+def fact_not_found(alias: str, labels: str) -> str:
+    """The first essential skills of a candidate that the CV gives no evidence for."""
+    return f"{alias}: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: {labels}"
 
 
 # --- the subtasks of the plan (DESIGN 4.2) --------------------------------------------------------

@@ -348,7 +348,12 @@ class Citation(_Model):
 
 
 class Answer(_Model):
-    """The Hungarian answer; sentences without a verified citation are listed in `dropped`."""
+    """The Hungarian answer.
+
+    `dropped` holds one reason for each sentence of the summary that the code left out, never the
+    sentence itself: the whole answer goes to the client. `citations` are the facts that the kept
+    sentences cite, with the numbers they had in the prompt.
+    """
 
     text: str
     sections: tuple[AnswerSection, ...] = ()

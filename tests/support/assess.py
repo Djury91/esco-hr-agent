@@ -356,19 +356,6 @@ def everything_sent(backend: MockBackend) -> str:
     return "\n".join(parts)
 
 
-def blocks(text: str, aliases: Sequence[str]) -> list[str]:
-    """The part of an answer text that belongs to each candidate, in the order of `aliases`.
-
-    A block starts at the first mention of its alias and ends where the next alias starts. The
-    aliases must appear in this order (upload order); the test fails otherwise.
-    """
-    starts = [text.find(alias) for alias in aliases]
-    assert all(start >= 0 for start in starts), f"an alias is missing from the answer: {starts}"
-    assert starts == sorted(starts), f"the candidates are not in upload order: {starts}"
-    ends = [*starts[1:], len(text)]
-    return [text[start:end] for start, end in zip(starts, ends, strict=True)]
-
-
 def has_number(text: str, number: int) -> bool:
     """Whether `number` stands in `text` as a number of its own (`3` is not in `13`, `0003`, `3,5`).
 

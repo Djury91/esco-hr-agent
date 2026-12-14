@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–6. csomag kész; a 7. csomagból a T-19 megvalósítva, a T-21 folyamatban | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–6. csomag kész; a 7. csomagból a T-19 megvalósítva, a T-21 is megvalósítva; a csomag átnézése következik | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -38,7 +38,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | implemented | `feat/cs-07-ertekeles-es-valasz` | – |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
-| T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/cs-07-ertekeles-es-valasz` | – |
+| T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | implemented | `feat/cs-07-ertekeles-es-valasz` | – |
 | T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
 | T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
 | T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | new | `feat/t-24-megerosites-es-esco-vegpont` | – |
@@ -180,6 +180,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q103 | Félig olvasott CV-nél (`partial`, olvasatlan sor maradt, vagy egyetlen készség sem jött ki) nincs lefedettségi szám és sorrend; a sorok látszanak, és a felület kiírja, mi maradt ki. | T-18, T-19, T-21, T-27, DESIGN 5.1 |
 | Q104 | Ha a folytató hívás után is marad olvasatlan sor, indul még egy: CV-nként legfeljebb három hívás. | T-16, ADR-013, DESIGN 9.1 |
 | Q105 | A pontos egyezés csak akkor számít megerősítettnek, ha a kifejezés szavainak legalább fele, szótő szerint, a hivatkozott CV-sorban is megvan; különben megerősítésre vár. | T-18, ADR-006, ADR-013 |
+| Q106 | A `prompts/summary.v1.md` fájlt a vezénylő hozza létre (az implementáló írását az eszköz elutasította); a példamondat `[31]`-re hivatkozik, mert tény legfeljebb 12 van, így egy átmásolt példa mindig kiesik. | T-21 |
 
 ### Nyitott
 

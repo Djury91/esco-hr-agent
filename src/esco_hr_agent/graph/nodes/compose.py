@@ -1,71 +1,136 @@
-"""`compose_answer`: the Hungarian answer and the run status, from templates (DESIGN 4.2, 13).
+"""`compose_answer`: the Hungarian answer and the run status (DESIGN 4.2, 8.3, 13; T-21).
 
-Every answer is a template and nothing calls the model (the summary comes in T-21).
-The node is the one end of every route, so it never raises for a thin or odd state: what it
-cannot explain ends in the general "not available" answer, never in an empty one. The order of
-the cases is the order of their weight: a rejected input, then a fatal error, then the plan, then
-the result of the search.
+The tables and every URI come from templates (`graph/render.py`). The model writes only the short
+summary, from numbered facts, and only on a job profile and on a `cv_match` that was asked a
+summary of and in which every candidate has a number; the code keeps the sentences it can verify
+(`graph/facts.py`). The node is the one end of every route, so it never raises for a thin or odd
+state: what it cannot explain ends in the general "not available" answer, never in an empty one.
+The order of the cases is the order of their weight: a rejected input, then a fatal error, then the
+plan, then the result of the search.
+
+Only `LlmUnavailable` and `LlmContextOverflow` are expected around the summary call; the answer
+stays and says that the summary is missing. Any other exception is a bug and surfaces.
 """
 
+from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from esco_hr_agent.domain import (
     Answer,
     AnswerSection,
     CandidateAssessment,
+    Citation,
+    Comparison,
+    ErrorEvent,
     OccupationRef,
     RunStatus,
-    SkillRow,
 )
-from esco_hr_agent.esco.catalogue import Catalogue
-from esco_hr_agent.graph import messages
+from esco_hr_agent.graph import messages, render
 from esco_hr_agent.graph.deps import Deps
+from esco_hr_agent.graph.facts import (
+    build_facts,
+    description_of,
+    essential_counts,
+    shown_texts,
+    vet_summary,
+)
 from esco_hr_agent.graph.nodes import Node
 from esco_hr_agent.graph.routers import COMPOSE_ANSWER
 from esco_hr_agent.graph.state import AgentState
-from esco_hr_agent.tools.skill_gap import fully_read
+from esco_hr_agent.llm.base import LlmContextOverflow, LlmRequest, LlmUnavailable
+from esco_hr_agent.llm.prompts import load_prompt, tagged
+from esco_hr_agent.tools.compare import CandidateGap, compare_candidates
 from esco_hr_agent.trace import traced
 
-_Composed = tuple[Answer, RunStatus]
-_STATES = ("confirmed", "pending", "not_found")
+SUMMARY_PROMPT = "summary"
+SUMMARY_NUM_PREDICT = 240
 
 
-def _plain(text: str, status: RunStatus) -> _Composed:
-    return Answer(text=text), status
+@dataclass(frozen=True, slots=True)
+class Composed:
+    """The answer, the status of the run and the notes (non-fatal errors) of the node."""
+
+    answer: Answer
+    status: RunStatus
+    errors: tuple[ErrorEvent, ...] = ()
 
 
-def _sectioned(sections: tuple[AnswerSection, ...]) -> Answer:
+@dataclass(frozen=True, slots=True)
+class _Summary:
+    """The section of the summary with what the answer needs from it."""
+
+    section: AnswerSection
+    citations: tuple[Citation, ...] = ()
+    dropped: tuple[str, ...] = ()
+
+
+def _plain(text: str, status: RunStatus, errors: tuple[ErrorEvent, ...] = ()) -> Composed:
+    return Composed(Answer(text=text), status, errors)
+
+
+def _notes(left_out: int) -> tuple[ErrorEvent, ...]:
+    """One note if any item with an unknown URI was left out of the answer."""
+    if not left_out:
+        return ()
+    return (messages.note_error(messages.ERROR_UNKNOWN_URI, COMPOSE_ANSWER),)
+
+
+def _sectioned(
+    sections: list[AnswerSection],
+    summary: _Summary | None = None,
+    comparison: Comparison | None = None,
+) -> Answer:
     """The text is the sections and nothing else, so a client may show either."""
     text = "\n\n".join(messages.titled(section.title, section.text) for section in sections)
-    return Answer(text=text, sections=sections)
-
-
-def _skill_lines(catalogue: Catalogue, uris: tuple[str, ...]) -> str:
-    if not uris:
-        return messages.NO_SKILLS
-    return "\n".join(messages.skill_line(catalogue.display_name(uri)[0], uri) for uri in uris)
-
-
-def _profile(catalogue: Catalogue, occupation: OccupationRef) -> _Composed:
-    """The occupation with its ISCO code, URI and the skills by name and URI."""
-    sections = (
-        AnswerSection(
-            title=messages.SECTION_OCCUPATION,
-            text=messages.occupation_lines(occupation.label, occupation.isco_code, occupation.uri),
-        ),
-        AnswerSection(
-            title=messages.SECTION_ESSENTIAL,
-            text=_skill_lines(catalogue, occupation.essential_skills),
-        ),
-        AnswerSection(
-            title=messages.SECTION_OPTIONAL,
-            text=_skill_lines(catalogue, occupation.optional_skills),
-        ),
+    return Answer(
+        text=text,
+        sections=tuple(sections),
+        citations=summary.citations if summary else (),
+        dropped=summary.dropped if summary else (),
+        comparison=comparison,
     )
-    return _sectioned(sections), "done"
 
 
-def _unresolved(state: AgentState) -> _Composed | None:
+# --- the summary ----------------------------------------------------------------------------------
+
+
+def _request(shown: Mapping[int, str]) -> LlmRequest:
+    """The prompt and the facts as a tagged block of `[n] text` lines; no URI goes in."""
+    lines = "\n".join(f"[{number}] {text}" for number, text in shown.items())
+    return LlmRequest(
+        prompt_name=f"{SUMMARY_PROMPT}.v1",
+        system=load_prompt(SUMMARY_PROMPT, 1).text,
+        user=tagged("facts", lines),
+        num_predict=SUMMARY_NUM_PREDICT,
+    )
+
+
+async def _summarise(deps: Deps, state: AgentState) -> _Summary:
+    """One call; the checker gets exactly the fact texts the model was shown.
+
+    `state` holds the occupation and the candidates as the answer shows them, so a skill that the
+    URI check left out is in no fact either.
+    """
+    facts = build_facts(state, deps.catalogue)
+    shown = shown_texts(facts)
+    try:
+        reply = await deps.llm.generate_text(_request(shown))
+    except (LlmUnavailable, LlmContextOverflow):
+        return _Summary(render.unavailable_summary_section())
+    vetted = vet_summary(reply.text, reply.truncated, shown)
+    citations = tuple(
+        Citation(number=number, text=shown[number], uri=facts[number].uri)
+        for number in vetted.cited
+    )
+    section = render.summary_section(vetted.kept_text, vetted.notice, citations)
+    return _Summary(section, citations, vetted.dropped)
+
+
+# --- the cases of a search that found nothing, and of an occupation that is not in the catalogue --
+
+
+def _unresolved(state: AgentState) -> Composed | None:
     """The answer when the search found nothing reliable or the user chose none; else `None`.
 
     The one place for both routes, `job_profile` and `cv_match`: they end alike.
@@ -80,43 +145,41 @@ def _unresolved(state: AgentState) -> _Composed | None:
     return None
 
 
-def _job_profile(catalogue: Catalogue, state: AgentState) -> _Composed:
+def _not_in_catalogue(deps: Deps, occupation: OccupationRef) -> Composed | None:
+    """The general answer when the chosen occupation is not in the catalogue; else `None`."""
+    if deps.catalogue.exists(occupation.uri, "occupation"):
+        return None
+    return _plain(messages.GENERAL_UNAVAILABLE, "unavailable", _notes(1))
+
+
+# --- the job profile ------------------------------------------------------------------------------
+
+
+async def _profile(deps: Deps, state: AgentState, occupation: OccupationRef) -> Composed:
+    """The occupation with its skills by name and URI, and the summary of it."""
+    catalogue = deps.catalogue
+    vetted, left_out = render.vetted_occupation(catalogue, occupation)
+    summary = await _summarise(deps, {**state, "selected_occupation": vetted})
+    sections = [
+        render.occupation_section(vetted, description_of(catalogue, vetted.uri)),
+        summary.section,
+        render.skills_section(catalogue, messages.SECTION_ESSENTIAL, vetted.essential_skills),
+        render.skills_section(catalogue, messages.SECTION_OPTIONAL, vetted.optional_skills),
+    ]
+    return Composed(_sectioned(sections, summary), "done", _notes(left_out))
+
+
+async def _job_profile(deps: Deps, state: AgentState) -> Composed:
     unresolved = _unresolved(state)
     if unresolved is not None:
         return unresolved
     occupation = state.get("selected_occupation")
-    if occupation is not None:
-        return _profile(catalogue, occupation)
-    return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+    if occupation is None:
+        return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+    return _not_in_catalogue(deps, occupation) or await _profile(deps, state, occupation)
 
 
-def _row_line(row: SkillRow) -> str:
-    if row.state == "confirmed":
-        return messages.confirmed_row(row.label, row.uri, row.evidence_lines)
-    if row.state == "pending":
-        return messages.pending_row(row.label, row.uri, row.evidence_lines)
-    return messages.not_found_row(row.label, row.uri)
-
-
-def _candidate_text(candidate: CandidateAssessment, injection_lines: tuple[int, ...]) -> str:
-    """The essential skills of one candidate by state; no score, no order.
-
-    The notes stand above the rows: they change how the rows are to be read.
-    """
-    if candidate.status == "unreadable":
-        return messages.CANDIDATE_UNREADABLE
-    if candidate.status == "llm_error":
-        return messages.CANDIDATE_NOT_ASSESSED
-    rows = [row for row in candidate.rows if row.required]
-    counts = [sum(row.state == state for row in rows) for state in _STATES]
-    lines = [messages.skill_counts(*counts)]
-    if any(row.state == "pending" for row in rows):
-        lines.append(messages.PENDING_NOTE)
-    if not fully_read(candidate):
-        lines.append(messages.half_read_note(candidate.unread_lines))
-    if injection_lines:
-        lines.append(messages.injection_note(injection_lines))
-    return "\n".join([*lines, *map(_row_line, rows)])
+# --- the candidates -------------------------------------------------------------------------------
 
 
 def _match_status(candidates: list[CandidateAssessment]) -> RunStatus:
@@ -128,31 +191,44 @@ def _match_status(candidates: list[CandidateAssessment]) -> RunStatus:
     return "no_result"
 
 
-def _matches(state: AgentState) -> _Composed:
-    """The template of the candidates in upload order: the occupation, then one section each."""
-    occupation = state.get("selected_occupation")
-    candidates = state.get("candidates", [])
-    if occupation is None or not candidates:
-        return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+def _wants_summary(state: AgentState, candidates: list[CandidateAssessment]) -> bool:
+    """The user asked for it, and every candidate has a number to say something about."""
+    asked = state["request"].summary_requested
+    return asked and all(essential_counts(candidate) is not None for candidate in candidates)
+
+
+async def _matches(
+    deps: Deps,
+    state: AgentState,
+    occupation: OccupationRef,
+    candidates: list[CandidateAssessment],
+) -> Composed:
+    """The occupation, the summary and the order if there are any, then one section a candidate."""
+    checked = [render.vetted_candidate(deps.catalogue, candidate) for candidate in candidates]
+    shown = [candidate for candidate, _ in checked]
+    comparison = compare_candidates(
+        [CandidateGap(cv_id=c.cv_id, alias=c.alias, gap=c.gap) for c in shown]
+    )
     masked = state.get("masked_cvs", {})
-    head = AnswerSection(
-        title=messages.SECTION_OCCUPATION,
-        text=messages.occupation_lines(occupation.label, occupation.isco_code, occupation.uri),
-    )
-    blocks = (
-        AnswerSection(
-            title=candidate.alias,
-            text=_candidate_text(
-                candidate,
-                masked[candidate.cv_id].injection_lines if candidate.cv_id in masked else (),
-            ),
+    sections = [render.occupation_section(occupation)]
+    summary = None
+    if _wants_summary(state, shown):
+        summary = await _summarise(deps, {**state, "candidates": shown})
+        sections.append(summary.section)
+    if len(shown) >= 2:
+        sections.append(render.comparison_section(shown, comparison))
+    sections.extend(
+        render.candidate_section(
+            candidate, masked[candidate.cv_id].injection_lines if candidate.cv_id in masked else ()
         )
-        for candidate in candidates
+        for candidate in shown
     )
-    return _sectioned((head, *blocks)), _match_status(candidates)
+    left_out = sum(count for _, count in checked)
+    answer = _sectioned(sections, summary, comparison)
+    return Composed(answer, _match_status(candidates), _notes(left_out))
 
 
-def _cv_match(state: AgentState) -> _Composed:
+async def _cv_match(deps: Deps, state: AgentState) -> Composed:
     """A question for a missing CV or job; else the search outcome, else the candidates."""
     request, plan = state["request"], state["plan"]
     if not request.cv_ids:
@@ -160,10 +236,20 @@ def _cv_match(state: AgentState) -> _Composed:
     if not plan.job_title and not request.session_occupation_uri:
         return _plain(messages.NEEDS_JOB, "needs_input")
     unresolved = _unresolved(state)
-    return unresolved if unresolved is not None else _matches(state)
+    if unresolved is not None:
+        return unresolved
+    occupation, candidates = state.get("selected_occupation"), state.get("candidates", [])
+    if occupation is None or not candidates:
+        return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+    return _not_in_catalogue(deps, occupation) or await _matches(
+        deps, state, occupation, candidates
+    )
 
 
-def compose(catalogue: Catalogue, state: AgentState) -> _Composed:
+# --- the node -------------------------------------------------------------------------------------
+
+
+async def compose(deps: Deps, state: AgentState) -> Composed:
     """The answer and the status of the run as it stands."""
     guard = state.get("input_status")
     if guard is not None and guard.status == "rejected":
@@ -179,18 +265,21 @@ def compose(catalogue: Catalogue, state: AgentState) -> _Composed:
     if plan.intent == "out_of_scope":
         return _plain(messages.OUT_OF_SCOPE, "no_result")
     if plan.intent == "job_profile":
-        return _job_profile(catalogue, state)
+        return await _job_profile(deps, state)
     if plan.intent == "cv_match":
-        return _cv_match(state)
+        return await _cv_match(deps, state)
     return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
 
 
 def make_compose_answer(deps: Deps) -> Node:
-    """The node, with the catalogue (for the names of the skills) of `deps`."""
+    """The node, with the catalogue and the model client of `deps`."""
 
     @traced(COMPOSE_ANSWER)
     async def compose_answer(state: AgentState) -> dict[str, Any]:
-        answer, status = compose(deps.catalogue, state)
-        return {"answer": answer, "status": status}
+        composed = await compose(deps, state)
+        update: dict[str, Any] = {"answer": composed.answer, "status": composed.status}
+        if composed.errors:
+            update["errors"] = list(composed.errors)
+        return update
 
     return compose_answer

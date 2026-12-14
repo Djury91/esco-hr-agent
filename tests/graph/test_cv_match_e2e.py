@@ -31,7 +31,6 @@ from support.assess import (
     GatedBackend,
     SpyCache,
     again,
-    blocks,
     calls_by_prompt,
     case_of,
     detailed_cv,
@@ -44,6 +43,7 @@ from support.assess import (
     match_rig,
     spread_cv,
 )
+from support.compose import names_candidate
 from support.esco import COOK, WAITER
 from support.extraction import answer, items, skill
 from support.graph import (
@@ -122,8 +122,11 @@ def _extract_calls(rig: GraphRig) -> int:
 
 
 def _answer_blocks(result: dict[str, Any]) -> list[str]:
+    """The sections of the candidates: the last ones of the answer, in upload order."""
     aliases = [candidate.alias for candidate in result["candidates"]]
-    return blocks(result["answer"].text, aliases)
+    sections = result["answer"].sections[-len(aliases) :]
+    assert [section.title for section in sections] == aliases
+    return [section.text for section in sections]
 
 
 def _finished(result: dict[str, Any], status: str = "done") -> None:
@@ -317,7 +320,11 @@ async def test_ac3_with_confirmations_the_gap_is_computed_from_them(
     assert beta.gap.essential_matched == (S1, S2, S3)
     assert beta.gap.essential_pending == ()
     assert beta.gap.essential_coverage == pytest.approx(3 / 6, abs=1e-3)
-    assert result["answer"].comparison is None
+    comparison = result["answer"].comparison
+    assert [(row.alias, row.tied) for row in comparison.rows] == [
+        ("A jelölt", True),
+        ("B jelölt", True),
+    ]
 
 
 async def test_ac3_a_confirmation_of_another_occupation_is_not_used(
@@ -519,14 +526,15 @@ async def test_ac6_the_answer_names_the_unread_lines_and_says_there_is_no_covera
     assert (by_id["cv-par"].status, by_id["cv-par"].unread_lines) == ("partial", (3, 5, 7, 9))
     assert by_id["cv-lft"].unread_lines == (3, 5, 7)
     assert (by_id["cv-non"].status, by_id["cv-non"].mentions) == ("ok", ())
-    _, partial_block, empty_block, leftover_block = _answer_blocks(result)
+    control_block, partial_block, empty_block, leftover_block = _answer_blocks(result)
+    assert "(33%)" in control_block
     for block, unread in ((partial_block, (3, 5, 7, 9)), (leftover_block, (3, 5, 7))):
         assert all(has_number(block, number) for number in unread), block
         assert COVERAGE_STEM in block.lower()
         assert "%" not in block
     assert has_number(partial_block, 4)  # how many lines were left
     assert COVERAGE_STEM in empty_block.lower()
-    assert "%" not in result["answer"].text
+    assert "%" not in empty_block
 
 
 def _empty_answer() -> str:
@@ -675,10 +683,18 @@ async def test_ac8_the_whole_text_of_the_candidates_reads_as_agreed(
     esco = "http://data.europa.eu/esco/skill/fixture-000"
     none = "nem találtam rá bizonyítékot a CV-ben"
     sections = result["answer"].sections
-    assert [section.title for section in sections] == [messages.SECTION_OCCUPATION, *ALIASES]
+    # T-21: with two or more candidates the comparison section stands before the candidates
+    assert [section.title for section in sections] == [
+        messages.SECTION_OCCUPATION,
+        messages.SECTION_COMPARISON,
+        *ALIASES,
+    ]
     # the text is the sections and nothing else, so a client may show either
     assert result["answer"].text == "\n\n".join(f"{s.title}:\n{s.text}" for s in sections)
-    assert [section.text.split("\n") for section in sections[1:]] == [
+    # nobody has a number here, so no order: the section says which candidates hold it up
+    assert result["answer"].comparison is None
+    assert all(names_candidate(sections[1].text, letter) for letter in "ABCD")
+    assert [section.text.split("\n") for section in sections[2:]] == [
         [
             f"Kötelező készségek: 1 megerősítve, 1 megerősítésre vár, 4 esetben {none}.",
             "A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, "
@@ -707,33 +723,6 @@ async def test_ac8_the_whole_text_of_the_candidates_reads_as_agreed(
         [messages.CANDIDATE_UNREADABLE],
         [messages.CANDIDATE_NOT_ASSESSED],
     ]
-
-
-async def test_ac8_the_template_never_writes_a_percentage_or_an_order(
-    esco_catalogue: Catalogue,
-) -> None:
-    cases = _kitchens("alfa", "beta")
-    rig = match_rig(esco_catalogue, cases)
-    # everything is decided: alfa has 4 of 6 essential skills, beta 2 of 6
-    confirmations = (
-        has(S5, cases[0].line("áruátvétel"), cv_id="cv-alfa"),
-        has(S2, 2, cv_id="cv-alfa"),
-        has(S5, cases[1].line("áruátvétel"), cv_id="cv-beta"),
-        has_not(S3, cv_id="cv-beta"),
-        has_not(S2, cv_id="cv-beta"),
-    )
-
-    result = await _run(rig, *cases, confirmations=confirmations)
-
-    alfa, beta = result["candidates"]
-    assert alfa.gap.essential_coverage == pytest.approx(4 / 6, abs=1e-3)
-    assert beta.gap.essential_coverage == pytest.approx(2 / 6, abs=1e-3)
-    assert result["answer"].comparison is None
-    text = result["answer"].text
-    assert "%" not in text
-    assert not re.search(r"0[.,]667|0[.,]333|66[.,]7|33[.,]3", text)
-    assert [c.alias for c in result["candidates"]] == ["A jelölt", "B jelölt"]
-    blocks(text, ["A jelölt", "B jelölt"])  # in upload order, not in the order of any score
 
 
 # --- AC-9: missing input --------------------------------------------------------------------------

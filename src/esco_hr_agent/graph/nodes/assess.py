@@ -116,7 +116,7 @@ def _failure(error: Exception) -> ErrorEvent:
         if isinstance(error, ToolUnavailable)
         else messages.ERROR_CANDIDATE_FAILED
     )
-    return messages.candidate_error(code, ASSESS_CANDIDATE)
+    return messages.note_error(code, ASSESS_CANDIDATE)
 
 
 async def _assess(deps: Deps, task: CandidateTask, traces: list[RagTrace]) -> CandidateAssessment:

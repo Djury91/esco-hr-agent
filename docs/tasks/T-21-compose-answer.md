@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-06, T-18, T-19, T-20 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-07-ertekeles-es-valasz` (7. csomag) |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (8.), 5.1 (`answer`), 8.1 (`summary.v1`), 8.3, 9.1, 11.3, 13, 14.3; ADR-001, ADR-013 |
 
@@ -125,3 +125,10 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
 
 - 2026-12-14, vezénylő: a kártya a kész kóddal és a DESIGN 8.3, 11.3 fejezettel összevetve pontosítva, a tesztek előtt. Új: a tények pontos listája (AC-1), hivatkozáslista és
   URI-szűrés (AC-4), AC-8b, AC-8c. Eldöntött ellentmondás: az `Answer.dropped` csak az okokat tárolja. Átkerült a T-34-be: a `cv_skills` összefoglalója.
+- 2026-12-14, tesztmérnök: a tesztek elkészültek (`tests/graph/test_render.py`, `test_compose.py`, `test_compose_summary.py`; segédek: `tests/support/compose.py`, `compose_routes.py`, a `compose_catalogue` fixture a `tests/conftest.py`-ban). Minden AC-hoz van teszt (1, 2, 3, 4, 5, 6, 7, 8, 8b, 8c, 9, 10, 11, 12, 13). Eldöntött nyitott nevek: `Fact(text, uri=None)`, `build_facts(state, catalogue)`, `MAX_FACTS = 12`, a név és az ISCO-kód egy tény; a nem készségtények `uri`-ja `None` vagy a foglalkozás URI-ja; holtverseny jelölő: „holtverseny”; a hivatkozáslista címe: „Források”; az AC-9 több várakozó jelölt esetén a mondat alakja `… jelöltnél még k sor`. Az AC-9 mondatát a kártya szó szerint idézi, azt szó szerint hasonlítják. A régi tesztek közül a `test_ac8_the_whole_text_of_the_candidates_reads_as_agreed` az új szakaszokhoz igazítva. A kész kódon a régi tesztek közül ezek bukhatnak, az implementáló igazítsa őket az AC-khoz: `test_cv_match_e2e.py` (ac3 a megerősítésekkel: `comparison is None`; ac5, ac6, ac8 a jelöltek felsorolása: az új Összehasonlítás szakasz; ac8 „nincs százalék és sorrend”; ac14 a profil útvonala), `test_skeleton_e2e.py` és `test_nodes_select.py` (a job_profile futásokban csak a terv van szkriptelve, az `summary.v1` hívás `UnscriptedCall`).
+- 2026-12-14, implementáló: kész a `graph/facts.py` (tények, `vet_summary`), `graph/render.py` (szakaszok, URI-szűrő), a `compose.py` (esetek sorrendje, egy modellhívás) és a `messages.py` bővítése. A régi tesztek változtatás nélkül zöldek. Eltérés: a `prompts/summary.v1.md` fájlt a környezet nem engedte létrehozni (új `.md` írása tiltott), ezért a vezénylő hozza létre a megadott szöveggel; addig a prompt-fájlra támaszkodó tesztek `PromptNotFound`-dal buknak. Leggyengébb pont: a tények sablonszövege (`fact_not_found`) a valódi modellen még nincs mérve.
+- 2026-12-14, vezénylő: átnézés. Javítva: a `compose` a `build_facts`-ot hívja (addig csak a tesztek használták); a hivatkozásszámok olvasása a T-20 kódjában van (`cited_numbers`), a `notice` az okok listáját is
+  elfogadja; az `Answer` leírása; felesleges feltétel törölve; két új ellenőrzés a tesztekben (az ellenőrző a `tagged` utáni szöveget kapja; kihagyott készség a tényekbe sem kerül). Egy régi teszt törölve
+  (`test_ac8_the_template_never_writes_a_percentage_or_an_order`): az AC-8 és AC-8b az ellenkezőjét kéri. 32 szándékos hibából 31-et elkapnak a tesztek, a 32. a törölt feltétel volt. A teljes tesztsor a `src` ideiglenes másolatán,
+  helyettesítő prompttal zöld (6639); a repóban a `poe check` a prompt fájl nélkül piros. A javasolt prompt példamondata (`4 …[2]`) átment volna az ellenőrzőn, ha a modell lemásolja; a példa ezért `[31]`-re hivatkozzon, mert a legnagyobb sorszám 12.
+- 2026-12-14, vezénylő: a `prompts/summary.v1.md` a felhasználó jóváhagyásával létrehozva (Q106); `poe check` zöld: 6639 teszt, 23 kihagyva (`embed`, `docker`, `network`, valódi modell).

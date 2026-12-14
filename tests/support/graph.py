@@ -31,6 +31,9 @@ from support.rag import found
 
 PLAN = "plan.v1"
 MESSAGE_REF = "msg-1"
+SUMMARY = "summary.v1"
+#: a summary that is fine for every route of the mini world: it cites fact 1 and has no number
+FINE_SUMMARY = "A szakács foglalkozásról szól az összefoglaló [1]."
 JOB_PROFILE_ONLY: frozenset[Intent] = frozenset({"job_profile"})
 CV_MATCH_FEATURES: frozenset[Intent] = JOB_PROFILE_ONLY | {"cv_match"}
 # The occupations of the mini catalogue in the order a retriever may return them: the cook is
@@ -108,9 +111,12 @@ def make_graph_rig(
 ) -> GraphRig:
     """The main graph over the fakes. `backend` replaces the scripted mock (for `unavailable`).
 
-    `extraction_cache` is the cache the nodes get (`NoCache` when omitted).
+    `extraction_cache` is the cache the nodes get (`NoCache` when omitted). The summary (T-21) has
+    an answer in every rig, so a test of another step need not script it; whether it is asked at
+    all is the table of `support/compose_routes.py`.
     """
-    mock = backend if backend is not None else MockBackend.from_responses(llm or {})
+    script: dict[str, Script] = {SUMMARY: lambda _request: FINE_SUMMARY, **(llm or {})}
+    mock = backend if backend is not None else MockBackend.from_responses(script)
     client = LLMClient(mock)
     retriever = FakeRetriever(scripted or {}, default=default)
     search = make_search_esco(

@@ -27,6 +27,7 @@ from support.graph import (
     AMBIGUOUS_MESSAGE,
     DEFAULT_ORDER,
     PLAN,
+    SUMMARY,
     GraphRig,
     make_graph_rig,
     option_uris,
@@ -83,8 +84,8 @@ async def test_an_exact_label_runs_through_and_the_answer_names_the_occupation(
 
     assert_finished(result, "done")
     assert trace_nodes(result) == FULL_ROUTE
-    assert len(rig.backend.calls) == 1
-    assert _llm_calls(result) == 1
+    assert [request.prompt_name for request in rig.backend.calls] == [PLAN, SUMMARY]
+    assert _llm_calls(result) == 2
     assert result["selected_occupation"].uri == COOK
     text = result["answer"].text
     assert "szakács" in text
@@ -711,7 +712,7 @@ async def test_a_button_without_a_job_title_has_nothing_to_check(
     assert_finished(result, "done")
     assert result["plan"].job_title is None
     assert result["selected_occupation"].uri == COOK
-    assert rig.backend.calls == []
+    assert [request.prompt_name for request in rig.backend.calls] == [SUMMARY]
 
 
 async def test_the_search_itself_does_not_change_when_the_title_is_misread(
