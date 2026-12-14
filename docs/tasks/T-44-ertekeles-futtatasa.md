@@ -37,9 +37,9 @@ Nem része a kártyának:
   `base-N` futás a rögzített modellel (gemma3, digest a DESIGN 18 szerint), (2) egy `qwen3` futás a
   `qwen3:4b-instruct-2507-q4_K_M` modellel (digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`),
   és mellette az LLM-mentes futás (T-42; a T-43 csak ha elkészült). Mindegyik futás részekre van bontva: `[A,B]`, `[C]`, `[D]`, `[E]`,
-  `[F]`; a részenkénti becsült idő a DESIGN 15.4 szerint (5, 9, 14, 6, 10 perc, összesen 44 perc), a
+  `[F]`; a részenkénti becsült idő a DESIGN 15.4 szerint (6, 9, 13, 6, 9 perc, összesen 43 perc), a
   qwen3-futásé 38 perc.
-- **AC-2:** Az összesített becslés: 3 × 44 + 38 = 170 perc (2,8 óra); 20%-os tartalékkal kiírva; a terv egy
+- **AC-2:** Az összesített becslés: 3 × 43 + 37 = 166 perc (2,8 óra); 20%-os tartalékkal kiírva; a terv egy
   éjszakánkénti részre osztja úgy, hogy egy rész se legyen hosszabb, mint amennyi a felügyelet nélküli ablakba fér
   (a rész hossza kapcsoló, alap: egy kategória).
 - **AC-3 (negatív, kapu):** A valódi-modelles `base-1` rész nem indul, amíg az orákulum-futás eredménye (T-41) nem

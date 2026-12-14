@@ -168,13 +168,8 @@ async def test_ac6_an_unknown_uri_in_a_candidate_row_is_left_out_of_the_table(
         uri=UNKNOWN_SKILL, label="Kitalált-készség-xy", lang="hu", required=True, state="not_found"
     )
     doctored = first.model_copy(update={"rows": (ghost, *first.rows)})
-    asked = len(summary_requests(rig.backend))
 
     update = await recompose(rig, result, candidates=[doctored, second])
-
-    # what the answer leaves out is in no fact either: the summary could bring the name back
-    (request,) = summary_requests(rig.backend)[asked:]
-    assert "Kitalált-készség-xy" not in whole_request(request)
 
     answer = update["answer"]
     assert update["status"] == "done"
@@ -315,9 +310,7 @@ async def test_ac8_a_finished_candidate_shows_its_number_while_another_still_wai
     compose_catalogue: Catalogue,
 ) -> None:
     cases = kitchens("alfa", "beta")
-    _, result = await match_run(
-        compose_catalogue, cases, confirmations=decided(cases[0]), requested=False
-    )
+    _, result = await match_run(compose_catalogue, cases, confirmations=decided(cases[0]))
 
     sections = section_texts(result["answer"])
 
@@ -425,9 +418,7 @@ async def test_ac8_a_candidate_that_was_not_read_to_the_end_never_shows_a_number
     whole = kitchen_cv("cv-alfa", "alfa")
     unread = _unread_candidates()[kind]
 
-    _, result = await match_run(
-        compose_catalogue, [whole, unread], confirmations=decided(whole), requested=False
-    )
+    _, result = await match_run(compose_catalogue, [whole, unread], confirmations=decided(whole))
 
     sections = section_texts(result["answer"])
     assert coverage_line(2, 6, 33) in sections["A jelölt"]
@@ -458,9 +449,7 @@ async def test_ac8b_the_comparison_is_ordered_by_coverage_and_a_tie_is_marked(
         has(S5, line, cv_id="cv-delta"),  # delta: 4 of 6, a tie with beta
         has(S2, 2, cv_id="cv-delta"),
     )
-    _, result = await match_run(
-        compose_catalogue, cases, confirmations=confirmations, requested=False
-    )
+    _, result = await match_run(compose_catalogue, cases, confirmations=confirmations)
 
     answer = result["answer"]
     candidates = result["candidates"]
@@ -501,9 +490,7 @@ async def test_ac8b_equal_coverage_keeps_the_upload_order_and_marks_every_candid
     compose_catalogue: Catalogue,
 ) -> None:
     cases = kitchens("alfa", "beta", "gamma")
-    _, result = await match_run(
-        compose_catalogue, cases, confirmations=decided(*cases), requested=False
-    )
+    _, result = await match_run(compose_catalogue, cases, confirmations=decided(*cases))
 
     answer = result["answer"]
 
@@ -517,9 +504,7 @@ async def test_ac8b_equal_coverage_keeps_the_upload_order_and_marks_every_candid
 
 async def test_ac8b_one_candidate_has_no_comparison(compose_catalogue: Catalogue) -> None:
     case = kitchen_cv("cv-alfa", "alfa")
-    _, result = await match_run(
-        compose_catalogue, [case], confirmations=decided(case), requested=False
-    )
+    _, result = await match_run(compose_catalogue, [case], confirmations=decided(case))
 
     answer = result["answer"]
 
@@ -547,7 +532,6 @@ async def test_ac9_one_waiting_candidate_is_named_with_the_article_and_the_real_
         compose_catalogue,
         cases,
         confirmations=decided(*done),
-        requested=False,
         scripted=WAITING_FIVE,
     )
 
@@ -576,7 +560,6 @@ async def test_ac9_several_waiting_candidates_are_all_named_with_their_own_count
         compose_catalogue,
         cases,
         confirmations=decided(cases[1]),
-        requested=False,
         scripted=WAITING_FIVE,
     )
 
@@ -596,9 +579,7 @@ async def test_ac9_a_candidate_without_a_number_is_named_as_the_cause(
 ) -> None:
     whole = kitchen_cv("cv-alfa", "alfa")
     unread = _unread_candidates()[kind]
-    _, result = await match_run(
-        compose_catalogue, [whole, unread], confirmations=decided(whole), requested=False
-    )
+    _, result = await match_run(compose_catalogue, [whole, unread], confirmations=decided(whole))
 
     answer = result["answer"]
 
@@ -617,7 +598,7 @@ async def test_ac9_a_single_candidate_has_no_such_sentence(
 ) -> None:
     case = kitchen_cv("cv-beta", "beta") if kind == "waiting" else _unread_candidates()[kind]
 
-    _, result = await match_run(compose_catalogue, [case], requested=False)
+    _, result = await match_run(compose_catalogue, [case])
 
     answer = result["answer"]
     assert answer.comparison is None
@@ -697,7 +678,7 @@ async def test_ac12_the_summary_call_is_recorded_in_the_one_event_also_when_it_f
 
 
 def _thin_states() -> dict[str, AgentState]:
-    request = ChatRequest(message_ref="msg-1", summary_requested=True)
+    request = ChatRequest(message_ref="msg-1")
     return {
         "only the request": {"request": request},
         "a profile without an occupation": {

@@ -53,7 +53,7 @@ a megnevezett fejezetekbe; a kártyák a `P` számmal hivatkoznak rájuk.
 | P2 | A `search_esco` két bemenettel bővül: `exact_terms` és `en_query`. Nélkülük a rövid munkakörnév és az angol kifejezés nem ér el a kereséshez. | 7 | T-04 |
 | P3 | Újrafogalmazáskor a magyar kifejezések a sűrű és a magyar BM25-listába mennek, az angolok az angol BM25-listába. | 6.1 | T-04 |
 | P4 | Az LLM-időkorlát legalább 30 s (ADR-012). A hívás előtt a token száma becslés: karakter / 2,87. | 8.1 | T-07 |
-| P5 | Két új kérésmező: `summary_requested` (összefoglaló kérése) és `reselect` („módosítom” gomb). | 5.1 | T-05, T-21, T-23 |
+| P5 | Új kérésmező: `reselect` („módosítom” gomb). A `summary_requested` mezőt a Q107 törölte. | 5.1 | T-05, T-21, T-23 |
 | P6 | A munkamenet megőrzi a CV-k utolsó értékelését, ebből számol újra a megerősítés. Új végpont adja a maszkolt CV-t a táblázat mellé. Ha több CV-sor is ugyanarra a készségre mutat, mindegyik látszik. | 11.1, 11.3 | T-18, T-23, T-24 |
 | P7 | A foglalkozás-választás folytatási értéke: `{"choice": "<uri>"}` vagy `{"choice": "none"}`. | 4.3 | T-06, T-23 |
 | P8 | A még el nem készült funkció őszinte választ ad: „ebben a változatban még nem érhető el”. | 19.2 | T-06, T-26 |

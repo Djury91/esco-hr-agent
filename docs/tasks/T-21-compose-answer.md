@@ -14,8 +14,8 @@
 ## Cél
 
 A `compose_answer` strukturált részei (táblázatok, URI-k) sablonból készülnek, a rövid LLM-összefoglaló
-pedig csak `job_profile`-nál, `cv_skills`-nél és a megerősítés utáni `cv_match`-nél, és a hivatkozás-
-ellenőrző szűri. Minden hibaút magyar, sablonos szöveget ad.
+pedig csak `job_profile`-nál (a `cv_skills`: T-34), és a hivatkozás-ellenőrző szűri. A jelöltek összevetéséről a
+modell nem ír (STATUS Q107). Minden hibaút magyar, sablonos szöveget ad.
 
 ## Hatókör
 
@@ -39,14 +39,14 @@ Nem része a kártyának:
   szöveget kapja, amit a modell. `Fact(text, uri)`; a tények sorrendje:
   - `job_profile`: a foglalkozás neve és ISCO-kódja; a leírás első mondatai (legfeljebb 300 karakter, mondathatáron vágva); a kötelező készségek száma; az
     opcionálisok száma; majd a kötelező készségek egyenként, katalógus-sorrendben, legfeljebb 12 tényig.
-  - `cv_match`: a foglalkozás neve; jelöltenként, feltöltési sorrendben a lefedettség („A jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték
-    (38%)”), és ha van ilyen, az első három kötelező készség, amelyre nincs bizonyíték. Öt jelöltnél ez 11 tény.
-- **AC-2:** Az `summary.v1` prompt kimondja: magyar nyelv, legfeljebb 80 szó, minden állítás után közvetlenül
-  `[n]`, nincs köszönés, átvezetés vagy kérdés, és hogy a rendszer nem javasol elutasítást; a tények
+  - a leírás első mondata 300 karakter felett is bekerül (nélküle a modell kitalálja, mit csinál a szakma);
+  - `cv_match`: nincs tény, jelöltről semmi nem megy a modellnek (Q107).
+- **AC-2:** Az `summary.v1` prompt kimondja: magyar nyelv, legfeljebb 80 szó, egy mondat egy tény, a végén
+  `[n]` (Q108), nincs köszönés, átvezetés vagy kérdés, és hogy a rendszer nem javasol elutasítást; a tények
   `<facts>…</facts>`-ben, adatként (`tagged`), soronként `[n] szöveg` alakban. `num_predict=240`. A prompt fájl kiindulása:
   `spikes/llm-hu-quality/fixtures/prompts/summary.v1.md`.
-- **AC-3:** Az összefoglaló LLM-hívása csak ekkor fut: `job_profile` (foglalkozás kiválasztva); `cv_match`, ha `request.summary_requested` igaz **és** mindenki lefedettsége nem `None`.
-  Minden más esetben 0 hívás (pl. `cv_match` függő sorral, `interview_prep`, hibaágak).
+- **AC-3:** Az összefoglaló LLM-hívása csak ekkor fut: `job_profile`, kiválasztott foglalkozással.
+  Minden más esetben 0 hívás (`cv_match` mindig, `interview_prep`, hibaágak).
 - **AC-4 (negatív):** Az összefoglalóból csak a T-20 `check_summary` által megtartott mondat kerül a
   válaszba; az `Answer.dropped` mondatonként az elvetés okát sorolja (pl. `unsupported_number`), **a mondat szövegét nem**, mert az `Answer` változatlanul kimegy a
   klienshez (T-23); az `Answer.dropped_count` és az üzenet (T-20 `notice`) megvan. Az a mondat is kiesik, amelyben URL vagy URI áll (`://`, `www.`; ok: `uri_in_summary`).
@@ -69,7 +69,7 @@ Nem része a kártyának:
 - **AC-8b:** Ha legalább két jelölt van és mindegyiknek van száma, az `Answer.comparison` a T-18 `compare_candidates` eredménye, és egy „Összehasonlítás” szakasz készül
   belőle **lefedettség szerint csökkenő** sorrendben, holtverseny jelölve (azonos értéknél feltöltési sorrend), azzal a mondattal, hogy a sorrend csak a megerősített
   kötelező készségekből számol, és a döntés a felhasználóé. A jelöltek saját szakaszai feltöltési sorrendben maradnak.
-- **AC-8c:** A szakaszok sorrendje: „Foglalkozás”, „Összefoglaló” (ha az AC-3 szerint volt hívás, sikertelen hívásnál is), „Összehasonlítás” (ha legalább két jelölt van: a sorrend vagy az AC-9 mondata), majd a többi. Szakaszos válasznál az
+- **AC-8c:** A szakaszok sorrendje: „Foglalkozás”, „Összefoglaló” (csak `job_profile`-nál, sikertelen hívásnál is), „Összehasonlítás” (ha legalább két jelölt van: a sorrend vagy az AC-9 mondata), majd a többi. Szakaszos válasznál az
   `Answer.text` mindig a szakaszok összefűzése, semmi más (T-19).
 - **AC-9 (negatív):** Ha van függő kötelező sor, a `comparison` `None`, és a szöveg: „A B jelöltnél még 5 sor
   vár döntésre, ezért nem hasonlítom össze a jelölteket.” (az alias és a szám a valós érték, több ilyen jelöltnél mindegyik; a névelő „Az A jelölt”, „A B
@@ -110,8 +110,6 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
 
 - Kiindulás (másolni): `spikes/llm-hu-quality/fixtures/prompts/summary.v1.md`; a tényformátum a spike
   `run.py` összefoglaló részében.
-- Pontosítás: a DESIGN 9.1/11.3 szerint a megerősítés utáni összefoglalót „gombbal kérhető”, de a `ChatRequest`-ben
-  (5.1) nincs mező; a T-05 `summary_requested: bool = False`-ot vezet be. (P5)
 - A prompt egész, írásjellel záruló mondatokat kérjen, felsorolás nélkül: az írásjel nélküli sort a T-20 csonkának
   veszi és elveti. Dátumot „2015 márciusában” alakban kérjen, mert a „2015. 03.” kettévágja a mondatot.
 - Az összefoglaló nem szavanként, hanem egyben jelenik meg, az ellenőrzés után (8.3); a SSE `final` esemény
@@ -134,3 +132,5 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
 - 2026-12-14, vezénylő: a `prompts/summary.v1.md` a felhasználó jóváhagyásával létrehozva (Q106); `poe check` zöld: 6639 teszt, 23 kihagyva (`embed`, `docker`, `network`, valódi modell).
 - 2026-12-14, vezénylő: mérés a gemma3-mal (`spikes/summary-prompt/`). Foglalkozásnál a mostani prompttal 29 mondatból 14 marad meg, a `p3` változattal 47-ből 47. A `cv_match` összefoglalójában átcsúszik hamis mondat is (27-ből 6), mert az ellenőrző
   a számot a tényhez köti, nem a jelölthöz: Q107, Q108. Javítva: a leírás első mondata 300 karakter felett is bekerül a tényekbe (3039-ből 79 foglalkozásnál a leírás eddig teljesen kimaradt, és a modell kitalálta, mit csinál a szakma).
+- 2026-12-14, vezénylő: Q107 és Q108 átvezetve, előbb a tesztek. A `cv_match`-ben nincs modellhívás, a `summary_requested` mező és a jelöltekről szóló tények törölve; a prompt a `p3` szöveg. Öt hosszú leírású foglalkozáson (köztük a „könyvelő”)
+  a végleges prompttal 23 mondatból 23 marad meg, és a leírás a valódi leírásból jön.

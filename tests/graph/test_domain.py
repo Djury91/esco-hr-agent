@@ -206,7 +206,6 @@ def test_a_chat_request_has_the_defaults_of_the_contract() -> None:
     assert request.confirmations == ()
     assert request.intent_hint is None
     assert request.interview_options is None
-    assert request.summary_requested is False
     assert request.reselect is False
 
 

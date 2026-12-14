@@ -4,18 +4,22 @@
 catalogue: nothing of the user's message or of a CV is in them. The model gets the numbers and the
 texts, never a URI; a fact keeps its URI here so that the answer can name its source.
 
+The facts are about the occupation only. The check compares the numbers of a sentence with the
+facts it cites; it cannot tell whose number it is. On a real model 6 of 27 kept sentences about
+candidates were false (`spikes/summary-prompt`), so the model writes about no candidate at all.
+
 `vet_summary` keeps the sentences that the facts support (`guards/citations.py`) and adds the two
 rules of the card: a sentence with a link is dropped, and so is the last sentence of a reply that
 was cut off at the token limit, even if it looks whole. A dropped sentence is only counted: its
 text is not kept, so it cannot reach the answer, the state or a log.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from dataclasses import dataclass
 from itertools import islice
 from typing import Final
 
-from esco_hr_agent.domain import CandidateAssessment, OccupationRef
+from esco_hr_agent.domain import OccupationRef
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.state import AgentState
@@ -31,7 +35,6 @@ from esco_hr_agent.llm.prompts import tagged
 MAX_FACTS: Final = 12
 URI_IN_SUMMARY: Final = "uri_in_summary"
 _DESCRIPTION_LIMIT: Final = 300
-_MISSING_LISTED: Final = 3
 _LINK_MARKS: Final = ("://", "www.")
 
 
@@ -41,21 +44,6 @@ class Fact:
 
     text: str
     uri: str | None = None
-
-
-# --- the counts: one source for every coverage sentence -------------------------------------------
-
-
-def essential_counts(candidate: CandidateAssessment) -> tuple[int, int] | None:
-    """The confirmed and all essential skills of a candidate; `None` while there is no number.
-
-    They are read from the stored gap, never recomputed from the rows.
-    """
-    gap = candidate.gap
-    if gap is None or gap.essential_coverage is None:
-        return None
-    matched = len(gap.essential_matched)
-    return matched, matched + len(gap.essential_not_found)
 
 
 # --- the facts ------------------------------------------------------------------------------------
@@ -100,35 +88,12 @@ def _profile_facts(catalogue: Catalogue, occupation: OccupationRef) -> list[Fact
     return facts
 
 
-def _match_facts(
-    occupation: OccupationRef, candidates: Sequence[CandidateAssessment]
-) -> list[Fact]:
-    """The occupation, then for each candidate with a number: coverage and skills without proof."""
-    facts = [Fact(messages.fact_occupation(occupation.label, ""), occupation.uri)]
-    for candidate in candidates:
-        counts = essential_counts(candidate)
-        if counts is None:
-            continue
-        facts.append(Fact(messages.fact_coverage(candidate.alias, *counts)))
-        unproven = [
-            row.label for row in candidate.rows if row.required and row.state == "not_found"
-        ]
-        if unproven:
-            labels = ", ".join(unproven[:_MISSING_LISTED])
-            facts.append(Fact(messages.fact_not_found(candidate.alias, labels)))
-    return facts
-
-
 def build_facts(state: AgentState, catalogue: Catalogue) -> dict[int, Fact]:
     """The facts of the run as `{number: fact}`, at most `MAX_FACTS`; empty when there is none."""
     plan, occupation = state.get("plan"), state.get("selected_occupation")
-    facts: list[Fact] = []
-    if plan is not None and occupation is not None:
-        if plan.intent == "job_profile":
-            facts = _profile_facts(catalogue, occupation)
-        elif plan.intent == "cv_match":
-            facts = _match_facts(occupation, state.get("candidates", []))
-    return dict(enumerate(islice(facts, MAX_FACTS), start=1))
+    if plan is None or plan.intent != "job_profile" or occupation is None:
+        return {}
+    return dict(enumerate(islice(_profile_facts(catalogue, occupation), MAX_FACTS), start=1))
 
 
 def shown_texts(facts: Mapping[int, Fact]) -> dict[int, str]:

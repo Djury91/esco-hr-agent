@@ -1,16 +1,19 @@
 """Spike P1: how many sentences of `summary.v1` survive the checker on the real model (T-21).
 
-    uv run python spikes/summary-prompt/run.py p1 [--ask SECONDS]
+    uv run python spikes/summary-prompt/run.py p1 [--long] [--ask SECONDS]
 
 Without `--ask` it only re-checks the stored replies with today's checker. With `--ask` it asks the
 model for the missing cases (Ollama on 127.0.0.1:11434) and stops after SECONDS; run it again to
-continue. The facts, the request and the checker are the product's own; the candidates are invented
-(a seeded random half of the skills is confirmed), no CV is used. Real-model runs one at a time.
+continue. The facts, the request and the checker are the product's own. Real-model runs one at a
+time. `--long` takes occupations whose first description sentence is over 300 characters.
+
+The replies about candidates are only re-checked: since STATUS Q107 the product gives the model no
+fact about a candidate. They were asked at commit be88ead with invented candidates (a seeded random
+part of the essential skills confirmed), no CV was used.
 """
 
 import argparse
 import json
-import random
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -18,47 +21,24 @@ from typing import Any
 
 import httpx
 
-from esco_hr_agent.domain import CandidateAssessment, OccupationRef, Plan, SkillRow
+from esco_hr_agent.domain import Plan
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph.facts import build_facts, shown_texts, vet_summary
 from esco_hr_agent.graph.nodes.compose import _request
 from esco_hr_agent.graph.nodes.select import _occupation_ref
-from esco_hr_agent.tools.skill_gap import gap_of_rows
 
 HERE = Path(__file__).parent
 MODEL = "gemma3:4b-it-q4_K_M"
 OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_thread": 4}
 DEV = ["szakács", "raktári árukezelő", "webfejlesztő", "irodai ügyintéző", "raktárvezető"]
 HELD_OUT = ["pincér/pincérnő", "villanyszerelő", "könyvelő", "recepciós", "szoftverfejlesztő"]
-MATCHES = {
-    "szakács": (0.5,),
-    "raktári árukezelő": (0.6, 0.3),
-    "webfejlesztő": (0.4, 0.4, 0.7),
-    "irodai ügyintéző": (0.8, 0.5, 0.2, 0.6, 0.5),
-    "pincér/pincérnő": (0.3,),
-    "villanyszerelő": (0.5, 0.5),
-    "könyvelő": (0.2, 0.9, 0.6, 0.4),
-}
-
-
-def candidate(
-    catalogue: Catalogue, occupation: OccupationRef, position: int, share: float
-) -> CandidateAssessment:
-    skills = list(occupation.essential_skills)
-    chosen = set(random.Random(position + 7).sample(skills, round(len(skills) * share)))
-    rows = tuple(
-        SkillRow(
-            uri=uri,
-            label=catalogue.display_name(uri)[0],
-            lang="hu",
-            required=True,
-            state="confirmed" if uri in chosen else "not_found",
-        )
-        for uri in skills
-    )
-    gap = gap_of_rows(occupation.uri, rows, catalogue, complete=True)
-    alias = f"{'ABCDE'[position]} jelölt"
-    return CandidateAssessment(cv_id=alias, alias=alias, status="ok", rows=rows, gap=gap)
+LONG = [
+    "könyvelő",
+    "háziorvos",
+    "szállodaportás",
+    "kereskedelmi ügyintéző",
+    "hűtő-, klíma- és hőszivattyúberendezés-szerelő",
+]
 
 
 def ask(system: str, shown: dict[int, str]) -> dict[str, Any]:
@@ -88,34 +68,28 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("prompt", choices=["p1", "p2", "p3"])
     parser.add_argument("--ask", type=float, default=0.0, metavar="SECONDS")
+    parser.add_argument("--long", action="store_true")
     options = parser.parse_args()
-    store = HERE / "results" / f"{options.prompt}.json"
+    store = HERE / "results" / f"{options.prompt}{'-long' if options.long else ''}.json"
     replies = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
     system = (HERE / "prompts" / f"{options.prompt}.txt").read_text(encoding="utf-8")
     catalogue = Catalogue.open(Path("data/index/catalogue.sqlite"), expected_release="v1.2.1")
     by_name = {catalogue.display_name(uri)[0]: uri for uri in catalogue.uris_of("occupation")}
-    cases = [("profile", name, ()) for name in DEV + HELD_OUT]
-    cases += [("match", name, shares) for name, shares in MATCHES.items()]
+    cases = [f"profile:{name}:0" for name in (LONG if options.long else DEV + HELD_OUT)]
+    cases += [key for key in replies if key not in cases]
     started = time.monotonic()
     totals: dict[str, list[float]] = {}
-    for kind, name, shares in cases:
-        key = f"{kind}:{name}:{len(shares)}"
+    for key in cases:
+        kind, name, _ = key.split(":")
         if key not in replies:
             if time.monotonic() - started >= options.ask:
                 continue
-            occupation = _occupation_ref(catalogue, by_name[name])
             state: Any = {
-                "plan": Plan.model_construct(
-                    intent="job_profile" if kind == "profile" else "cv_match"
-                ),
-                "selected_occupation": occupation,
-                "candidates": [
-                    candidate(catalogue, occupation, position, share)
-                    for position, share in enumerate(shares)
-                ],
+                "plan": Plan.model_construct(intent="job_profile"),
+                "selected_occupation": _occupation_ref(catalogue, by_name[name]),
             }
             shown = shown_texts(build_facts(state, catalogue))
-            replies[key] = {"held_out": name in HELD_OUT, **ask(system, shown)}
+            replies[key] = {"held_out": name not in DEV, **ask(system, shown)}
             store.write_text(
                 json.dumps(replies, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"
             )

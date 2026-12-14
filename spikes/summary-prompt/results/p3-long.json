@@ -1,0 +1,111 @@
+{
+ "profile:könyvelő:0": {
+  "held_out": true,
+  "text": "A foglalkozás neve: könyvelő, ISCO-kódja: 2411 [1]. A könyvelők felülvizsgálják és elemzik a pénzügyi kimutatásokat [2]. A foglalkozáshoz 26 kötelező készség tartozik [3], melyek között szerepel a számviteli osztályok eljárásai [5] és adóbevallási formanyomtatványokat készíthet [6]. Szintén kötelező a kiszámítása az adónak [7] és a pénzügyi kimutatások elemzése [10].",
+  "done": "stop",
+  "in": 794,
+  "out": 135,
+  "s": 38.1,
+  "facts": {
+   "1": "A foglalkozás neve: könyvelő, ISCO-kódja: 2411",
+   "2": "A foglalkozás leírása: A könyvelők felülvizsgálják és elemzik a pénzügyi kimutatásokat, költségvetéseket, pénzügyi jelentéseket és üzleti terveket a tévedésből vagy csalásból eredő szabálytalanságok ellenőrzése céljából, és pénzügyi tanácsadást nyújtanak ügyfeleiknek az olyan kérdésekben, mint a pénzügyi előrejelzés és a kockázatelemzés.",
+   "3": "A kötelező készségek száma: 26",
+   "4": "Az opcionális készségek száma: 31",
+   "5": "Kötelező készség: a számviteli osztályok eljárásai",
+   "6": "Kötelező készség: adóbevallási formanyomtatványokat készít",
+   "7": "Kötelező készség: kiszámítja az adót",
+   "8": "Kötelező készség: a könyvelés szabályai",
+   "9": "Kötelező készség: a pénzügyi osztályok eljárásai",
+   "10": "Kötelező készség: pénzügyi kimutatások",
+   "11": "Kötelező készség: csalások észlelése",
+   "12": "Kötelező készség: számviteli mérleget készít"
+  }
+ },
+ "profile:háziorvos:0": {
+  "held_out": true,
+  "text": "A foglalkozás neve: háziorvos, ISCO-kódja: 2211 [1]. A háziorvosok az egészségügyi ellátást biztosítják, és a beteg állapotok diagnosztizálására, kezelésére törekszenek [2]. A foglalkozáshoz 10 kötelező készség tartozik [3], melyek között szerepel a fizikai állapot felmérése [6] és a kutatási adatokat kezelni [5]. Szintén fontos a szakmai interakció a kutatási és szakmai környezetben [7] és a gyermekek fizikai fejlődésének nyomon követése [10] [11].",
+  "done": "stop",
+  "in": 825,
+  "out": 154,
+  "s": 25.9,
+  "facts": {
+   "1": "A foglalkozás neve: háziorvos, ISCO-kódja: 2211",
+   "2": "A foglalkozás leírása: A háziorvosok elősegítik az egészséget, megelőzik, azonosítják a beteg állapotokat, diagnosztizálják és kezelik a betegségeket, és segítik a testi és mentális betegségekből és az egészségügyi zavarokból való felépülést mindenki számára, életkoruktól, nemüktől vagy egészségügyi problémájuktól függetlenül.",
+   "3": "A kötelező készségek száma: 10",
+   "4": "Az opcionális készségek száma: 46",
+   "5": "Kötelező készség: kutatási adatokat kezel",
+   "6": "Kötelező készség: felméri az ügyfelek fizikai állapotát",
+   "7": "Kötelező készség: Szakmai interakciót folytat a kutatási és szakmai környezetekben",
+   "8": "Kötelező készség: nyílt forráskódú szoftvert fejleszt",
+   "9": "Kötelező készség: az általános orvosi gyakorlatban a betegek részére egészségügyi ellátást nyújt",
+   "10": "Kötelező készség: a gyermekek fizikai fejlődésének nyomon követése",
+   "11": "Kötelező készség: bizonyítja adott tudományági szakértelmét",
+   "12": "Kötelező készség: elvontan gondolkodik"
+  }
+ },
+ "profile:szállodaportás:0": {
+  "held_out": true,
+  "text": "A foglalkozás neve: szállodaportás, ISCO-kódja: 4229 [1]. A szállodaportások a vendégek ellátásáért felelősek, különböző feladatok elvégzésével [2]. A foglalkozáshoz 9 kötelező készség tartozik [3], melyek között szerepel az élelmiszerekre vonatkozó biztonsági előírásoknak való megfelelés [5]. Fontos a vendégek üdvözlésére és a panaszkezelésére is [6, 7, 8].  Emellett a turisztikai információk nyújtásával és a regisztrálás elvégzésével is támogatják a vendégeket [10, 9, 11].",
+  "done": "stop",
+  "in": 873,
+  "out": 168,
+  "s": 27.9,
+  "facts": {
+   "1": "A foglalkozás neve: szállodaportás, ISCO-kódja: 4229",
+   "2": "A foglalkozás leírása: A szállodaportások tájékoztatást nyújtanak az ügyfeleknek, különböző feladatok elvégzésével, például éttermi foglalások intézésével, kiemelt szórakozási lehetőségek ajánlásával, közlekedési eszközök (limuzinok, repülőgépek, hajók stb.) foglalásával, valamint egyéb szolgáltatások nyújtásával, különleges eseményekre szóló jegyek beszerzésével, továbbá különféle utazások intézésével és helyi látványosságokhoz szervezett túrákhoz történő segítségnyújtással segítik a vendégeket.",
+   "3": "A kötelező készségek száma: 9",
+   "4": "Az opcionális készségek száma: 14",
+   "5": "Kötelező készség: az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel",
+   "6": "Kötelező készség: kapcsolatot tart fenn a vásárlókkal",
+   "7": "Kötelező készség: üdvözli a vendégeket",
+   "8": "Kötelező készség: kezeli a vendégpanaszokat",
+   "9": "Kötelező készség: turisztikai információkat nyújt",
+   "10": "Kötelező készség: elvégzi a vendégek regisztrálását és a szobák kiadását",
+   "11": "Kötelező készség: azonosítja a vevői igényeket",
+   "12": "Kötelező készség: az ügyfélszolgálat fenntartásáról gondoskodik"
+  }
+ },
+ "profile:kereskedelmi ügyintéző:0": {
+  "held_out": true,
+  "text": "A foglalkozás neve: kereskedelmi ügyintéző, ISCO-kódja: 4311 [1]. A kereskedelmi ügyintézők támogatják az értékesítési tervek kidolgozását és lebonyolítják az értékesítéshez kapcsolódó ügyviteli tevékenységeket [2]. A foglalkozáshoz 7 kötelező készség tartozik [3]. Ezek közé tartozik az üzleti kutatás [5], a könyvelés szabályainak ismerete [6] és értékesítési tevékenységek végzése [7].  Emellett a munkakörben postai küldeményeket kell kezelni [8] és irodai feladatokat kell ellátni [9, 10]. Termékértékesítési jelentéseket készítenek [11].",
+  "done": "stop",
+  "in": 798,
+  "out": 188,
+  "s": 27.1,
+  "facts": {
+   "1": "A foglalkozás neve: kereskedelmi ügyintéző, ISCO-kódja: 4311",
+   "2": "A foglalkozás leírása: A kereskedelmi ügyintézők különféle általános értékesítési támogató feladatokat látnak el, például támogatják az értékesítési tervek kidolgozását, lebonyolítják az értékesítéshez kapcsolódó ügyviteli tevékenységeket, ellenőrzik az ügyfélszámlákat és az egyéb számviteli dokumentumokat vagy nyilvántartásokat, adatok gyűjtenek, valamint jelentéseket készítenek a vállalat más szervezeti egységei számára.",
+   "3": "A kötelező készségek száma: 7",
+   "4": "Az opcionális készségek száma: 16",
+   "5": "Kötelező készség: üzleti kutatást végez",
+   "6": "Kötelező készség: a könyvelés szabályai",
+   "7": "Kötelező készség: értékesítési tevékenységek",
+   "8": "Kötelező készség: postai küldeményeket kezel",
+   "9": "Kötelező készség: szokásos irodai tevékenységeket végez",
+   "10": "Kötelező készség: irodai feladatokat lát el",
+   "11": "Kötelező készség: termékértékesítési jelentéseket készít"
+  }
+ },
+ "profile:hűtő-, klíma- és hőszivattyúberendezés-szerelő:0": {
+  "held_out": true,
+  "text": "[1] A foglalkozás neve: hűtő-, klíma- és hőszivattyúberendezés-szerelő, ISCO-kódja: 3115 [1]. A hűtő-, klíma- és hőszivattyúberendezés-szerelők a hűtési rendszerekre specializálódnak [2]. A foglalkozáshoz 40 kötelező készség tartozik [3]. A fő készségek közé tartozik a hőszivattyú szerelése [5] és a hűtőfolyadék-szivattyú kezelése [6].\n",
+  "done": "stop",
+  "in": 951,
+  "out": 141,
+  "s": 25.8,
+  "facts": {
+   "1": "A foglalkozás neve: hűtő-, klíma- és hőszivattyúberendezés-szerelő, ISCO-kódja: 3115",
+   "2": "A foglalkozás leírása: A hűtő-, klíma- és hőszivattyúberendezés-szerelők alkalmasak és képesek a hűtő-, klíma- és hőszivattyú-rendszerek, -berendezések vagy -készülékek tervezésének, összeszerelésének, beépítésének, üzembe helyezésének, üzemeltetésének, üzem közbeni ellenőrzésének, szivárgásellenőrzésének, általános karbantartásának, áramköri karbantartásának, leszerelésének, eltávolításának, a hűtőközeg visszanyerésének, újrahasznosításának és szétszerelésének biztonságos és kielégítő elvégzésére, valamint a hűtő-, klíma- és hőszivattyú-rendszerek elektromos, elektrotechnikai és elektronikai alkatrészeivel való munkavégzésre.",
+   "3": "A kötelező készségek száma: 40",
+   "4": "Az opcionális készségek száma: 21",
+   "5": "Kötelező készség: hőszivattyút szerel be",
+   "6": "Kötelező készség: hűtőfolyadék-szivattyút kezel",
+   "7": "Kötelező készség: biztosítja a környezetvédelmi jogszabályoknak való megfelelést",
+   "8": "Kötelező készség: hűtőközegek",
+   "9": "Kötelező készség: nyilvántartást vezet a karbantartási műveletekről",
+   "10": "Kötelező készség: réz gázvezetékcsöveket készít elő",
+   "11": "Kötelező készség: megszünteti a berendezések hibás működését",
+   "12": "Kötelező készség: elektromos jellemzőket mér"
+  }
+ }
+}

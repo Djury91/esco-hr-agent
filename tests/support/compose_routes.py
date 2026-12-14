@@ -3,8 +3,8 @@
 A `Route` runs the compiled graph on the mini world and says what must be true afterwards: the
 status, the whole answer text when it is one fixed text of `messages.py`, and the exact number of
 calls of the mock by prompt name (the mock's own log). The summary column is the point of AC-3:
-`summary.v1` is asked on a job profile with an occupation and on a `cv_match` that the user asked
-a summary of and in which every candidate has a number, and on no other route. AC-11 and AC-12
+`summary.v1` is asked on a job profile with an occupation and on no other route: the model writes
+nothing about a candidate (STATUS Q107). AC-11 and AC-12
 read the same table, so a route cannot be added to one and forgotten in the others.
 
 Every route scripts the summary (`FINE_SUMMARY`), also those that must not ask for it: a call that
@@ -140,7 +140,7 @@ async def _rejected(catalogue: Catalogue, _tmp: Path) -> RouteRun:
 
 @dataclass(frozen=True)
 class _Intent:
-    """The intents whose feature is not built yet (and that the user may ask a summary of)."""
+    """The intents whose feature is not built yet."""
 
     intent: str
 
@@ -148,7 +148,7 @@ class _Intent:
         case = kitchen_cv("cv-alfa", "alfa")
         plans = [plan_json(self.intent, JOB_TITLE)]
         rig = match_rig(catalogue, [case], plans=plans, extra_llm=_extra())
-        return await run_match(rig, case, summary_requested=True), rig
+        return await run_match(rig, case), rig
 
 
 # --- cv_match ---------------------------------------------------------------------------------
@@ -156,42 +156,36 @@ class _Intent:
 
 async def _no_cv(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     rig = match_rig(catalogue, [], extra_llm=_extra())
-    return await run_match(rig, summary_requested=True), rig
+    return await run_match(rig), rig
 
 
 async def _no_job(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     case = kitchen_cv("cv-alfa", "alfa")
     rig = match_rig(catalogue, [case], plans=[plan_json("cv_match", None)], extra_llm=_extra())
-    return await run_match(rig, case, summary_requested=True), rig
+    return await run_match(rig, case), rig
 
 
 async def _match_weak_search(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     cases = kitchens("alfa", "beta")
     plans = [plan_json("cv_match", COSMIC_TITLE)]
     rig = match_rig(catalogue, cases, plans=plans, extra_llm=_weak_search())
-    return await run_match(rig, *cases, message=COSMIC, summary_requested=True), rig
+    return await run_match(rig, *cases, message=COSMIC), rig
 
 
-async def _match(
-    catalogue: Catalogue, tags: tuple[str, ...], *, requested: bool, **more: Any
-) -> RouteRun:
+async def _match(catalogue: Catalogue, tags: tuple[str, ...], **more: Any) -> RouteRun:
     """The reference CVs, every offered skill decided (so every candidate has a number)."""
     cases = kitchens(*tags)
     rig = match_rig(catalogue, cases, extra_llm=_extra())
-    fields = {"confirmations": decided(*cases), "summary_requested": requested, **more}
+    fields = {"confirmations": decided(*cases), **more}
     return await run_match(rig, *cases, **fields), rig
 
 
-async def _two_numbers_not_asked(catalogue: Catalogue, _tmp: Path) -> RouteRun:
-    return await _match(catalogue, ("alfa", "beta"), requested=False)
+async def _two_numbers(catalogue: Catalogue, _tmp: Path) -> RouteRun:
+    return await _match(catalogue, ("alfa", "beta"))
 
 
-async def _two_numbers_asked(catalogue: Catalogue, _tmp: Path) -> RouteRun:
-    return await _match(catalogue, ("alfa", "beta"), requested=True)
-
-
-async def _one_number_asked(catalogue: Catalogue, _tmp: Path) -> RouteRun:
-    return await _match(catalogue, ("alfa",), requested=True)
+async def _one_number(catalogue: Catalogue, _tmp: Path) -> RouteRun:
+    return await _match(catalogue, ("alfa",))
 
 
 async def _a_row_waits(catalogue: Catalogue, _tmp: Path) -> RouteRun:
@@ -199,7 +193,7 @@ async def _a_row_waits(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     rig = match_rig(catalogue, cases, extra_llm=_extra())
     # only alfa is decided: beta still has the offered skill waiting
     confirmations = decided(cases[0])
-    result = await run_match(rig, *cases, confirmations=confirmations, summary_requested=True)
+    result = await run_match(rig, *cases, confirmations=confirmations)
     return result, rig
 
 
@@ -207,7 +201,7 @@ async def _half_read(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     whole = kitchen_cv("cv-alfa", "alfa")
     half = spread_cv("cv-beta", "beta", total=5, page_lines=[(2, 4)], then=LlmUnavailable("down"))
     rig = match_rig(catalogue, [whole, half], extra_llm=_extra())
-    result = await run_match(rig, whole, half, confirmations=decided(whole), summary_requested=True)
+    result = await run_match(rig, whole, half, confirmations=decided(whole))
     return result, rig
 
 
@@ -216,16 +210,14 @@ async def _not_assessable(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     broken = kitchen_cv("cv-beta", "beta")
     broken = type(broken)(broken.cv_id, broken.tag, broken.lines, (LlmUnavailable("down"),))
     rig = match_rig(catalogue, [whole, broken], extra_llm=_extra())
-    result = await run_match(
-        rig, whole, broken, confirmations=decided(whole), summary_requested=True
-    )
+    result = await run_match(rig, whole, broken, confirmations=decided(whole))
     return result, rig
 
 
 async def _all_unreadable(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     cases = [headers_only_cv("cv-alfa", "alfa"), headers_only_cv("cv-beta", "beta")]
     rig = match_rig(catalogue, cases, extra_llm=_extra())
-    return await run_match(rig, *cases, summary_requested=True), rig
+    return await run_match(rig, *cases), rig
 
 
 # --- the summary call itself fails ------------------------------------------------------------
@@ -237,11 +229,10 @@ async def _profile_summary_down(catalogue: Catalogue, _tmp: Path) -> RouteRun:
     return await run_message(rig, MESSAGE), rig
 
 
-async def _match_summary_too_long(catalogue: Catalogue, _tmp: Path) -> RouteRun:
-    cases = kitchens("alfa", "beta")
-    rig = match_rig(catalogue, cases, extra_llm={SUMMARY: list(SUMMARY_TOO_LONG)})
-    result = await run_match(rig, *cases, confirmations=decided(*cases), summary_requested=True)
-    return result, rig
+async def _profile_summary_too_long(catalogue: Catalogue, _tmp: Path) -> RouteRun:
+    plans = [plan_json("job_profile", JOB_TITLE)]
+    rig = match_rig(catalogue, [], plans=plans, extra_llm={SUMMARY: list(SUMMARY_TOO_LONG)})
+    return await run_message(rig, MESSAGE), rig
 
 
 def _plan_only(**more: int) -> dict[str, int]:
@@ -299,30 +290,14 @@ ROUTES: tuple[Route, ...] = (
         _plan_only(**{REWRITE: 1}),
         messages.NO_MATCH,
     ),
-    # cv_match: the summary only when it was asked for and every candidate has a number
+    # cv_match: the model writes nothing about a person (STATUS Q107), so there is no summary call
+    Route("cv_match, two numbers", _two_numbers, "done", _plan_only(**{EXTRACT: 2})),
+    Route("cv_match, one number", _one_number, "done", _plan_only(**{EXTRACT: 1})),
+    Route("cv_match, a row waits", _a_row_waits, "done", _plan_only(**{EXTRACT: 2})),
+    Route("cv_match, half-read CV", _half_read, "done", _plan_only(**{EXTRACT: 3})),
+    Route("cv_match, not assessable", _not_assessable, "done", _plan_only(**{EXTRACT: 2})),
     Route(
-        "cv_match, numbers, not asked",
-        _two_numbers_not_asked,
-        "done",
-        _plan_only(**{EXTRACT: 2}),
-    ),
-    Route(
-        "cv_match, two numbers, asked",
-        _two_numbers_asked,
-        "done",
-        _plan_only(**{EXTRACT: 2, SUMMARY: 1}),
-    ),
-    Route(
-        "cv_match, one number, asked",
-        _one_number_asked,
-        "done",
-        _plan_only(**{EXTRACT: 1, SUMMARY: 1}),
-    ),
-    Route("cv_match, a row waits, asked", _a_row_waits, "done", _plan_only(**{EXTRACT: 2})),
-    Route("cv_match, half-read CV, asked", _half_read, "done", _plan_only(**{EXTRACT: 3})),
-    Route("cv_match, not assessable, asked", _not_assessable, "done", _plan_only(**{EXTRACT: 2})),
-    Route(
-        "cv_match, all unreadable, asked",
+        "cv_match, all unreadable",
         _all_unreadable,
         "no_result",
         _plan_only(),
@@ -335,9 +310,9 @@ ROUTES: tuple[Route, ...] = (
         _plan_only(**{SUMMARY: 1}),
     ),
     Route(
-        "cv_match, the summary does not fit",
-        _match_summary_too_long,
+        "profile, the summary does not fit",
+        _profile_summary_too_long,
         "done",
-        _plan_only(**{EXTRACT: 2, SUMMARY: 1}),
+        _plan_only(**{SUMMARY: 1}),
     ),
 )

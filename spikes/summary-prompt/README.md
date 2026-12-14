@@ -10,10 +10,19 @@ no CV is used. The prompts were tuned on five occupations and checked on five ot
 
 | Prompt | Case | Tuned on | Held-out | Mean time |
 |---|---|---|---|---|
-| `p1` (Q106, in the repo on that day) | job profile | 6 of 15 sentences kept | 8 of 14 | 29 s |
+| `p1` (Q106, the first prompt) | job profile | 6 of 15 sentences kept | 8 of 14 | 29 s |
 | `p3` (one sentence = one fact, longer example) | job profile | **24 of 24** | **23 of 23** | 23 s |
+| `p3`, five occupations with a long description | job profile | – | 23 of 23 | 29 s |
 | `p1` | `cv_match` | 12 of 18 | – | 32 s |
 | `p2` (like `p3`, with a rule for candidates) | `cv_match` | 15 of 17 | 12 of 12 | 29 s |
+
+**The times are too good.** The requests of a run share their system prompt, so the server reuses
+its prefill. In the product another prompt runs in between. From the token counts (P1 means:
+617 in / 174 out for `p1`, 772 / 123 for `p3`) and the speeds of L2 both prompts take 35–37 s; the
+first call of the `p3` run took 31 s. `p3` is better, not faster.
+
+Decision (STATUS Q107, Q108): `p3` is the prompt of the product, and the model writes nothing about
+candidates.
 
 ## What the numbers do not show
 
@@ -29,15 +38,21 @@ are false or name the wrong candidate (read by one person), for example:
 In a job profile all numbers belong to one occupation, so they cannot be swapped between people.
 The weakest profile was `könyvelő`: the first sentence of its description is over 300 characters,
 so the description was in no fact and the model built one from skill names. 79 of 3039 occupations
-were affected; `build_facts` now always keeps the first sentence. This fix was made after the runs
-and has not been measured.
+were affected; `build_facts` now always keeps the first sentence. Measured after the fix on five such
+occupations (`--long`): the first statement comes from the real description, also for `könyvelő`.
 
 ## Limits
 
-Ten occupations and seven invented groups of candidates, one model, one run each. Whether a kept
+Fifteen occupations and seven invented groups of candidates, one model, one run each. Whether a kept
 sentence is true was judged by one reader. F4 measures it on the eval set.
+
+The Hungarian is understandable but not always good: "Szintén kötelező a kiszámítása az adónak",
+"a beteg állapotok diagnosztizálására … törekszenek". The model joins several skills into one
+sentence more often than the prompt allows; the checker accepts it while every number is cited.
 
 ## Run it again
 
 `uv run python spikes/summary-prompt/run.py p3` re-checks the stored replies (no model needed);
-`--ask 400` asks the model for cases that are not stored yet. Raw replies: `results/`.
+`--ask 400` asks the model for cases that are not stored yet, `--long` takes the long descriptions.
+Raw replies: `results/`. The `cv_match` replies can only be re-checked: the code that made facts
+about candidates is gone (it is in commit `be88ead`).

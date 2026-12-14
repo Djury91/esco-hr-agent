@@ -230,7 +230,7 @@ def _percent(matched: int, total: int) -> int:
 
 
 def coverage_line(matched: int, total: int) -> str:
-    """The coverage of a candidate: the one sentence the section, the fact and the table share."""
+    """The coverage of a candidate: the one sentence its section and the order share."""
     return (
         f"{matched} / {total} kötelező készségre van megerősített bizonyíték "
         f"({_percent(matched, total)}%)"
@@ -311,7 +311,7 @@ def source_line(number: int, text: str) -> str:
 
 
 def fact_occupation(label: str, isco_code: str) -> str:
-    """The name of the occupation, with its ISCO code if the fact is to carry it."""
+    """The name of the occupation, with its ISCO code if it has one."""
     if isco_code:
         return f"A foglalkozás neve: {label}, ISCO-kódja: {isco_code}"
     return f"A foglalkozás neve: {label}"
@@ -335,16 +335,6 @@ def fact_optional_count(count: int) -> str:
 def fact_essential_skill(label: str) -> str:
     """One essential skill of the occupation."""
     return f"Kötelező készség: {label}"
-
-
-def fact_coverage(alias: str, matched: int, total: int) -> str:
-    """The coverage of one candidate."""
-    return f"{alias}: {coverage_line(matched, total)}"
-
-
-def fact_not_found(alias: str, labels: str) -> str:
-    """The first essential skills of a candidate that the CV gives no evidence for."""
-    return f"{alias}: nem találtam bizonyítékot a CV-ben ezekre a kötelező készségekre: {labels}"
 
 
 # --- the subtasks of the plan (DESIGN 4.2) --------------------------------------------------------

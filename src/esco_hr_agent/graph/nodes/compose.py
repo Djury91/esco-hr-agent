@@ -1,12 +1,13 @@
 """`compose_answer`: the Hungarian answer and the run status (DESIGN 4.2, 8.3, 13; T-21).
 
 The tables and every URI come from templates (`graph/render.py`). The model writes only the short
-summary, from numbered facts, and only on a job profile and on a `cv_match` that was asked a
-summary of and in which every candidate has a number; the code keeps the sentences it can verify
-(`graph/facts.py`). The node is the one end of every route, so it never raises for a thin or odd
-state: what it cannot explain ends in the general "not available" answer, never in an empty one.
-The order of the cases is the order of their weight: a rejected input, then a fatal error, then the
-plan, then the result of the search.
+summary of a job profile, from numbered facts, and the code keeps the sentences it can verify
+(`graph/facts.py`); about a candidate it writes nothing.
+
+The node is the one end of every route, so it never raises for a thin or odd state: what it cannot
+explain ends in the general "not available" answer, never in an empty one. The order of the cases
+is the order of their weight: a rejected input, then a fatal error, then the plan, then the result
+of the search.
 
 Only `LlmUnavailable` and `LlmContextOverflow` are expected around the summary call; the answer
 stays and says that the summary is missing. Any other exception is a bug and surfaces.
@@ -31,7 +32,6 @@ from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.facts import (
     build_facts,
     description_of,
-    essential_counts,
     shown_texts,
     vet_summary,
 )
@@ -109,8 +109,8 @@ def _request(shown: Mapping[int, str]) -> LlmRequest:
 async def _summarise(deps: Deps, state: AgentState) -> _Summary:
     """One call; the checker gets exactly the fact texts the model was shown.
 
-    `state` holds the occupation and the candidates as the answer shows them, so a skill that the
-    URI check left out is in no fact either.
+    `state` holds the occupation as the answer shows it, so a skill that the URI check left out is
+    in no fact either.
     """
     facts = build_facts(state, deps.catalogue)
     shown = shown_texts(facts)
@@ -191,19 +191,13 @@ def _match_status(candidates: list[CandidateAssessment]) -> RunStatus:
     return "no_result"
 
 
-def _wants_summary(state: AgentState, candidates: list[CandidateAssessment]) -> bool:
-    """The user asked for it, and every candidate has a number to say something about."""
-    asked = state["request"].summary_requested
-    return asked and all(essential_counts(candidate) is not None for candidate in candidates)
-
-
-async def _matches(
+def _matches(
     deps: Deps,
     state: AgentState,
     occupation: OccupationRef,
     candidates: list[CandidateAssessment],
 ) -> Composed:
-    """The occupation, the summary and the order if there are any, then one section a candidate."""
+    """The occupation, the order of two or more candidates, then one section a candidate."""
     checked = [render.vetted_candidate(deps.catalogue, candidate) for candidate in candidates]
     shown = [candidate for candidate, _ in checked]
     comparison = compare_candidates(
@@ -211,10 +205,6 @@ async def _matches(
     )
     masked = state.get("masked_cvs", {})
     sections = [render.occupation_section(occupation)]
-    summary = None
-    if _wants_summary(state, shown):
-        summary = await _summarise(deps, {**state, "candidates": shown})
-        sections.append(summary.section)
     if len(shown) >= 2:
         sections.append(render.comparison_section(shown, comparison))
     sections.extend(
@@ -224,11 +214,11 @@ async def _matches(
         for candidate in shown
     )
     left_out = sum(count for _, count in checked)
-    answer = _sectioned(sections, summary, comparison)
+    answer = _sectioned(sections, comparison=comparison)
     return Composed(answer, _match_status(candidates), _notes(left_out))
 
 
-async def _cv_match(deps: Deps, state: AgentState) -> Composed:
+def _cv_match(deps: Deps, state: AgentState) -> Composed:
     """A question for a missing CV or job; else the search outcome, else the candidates."""
     request, plan = state["request"], state["plan"]
     if not request.cv_ids:
@@ -241,9 +231,7 @@ async def _cv_match(deps: Deps, state: AgentState) -> Composed:
     occupation, candidates = state.get("selected_occupation"), state.get("candidates", [])
     if occupation is None or not candidates:
         return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
-    return _not_in_catalogue(deps, occupation) or await _matches(
-        deps, state, occupation, candidates
-    )
+    return _not_in_catalogue(deps, occupation) or _matches(deps, state, occupation, candidates)
 
 
 # --- the node -------------------------------------------------------------------------------------
@@ -267,7 +255,7 @@ async def compose(deps: Deps, state: AgentState) -> Composed:
     if plan.intent == "job_profile":
         return await _job_profile(deps, state)
     if plan.intent == "cv_match":
-        return await _cv_match(deps, state)
+        return _cv_match(deps, state)
     return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
 
 

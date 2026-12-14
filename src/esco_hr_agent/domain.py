@@ -68,7 +68,6 @@ class ChatRequest(_Model):
     confirmations: tuple[Confirmation, ...] = ()
     intent_hint: Intent | None = None
     interview_options: InterviewOptions | None = None
-    summary_requested: bool = False
     reselect: bool = False
     session_id: str | None = None
 

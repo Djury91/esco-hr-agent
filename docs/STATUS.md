@@ -181,13 +181,14 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q104 | Ha a folytató hívás után is marad olvasatlan sor, indul még egy: CV-nként legfeljebb három hívás. | T-16, ADR-013, DESIGN 9.1 |
 | Q105 | A pontos egyezés csak akkor számít megerősítettnek, ha a kifejezés szavainak legalább fele, szótő szerint, a hivatkozott CV-sorban is megvan; különben megerősítésre vár. | T-18, ADR-006, ADR-013 |
 | Q106 | A `prompts/summary.v1.md` fájlt a vezénylő hozza létre (az implementáló írását az eszköz elutasította); a példamondat `[31]`-re hivatkozik, mert tény legfeljebb 12 van, így egy átmásolt példa mindig kiesik. | T-21 |
+| Q107 | A `cv_match`-ben a modell nem ír összefoglalót: a megtartott mondatok között hamis is volt (P1: 27-ből 6), mert az ellenőrző nem látja, melyik jelölté a szám. Az „Összehasonlítás” szakasz sablonból mondja meg ugyanazt. A `summary_requested` mező és a tervezett gomb törölve. A Q86 első felét módosítja. | T-21, T-23, T-27, T-45, DESIGN 8.3, 9.1 |
+| Q108 | A `summary.v1` prompt: egy mondat egy tény, több mondatos példával. Foglalkozásnál 47 mondatból 47 marad meg, az elsővel 29-ből 14. | T-21, DESIGN 8.3 |
 
 ### Nyitott
 
 | ID | Javaslat | Hol |
 |---|---|---|
-| Q107 | A `cv_match`-ben ne írjon összefoglalót a modell: a megtartott mondatok között hamis is van, mert az ellenőrző nem látja, melyik jelölté a szám (P1: 27-ből 6). Az „Összehasonlítás” szakasz sablonból ugyanazt megmondja. A `summary_requested` mező és a felület gombja törlődik. | T-21, T-23, T-27, T-45, DESIGN 4.2, 8.3, 9.1 |
-| Q108 | A `summary.v1.md` szövege a `spikes/summary-prompt/prompts/p3.txt` legyen: foglalkozásnál 47 mondatból 47 marad meg, a mostanival 29-ből 14. | T-21 |
+| Q109 | A `cv_skills`-nél se írjon a modell összefoglalót: ott is személyekről szólna, ugyanazzal a hibalehetőséggel. A válasz a CV-nkénti táblázat, kódból. CV-kérésenként egy hívással (kb. 35 s) kevesebb. | T-34, DESIGN 4.2, 9.1 |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -198,5 +199,5 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
 2. **F2 lezárva** (Q91–Q94): 48 kártya, 19 munkacsomag, a terv 21 pontosítása átvezetve a DESIGN-ba.
 3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag), a valódi ESCO-adat (3. csomag) a hibrid kereső a betöltővel (4. csomag) és a három őr (maszkolás, bemeneti kapu, hivatkozás-ellenőrző; 5. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
-4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9,5 óra, két éjszaka (DESIGN 15.4, 16.1).
+4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9 óra, két éjszaka (DESIGN 15.4, 16.1).
 5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

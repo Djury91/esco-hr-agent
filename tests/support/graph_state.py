@@ -363,7 +363,6 @@ def full_state() -> AgentState:
             interview_options=InterviewOptions(
                 interviewers=("Teszt Anna", "Teszt Pál"), duration_min=45, highlighted=(SKILL_1,)
             ),
-            summary_requested=True,
             reselect=True,
             session_id="sess-1",
         ),

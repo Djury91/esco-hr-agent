@@ -18,7 +18,6 @@ from esco_hr_agent.domain import (
 )
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph import messages
-from esco_hr_agent.graph.facts import essential_counts
 from esco_hr_agent.tools.skill_gap import fully_read
 
 _STATES = ("confirmed", "pending", "not_found")
@@ -50,6 +49,21 @@ def vetted_candidate(
     """The candidate without the rows of unknown skills; the stored gap stays as it is."""
     rows = tuple(row for row in candidate.rows if catalogue.exists(row.uri))
     return candidate.model_copy(update={"rows": rows}), len(candidate.rows) - len(rows)
+
+
+# --- the counts: one source for every coverage sentence -------------------------------------------
+
+
+def essential_counts(candidate: CandidateAssessment) -> tuple[int, int] | None:
+    """The confirmed and all essential skills of a candidate; `None` while there is no number.
+
+    They are read from the stored gap, never recomputed from the rows.
+    """
+    gap = candidate.gap
+    if gap is None or gap.essential_coverage is None:
+        return None
+    matched = len(gap.essential_matched)
+    return matched, matched + len(gap.essential_not_found)
 
 
 # --- the occupation and its skills ----------------------------------------------------------------

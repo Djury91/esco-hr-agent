@@ -57,8 +57,8 @@ Nem része a kártyának:
   lefedettséget”, és a fel nem dolgozott sorok a CV-nézetben megjelölve. Ha egyetlen készség sem jött ki: „Nem találtam készséget ebben a CV-ben, ezért nem számolok
   lefedettséget.” Összehasonlítás ilyenkor sincs, és a felület megnevezi, melyik jelölt miatt.
 - **AC-11:** Az összehasonlító táblázat a kötelező lefedettség szerint csökken, azonos értéknél holtversenyt ír,
-  az opcionális készségek mellette láthatók, de nem döntenek; a **„Összefoglaló kérése”** gomb
-  `summary_requested=true`-val új kérést küld (egy LLM-hívás, kb. 31 s, ezt kiírja).
+  az opcionális készségek mellette láthatók, de nem döntenek. Modell által írt összefoglaló és ezt kérő gomb nincs
+  (STATUS Q107).
 - **AC-12 (negatív):** A nem talált készség felirata mindenhol „nem találtam rá bizonyítékot a CV-ben”; a
   „hiányzik”, „nem tudja” szavak nem szerepelnek (STATUS Q69).
 - **AC-13 (negatív):** A 422-es mentés hibát mutat, és a köteg helyben nem tekinthető mentettnek.
@@ -78,7 +78,7 @@ Nem része a kártyának:
 | AC-9 | `tests/ui/test_confirmations.py` | lefedettség és interjúkérdés | mock |
 | AC-10 | `tests/ui/test_comparison.py` | függő sor → nincs szám, nincs táblázat; üzenet | mock |
 | AC-10b | `tests/ui/test_comparison.py` | olvasatlan sorok; nulla készség | mock |
-| AC-11 | `tests/ui/test_comparison.py` | sorrend; holtverseny; összefoglaló kérése | mock |
+| AC-11 | `tests/ui/test_comparison.py` | sorrend; holtverseny | mock |
 | AC-12 | `tests/ui/test_confirmations.py` | tiltott szavak a kimenetben | mock |
 | AC-13 | `tests/ui/test_confirmations.py` | 422 | mock |
 

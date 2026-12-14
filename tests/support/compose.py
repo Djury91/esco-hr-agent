@@ -258,9 +258,7 @@ async def profile_run(
 async def match_run(
     catalogue: Catalogue,
     cases: Sequence[CvCase],
-    summary: str | Script = FINE_SUMMARY,
     *,
-    requested: bool = True,
     confirmations: Sequence[Confirmation] = (),
     message: str = MESSAGE,
     title: str = JOB_TITLE,
@@ -268,12 +266,11 @@ async def match_run(
     extraction_cache: ExtractionCache | None = None,
     **fields: Any,
 ) -> tuple[GraphRig, dict[str, Any]]:
-    """A `cv_match` on the whole graph in the order of `cases`; the summary is asked for."""
+    """A `cv_match` on the whole graph in the order of `cases`."""
     rig = match_rig(
         catalogue,
         cases,
         plans=[plan_json("cv_match", title)],
-        extra_llm={SUMMARY: _script(summary)},
         scripted=scripted,
         extraction_cache=extraction_cache,
     )
@@ -282,7 +279,6 @@ async def match_run(
         *cases,
         message=message,
         confirmations=tuple(confirmations),
-        summary_requested=requested,
         **fields,
     )
     return rig, result
