@@ -23,6 +23,7 @@ from support.extraction import (
     user_message,
 )
 
+from esco_hr_agent.extraction.schemas import DropReason
 from esco_hr_agent.llm.base import LlmContextOverflow, LlmInvalidOutput, LlmUnavailable
 from esco_hr_agent.llm.mock import UnscriptedCall
 
@@ -125,6 +126,26 @@ async def test_ac6_an_injection_item_of_the_continuation_is_dropped_too() -> Non
     result = (await run(cv_small(), [_first_cites_3_and_4(), second])).result
     assert result.drops["injection"] == 1
     assert INJECTION not in [m.line for m in result.mentions]
+
+
+@pytest.mark.parametrize(
+    ("line", "reason"),
+    [
+        (2, "invalid_line"),
+        (3, "invalid_line"),
+        (4, "invalid_line"),
+        (5, "placeholder"),
+        (99, "invalid_line"),
+    ],
+)
+async def test_ac6_the_continuation_can_only_cite_a_line_it_was_sent(
+    line: int, reason: DropReason
+) -> None:
+    """The model did not see a header, an already read or a placeholder line in this call."""
+    second = answer(skill(6, "leltározás", "stocktaking"), skill(line, "vezetés", "leadership"))
+    result = (await run(cv_small(), [_first_cites_3_and_4(), second])).result
+    assert [mention.line for mention in result.mentions[15:]] == [6]
+    assert result.drops[reason] == sum(result.drops.values()) == 1
 
 
 # --- AC-7: when there is no continuation, and the limit of one ------------------------------------

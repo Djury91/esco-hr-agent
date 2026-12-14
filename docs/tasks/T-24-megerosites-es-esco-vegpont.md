@@ -91,7 +91,9 @@ Nem része a kártyának:
 - Pontosítás: a DESIGN nem mondja meg, honnan veszi az API a mentett értékeléseket az újraszámításhoz; a T-23
   a munkamenetben tárolja a legutóbbi `CandidateAssessment`-et CV-nként.
 - A `skill_gap` és a `compare_candidates` a T-18-ból jön; ez a kártya csak a sorokat frissíti (a T-18
-  sor-építő függvényét a megerősítésekkel újrahívva).
+  sor-építő függvényét a megerősítésekkel újrahívva). A `build_rows` a más CV-re vagy más foglalkozásra szóló döntést
+  szándékosan figyelmen kívül hagyja, és az idegen készségre adott `has_not` hatástalan: ezeket a végpont nézze meg előbb, a
+  teljes kötegre (AC-2, 422). A `has` sorát és készségét a `build_rows` ellenőrzi (`InvalidConfirmation`).
 - A megerősítés kulcsa `(cv_id, occupation_uri, skill_uri)`; a döntés a `line`-t is tárolja
   (a bizonyító sor).
 

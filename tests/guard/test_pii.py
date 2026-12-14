@@ -471,6 +471,8 @@ def test_ac10_professional_text_is_returned_byte_for_byte(case: PiiCase) -> None
         "A Laravel-projektekben MVC-felépítéssel, repository mintával dolgozom.",
         "Docker, Laravel Nova, Vue",
         "Laravel MVC és Python",
+        "Az éves terv és az Éden étterem",
+        "Palack, Pala, Edény és Évad",
     ],
 )
 @pytest.mark.parametrize("source", ["cv:cv-a", "message"])
@@ -488,6 +490,19 @@ def test_ac10_a_word_that_only_looks_like_an_inflected_name_stays(line: str, sou
         "Kiss Tamással",
         "Kiss Alexszel",
         "Vass Félixszel",
+        # `-ék` and `-é` never change with the vowels of the name
+        "Kiss Tamásék",
+        "Kiss Tamásé",
+        "Kiss Tamásét",
+        "Kovács Zoltánékkal",
+        "Kovács Annáéknak",
+        "Nagy Balázséknál",
+        "Nagy Balázsékról",
+        # a short name with a short suffix: the family name beside it decides
+        "Kiss Évát",
+        "Nagy Pálra",
+        "Kiss Éváé",
+        "Kovács Pált",
     ],
 )
 def test_ac10_the_vowel_harmony_does_not_let_an_inflected_name_through(name: str) -> None:

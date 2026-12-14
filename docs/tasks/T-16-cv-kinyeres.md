@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-03, T-15 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8.1 (`extract_skills.v3`), 9.1, 13 (Hurok, `partial`), 14.2; ADR-013 (1. döntés) |
 
@@ -48,7 +48,8 @@ Nem része a kártyának:
   okonként számolva a `drops`-ban (`invalid_line`, `placeholder`, `injection`, `duplicate`). Az okok ebben a sorrendben
   dőlnek el, elemenként egy; mind a négy kulcs mindig megvan (0 is). Helyőrzőnek számít az is, ha maga a `hu_term` vagy az
   `en_term` tartalmaz helyőrzőt. Az ismétlés a két hívás között is ismétlés. A `hu_term` normalizálása: az
-  `esco.catalogue.normalise_label`.
+  `esco.catalogue.normalise_label`. A folytató hívás csak olyan sorra hivatkozhat, amelyet megkapott; más sor `invalid_line`
+  (ez az utolsó szabály, tehát ha az elem más okból is kiesne, az az ok számít).
 - **AC-4 (negatív):** Egy injekciós CV-sorra hivatkozó modellválasz (a mock ilyet ad): az elem kiesik,
   `drops["injection"] == 1`, és a sor nem szerepel a `mentions`-ben.
 - **AC-5:** Minden megtartott elem `ExtractedMention`-né lesz (`extraction/schemas.py`): `line`, `text`: a **sor szövege a
@@ -133,3 +134,7 @@ CV-k); a mock-szkriptek a tesztben vannak.
 - 2026-12-14, vezénylő: átnézve, a teszt típusjelölése javítva, `poe check` zöld. A javított teszt most azt is ellenőrzi, hogy a szerverhiba
   rekordja túléli a JSON-mentést (T-17 ebből él). Elfogadott gyenge pont: a `drops` szótár a fagyasztott modellen belül is írható, ahogy a
   `domain` többi szótára; senki nem ír bele.
+- 2026-12-14, vezénylő, a csomag átnézése után: a folytató válasz olyan sorra is hivatkozhatott, amelyet a modell abban a hívásban nem látott
+  (fejléc, már olvasott sor). Ez most `invalid_line`. Az M1 válaszaiban ilyen nem volt, tehát nem vesz el semmit.
+  **Mérés a mentett M1-válaszokon:** a 13 próba-CV-ből 3-nál (gemma3) a második hívás után is marad 3–11 olvasatlan sor, és ez a négy „strong” CV-ből három.
+  Ezeknél az olvasatlan sorok készségei ma `not_found`-ként jelennének meg: a legrészletesebb önéletrajz jár rosszabbul. Javaslat: Q103, Q104.

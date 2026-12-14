@@ -7,6 +7,7 @@ those of a session only in memory, so that deleting the session deletes them (DE
 import asyncio
 import logging
 import sqlite3
+import threading
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -17,9 +18,11 @@ from support.llm import ScriptedLlm, scripted_client
 
 from esco_hr_agent.config import Settings
 from esco_hr_agent.domain import MaskedCv
+from esco_hr_agent.extraction import cache as cache_module
 from esco_hr_agent.extraction.cache import (
     DEMO,
     ExtractionCache,
+    StoredCache,
     cache_key,
     create_cache,
     session_scope,
@@ -82,6 +85,13 @@ def test_ac1_every_part_changes_the_key() -> None:
         cache_key(cv, PROMPT_FILE, "another digest"),
     }
     assert len(keys) == 5
+
+
+def test_ac1_a_new_version_of_the_rules_changes_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The demo entries outlive an update of the code, so the drop rules are in the key too."""
+    before = cache_key(cv_small(), PROMPT_FILE, "digest")
+    monkeypatch.setattr(cache_module, "RULES_VERSION", cache_module.RULES_VERSION + 1)
+    assert cache_key(cv_small(), PROMPT_FILE, "digest") != before
 
 
 async def test_ac1_extract_cached_uses_the_prompt_and_the_model_it_calls(
@@ -192,6 +202,33 @@ async def test_ac6_a_result_that_arrives_after_the_session_was_deleted_is_not_ke
     cache.drop_session("a")
     cache.put("k", await a_result(), scope=A)
     assert cache.get("k", scope=A) is None
+
+
+async def test_ac2_ac6_an_uploaded_cv_stays_in_the_memory_of_its_session(
+    cache: ExtractionCache, tmp_path: Path
+) -> None:
+    model = llm(GOOD, GOOD)
+    first = await extract_cached(cv_small(), model.client, cache, scope=A)
+
+    assert first.mentions and bytes_below(tmp_path) == b""
+    assert cache.get(SMALL_KEY, scope=DEMO) is None
+    await extract_cached(cv_small(), model.client, cache, scope=B)
+    assert len(model.backend.calls) == 2  # the other session made its own extraction
+
+
+async def test_ac6_a_session_deleted_during_its_extraction_leaves_nothing(
+    cache: ExtractionCache, tmp_path: Path
+) -> None:
+    def delete_then_answer(_: LlmRequest) -> str:
+        cache.drop_session("a")
+        return GOOD
+
+    client = LLMClient(MockBackend({PROMPT: delete_then_answer}))
+    result = await extract_cached(cv_small(), client, cache, scope=A)
+
+    assert result.status == "ok"  # the request that still runs gets its answer
+    assert cache.get(SMALL_KEY, scope=A) is None
+    assert bytes_below(tmp_path) == b""
 
 
 # --- AC-4, AC-5: what is stored, and what a hit looks like ---------------------------------------
@@ -391,3 +428,37 @@ async def test_ac10_a_cancelled_first_request_does_not_block_the_second(
     assert (await asyncio.wait_for(second, timeout=5)).status == "ok"
     with pytest.raises(asyncio.CancelledError):
         await first
+
+
+async def test_ac10_no_lock_is_left_behind(cache: ExtractionCache) -> None:
+    model = slow(GOOD, LlmUnavailable("down"))
+    await asyncio.gather(
+        extract_cached(cv_small(), model.client, cache, scope=A),
+        extract_cached(cv_small(), model.client, cache, scope=A),
+        extract_cached(cv_from_lines(["Szakács"]), model.client, cache, scope=A),
+    )
+    assert isinstance(cache, StoredCache)
+    assert cache._flights == {}
+
+
+def test_ac10_two_event_loops_do_not_block_each_other(cache: ExtractionCache) -> None:
+    """An `asyncio.Lock` never wakes a waiter of another loop: each loop has its own locks."""
+    held, done = threading.Event(), threading.Event()
+
+    async def hold() -> None:
+        async with cache.single_flight("k", scope=A):
+            held.set()
+            await asyncio.to_thread(done.wait, 5)
+
+    async def pass_through() -> None:
+        async with asyncio.timeout(2), cache.single_flight("k", scope=A):
+            pass
+
+    holder = threading.Thread(target=asyncio.run, args=(hold(),))
+    holder.start()
+    try:
+        assert held.wait(5)
+        asyncio.run(pass_through())
+    finally:
+        done.set()
+        holder.join()

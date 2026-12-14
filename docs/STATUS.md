@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–5. csomag kész; folyamatban a 6. csomag (T-16, T-17, T-18) | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–6. csomag kész; következik a 7. csomag (T-19, T-21) | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -33,9 +33,9 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-13 | Betöltő pipeline (`poe ingest`): katalógus, indexek, jelentés (1. szelet, solo) | M | T-09, T-10, T-11, T-12 | done | `feat/cs-04-kereso` | 2026-12-13, csomag-átnézés után |
 | T-14 | Személyes adatok maszkolása (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-15 | A teljes `guard_input`: védett tulajdonságok, injekciójelzés, számozás, korlátok (1. szelet) | M | T-05, T-06, T-14 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
-| T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | implemented | `feat/cs-06-cv-kinyeres` | 2026-12-14, vezénylő (átnézve) |
-| T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | implemented | `feat/cs-06-cv-kinyeres` | 2026-12-14, vezénylő |
-| T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | implemented | `feat/cs-06-cv-kinyeres` | 2026-12-14, implementáló (133 teszt zöld, `poe check` zöld) |
+| T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
+| T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
+| T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
 | T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | new | `feat/t-19-assess-candidate` | – |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/t-21-compose-answer` | – |
@@ -182,6 +182,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 
 | ID | Javaslat | Hol |
 |---|---|---|
+| Q103 | Félig olvasott CV-nél (`partial`, olvasatlan sor maradt, vagy egyetlen készség sem jött ki) nincs lefedettségi szám és sorrend; a sorok látszanak, és a felület kiírja, mi maradt ki. Most ezek a készségek hiánynak látszanának. | T-18, T-19 |
+| Q104 | Ha a folytató hívás után is marad olvasatlan sor, induljon még egy (CV-nként legfeljebb három hívás). A 13 próba-CV-ből 3-at érint, mind „strong”; ára ott kb. 1 perc. Nélküle a Q103 épp a legrészletesebb CV-knél venné el a számot. | T-16, T-19, ADR-013, DESIGN 9.1 |
+| Q105 | A pontos egyezés csak akkor számít megerősítettnek, ha a kifejezés legalább fele szótő szerint a hivatkozott CV-sorban is megvan; különben megerősítésre vár. Az M1-ben 7 pontos egyezésből 4-et érintene. | T-18, ADR-006, ADR-013 |
 
 ### A felhasználó teendője (nem döntés)
 

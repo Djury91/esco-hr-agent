@@ -28,6 +28,9 @@ from esco_hr_agent.llm.prompts import Prompt
 DEMO: Final = "demo"
 _SESSION: Final = "session:"
 _FILE: Final = "extraction_cache.sqlite"
+#: raise it when `extract.py` would make another result of the same model and text (the drop
+#: rules, the continuation, `NUM_PREDICT`): the demo entries outlive an update of the code
+RULES_VERSION = 1
 _log = logging.getLogger(__name__)
 
 
@@ -48,13 +51,13 @@ def _session_of(scope: str) -> str | None:
 
 
 def cache_key(cv: MaskedCv, prompt: Prompt, digest: str) -> str:
-    """What decides the answer: the text as it is sent, the prompt and the model.
+    """What decides the result: the text as it is sent, the prompt, the model and our rules.
 
     The sent text has no injection lines, so a change of the pattern list changes the key; the
     hash of the prompt file catches an edit without a new version.
     """
     text = hashlib.sha256(numbered_prompt_text(cv).encode("utf-8")).hexdigest()
-    return f"{text}:{prompt.name}.v{prompt.version}:{prompt.sha256}:{digest}"
+    return f"{text}:{prompt.name}.v{prompt.version}:{prompt.sha256}:{digest}:r{RULES_VERSION}"
 
 
 class ExtractionCache(Protocol):
@@ -93,7 +96,7 @@ class StoredCache:
         self._path = path
         self._sessions: dict[str, dict[str, ExtractionResult]] = {}
         self._dropped: set[str] = set()
-        self._flights: dict[tuple[str, str], _Flight] = {}
+        self._flights: dict[tuple[asyncio.AbstractEventLoop, str, str], _Flight] = {}
 
     def get(self, key: str, *, scope: str) -> ExtractionResult | None:
         session = _session_of(scope)
@@ -116,7 +119,9 @@ class StoredCache:
 
     @asynccontextmanager
     async def single_flight(self, key: str, *, scope: str) -> AsyncIterator[None]:
-        flight = self._flights.setdefault((scope, key), _Flight())
+        # an asyncio lock never wakes a waiter of another event loop, so each loop has its own
+        place = (asyncio.get_running_loop(), scope, key)
+        flight = self._flights.setdefault(place, _Flight())
         flight.users += 1
         try:
             async with flight.lock:
@@ -124,7 +129,7 @@ class StoredCache:
         finally:
             flight.users -= 1
             if flight.users == 0:
-                del self._flights[(scope, key)]
+                del self._flights[place]
 
     def _read(self, key: str) -> ExtractionResult | None:
         if not self._path.exists():

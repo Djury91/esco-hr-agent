@@ -123,6 +123,9 @@ ideiglenes `app-state`).
   utóbbi első hívása a teljes gyűjteményt végigolvassa (kb. 0,5 s); a sikeres ellenőrzést megjegyzi, a sikertelent
   megismétli, tehát a `/ready` újrahívható. Az elavult (más tartalmú) pontot nem veszi észre, azt az `ingest` javítja.
 
+- A T-17-ből: a gyorsítótár a törölt munkamenetek azonosítóját megjegyzi, hogy a kinyerés közben törölt munkamenet késve érkező eredménye ne maradjon
+  meg. Ezért azonosítót soha nem szabad újra kiadni (véletlen, pl. UUID); a lista munkamenetenként néhány tíz bájt.
+
 ## Napló
 
 - (üres)

@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-02, T-04, T-16 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 5.1 (`CandidateAssessment`, `SkillGapResult`), 7 (`skill_gap`, `compare_candidates`), 11.3; ADR-006, ADR-013; STATUS Q32, Q44 |
 
@@ -143,3 +143,7 @@ előre megadott találatokkal (T-04).
   `build_rows` hívásakor a `RagConstants`-ot injektálni (vagy a `Mention`-ből kiolvasni), és egy tesztet írni a 6. jelöltre (a test-engineer 7. pontja).
 - 2026-12-14, vezénylő, a megvalósítás átnézése: rendben, egy javítással. A `build_rows` nem vágja le újra a jelöltlistát: a hosszát
   a kereső adja, és egy itt levágott jelölt „megerősítésre vár” helyett hamis hiány lenne. Teszt: kilenc jelölt, mind `pending`.
+- 2026-12-14, vezénylő, a csomag átnézése után: a sorok, a lefedettség és a sorrend kódjában 9000 véletlen esetből egy sem sértette a garanciát. Két terméki kérdés maradt:
+  a kinyerés állapota nem jut el a lefedettségig (Q103), és a pontos egyezéshez nem kell, hogy a kifejezés a hivatkozott sorban is szerepeljen (Q105).
+  **Mérés a mentett M1-válaszokon:** a két modell 572 említéséből 7 pontos egyezés volt, mind a 7 helyes készség; háromnál a sor és a kifejezés között nincs közös szótő, és az egyik
+  bizonyíték egy munkahely címsora volt („### Eladó – …” → „áruátvétel”). Az `exact_terms` szűkítését a tesztek nem látják, mert a kereső az `en_query`-t is nézi: azonos működés.

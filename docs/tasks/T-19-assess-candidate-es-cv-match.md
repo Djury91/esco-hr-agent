@@ -97,6 +97,10 @@ tesztben megadott `extract_skills.v3` válaszok); `InMemoryRawStore`.
 - Pontosítás: egy `Send`-ág kivétele nem dönthet le más ágat: a csomópont minden `Exception`-t elkap, és
   `ErrorEvent(fatal=False)` + `status="llm_error"` jelölteket ír.
 
+- A T-18 átnézéséből: a gyorsítótár `scope` értékét a kód abból vezesse le, hogy a CV bemutató vagy feltöltött, ne a hívó válassza; tévedés esetén
+  a feltöltött CV szövege lemezre kerülne (T-17). Az `unmatched` az `insufficient` ítéletű említések listája.
+- Nyitott, a kártya előtt eldöntendő: Q103 (félig olvasott CV), Q104 (második folytató hívás, az AC-4 hívásszáma), Q105 (pontos egyezés feltétele).
+
 ## Napló
 
 - (üres)

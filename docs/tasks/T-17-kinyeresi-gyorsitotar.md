@@ -7,7 +7,7 @@
 | Méret | S |
 | Típus | solo |
 | Függ ettől | T-16 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 9.3, 14.1 (Megőrzés), 16.1 (gyorsítótár nélkül is mér); ADR-013 (5. döntés); STATUS Q82 |
 
@@ -31,8 +31,8 @@ Nem része a kártyának:
 
 ## Elfogadási kritériumok
 
-- **AC-1:** A kulcs négy tagból áll: a **modellnek küldött** számozott szöveg (`numbered_prompt_text`) SHA-256-ja, a prompt neve
-  és verziója (`extract_skills.v3`), a promptfájl SHA-256-ja, a modell teljes digestje. Bármelyik változása más kulcsot ad.
+- **AC-1:** A kulcs öt tagból áll: a **modellnek küldött** számozott szöveg (`numbered_prompt_text`) SHA-256-ja, a prompt neve
+  és verziója (`extract_skills.v3`), a promptfájl SHA-256-ja, a modell teljes digestje, a saját szabályaink verziója (`RULES_VERSION`). Bármelyik változása más kulcsot ad.
   (A küldött szövegből az injekciógyanús sor hiányzik, ezért ha a mintalista változik, a régi eredmény nem él tovább; a
   promptfájl hash-e a verzióemelés nélküli átírást fogja meg.)
 - **AC-2:** `ExtractionCache` protokoll: `get(key, *, scope)`, `put(key, result, *, scope)`, `drop_session(session_id)`.
@@ -91,3 +91,8 @@ Nem része a kártyának:
   - **Ellenőrzés:** 26 szándékosan elrontott változatból 25-öt fogtak meg a tesztek; a 26. egyenértékű az eredetivel.
   - **Q102 (elfogadva 2026-12-14):** a `partial` eredmény sem kerül be, különben egy átmeneti hiba bemutató CV-nél véglegesen megmaradna. Ára: hiba után a következő futás újra kb. 2 perc.
   - **Gyenge pont:** az SQLite-hívás szinkron, az eseményhurkon fut. Egy bejegyzés néhány kB, ezért nem mérhető; ha másik folyamat (a `warm-cache` konténer) épp ír, legfeljebb 5 másodpercig vár.
+- 2026-12-14, vezénylő, a csomag átnézése után:
+  - **Hiányzó teszt:** ha a kód a feltöltött CV eredményét tévedésből `demo` hatókörrel tárolta volna, egyetlen teszt sem veszi észre. Most két teszt nézi végig a teljes utat:
+    nem kerül lemezre, más munkamenet nem látja, és a kinyerés közben törölt munkamenet után nem marad semmi.
+  - **Két eseményhurok:** a zár egy másik hurok várakozóját soha nem ébresztette volna fel. Most minden huroknak saját zára van; legrosszabb esetben két kinyerés fut.
+  - **A kulcs ötödik tagja** a `RULES_VERSION`: a bemutató CV-k tára túléli a kódfrissítést, ezért az eldobási szabályok változásakor emelni kell.

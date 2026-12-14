@@ -7,7 +7,7 @@ Failures are closed: an LLM error is a status, never a guess, and any other exce
 that must surface.
 """
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 
 from esco_hr_agent.domain import MaskedCv
@@ -71,15 +71,16 @@ class _Tally:
         self.mentions: list[ExtractedMention] = []
         self.drops: dict[DropReason, int] = dict.fromkeys(_DROP_ORDER, 0)
 
-    def add(self, skills: Sequence[SkillRef]) -> None:
+    def add(self, skills: Sequence[SkillRef], sent: Collection[int]) -> None:
+        """Take the items of one answer; `sent` are the lines that its call carried."""
         for skill in skills:
-            reason = self._reason(skill)
+            reason = self._reason(skill, sent)
             if reason is None:
                 self.mentions.append(self._mention(skill))
             else:
                 self.drops[reason] += 1
 
-    def _reason(self, skill: SkillRef) -> DropReason | None:
+    def _reason(self, skill: SkillRef, sent: Collection[int]) -> DropReason | None:
         """The first rule an item breaks, in the fixed order of `_DROP_ORDER`."""
         line = self._cv.lines.get(skill.line)
         if line is None:
@@ -91,6 +92,8 @@ class _Tally:
         key = (skill.line, normalise_label(skill.hu_term))
         if key in self._seen:
             return "duplicate"
+        if skill.line not in sent:
+            return "invalid_line"
         self._seen.add(key)
         return None
 
@@ -165,7 +168,7 @@ async def _continue(
     second = await _ask(llm, numbered_lines(cv, unread))
     if isinstance(second, _Failure):
         return _result("partial", tally, unread, (*first.calls, *second.calls))
-    tally.add(second.skills)
+    tally.add(second.skills, unread)
     left = [number for number in unread if number not in second.cited] if second.is_full else []
     return _result("ok", tally, left, (*first.calls, *second.calls))
 
@@ -179,7 +182,7 @@ async def extract(cv: MaskedCv, llm: LLMClient) -> ExtractionResult:
     first = await _ask(llm, numbered_prompt_text(cv))
     if isinstance(first, _Failure):
         return _result("llm_error", tally, (), first.calls)
-    tally.add(first.skills)
+    tally.add(first.skills, cv.lines)
     unread = [number for number in readable if number not in first.cited]
     if first.is_full and unread:
         return await _continue(cv, llm, first, tally, unread)
