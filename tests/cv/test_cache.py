@@ -216,12 +216,15 @@ async def test_ac5_a_second_hit_is_the_same_as_the_first(cache: ExtractionCache)
     assert results[1] == results[2]
 
 
-async def test_ac4_a_partial_result_is_stored(cache: ExtractionCache) -> None:
-    model = llm(answer(*items(3, 15)), LlmUnavailable("down"))
-    first = await extract_cached(cv_small(), model.client, cache, scope=A)
-    second = await extract_cached(cv_small(), model.client, cache, scope=A)
-    assert first.status == second.status == "partial"
-    assert len(model.backend.calls) == 2
+@pytest.mark.parametrize("scope", [DEMO, A])
+async def test_ac4_a_partial_result_is_tried_again(cache: ExtractionCache, scope: str) -> None:
+    """One failed call must not leave a CV half read for good (STATUS Q102)."""
+    full = answer(*items(3, 15))
+    model = llm(full, LlmUnavailable("down"), full, GOOD)
+    first = await extract_cached(cv_small(), model.client, cache, scope=scope)
+    second = await extract_cached(cv_small(), model.client, cache, scope=scope)
+    assert (first.status, second.status) == ("partial", "ok")
+    assert len(model.backend.calls) == 4
 
 
 @pytest.mark.parametrize("scope", [DEMO, A])
@@ -240,8 +243,8 @@ async def test_ac4_an_unreadable_cv_is_not_stored(cache: ExtractionCache) -> Non
     assert cache.get(cache_key(cv, PROMPT_FILE, "mock"), scope=A) is None
 
 
-@pytest.mark.parametrize("status", ["llm_error", "unreadable"])
-async def test_ac4_the_cache_itself_refuses_a_result_without_content(
+@pytest.mark.parametrize("status", ["partial", "llm_error", "unreadable"])
+async def test_ac4_the_cache_itself_refuses_a_result_that_is_not_complete(
     cache: ExtractionCache, status: str
 ) -> None:
     """The second lock: a later caller (the warm-up of T-37) cannot store an error either."""

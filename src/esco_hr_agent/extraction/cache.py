@@ -28,9 +28,6 @@ from esco_hr_agent.llm.prompts import Prompt
 DEMO: Final = "demo"
 _SESSION: Final = "session:"
 _FILE: Final = "extraction_cache.sqlite"
-#: a result with these states holds usable mentions; an error must be tried again
-_STORED: Final = frozenset({"ok", "partial"})
-
 _log = logging.getLogger(__name__)
 
 
@@ -68,7 +65,8 @@ class ExtractionCache(Protocol):
         ...
 
     def put(self, key: str, result: ExtractionResult, *, scope: str) -> None:
-        """Store a usable result; an error or an unreadable CV is ignored."""
+        """Store a complete result. Any other is ignored: a call that failed, the continuation
+        of a `partial` result too, must be tried again (STATUS Q102)."""
         ...
 
     def drop_session(self, session_id: str) -> None:
@@ -105,7 +103,7 @@ class StoredCache:
 
     def put(self, key: str, result: ExtractionResult, *, scope: str) -> None:
         session = _session_of(scope)
-        if result.status not in _STORED:
+        if result.status != "ok":
             return
         if session is None:
             self._write(key, result)

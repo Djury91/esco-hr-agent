@@ -161,7 +161,7 @@ A mért költség CV-nként kb. 2 perc, és ugyanaz a hívás kétszer nem ad az
 - a telepítés utolsó lépése **egyszer** kinyeri a szintetikus CV-k készségeit;
 - a kulcs: a modellnek küldött **maszkolt CV-szöveg** SHA-256-ja + a prompt verziója + a modell
   digestje. Így ugyanarra a szövegre mindig ugyanaz az eredmény jön;
-- csak érvényes eredmény kerül be, hiba soha;
+- csak teljes eredmény kerül be, hiba soha; a félbemaradt (`partial`) sem, hogy egy átmeneti hiba ne maradjon meg (STATUS Q102);
 - a feltöltött CV-k bejegyzése a munkamenethez tartozik, és vele törlődik (DESIGN 14.1);
 - a terheléses teszt gyorsítótár nélkül is mér (DESIGN 16.1).
 

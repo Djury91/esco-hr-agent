@@ -41,8 +41,8 @@ Nem része a kártyának:
 - **AC-3:** A tartós tár egy SQLite-fájl a `Settings.state_dir` alatt (`extraction_cache.sqlite`; a konténerben az
   `app-state` kötet, mert a `./data` ott csak olvasható, DESIGN 12.1); újraindítás
   után a `demo` bejegyzések megvannak. A munkamenetes bejegyzések csak memóriában élnek.
-- **AC-4 (negatív):** Csak érvényes eredmény (`status in {ok, partial}`) kerül be. `llm_error`,
-  `unreadable` és minden kivétel soha nem; a következő hívás újra lefut.
+- **AC-4 (negatív):** Csak teljes eredmény (`status == "ok"`) kerül be. A `partial` (a folytató hívás hibázott; Q102), a
+  `llm_error`, az `unreadable` és minden kivétel soha nem; a következő hívás újra lefut.
 - **AC-5:** `extract_cached` találatnál 0 LLM-hívást végez, és a visszaadott eredményben a `calls` elemein
   `cache_hit=True` áll; ezek a rekordok a futó csomópont hívásnaplójába is bekerülnek (`llm.base.call_log`), így a trace-ben
   látszik a találat; a találat az eredeti eredménnyel azonos tartalmú.
@@ -89,5 +89,5 @@ Nem része a kártyának:
   - **Működés:** a `demo` bejegyzések SQLite-ban, a munkameneteké csak memóriában; teszt nézi, hogy feltöltött CV szövege nem kerül lemezre. Elgépelt `scope` hiba, nem csendes lemezre írás. Kulcsonkénti zár: két egyszerre érkező kérésből egy kinyerés lesz.
   - **A kártyán túl:** ha a munkamenetet a kinyerés közben (percek) törlik, a később megérkező eredmény nem kerül vissza a tárba.
   - **Ellenőrzés:** 26 szándékosan elrontott változatból 25-öt fogtak meg a tesztek; a 26. egyenértékű az eredetivel.
-  - **Nyitott kérdés:** Q102 (a `partial` eredmény tárolása). A kód most az AC-4 szerint tárolja.
+  - **Q102 (elfogadva 2026-12-14):** a `partial` eredmény sem kerül be, különben egy átmeneti hiba bemutató CV-nél véglegesen megmaradna. Ára: hiba után a következő futás újra kb. 2 perc.
   - **Gyenge pont:** az SQLite-hívás szinkron, az eseményhurkon fut. Egy bejegyzés néhány kB, ezért nem mérhető; ha másik folyamat (a `warm-cache` konténer) épp ír, legfeljebb 5 másodpercig vár.
