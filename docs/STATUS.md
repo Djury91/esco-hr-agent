@@ -43,7 +43,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | done | `feat/cs-09-futtatas-es-megerosites` | 2026-12-14, csomag-átnézés után |
 | T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | done | `feat/cs-09-futtatas-es-megerosites` | 2026-12-14, csomag-átnézés után |
 | T-25 | Bemutató önéletrajzok és a bemutató mock háttér (1. szelet, solo) | M | T-03, T-04, T-06, T-15, T-16, T-21 | implemented (2026-12-14) | `feat/cs-10-felulet` | – |
-| T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet, solo) | M | T-23, T-25 | new | `feat/cs-10-felulet` | – |
+| T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet, solo) | M | T-23, T-25 | implemented (2026-12-15) | `feat/cs-10-felulet` | – |
 | T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet, solo) | M | T-24, T-26 | new | `feat/cs-10-felulet` | – |
 | T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | new | `feat/t-28-docker-es-compose` | – |
 | T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | new | `feat/t-29-memoria-meres` | – |

@@ -41,13 +41,23 @@ class Health(_Body):
     status: str = "ok"
 
 
+class ModelView(_Body):
+    """The label and the digest of the model this server runs."""
+
+    label: str
+    digest: str
+
+
 class ReadyResponse(_Body):
-    """`reasons` are Hungarian sentences, one per missing condition; `features` are sorted."""
+    """`reasons` are Hungarian sentences, one per missing condition; `features` are sorted. The
+    model and the hardware profile are what the UI shows next to the answer (T-26)."""
 
     ready: bool
     reasons: list[str]
     mock: bool
     features: list[str]
+    model: ModelView
+    hw_profile: str
 
 
 class SessionCreated(_Body):
@@ -486,13 +496,6 @@ class PlanView(_Body):
             subtasks=list(plan.subtasks),
             source=plan.source,
         )
-
-
-class ModelView(_Body):
-    """The label and the digest of the model this server runs."""
-
-    label: str
-    digest: str
 
 
 class InterruptView(_Body):
