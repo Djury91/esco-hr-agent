@@ -78,6 +78,9 @@ Fixture: `tests/fixtures/pdf/` — a tesztben generált (pl. `reportlab`-szerű 
   PyMuPDF AGPL licenc miatt kimarad (DESIGN 18).
 - A szintetikus PDF-et a teszt generálja, nagy bináris nem kerül a repóba (`*.pdf` git-ignorált).
 
+- A T-19-ből: a `candidate_sends` a `cv_skills` útvonalra már jó, de a `build.py` `plan` elágazásának céllistájából az `assess_candidate` hiányzik; a csomópont `skills_only`
+  módban üres `rows`-t és `None` `gap`-et ad. A T-21-ből: az összefoglaló tényeit a `build_facts` bővítése adja (CV-szöveg ne kerüljön bele, csak ESCO-megnevezés).
+
 ## Napló
 
 - (üres)

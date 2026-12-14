@@ -23,44 +23,57 @@ Módosítható fájlok:
 
 - `src/esco_hr_agent/graph/nodes/compose.py`, `graph/messages.py`, `graph/facts.py`, `graph/render.py`
 - `src/esco_hr_agent/prompts/summary.v1.md`
-- `tests/graph/test_compose.py`, `tests/graph/test_compose_summary.py`, `tests/graph/test_render.py`
+- `domain.py` (csak az `Answer` leírása: a `dropped` az okokat sorolja)
+- `tests/graph/test_compose.py`, `tests/graph/test_compose_summary.py`, `tests/graph/test_render.py`; a T-19 szövegtesztje
+  (`test_ac8_the_whole_text_of_the_candidates_reads_as_agreed`), ha az új szakaszok miatt változik
 
 Nem része a kártyának:
 
-- Az interjú-lap és a jóváhagyás szövegei (T-33). A felület megjelenítése (T-26).
+- Az interjú-lap és a jóváhagyás szövegei (T-33). A felület megjelenítése (T-26). A `cv_skills` tényei és összefoglalója (T-34, a `build_facts` bővítésével).
 
 ## Elfogadási kritériumok
 
 - **AC-1:** `build_facts(state) -> dict[int, Fact]`: legfeljebb 12 tény, mindegyik saját sorszámmal (a
   darabszámok és a lefedettség is külön tény); a modell **sorszámot** kap, URI-t soha. A tények szövege
-  kódból készül az állapotból.
+  kódból készül az állapotból és a katalógusból; a felhasználó üzenetéből és a CV szövegéből semmi nem kerül bele. Az ellenőrző (T-20) bájtra ugyanazt a
+  szöveget kapja, amit a modell. `Fact(text, uri)`; a tények sorrendje:
+  - `job_profile`: a foglalkozás neve és ISCO-kódja; a leírás első mondatai (legfeljebb 300 karakter, mondathatáron vágva); a kötelező készségek száma; az
+    opcionálisok száma; majd a kötelező készségek egyenként, katalógus-sorrendben, legfeljebb 12 tényig.
+  - `cv_match`: a foglalkozás neve; jelöltenként, feltöltési sorrendben a lefedettség („A jelölt: 10 / 26 kötelező készségre van megerősített bizonyíték
+    (38%)”), és ha van ilyen, az első három kötelező készség, amelyre nincs bizonyíték. Öt jelöltnél ez 11 tény.
 - **AC-2:** Az `summary.v1` prompt kimondja: magyar nyelv, legfeljebb 80 szó, minden állítás után közvetlenül
   `[n]`, nincs köszönés, átvezetés vagy kérdés, és hogy a rendszer nem javasol elutasítást; a tények
-  `<facts>…</facts>`-ben, adatként. `num_predict=240`. A prompt fájl kiindulása:
+  `<facts>…</facts>`-ben, adatként (`tagged`), soronként `[n] szöveg` alakban. `num_predict=240`. A prompt fájl kiindulása:
   `spikes/llm-hu-quality/fixtures/prompts/summary.v1.md`.
-- **AC-3:** Az összefoglaló LLM-hívása csak ekkor fut: `job_profile` (foglalkozás kiválasztva);
-  `cv_skills`; `cv_match`, ha `request.summary_requested` igaz **és** mindenki lefedettsége nem `None`.
+- **AC-3:** Az összefoglaló LLM-hívása csak ekkor fut: `job_profile` (foglalkozás kiválasztva); `cv_match`, ha `request.summary_requested` igaz **és** mindenki lefedettsége nem `None`.
   Minden más esetben 0 hívás (pl. `cv_match` függő sorral, `interview_prep`, hibaágak).
 - **AC-4 (negatív):** Az összefoglalóból csak a T-20 `check_summary` által megtartott mondat kerül a
-  válaszba; az elvetett mondatok oka a trace-ben (`answer.dropped`); az `Answer.dropped_count` és az
-  üzenet (T-20 `notice`) megvan. Ha az LLM mind az öt mondatot rosszul hivatkozza, a válasz csak a táblázat
+  válaszba; az `Answer.dropped` mondatonként az elvetés okát sorolja (pl. `unsupported_number`), **a mondat szövegét nem**, mert az `Answer` változatlanul kimegy a
+  klienshez (T-23); az `Answer.dropped_count` és az üzenet (T-20 `notice`) megvan. Az a mondat is kiesik, amelyben URL vagy URI áll (`://`, `www.`; ok: `uri_in_summary`).
+  Az `Answer.citations` pontosan a megtartott mondatok által hivatkozott tényeket tartalmazza, a promptbeli sorszámukkal; a szövegben az összefoglaló alatt
+  „Források” sorok adják meg, melyik szám mit jelent. Ha az LLM mind az öt mondatot rosszul hivatkozza, a válasz csak a táblázat
   és a „nem tudtam alátámasztani” üzenet.
-- **AC-5 (negatív):** Ha az összefoglaló LLM-hívása `LlmUnavailable`, a válasz a táblázat összefoglaló
+- **AC-5 (negatív):** Ha az összefoglaló LLM-hívása `LlmUnavailable` vagy `LlmContextOverflow`, a válasz a táblázat összefoglaló
   nélkül, a `status` `done` marad (a táblázat kódból van), és az üzenet jelzi, hogy az összefoglaló nem
   készült el.
 - **AC-6 (negatív, URI-ellenőrzés):** Minden URI, amely a válaszba kerül, létezik a katalógusban
-  (`catalogue.exists`); egy nem létező URI-t tartalmazó elem a válaszból **kikerül**, a trace-be
-  `unknown_uri` hiba kerül. A modell szövegében nem szerepelhet URI (a tények sorszámmal mennek).
+  (`catalogue.exists`); egy nem létező URI-t tartalmazó elem a válaszból **kikerül**, az `errors`-ba egy
+  `unknown_uri` kódú, nem végzetes hiba kerül rögzített szöveggel. Ha maga a foglalkozás ismeretlen, a válasz az általános „nem elérhető” üzenet. A modell szövegében nem szerepelhet URI (a tények sorszámmal mennek).
 - **AC-7:** `job_profile` válasz: foglalkozás neve (a magyar elsődleges, T-02 `display_name`),
   ISCO-kód, ESCO-URI, leírás, a kötelező és opcionális készségek táblázata névvel és URI-val; nyelvi
   tartalék esetén jelölés „(angol megnevezés)”.
-- **AC-8:** `cv_match` válasz megerősítés előtt: a T-19 sablon marad; megerősítés után (minden jelöltnél
-  nulla függő kötelező sor): lefedettség „10 / 26 kötelező készségre van megerősített bizonyíték (38%)”,
-  az összehasonlító táblázat (T-18 `compare_candidates`) feltöltési sorrendben jelölteket mutat a
-  sorrenddel; alatta a nem talált készségek, mindegyik mellett a sablonos interjúkérdéssel („Dolgozott
-  már olyan helyzetben, ahol erre volt szükség: {készség}? Mondana rá példát?”).
+- **AC-8:** `cv_match` válasz: amíg egy jelöltnél van függő kötelező sor, nála a T-19 sablon marad. Amint egy jelöltnek van száma
+  (`essential_coverage` nem `None`; DESIGN 11.3, a többiektől függetlenül), a darabszámok helyén: „10 / 26 kötelező készségre van megerősített bizonyíték (38%)” (a
+  százalék a két egész számból, egészre kerekítve), és minden nem talált kötelező készség alatt a sablonos interjúkérdés („Dolgozott már olyan helyzetben, ahol
+  erre volt szükség: {készség}? Mondana rá példát?”).
+- **AC-8b:** Ha legalább két jelölt van és mindegyiknek van száma, az `Answer.comparison` a T-18 `compare_candidates` eredménye, és egy „Összehasonlítás” szakasz készül
+  belőle **lefedettség szerint csökkenő** sorrendben, holtverseny jelölve (azonos értéknél feltöltési sorrend), azzal a mondattal, hogy a sorrend csak a megerősített
+  kötelező készségekből számol, és a döntés a felhasználóé. A jelöltek saját szakaszai feltöltési sorrendben maradnak.
+- **AC-8c:** A szakaszok sorrendje: „Foglalkozás”, „Összefoglaló” (ha az AC-3 szerint volt hívás, sikertelen hívásnál is), „Összehasonlítás” (ha legalább két jelölt van: a sorrend vagy az AC-9 mondata), majd a többi. Szakaszos válasznál az
+  `Answer.text` mindig a szakaszok összefűzése, semmi más (T-19).
 - **AC-9 (negatív):** Ha van függő kötelező sor, a `comparison` `None`, és a szöveg: „A B jelöltnél még 5 sor
-  vár döntésre, ezért nem hasonlítom össze a jelölteket.” (az alias és a szám a valós érték). Félig olvasott CV-nél (STATUS Q103) függő sor nélkül
+  vár döntésre, ezért nem hasonlítom össze a jelölteket.” (az alias és a szám a valós érték, több ilyen jelöltnél mindegyik; a névelő „Az A jelölt”, „A B
+  jelölt”, „Az E jelölt”). Nem értékelhető vagy félig olvasott jelölt esetén a mondat őt nevezi meg okként. Egyetlen jelöltnél nincs ilyen mondat. Félig olvasott CV-nél (STATUS Q103) függő sor nélkül
   is `None`; a százalék helyén: „A CV 3 sorát nem tudtam feldolgozni, ezért nem számolok lefedettséget”, a sorok számával és sorszámával.
 - **AC-10 (negatív, tiltott szó):** A válasz egyetlen mondata sem tartalmaz tiltott kifejezést; a sablonok
   fix szövegei tesztelve (nincs „hiányzik” sem a készségekre: „nem találtam rá bizonyítékot a CV-ben”,
@@ -71,7 +84,7 @@ Nem része a kártyának:
 - **AC-12:** Minden futásban pontosan egy `compose_answer` trace-esemény van, és a `status` mindig be van
   állítva; a futás utolsó csomópontja mindig a `compose_answer`.
 - **AC-13 (negatív):** A modell által írt szövegben a felhasználó nyers e-mailje vagy neve soha nem szerepel
-  (a mock ilyet próbál visszaadni a helyőrző helyett: a válaszban `[EMAIL_1]` marad, nem oldódik fel).
+  (a modell nem is kap nyers adatot; ha helyőrzőt ír, például `[EMAIL_1]`, azt a kód nem oldja fel: a mondat vagy így marad, vagy kiesik).
 
 ## Tesztterv
 
@@ -110,4 +123,5 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
 
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya a kész kóddal és a DESIGN 8.3, 11.3 fejezettel összevetve pontosítva, a tesztek előtt. Új: a tények pontos listája (AC-1), hivatkozáslista és
+  URI-szűrés (AC-4), AC-8b, AC-8c. Eldöntött ellentmondás: az `Answer.dropped` csak az okokat tárolja. Átkerült a T-34-be: a `cv_skills` összefoglalója.

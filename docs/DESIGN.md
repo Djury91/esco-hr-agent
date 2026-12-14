@@ -653,8 +653,8 @@ de a [4] egy készség neve volt, nem a lefedettség. A hivatkozás létezett, m
 - ha egy sem maradt: „Az összefoglalót nem tudtam forrással alátámasztani, ezért csak a táblázatot
   mutatom.”
 
-Az elvetett mondat szövege csak a fejlesztői nyomkövetésben látszik. Ezért az összefoglaló nem
-szavanként jelenik meg, hanem egyben, az ellenőrzés után. **Amit a kód nem tud ellenőrizni:** hogy a
+Az elvetett mondat szövegét nem tároljuk és nem küldjük ki, csak az okát (a 0 hőmérséklet és a rögzített mag miatt a hívás megismételhető). Az összefoglaló nem szavanként
+jelenik meg, hanem egyben, az ellenőrzés után. **Amit a kód nem tud ellenőrizni:** hogy a
 mondat szavai valóban azt mondják-e, amit a hivatkozott tény. Ezt az F4 méri (hűség, 15.2).
 
 ### 8.4 Megkötések az interjúhoz
