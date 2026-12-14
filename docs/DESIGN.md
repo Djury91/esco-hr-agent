@@ -490,8 +490,9 @@ félen (foglalkozás 180, készség 100 lekérdezés).
 - **Csak a pontos egyezés és az emberi megerősítés számít.** Az `ambiguous` találatot a felület
   „megerősítésre vár” jelzéssel, a CV sorával mutatja. Az M1-ben CV-említésnél a pontos egyezés ritka
   (265-ből 3), ezért megerősítés előtt nem közlünk lefedettséget (11.3). A kifejezést a modell választja, ezért az
-  `exact` csak akkor számít megerősítésnek, ha a kifejezés szavainak legalább fele, szótő szerint, a hivatkozott
-  CV-sorban is megvan; különben az az egy készség megerősítésre vár (STATUS Q105).
+  `exact` csak akkor számít megerősítésnek, ha a kifejezést, szótő szerint, a hivatkozott CV-sor is tartalmazza
+  (egy- és kétszavas kifejezésnél minden szót, hosszabbnál legalább a szavak felét; a kétbetűs neveket, mint a `C#` vagy a
+  `3D`, mindig); különben az az egy készség megerősítésre vár (STATUS Q105, Q110, Q112).
 - **Költség.** Egy lekérdezés teljes visszakeresése (BM25 hu+en, lekérdezés-beágyazás, sűrű
   keresés, fúzió) 10,3 / 16,6 ms p50 / p95 4 szálon (E1, 450 lekérdezés); ezt a
   lekérdezés-beágyazás (9,5 / 15,9 ms) uralja. Az LLM-hívásokhoz képest elhanyagolható.
@@ -877,7 +878,7 @@ tempójában dolgozik, és több részletben is menthet.
 
 | Állapot | Mikor | Felirat |
 |---|---|---|
-| `confirmed` | pontos címkeegyezés, amelyet a hivatkozott sor is megnevez (Q105), vagy a felhasználó megerősítette | „megvan” |
+| `confirmed` | pontos címkeegyezés, amelyet a hivatkozott sor is megnevez (Q105, Q110), vagy a felhasználó megerősítette | „megvan” |
 | `pending` | legalább egy említés top-5 jelöltje között szerepel, de még nincs döntés | „megerősítésre vár” |
 | `not_found` | egy említés sem javasolta, vagy a felhasználó szerint a sor nem bizonyítja | „nem találtam rá bizonyítékot a CV-ben” |
 
@@ -1053,7 +1054,7 @@ kell, saját `tau_low`-t, saját gyűjteményt és VNNI-ellenőrzést kíván (A
 | Nem támogatott beállítás (például qint8 beágyazó) | Az API el sem indul, és megnevezi a beállítást. |
 | Érvénytelen folytatási érték vagy megerősítés | 422; a futás szünetel tovább, a köteg egyetlen eleme sem mentődik. |
 | Jóváhagyás nélküli küldési kísérlet | A `send_invitation` `ApprovalRequired` hibát dob; teszt bizonyítja, hogy egyetlen útvonalon sem fut jóváhagyás nélkül. |
-| Hurok | A RAG `max_attempts`, a javítás legfeljebb 1, a folytató hívás CV-nként legfeljebb 1; a gráf `recursion_limit` értéke 25. |
+| Hurok | A RAG `max_attempts`, a javítás legfeljebb 1, a folytató hívás CV-nként legfeljebb 2 (Q104); a gráf `recursion_limit` értéke 25. |
 
 ## 14. Adatvédelem, méltányosság, jogi keret
 

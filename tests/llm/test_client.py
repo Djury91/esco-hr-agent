@@ -339,11 +339,6 @@ async def test_create_llm_mock_has_no_script() -> None:
         await backend.chat(make_request(), None)
 
 
-def test_create_llm_ollama_is_not_implemented_and_does_not_fall_back() -> None:
-    with pytest.raises(NotImplementedError, match="T-07"):
-        create_llm(Settings(llm_backend="ollama", app_mode="normal"))
-
-
 async def test_a_cut_off_text_is_marked_truncated() -> None:
     llm = scripted_client({"summary.v1": [MockReply("Félbehagyott mon", done_reason="length")]})
 

@@ -7,8 +7,8 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01, T-03 |
-| Állapot | new |
-| Ág | `feat/t-07-ollama-hatter` |
+| Állapot | implemented |
+| Ág | `feat/cs-08-modell-es-api` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8 (Beállítások), 8.1 (időkorlát), 8.2, 13; ADR-007, ADR-012; `local-llm` skill |
 
 ## Cél
@@ -37,7 +37,7 @@ Nem része a kártyának:
 - **AC-2:** `call_timeout_s(prompt_tokens, num_predict, prefill_tps=36, decode_tps=8.8)` =
   `2 × (prompt / prefill + num_predict / decode)`, 10 másodpercre felfelé kerekítve, legalább 30 s
   (ADR-012). A DESIGN 8.1 táblázatának hat sora: (501, 120) → 60; (263, 80) → 40; (1 232, 640) →
-  220; (619, 640) → 180; (342, 400) → 110; (636, 240) → 90.
+  220; (619, 640) → 180; (342, 400) → 110; (772, 240) → 100.
 - **AC-3 (negatív):** Ha a `prompt_tokens_becslés + num_predict > num_ctx`, a hívás el sem indul,
   `LlmContextOverflow` jön (a becslő cserélhető; alap: `ceil(karakter / 2,87)`).
 - **AC-4:** Az időkorlát a kiküldéskor indul, nem a sorba állásnál. Három párhuzamos hívás
@@ -88,6 +88,23 @@ Nem része a kártyának:
 - A `LlmContextOverflow` már létezik (`llm/base.py`, T-03); a háttér dobja, a hívás elküldése előtt. Ha a javító
   hívás lépi túl a keretet, a kliens `LlmInvalidOutput`-ot ad belőle; ezt a T-03 tesztje bizonyítja.
 
+- **Adatvédelem:** a kliens nem használhat környezeti proxyt (`trust_env=False`) és nem követhet átirányítást: különben a prompt a gépen kívülre kerülhet. Erre teszt kell.
+- A hibatörzs szövege nem másolható a `ServerError.message`-be vagy a `reason`-be, mert bármit tartalmazhat: rögzített szöveg vagy ismert Ollama-hibák listája.
+- Az időkorlát az egész hívásra szól (nem olvasásonként), az 5xx utáni második kísérlet újat kap. 200-as, de nem JSON, hiányos vagy `done=false` válasz: `LlmUnavailable`.
+- Megszakított hívásnál (a felhasználó bezárja a kérést, a gráf leáll) a sorban lévő hely felszabadul, és a következő hívás elindul. A sor eseményhuroktól függetlenül működik
+  (a T-17 gyorsítótár zárának mintájára).
+- Az AC-9 valódi hívását a vezénylő futtatja; az implementáló konténert nem indít.
+
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya a mai kódhoz és a DESIGN 8.1 új számaihoz igazítva (AC-2 utolsó sora, adatvédelem, megszakítás).
+- 2026-12-14, implementáló (solo): kész; előbb a tesztek (hiányzó modul miatt buktak), aztán a kód. `llm/ollama.py` (`OllamaBackend`, `call_timeout_s`, saját sor), `factory.py` bekötve. A `RawChat` és az `LlmCallRecord` három új számlálót kapott (`prompt_eval_duration`, `eval_duration`, `load_duration`, ns, alap 0); az `eval_count` és a `prompt_eval_count` a meglévő `output_tokens` és `prompt_tokens`. Teszt: `test_timeout.py` (AC-2), `test_ollama_backend.py` (AC-1, 3–8, adatvédelem, sor, megszakítás), `test_ollama_real.py` (AC-9, `llm` jelölő, még nem futott).
+  Döntések: a sor saját szál-zárral készült (nem asyncio-zárral), hogy több eseményhurok között is egy helyet adjon, és a megszakított várakozó átadja a helyét; hívásonként új `httpx.AsyncClient` (a megosztott kapcsolat egy hurokhoz kötött); a kérés törzse ASCII-JSON (egy magányos szurrogát ne dobjon `UnicodeEncodeError`-t); a hibás 5xx törzse sosem kerül a rekordba, a `ServerError.message` rögzített szöveg; a `warm_up()` nem dob, az okot az `is_ready()` mellett a `not_ready_reason()` adja; eltérő digestnél a bemelegítő hívás el sem indul. Módosított meglévő tesztek (a kártya tette igazzá): `test_client.py` (az „ollama nincs megvalósítva” teszt törölve), `test_mock_backend.py` és `test_checkpoint.py` (a mezőlisták), `tests/support/graph_state.py` (az új mezők kitöltése).
+  Leggyengébb pont: az `/api/tags` és az `/api/chat` válasz alakja a spike-kódból és a dokumentációból van, élőben nem ellenőrizve; az AC-9 futtatása dönti el.
+- 2026-12-14, vezénylő: átnéztem, és valódi gemma3-mal is kipróbáltam (Ollama 0.40.21). Az AC-9 teszt zöld; az `/api/chat` és az `/api/tags` alakja és a digest (előtag nélkül) az, amire a kód épül; egy
+  8 s után megszakított hívás után a szerver azonnal szabad (a következő hívás 1,2 s). Előbb teszttel javítva: a HTTP-kliens hívásonként 0,4–0,5 s-ig olvasta a tanúsítványokat, közben az eseményhurok állt, és ez
+  sorban állásnak látszott (most egyszer olvassa, a `queue_ms` üres sornál 0); a bemelegítő hívás saját, 120 s-os korlátot kapott a modell betöltése miatt; a kapcsolódás korlátja 10 s; az AC-9 teszt nem `docker` jelölésű,
+  hogy a `poe test-manual` ne indítson modellt. 27 szándékosan elrontott változatból 24-et elsőre elkaptak a tesztek, a maradék 3-ra új teszt készült.
+- 2026-12-14, vezénylő: a 8. csomag átnézése szerint a digestet csak a bemelegítés ellenőrzi. Ha az Ollamán futás közben cserélnek modellt, a rekord a beállított digestet mutatja. A compose minden indításkor ellenőriz (T-28), az
+  értékelés pedig a részek előtt és után az `/api/tags`-ból olvassa (T-40). A `test_the_retry_gets_a_new_time_limit` határai a Windows időzítőjéhez igazítva (egyszer 188 ms-ot mért 190 helyett); amit bizonyít, az maradt: a két próba
+  együtt hosszabb egy korlátnál.

@@ -88,6 +88,7 @@ from esco_hr_agent.retrieval.model_files import (
 from esco_hr_agent.retrieval.vector_store import (
     CollectionMismatch,
     VectorStore,
+    connect,
     content_hash,
     embedder_collection_name,
     point_from_record,
@@ -420,7 +421,7 @@ def _embedder_info(embedder: Embedder) -> EmbedderInfo:
 
 
 def _qdrant_client(config: PipelineConfig) -> QdrantClient:
-    return config.qdrant or QdrantClient(url=config.qdrant_url, timeout=_QDRANT_TIMEOUT_S)
+    return config.qdrant or connect(config.qdrant_url, _QDRANT_TIMEOUT_S)
 
 
 def remaining_seconds(elapsed: float, lengths: Sequence[int], finished: int) -> float:

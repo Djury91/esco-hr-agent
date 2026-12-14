@@ -20,6 +20,14 @@ from esco_hr_agent.rag.search import SearchEsco
 #: but not the plus between two words (`PHP+MySQL`)
 _WORD: Final = re.compile(r"[^\W_]+(?:[+#]++(?![^\W\d_]))?")
 _MIN_STEM: Final = 4
+_SHORT_TERM: Final = 2
+#: short words a term does not need: articles, conjunctions, prepositions, verb particles and
+#: endings after a sign (`GDS-t`, `customer's`), as `fold` writes them
+_HU_FUNCTION_WORDS: Final = frozenset({"a", "az", "es", "is", "ki", "be", "le", "el", "ra", "t"})
+_EN_FUNCTION_WORDS: Final = frozenset(
+    {"a", "an", "as", "at", "by", "in", "of", "on", "or", "s", "to", "up"}
+)
+_FUNCTION_WORDS: Final = _HU_FUNCTION_WORDS | _EN_FUNCTION_WORDS
 
 
 async def normalise_mentions(
@@ -62,12 +70,21 @@ async def _normalised(
 
 
 def _names(line: str, term: str) -> bool:
-    """Whether the line holds at least half of the words of the term, in any inflected form."""
+    """Whether the line holds the words of the term, in any inflected form (STATUS Q105, Q110).
+
+    A term of one or two words needs all of them: `Microsoft Office` does not name
+    `Microsoft Excel`. A longer term needs at least half. A word of one or two characters that is
+    not a function word is a name (`C#`, `R`, `3D`, `10`): it is needed whatever the length.
+    """
     present = _WORD.findall(fold(line))
     words = _WORD.findall(fold(term))
-    words = [word for word in words if len(word) > 2] or words  # not `és`, `a`, `of`
-    found = sum(any(_same_stem(word, other) for other in present) for word in words)
-    return bool(words) and 2 * found >= len(words)
+    words = [word for word in words if word not in _FUNCTION_WORDS] or words
+    if any(len(word) <= 2 and word not in present for word in words):
+        return False
+    longer = [word for word in words if len(word) > 2]
+    found = sum(any(_same_stem(word, other) for other in present) for word in longer)
+    needed = len(longer) if len(longer) <= _SHORT_TERM else (len(longer) + 1) // 2
+    return bool(words) and found >= needed
 
 
 def _same_stem(word: str, other: str) -> bool:

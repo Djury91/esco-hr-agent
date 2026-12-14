@@ -7,6 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from esco_hr_agent.config import ConfigError, RagConstants, Settings
+from esco_hr_agent.domain import MAX_CANDIDATES
 
 LLM_DIGEST = "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
 
@@ -243,3 +244,10 @@ def test_a_password_in_a_url_is_rejected_and_not_echoed(url: str) -> None:
 
     assert "titok" not in str(error.value)
     assert "host" in str(error.value)
+
+
+def test_more_cvs_than_there_are_aliases_is_refused() -> None:
+    """Not cut to five in silence: the candidates are named with the letters A to E."""
+    assert Settings.from_env({"MAX_CVS": str(MAX_CANDIDATES)}).max_cvs == MAX_CANDIDATES
+    with pytest.raises(ConfigError, match="MAX_CVS"):
+        Settings.from_env({"MAX_CVS": str(MAX_CANDIDATES + 1)})

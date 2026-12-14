@@ -65,7 +65,7 @@ foglalkozás 50,6% [42,8; 57,8], készség 49,0% [39,0; 59,0].
   megszűnt. Foglalkozásnál a felhasználó mindig megerősít az 5 jelöltből, LLM-hívás nélkül
   (STATUS Q31, Q43). Készségnél csak a pontos címkeegyezés automatikus, minden más emberi
   megerősítésre vár (STATUS Q32), és a pontos egyezés is csak akkor automatikus, ha a hivatkozott CV-sor is megnevezi a
-  készséget (STATUS Q105, ADR-013). Az M1 ezt megerősítette: 90%-os pontosságú sáv ott sincs; a 15
+  készséget (STATUS Q105, Q110, ADR-013). Az M1 ezt megerősítette: 90%-os pontosságú sáv ott sincs; a 15
   legjobb pontszámú párnak a két félen 73%-a, illetve 67%-a volt helyes.
 - Újrapróbálás csak `insufficient` ítéletnél, `max_attempts` korláttal: foglalkozásnál 2
   (legfeljebb +1 LLM-hívás az újrafogalmazásra), készségnél 1 (nincs LLM).

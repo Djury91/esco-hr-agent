@@ -79,7 +79,7 @@ class Settings(_Frozen):
 
     max_message_chars: int = Field(default=3000, gt=0)
     max_cv_chars: int = Field(default=6000, gt=0)
-    max_cvs: int = Field(default=5, gt=0)
+    max_cvs: int = Field(default=5, gt=0, le=5)  # the aliases are the letters A to E
     recursion_limit: int = Field(default=25, gt=0)
     session_ttl_hours: int = Field(default=24, gt=0)
     prefill_tokens_per_s: float = Field(default=36, gt=0)

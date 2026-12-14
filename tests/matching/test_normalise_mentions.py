@@ -177,8 +177,18 @@ async def test_ac2_exact_label_of_either_term_wins_over_the_cosine(
     ("line", "hu_term", "en_term", "verdict"),
     [
         pytest.param("Receptek pontos követése", "receptek követése", NO_LABEL, "exact", id="all"),
-        pytest.param("Recepteket követtem", "receptek követése", NO_LABEL, "exact", id="inflected"),
-        pytest.param("RECEPTEK alapján főztem", "receptek követése", NO_LABEL, "exact", id="half"),
+        pytest.param(
+            "A recepteket követem", "receptek követése", NO_LABEL, "exact", id="inflected"
+        ),
+        pytest.param(  # `követt-` is not the first two thirds of `követése`: a person decides
+            "Recepteket követtem", "receptek követése", NO_LABEL, "ambiguous", id="other stem"
+        ),
+        pytest.param(
+            "Főzés receptek alapján", "recept szerinti főzés", NO_LABEL, "exact", id="two of three"
+        ),
+        pytest.param(
+            "RECEPTEK alapján főztem", "receptek követése", NO_LABEL, "ambiguous", id="one of two"
+        ),
         pytest.param("I follow recipes", NO_LABEL, "follow recipes", "exact", id="English line"),
         pytest.param(
             "### Szakács, Étterem", "receptek követése", NO_LABEL, "ambiguous", id="title"
@@ -192,7 +202,7 @@ async def test_ac2_exact_label_of_either_term_wins_over_the_cosine(
 async def test_ac2_an_exact_label_counts_only_if_the_line_names_it(
     esco_catalogue: Catalogue, line: str, hu_term: str, en_term: str, verdict: str
 ) -> None:
-    """STATUS Q105: the model chose the term, so the code looks for it in the cited CV line."""
+    """STATUS Q105, Q110: the model chose the term, so the code looks for it in the cited line."""
     rig = make_rig(esco_catalogue, default=found(S3, S4, cos=STRONG))
 
     (mention,) = await normalise_mentions(
@@ -218,9 +228,25 @@ async def test_ac2_an_exact_label_counts_only_if_the_line_names_it(
         pytest.param("C++ fejlesztés", "C#", False, id="C++ is not C#"),
         pytest.param("C++ fejlesztés", "C", False, id="C++ is not C"),
         pytest.param("C nyelv", "C++", False, id="C is not C++"),
+        pytest.param("Microsoft Office használat", "Microsoft Excel", False, id="only the maker"),
+        pytest.param("Microsoft Excel használat", "Microsoft Excel", True, id="maker and product"),
+        pytest.param("Excel és Word", "Word és Excel", True, id="the short word does not count"),
+        pytest.param("Word használat", "Word és Excel", False, id="one of two with a short word"),
+        pytest.param("Java programozás", "C# programozás", False, id="another language"),
+        pytest.param("C# programozás", "C# programozás", True, id="a short name is there"),
+        pytest.param("Angol nyelv, felsőfok", "R nyelv", False, id="not the language R"),
+        pytest.param("Windows Server", "Windows 10", False, id="another version"),
+        pytest.param("finn nyelven beszél", "ír finn nyelven", False, id="speaks, not writes"),
+        pytest.param(
+            "create virtual environments", "create 3D environments", False, id="long term, no 3D"
+        ),
+        pytest.param("3D environments, create", "create 3D environments", True, id="3D is there"),
+        pytest.param("menüt tervez", "menüt tervez ki", True, id="a verb particle may be missing"),
+        pytest.param("Customer insight", "customer's insight", True, id="the English 's"),
+        pytest.param("a Go nyelv", "A", True, id="a name that is also an article"),
     ],
 )
-async def test_ac2_the_signs_of_a_name_are_part_of_it(
+async def test_ac2_the_line_must_hold_the_whole_name(
     esco_catalogue: Catalogue, line: str, term: str, named: bool
 ) -> None:
     rig = make_rig(esco_catalogue, default=found(S4, cos=STRONG))

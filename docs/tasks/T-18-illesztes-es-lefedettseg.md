@@ -40,8 +40,9 @@ Nem része a kártyának:
   az angol lista az `en_term` (`en_query`), a pontos egyezést mindkettőre nézi (T-04 `exact_terms`). A keresés hibáját
   (`ToolUnavailable`) nem nyeli el. A T-16 `ExtractedMention`-jéből itt lesz `domain.Mention`.
 - **AC-2:** Minden említés ítéletet kap (`exact` / `ambiguous` / `insufficient`) és a jelöltlistát
-  koszinusszal. Az `exact` csak akkor marad meg, ha a `hu_term` vagy az `en_term` szavainak legalább fele, szótő szerint, a
-  hivatkozott sorban is megvan; különben `ambiguous`, és csak az egyező készség a jelöltje (STATUS Q105). A `+` és a `#` a név része: a C, a C++ és a C# három külön név. `skills_only` módban nincs `rows`/`gap`; a „javasolt ESCO-készség” az első jelölt.
+  koszinusszal. Az `exact` csak akkor marad meg, ha a `hu_term` vagy az `en_term`, szótő szerint, a hivatkozott sorban is
+  megvan (egy- és kétszavas kifejezésnél minden szó, hosszabbnál legalább a fele; a legfeljebb kétbetűs szavak közül a névelő, kötőszó, igekötő és rag nem számít, a többi név, és mindig kell); különben `ambiguous`, és csak az
+  egyező készség a jelöltje (STATUS Q105, Q110, Q112). A `+` és a `#` a név része: a C, a C++ és a C# három külön név. `skills_only` módban nincs `rows`/`gap`; a „javasolt ESCO-készség” az első jelölt.
 - **AC-3:** A `rows` a foglalkozás **minden** kötelező és opcionális készségére pontosan egy sort ad:
   URI, név (magyar; `lang_fallback` esetén angol, T-02), `required` (kötelező/opcionális), `state`
   (`confirmed` / `pending` / `not_found`), `origin` (`exact` / `user` / `None`), `evidence_lines`.
@@ -153,3 +154,8 @@ előre megadott találatokkal (T-04).
   a szó első kétharmada (legalább 4 betű): a „recepciós” nem „recept”. Az M1 mentett válaszain a termék kódja azt adja, ami a Q105-ben szerepelt: gemma3 3-ból 2,
   qwen3 4-ből 2 megy megerősítésre. 18 szándékosan elrontott változatból 17-et elsőre, a 18.-at egy új tesztsorral fogják meg a tesztek.
 - 2026-12-14, vezénylő: a 7. csomag átnézése után javítva: a „C# fejlesztő” sor eddig a C++-t is megerősítette, mert a szóból kiesett a jel. Előbb a teszt (8 eset).
+- 2026-12-14, vezénylő: Q110 beépítve, előbb a tesztek: egy- és kétszavas kifejezésnél minden szó kell. Egy régi teszteset eredménye a döntés miatt változott („RECEPTEK alapján
+  főztem”), egy másiké a szótőszabály miatt („Recepteket követtem”): mindkettő emberre vár. Az M1 mentett válaszain a 7 pontos egyezésből egy sem marad automatikus.
+- 2026-12-14, vezénylő: a 8. csomag átnézése után javítva: a kód minden legfeljebb kétbetűs szót kihagyott, így a „Java programozás” sor megerősítette a „C# programozás”-t, a „Windows Server” a „Windows 10”-et.
+  Előbb a teszt (10 eset, ebből 5 bukott). Mérés a valódi ESCO-címkéken: 20 000 kifejezés, egyenként 10 olyan sorral, amellyel van közös szava: a régi szabály 42 559 párt fogadott el, az új 42 040-et, új elfogadás nincs;
+  mind a 118 488 címke megnevezi önmagát (STATUS Q112).

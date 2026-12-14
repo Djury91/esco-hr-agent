@@ -49,25 +49,42 @@ def _read(deps: Deps, ref: str) -> str:
         raise _RejectionError(rejected(messages.REJECTED)) from None
 
 
-def _mask_cv(deps: Deps, cv_id: str) -> tuple[MaskedCv, list[PiiFinding]]:
-    """One CV, masked and checked; protected attributes go before the masking, so the numbering
+def _masked(cv_id: str, raw: str, limit: int) -> tuple[MaskedCv, list[PiiFinding]]:
+    """One raw CV, masked and checked; protected attributes go before the masking, so the numbering
     of the placeholders is the same for two CVs that differ only in those attributes."""
+    status = check_raw_cv(cv_id, raw, limit)
+    if status is not None:
+        raise _RejectionError(status)
+    cleaned, _ = remove_protected(raw)
+    result = mask_pii(cleaned, source=f"cv:{cv_id}")
+    cv = build_masked_cv(cv_id, result.text, dict(result.counts))
+    status = check_cv(cv, limit)
+    if status is not None:
+        raise _RejectionError(status)
+    return cv, list(result.findings)
+
+
+def masked_cv_or_none(cv_id: str, raw: str, limit: int) -> MaskedCv | None:
+    """The CV as the guard sends it on, or `None` when the guard would reject it.
+
+    The API uses it at the upload to look the CV up in the extraction cache by the very text the
+    model would get.
+    """
+    try:
+        return _masked(cv_id, raw, limit)[0]
+    except _RejectionError:
+        return None
+
+
+def _mask_cv(deps: Deps, cv_id: str) -> tuple[MaskedCv, list[PiiFinding]]:
+    """One CV of the request, read from the raw store, masked and checked."""
     if not is_plain_id(cv_id):
         raise _RejectionError(rejected(messages.UNKNOWN_CV_ID))
     try:
         raw = deps.raw_store.get_text(cv_id)
     except KeyError:
         raise _RejectionError(rejected(messages.unknown_cv(cv_id))) from None
-    status = check_raw_cv(cv_id, raw, deps.settings.max_cv_chars)
-    if status is not None:
-        raise _RejectionError(status)
-    cleaned, _ = remove_protected(raw)
-    result = mask_pii(cleaned, source=f"cv:{cv_id}")
-    cv = build_masked_cv(cv_id, result.text, dict(result.counts))
-    status = check_cv(cv, deps.settings.max_cv_chars)
-    if status is not None:
-        raise _RejectionError(status)
-    return cv, list(result.findings)
+    return _masked(cv_id, raw, deps.settings.max_cv_chars)
 
 
 def _guard(request_message: str, cv_ids: list[str], deps: Deps) -> dict[str, Any]:

@@ -200,6 +200,15 @@ class CollectionReport:
 # The store ---------------------------------------------------------------------------------------
 
 
+def connect(url: str, timeout_s: int) -> QdrantClient:
+    """A client of the Qdrant server at `url`; every part of the product connects through this.
+
+    No proxy of the environment: the queries go to the configured address only. No version check:
+    it would make a request of its own that does follow the proxy, and both versions are pinned.
+    """
+    return QdrantClient(url=url, timeout=timeout_s, trust_env=False, check_compatibility=False)
+
+
 class VectorStore:
     """One Qdrant collection of cosine vectors (384 dimensions by default), a point per concept."""
 
