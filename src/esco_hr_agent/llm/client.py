@@ -160,6 +160,9 @@ class LLMClient:
             model=self._backend.model,
             digest=self._backend.digest,
             outcome=outcome,
+            prompt_eval_duration=raw.prompt_eval_duration,
+            eval_duration=raw.eval_duration,
+            load_duration=raw.load_duration,
         )
         calls.append(record)
         log = call_log.get()

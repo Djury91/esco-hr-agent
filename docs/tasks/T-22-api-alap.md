@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-07, T-11, T-12, T-15, T-17 |
 | Állapot | new |
-| Ág | `feat/t-22-api-alap` |
+| Ág | `feat/cs-08-modell-es-api` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.4, 11.1, 12.1, 13 (indítási hibák), 14.1 (Adatáramlás, Megőrzés); ADR-011 |
 
 ## Cél
@@ -124,6 +124,8 @@ ideiglenes `app-state`).
   utóbbi első hívása a teljes gyűjteményt végigolvassa (kb. 0,5 s); a sikeres ellenőrzést megjegyzi, a sikertelent
   megismétli, tehát a `/ready` újrahívható. Az elavult (más tartalmú) pontot nem veszi észre, azt az `ingest` javítja.
 
+- A T-07-ből: a `warm_up()` nem dob hibát; a `not_ready_reason()` magyar mondat, mehet a `reasons`-be. Ha az Ollama később indul, mint az API, a bemelegítést háttérfeladat ismételje, amíg sikerül. A `chat` bemelegítés nélkül is
+  hívható, ezért a hibás digestet a futtató végpontok 503-a zárja ki (AC-9), nem a háttér. Az `is_ready()` a legutóbbi bemelegítés eredménye: ha a modell később leáll, a futás `LlmUnavailable`-t kap.
 - A T-17-ből: a gyorsítótár a törölt munkamenetek azonosítóját megjegyzi, hogy a kinyerés közben törölt munkamenet késve érkező eredménye ne maradjon
   meg. Ezért azonosítót soha nem szabad újra kiadni (véletlen, pl. UUID); a lista munkamenetenként néhány tíz bájt.
 

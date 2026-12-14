@@ -81,6 +81,9 @@ class RawChat:
     queue_ms: int
     duration_ms: int
     server_errors: tuple[ServerError, ...] = ()
+    prompt_eval_duration: int = 0
+    eval_duration: int = 0
+    load_duration: int = 0
 
 
 @pydantic_dataclass(frozen=True, slots=True)
@@ -90,6 +93,9 @@ class LlmCallRecord:
     `outcome` is `ok` (usable answer), `invalid` (answer rejected, a repair may follow) or
     `unavailable` (the backend raised `LlmUnavailable`; the tokens are 0, `duration_ms` is the
     lost time).
+
+    The three durations are the counters of the model server in nanoseconds (prefill, decode and
+    model load); they are 0 for the mock. The load test needs them for the prefill / decode ratio.
     """
 
     prompt_name: str
@@ -103,6 +109,9 @@ class LlmCallRecord:
     model: str
     digest: str
     outcome: CallOutcome = "ok"
+    prompt_eval_duration: int = 0
+    eval_duration: int = 0
+    load_duration: int = 0
 
 
 class LlmError(Exception):

@@ -205,6 +205,9 @@ def _trace_event(node: str) -> TraceEvent:
         model="mock",
         digest="mock-digest",
         outcome="invalid",
+        prompt_eval_duration=3_300_000_000,
+        eval_duration=2_500_000_000,
+        load_duration=15_000_000,
     )
     return TraceEvent(
         node=node,

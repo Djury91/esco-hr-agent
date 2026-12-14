@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-01, T-03 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-08-modell-es-api` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8 (Beállítások), 8.1 (időkorlát), 8.2, 13; ADR-007, ADR-012; `local-llm` skill |
 
@@ -98,3 +98,10 @@ Nem része a kártyának:
 ## Napló
 
 - 2026-12-14, vezénylő: a kártya a mai kódhoz és a DESIGN 8.1 új számaihoz igazítva (AC-2 utolsó sora, adatvédelem, megszakítás).
+- 2026-12-14, implementáló (solo): kész; előbb a tesztek (hiányzó modul miatt buktak), aztán a kód. `llm/ollama.py` (`OllamaBackend`, `call_timeout_s`, saját sor), `factory.py` bekötve. A `RawChat` és az `LlmCallRecord` három új számlálót kapott (`prompt_eval_duration`, `eval_duration`, `load_duration`, ns, alap 0); az `eval_count` és a `prompt_eval_count` a meglévő `output_tokens` és `prompt_tokens`. Teszt: `test_timeout.py` (AC-2), `test_ollama_backend.py` (AC-1, 3–8, adatvédelem, sor, megszakítás), `test_ollama_real.py` (AC-9, `llm` jelölő, még nem futott).
+  Döntések: a sor saját szál-zárral készült (nem asyncio-zárral), hogy több eseményhurok között is egy helyet adjon, és a megszakított várakozó átadja a helyét; hívásonként új `httpx.AsyncClient` (a megosztott kapcsolat egy hurokhoz kötött); a kérés törzse ASCII-JSON (egy magányos szurrogát ne dobjon `UnicodeEncodeError`-t); a hibás 5xx törzse sosem kerül a rekordba, a `ServerError.message` rögzített szöveg; a `warm_up()` nem dob, az okot az `is_ready()` mellett a `not_ready_reason()` adja; eltérő digestnél a bemelegítő hívás el sem indul. Módosított meglévő tesztek (a kártya tette igazzá): `test_client.py` (az „ollama nincs megvalósítva” teszt törölve), `test_mock_backend.py` és `test_checkpoint.py` (a mezőlisták), `tests/support/graph_state.py` (az új mezők kitöltése).
+  Leggyengébb pont: az `/api/tags` és az `/api/chat` válasz alakja a spike-kódból és a dokumentációból van, élőben nem ellenőrizve; az AC-9 futtatása dönti el.
+- 2026-12-14, vezénylő: átnéztem, és valódi gemma3-mal is kipróbáltam (Ollama 0.40.21). Az AC-9 teszt zöld; az `/api/chat` és az `/api/tags` alakja és a digest (előtag nélkül) az, amire a kód épül; egy
+  8 s után megszakított hívás után a szerver azonnal szabad (a következő hívás 1,2 s). Előbb teszttel javítva: a HTTP-kliens hívásonként 0,4–0,5 s-ig olvasta a tanúsítványokat, közben az eseményhurok állt, és ez
+  sorban állásnak látszott (most egyszer olvassa, a `queue_ms` üres sornál 0); a bemelegítő hívás saját, 120 s-os korlátot kapott a modell betöltése miatt; a kapcsolódás korlátja 10 s; az AC-9 teszt nem `docker` jelölésű,
+  hogy a `poe test-manual` ne indítson modellt. 27 szándékosan elrontott változatból 24-et elsőre elkaptak a tesztek, a maradék 3-ra új teszt készült.

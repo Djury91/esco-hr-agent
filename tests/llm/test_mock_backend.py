@@ -52,6 +52,9 @@ def test_raw_chat_and_record_fields() -> None:
         "queue_ms",
         "duration_ms",
         "server_errors",
+        "prompt_eval_duration",
+        "eval_duration",
+        "load_duration",
     ]
     assert field_names(ServerError) == ["code", "message", "lost_ms"]
     assert set(field_names(LlmCallRecord)) >= {
