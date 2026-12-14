@@ -132,6 +132,66 @@ Fixture: T-30 naptárak, T-25 demo CV-k vagy a T-15 kis CV-k, rögzített `today
 - A T-32-ből: a `confirmation_text` a fel nem használt részeket is felsorolja, ezt akkor is ki kell írni, ha nincs nap, napszak és hét („kedden este” kérésnél
   is nappali időpontok jönnek). A `mismatch` és a `replaced` a nyomkövetésbe kerül, a `fallback_reason` a válasz megjegyzésébe.
 
+## Pontosítások (a kész kódhoz igazítva, 2026-12-14)
+
+Az alábbiak felülírják a fenti AC-k érintett részeit. A kártya két lépésben készül, ugyanazzal a tesztkészlettel: **A) gráf** (`tests/graph`), **B) API** (`tests/api`,
+`tests/tools/test_registry.py`).
+
+**Kihez szól az interjú (Q118)**
+
+- Egy interjú egy jelöltről szól. Egy CV-nél ő az. Több CV-nél az, akit az üzenet megnevez; ezt **kód olvassa ki** egy zárt szólistával (`graph/candidate_ref.py`): „B jelölt”,
+  „a második jelölt / önéletrajz”, „2. jelölt”, „cv-2”, ragozva is. A modell `target_candidate` értéke csak összevetés: ha az üzenetben nincs ilyen szó, kiesik.
+- A függvény: `candidate_positions(message: str) -> tuple[int, ...]`, a megnevezett jelöltek sorszáma 1-től, ismétlés nélkül, az üzenet sorrendjében; a CV-k számát nem ismeri. A `plan`
+  akkor fogadja el, ha pontosan egy sorszám van, és van ilyen CV; egyetlen feltöltött CV-nél a sorszám nem számít. Teszt: `tests/graph/test_candidate_ref.py`.
+- Több CV és nincs megnevezett jelölt (vagy kettő is van): `needs_input`, keresés és kinyerés nélkül: „Melyik jelölttel készüljön az interjú? Írja meg például így: a B jelölttel.”
+  Így nem fut percekig tartó kinyerés olyan CV-n, amelyre nincs szükség.
+- A `plan` a feloldott azonosítót írja a `Plan.target_candidate` mezőbe (egy CV-nél is). A `candidate_sends` `interview_prep`-nél csak ezt az egy ágat indítja; az alias a feltöltési
+  sorrend szerinti marad („B jelölt”). A `build_subtasks` is ezt az egy jelöltet sorolja; CV nélkül nincs „jóváhagyás” lépés, hiányzó munkakörnél csak „válasz”.
+- A felület (T-36) és a terheléses kliens a `cv_ids` mezőben egyetlen azonosítót küld, ekkor nincs mit kérdezni.
+
+**`Deps` és a beállítások**
+
+- A `Deps` új mezői: `outbox: Outbox`, `calendars: tuple[Calendar, ...]`, `contact_of: Callable[[str], str | None]` (a `CvStore.resolve_contact`), `now: Callable[[], datetime]`
+  (`Europe/Budapest`). Módosul: `graph/deps.py`, `api/ready.py` (`_build_deps`, `FEATURES`), `api/app.py` (az outbox megnyitása és zárása: `state_dir/outbox.sqlite`), `api/deps.py`,
+  `tests/support`. Az óra a `DepsOverride.clock`-ból jön, hogy a teszt rögzíthesse a napot.
+- A naptárak a `data_dir/synthetic/calendars/*.yaml` fájlok, induláskor egyszer beolvasva. `CalendarError` vagy üres mappa: a `/ready` okot ír, a gráf nem indul (zárt hibázás).
+
+**`prepare_interview`**
+
+- `draft_id` = a kérés `message_ref` azonosítója és a `cv_id` (`msg_…:cv_…`): futásonként és jelöltenként egyedi, véletlen, és nem kell hozzá a szál azonosítója.
+- A megkötést a `masked_message` szövegéből a `resolve_constraints(…, plan.constraints, today, intent=…)` adja. A `plan` a nyers javaslatot csak `interview_prep`-nél teszi a tervbe.
+- `interview_options.interviewers` a naptárak `owner` nevei; üresen mindhárom számít. A levélbe a választott időpont `participants` nevei kerülnek (ezek a kiválasztottak). A `duration_min` korlátja az API-n kötelező: óriási értéknél a kereső `OverflowError`-t dobna. `highlighted` a kérdésekhez megy (`questions_for`).
+- A kérdések a `not_found` kötelező készségekre szólnak (`skills_to_ask`), CV nélkül a foglalkozás kötelező készségeire (`skills_of_occupation`). A `pending_count` a válaszban is megjelenik.
+- Piszkozat csak akkor készül, ha van jelölt és van időpont. Az értékelhetetlen jelölt (`llm_error`, `unreadable`) nem kap kérdést sem.
+
+**`approve_and_send`**
+
+- Az `interrupt` payloadja: `type: "approval"`, `alias`, `draft` (`subject`, `body`, `draft_hash`, `recipient_placeholder`), `has_recipient`, `questions` (készség neve, kérdés, forrás),
+  `pending_count`, `day_confirmation`, `slots`. A felhasználó így a kérdéseket is látja, mielőtt dönt (DESIGN 9.1). A `has_recipient` a maszkolt CV `pii_counts` mezőjéből jön
+  (van-e `EMAIL`), tehát a nyers cím nélkül tudható, hogy lesz-e kinek küldeni.
+- **A szerkesztett levélben az „Időpont: …” sornak változatlanul benne kell maradnia (Q119).** Különben olyan időpontra menne meghívó, amelyet a kód nem ellenőrzött, és a kimenő
+  levelek listája mást mutatna. Másik időponthoz új kérés kell („szerdán délelőtt”). Hiba: 422, `edited_body`, `time_line_changed`.
+- Az `interrupt()` visszatérése után **semmi nem dobhat kivételt**, mert a LangGraph a folytatási értéket eltárolja, és minden későbbi folytatásnál újra azt adná vissza. A küldés várható hibái
+  a válaszba kerülnek, a `sent` üres marad:
+  - `NoRecipient`: „A meghívót nem küldtem el: a CV-ben nincs e-mail-cím.”, és a jóváhagyott szöveg megjelenik, hogy másolható legyen;
+  - `OutboxBusyError`: „A meghívót most nem tudtam elküldeni. Kérje újra az interjú előkészítését.” (a fenti, T-31-ből jövő „ugyanaz a jóváhagyás újra beküldhető” megjegyzés ezzel érvényét veszti);
+  - az időpont a jóváhagyásig elmúlt (a munkamenet 24 óráig él): „A meghívót nem küldtem el: az időpont már elmúlt.”;
+  - `ApprovalRequired`: `fatal` hibajegyzet, ilyen csak programhibánál fordulhat elő.
+- A küldés munkaszálon fut (`asyncio.to_thread`), mert a zárt fájlra 10 másodpercig várhat. Ha a kapcsolat küldés közben szakad meg, és a felhasználó újra folytat, a `find` az első nyugtát adja.
+
+**API (B lépés)**
+
+- `ResumeBody.approval`: `decision`, `draft_hash`, `edited_body` (legfeljebb 5 000 karakter), más mező tiltott. A folytatás **előtt** ellenőrizve: a kérdés típusa `approval`, a hash a
+  felajánlotté, a szerkesztett törzs nem üres, kódolható, és benne van az időpont sora. Elutasításnál az `edited_body` nem számít.
+- `interview_options` ellenőrzése a `POST …/messages`-nél: `interviewers` ismert nevek, legfeljebb 5, ismétlés nélkül; `duration_min` 15–240; `highlighted` legfeljebb 5 URI. Hiba: 422.
+- `GET /v1/interviewers`: a naptárak neveinek listája (a T-36 választójához). `GET /v1/outbox`: tárgy, időpont, nyugta, helyőrző; cím, törzs és `cv_id` nélkül.
+- A `final` esemény kap egy `interview` mezőt (vagy `null`): `alias`, kérdések forrással, `pending_count`, `day_confirmation`, időpontok, `sent_at`. A felület ebből rajzolja az interjú-lapot (T-36).
+- A munkamenet törlése (`erase_session`): a futás leállítása után, a tárból törlés **előtt** `outbox.forget_candidates(<a munkamenet CV-i>)`, munkaszálon.
+
+**Sorrend**
+
+- A `DemoMockBackend` szabálya (AC-15 első fele) a 10. csomag összevonása után készül, mert a `demo_mock.py` abban van. A szabály a blokk számozott készségeiből egy-egy egyszerű kérdést ír.
+
 ## Napló
 
 - (üres)

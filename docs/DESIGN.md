@@ -166,7 +166,7 @@ flowchart TD
   resolve_occupation -->|nincs megbízható egyezés| compose_answer
   resolve_occupation -->|pontos címkeegyezés<br/>vagy jelöltlista| select_occupation
   select_occupation -->|job_profile vagy „egyik sem”| compose_answer
-  select_occupation -->|cv_match / interview_prep:<br/>Send × N CV| assess_candidate
+  select_occupation -->|cv_match: Send × N CV<br/>interview_prep: a megnevezett jelölt| assess_candidate
   select_occupation -->|interview_prep CV nélkül| prepare_interview
   assess_candidate -->|interview_prep| prepare_interview
   assess_candidate -->|cv_skills / cv_match| compose_answer
@@ -231,7 +231,7 @@ egy címkét javasol (`plan.intent`), amelyet a router az engedélyezett halmazz
 | `guard_input` | egyébként | `plan` |
 | bármelyik | végzetes hiba (`errors` bármelyik eleme `fatal`) | `compose_answer` |
 | `plan` | `intent == out_of_scope` | `compose_answer` |
-| `plan` | a szándékhoz hiányzik a CV vagy a munkakör | `compose_answer` (megmondja, mi hiányzik) |
+| `plan` | a szándékhoz hiányzik a CV vagy a munkakör, vagy az interjúhoz több CV közül nincs megnevezve a jelölt | `compose_answer` (megmondja, mi hiányzik) |
 | `plan` | `job_profile`, vagy `cv_match` / `interview_prep` új munkakörnévvel (`job_title`) | `resolve_occupation` |
 | `plan` | `cv_match` vagy `interview_prep`, nincs új munkakörnév, de van `session_occupation_uri` | `select_occupation` |
 | `plan` | `request.reselect` („módosítom”), bármelyik fenti szándéknál | `resolve_occupation` (a listához új találatok kellenek) |
@@ -240,13 +240,17 @@ egy címkét javasol (`plan.intent`), amelyet a router az engedélyezett halmazz
 | `resolve_occupation` | `exact` vagy `ambiguous` | `select_occupation` (`exact`: elfogad, de „módosítom”-mal felülírható; `ambiguous`, `reselect`, vagy ha a `job_title` nincs a szövegben: visszakérdez) |
 | `select_occupation` | a felhasználó az „egyik sem” lehetőséget választotta | `compose_answer` |
 | `select_occupation` | `job_profile` | `compose_answer` |
-| `select_occupation` | `cv_match` / `interview_prep` CV-vel | `assess_candidate` × N (`Send`) |
+| `select_occupation` | `cv_match` CV-vel | `assess_candidate` × N (`Send`) |
+| `select_occupation` | `interview_prep` CV-vel | `assess_candidate` × 1 (`Send`, csak a megnevezett jelölt) |
 | `select_occupation` | `interview_prep` CV nélkül | `prepare_interview` (a kötelező készségekre kérdez) |
 | `assess_candidate` | `interview_prep` | `prepare_interview` |
 | `assess_candidate` | egyébként | `compose_answer` |
 | `prepare_interview` | nincs értékelhető jelölt, vagy nincs közös időpont | `compose_answer` |
 | `prepare_interview` | van piszkozat | `approve_and_send` |
 | `approve_and_send` | mindig (jóváhagyva, elutasítva) | `compose_answer` |
+
+Egy interjú egy jelöltről szól (STATUS Q118). Több CV-nél az üzenetben megnevezett jelöltet kód olvassa ki („a B
+jelölttel”, „a második önéletrajz”); ha nincs ilyen, a válasz visszakérdez, és semmilyen CV-feldolgozás nem indul.
 
 Három emberi pont van. Kettő megállítja a futást (`interrupt`), a harmadik a futás után jön:
 
@@ -261,7 +265,9 @@ Három emberi pont van. Kettő megállítja a futást (`interrupt`), a harmadik 
 - **Jóváhagyás** (`approve_and_send`): a piszkozatot és annak hash-ét mutatja. Folytatás csak
   `{"decision": "approve" | "reject", "draft_hash": …, "edited_body": …}` értékkel lehetséges;
   küldés csak akkor történik, ha a döntés `approve` és a hash a jelenlegi piszkozathoz tartozik. Ha a
-  felhasználó átírta a szöveget, a küldés az átírt piszkozat új hash-ével megy.
+  felhasználó átírta a szöveget, a küldés az átírt piszkozat új hash-ével megy. Az „Időpont: …” sor nem
+  írható át (STATUS Q119): olyan időpontra menne meghívó, amelyet a kód nem ellenőrzött. Másik időponthoz új
+  kérés kell; a sor hiánya vagy változása 422-es hiba.
 - **Készség-megerősítés** (a `cv_match` után, nem `interrupt`; STATUS Q44): a futás a háromállapotú
   listával véget ér, a felhasználó kötegben erősít meg, és kód számol újra (11.3).
 
