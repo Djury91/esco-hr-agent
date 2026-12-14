@@ -10,10 +10,12 @@ candidates were false (`spikes/summary-prompt`), so the model writes about no ca
 
 `vet_summary` keeps the sentences that the facts support (`guards/citations.py`) and adds the two
 rules of the card: a sentence with a link is dropped, and so is the last sentence of a reply that
-was cut off at the token limit, even if it looks whole. A dropped sentence is only counted: its
-text is not kept, so it cannot reach the answer, the state or a log.
+was cut off at the token limit, even if it looks whole. Links are found before the text is split:
+the dots of an address look like sentence ends, and its tail would stay as a sentence. A dropped
+sentence is only counted: its text is not kept, so it cannot reach the answer, the state or a log.
 """
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from itertools import islice
@@ -23,6 +25,7 @@ from esco_hr_agent.domain import OccupationRef
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.state import AgentState
+from esco_hr_agent.guards.characters import latin_look_alikes, plain_form, without_hidden
 from esco_hr_agent.guards.citations import (
     DropReason,
     check_summary,
@@ -35,7 +38,13 @@ from esco_hr_agent.llm.prompts import tagged
 MAX_FACTS: Final = 12
 URI_IN_SUMMARY: Final = "uri_in_summary"
 _DESCRIPTION_LIMIT: Final = 300
-_LINK_MARKS: Final = ("://", "www.")
+#: stands for a link in the split text; a sentence that holds it is dropped
+_LINK_MARK: Final = "://"
+_TOKEN: Final = re.compile(r"\S+")
+#: an address in one run of characters: a scheme, `www.`, an e-mail, a domain, a path on a host
+#: (not `ASP.NET`, `szakács/séf` or `Kft./Bt.`)
+_LINK: Final = re.compile(r"://|www\.|\w@\w|\w\.(?:com|eu|hu|info|org)(?!\w)|\w\.[^\W\d_]{2,}/\w")
+_CLOSING: Final = ".,;:!?)"
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,20 +127,23 @@ class Vetted:
     notice: str
 
 
-def _has_link(sentence: str) -> bool:
-    folded = sentence.casefold()
-    return any(mark in folded for mark in _LINK_MARKS)
+def _marked(token: re.Match[str]) -> str:
+    """The mark and the closing punctuation instead of a link, any other token as it is."""
+    read = "".join(map(plain_form, without_hidden(token[0])))
+    if _LINK.search(latin_look_alikes(read).casefold()) is None:
+        return token[0]
+    return _LINK_MARK + read[len(read.rstrip(_CLOSING)) :]
 
 
 def vet_summary(text: str, truncated: bool, facts: Mapping[int, str]) -> Vetted:
     """Keep the sentences of `text` that the shown `facts` support; count and name the others."""
-    sentences = split_sentences(text)
+    sentences = split_sentences(_TOKEN.sub(_marked, text))
     reasons: list[str] = []
     if truncated and sentences:
         reasons.append(DropReason.TRUNCATED.value)
         sentences = sentences[:-1]
-    reasons.extend(URI_IN_SUMMARY for sentence in sentences if _has_link(sentence))
-    plain = [sentence for sentence in sentences if not _has_link(sentence)]
+    plain = [sentence for sentence in sentences if _LINK_MARK not in sentence]
+    reasons.extend([URI_IN_SUMMARY] * (len(sentences) - len(plain)))
     checked = check_summary("\n".join(plain), facts)
     reasons.extend(drop.reason.value for drop in checked.dropped)
     return Vetted(

@@ -44,11 +44,11 @@ Nem része a kártyának:
   nincs foglalkozás, nincs `gap`, nincs lefedettség és nincs megerősítés.
 - **AC-5:** A válasz CV-nként a javasolt ESCO-készségeket mutatja a bizonyító CV-sorral és az URI-val,
   „javaslat” felirattal; az `insufficient` említések az „egyeztetés nélküli” listában.
-- **AC-6:** Az összefoglaló (`summary.v1`) a `cv_skills` esetén fut (DESIGN 9.1: `2N + 2` alap hívás: `plan`,
-  CV-nként kinyerés és folytatás, összefoglaló), a T-20 ellenőrzéssel.
+- **AC-6 (negatív):** A modell a `cv_skills`-nél sem ír összefoglalót (STATUS Q109): a `summary.v1` hívásszáma 0, a `build_facts` üres. A DESIGN 9.1
+  szerint `2N + 1` alap hívás: `plan`, CV-nként kinyerés és folytatás.
 - **AC-7 (negatív):** `cv_skills` CV nélkül → `needs_input`; N CV közül az egyik `llm_error` → a többi eredménye
   megvan.
-- **AC-8:** Gyorsítótárból kiszolgált CV-nél a hívásszám 2 (`plan`, összefoglaló) — a T-17 gyorsítótár hatása.
+- **AC-8:** Gyorsítótárból kiszolgált CV-nél a hívásszám 1 (`plan`) — a T-17 gyorsítótár hatása.
 - **AC-9:** A `features` kiegészül `cv_skills`-szel; mind a négy szándék elérhető. Az `extract_cv_text` bekerül a
   `langchain_tools`-ba (T-24).
 - **AC-10 (negatív, adatvédelem):** A PDF-ből kinyert szöveg nyersen a CV-tárba kerül, és csak a
@@ -63,7 +63,7 @@ Nem része a kártyának:
 | AC-3 | `tests/api/test_pdf_upload.py` | sikeres; olvashatatlan 422 | mock |
 | AC-4 | `tests/graph/test_cv_skills_e2e.py` | a keresés szűrő nélkül; `select_occupation` nem fut | mock |
 | AC-5 | `tests/graph/test_cv_skills_e2e.py` | a válasz tartalma | mock |
-| AC-6 | `tests/graph/test_cv_skills_e2e.py` | hívásszám 2N + 2 | mock |
+| AC-6 | `tests/graph/test_cv_skills_e2e.py` | hívásszám 2N + 1, `summary.v1` nincs | mock |
 | AC-7 | `tests/graph/test_cv_skills_e2e.py` | CV nélkül; egy hibás jelölt | mock |
 | AC-8 | `tests/graph/test_cv_skills_e2e.py` | gyorsítótár | mock |
 | AC-9 | `tests/graph/test_cv_skills_e2e.py` | mind a négy szándék elérhető | mock |
@@ -79,7 +79,7 @@ Fixture: `tests/fixtures/pdf/` — a tesztben generált (pl. `reportlab`-szerű 
 - A szintetikus PDF-et a teszt generálja, nagy bináris nem kerül a repóba (`*.pdf` git-ignorált).
 
 - A T-19-ből: a `candidate_sends` a `cv_skills` útvonalra már jó, de a `build.py` `plan` elágazásának céllistájából az `assess_candidate` hiányzik; a csomópont `skills_only`
-  módban üres `rows`-t és `None` `gap`-et ad. **Figyelem (P1 mérés, Q107):** az ellenőrző nem látja, kiről szól egy szám vagy készség, ezért a modell személyről írt mondata hamis is lehet; a `summary.v1` prompt csak foglalkozásra készült. Az AC-6 sorsa: Q109. A T-21-ből: az összefoglaló tényeit a `build_facts` bővítése adja (CV-szöveg ne kerüljön bele, csak ESCO-megnevezés).
+  módban üres `rows`-t és `None` `gap`-et ad. A `build_facts`-ot nem kell bővíteni (Q109).
 
 ## Napló
 

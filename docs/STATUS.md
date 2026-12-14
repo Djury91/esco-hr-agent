@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–6. csomag kész; a 7. csomagból a T-19 megvalósítva, a T-21 is megvalósítva; a csomag átnézése következik | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–7. csomag kész; a 8. csomag (T-07, T-22) következik | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -36,9 +36,9 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
 | T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
 | T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
-| T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | implemented | `feat/cs-07-ertekeles-es-valasz` | – |
+| T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | done | `feat/cs-07-ertekeles-es-valasz` | 2026-12-14, csomag-átnézés után |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
-| T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | implemented | `feat/cs-07-ertekeles-es-valasz` | – |
+| T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | done | `feat/cs-07-ertekeles-es-valasz` | 2026-12-14, csomag-átnézés után |
 | T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |
 | T-23 | API: üzenet, SSE, folytatás, futás-lekérdezés (1. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/t-23-api-futtatas-sse` | – |
 | T-24 | Készség-megerősítés végpont, `esco_lookup`, `/v1/esco` (1. szelet) | M | T-18, T-22, T-23 | new | `feat/t-24-megerosites-es-esco-vegpont` | – |
@@ -183,12 +183,13 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q106 | A `prompts/summary.v1.md` fájlt a vezénylő hozza létre (az implementáló írását az eszköz elutasította); a példamondat `[31]`-re hivatkozik, mert tény legfeljebb 12 van, így egy átmásolt példa mindig kiesik. | T-21 |
 | Q107 | A `cv_match`-ben a modell nem ír összefoglalót: a megtartott mondatok között hamis is volt (P1: 27-ből 6), mert az ellenőrző nem látja, melyik jelölté a szám. Az „Összehasonlítás” szakasz sablonból mondja meg ugyanazt. A `summary_requested` mező és a tervezett gomb törölve. A Q86 első felét módosítja. | T-21, T-23, T-27, T-45, DESIGN 8.3, 9.1 |
 | Q108 | A `summary.v1` prompt: egy mondat egy tény, több mondatos példával. Foglalkozásnál 47 mondatból 47 marad meg, az elsővel 29-ből 14. | T-21, DESIGN 8.3 |
+| Q109 | A `cv_skills`-nél sem ír a modell összefoglalót: az is személyről szólna, ugyanazzal a hibalehetőséggel. A válasz a CV-nkénti táblázat, kódból. | T-34, DESIGN 4.2, 8.3, 9.1 |
 
 ### Nyitott
 
 | ID | Javaslat | Hol |
 |---|---|---|
-| Q109 | A `cv_skills`-nél se írjon a modell összefoglalót: ott is személyekről szólna, ugyanazzal a hibalehetőséggel. A válasz a CV-nkénti táblázat, kódból. CV-kérésenként egy hívással (kb. 35 s) kevesebb. | T-34, DESIGN 4.2, 9.1 |
+| Q110 | A Q105 szigorítása: egy- és kétszavas kifejezésnél **minden** szó legyen benne a CV-sorban, ne csak a fele. Most a „Microsoft Office használat” sor ember nélkül megerősíti a „Microsoft Excel”-t, ha a modell azt írta hozzá. Ára: az M1 12 CV-jén a megmaradt automatikus megerősítések (gemma3 1, qwen3 2) is kézi döntésre várnának, pedig azok helyesek. | T-18, ADR-013, DESIGN 6.2 |
 
 ### A felhasználó teendője (nem döntés)
 
@@ -199,5 +200,5 @@ Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkész�
 1. **F1 lezárva** (Q90). A terv: `docs/DESIGN.md`, a döntések: `docs/adr/`, a mérések és nyers adataik: `spikes/` (összefoglaló: `spikes/README.md`).
 2. **F2 lezárva** (Q91–Q94): 48 kártya, 19 munkacsomag, a terv 21 pontosítása átvezetve a DESIGN-ba.
 3. **F3 folyamatban:** csomagonként egy ág és egy PR (`docs/tasks/README.md`). A 13 garancia-kártyánál test-engineer → implementer; a `solo` kártyáknál az implementer írja a tesztet is, a kód előtt. A csomag végén egy code-reviewer, utána a vezénylő futtatja a `poe check`-et, és összevon. A járó váz (2. csomag), a valódi ESCO-adat (3. csomag) a hibrid kereső a betöltővel (4. csomag) és a három őr (maszkolás, bemeneti kapu, hivatkozás-ellenőrző; 5. csomag) kész. Minden csomag után a vezénylő összeveti a kész függvényszignatúrákat a következő kártyákkal, mert azok prózában írják le őket.
-4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 9 óra, két éjszaka (DESIGN 15.4, 16.1).
+4. **F4:** értékelés (16 kérdés, három futás, qwen3-instruct abláció) és terheléses teszt, kb. 8,5 óra, két éjszaka (DESIGN 15.4, 16.1).
 5. **Gép:** 6 GB-os WSL VM, 8–16 GB-os lapozófájl (Q75, Q77). Hosszú modellfutást ne a Claude Code háttérfolyamataként indíts: alacsony memóriánál leállítja (Q89); rövid, folytatható szakaszokban, előtérben fut. Az Ollama-kötetben a gemma3 és a qwen3-instruct van.

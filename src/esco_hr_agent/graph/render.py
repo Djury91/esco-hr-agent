@@ -153,7 +153,9 @@ def _reason(candidate: CandidateAssessment) -> str | None:
     if gap is None:
         return messages.reason_not_assessed(candidate.alias)
     if gap.essential_pending:
-        return messages.reason_waiting(candidate.alias, len(gap.essential_pending))
+        return messages.reason_waiting(
+            candidate.alias, len(gap.essential_pending), not fully_read(candidate)
+        )
     if candidate.unread_lines:
         return messages.reason_half_read(candidate.alias)
     return messages.reason_no_skill(candidate.alias)

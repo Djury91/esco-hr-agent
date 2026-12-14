@@ -43,7 +43,7 @@ from esco_hr_agent.domain import Answer
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.extraction.cache import StoredCache
 from esco_hr_agent.graph import messages
-from esco_hr_agent.graph.facts import build_facts
+from esco_hr_agent.graph.facts import build_facts, vet_summary
 from esco_hr_agent.guards.citations import NOTICE_NOTHING_KEPT, check_summary
 from esco_hr_agent.llm.base import LlmContextOverflow, LlmError, LlmUnavailable
 from esco_hr_agent.llm.mock import MockReply
@@ -178,6 +178,14 @@ BAD_SENTENCES = {
     "forbidden_phrase": "Az ételkészítés Kalapácsfej-szerű feladat, nem javaslom [1].",
     "uri_in_summary": "Az ESCO oldala www.kalapacsfej.hu is megtalálható [1].",
     "uri_in_summary (full)": "A ESCO-leírás itt érhető el: https://kalapacsfej/szakacs [1].",
+    # the dots of an address look like sentence ends: no part of it may stay as a sentence
+    "uri_in_summary (dots)": "Lásd: http://kalapacsfej.europa.eu/esco/kalapacsfej [1].",
+    "uri_in_summary (tail)": "Lásd: https://szakma.info/kalapacsfej [1].",
+    "uri_in_summary (bare)": "Lásd: data.europa.eu/esco/kalapacsfej [1].",
+    "uri_in_summary (domain)": "Lásd a kalapacsfej.hu oldalt [1].",
+    "uri_in_summary (wide)": "Lásd: http\uff1a\uff0f\uff0fexample\uff0ecom\uff0fkalapacsfej [1].",
+    "uri_in_summary (hidden)": "Lásd: ww\u200bw.kalapacsfej.com/szakacs [1].",
+    "uri_in_summary (mail)": "Írjon ide: kalapacsfej@example.com [1].",
 }
 TOKENS = ("alapácsfej", "kalapacsfej")
 
@@ -254,7 +262,7 @@ async def test_ac4_the_citations_are_exactly_the_facts_of_the_kept_sentences(
 async def test_ac4_when_every_sentence_is_dropped_only_the_notice_and_the_tables_remain(
     compose_catalogue: Catalogue,
 ) -> None:
-    kinds = [k for k in BAD_SENTENCES if k not in ("uri_in_summary (full)", "truncated")]
+    kinds = [k for k in BAD_SENTENCES if "(" not in k and k != "truncated"]
     sentences = [BAD_SENTENCES[k] for k in (*kinds, "truncated")]
 
     _, result = await profile_run(compose_catalogue, "\n".join(sentences))
@@ -267,6 +275,51 @@ async def test_ac4_when_every_sentence_is_dropped_only_the_notice_and_the_tables
     assert messages.SECTION_ESSENTIAL in titles(answer)
     assert result["status"] == "done"
     assert _traces_of(answer.text) == []
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "A szakács ASP.NET ismerete [1].",
+        "A szakács/séf kb. 5120 [1].",
+        "A szakács (pl. séf) neve szakács [1].",
+    ],
+)
+def test_ac4_a_dot_or_a_slash_alone_is_not_a_link(sentence: str) -> None:
+    vetted = vet_summary(sentence, False, {1: "A foglalkozás neve: szakács, ISCO-kódja: 5120"})
+
+    assert vetted.kept_text == sentence
+    assert vetted.dropped == ()
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        pytest.param("szakacs@konyha.net", id="e-mail"),
+        pytest.param("konyha.net/szakacs", id="path"),
+        pytest.param("www.konyha.net", id="www"),
+        pytest.param("WWW.KONYHA.NET", id="capitals"),
+        pytest.param("ftp://konyha", id="scheme"),
+        pytest.param("konyha.eu", id="domain"),
+        pytest.param("ww\u200bw.konyha.net", id="hidden character"),
+        pytest.param("konyha.c\u043em", id="Cyrillic letter"),
+        pytest.param("www\uff0ekonyha.net", id="full-width dot"),
+    ],
+)
+def test_ac4_each_form_of_a_link_is_found_by_its_own_rule(link: str) -> None:
+    vetted = vet_summary(f"A szakács oldala {link} címen van [1].", False, {1: "szakács"})
+
+    assert vetted.kept_text == ""
+    assert vetted.dropped == ("uri_in_summary",)
+
+
+def test_ac4_the_sentence_after_a_link_is_judged_on_its_own() -> None:
+    facts = {1: "A foglalkozás neve: szakács"}
+
+    vetted = vet_summary("Lásd: https://szakma.info/szakacs. A neve szakács [1].", False, facts)
+
+    assert vetted.kept_text == "A neve szakács [1]."
+    assert vetted.dropped == ("uri_in_summary",)
 
 
 @pytest.mark.parametrize("sentence", FORBIDDEN[:12])

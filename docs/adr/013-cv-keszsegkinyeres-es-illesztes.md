@@ -43,7 +43,8 @@ A 15-ös korlát valóban elfogy: az M1 12 CV-jéből 11-nél. Ezért (STATUS Q5
 - egy folytató válasz csak olyan sorra hivatkozhat, amelyet megkapott;
 - ha a harmadik válasz is elérte a 15 elemet, és még mindig marad olvasatlan sor, a felület kiírja: „A CV N sorát
   nem dolgoztam fel”, és megmutatja őket. Ilyenkor, és minden más félig olvasott CV-nél, **nincs lefedettségi szám
-  és nincs sorrend** (STATUS Q103).
+  és nincs sorrend** (STATUS Q103). Ez az eredmény bekerül a gyorsítótárba, a hibás hívás miatt félbemaradt (`partial`,
+  Q102) nem: itt minden hívás sikerült, az ismétlés újabb három hívás lenne, és semmi nem ígéri, hogy tovább jut.
 
 **Miért kellett a harmadik hívás.** Az M1 válaszaiban (régi szabály) 13 próba-CV-ből 3-nál a második hívás után is
 maradt 3–11 olvasatlan sor, és ez a négy „strong” CV közül három: a kimaradt készségek miatt a legrészletesebb

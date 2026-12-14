@@ -196,7 +196,7 @@ nyomkövetési eseményt (`TraceEvent`) fűz a `trace` mezőhöz.
 | 5 | `assess_candidate` | Jelöltenként, **párhuzamosan** (`Send`): készségek kinyerése sorhivatkozással, a hibás elemek kiszűrése kóddal, ESCO-normalizálás a RAG-algráffal, háromállapotú készséglista a korábbi megerősítésekkel (ADR-013). | `CandidateTask` (cv_id, maszkolt CV, foglalkozás, mód, megerősítések) | `candidates` (reducerrel összefésülve), `rag_traces` | jelöltenként 2 (0, ha a kinyerés a gyorsítótárban van) |
 | 6 | `prepare_interview` | Kérdések azokra a készségekre, amelyekre nincs bizonyíték a CV-ben; a kért nap ellenőrzése (8.4), közös időpont keresése, meghívó-piszkozat sablonból. | `candidates`, `selected_occupation`, `plan.constraints` | `interview` | 1 |
 | 7 | `approve_and_send` | **Sárga lámpa**: a piszkozatot ember hagyja jóvá (`interrupt`); csak jóváhagyás után hívja a küldő eszközt. | `interview` | `approval`, `sent` | 0 |
-| 8 | `compose_answer` | Magyar nyelvű válasz: a strukturált részek (táblázatok, URI-k) sablonból. Rövid LLM-összefoglaló csak `job_profile` és `cv_skills` esetén, a hivatkozásokat kód ellenőrzi (8.3); a jelöltek összevetéséről a modell nem ír (STATUS Q107). | minden eredménymező, `errors` | `answer`, `status` | 0–1 |
+| 8 | `compose_answer` | Magyar nyelvű válasz: a strukturált részek (táblázatok, URI-k) sablonból. Rövid LLM-összefoglaló csak `job_profile` esetén, a hivatkozásokat kód ellenőrzi (8.3); jelöltről vagy önéletrajzról a modell nem ír (STATUS Q107, Q109). | minden eredménymező, `errors` | `answer`, `status` | 0–1 |
 
 A **részfeladatokra bontás** a `plan` kimenete: például „foglalkozás keresése → 3 önéletrajz
 értékelése (független, párhuzamos) → interjú-előkészítés → jóváhagyás”. A **független
@@ -658,7 +658,10 @@ Az elvetett mondat szövegét nem tároljuk és nem küldjük ki, csak az okát 
 jelenik meg, hanem egyben, az ellenőrzés után. **Amit a kód nem tud ellenőrizni:** hogy a
 mondat szavai valóban azt mondják-e, amit a hivatkozott tény. Ezt az F4 méri (hűség, 15.2).
 
-**Ezért nem ír a modell a jelöltek összevetéséről** (STATUS Q107). Az ellenőrző a számot a tényhez köti, nem ahhoz,
+A modell szövegében nem állhat link vagy e-mail-cím. Ezeket a kód a mondatokra bontás **előtt** keresi meg, mert egy
+cím pontjai mondatvégnek látszanak, és a vége önálló mondatként bent maradna.
+
+**Ezért nem ír a modell személyről**, sem a jelöltek összevetésében, sem a `cv_skills` listájában (STATUS Q107, Q109). Az ellenőrző a számot a tényhez köti, nem ahhoz,
 akiről a mondat szól. A P1 mérésben a jelöltekről írt 27 megtartott mondatból 6 hamis volt vagy rossz jelöltet
 nevezett meg („A Z jelölt 23-at, a B jelölt 10-et…”, miközben a B-nek volt 23, Z pedig nem létezett). Egy foglalkozás
 adatlapján minden szám ugyanarról szól, ott nincs mit felcserélni. A jelöltek számait és sorrendjét sablon írja ki (11.3).
@@ -696,7 +699,7 @@ hívásából egyszer fordult elő).
 | Elutasított bemenet | 0 | 0 | sablonos válasz |
 | `out_of_scope` | 1 | 2 | `plan`; a válasz sablon |
 | `job_profile` | 2 | 5 | `plan`, `summary`; max: +2 javítás, +újrafogalmazás. A foglalkozás-választás LLM nélküli, a folytatás nem futtatja újra a `plan`-t |
-| `cv_skills`, N CV | 2N + 2 | 6N + 3 | `plan`, CV-nként kinyerés + folytatás, `summary` |
+| `cv_skills`, N CV | 2N + 1 | 6N + 2 | `plan`, CV-nként kinyerés + folytatás; összefoglaló nincs |
 | `cv_match`, N CV | 2N + 1 | 6N + 4 | `plan`, kinyerések; összefoglaló nincs. A megerősítés után a számok LLM nélkül készülnek |
 | `interview_prep`, 1 CV | 4 | 12 | `plan`, kinyerés + folytatás, kérdések; a piszkozat és a válasz sablon |
 | `interview_prep`, CV nélkül | 2 | 6 | `plan`, kérdések a foglalkozás kötelező készségeire |
@@ -704,8 +707,9 @@ hívásából egyszer fordult elő).
 | Kész kinyerés a gyorsítótárban | −2N | −6N | |
 | LLM nem elérhető | 0 | 0 | sablonos „átmenetileg nem elérhető” válasz |
 
-Az összefoglaló két útvonalról kikerült. A `cv_match`-ben a modell hamis mondatot is írt a jelöltekről,
-amelyet a kód nem tud kiszűrni (8.3); az összehasonlító szakasz sablonból ugyanazt megmondja. Az
+Az összefoglaló három útvonalról kikerült. A `cv_match`-ben a modell hamis mondatot is írt a jelöltekről,
+amelyet a kód nem tud kiszűrni (8.3); az összehasonlító szakasz sablonból ugyanazt megmondja. A
+`cv_skills`-nél ugyanez a veszély, és a táblázat ott is mindent tartalmaz. Az
 `interview_prep`-nél a felhasználó a kérdéseket és a piszkozatot már látta, amikor jóváhagyta;
 utána 35 s várakozás egy ismétlésért rossz csere.
 
@@ -722,12 +726,12 @@ nélkül. **A kinyerés mért** (M1: CV-nként átlag 122 s, 75–231 s), a töb
 |---|---:|---:|---:|
 | `out_of_scope` | 20 s | 20 s | 23 s |
 | `job_profile` | 55 s (újrafogalmazással 68 s) | 55 s | 50 s |
-| `cv_skills`, 1 CV | 3,0 perc | 55 s | 2 perc |
+| `cv_skills`, 1 CV | 2,4 perc | 20 s | 2 perc |
 | `cv_match`, 1 CV, a listáig | 2,4 perc | 20 s | – |
 | `cv_match`, 3 CV, a listáig | **6,5 perc** (a szélső CV-kkel 4,1–11,9) | 20 s | 4,5 perc |
 | `interview_prep`, 1 CV | 3,1 perc | 63 s | 2,7 perc |
 | `interview_prep`, CV nélkül | 63 s | 63 s | – |
-| **Súlyozott átlag** (a 16.1 keveréke) | **3,1 perc** | **44 s** | – |
+| **Súlyozott átlag** (a 16.1 keveréke) | **3,0 perc** | **38 s** | – |
 
 A gombbal indított kérés még 20 s-mal rövidebb, mert kimarad a `plan`. Az 1. fejezet nem tűzött ki
 késleltetési célt, ezért itt nincs elvétett cél; az első terv három CV-s becslése viszont optimista
@@ -735,7 +739,7 @@ volt. Az ADR-007 táblázatában szereplő 147 s azért kisebb, mert ott még ne
 
 ### 9.3 Mi következik ebből
 
-- **A fő szűk keresztmetszet a CV-kinyerés.** Egy CV-s kérésnél az idő 70%-a, háromnál 95%-a. A
+- **A fő szűk keresztmetszet a CV-kinyerés.** Egy CV-s kérésnél az idő 85%-a, háromnál 95%-a. A
   kinyerésen belül kb. kétharmad a dekódolás.
 - **A párhuzamosság a gráfban valódi, a gépen nem.** A `Send`-ágak egyszerre indulnak, de egy
   Ollama-példány egyszerre egy kérést dolgoz fel. Két párhuzamos szál csak 16%-kal adna több
@@ -1239,12 +1243,12 @@ A 9.2 számaiból, gyorsítótár nélkül:
 | Rész | Számítás | Idő |
 |---|---|---:|
 | A + B | 6 × 55 s | 6 perc |
-| C | 3 × 178 s | 9 perc |
+| C | 3 × 142 s | 7 perc |
 | D (3-3 CV) | 2 × 387 s | 13 perc |
 | E | 2 × 186 s | 6 perc |
 | F (két illesztés 2-2 CV-vel, egy elutasítás) | 2 × 265 s + 20 s | 9 perc |
-| **Egy teljes futás** | | **43 perc** |
-| Három alapfutás + egy qwen3-instruct futás (kb. 37 perc) | | **2,8 óra** |
+| **Egy teljes futás** | | **41 perc** |
+| Három alapfutás + egy qwen3-instruct futás (kb. 35 perc) | | **2,6 óra** |
 
 ## 16. Terheléses teszt
 
@@ -1254,15 +1258,15 @@ A 9.2 számaiból, gyorsítótár nélkül:
 |---|---|---:|---|---|---:|
 | T1 | Mock LLM | 200 | 1, 2, 4, 8 | a gráf, a keresés és az API saját költsége, LLM nélkül | percek |
 | T2 (elhagyható, 19.2) | Mock LLM, szimulált késleltetéssel | 200 | 1, 2, 4 | a sorban állás viselkedése a kalibrált sebességekkel (jelölten szimuláció, nem mérés); a várakozás századrészére kicsinyítve | percek |
-| T3 | Valódi LLM, **kinyerési gyorsítótár nélkül** | 50 | 1 | valós késleltetés útvonalanként, a legrosszabb eset | 2,6 óra |
-| T4 | Valódi LLM, gyorsítótárral | 50 | 1 | az O1 optimalizáció hatása (STATUS Q82) | 0,6 óra |
-| T5 | Valódi LLM, gyorsítótárral | 2 × 20 | 2, 4 | sorban állás; várható, hogy az átvitel nem nő | 0,5 óra |
+| T3 | Valódi LLM, **kinyerési gyorsítótár nélkül** | 50 | 1 | valós késleltetés útvonalanként, a legrosszabb eset | 2,5 óra |
+| T4 | Valódi LLM, gyorsítótárral | 50 | 1 | az O1 optimalizáció hatása (STATUS Q82) | 0,5 óra |
+| T5 | Valódi LLM, gyorsítótárral | 2 × 20 | 2, 4 | sorban állás; várható, hogy az átvitel nem nő | 0,4 óra |
 | T6 | Valódi LLM, `LLAMA_ARG_CACHE_RAM=1024` | 10 | 1 | az O2 hatása (STATUS Q73), a T3 ugyanazon 10 kéréséhez mérve | 0,5 óra |
 | T7 | Valódi LLM, `use_mmap: true` | 10 | 1 | memória és sebesség (STATUS Q76), ugyanazon a 10 kérésen | 0,5 óra |
-| | **Valódi modell összesen** | 160 | | | **4,7 óra** |
+| | **Valódi modell összesen** | 160 | | | **4,4 óra** |
 
-A 2,6 óra: 50 × 184 s, a 9.2 súlyozott átlaga. Az értékeléssel együtt (15.4) a valódi-modelles
-futások kb. 7,5 órát kérnek, 20%-os tartalékkal 9 órát. Ez két felügyelet nélküli éjszaka a
+A 2,5 óra: 50 × 179 s, a 9.2 súlyozott átlaga. Az értékeléssel együtt (15.4) a valódi-modelles
+futások kb. 7 órát kérnek, 20%-os tartalékkal 8,5 órát. Ez két felügyelet nélküli éjszaka a
 referenciagépen, a STATUS Q9 keretében. Minden futás **indulás előtt kiírja a becsült időt**, és
 megszakítás után folytatható. A T6 és a T7 azért csak 10 kérés, mert sebességkülönbséget mérnek
 azonos hívásokon, és ezt az Ollama saját számlálói (token/s) is mutatják; az átállás szabálya az
@@ -1309,7 +1313,7 @@ ugyanez a képlet adja a várható értéket. Az M1 kinyerési hívásain a kép
 
 | # | Mi | Várt hatás | Állapot |
 |---|---|---|---|
-| **O1** | Kinyerési gyorsítótár (maszkolt CV hash-e + promptverzió + modelldigest) | a keverék átlaga 184 s-ról 44 s-ra csökken (képlet) | bekapcsolva; T3 és T4 méri |
+| **O1** | Kinyerési gyorsítótár (maszkolt CV hash-e + promptverzió + modelldigest) | a keverék átlaga 179 s-ról 38 s-ra csökken (képlet) | bekapcsolva; T3 és T4 méri |
 | **O2** | Prompt-előtag gyorsítótára (`LLAMA_ARG_CACHE_RAM`) | a közös előtag prefillje 47%-kal rövidebb (L2), de memóriát kér | kikapcsolva; T6 dönt |
 | O3 | Kevesebb LLM-hívás: gombbal küldött szándék a `plan` helyett | −20 s kérésenként | beépítve |
 | O4 | Rövidebb kinyerési kimenet (például `en_term` nélkül) | a decode a kinyerés kétharmada; a nyereség és a minőségvesztés nem mért | csak javaslat |
@@ -1462,7 +1466,7 @@ Ezek a mérési eredmények beépítésekor születtek; a felhasználó elfogadt
 | Q85 | Az injekciógyanús CV-sor el sem jut a modellhez | az M1-ben a prompt tiltása nem volt elég | 14.2, ADR-013 |
 | Q85 | A kért napot kód olvassa ki a szövegből | a gemma3 a keddből hétfőt csinált | 8.4 |
 | Q85 | Az összefoglaló minden mondatához hivatkozás kell, és a számait is ellenőrizzük | az L1-ben létező, de nem odaillő hivatkozás is volt | 8.3 |
-| Q86, Q107 | Az `interview_prep`-nél és a `cv_match`-nél nincs összefoglaló (a Q86 szerint megerősítés után még kérhető lett volna) | a jelöltekről írt mondat hamis is lehet, és a kód nem veszi észre (P1) | 8.3, 9.1 |
+| Q86, Q107, Q109 | Az `interview_prep`-nél, a `cv_match`-nél és a `cv_skills`-nél nincs összefoglaló (a Q86 szerint megerősítés után még kérhető lett volna) | a jelöltekről írt mondat hamis is lehet, és a kód nem veszi észre (P1) | 8.3, 9.1 |
 | Q86 | Összehasonlítás csak a kötelező lefedettség szerint, holtversennyel | az opcionális készségeket nem kötelező megerősíteni | 7 |
 | Q86 | A modell legfeljebb öt készségre ír interjúkérdést, a többire sablon | CV-nként átlag 10,6 készségre kell kérdés | 7 |
 | Q86 | A felhasználó bármelyik készséget megjelölheti meglévőként | a lista a meglévők kb. negyedét nem kínálja fel | 11.3 |

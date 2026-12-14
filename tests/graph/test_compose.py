@@ -592,6 +592,29 @@ async def test_ac9_a_candidate_without_a_number_is_named_as_the_cause(
     assert "vár döntésre" not in comparison
 
 
+async def test_ac9_both_reasons_are_named_if_rows_wait_and_lines_are_unread(
+    compose_catalogue: Catalogue,
+) -> None:
+    """The user would decide on the rows and still get no number: the sentence says it before."""
+    whole = kitchen_cv("cv-alfa", "alfa")
+    unread = _unread_candidates()["half-read"]
+    _, result = await match_run(
+        compose_catalogue,
+        [whole, unread],
+        confirmations=decided(whole),
+        scripted={"beta-2-1": found(S5)},
+    )
+
+    beta = result["candidates"][1]
+    assert beta.unread_lines and beta.gap is not None and beta.gap.essential_pending
+    comparison = section_texts(result["answer"])[messages.SECTION_COMPARISON]
+    rows = len(beta.gap.essential_pending)
+    assert comparison == (
+        f"A B jelöltnél még {rows} sor vár döntésre, és a CV-jét nem tudtam teljesen feldolgozni, "
+        f"ezért {COMPARISON} a jelölteket."
+    )
+
+
 @pytest.mark.parametrize("kind", ["waiting", *_unread_candidates()])
 async def test_ac9_a_single_candidate_has_no_such_sentence(
     compose_catalogue: Catalogue, kind: str

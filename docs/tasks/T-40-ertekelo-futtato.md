@@ -44,8 +44,8 @@ Nem része a kártyának:
   halmazban van, különben „nem” (kötegben, `PUT confirmations`). A **megerősítés előtti** állapotot (a felkínált
   lista sorainak száma, melyik gold készség van benne) külön rögzíti.
 - **AC-4:** A futás extrakciós gyorsítótár nélkül megy (`extraction_cache=off`, T-17), `temperature=0`, a seed és a
-  modell digestje rögzítve; a futás indulás előtt kiírja a becsült időt a 15.4 táblázat alapján (A+B 6 perc, C 9,
-  D 13, E 6, F 9; összesen 43 perc).
+  modell digestje rögzítve; a futás indulás előtt kiírja a becsült időt a 15.4 táblázat alapján (A+B 6 perc, C 7,
+  D 13, E 6, F 9; összesen 41 perc).
 - **AC-5:** A kérdésenkénti nyers eredmény (`eval/results/<run_id>/<qid>.json`): kérdés-azonosító, a trace
   (route, `job_title`, RAG-ítéletek, felkínált opciók, választás), a jelöltek (`mentions`, `rows`, `gap`), a
   válasz és a státusz, az elvetett mondatok oka, az LLM-hívások promptjai (maszkolt) és tokenjei, a

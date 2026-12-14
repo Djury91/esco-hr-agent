@@ -41,8 +41,7 @@ Nem része a kártyának:
   `rag_traces`, `errors`. A `status` értékei: `done`, `no_result`, `needs_input`, `unavailable`,
   `rejected`.
 - **AC-2:** A modellek: `ChatRequest` (`message_ref`, `cv_ids`, `session_occupation_uri`, `confirmations`,
-  `intent_hint`, `interview_options`, és két új, jelölt mező: `summary_requested: bool = False`,
-  `reselect: bool = False`), `Plan` (`intent`, `job_title`, `target_candidate`, `constraints`,
+  `intent_hint`, `interview_options`, `reselect: bool = False`, `session_id: str | None = None`), `Plan` (`intent`, `job_title`, `target_candidate`, `constraints`,
   `subtasks`, `source`: `llm`/`hint`/`fallback`), `MaskedCv`, `PiiFinding` (típus,
   helyőrző, forrás; **érték nélkül**), `InputStatus`, `OccupationRef`, `Clarification`, `ErrorEvent`
   (`code`, `node`, `message`, `fatal`), `CandidateAssessment`, `SkillGapResult` (mezők a DESIGN 5.1
@@ -123,7 +122,7 @@ class InterviewOptions: interviewers: tuple[str, ...] = (); duration_min: int = 
 class ChatRequest:
     message_ref: str; cv_ids: tuple[str, ...] = (); session_occupation_uri: str | None = None
     confirmations: tuple[Confirmation, ...] = (); intent_hint: Intent | None = None
-    interview_options: InterviewOptions | None = None; summary_requested: bool = False; reselect: bool = False
+    interview_options: InterviewOptions | None = None; reselect: bool = False; session_id: str | None = None
 
 class InputStatus: status: Literal["ok", "rejected"]; reason: str | None = None       # magyar szöveg, tartalom nélkül
 class PiiFinding: kind: PiiKind; placeholder: str; source: str     # source: "message" vagy "cv:<cv_id>"

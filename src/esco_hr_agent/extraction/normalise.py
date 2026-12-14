@@ -16,7 +16,9 @@ from esco_hr_agent.extraction.schemas import ExtractedMention
 from esco_hr_agent.guards.pii_text import fold
 from esco_hr_agent.rag.search import SearchEsco
 
-_WORD: Final = re.compile(r"[^\W_]+")
+#: a word with the signs that are part of a name: `C++`, `C#`, also in `C#-ban` and `C++11`,
+#: but not the plus between two words (`PHP+MySQL`)
+_WORD: Final = re.compile(r"[^\W_]+(?:[+#]++(?![^\W\d_]))?")
 _MIN_STEM: Final = 4
 
 

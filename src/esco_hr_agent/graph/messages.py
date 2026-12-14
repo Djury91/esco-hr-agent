@@ -268,9 +268,13 @@ def _the(alias: str) -> str:
     return f"{'az' if alias[:1] in _VOWEL_LETTERS else 'a'} {alias}"
 
 
-def reason_waiting(alias: str, rows: int) -> str:
-    """Why a candidate has no number: rows wait for the decision of the user."""
-    return f"{_the(alias)}nél még {rows} sor vár döntésre"
+def reason_waiting(alias: str, rows: int, half_read: bool) -> str:
+    """Why a candidate has no number: rows wait for the decision of the user.
+
+    With `half_read` the decision alone gives no number either, so the sentence says that too.
+    """
+    waiting = f"{_the(alias)}nél még {rows} sor vár döntésre"
+    return f"{waiting}, és a CV-jét nem tudtam teljesen feldolgozni" if half_read else waiting
 
 
 def reason_not_assessed(alias: str) -> str:

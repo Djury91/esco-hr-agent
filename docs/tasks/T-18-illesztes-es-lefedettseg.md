@@ -41,7 +41,7 @@ Nem része a kártyának:
   (`ToolUnavailable`) nem nyeli el. A T-16 `ExtractedMention`-jéből itt lesz `domain.Mention`.
 - **AC-2:** Minden említés ítéletet kap (`exact` / `ambiguous` / `insufficient`) és a jelöltlistát
   koszinusszal. Az `exact` csak akkor marad meg, ha a `hu_term` vagy az `en_term` szavainak legalább fele, szótő szerint, a
-  hivatkozott sorban is megvan; különben `ambiguous`, és csak az egyező készség a jelöltje (STATUS Q105). `skills_only` módban nincs `rows`/`gap`; a „javasolt ESCO-készség” az első jelölt.
+  hivatkozott sorban is megvan; különben `ambiguous`, és csak az egyező készség a jelöltje (STATUS Q105). A `+` és a `#` a név része: a C, a C++ és a C# három külön név. `skills_only` módban nincs `rows`/`gap`; a „javasolt ESCO-készség” az első jelölt.
 - **AC-3:** A `rows` a foglalkozás **minden** kötelező és opcionális készségére pontosan egy sort ad:
   URI, név (magyar; `lang_fallback` esetén angol, T-02), `required` (kötelező/opcionális), `state`
   (`confirmed` / `pending` / `not_found`), `origin` (`exact` / `user` / `None`), `evidence_lines`.
@@ -152,3 +152,4 @@ előre megadott találatokkal (T-04).
 - 2026-12-14, vezénylő: Q103 és Q105 beépítve, előbb a tesztek. A `complete` kötelező névvel megadott paraméter, hogy a T-19 és a T-24 ne felejthesse el. A szótő
   a szó első kétharmada (legalább 4 betű): a „recepciós” nem „recept”. Az M1 mentett válaszain a termék kódja azt adja, ami a Q105-ben szerepelt: gemma3 3-ból 2,
   qwen3 4-ből 2 megy megerősítésre. 18 szándékosan elrontott változatból 17-et elsőre, a 18.-at egy új tesztsorral fogják meg a tesztek.
+- 2026-12-14, vezénylő: a 7. csomag átnézése után javítva: a „C# fejlesztő” sor eddig a C++-t is megerősítette, mert a szóból kiesett a jel. Előbb a teszt (8 eset).

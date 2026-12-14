@@ -129,3 +129,4 @@ tesztben megadott `extract_skills.v3` válaszok); `InMemoryRawStore`.
   nem eshetnek egybe. A sablonban a megjegyzések (nyitott döntés, félig olvasott CV, utasításnak tűnő sor) a készségsorok **elé** kerültek, a döntésre váró sorok rövidebbek;
   a teljes szövegre pontos teszt van. 23 szándékosan elrontott változatból 21-et elsőre elkaptak a tesztek; az egyik túlélő valódi rés volt (a kivétel szövege a naplóban, új teszt
   készült rá), a másik egy felesleges feltétel a `plan`-ben (törölve). Az AC-1–AC-14 teljesül.
+- 2026-12-14, code-reviewer: a 7. csomag átnézésében ennél a kártyánál nem talált hibát (párhuzamos ágak, sorrend, munkamenet-hatókör, újraindítás).

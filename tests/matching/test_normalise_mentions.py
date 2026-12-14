@@ -20,6 +20,7 @@ from esco_hr_agent.domain import Mention
 from esco_hr_agent.esco.catalogue import Catalogue, normalise_label
 from esco_hr_agent.extraction.normalise import normalise_mentions
 from esco_hr_agent.extraction.schemas import ExtractedMention
+from esco_hr_agent.rag.state import RagResult
 from esco_hr_agent.retrieval.base import RetrievalOutput, ToolUnavailable
 
 NO_LABEL = "ennek nincs ilyen címkéje"
@@ -204,6 +205,33 @@ async def test_ac2_an_exact_label_counts_only_if_the_line_names_it(
     assert mention.candidates[0].uri == S4
     if verdict == "ambiguous":  # only the named skill waits for the human, not the other hits
         assert len(mention.candidates) == 1
+
+
+@pytest.mark.parametrize(
+    ("line", "term", "named"),
+    [
+        pytest.param("C++ fejlesztő, 5 év", "C++", True, id="the same language"),
+        pytest.param("C++11 projektek", "C++", True, id="with a version"),
+        pytest.param("Fejlesztés C#-ban", "C#", True, id="with a suffix"),
+        pytest.param("PHP+MySQL", "PHP", True, id="a plus between two words"),
+        pytest.param("C# fejlesztő, 5 év", "C++", False, id="C# is not C++"),
+        pytest.param("C++ fejlesztés", "C#", False, id="C++ is not C#"),
+        pytest.param("C++ fejlesztés", "C", False, id="C++ is not C"),
+        pytest.param("C nyelv", "C++", False, id="C is not C++"),
+    ],
+)
+async def test_ac2_the_signs_of_a_name_are_part_of_it(
+    esco_catalogue: Catalogue, line: str, term: str, named: bool
+) -> None:
+    rig = make_rig(esco_catalogue, default=found(S4, cos=STRONG))
+
+    async def search(*_args: object, **_kwargs: object) -> RagResult:
+        """An exact match for any term: only the line decides."""
+        return await rig.search("receptek követése", "skill")
+
+    (mention,) = await normalise_mentions([extracted(3, term, text=line)], None, search)
+
+    assert mention.verdict == ("exact" if named else "ambiguous")
 
 
 async def test_ac2_two_terms_naming_two_skills_are_ambiguous(esco_catalogue: Catalogue) -> None:

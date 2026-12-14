@@ -14,8 +14,8 @@
 ## Cél
 
 A `compose_answer` strukturált részei (táblázatok, URI-k) sablonból készülnek, a rövid LLM-összefoglaló
-pedig csak `job_profile`-nál (a `cv_skills`: T-34), és a hivatkozás-ellenőrző szűri. A jelöltek összevetéséről a
-modell nem ír (STATUS Q107). Minden hibaút magyar, sablonos szöveget ad.
+pedig csak `job_profile`-nál, és a hivatkozás-ellenőrző szűri. Jelöltről vagy önéletrajzról a
+modell nem ír (STATUS Q107, Q109). Minden hibaút magyar, sablonos szöveget ad.
 
 ## Hatókör
 
@@ -29,7 +29,7 @@ Módosítható fájlok:
 
 Nem része a kártyának:
 
-- Az interjú-lap és a jóváhagyás szövegei (T-33). A felület megjelenítése (T-26). A `cv_skills` tényei és összefoglalója (T-34, a `build_facts` bővítésével).
+- Az interjú-lap és a jóváhagyás szövegei (T-33). A felület megjelenítése (T-26). A `cv_skills` válasza (T-34).
 
 ## Elfogadási kritériumok
 
@@ -49,7 +49,7 @@ Nem része a kártyának:
   Minden más esetben 0 hívás (`cv_match` mindig, `interview_prep`, hibaágak).
 - **AC-4 (negatív):** Az összefoglalóból csak a T-20 `check_summary` által megtartott mondat kerül a
   válaszba; az `Answer.dropped` mondatonként az elvetés okát sorolja (pl. `unsupported_number`), **a mondat szövegét nem**, mert az `Answer` változatlanul kimegy a
-  klienshez (T-23); az `Answer.dropped_count` és az üzenet (T-20 `notice`) megvan. Az a mondat is kiesik, amelyben URL vagy URI áll (`://`, `www.`; ok: `uri_in_summary`).
+  klienshez (T-23); az `Answer.dropped_count` és az üzenet (T-20 `notice`) megvan. Az a mondat is kiesik, amelyben link áll (séma, `www.`, e-mail-cím, domain, útvonal; ok: `uri_in_summary`); a kód a mondatokra bontás előtt keresi.
   Az `Answer.citations` pontosan a megtartott mondatok által hivatkozott tényeket tartalmazza, a promptbeli sorszámukkal; a szövegben az összefoglaló alatt
   „Források” sorok adják meg, melyik szám mit jelent. Ha az LLM mind az öt mondatot rosszul hivatkozza, a válasz csak a táblázat
   és a „nem tudtam alátámasztani” üzenet.
@@ -73,7 +73,7 @@ Nem része a kártyának:
   `Answer.text` mindig a szakaszok összefűzése, semmi más (T-19).
 - **AC-9 (negatív):** Ha van függő kötelező sor, a `comparison` `None`, és a szöveg: „A B jelöltnél még 5 sor
   vár döntésre, ezért nem hasonlítom össze a jelölteket.” (az alias és a szám a valós érték, több ilyen jelöltnél mindegyik; a névelő „Az A jelölt”, „A B
-  jelölt”, „Az E jelölt”). Nem értékelhető vagy félig olvasott jelölt esetén a mondat őt nevezi meg okként. Egyetlen jelöltnél nincs ilyen mondat. Félig olvasott CV-nél (STATUS Q103) függő sor nélkül
+  jelölt”, „Az E jelölt”). Nem értékelhető vagy félig olvasott jelölt esetén a mondat őt nevezi meg okként; ha függő sora és olvasatlan sora is van, mindkét okot kiírja. Egyetlen jelöltnél nincs ilyen mondat. Félig olvasott CV-nél (STATUS Q103) függő sor nélkül
   is `None`; a százalék helyén: „A CV 3 sorát nem tudtam feldolgozni, ezért nem számolok lefedettséget”, a sorok számával és sorszámával.
 - **AC-10 (negatív, tiltott szó):** A válasz egyetlen mondata sem tartalmaz tiltott kifejezést; a sablonok
   fix szövegei tesztelve (nincs „hiányzik” sem a készségekre: „nem találtam rá bizonyítékot a CV-ben”,
@@ -134,3 +134,7 @@ Fixture: a T-19 e2e fixture-ei; mock `summary.v1` válaszok a tesztben.
   a számot a tényhez köti, nem a jelölthöz: Q107, Q108. Javítva: a leírás első mondata 300 karakter felett is bekerül a tényekbe (3039-ből 79 foglalkozásnál a leírás eddig teljesen kimaradt, és a modell kitalálta, mit csinál a szakma).
 - 2026-12-14, vezénylő: Q107 és Q108 átvezetve, előbb a tesztek. A `cv_match`-ben nincs modellhívás, a `summary_requested` mező és a jelöltekről szóló tények törölve; a prompt a `p3` szöveg. Öt hosszú leírású foglalkozáson (köztük a „könyvelő”)
   a végleges prompttal 23 mondatból 23 marad meg, és a leírás a valódi leírásból jön.
+- 2026-12-14, code-reviewer: a 7. csomag átnézve (T-19, T-21, Q102–Q108), ítélet: javítások után mehet. 24 szándékosan elrontott változatból 24-et elkaptak a tesztek.
+- 2026-12-14, vezénylő: a megállapítások javítva, előbb a tesztek: egy URI vége nem marad bent önálló mondatként; a C++ és a C# külön név (T-18); ha döntés és olvasás is hiányzik,
+  a mondat mindkettőt megmondja; teszt őrzi, hogy a valódi katalógusban minden foglalkozásnak van kötelező készsége; a T-05 kártya mezőlistája javítva. A linkkereső 20 017 valódi
+  ESCO-névben és leírásban egyetlen szót sem nézett linknek. Nem változott: a „3. és 5. sora” alak helyes; a három hívás után is hiányos kinyerés gyorsítótárazása szándékos (ADR-013).
