@@ -134,9 +134,11 @@ def interview_pack(*, with_draft: bool, with_slots: bool = True) -> InterviewPac
     slots = (Slot(start=NOON, end=NOON.replace(hour=13), participants=("Teszt Anna",)),)
     draft = InvitationDraft(
         draft_id="draft-1",
+        cv_id="cv_1",
         subject="Meghívó interjúra",
         body="Kedves [NÉV_1]!",
         recipient_placeholder="[NÉV_1]",
+        slot=slots[0],
         draft_hash="h" * 8,
     )
     return InterviewPack(
@@ -323,11 +325,14 @@ def _full_cv(cv_id: str) -> MaskedCv:
 
 def full_state() -> AgentState:
     """An `AgentState` with every key and every field of every nested model filled."""
+    slot = Slot(start=NOON, end=NOON.replace(hour=13), participants=("Teszt Anna", "Teszt Pál"))
     draft = InvitationDraft(
         draft_id="draft-1",
+        cv_id="cv_1",
         subject="Meghívó interjúra",
         body="Kedves [NÉV_1]!",
         recipient_placeholder="[NÉV_1]",
+        slot=slot,
         draft_hash="h" * 8,
     )
     interview = InterviewPack(
@@ -340,9 +345,7 @@ def full_state() -> AgentState:
         pending_count=2,
         fallback_reason="llm_error",
         day_confirmation="a jövő heti kedd délután",
-        slots=(
-            Slot(start=NOON, end=NOON.replace(hour=13), participants=("Teszt Anna", "Teszt Pál")),
-        ),
+        slots=(slot,),
         draft=draft,
     )
     answer = Answer(

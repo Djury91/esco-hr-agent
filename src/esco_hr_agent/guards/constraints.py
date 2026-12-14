@@ -23,13 +23,13 @@ from pydantic import BaseModel
 
 from esco_hr_agent.domain import Intent, SchedulingConstraints
 from esco_hr_agent.guards.forbidden import tokens
+from esco_hr_agent.tools.calendars import DAY_NAMES
 from esco_hr_agent.tools.slots import DayConstraint, Part, Weekday
 
 Week = Literal["this_week", "next_week"]
 
 _DAYS: Final[tuple[Weekday, ...]] = get_args(Weekday)
 _WORKDAYS: Final = frozenset(_DAYS[:5])
-_DAY_NAMES: Final = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
 _MONTH_NAMES: Final = (
     "január",
     "február",
@@ -542,7 +542,7 @@ def _where(days: Sequence[Weekday], week: Week | None, today: date) -> str:
 def _understood(reading: _Reading, today: date) -> str | None:
     if not (reading.days or reading.part or reading.week):
         return None
-    names = [_DAY_NAMES[_DAYS.index(day)] for day in reading.days]
+    names = [DAY_NAMES[_DAYS.index(day)] for day in reading.days]
     pieces = [
         _WEEK_NAMES[reading.week] if reading.week else "",
         _joined(names) if names else "",

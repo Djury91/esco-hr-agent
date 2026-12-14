@@ -87,9 +87,11 @@ MINIMAL: list[tuple[type[BaseModel], dict[str, Any]]] = [
         InvitationDraft,
         {
             "draft_id": "d",
+            "cv_id": None,
             "subject": "s",
             "body": "b",
             "recipient_placeholder": "[NÉV_1]",
+            "slot": Slot(start=NOON, end=NOON, participants=("Teszt Anna",)),
             "draft_hash": "h",
         },
     ),

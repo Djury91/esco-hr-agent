@@ -16,7 +16,7 @@ import yaml
 from yaml.nodes import MappingNode, Node, ScalarNode, SequenceNode
 
 TIMEZONE = ZoneInfo("Europe/Budapest")
-_DAY_NAMES = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
+DAY_NAMES = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
 _KEYS = frozenset({"owner", "weekly", "dates"})
 _BAND = re.compile(r"(?P<head>\S+) (?P<start>\d{2}:\d{2})[–-](?P<end>\d{2}:\d{2})")
 _TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
@@ -138,9 +138,9 @@ def _items(name: str, node: Node | None, key: str) -> list[Node]:
 
 def _weekly_band(name: str, node: Node) -> WeeklyBand:
     head, start, end = _band_parts(name, node)
-    if head not in _DAY_NAMES:
+    if head not in DAY_NAMES:
         raise CalendarError(name, _line(node), f"unknown day name {_shown(head)}")
-    return WeeklyBand(_DAY_NAMES.index(head), start, end)
+    return WeeklyBand(DAY_NAMES.index(head), start, end)
 
 
 def _dated_band(name: str, node: Node) -> DatedBand:

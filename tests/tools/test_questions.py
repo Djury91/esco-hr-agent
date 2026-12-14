@@ -100,6 +100,15 @@ def test_ac7_the_template_question_is_the_text_of_the_card() -> None:
     )
 
 
+@pytest.mark.parametrize("label", ["Terméket rendel vevőknek.", "Terméket rendel vevőknek. "])
+def test_ac7_the_full_stop_of_a_label_does_not_meet_the_question_mark(label: str) -> None:
+    """Some ESCO labels are written as a sentence."""
+    assert template_question(label) == (
+        "Dolgozott már olyan helyzetben, ahol erre volt szükség: Terméket rendel vevőknek? "
+        "Mondana rá példát?"
+    )
+
+
 def test_ac7_the_template_is_the_text_the_answer_already_shows() -> None:
     for label in ("főzés", "ételek elkészítése", "Csapatvezetés"):
         assert template_question(label) == compose_template(label)

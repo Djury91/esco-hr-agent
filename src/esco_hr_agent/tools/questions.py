@@ -39,10 +39,12 @@ ReplaceReason = Literal[
 
 
 def template_question(skill_name: str) -> str:
-    """The question under a skill without evidence, when the model does not write it."""
-    return (
-        f"Dolgozott már olyan helyzetben, ahol erre volt szükség: {skill_name}? Mondana rá példát?"
-    )
+    """The question under a skill without evidence, when the model does not write it.
+
+    Some ESCO labels end with a full stop; it is left out before the question mark.
+    """
+    name = skill_name.rstrip(" .")
+    return f"Dolgozott már olyan helyzetben, ahol erre volt szükség: {name}? Mondana rá példát?"
 
 
 @dataclass(frozen=True, slots=True)
