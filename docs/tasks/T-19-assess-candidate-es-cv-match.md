@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-06, T-15, T-17, T-18 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-07-ertekeles-es-valasz` (7. csomag) |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (5.), 4.3, 5.1, 9.1, 13 (`partial`, `llm_error`); ADR-010, ADR-013; `langgraph-patterns` skill |
 
@@ -59,11 +59,11 @@ Nem része a kártyának:
 - **AC-6 (negatív):** Félig olvasott CV (`status == "partial"`, vagy `ok` nem üres `unread_lines`-szal, vagy `ok` egyetlen említés nélkül;
   STATUS Q103): a meglévő eredmény használható, a `gap` listái kitöltve, de az `essential_coverage` `None`, függő sor nélkül is. A válasz jelöltenként kiírja a fel
   nem dolgozott sorok számát és sorszámát, illetve azt, hogy nem talált készséget, és hogy ezért nem számol lefedettséget.
-- **AC-7 (negatív):** Egy rosszul formázott CV (`unreadable`) a többit nem akasztja meg; a válasz megnevezi
-  az alias-t, nem a tartalmat.
+- **AC-7 (negatív):** Egy rosszul formázott CV (`unreadable`) a többit nem akasztja meg; a `rows` üres, a `gap` `None` (mint az
+  `llm_error`-nál); a válasz megnevezi az alias-t, nem a tartalmat.
 - **AC-7b:** A futás `status` értéke `cv_match`-nél: `done`, ha legalább egy jelölt értékelhető (`ok` vagy `partial`); ha egy sem, és van köztük `llm_error`:
   `unavailable`; ha mind `unreadable`: `no_result`.
-- **AC-8:** A válasz (sablon) kiírja jelöltenként a `confirmed`, `pending` és `not_found` sorok számát, a
+- **AC-8:** A válasz (sablon) kiírja jelöltenként a **kötelező** készségek `confirmed`, `pending` és `not_found` sorainak számát, a
   kötelező sorokat névvel és URI-val, a bizonyító CV-sort sorszámmal, és az injekciógyanús sorokat külön
   (T-15 `injection_lines`). Ez a sablon százalékot és sorrendet **soha** nem ír, az `Answer.comparison` mindig `None` (mindkettőt a T-21 adja).
   A jelöltek feltöltési sorrendben állnak. A nem talált készség felirata „nem találtam rá bizonyítékot a CV-ben” (STATUS Q69).
@@ -82,7 +82,7 @@ Nem része a kártyának:
   munkakört nem látja, ezért ezt a `plan` hiányzó bemenet ága kezeli. Folytatás után (`select_occupation` interrupt) a `cv_match` ág a választott foglalkozással fut,
   és a `plan` nem fut újra.
 - **AC-14 (negatív):** `cv_match` kérésnél, ha a foglalkozás-keresés `insufficient`, vagy a felhasználó az „egyik sem”-et választja, a válasz és a `status`
-  ugyanaz, mint a `job_profile` útvonalon; kinyerés nem indul (a mock-naplóban csak a `plan` van).
+  ugyanaz, mint a `job_profile` útvonalon; kinyerés nem indul (a mock-naplóban csak a `plan`, gyenge keresésnél az átfogalmazás is).
 
 ## Tesztterv
 
@@ -123,3 +123,9 @@ tesztben megadott `extract_skills.v3` válaszok); `InMemoryRawStore`.
 
 - 2026-12-14, vezénylő: a kártya a kész kóddal összevetve pontosítva, a tesztek előtt. Új: AC-1b (a gyorsítótár hatóköre; a T-18 átnézéséből), AC-5b, AC-7b,
   AC-14. Módosult: AC-4 (Q104), AC-6 (Q103), AC-8 (a T-19 sablonja soha nem ír százalékot).
+- 2026-12-14, test-engineer: `tests/graph/test_assess_node.py` (33 függvény, 40 eset) és `tests/graph/test_cv_match_e2e.py` (35 függvény, 53 eset) kész, minden AC-ra (1, 1b, 2, 3, 4, 5, 5b, 6, 7, 7b, 8, 9, 10, 11, 12, 13, 14); segéd: `tests/support/assess.py`, a próbagráf `build_deps`/`extraction_cache` kapcsolója (`tests/support/graph.py`, `guard.py`). Eldöntött nevek: `make_assess_candidate(deps)` a `graph/nodes/assess.py`-ban, `Deps.extraction_cache`, `ChatRequest.session_id`, `CandidateTask.session_id`, `messages.ERROR_CANDIDATE_FAILED`. Eldobható megvalósítással (nem része a repónak) 93/93 zöld; 34 egyszeres hibás változatból 33-at elkapnak, 1 (a reducer rendezése) azért nem, mert a LangGraph a párhuzamos ágak írásait feladat-sorrendben alkalmazza. Gyenge pont: a magyar válasz szövegére csak tényekkel és három szóval (`nem értékelhető`, `lefedett`, a „nem találtam rá bizonyítékot a CV-ben” felirat) támaszkodnak. Állapot: tests-ready.
+- 2026-12-14, implementáló: kész a `graph/nodes/assess.py` (`make_assess_candidate`, becsomagolt keresés a `RagTrace`-ekhez, `Exception` elkapása rögzített szöveggel, a kivétel csak típusa kerül a naplóba), a `build.py` bekötése (`input_schema=CandidateTask`), `Deps.extraction_cache`, `session_id` a `ChatRequest`-ben és a `CandidateTask`-ban (a `candidate_sends` átadja), a `plan` hiányzó munkakör ága, a `compose` `cv_match` sablonja (a „nincs megbízható egyezés” és az „egyik sem” ág a `job_profile`-lal közös `_unresolved`-ből jön) és a szövegek a `messages.py`-ban. A két új tesztfájl 93/93 zöld, mypy strict és a formázás tiszta. A teljes `poe check` két, a kártyán kívüli teszt-oldali ok miatt még piros: `tests/graph/test_assess_node.py` 16. sor (importsorrend, `ruff check --fix` rendezi) és `tests/support/graph_state.py` (a `ChatRequest.session_id` és a `CandidateTask.session_id` kitöltése a `full_state`/`full_task`-ban, különben a `test_checkpoint.py` teljességi tesztje elbukik). Gyenge pont: a `StateGraph` az `input_schema=CandidateTask` miatt a `CandidateTask` mezőit (`cv`, `mode`, `occupation`, `session_id` stb.) is állapotcsatornaként felveszi; sosem kapnak értéket, de a nevük foglalt. Állapot: implemented.
+- 2026-12-14, vezénylő: átnézés után. A két teszt-oldali ok javítva (importsorrend, `graph_state.py`), és őrteszt készült: a `CandidateTask` és az `AgentState` mezőnevei
+  nem eshetnek egybe. A sablonban a megjegyzések (nyitott döntés, félig olvasott CV, utasításnak tűnő sor) a készségsorok **elé** kerültek, a döntésre váró sorok rövidebbek;
+  a teljes szövegre pontos teszt van. 23 szándékosan elrontott változatból 21-et elsőre elkaptak a tesztek; az egyik túlélő valódi rés volt (a kivétel szövege a naplóban, új teszt
+  készült rá), a másik egy felesleges feltétel a `plan`-ben (törölve). Az AC-1–AC-14 teljesül.

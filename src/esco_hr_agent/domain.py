@@ -70,6 +70,7 @@ class ChatRequest(_Model):
     interview_options: InterviewOptions | None = None
     summary_requested: bool = False
     reselect: bool = False
+    session_id: str | None = None
 
 
 # --- the input guard (written by `guard_input`) ------------------------------------------------
@@ -251,6 +252,7 @@ class CandidateTask(_Model):
     mode: Literal["skills_only", "match"]
     occupation: OccupationRef | None = None
     confirmations: tuple[Confirmation, ...] = ()
+    session_id: str | None = None
 
 
 # --- the interview (written by `prepare_interview` and `approve_and_send`) ---------------------

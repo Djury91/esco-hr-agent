@@ -17,6 +17,7 @@ from langgraph.types import Command
 from esco_hr_agent.config import RagConstants, Settings
 from esco_hr_agent.domain import ChatRequest, Intent
 from esco_hr_agent.esco.catalogue import Catalogue
+from esco_hr_agent.extraction.cache import ExtractionCache, NoCache
 from esco_hr_agent.graph.build import MainGraph, build_graph
 from esco_hr_agent.graph.checkpoint import checkpoint_serializer
 from esco_hr_agent.graph.deps import Deps
@@ -31,6 +32,7 @@ from support.rag import found
 PLAN = "plan.v1"
 MESSAGE_REF = "msg-1"
 JOB_PROFILE_ONLY: frozenset[Intent] = frozenset({"job_profile"})
+CV_MATCH_FEATURES: frozenset[Intent] = JOB_PROFILE_ONLY | {"cv_match"}
 # The occupations of the mini catalogue in the order a retriever may return them: the cook is
 # second, so "the cook first" can only come from the code.
 DEFAULT_ORDER = (WAITER, COOK, DEVELOPER, SHOP_ASSISTANT, CASHIER)
@@ -87,6 +89,12 @@ class GraphRig:
         return build_graph(self.deps, self.saver)
 
 
+def build_deps(*, extraction_cache: ExtractionCache | None = None, **fields_of_deps: Any) -> Deps:
+    """`Deps` of the given fields; the extraction cache is `NoCache` unless a test names one."""
+    cache = extraction_cache if extraction_cache is not None else NoCache()
+    return Deps(extraction_cache=cache, **fields_of_deps)
+
+
 def make_graph_rig(
     catalogue: Catalogue,
     *,
@@ -96,8 +104,12 @@ def make_graph_rig(
     default: RetrievalOutput | Exception = STRONG_ANSWER,
     settings: Settings | None = None,
     features: frozenset[Intent] = JOB_PROFILE_ONLY,
+    extraction_cache: ExtractionCache | None = None,
 ) -> GraphRig:
-    """The main graph over the fakes. `backend` replaces the scripted mock (for `unavailable`)."""
+    """The main graph over the fakes. `backend` replaces the scripted mock (for `unavailable`).
+
+    `extraction_cache` is the cache the nodes get (`NoCache` when omitted).
+    """
     mock = backend if backend is not None else MockBackend.from_responses(llm or {})
     client = LLMClient(mock)
     retriever = FakeRetriever(scripted or {}, default=default)
@@ -105,13 +117,14 @@ def make_graph_rig(
         retriever=retriever, catalogue=catalogue, llm=client, rag=RagConstants()
     )
     raw = InMemoryRawStore()
-    deps = Deps(
+    deps = build_deps(
         llm=client,
         catalogue=catalogue,
         search=search,
         raw_store=raw,
         settings=settings or Settings(),
         features=features,
+        extraction_cache=extraction_cache,
     )
     saver = InMemorySaver(serde=checkpoint_serializer())
     return GraphRig(build_graph(deps, saver), deps, saver, mock, retriever, raw)

@@ -10,7 +10,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F0 | Alapok: repó, eszközök, ágensek, skillek, elvek | kész (`b332824`) | jóváhagyva |
 | F1 | Tervezés: `docs/DESIGN.md`, ADR 001–013, mérések (`spikes/`: S1, S2, E0, E1, R1, L1, L2, M1) | kész (2026-12-13); LLM: gemma3:4b (Q61, Q83) | jóváhagyva (Q90) |
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
-| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–6. csomag kész; következik a 7. csomag (T-19, T-21) | zöld `poe check` |
+| F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | folyamatban: az 1–6. csomag kész; a 7. csomagból a T-19 megvalósítva, a T-21 következik | zöld `poe check` |
 | F4 | Funkcionális eval és terhelésteszt | – | – |
 | F5 | README és átadás | – | felhasználó |
 
@@ -36,7 +36,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-16 | CV-készségkinyerés sorhivatkozással és folytató hívással (1. szelet) | M | T-03, T-15 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
 | T-17 | Kinyerési gyorsítótár (1. szelet, solo) | S | T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
 | T-18 | ESCO-normalizálás, háromállapotú sorok, `skill_gap`, `compare_candidates` (1. szelet) | M | T-02, T-04, T-16 | done | `feat/cs-06-cv-kinyeres` | 2026-12-14, csomag-átnézés után |
-| T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | new | `feat/cs-07-ertekeles-es-valasz` | – |
+| T-19 | `assess_candidate` (`Send`) és a `cv_match` útvonal (1. szelet) | M | T-06, T-15, T-17, T-18 | implemented | `feat/cs-07-ertekeles-es-valasz` | – |
 | T-20 | Hivatkozás-ellenőrző (citation checker) (1. szelet) | M | T-01 | done | `feat/cs-05-vedelem` | 2026-12-14, csomag-átnézés után |
 | T-21 | A teljes `compose_answer`: sablonok, összefoglaló, URI-ellenőrzés, összehasonlítás (1. szelet) | M | T-06, T-18, T-19, T-20 | new | `feat/cs-07-ertekeles-es-valasz` | – |
 | T-22 | API alap: alkalmazás-gyár, munkamenet- és CV-tár, `/health`, `/ready` (1. szelet, solo) | M | T-07, T-11, T-12, T-15, T-17 | new | `feat/t-22-api-alap` | – |

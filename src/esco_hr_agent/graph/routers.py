@@ -75,6 +75,7 @@ def candidate_sends(state: AgentState, mode: Literal["skills_only", "match"]) ->
             mode=mode,
             occupation=occupation,
             confirmations=confirmations,
+            session_id=request.session_id,
         )
         sends.append(Send(ASSESS_CANDIDATE, task))
     return sends

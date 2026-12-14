@@ -16,6 +16,7 @@ ERROR_LLM_UNAVAILABLE = "llm_unavailable"
 ERROR_NOT_AVAILABLE = "not_available_in_this_version"
 ERROR_SEARCH_UNAVAILABLE = "search_unavailable"
 ERROR_UNKNOWN_SESSION_OCCUPATION = "unknown_session_occupation"
+ERROR_CANDIDATE_FAILED = "candidate_failed"
 
 LLM_UNAVAILABLE = "A nyelvi modell átmenetileg nem elérhető, kérlek próbáld újra később."
 NOT_AVAILABLE = "Ez a funkció ebben a változatban még nem érhető el."
@@ -24,6 +25,7 @@ UNKNOWN_SESSION_OCCUPATION = (
     "A korábban választott foglalkozást nem találom a katalógusban. "
     "Kérlek indíts új keresést, és válaszd ki újra a foglalkozást."
 )
+CANDIDATE_FAILED = "Egy jelölt értékelése nem sikerült, kérlek próbáld újra később."
 GENERAL_UNAVAILABLE = "A szolgáltatás átmenetileg nem elérhető, kérlek próbáld újra később."
 
 ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
@@ -31,6 +33,7 @@ ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
     ERROR_NOT_AVAILABLE: (NOT_AVAILABLE, "unavailable"),
     ERROR_SEARCH_UNAVAILABLE: (SEARCH_UNAVAILABLE, "unavailable"),
     ERROR_UNKNOWN_SESSION_OCCUPATION: (UNKNOWN_SESSION_OCCUPATION, "no_result"),
+    ERROR_CANDIDATE_FAILED: (CANDIDATE_FAILED, "unavailable"),
 }
 
 
@@ -42,6 +45,11 @@ def error_text(code: str) -> tuple[str, RunStatus]:
 def fatal_error(code: str, node: str) -> ErrorEvent:
     """A fatal `ErrorEvent`; its message is the answer text, never the user's or the model's."""
     return ErrorEvent(code=code, node=node, message=error_text(code)[0], fatal=True)
+
+
+def candidate_error(code: str, node: str) -> ErrorEvent:
+    """A non-fatal `ErrorEvent` of one candidate; its message is a fixed text, never the cause."""
+    return ErrorEvent(code=code, node=node, message=error_text(code)[0], fatal=False)
 
 
 # --- the input guard ------------------------------------------------------------------------------
@@ -107,6 +115,14 @@ NONE_CHOSEN = (
     "Ha szeretnéd, fogalmazd át a kérésedet, és újra keresek."
 )
 
+# --- the request is incomplete -------------------------------------------------------------------
+
+NEEDS_CV = "Az összevetéshez önéletrajz is kell: kérlek tölts fel legalább egyet."
+NEEDS_JOB = (
+    "Az összevetéshez munkakör is kell: kérlek írd le, milyen munkakörre keresel embert, "
+    "vagy válassz ki egyet."
+)
+
 # --- the question of `select_occupation` ----------------------------------------------------------
 
 CHOICE_QUESTION = "Melyik foglalkozásra gondolsz? Válassz egyet, vagy jelöld meg, hogy egyik sem."
@@ -136,6 +152,69 @@ def skill_line(label: str, uri: str) -> str:
 def titled(title: str, body: str) -> str:
     """A section of the answer text."""
     return f"{title}:\n{body}"
+
+
+# --- the match of the candidates (the template of T-19; T-21 replaces it) ------------------------
+
+NOT_FOUND_IN_CV = "nem találtam rá bizonyítékot a CV-ben"
+CANDIDATE_UNREADABLE = (
+    "Az önéletrajz olvashatatlan, nem maradt benne feldolgozható szöveg, "
+    "ezért a jelölt nem értékelhető."
+)
+CANDIDATE_NOT_ASSESSED = "Az értékelés nem sikerült, ezért a jelölt nem értékelhető."
+
+
+PENDING_NOTE = (
+    "A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, "
+    "és döntsd el, hogy bizonyítják-e a készséget."
+)
+
+
+def _numbered(numbers: tuple[int, ...]) -> str:
+    """CV line numbers as words: `3.`, `3. és 5.`, `3., 5. és 9.`."""
+    marked = [f"{number}." for number in numbers]
+    if len(marked) < 2:
+        return "".join(marked)
+    return f"{', '.join(marked[:-1])} és {marked[-1]}"
+
+
+def skill_counts(confirmed: int, pending: int, not_found: int) -> str:
+    """The counts of the essential skills by state, in one line."""
+    return (
+        f"Kötelező készségek: {confirmed} megerősítve, {pending} megerősítésre vár, "
+        f"{not_found} esetben {NOT_FOUND_IN_CV}."
+    )
+
+
+def confirmed_row(label: str, uri: str, lines: tuple[int, ...]) -> str:
+    """An essential skill with evidence; the lines of the CV are named."""
+    return f"- {label} ({uri}): megerősítve, a CV {_numbered(lines)} sora alapján"
+
+
+def pending_row(label: str, uri: str, lines: tuple[int, ...]) -> str:
+    """An essential skill that waits for a person; `PENDING_NOTE` says that nothing is decided."""
+    return f"- {label} ({uri}): megerősítésre vár, a CV {_numbered(lines)} sora lehet rá bizonyíték"
+
+
+def not_found_row(label: str, uri: str) -> str:
+    """An essential skill without evidence in the CV."""
+    return f"- {label} ({uri}): {NOT_FOUND_IN_CV}"
+
+
+def half_read_note(unread_lines: tuple[int, ...]) -> str:
+    """Why there is no coverage for a CV that was not read to the end or has no skill."""
+    if not unread_lines:
+        return "Nem találtam készséget ebben a CV-ben, ezért nem számolok lefedettséget."
+    where = f"{len(unread_lines)} sorát nem tudtam feldolgozni ({_numbered(unread_lines)} sor)"
+    return f"A CV {where}, ezért nem számolok lefedettséget."
+
+
+def injection_note(lines: tuple[int, ...]) -> str:
+    """The lines that look like an instruction to the model; they were left out."""
+    return (
+        f"Utasításnak tűnő sor a CV-ben: {_numbered(lines)} sor. "
+        "Nem adtam át a modellnek, és nem vettem figyelembe."
+    )
 
 
 # --- the subtasks of the plan (DESIGN 4.2) --------------------------------------------------------

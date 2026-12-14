@@ -10,6 +10,7 @@ from typing import Protocol
 from esco_hr_agent.config import Settings
 from esco_hr_agent.domain import Intent
 from esco_hr_agent.esco.catalogue import Catalogue
+from esco_hr_agent.extraction.cache import ExtractionCache
 from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.rag.search import SearchEsco
 
@@ -32,3 +33,4 @@ class Deps:
     raw_store: RawStore
     settings: Settings
     features: frozenset[Intent]
+    extraction_cache: ExtractionCache
