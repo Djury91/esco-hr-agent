@@ -97,6 +97,8 @@ Nem része a kártyának:
   (STATUS Q69).
 - A hosszú SSE-folyam miatt a megjelenítés az események szerint frissül; a végleges szöveg a `final` után
   jelenik meg.
+- **A gyorsgombok a már kiválasztott foglalkozásra szólnak** (javaslat, STATUS Q113): a `cv_match` és az `interview_prep` gomb addig tiltott, amíg nincs kiválasztott foglalkozás; a gomb felirata vagy súgója megnevezi, melyikre indul; a gomb állandó szöveget küld, nem a beviteli mező tartalmát. A beírt szabad szöveg mindig `intent_hint` nélkül megy, mert hinttel a terv modell nélkül készül, és az üzenetben megnevezett új foglalkozást senki nem olvassa ki.
+- Az események mezői: `api/schemas.py` (`NodeStart` … `RunError`), mindegyikben ott a `thread_id`. A `rag` és a `candidate` a csomópontjuk `node_end`-je előtt jön. A `node_end` hívásai az algráfét is tartalmazzák: szintenként (`parent`) összegezz, ne szintek között. Az `error` mindig záró esemény; a futás közben rögzített hibák a `final.errors`-ban vannak.
 - A T-23-ból: az SSE-folyamban `: ping` megjegyzéssorok is jönnek, amíg egy hosszú hívás tart; az olvasó ezeket hagyja ki. Ha a felület bontja a kapcsolatot, a futás leáll.
 
 ## Napló

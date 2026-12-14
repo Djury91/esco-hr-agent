@@ -837,7 +837,8 @@ SSE-események: `node_start`, `node_end` (időtartam, LLM-hívások, tokenek, ú
 (lekérdezések, találatok pontszámmal, ítélet), `candidate` (egy jelölt eredménye, amint elkészül),
 `interrupt` (típus és payload), `final` (válasz, hivatkozások, állapot), `error` (kód, üzenet). A
 gráf `astream`-mel fut `updates` és `tasks` módban, `subgraphs=True` mellett, hogy a RAG-algráf
-lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik meg). Ha a kliens bontja a kapcsolatot, vagy
+lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik meg). A `node_end` összegei a
+gyorsítótárból jött hívásokat nem számolják. A záró esemény akkor megy ki, amikor a szál már szabad. Ha a kliens bontja a kapcsolatot, vagy
 törli a munkamenetet, a futás leáll.
 
 ### 11.2 Felület (Streamlit)

@@ -109,6 +109,7 @@ Fixture: T-30 naptárak, T-25 demo CV-k vagy a T-15 kis CV-k, rögzített `today
 - Az S2 mérés (`spikes/langgraph-semantics/`) mintája az interrupt-újrafutásra; a pontos API a telepített
   LangGraph 1.3.x-ben ellenőrizendő.
 - A `compose_answer` interjú-szakasza sablonból készül (nincs összefoglaló az `interview_prep`-nél, DESIGN 9.1).
+- A T-23-ból: a `resume` törzse elfogadja az `approval` értéket, de a végpont egyelőre 422 `not_supported`-tal válaszol (`api/routes_runs.py` `_resume_value`). Ez a kártya köti be: a `draft_hash` és a döntés ellenőrzése a folytatás **előtt** fut, hogy elutasított érték ne kerüljön a checkpointba (minta: a `clarify` ága és a `test_resume.py` AC-6 tesztje).
 
 ## Napló
 
