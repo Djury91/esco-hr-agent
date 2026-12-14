@@ -117,6 +117,14 @@ Fixture: T-30 naptárak, T-25 demo CV-k vagy a T-15 kis CV-k, rögzített `today
   keresőben kivétel. Az áthelyezett munka- és pihenőnapok ismert korlát.
 - A T-32-ből: a megkötés a nyers javaslatból és az üzenetből készül (`resolve_constraints(…, intent=…)`), gombnál javaslat nélkül; a
   `plan` ma eldobja a `constraints` mezőt, ezt itt kell bekötni. A `not_used` része a visszaigazolásnak.
+- A T-31-ből: a `draft_id` a futás szálából és a `cv_id`-ből áll, hogy két munkamenet piszkozata soha ne kapjon azonos hash-t. Szerkesztett
+  törzsnél a csomópont előbb a **látott** piszkozat hash-ét veti össze a döntéssel, aztán `with_body`, és az új hash-sel küld.
+  `NoRecipient` esetén a válasz: „A meghívót nem küldtem el: a CV-ben nincs e-mail-cím.”, a jóváhagyott szöveg megjelenik, hogy
+  másolható legyen. CV nélküli útvonalon nincs kinek küldeni: kérdések és időpontok készülnek, piszkozat és jóváhagyás nem (ez
+  felülírja az AC-8 „CV nélkül” esetét: ott az a bizonyítandó, hogy az outbox üres és nincs megszakítás).
+- A munkamenet törlése és lejárata hívja az `Outbox.forget_candidates`-t (`api/sessions.py`); a hatókör ezzel bővül.
+- A T-32-ből: a `confirmation_text` a fel nem használt részeket is felsorolja, ezt akkor is ki kell írni, ha nincs nap, napszak és hét („kedden este” kérésnél
+  is nappali időpontok jönnek). A `mismatch` és a `replaced` a nyomkövetésbe kerül, a `fallback_reason` a válasz megjegyzésébe.
 
 ## Napló
 

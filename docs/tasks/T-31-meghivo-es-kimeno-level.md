@@ -21,7 +21,7 @@ idempotensen, és csak egy mock outboxba ír. A címzett valódi adata csak a k�
 Módosítható fájlok:
 
 - `src/esco_hr_agent/tools/invitation.py`, `tools/outbox.py`
-- `src/esco_hr_agent/api/cv_store.py` (`resolve_contact` — T-22, bővítés csak ha hiányzik)
+- `src/esco_hr_agent/domain.py` (`InvitationDraft`: két új mező), `tests/support/graph_state.py` (a mintaállapot kitöltése)
 - `tests/tools/test_invitation_draft.py`, `tests/tools/test_send_invitation.py`, `tests/tools/test_outbox.py`
 
 Nem része a kártyának:
@@ -76,6 +76,37 @@ Nem része a kártyának:
 - Az outbox tárolása SQLite az `app-state` alatt; az idempotencia kulcsa a `draft_hash`.
 - Pontosítás: a DESIGN nem mondja meg, mi történik, ha a felhasználó szerkesztett törzset hagy jóvá: ez a kártya
   úgy dönt, hogy a hash a szerkesztett piszkozaté, a küldés pedig az új hash-sel történik.
+
+## Pontosítások (2026-12-14, a kész kódhoz igazítva)
+
+Az alábbiak felülírják a fenti AC-k érintett részeit.
+
+- **A piszkozat azonosítója a hash része (AC-1, AC-2, AC-6).** Az eredeti leírás szerint két munkamenet „A jelölt”-je azonos
+  foglalkozásnál és időpontnál azonos hash-t kapott volna: a második meghívó nem megy ki, és a másik munkamenet nyugtáját adja vissza.
+  Ezért `draft_invitation(*, draft_id, cv_id, occupation_label, slot, interviewers, location=None) -> InvitationDraft`; a `draft_id`-t a hívó
+  adja (a futás szála és a CV alapján, T-33). Az `InvitationDraft` új mezői: `cv_id: str | None` és `slot: Slot`. A hash bemenete: `draft_id`,
+  `cv_id`, `subject`, `body`, `recipient_placeholder`, az időpont kezdete és vége (ISO, eltolással). Így egy jelöltre adott jóváhagyással
+  nem küldhető másik jelöltnek.
+- **Nyilvános segédek:** `draft_hash_of(draft) -> str`; `with_body(draft, body) -> InvitationDraft` (új hash; üres vagy csak szóközből álló
+  törzsre `ValueError`).
+- **A levél szövege (AC-3).** A levélben nincs alias: a címzett nem tudja, mi az az „A jelölt”. Nevet sem tippelünk. Tárgy:
+  „Meghívó interjúra: {foglalkozás}”. Törzs: „Tisztelt Jelentkező!”, egy mondat a munkakörrel, „Időpont: 2026. december 22. (kedd)
+  12:00–13:00”, „Interjúztatók: …”, „Helyszín: …” (ha nincs megadva: „A helyszínről külön egyeztetünk.”), visszajelzés kérése,
+  „Üdvözlettel: a HR-csapat”. Az időpont `Europe/Budapest` szerint. A dátum formázója a T-32 `hungarian_date` függvénye.
+- **Küldés (AC-4, AC-5):** `send_invitation(draft, decision, outbox, contact_resolver) -> SendReceipt`, ahol
+  `contact_resolver: Callable[[str], str | None]` (a `CvStore.resolve_contact`). `ApprovalRequired(reason)` okai: `no_decision`,
+  `rejected`, `hash_mismatch`, `draft_changed` (a piszkozat tartalma nem adja ki a saját hash-ét; ez váltja az „ismeretlen
+  `draft_id`” esetet, vagy a döntésben olyan `edited_body` van, amely nem a piszkozat törzse). A kivétel szövegében nincs levélszöveg és cím.
+- **Sorrend:** piszkozat épsége → jóváhagyás → meglévő nyugta keresése a hash-re (AC-6: a munkamenet törlése után is az első nyugta
+  jön, címfeloldás nélkül) → cím feloldása → beírás. A beírás a hash-re egyedi: két egyidejű küldésből egy bejegyzés lesz, és
+  mindkettő ugyanazt a nyugtát kapja (a teszt szálakkal próbálja).
+- **Nincs cím:** ha a `cv_id` hiányzik (CV nélküli út), a feloldó `None`-t ad, vagy a CV már nincs meg (`KeyError`), `NoRecipient` jön, az outbox
+  üres marad. Ez nem `ApprovalRequired`: a jóváhagyás érvényes volt. A csomópont szövege a T-33-ban.
+- **Outbox (AC-8, AC-10):** `Outbox(path, clock)`, SQLite, `secure_delete`-tel, a `CvStore` mintájára; `list_entries()`, `find(draft_hash)`,
+  `forget_candidates(cv_ids)`. A DESIGN 14.1 szerint a munkamenet törlése minden hozzá tartozó adatot töröl, ezért a bejegyzés
+  megmarad, de a **címe és a törzse törlődik** (a tárgy, az időpont, a nyugta és az időbélyeg marad). A munkamenet törlésébe és lejáratába a
+  T-33 köti be. A teszt a fájl bájtjaiban is keresi a címet a törlés után.
+- **Óra:** az időbélyeget az `Outbox` órája adja, időzónával; a teszt rögzített órát ad.
 
 ## Napló
 

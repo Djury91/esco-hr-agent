@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-03, T-18, T-30 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/t-32-interju-megkotesek-es-kerdesek` |
 | Design-hivatkozás | `docs/DESIGN.md` § 7 (Interjúkérdések), 8.1 (`interview_questions.v1`), 8.4, 9.1; STATUS Q56, Q69, Q86 |
 
@@ -123,6 +123,11 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
   24.”; hét nélkül nincs dátum: „Így értettem: kedd (a következő két hétben).”; csak hét: „Így értettem: jövő hét (2026. december
   21. – 2026. december 27.).”; csak napszak: „Így értettem: délután (a következő két hétben).”. Ha `not_used` nem üres, a végén: „Ezt nem
   tudtam figyelembe venni: dátum, óra.” Ha semmi nincs: `None`.
+- **Dátumformázó:** `hungarian_date(day: date) -> str` („2026. december 22.”), nyilvános; a T-31 is ezt használja.
+- **Döntések a tesztek nyitott pontjairól:** csak fel nem használt kérésnél a visszaigazolás csak a második mondat („Ezt nem tudtam
+  figyelembe venni: dátum, óra.”). Az aktuális hét neve a szövegben „ezen a héten” („Így értettem: ezen a héten kedd, 2026. december 15.”).
+  `mismatch`-be kerül az az érték is, amelyet csak a modell adott. A tagadott tartomány minden napja kizárt; ha így egy munkanap sem
+  marad, `days` üres, és `tagadás` kerül a `not_used`-ba (az üres naphalmaz a keresőnek „bármelyik nap”, ezt ki kell mondani).
 - **Múltbeli nap:** „ezen a héten hétfő” szerdán: a nap dátuma kiíródik, a kereső (ablak: holnaptól) üres listát ad; nem hiba.
 
 **Kérdések (`tools/questions.py`)**
@@ -142,7 +147,9 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
   kapja, címkézett blokkban; URI és az üzenet szövege nem kerül bele.
 - **Okok (AC-9):** `unknown_number`, `repeated`, `protected`, `empty`, `link` (URL vagy e-mail-cím), `too_long` (300 karakter fölött),
   `missing` (a modell nem adott kérdést a készségre). A szóközök és sortörések egy szóközzé olvadnak.
-- **Tiltott kifejezések:** a „hány éves” csak akkor tiltott, ha nem tapasztalatról szól: „Hány éves tapasztalata van…” megmarad. A
+- `ReplacedQuestion.skill_uri`: `unknown_number`-nél `None`, minden más oknál a készség URI-ja. A promptban a készség sora a sorszámmal
+  kezdődik („1. Főzés”), 1-től számozva. Ismeretlen készség-URI a `skills_of_occupation`-ben `UnknownUri` (adathiba, nem nyeljük el).
+- **Tiltott kifejezések:** a DESIGN 7 „társai” itt: várandósság, vallás, származás, nemzetiség, politikai nézet. a „hány éves” csak akkor tiltott, ha nem tapasztalatról szól: „Hány éves tapasztalata van…” megmarad. A
   készség nevében szereplő **kifejezés** ad felmentést, nem a szótő: a „gyermekek felügyelete” készségnél a „Hogyan felügyelt
   gyermekeket?” megmarad, a „Van gyermeke?” itt is kiesik. Ez lista: a rajta nem szereplő megfogalmazás átjut (ismert korlát).
 - **AC-10, `fallback_reason`:** `llm_unavailable`, `invalid_output`, `context_overflow`.
@@ -151,3 +158,29 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
 ## Napló
 
 - (üres)
+- 2026-12-14, test-engineer: 4 új fájl (`tests/guard/test_constraints.py`, `tests/tools/test_questions.py`, `tests/tools/test_question_checks.py`,
+  `tests/support/questions.py`), 492 eset; implementáció nélkül importhibával buknak, eldobható mintamegoldással 490 zöld és a 2 várt bukás
+  (a sablon helye, a promptfájl). Hét szándékos hibából hetet elkapnak.
+- 2026-12-14, vezénylő: átolvastam; a nyitott pontokat fent eldöntöttem, két tesztet hozzáadtam a tagadott tartományra, a délelőtti naptártesztet
+  pontos értékre szigorítottam.
+- 2026-12-14, implementáló: kész a `guards/constraints.py`, a `guards/forbidden.py`, a `tools/questions.py` és az `interview_questions.v1.md`; a sablonkérdés
+  a `graph/messages.py`-ból a `tools/questions.py`-ba költözött, a `graph/render.py` innen veszi (a `test_compose.py` változatlanul zöld). A tesztek
+  zöldek (T-32: 538 + a saját kiegészítések; `tests/tools`, `tests/guard`, ruff, mypy). Döntések, amelyeket a kártya nem mondott ki: (1) a szöveg
+  egyszer, lineárisan tokenekre bomlik (`forbidden.tokens`, ékezet nélkül, kisbetűvel), nincs visszalépő reguláris kifejezés; 50 000 karakternyi
+  majdnem-találat 0,05 s alatt lefut. (2) A dátumot és az órát előfeldolgozás cseréli egy-egy jelölőre, így a „12.22.” pontjai nem vágnak tagmondatot.
+  (3) A tagadott tagmondat napja kizárt marad akkor is, ha napszak vagy hét is van benne (azokat eldobja, `tagadás` kerül a `not_used`-ba): „kedd délután
+  nem jó” nem hagyja a keddet keresett napnak. (4) A „foglalt”, „elfoglalt”, „nincs”, „se/sem”, „szabadságon”, „lehetetlen”, „kizárt” is tagadó szó
+  („kedden foglalt vagyok”); „nem csak/csupán/kizárólag” nem az. (5) A „hétfő–szerda” kötőjeles (és gondolatjeles) tartomány; a „keddje”, „szerdája”
+  birtokos alak nap. (6) Az „este” új rögzített név a `not_used`-ban (a kereső 8–17 között keres, a kérést nem tudja teljesíteni). (7) A tiltott
+  kifejezések szavai zárt végződéslistával illeszkednek (`stem+`), a „gyermeke” és társai felsorolt alakok, hogy a „gyermekek” ne essen ki; a „vallási”,
+  „szülők”, „beteg a kolléga” megmarad. (8) Ismétlődő készség-URI-t a `questions_for` egynek vesz. Két teszt-állítás kiegészítése a fájlok végén,
+  „additions of the T-32 implementer” jelzéssel. Szándékos hibák (19) közül a tesztek mindet elkapják, két első kísérlet (rosszul írt hiba) után.
+  Leggyengébb pont: a tagadás hatóköre a tagmondat, ezért a „nem tudom kedden vagy szerdán” (vessző nélkül) mindkét napot kizárja (kevesebbet használ,
+  de nem mondja ki); a javítás egy zárt lista a nem tagadó „nem”-ekről („nem tudom”, „nem számít”), mérve a T-37-ben. A tiltott kifejezések listája
+  felsorolás: a nem szereplő megfogalmazás átjut („Honnan jött Magyarországra?”).
+- 2026-12-14, vezénylő, átnézés: saját mondatokkal próbálva két hibát találtam, mindkettő a tagadásnál. (1) „A kedd nem gond”, „nem baj, ha kedd”: a
+  kód a keddet zárta ki; a „nem” utáni elfogadó szavak (gond, baj, probléma, rossz, akadály, számít, zavar) zárt listája ezt megszünteti. (2) „Szerdáig nem
+  érek rá”: csak a szerdát zárta ki, a hétfőt és a keddet felajánlotta; tagadásban a nyitott „-ig” és „-tól” a teljes szakaszt kizárja. A „nem tudom kedden
+  vagy szerdán” se nem kérés, se nem kizárás, ezt a visszaigazolás kimondja. Szó nélkül elvesző fordulatok most a fel nem használtak között vannak: „de.”,
+  „szerda után”, „a hét elején”, „jövő hónapban”, „8 és 10 között”; a „du.” délután. A `tagadás` a szövegben így jelenik meg: „hogy mikor nem jó”.
+  24 új teszteset, a javítás előtt 22 bukott.

@@ -134,3 +134,6 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
 - 2026-12-14, vezénylő (átnézés): a kód rendben. Független ellenőrzés: 1500 véletlen eset (1–3 naptár, véletlen sávok, ablak, megkötés,
   puffer) percenként számoló, a modul résszámítását nem használó összevetéssel; minden javaslat érvényes, nincs átfedés, és naponta a
   legkorábbi szabad rés jön elsőként. A `tzdata` indokolt, a DESIGN 18-ba bekerült. A T-33 kártya megkapta az átveendő pontokat.
+- 2026-12-14, vezénylő: a T-32 tesztjei mutatták meg, hogy a három naptárnak egyetlen közös szabad délelőttje sem volt, így a „délelőtt” kérés mindig
+  üres választ adott volna. A C naptár szerdai és csütörtöki sávja fél órával később kezdődik; a bemutató napjáról számolt három javaslat:
+  12-16 9:45, 12-17 10:15, 12-18 11:15.

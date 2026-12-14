@@ -470,7 +470,7 @@ def test_the_shipped_calendars_give_the_expected_slots_from_the_demo_day(
     shipped: list[Calendar],
 ) -> None:
     slots = find_interview_slots(shipped, default_window(TODAY))
-    assert starts(slots) == [(12, 16, 12, 15), (12, 17, 12, 45), (12, 18, 11, 15)]
+    assert starts(slots) == [(12, 16, 9, 45), (12, 17, 10, 15), (12, 18, 11, 15)]
     assert all(slot.participants == NAMES for slot in slots)
 
 

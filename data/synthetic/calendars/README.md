@@ -28,6 +28,8 @@ Rögzített dátumokkal a naptár néhány hét múlva üres volna. A heti minta
 - Mind a három naptárnak minden munkanapon marad közös szabad ideje (a tesztek ellenőrzik 2027
   minden hetére). 2027-ben egy hétre legfeljebb egy hétköznapi ünnep esik, így hetente legalább
   négy munkanapból legalább kettő közös időt ad.
+- Szerdán és csütörtökön délelőtt is van közös szabad idő, a többi napon csak délután vagy délben. A „hétfő délelőtt” kérésre ezért
+  „nincs közös idő” a helyes válasz.
 - 2026-12-15 az A és a B egyedi sávjai miatt teljesen foglalt: a keresés erről a napról nem
   javasol időpontot.
 - A magyar munkaszüneti napokat nem a naptár, hanem a `holidays_hu` adja.

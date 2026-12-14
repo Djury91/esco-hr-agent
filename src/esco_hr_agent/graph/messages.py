@@ -242,11 +242,6 @@ def coverage_sentence(matched: int, total: int) -> str:
     return f"{coverage_line(matched, total)}."
 
 
-def interview_question(label: str) -> str:
-    """The template question under a skill without evidence."""
-    return f"Dolgozott már olyan helyzetben, ahol erre volt szükség: {label}? Mondana rá példát?"
-
-
 # --- the comparison -------------------------------------------------------------------------------
 
 SECTION_COMPARISON = "Összehasonlítás"
