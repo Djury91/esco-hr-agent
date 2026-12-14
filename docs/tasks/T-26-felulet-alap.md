@@ -97,6 +97,7 @@ Nem része a kártyának:
   (STATUS Q69).
 - A hosszú SSE-folyam miatt a megjelenítés az események szerint frissül; a végleges szöveg a `final` után
   jelenik meg.
+- A T-23-ból: az SSE-folyamban `: ping` megjegyzéssorok is jönnek, amíg egy hosszú hívás tart; az olvasó ezeket hagyja ki. Ha a felület bontja a kapcsolatot, a futás leáll.
 
 ## Napló
 

@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-19, T-21, T-22 |
 | Állapot | new |
-| Ág | `feat/t-23-api-futtatas-sse` |
+| Ág | `feat/cs-09-futtatas-es-megerosites` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.3 (interrupt), 4.4, 11.1 (SSE), 13 (422); ADR-010, ADR-011; `langgraph-patterns` skill |
 
 ## Cél
@@ -21,9 +21,10 @@ olvassa).
 
 Módosítható fájlok:
 
-- `src/esco_hr_agent/api/runs.py`, `sse.py`, `routes_runs.py`, `app.py` (útvonalak bekötése),
-  `api/schemas.py`
-- `tests/api/test_messages_sse.py`, `tests/api/test_resume.py`, `tests/api/test_run_trace.py`
+- `src/esco_hr_agent/api/runs.py`, `sse.py`, `routes_runs.py` (új), `app.py` (útvonalak bekötése), `schemas.py`, `deps.py` (a futó feladatok),
+  `sessions.py` (az `erase_session` előbb leállítja a futást), `routes_cv.py` (a törzskorlát közös helyre)
+- A csomópontokhoz és a RAG-algráfhoz nem kell nyúlni: lásd a megjegyzéseket.
+- `tests/api/test_messages_sse.py`, `tests/api/test_resume.py`, `tests/api/test_run_trace.py`, `tests/api/test_run_lifecycle.py`
 
 Nem része a kártyának:
 
@@ -40,8 +41,8 @@ Nem része a kártyának:
 - **AC-2:** Az SSE-események: `node_start`, `node_end` (időtartam, LLM-hívások, tokenek, újrapróbálások),
   `rag` (lekérdezések, találatok pontszámmal, ítélet), `candidate` (egy jelölt eredménye, amint kész),
   `interrupt` (típus, payload), `final` (válasz, hivatkozások, állapot), `error` (kód, üzenet). A
-  gráf `astream`-mel fut `updates` és `custom` módban, `subgraphs=True` mellett: a RAG-algráf lépései is
-  megjelennek.
+  gráf `astream`-mel fut `updates` és `tasks` módban, `subgraphs=True` mellett: a RAG-algráf lépései is
+  megjelennek. Amíg nincs esemény, 15 másodpercenként egy `: ping` megjegyzéssor megy ki (egy LLM-hívás percekig tarthat).
 - **AC-3:** `job_profile` kérés mock LLM-mel: az események sorrendje `node_start`/`node_end` párok a gráf
   csomópontjaira, majd egy `final`; a `final` tartalma megegyezik a gráf `answer`-ével és `status`-ával.
 - **AC-4:** `exact` nélküli foglalkozás-keresésnél a folyam `interrupt` eseménnyel ér véget
@@ -53,15 +54,16 @@ Nem része a kártyának:
   (`session_occupation_uri`).
 - **AC-6 (negatív):** Nem felajánlott URI vagy hibás alak → **422**; a futás szünetel tovább (egy
   következő érvényes folytatás működik); a hibaüzenet nem a belső állapotot adja. Az API a folytatás **előtt** ellenőriz:
-  a szál szünetel (`aget_state().next`), és a választás a feltett kérdés opciói közül való. Így a visszautasított érték a
+  a szál szünetel (az `aget_state()` feladatai között van megválaszolatlan megszakítás; a `next` kevés, mert a hibával leállt futásnak is van), és a választás a feltett kérdés opciói közül való. Így a visszautasított érték a
   checkpointba sem kerül be (DESIGN 4.3); a gráf saját ellenőrzése a második védvonal. Nem szótár érték (`null`, szöveg,
   lista) is 422. Egy szálon egyszerre egy folytatás futhat (szálankénti zár): két egyidejű folytatásból a második 409.
-- **AC-7 (negatív):** Ismeretlen `thread_id` 404; lezárult (nem szünetelő) futás folytatása 409; egy
+- **AC-7 (negatív):** Ismeretlen `thread_id`, vagy törölt, illetve lejárt munkamenet szála 404; lezárult (nem szünetelő) futás folytatása 409; egy
   szünetelő futás folytatása két különböző munkamenet `thread_id`-jával nem lehetséges.
 - **AC-8:** `GET /v1/runs/{thread_id}` a futás állapotát és a teljes nyomkövetést adja (`trace`, `rag_traces`,
-  `errors`, `status`, `plan`, a modell címkéje és digestje), nyers személyes adat nélkül.
+  `errors`, `status`, `plan`, a modell címkéje és digestje), nyers személyes adat nélkül. A futás állapota: `running`, `paused`, `finished` vagy
+  `failed` (hibával vagy félbehagyva állt le, a szerver újraindulása után is).
 - **AC-9:** A kérés `intent_hint` értéke engedélyezett halmazból jöhet (`job_profile`, `cv_match`, `cv_skills`,
-  `interview_prep`); más érték 422, és a `plan` nem hív LLM-et érvényes tippnél (T-06 AC-6).
+  `interview_prep`); más érték, az `out_of_scope` is, 422, és a `plan` nem hív LLM-et érvényes tippnél (T-06 AC-6).
 - **AC-10 (negatív):** Egy futás hibája (kivétel egy csomópontban) `error` eseményt ad, nem szakítja meg
   csendben a folyamot; a folyam `final` vagy `error` eseménnyel mindig lezárul.
 - **AC-11:** A „módosítom” (`reselect=true`) a korábban választott foglalkozásra új futást indít LLM-es
@@ -70,6 +72,13 @@ Nem része a kártyának:
   újraszámításhoz) és a választott foglalkozás URI-ját.
 - **AC-13:** A `recursion_limit=25` a `config`-ban van; egy mesterségesen hurkoló gráf (teszt-fixture) a
   limitnél `error` eseménnyel áll meg.
+- **AC-14 (negatív, adatvédelem):** Az események, a futás-lekérdezés és a napló nem tartalmaz nyers üzenetet, nyers CV-szöveget vagy kivétel-szöveget. A teszt jelölőszavas név, e-mail és kivétel mellett a **teljes**
+  folyamot nézi. (A checkpoint a kivétel `repr`-jét is eltárolja: a lekérdezés ezt sem adja ki.)
+- **AC-15 (negatív):** Ha a szolgáltatás nem kész, az üzenet és a folytatás 503-at ad az okokkal (`ready_deps`), mielőtt bármi a tárba kerülne. Üres üzenet, ismeretlen mező, ismeretlen vagy más munkamenethez tartozó `cv_id`: 422, ugyanazzal a
+  szöveggel; 1 MB fölötti törzs: 413.
+- **AC-16 (negatív, adatvédelem):** A törlés és a lejárat futás közben előbb leállítja és megvárja a munkamenet futó feladatait, és csak utána töröl. Utána a checkpoint-fájlban sincs nyoma a szálnak, és a folyam lezárul.
+- **AC-17:** Ha a kliens bontja a kapcsolatot, a futás leáll, és az LLM-sor helye felszabadul (a következő hívás nem vár rá); a lekérdezés szerint `failed`. Leálláskor a szerver a futó feladatokat is leállítja és megvárja.
+- **AC-18:** Ugyanabban a munkamenetben, ugyanazzal a CV-vel és foglalkozással a második üzenet **0** kinyerő hívást indít (a `ChatRequest.session_id` ki van töltve, a gyorsítótár talál).
 
 ## Tesztterv
 
@@ -88,16 +97,22 @@ Nem része a kártyának:
 | AC-11 | `tests/api/test_resume.py` | `reselect` | mock |
 | AC-12 | `tests/api/test_run_trace.py` | session-állapot a futás után | mock |
 | AC-13 | `tests/api/test_run_trace.py` | hurok a limitnél | mock |
+| AC-14 | `tests/api/test_run_lifecycle.py` | jelölőszavak a folyamban, a lekérdezésben, a naplóban | mock |
+| AC-15 | `tests/api/test_messages_sse.py` | 503; 422-esek; 413 | mock |
+| AC-16 | `tests/api/test_run_lifecycle.py` | törlés és lejárat futás közben; a fájl bájtjai | mock |
+| AC-17 | `tests/api/test_run_lifecycle.py` | bontott kapcsolat; leállítás | mock |
+| AC-18 | `tests/api/test_run_lifecycle.py` | a mock hívásnaplója a 2. üzenetnél | mock |
 
 ## Megjegyzések az implementálónak
 
 - Az SSE-t `StreamingResponse` vagy `sse-starlette` adja; ha új csomag kell, a `uv.lock` frissül (az
   `api` csoportban).
-- A `astream` `stream_mode=["updates","custom"]` és `subgraphs=True` hívási alakját és a névtér-formát
-  a telepített LangGraph 1.3.x-ben ellenőrizd (S2: `spikes/langgraph-semantics/`).
-- A `custom` események (`rag`, `candidate`) a csomópontokból `get_stream_writer()`-rel jönnek; ha a T-04/T-19
-  ezt még nem küldi, itt kell hozzáadni (a csomópontok módosítása megengedett, `trace`-szerződés
-  változatlan).
+- **Kipróbálva (LangGraph 1.3.3, 2026-12-14):** a `tasks` mód a csomópont indulásakor (`name`, `input`) és a végén (`result`, `error`, `interrupts`) is küld; az `updates` a csomópont frissítését adja, megszakításnál
+  `{"__interrupt__": (Interrupt(value, id),)}`. Az algráf eseményének névtere `("a:<task id>",)`, a főgráfé `()`. Kivételnél előbb a `tasks` hibás vége jön, aztán az `astream` maga dob.
+- A `node_start` a `tasks` indulásából, a `node_end` a frissítés `trace` mezőjéből (`TraceEvent`), a `rag` a `rag_traces`-ből, a `candidate` a `candidates`-ből készül. **A `tasks` `input` és `result` mezője a teljes állapotot hordozza: soha ne
+  menjen ki**, csak a csomópont neve.
+- A futást külön feladat viszi, és egy soron át adja az eseményeket a válasznak; így a bontott kapcsolat, a törlés és a leállás ugyanazt az egy feladatot állítja le.
+- Az `AsyncSqliteSaver` egyetlen kapcsolat, saját zárral: a törlés előtt a futásnak valóban véget kell érnie, különben utána ír.
 - A 422-nek a T-06 `InvalidResumeValue`-ja az alapja; a hibatörzs csak a mezőt és az okot adja.
 - A terheléses és az értékelő kliens a `GET /v1/runs/{thread_id}`-ből olvassa a `queue_ms`-t és a tokenszámokat.
 
