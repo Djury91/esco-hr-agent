@@ -7,6 +7,7 @@ more of the file than the one token it complains about.
 """
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from pathlib import Path
@@ -19,8 +20,9 @@ TIMEZONE = ZoneInfo("Europe/Budapest")
 DAY_NAMES = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
 _KEYS = frozenset({"owner", "weekly", "dates"})
 _BAND = re.compile(r"(?P<head>\S+) (?P<start>\d{2}:\d{2})[–-](?P<end>\d{2}:\d{2})")
-_TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
-_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+#: a digit is 0-9 only: `\d` alone also takes the digits of other scripts
+_TIME = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d", re.ASCII)
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
 _SHOWN_CHARS = 24
 
 
@@ -155,7 +157,7 @@ def _dated_band(name: str, node: Node) -> DatedBand:
 
 
 def _band_parts(name: str, node: Node) -> tuple[str, time, time]:
-    text = _scalar(name, node, "band").strip()
+    text = unicodedata.normalize("NFC", _scalar(name, node, "band").strip())
     found = _BAND.fullmatch(text)
     if found is None:
         raise CalendarError(name, _line(node), "bad band or time, expected `<day> HH:MM–HH:MM`")

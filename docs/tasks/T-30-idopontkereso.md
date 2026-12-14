@@ -137,3 +137,5 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
 - 2026-12-14, vezénylő: a T-32 tesztjei mutatták meg, hogy a három naptárnak egyetlen közös szabad délelőttje sem volt, így a „délelőtt” kérés mindig
   üres választ adott volna. A C naptár szerdai és csütörtöki sávja fél órával később kezdődik; a bemutató napjáról számolt három javaslat:
   12-16 9:45, 12-17 10:15, 12-18 11:15.
+- 2026-12-14, vezénylő, a csomag átnézése után: az AC-10 külön tesztet kapott (2027 minden hetében legalább két nap közös szabad idő, ha legalább négy munkanap
+  van); a betöltő csak 0–9 számjegyet fogad el (más írás számjegyénél nyers `ValueError` jött `CalendarError` helyett), és a külön ékezetjellel írt napnevet is érti.

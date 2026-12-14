@@ -142,3 +142,7 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
 - 2026-12-14, vezénylő átnézés: a kód és a két levél rendben. Javítva, teszt előbb: egy interjúztatónál egyes szám („Interjúztató: …”); a hét napjainak nevei egy
   helyen vannak (`tools/calendars.py`, `DAY_NAMES`); a `test_domain.py` mintája megkapta a két új mezőt. Ugyanitt a T-32 sablonkérdése: a ponttal végződő
   ESCO-név („Terméket rendel vevőknek.”) után nem marad pont a kérdőjel előtt. A folyamatok közötti egyszeri küldés tesztje és az interjúztatók számának korlátja a T-33-ban.
+- 2026-12-14, vezénylő, a csomag átnézése után: az átnéző nem talált utat jóváhagyás nélküli vagy kétszeri küldésre, sem a cím kiszivárgására. Szigorítás: a címzett
+  pontosan egy cím lehet; a sortörést, két címet vagy nevet tartalmazó érték `NoRecipient`. Ismert korlát: az `OutboxEntry.model_dump()` a címet és a levelet is
+  kiírja (a bejegyzés tárolási típus), ezért a T-33 végpontja saját, cím és levél nélküli típust ad vissza. A törlés után a mentési napló (rollback journal)
+  felszabadított blokkjai a lemezen maradhatnak.

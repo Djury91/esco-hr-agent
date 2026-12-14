@@ -13,6 +13,7 @@ up only at the last step, and it is never put into an exception, a log record or
 
 import hashlib
 import json
+import re
 import unicodedata
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
@@ -31,6 +32,8 @@ _SUBJECT: Final = "Meghívó interjúra"
 _NO_PLACE: Final = "A helyszínről külön egyeztetünk."
 _MAX_TEXT: Final = 200
 _ELLIPSIS: Final = "…"
+#: one address and nothing else: no second line, no second address, no name in front of it
+_ONE_ADDRESS: Final = re.compile(r"[^\s@<>,;:()\[\]\\\"]{1,64}@[^\s@<>,;:()\[\]\\\"]{1,189}")
 #: a character that must not stay in a line: control, lone surrogate, line and paragraph separator
 _LINE_BREAKING: Final = frozenset({"Cc", "Cs", "Zl", "Zp"})
 
@@ -47,7 +50,7 @@ class ApprovalRequired(Exception):  # noqa: N818 - the name is the card's and th
 
 
 class NoRecipient(Exception):  # noqa: N818 - the name is the card's
-    """The approval was valid, but the candidate has no e-mail address to write to."""
+    """The approval was valid, but the candidate has no single e-mail address to write to."""
 
 
 # --- the draft ---------------------------------------------------------------------------------
@@ -237,6 +240,6 @@ def _recipient_of(cv_id: str, contact_resolver: Callable[[str], str | None]) -> 
         address = contact_resolver(cv_id)
     except KeyError:
         address = None
-    if address is None or not address.strip():
-        raise NoRecipient("the candidate has no e-mail address")
+    if address is None or not _ONE_ADDRESS.fullmatch(address.strip()):
+        raise NoRecipient("the candidate has no single e-mail address")
     return address.strip()

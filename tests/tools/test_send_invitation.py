@@ -762,8 +762,22 @@ def test_decided_two_outboxes_on_one_file_at_the_same_time_make_one_entry(tmp_pa
     assert len(entries_of(make_outbox(tmp_path))) == 1
 
 
-@pytest.mark.parametrize("address", ["", "   "])
-def test_decided_an_empty_address_is_no_recipient(tmp_path: Path, address: str) -> None:
+@pytest.mark.parametrize(
+    "address",
+    [
+        "",
+        "   ",
+        "anna@example.test\r\nBcc: masik@example.test",
+        "anna@example.test\nmasik@example.test",
+        "anna@example.test, masik@example.test",
+        "anna@example.test masik@example.test",
+        "Anna <anna@example.test>",
+        "anna",
+        "@example.test",
+        "anna@",
+    ],
+)
+def test_decided_what_is_not_one_address_is_no_recipient(tmp_path: Path, address: str) -> None:
     outbox = make_outbox(tmp_path)
     draft = make_draft()
 

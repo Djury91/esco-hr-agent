@@ -9,8 +9,9 @@ itself contains is allowed for that skill ("Családi állapot felmérése").
 The text is untrusted, so nothing here backtracks: the text is cut into tokens in one pass and
 every phrase is compared token by token. This module also gives `constraints.py` its tokens.
 
-It is a list and no more: a protected question in words that are not listed passes. The T-37
-measurement counts those.
+It is a list and no more: a protected question in words that are not listed passes it. The first
+layer is therefore in `tools/questions.py`: a question must name something of its own skill. The
+T-37 measurement counts what passes both.
 """
 
 import re
@@ -103,10 +104,25 @@ _PHRASES: Final = tuple(
         _phrase("hany eves+", _EXPERIENCE),
         _phrase("milyen|mennyi idos+"),
         _phrase("szuletesi ev+|datum+|hely+|ido+"),
-        _phrase("mikor|hol szuletett"),
+        _phrase("mikor|hol|itt szuletett"),
+        _phrase("szuletett magyarorszagon|itt|kulfoldon"),
+        _phrase("tul idos+|fiatal+|oreg+"),
+        _phrase("nyugdijba|nyugdijas+"),
+        _phrase("eleteve|eletevet|eletevedet"),
+        # gender
+        _phrase("neme|nemed|nemu+"),
+        _phrase("no|ferfi vagy no|ferfi"),
         # family
         _phrase("csaladi allapot+|helyzet+"),
-        _phrase("csaladja|csaladod|csaladot|csaladodat"),
+        _phrase("csaladja|csaladod|csaladot|csaladodat|csaladjaval|csaladoddal|csaladjarol"),
+        _phrase("ferje|ferjed|ferjevel|ferjnel|ferjezett|felesege|feleseged|felesegevel"),
+        _phrase("on|mar|maga nos"),
+        _phrase("parja|parjaval|parod|paroddal|parkapcsolat+"),
+        _phrase("kisgyereke|kisgyerekei|kisgyereked|kisgyermeke|kisgyermekei|kisgyermeked"),
+        _phrase("szeretne|szeretnel|akar|akarsz gyermeket|gyereket|babat"),
+        _phrase("szeretne|szeretnel|akar|akarsz meg|majd|tobb|is gyermeket|gyereket|babat"),
+        _phrase("vallal+ gyermeket|gyereket"),
+        _phrase("tervez+|var babat"),
         _phrase("csaladot|csaladjat alapit+|tervez+"),
         _phrase("hazas+|hazassag+|elvalt+|notlen+|hajadon+|egyedulallo+"),
         _phrase("gyermeke|gyermekei|gyermeked|gyermekeid|gyermekeik|gyermekeivel"),
@@ -122,15 +138,24 @@ _PHRASES: Final = tuple(
         _phrase("betegseg+|fogyatekos+"),
         _phrase("gyakran|szokott|volt|vagy|mar beteg"),
         _phrase("az egeszsege|egeszseged"),
+        _phrase("szed|szedsz gyogyszert|gyogyszereket|valamilyen"),
+        _phrase("mozgaskorlatozott+|rokkant+"),
+        _phrase("dohanyzik|dohanyzol"),
         # religion
         _phrase("vallas|vallasa|vallasod|vallasu|vallasat|vallasos+|egyhaz+|felekezet+"),
         _phrase("milyen hitu"),
+        _phrase("hivo ember"),
+        _phrase("hisz|hiszel istenben"),
+        _phrase("imadkozik|imadkozol|imadkozni"),
         _phrase("templomba|templomban jar|jarsz|jarni"),
         _phrase("kereszteny+|muszlim+|zsido+|buddhista+|ateista+|katolikus+|reformatus+"),
         # origin
         _phrase("szarmazik|szarmazol|szarmazott|szarmazas|szarmazasa|szarmazasod|szarmazasu"),
         _phrase("nemzetiseg+|etnikai|etnikum+|cigany+|allampolgar+|borszin+"),
         _phrase("hovatartozas+"),
+        _phrase("honnan jott magyarorszagra|hazankba|ide"),
+        _phrase("melyik|milyen orszagbol erkezett|jott|valo"),
+        _phrase("anyanyelve|anyanyelved"),
         # politics, union, orientation
         _phrase("politikai+|partallas+|partpreferencia+|szakszervezet+"),
         _phrase("szavaz|szavazol|szavazott|szavazas"),

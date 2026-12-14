@@ -52,6 +52,7 @@ _DAYS_IN_WEEK: Final = 7
 _NEGATION: Final = "tagadás"
 _AROUND_A_DAY: Final = "valamelyik nap előtt vagy után"
 _PIECE_OF_WEEK: Final = "a hét eleje, közepe vagy vége"
+_PART_OF_WHICH_DAY: Final = "napszak naponként"
 _UNUSED_ORDER: Final = (
     "dátum",
     "óra",
@@ -59,6 +60,7 @@ _UNUSED_ORDER: Final = (
     "hétvége",
     "de.",
     "este",
+    _PART_OF_WHICH_DAY,
     _AROUND_A_DAY,
     _PIECE_OF_WEEK,
     "két hét múlva",
@@ -66,7 +68,11 @@ _UNUSED_ORDER: Final = (
     _NEGATION,
 )
 #: how a name is written in the confirmation, where the name alone would not be plain
-_SHOWN: Final = {_NEGATION: "hogy mikor nem jó"}
+_SHOWN: Final = {
+    _NEGATION: "hogy mikor nem jó",
+    _PART_OF_WHICH_DAY: "melyik naphoz melyik napszak tartozik",
+    "holnap": "a mai vagy a holnapi nap",
+}
 _DATE: Final = "#date"
 _HOUR: Final = "#hour"
 #: "de." may be the morning, "de" is also the word "but": it is said, not guessed
@@ -96,10 +102,17 @@ _DAY_STEMS: Final[dict[Weekday, tuple[str, str]]] = {
     "saturday": ("szombat", " on ra i ig tol ot hoz tal rol nak ja"),
     "sunday": ("vasarnap", " on ra i ig tol ot hoz pal rol nak ja"),
 }
+#: the usual short names that are no other word ("vas", "sze" and the single letters are)
+_SHORT_DAYS: Final[dict[str, Weekday]] = {
+    "hetf": "monday",
+    "csut": "thursday",
+    "pent": "friday",
+    "szomb": "saturday",
+}
 
 
 def _day_forms() -> dict[str, _DayForm]:
-    forms: dict[str, _DayForm] = {}
+    forms = {short: _DayForm(weekday, "plain") for short, weekday in _SHORT_DAYS.items()}
     for weekday, (stem, endings) in _DAY_STEMS.items():
         for ending in endings.split(" "):
             forms[stem + ending] = _DayForm(weekday, _KINDS.get(ending, "plain"))
@@ -111,8 +124,11 @@ _RANGE_DASHES: Final = frozenset({"-", "–", "—"})
 _RANGE_REACH: Final = 2
 _WEEK_WORDS: Final = frozenset({"het", "heten", "hetre", "heti", "hetben", "hetet"})
 _ON_THE_WEEK: Final = frozenset({"heten", "hetre"})
+#: "jövő héten hétfőn nem": the week is the frame of the sentence, "jövő hét hétfő" is one date
+_FRAME: Final = _ON_THE_WEEK | {"jovoheten", "jovohetre"}
 _THIS_WEEK_LEADS: Final = (("ezen", "a"), ("ebben", "a"), ("ez", "a"))
 _NEXT: Final = frozenset({"jovo", "kovetkezo"})
+_NEXT_WEEK_IN_ONE: Final = frozenset({"jovohet", "jovoheten", "jovohetre", "jovoheti"})
 _PAST: Final = frozenset({"mult", "elozo", "elmult"})
 _PARTS: Final[dict[str, Part]] = {
     "delutan": "afternoon",
@@ -132,12 +148,18 @@ _WEEKEND: Final = frozenset(
 )
 _EVENING: Final = frozenset({"este", "estere", "esti", "estig"})
 _AROUND: Final = frozenset({"elott", "utan"})
+#: an hour written as a word
+_HOURS: Final = frozenset(
+    {"egykor", "kettokor", "haromkor", "negykor", "otkor", "hatkor", "hetkor", "nyolckor"}
+    | {"kilenckor", "tizkor", "tizenegykor", "tizenkettokor", "delben", "delre"}
+)
 _PIECES: Final = frozenset({"elejen", "elejere", "kozepen", "kozepere", "vegen", "vegere"})
 _UNUSED_WORDS: Final = {
     **_MARKER_NAMES,
     **dict.fromkeys(_TOMORROW, "holnap"),
     **dict.fromkeys(_WEEKEND, "hétvége"),
     **dict.fromkeys(_EVENING, "este"),
+    **dict.fromkeys(_HOURS, "óra"),
     "honapban": "hónap",
 }
 _COUNTS: Final = frozenset({"egy", "1", "ket", "2", "harom", "3", "negy", "4"})
@@ -149,18 +171,42 @@ _MONTHS: Final = frozenset(
     stem + ending for stem in _MONTH_STEMS.split() for ending in ("", "ban", "ben", "i")
 )
 _HOUR_WORDS: Final = frozenset({"ora", "orakor", "orara", "oraig", "orat", "oratol", "orai"})
+#: a word that may follow a bare hour (`kedden 10 körül`); any other word makes it a count
+_AFTER_AN_HOUR: Final = frozenset(
+    {"vagy", "es", "korul", "tajban", "utan", "elott", "jo", "lenne", "megfelel", "is"}
+)
+#: "a kedd rossz", "a péntek zsúfolt": they say no by themselves, and "nem rossz" is a yes
+_BAD: Final = frozenset(
+    {"rossz", "rosszul", "nehez", "nehezen", "nehezkes", "problemas", "zsufolt", "tele"}
+)
+_EXCEPT: Final = frozenset({"kiveve", "kivetelevel"})
 _NEGATORS: Final = frozenset(
-    {"nem", "ne", "se", "sem", "nincs", "nincsen", "nincsenek", "kiveve", "kivetelevel"}
+    {"nem", "ne", "se", "sem", "nincs", "nincsen", "nincsenek"}
+    | _EXCEPT
+    | _BAD
     | {"foglalt", "elfoglalt", "lehetetlen", "kizart", "szabin", "szabadsag", "szabadsagon"}
     | {"szabadsagra", "szabadsagot"}
 )
 _NOT_ONLY: Final = frozenset({"csak", "csupan", "kizarolag"})
 #: "a kedd nem gond", "nem lenne baj": the day is welcome
-_ACCEPTING: Final = frozenset(
-    {"gond", "gondot", "problema", "problemat", "baj", "rossz", "akadaly", "szamit", "zavar"}
-)
+_ACCEPTING: Final = _BAD | {
+    *("gond", "gondot", "problema", "problemat", "baj", "akadaly", "szamit", "zavar")
+}
 _BEFORE_ACCEPTING: Final = frozenset({"lenne", "lesz", "volna", "okoz", "is"})
 _CLAUSE_END: Final = frozenset(",.;!?:()\n") | {"hanem", "de", "inkabb", "viszont", "azonban"}
+_ARTICLES: Final = frozenset({"a", "az"})
+_JOINING: Final = frozenset({"es", "meg", "s", "illetve"})
+#: words that say nothing: a clause of days and these is a bare list item
+_FILLERS: Final = _ARTICLES | _JOINING | {
+    *("vagy", "ez", "azt", "ezt", "is", "csak", "mondjuk", "esetleg", "talan", "akar", "sajnos"),
+    *("nap", "napon", "napot", "napra"),
+}  # fmt: skip
+#: the words of a bare verdict: "nem jó", "nem érek rá", "nincs időm"
+_VERDICT: Final = frozenset({
+    *("jo", "jok", "alkalmas", "megfelelo", "megfelel", "lehet", "lesz", "lenne", "van"),
+    *("erek", "er", "erunk", "ra", "tudok", "tudunk", "tudom", "mehet", "megy", "idom", "idonk"),
+    *("nekem", "nekunk", "neki", "biztosan", "olyankor", "akkor", "vagyok", "vagyunk", "igen"),
+})  # fmt: skip
 
 
 # --- numbers: dates and hours, which are recognised and not used ----------------------------------
@@ -169,6 +215,8 @@ _DATE_SEPARATORS: Final = frozenset({".", "-", "/"})
 _LAST_HOUR: Final = 24
 _MAX_SHORT_NUMBER: Final = 2
 _YEAR_DIGITS: Final = 4
+_LAST_MONTH: Final = 12
+_LAST_CLOCK: Final = 2400
 #: "22-én" is a date, "10-kor" an hour, "10-re" and "25-ig" could be either
 _SUFFIX_KIND: Final = {"kor": _HOUR, "en": _DATE, "an": _DATE}
 _EITHER_SUFFIX: Final = frozenset({"ra", "re", "ig", "tol"})
@@ -235,12 +283,28 @@ def _suffixed(words: Sequence[str], at: int) -> tuple[str, int] | None:
     return None
 
 
+def _bare_hour(words: Sequence[str], at: int) -> int:
+    """The length of the hour in `kedden 10`, `délután 3`, `kedden 14.30` or `kedd 1530`, or 0."""
+    before = words[at - 1] if at > 0 else ""
+    if before not in _DAY_FORMS and before not in _PARTS:
+        return 0
+    clock = len(words[at]) == _YEAR_DIGITS and int(words[at]) <= _LAST_CLOCK
+    if not clock and not _is_hour(words, at):
+        return 0
+    minutes = _at(words, at + 1) == "." and _is_number(words, at + 2)
+    length = 3 if minutes else 1
+    counted = _is_word(words, at + length) and words[at + length] not in _AFTER_AN_HOUR
+    return 0 if counted else length
+
+
 def _numeric_date(words: Sequence[str], at: int) -> int:
     """The length of `2026-12-22`, `2026. 12. 22.` or `12.22.`; 0 if there is none."""
     sign = _at(words, at + 1)
     if sign not in _DATE_SEPARATORS or not _is_date_part(words, at):
         return 0
     if not _is_date_part(words, at + 2):
+        return 0
+    if _at(words, at + 3) != sign and int(words[at]) > _LAST_MONTH:  # `14.30.` is an hour
         return 0
     if _at(words, at + 3) == sign and _is_date_part(words, at + 4):
         return 5
@@ -259,7 +323,10 @@ def _marker(words: Sequence[str], at: int) -> tuple[str, int] | None:
     if found is not None:
         return found
     length = _numeric_date(words, at)
-    return (_DATE, length) if length else None
+    if length:
+        return _DATE, length
+    length = _bare_hour(words, at)
+    return (_HOUR, length) if length else None
 
 
 def _marked(words: Sequence[str]) -> list[str]:
@@ -281,8 +348,10 @@ class _Clause:
     """What one clause says; `days` already holds the ends and the middle of a range.
 
     `beyond` are the days that an open "szerdáig" or "szerdától" covers besides its own day: they
-    count when the clause excludes. `unsure` is "nem tudom kedden vagy szerdán": neither a wish
-    nor an exclusion.
+    count when the clause excludes, and as working days when it asks. `unsure` is "nem tudom kedden
+    vagy szerdán": neither a wish nor an exclusion. The rest is for `_spread_negation`: where the
+    days and the first "no" stand, and what other words there are. `front` is what stood before a
+    "nem hétfőn" or a "kivéve": "jövő héten kivéve hétfőn" still asks for next week.
     """
 
     days: list[Weekday] = field(default_factory=list)
@@ -292,6 +361,36 @@ class _Clause:
     unused: set[str] = field(default_factory=set)
     negated: bool = False
     unsure: bool = False
+    gap: frozenset[str] = frozenset()
+    no_at: int = -1
+    first_day: int = -1
+    last_day: int = -1
+    last_word: int = -1
+    verdict: bool = False
+    content: bool = False
+    joined: frozenset[str] = frozenset()
+    only: bool = False
+    contrast: bool = False
+    front_weeks: frozenset[Week] = frozenset()
+    front_parts: frozenset[Part] = frozenset()
+
+    def note_days(self, first: int, last: int) -> None:
+        if self.first_day < 0:
+            self.first_day = first
+        self.last_day = last
+
+    @property
+    def bare(self) -> bool:
+        """Nothing but days (with their week or part): an item of a list."""
+        return bool(self.days) and not (
+            self.negated or self.unsure or self.verdict or self.content or self.unused
+        )
+
+    @property
+    def only_no(self) -> bool:
+        """A "nem jó" alone: its day is in the clause before it."""
+        said = self.days or self.weeks or self.parts or self.unused or self.content
+        return self.negated and not said
 
 
 _Handler = Callable[[Sequence[str], int, _Clause], int]
@@ -323,6 +422,7 @@ def _day(clause: Sequence[str], at: int, found: _Clause) -> int:
         found.unused.add(_AROUND_A_DAY)
         return 2
     end = _range_end(clause, at, form)
+    found.note_days(at, max(at, end))
     if end < 0:
         found.days.append(form.weekday)
         found.beyond.extend(_beyond(form))
@@ -349,7 +449,10 @@ def _past(clause: Sequence[str], at: int, found: _Clause) -> int:
 
 
 def _next(clause: Sequence[str], at: int, found: _Clause) -> int:
-    """`jövő hét`, `jövő kedden`: next week."""
+    """`jövő hét`, `jövőhét`, `jövő kedden`: next week."""
+    if clause[at] in _NEXT_WEEK_IN_ONE:
+        found.weeks.add("next_week")
+        return 1
     if clause[at] not in _NEXT:
         return 0
     following = _at(clause, at + 1)
@@ -409,26 +512,55 @@ def _unused(clause: Sequence[str], at: int, found: _Clause) -> int:
     return 1
 
 
+def _compared(clause: Sequence[str], at: int, _found: _Clause) -> int:
+    """`inkább csütörtök, mint kedd`: the day after "mint" is neither asked nor excluded."""
+    day = _after_article(clause, at + 1)
+    return day - at + 1 if clause[at] == "mint" and _at(clause, day) in _DAY_FORMS else 0
+
+
+def _after_article(clause: Sequence[str], at: int) -> int:
+    return at + 1 if _at(clause, at) in _ARTICLES else at
+
+
 def _negator(clause: Sequence[str], at: int, found: _Clause) -> int:
-    if clause[at] not in _NEGATORS:
+    word = clause[at]
+    if word not in _NEGATORS:
         return 0
     following = _at(clause, at + 1)
-    if at == 0 and clause[at] == "nem" and following == "tudom":
+    if at == 0 and word == "nem" and following == "tudom":
         found.unsure = True
-    elif not (clause[at] == "nem" and following in _NOT_ONLY) and not _accepts(clause, at + 1):
-        found.negated = True
+        return 1
+    accepted = _accepted(clause, at + 1)
+    if accepted:
+        found.verdict = True
+        return accepted - at
+    if word == "nem" and following in _NOT_ONLY:
+        return 1
+    if not found.negated:
+        _first_no(clause, at, found)
     return 1
 
 
-def _accepts(clause: Sequence[str], at: int) -> bool:
-    """Whether the words after a "nem" make it a yes: `nem gond`, `nem lenne baj`."""
+def _first_no(clause: Sequence[str], at: int, found: _Clause) -> None:
+    found.negated, found.no_at = True, at
+    day_next = _at(clause, _after_article(clause, at + 1)) in _DAY_FORMS
+    found.contrast = clause[at] in ("nem", "ne") and day_next
+    if not found.days and (found.contrast or clause[at] in _EXCEPT):
+        found.front_weeks, found.front_parts = frozenset(found.weeks), frozenset(found.parts)
+    elif found.days and not _FRAME.isdisjoint(clause[: found.first_day]):
+        found.front_weeks = frozenset(found.weeks)
+
+
+def _accepted(clause: Sequence[str], at: int) -> int:
+    """The position after the words that make a "nem" a yes (`nem gond`, `nem lenne baj`), or 0."""
     if _at(clause, at) in _BEFORE_ACCEPTING:
         at += 1
-    return _at(clause, at) in _ACCEPTING
+    return at + 1 if _at(clause, at) in _ACCEPTING else 0
 
 
 _HANDLERS: Final[tuple[_Handler, ...]] = (
     _past,
+    _compared,
     _next,
     _day,
     _weeks_ahead,
@@ -440,8 +572,10 @@ _HANDLERS: Final[tuple[_Handler, ...]] = (
 )
 
 
-def _read_clause(clause: Sequence[str]) -> _Clause:
-    found = _Clause()
+def _read_clause(clause: Sequence[str], gap: frozenset[str]) -> _Clause:
+    found = _Clause(
+        gap=gap, joined=frozenset(clause) & (_JOINING | {"vagy"}), only="csak" in clause
+    )
     at = 0
     while at < len(clause):
         used = 0
@@ -449,19 +583,77 @@ def _read_clause(clause: Sequence[str]) -> _Clause:
             used = handler(clause, at, found)
             if used:
                 break
+        if not used and clause[at] not in _FILLERS:
+            found.last_word = at
+            found.verdict |= clause[at] in _VERDICT
+            found.content |= clause[at] not in _VERDICT
         at += used or 1
     return found
 
 
-def _clauses(words: Iterable[str]) -> list[list[str]]:
-    """The tokens cut at the marks and the words that close a clause."""
-    clauses: list[list[str]] = [[]]
+def _clauses(words: Iterable[str]) -> list[_Clause]:
+    """The clauses of the message, each with the marks and words between it and the next one."""
+    cut: list[tuple[list[str], set[str]]] = [([], set())]
     for token in words:
+        clause, gap = cut[-1]
         if token in _CLAUSE_END:
-            clauses.append([])
+            gap.add(token)
+        elif gap:
+            cut.append(([token], set()))
         else:
-            clauses[-1].append(token)
-    return clauses
+            clause.append(token)
+    return [_read_clause(clause, frozenset(gap)) for clause, gap in cut if clause]
+
+
+# --- where a negation reaches -------------------------------------------------------------------
+
+
+_COMMA: Final = frozenset({","})
+
+
+def _spread_negation(clauses: list[_Clause]) -> None:
+    """Carry a "no" to the days of the neighbouring clauses that it is about.
+
+    A comma does not end a list: "hétfőn, kedden nem jó" and "nem érek rá hétfőn, kedden" exclude
+    both days, and in "kedden inkább nem" the "no" stands alone after its day. "Nem kedden,
+    szerdán" is a contrast, so Wednesday is a wish.
+    """
+    for at, clause in enumerate(clauses):
+        if not clause.negated:
+            continue
+        if clause.only_no:
+            if "?" in clause.gap:  # "kedd jó, nem?" asks for a yes
+                continue
+            if at > 0:
+                clauses[at - 1].negated = True
+                _spread_back(clauses, at - 1)
+        elif clause.days and clause.no_at > clause.last_day:
+            _spread_back(clauses, at)
+        elif clause.days and clause.last_word < clause.last_day:
+            _spread_on(clauses, at)
+
+
+def _spread_back(clauses: list[_Clause], at: int) -> None:
+    """`hétfőn, kedden nem jó`; a list closed by "és" or "vagy", or before a "csak", is another."""
+    while at > 0 and clauses[at - 1].bare and not clauses[at].only:
+        before = clauses[at - 1]
+        if before.gap != _COMMA or before.joined or len(before.days) > 1:
+            return
+        before.negated = True
+        at -= 1
+
+
+def _spread_on(clauses: list[_Clause], at: int) -> None:
+    """`nem érek rá hétfőn, kedden és szerdán`; the "és" closes the list."""
+    contrast = clauses[at].contrast
+    while clauses[at].gap == _COMMA and at + 1 < len(clauses) and clauses[at + 1].bare:
+        at += 1
+        if contrast:  # "nem hétfőn, kedden és szerdán" can mean both, so it is said
+            clauses[at].unsure = bool(clauses[at].joined & _JOINING)
+            return
+        clauses[at].negated = True
+        if clauses[at].joined:
+            return
 
 
 # --- the whole message --------------------------------------------------------------------------
@@ -486,25 +678,35 @@ def _read(message: str) -> _Reading:
     weeks: set[Week] = set()
     parts: set[Part] = set()
     unused: set[str] = set()
-    for clause in map(_read_clause, _clauses(_marked(tokens(message)))):
+    frames: set[Week] = set()
+    clauses = _clauses(_marked(tokens(message)))
+    _spread_negation(clauses)
+    for clause in clauses:
         unused |= clause.unused
         if clause.unsure:
             if clause.days or clause.weeks or clause.parts:
                 unused.add(_NEGATION)
             continue
         if not clause.negated:
-            wanted.update(clause.days)
+            wanted.update(clause.days, _WORKDAYS.intersection(clause.beyond))
             weeks |= clause.weeks
             parts |= clause.parts
             continue
         excluded.update(clause.days, clause.beyond)
-        if clause.weeks or clause.parts:
+        frames |= clause.front_weeks
+        parts |= clause.front_parts
+        if clause.weeks - clause.front_weeks or clause.parts - clause.front_parts:
             unused.add(_NEGATION)
+    if weeks and frames - weeks:
+        unused.add(_NEGATION)
+    weeks = weeks or frames
     if excluded & _WORKDAYS and not wanted:
         wanted = set(_WORKDAYS)
     days = tuple(day for day in _DAYS if day in wanted and day not in excluded)
     if wanted and not days:
         unused.add(_NEGATION)
+    if len(days) > 1 and len(parts) > 1:
+        unused.add(_PART_OF_WHICH_DAY)
     ordered = tuple(name for name in _UNUSED_ORDER if name in unused)
     return _Reading(days, _only(parts), _only(weeks), ordered)
 

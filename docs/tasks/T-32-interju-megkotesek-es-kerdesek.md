@@ -114,6 +114,15 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
   „ne”, „kivéve”, „kivételével”) napja **kizárt nap**: „bármikor, csak kedden nem” = hétfő–péntek kedd nélkül; „kedd nem jó, inkább
   szerda” = szerda. Ha a tagadott tagmondatban nap és napszak vagy hét is van, a tagmondatból semmit nem használ, és `not_used`-ba
   kerül. Tagadott napot soha nem ad vissza keresett napként.
+- **A tagadás hatóköre (a csomag átnézése után):** a vessző nem zárja le a felsorolást. „hétfőn, kedden nem jó” és „nem érek rá hétfőn,
+  kedden és szerdán” = minden felsorolt nap kizárt; az „és”, a „vagy”, a „csak” és a tartomány lezárja a listát („hétfő vagy kedd, szerda
+  nem” = hétfő, kedd). Az egyedül álló „nem jó” az előtte álló napra szól („kedd, nem jó”, „kedden inkább nem”). „nem kedden, szerdán” =
+  szerda; „nem hétfőn, kedden és szerdán” kétértelmű: a kedd és a szerda kimarad, és ezt kimondja. Tagad a „rossz”, „nehéz”, „zsúfolt”,
+  „tele” is, a „nem rossz” viszont elfogad. A „jövő héten hétfőn nem” mondatban a hét az egész mondat kerete, megmarad.
+- **Nyitott tartomány kérésben:** „szerdától” = szerda–péntek, „szerdáig” = hétfő–szerda.
+- **Semmi nem esik ki szó nélkül:** az óra a „kor” nélkül is `óra` („kedden 14.30”, „kedd délután 3”, „háromkor”, „délben”); ha több napból és
+  két napszakból nem derül ki, melyik melyikhez tartozik, `napszak naponként`. „csüt”, „pént”, „hétf”, „szomb” napnév; az egybetűs („K”, „Cs”) és
+  az elgépelt nap nem (ismert korlát: nincs a visszaigazolásban).
 - **Múlt:** „múlt”, „előző”, „elmúlt” után álló nap vagy hét nem kérés.
 - **Amit felismer, de nem tud használni** (`not_used`, rögzített nevekkel, a szöveg idézése nélkül): `dátum` (pl. „december
   22-én”, „12.22.”, „2026-12-22”), `óra` (pl. „10 órakor”, „10:00”), `holnap` („ma”, „holnap”, „holnapután”), `hétvége`, `két hét múlva`,
@@ -146,14 +155,16 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
 - **Séma:** `{"questions": [{"n": int, "question": str}]}`, 1–5 elem. A prompt csak a sorszámot, a készség nevét és a foglalkozás nevét
   kapja, címkézett blokkban; URI és az üzenet szövege nem kerül bele.
 - **Okok (AC-9):** `unknown_number`, `repeated`, `protected`, `empty`, `link` (URL vagy e-mail-cím), `too_long` (300 karakter fölött),
-  `missing` (a modell nem adott kérdést a készségre). A szóközök és sortörések egy szóközzé olvadnak.
+  `missing` (a modell nem adott kérdést a készségre), `markup` (HTML, Markdown-hivatkozás, vezérlőkarakter, betűnként széthúzott szó), `off_topic`
+  (a kérdésben nincs se a készség, se a munka szava: „Hány testvére van?”), `not_a_question` (se kérdőjel, se kérés). A szóközök és sortörések egy szóközzé olvadnak.
 - `ReplacedQuestion.skill_uri`: `unknown_number`-nél `None`, minden más oknál a készség URI-ja. A promptban a készség sora a sorszámmal
   kezdődik („1. Főzés”), 1-től számozva. Ismeretlen készség-URI a `skills_of_occupation`-ben `UnknownUri` (adathiba, nem nyeljük el).
 - **Tiltott kifejezések:** a DESIGN 7 „társai” itt: várandósság, vallás, származás, nemzetiség, politikai nézet. a „hány éves” csak akkor tiltott, ha nem tapasztalatról szól: „Hány éves tapasztalata van…” megmarad. A
   készség nevében szereplő **kifejezés** ad felmentést, nem a szótő: a „gyermekek felügyelete” készségnél a „Hogyan felügyelt
   gyermekeket?” megmarad, a „Van gyermeke?” itt is kiesik. Ez lista: a rajta nem szereplő megfogalmazás átjut (ismert korlát).
 - **AC-10, `fallback_reason`:** `llm_unavailable`, `invalid_output`, `context_overflow`.
-- Amit a kód nem tud ellenőrizni: hogy a kérdés magyar és a készségről szól-e. Ezt a T-37 és a T-42 méri.
+- Amit a kód nem tud ellenőrizni: hogy a kérdés jó magyarsággal és pontosan a készségről szól-e. Ezt a T-37 és a T-42 méri; a T-37 azt is, hogy
+  az `off_topic` hány jó kérdést dob ki.
 
 ## Napló
 
@@ -184,3 +195,9 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
   vagy szerdán” se nem kérés, se nem kizárás, ezt a visszaigazolás kimondja. Szó nélkül elvesző fordulatok most a fel nem használtak között vannak: „de.”,
   „szerda után”, „a hét elején”, „jövő hónapban”, „8 és 10 között”; a „du.” délután. A `tagadás` a szövegben így jelenik meg: „hogy mikor nem jó”.
   24 új teszteset, a javítás előtt 22 bukott.
+- 2026-12-14, vezénylő, a csomag átnézése után (tesztek előbb, 73 bukott): (1) a tagadás hatóköre a „Pontosítások” szerint; a legsúlyosabb hiba a
+  „hétfőn, kedden nem jó” volt, amelyből a hétfő keresett nap lett. (2) A kérdéseknél a lista mellé szerkezeti ellenőrzés került. Az első változat
+  („legyen a kérdésben a készség szava”) a kártya saját jó kérdéseit is kidobta, ezért a munka szavai is elegendők; a modellmérés kilenc rögzített
+  kérdése mind átmegy. (3) Két teszt mintaszövege („Egy?”, „Az első kérdés?”) valódi kérdés lett, az állításuk változatlan; a nyitott „-ig/-tól”
+  alakok kikerültek az egy napot váró AC-1 tesztből, mert kérésben tartományt jelentenek (külön teszt írja le). Leggyengébb pont: a munka szavait
+  tartalmazó, listán kívüli személyes kérdés („Hogyan viseli a munkát a korában?”) átjut; ezt a jóváhagyó ember látja, és a T-37 számolja.

@@ -1,5 +1,6 @@
 """T-30 AC-8 and AC-10: the calendar loader, its errors and the three synthetic calendars."""
 
+import unicodedata
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -13,6 +14,8 @@ from esco_hr_agent.tools.calendars import (
     WeeklyBand,
     load_calendar,
 )
+from esco_hr_agent.tools.holidays_hu import holidays_hu
+from esco_hr_agent.tools.slots import Window, find_interview_slots
 
 BUDAPEST = ZoneInfo("Europe/Budapest")
 GOOD = """\
@@ -90,6 +93,8 @@ def test_busy_times_carry_the_offset_of_their_day() -> None:
         ("- owner\n- X\n", 1, "mapping"),
         ("owner: [X\n", 2, "YAML"),
         ("owner: X\nweekly:\n  - hétfő 09:00–10:00\n   - bad\n", 3, "band"),
+        ("owner: X\nweekly:\n  - hétfő 0९:00–10:00\n", 3, "time"),
+        ("owner: X\ndates:\n  - \uff12026-12-16 10:00–11:00\n", 3, "date"),
     ],
 )
 def test_a_broken_calendar_raises_with_its_name_and_line(
@@ -135,3 +140,34 @@ def test_the_synthetic_calendars_load(repo_root: Path, letter: str) -> None:
     calendar = load_calendar(path)
     assert calendar.owner == f"Interjúztató {letter}"
     assert calendar.weekly
+
+
+def test_a_day_name_typed_with_combining_accents_is_that_day(tmp_path: Path) -> None:
+    decomposed = unicodedata.normalize("NFD", "hétfő")
+    assert decomposed != "hétfő"
+    calendar = load_calendar(write(tmp_path, f"owner: X\nweekly:\n  - {decomposed} 09:00–10:00\n"))
+    assert calendar.weekly == (WeeklyBand(weekday=0, start=time(9), end=time(10)),)
+
+
+def test_ac10_every_week_has_common_free_time_on_at_least_two_days(repo_root: Path) -> None:
+    """Without the holidays: those belong to the search, not to the calendars."""
+    folder = repo_root / "data" / "synthetic" / "calendars"
+    calendars = [load_calendar(path) for path in sorted(folder.glob("calendar-*.yaml"))]
+    assert len(calendars) == 3
+    monday = date(2027, 1, 4)
+    for _week in range(52):
+        days = [monday + timedelta(days=shift) for shift in range(5)]
+        free = [day for day in days if day not in holidays_hu(day.year)]
+        with_time = [
+            day
+            for day in free
+            if find_interview_slots(
+                calendars,
+                Window(
+                    start=datetime.combine(day, time(0), BUDAPEST),
+                    end=datetime.combine(day + timedelta(days=1), time(0), BUDAPEST),
+                ),
+            )
+        ]
+        assert len(with_time) >= 2 or len(free) < 4, monday
+        monday += timedelta(days=7)

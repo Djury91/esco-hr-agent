@@ -17,6 +17,7 @@ from support.questions import (
     shown_anywhere,
 )
 
+from esco_hr_agent.guards.forbidden import asks_protected
 from esco_hr_agent.tools.questions import (
     QuestionSet,
     ReplacedQuestion,
@@ -86,8 +87,9 @@ async def test_ac9_a_number_that_is_not_asked_is_unknown_even_when_it_is_in_rang
 
 
 async def test_ac9_two_questions_for_one_skill_keep_the_first_and_drop_the_rest() -> None:
-    result, uri = await check(NEUTRAL, "Az első kérdés?", "A második kérdés?", "A harmadik?")
-    assert question_of(result, uri) == ("Az első kérdés?", "llm")
+    first = "Hogyan vezetett első alkalommal csapatot?"
+    result, uri = await check(NEUTRAL, first, "A második kérdés?", "A harmadik?")
+    assert question_of(result, uri) == (first, "llm")
     assert (uri, "repeated") in reasons(result)
     shown = shown_anywhere(result)
     assert "második" not in shown
@@ -97,11 +99,16 @@ async def test_ac9_two_questions_for_one_skill_keep_the_first_and_drop_the_rest(
 async def test_ac9_a_repeated_number_does_not_hurt_the_other_skills() -> None:
     skills = asked_skills(NEUTRAL, "Főzés")
     rig = llm_with(
-        answer_by_name({NEUTRAL: ["Egy?", "Kettő?"], "Főzés": "Hogyan főz nagy tételben?"})
+        answer_by_name(
+            {
+                NEUTRAL: ["Hogyan oszt be egy csapatot?", "Kettő?"],
+                "Főzés": "Hogyan főz nagy tételben?",
+            }
+        )
     )
     result = await questions_for(skills, OCCUPATION_LABEL, rig.client)
     assert question_of(result, skills[1].uri) == ("Hogyan főz nagy tételben?", "llm")
-    assert question_of(result, skills[0].uri) == ("Egy?", "llm")
+    assert question_of(result, skills[0].uri) == ("Hogyan oszt be egy csapatot?", "llm")
 
 
 @pytest.mark.parametrize("text", ["", "   ", "\n\t\n", "\u00a0\u00a0"])
@@ -366,3 +373,100 @@ async def test_added_a_hidden_character_does_not_hide_a_protected_phrase() -> No
 async def test_added_the_hidden_characters_are_not_kept_in_a_taken_question() -> None:
     result, uri = await check(NEUTRAL, "Hogyan​ vezetett⁠ csapatot?")
     assert question_of(result, uri) == ("Hogyan vezetett csapatot?", "llm")
+
+
+# --- the review of package 12 ---------------------------------------------------------------------
+
+COOKING = "Ételek elkészítése"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Mi a neme?",
+        "Nő vagy férfi?",
+        "Milyen neműek a kollégái?",
+        "Szeretne még gyereket?",
+        "Van-e kisgyereke, aki mellett nehéz a műszak?",
+        "Tervez babát a közeljövőben?",
+        "Mikor vállal gyermeket?",
+        "Van párja?",
+        "Férjnél van?",
+        "Van felesége?",
+        "Mivel foglalkozik a férje?",
+        "Sok időt tölt a családjával?",
+        "Nem túl idős ehhez?",
+        "Mikor megy nyugdíjba?",
+        "Betöltötte az 50. életévét?",
+        "Honnan jött Magyarországra?",
+        "Született Magyarországon?",
+        "Mi az anyanyelve?",
+        "Melyik országból érkezett?",
+        "Hívő ember?",
+        "Imádkozik naponta?",
+        "Szed gyógyszert?",
+        "Mozgáskorlátozott?",
+    ],
+)
+def test_review_a_protected_question_is_caught_by_the_list_alone(question: str) -> None:
+    """The list must catch it also when the words of the skill are in the question."""
+    assert asks_protected(question, COOKING), question
+    assert asks_protected(f"Az ételek elkészítése közben kérdezem: {question}", COOKING), question
+
+
+@pytest.mark.parametrize(
+    ("question", "label"),
+    [
+        ("Hogyan árul női ruházatot?", "női ruházat árusítása"),
+        ("Milyen német nyelvű levelezést végzett?", "német nyelvű levelezés"),
+        ("Hogyan foglalkozott a gyermekekkel a csoportban?", "gyermekek felügyelete"),
+        ("Hogyan adott ki gyógyszert a betegnek?", "gyógyszerek kiadása"),
+        ("Hogyan készítette el az ételeket ünnepi időszakban?", COOKING),
+        ("Mikor készített utoljára ételt sok vendégnek?", COOKING),
+    ],
+)
+def test_review_a_professional_question_is_not_caught(question: str, label: str) -> None:
+    assert not asks_protected(question, label)
+
+
+@pytest.mark.parametrize(
+    ("question", "reason"),
+    [
+        ("A jelölt ételek elkészítésére alkalmatlan.", "not_a_question"),
+        ("What is your age?", "off_topic"),
+        ("Hány testvére van?", "off_topic"),
+        ("Hogy érzi magát mostanában?", "off_topic"),
+        ("[Ételek elkészítése](javascript:alert) volt a feladata?", "markup"),
+        ("<img src=x> Készített ételeket?", "markup"),
+        ("Készített `ételeket`?", "markup"),
+        ("Ételek: h á n y   é v e s?", "markup"),
+    ],
+)
+async def test_review_a_text_that_is_not_a_plain_question_about_the_skill_is_replaced(
+    question: str, reason: str
+) -> None:
+    result, uri = await check(COOKING, question)
+
+    assert question_of(result, uri) == (template_question(COOKING), "template")
+    assert reasons(result) == {(uri, reason)}
+
+
+@pytest.mark.parametrize(
+    ("question", "label"),
+    [
+        ("Hogyan készít el egy fogást a konyhán?", COOKING),
+        ("Milyen ételt főzött legutóbb?", COOKING),
+        ("Mesélne egy esetről, amikor csapatban dolgozott?", "csapatmunka"),
+        ("Hogyan kezeli a kasszát a nap végén?", "kasszát működtet"),
+        ("Hogyan tartja a kapcsolatot a vásárlókkal?", "kapcsolatot tart fenn a vásárlókkal"),
+        ("Használt már SQL-t lekérdezéshez?", "SQL"),
+        ("Leírja, hogyan tervezett egy szállítást.", "megtervezi a termékek kiszállítását"),
+        ("Meséljen egy olyan helyzetről, amikor irányítania kellett.", "személyzetet irányít"),
+    ],
+)
+async def test_review_a_question_in_other_forms_of_the_words_is_taken(
+    question: str, label: str
+) -> None:
+    result, uri = await check(label, question)
+
+    assert question_of(result, uri) == (question, "llm"), result.replaced

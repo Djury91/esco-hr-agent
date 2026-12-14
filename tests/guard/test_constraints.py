@@ -140,7 +140,10 @@ def test_the_dates_of_the_helpers_agree_with_the_card() -> None:
 
 @pytest.mark.parametrize("weekday", WEEKDAYS)
 def test_ac1_every_inflected_form_of_a_day_is_that_day(weekday: str) -> None:
+    """The forms of an open range ("szerdáig", "szerdától") are tested below."""
     for form in FORMS[weekday]:
+        if form.endswith(("ig", "tól", "től")):
+            continue
         for text in variants(form):
             assert days_of(f"Jó lenne {text} megbeszélni.") == (weekday,), text
             assert days_of(text) == (weekday,), text
@@ -1139,4 +1142,180 @@ def test_review_next_month_and_between_two_hours_are_said() -> None:
 def test_review_an_exclusion_that_is_not_used_is_said_in_plain_words() -> None:
     assert resolve("délután nem jó").confirmation_text == (
         "Ezt nem tudtam figyelembe venni: hogy mikor nem jó."
+    )
+
+
+# --- the review of package 12: where a negation reaches -----------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        # a list of days before the "no"
+        ("hétfőn, kedden nem jó", ("wednesday", "thursday", "friday")),
+        ("hétfő, kedd nem jó", ("wednesday", "thursday", "friday")),
+        ("hétfőn, kedden és szerdán nem jó", ("thursday", "friday")),
+        ("hétfő, kedd, nem jó", ("wednesday", "thursday", "friday")),
+        # a list of days after the "no"
+        ("nem érek rá hétfőn, kedden és szerdán", ("thursday", "friday")),
+        ("nem jó a hétfő, a kedd", ("wednesday", "thursday", "friday")),
+        ("kivéve hétfőn, kedden", ("wednesday", "thursday", "friday")),
+        ("nincs időm hétfőn, kedden", ("wednesday", "thursday", "friday")),
+        # the "no" stands alone
+        ("kedd, nem jó", ("monday", "wednesday", "thursday", "friday")),
+        ("A kedd, az nem jó", ("monday", "wednesday", "thursday", "friday")),
+        ("kedd. nem", ("monday", "wednesday", "thursday", "friday")),
+        ("kedd (nem)", ("monday", "wednesday", "thursday", "friday")),
+        ("kedd?? nem", ("monday", "wednesday", "thursday", "friday")),
+        ("hétfő: nem", ("tuesday", "wednesday", "thursday", "friday")),
+        ("hétfő: nem, kedd: igen", ("tuesday",)),
+        ("kedden megbeszélésem van, nem érek rá", ("monday", "wednesday", "thursday", "friday")),
+        # "inkább" between the day and the "no"
+        ("szerdán inkább ne", ("monday", "tuesday", "thursday", "friday")),
+        ("kedden inkább nem", ("monday", "wednesday", "thursday", "friday")),
+        # a bad day
+        ("a hétfő rossz", ("tuesday", "wednesday", "thursday", "friday")),
+        ("hétfő rossz, kedd jó", ("tuesday",)),
+        ("rosszul jön ki a hétfő", ("tuesday", "wednesday", "thursday", "friday")),
+        ("a kedd nehéz, a szerda jó", ("wednesday",)),
+        ("a péntek zsúfolt", ("monday", "tuesday", "wednesday", "thursday")),
+        ("a kedd tele van", ("monday", "wednesday", "thursday", "friday")),
+    ],
+)
+def test_reach_an_excluded_day_is_never_offered(message: str, expected: tuple[str, ...]) -> None:
+    for text in variants(message):
+        assert days_of(text) == expected, text
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("nem kedden, szerdán", ("wednesday",)),
+        ("nem kedden, szerdán vagy csütörtökön", ("wednesday", "thursday")),
+        ("kedd nem jó, szerda", ("wednesday",)),
+        ("hétfőn és kedden, szerdán nem", ("monday", "tuesday")),
+        ("hétfő vagy kedd, szerda nem", ("monday", "tuesday")),
+        ("hétfőn, csak kedden nem", ("monday",)),
+        ("hétfőtől szerdáig, csütörtökön nem", ("monday", "tuesday", "wednesday")),
+        ("kedd jó, nem?", ("tuesday",)),
+        ("kedden jó, nem kell korán kezdeni", ("tuesday",)),
+        ("Kedden jó. Nem érek rá délelőtt.", ("tuesday",)),
+        ("nem nehéz a kedd", ("tuesday",)),
+        ("nem lenne rossz a szerda", ("wednesday",)),
+        ("inkább csütörtök, mint kedd", ("thursday",)),
+        ("inkább csütörtökön, mint a kedden", ("thursday",)),
+    ],
+)
+def test_reach_a_wanted_day_next_to_a_negation_stays_wanted(
+    message: str, expected: tuple[str, ...]
+) -> None:
+    for text in variants(message):
+        assert days_of(text) == expected, text
+
+
+def test_reach_not_monday_tuesday_and_wednesday_can_mean_both_so_it_is_said() -> None:
+    result = resolve("nem hétfőn, kedden és szerdán")
+    assert "monday" not in result.days
+    assert "tagadás" in result.not_used
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["jövő héten bármikor kivéve hétfőn", "jövő héten nem hétfőn", "jövő héten, csak hétfőn nem"],
+)
+def test_reach_the_week_in_front_of_an_exclusion_is_kept(message: str) -> None:
+    result = resolve(message)
+    assert result.days == ("tuesday", "wednesday", "thursday", "friday")
+    assert result.week == "next_week"
+    assert result.not_used == ()
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["jövő héten hétfőn nem, kedden igen", "jövő héten a hétfő nem jó, kedden igen"],
+)
+def test_reach_on_the_next_week_is_the_frame_of_the_whole_sentence(message: str) -> None:
+    result = resolve(message)
+    assert (result.days, result.week, result.not_used) == (("tuesday",), "next_week", ())
+
+
+def test_reach_a_week_that_is_itself_refused_is_no_frame() -> None:
+    result = resolve("jövő héten nem érek rá")
+    assert (result.days, result.week, result.not_used) == ((), None, ("tagadás",))
+    result = resolve("jövő héten kedden nem jó, ezen a héten csütörtökön igen")
+    assert (result.days, result.week) == (("thursday",), "this_week")
+    assert result.not_used == ("tagadás",)
+
+
+def test_reach_the_part_of_the_day_in_front_of_an_exclusion_is_kept() -> None:
+    result = resolve("délután bármikor kivéve kedden")
+    assert result.part == "afternoon"
+    assert result.days == ("monday", "wednesday", "thursday", "friday")
+
+
+def test_reach_an_open_range_is_a_wish_for_the_working_days_it_covers() -> None:
+    assert days_of("szerdától szabad vagyok") == ("wednesday", "thursday", "friday")
+    assert days_of("szerdáig jó") == ("monday", "tuesday", "wednesday")
+    assert days_of("hétfőig") == ("monday",)
+    assert days_of("péntektől") == ("friday",)
+    assert days_of("szombattól") == ("saturday",)
+
+
+# --- the review of package 12: nothing is dropped without a word --------------------------------
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "kedden 14.30",
+        "kedd 1530",
+        "kedden háromkor",
+        "kedden délben",
+        "kedd délután 3",
+        "kedden 10 vagy 11",
+        "kedden tizenegykor",
+    ],
+)
+def test_dropped_an_hour_without_the_word_hour_is_said(message: str) -> None:
+    for text in (message, plain(message)):
+        result = resolve(text)
+        assert result.days == ("tuesday",), text
+        assert result.not_used == ("óra",), text
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["kedden 60 perc", "kedden 3 jelöltet hívjunk", "a 2. jelölttel kedden", "cv-2 kedden"],
+)
+def test_dropped_a_number_that_is_no_hour_is_not_called_one(message: str) -> None:
+    result = resolve(message)
+    assert (result.days, result.not_used) == (("tuesday",), ())
+
+
+def test_dropped_next_week_written_in_one_word() -> None:
+    for message in ("jövőhét kedd", "jövőhéten kedden", "jovohet kedd"):
+        result = resolve(message)
+        assert (result.days, result.week) == (("tuesday",), "next_week"), message
+
+
+def test_dropped_the_usual_short_names_of_the_days() -> None:
+    assert days_of("hétf vagy csüt") == ("monday", "thursday")
+    assert days_of("csüt. délután") == ("thursday",)
+    assert days_of("pént") == ("friday",)
+    assert days_of("szomb.") == ("saturday",)
+
+
+def test_dropped_which_part_belongs_to_which_day_is_said() -> None:
+    result = resolve("kedd délelőtt, szerda délután")
+    assert result.days == ("tuesday", "wednesday")
+    assert result.part is None
+    assert result.not_used == ("napszak naponként",)
+    assert result.confirmation_text is not None
+    assert "melyik naphoz melyik napszak tartozik" in result.confirmation_text
+    assert resolve("reggel vagy délután kedden").not_used == ()
+
+
+def test_dropped_today_is_not_called_tomorrow() -> None:
+    assert resolve("ma").confirmation_text == (
+        "Ezt nem tudtam figyelembe venni: a mai vagy a holnapi nap."
     )

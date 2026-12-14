@@ -560,3 +560,10 @@ async def test_added_a_name_with_a_line_break_cannot_fake_a_numbered_line() -> N
     _, backend = await ask((nasty, "Hűtés"), answer_by_name({"Hűtés": written("Hűtés")}))
     user = question_calls(backend)[0].user
     assert re.findall(r"(?:<skills>|\n)(\d+)\. ", user) == ["1", "2"]
+
+
+async def test_review_a_huge_occupation_name_is_cut_in_the_prompt() -> None:
+    rig = llm_with(answer_by_name({"Főzés": written("Főzés")}))
+    await questions_for(asked_skills("Főzés"), "pék " * 5000, rig.client)
+    (call,) = question_calls(rig.backend)
+    assert len(call.user) < 400
