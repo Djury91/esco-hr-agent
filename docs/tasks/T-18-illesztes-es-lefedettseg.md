@@ -8,7 +8,7 @@
 | Típus | normál |
 | Függ ettől | T-02, T-04, T-16 |
 | Állapot | new |
-| Ág | `feat/t-18-illesztes-es-lefedettseg` |
+| Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 5.1 (`CandidateAssessment`, `SkillGapResult`), 7 (`skill_gap`, `compare_candidates`), 11.3; ADR-006, ADR-013; STATUS Q32, Q44 |
 
 ## Cél
@@ -33,19 +33,30 @@ Nem része a kártyának:
 
 ## Elfogadási kritériumok
 
-- **AC-1:** `normalise_mentions(mentions, occupation, search)` minden említésre egy `search_esco(...)`
+- **AC-1:** `async normalise_mentions(mentions: Sequence[ExtractedMention], occupation: OccupationRef | None, search: SearchEsco)
+  -> tuple[Mention, ...]`, a bemenet sorrendjében. Minden említésre egy `search_esco(...)`
   hívást végez `kind="skill"` mellett; `filter_uris` a foglalkozás kötelező és opcionális készségei
   (`cv_match` mód, `tau_low` 0,835), vagy `None` (`skills_only` mód, 0,851). A keresési szöveg a `hu_term`,
-  az angol lista az `en_term`, a pontos egyezést mindkettőre nézi (T-04 `exact_terms`).
+  az angol lista az `en_term` (`en_query`), a pontos egyezést mindkettőre nézi (T-04 `exact_terms`). A keresés hibáját
+  (`ToolUnavailable`) nem nyeli el. A T-16 `ExtractedMention`-jéből itt lesz `domain.Mention`.
 - **AC-2:** Minden említés ítéletet kap (`exact` / `ambiguous` / `insufficient`) és a jelöltlistát
   koszinusszal. `skills_only` módban nincs `rows`/`gap`; a „javasolt ESCO-készség” az első jelölt.
 - **AC-3:** A `rows` a foglalkozás **minden** kötelező és opcionális készségére pontosan egy sort ad:
   URI, név (magyar; `lang_fallback` esetén angol, T-02), `required` (kötelező/opcionális), `state`
   (`confirmed` / `pending` / `not_found`), `origin` (`exact` / `user` / `None`), `evidence_lines`.
+  Belépési pont: `build_rows(cv: MaskedCv, mentions, occupation, confirmations, catalogue) -> tuple[SkillRow, ...]`. Sorrend:
+  előbb a kötelezők, aztán az opcionálisak, a katalógus sorrendjében.
 - **AC-4:** Állapotszabály: `exact` említés → `confirmed` (`origin="exact"`); egy említés top-5 jelöltje
   közé kerül a készség, de nincs döntés → `pending`; egy említés sem javasolta → `not_found`.
   Megerősítés `has` + létező sor → `confirmed` (`origin="user"`); `has_not` → `not_found`; „Később” vagy
-  nincs döntés → marad `pending`.
+  nincs döntés → marad `pending`. A részletek:
+  - A pontos egyezésű említés **csak a saját készségét** adja (az első jelöltet), a többi jelöltjéből nem lesz függő sor. Az M1
+    „hibátlan átnéző” mérése is így számolt (`evaluate.py::a_preds`, `oracle` mód); 265 említésből 3-at érint.
+  - Az ember döntése mindig erősebb a kódénál: `has_not` egy `exact` sort is `not_found`-ra állít. Ugyanarra a készségre az
+    utolsó döntés számít.
+  - Csak az a megerősítés számít, amelynek a `cv_id`-je és a foglalkozása egyezik; a többi a munkamenet más jelöltjéé.
+  - `evidence_lines`: növekvő, ismétlés nélkül. `exact`: a pontosan egyező említések sorai; `pending`: minden olyan említés
+    sora, amely a készséget felkínálta; `origin="user"`: az a sor, amelyet az ember megadott; `not_found`: üres.
 - **AC-5 (negatív):** `insufficient` ítéletű említés nem ad sort, hanem az `unmatched` listába kerül; a
   kitalált (a foglalkozáson kívüli) készség soha nem lesz sor.
 - **AC-6 (negatív):** Egy `has_not` döntés után a készség nem lesz újra `pending` ugyanabból az
@@ -55,16 +66,19 @@ Nem része a kártyának:
   `optional_…` előtaggal; `essential_coverage = round(matched / összes kötelező, 3)`.
 - **AC-8 (negatív, garancia):** `essential_coverage is None`, amíg az `essential_pending` nem üres. A függő
   készség soha nem számít hiánynak (`essential_not_found`-ban nincs).
-- **AC-9 (negatív):** Ismeretlen foglalkozás-URI `UnknownUri`; ismeretlen készség-URI-k kimaradnak és az
-  eredmény külön listában megnevezi őket.
+- **AC-9 (negatív):** Ismeretlen foglalkozás-URI `UnknownUri`; a nem a foglalkozáshoz tartozó (vagy nem létező) készség-URI-k
+  kimaradnak, és az `unknown_skills` megnevezi őket. Ha egy URI a megerősítettek és a függők között is ott van, megerősített.
 - **AC-10:** Foglalkozás kötelező készségek nélkül (0 elem): a lefedettség `None`, nem nullával osztás.
-- **AC-11:** `compare_candidates(gaps) -> Comparison | None`: a kötelező lefedettség szerint csökkenő sorrend,
-  azonos értéknél holtverseny (`rank` azonos, `tied=True`). `None`, ha kettőnél kevesebb jelölt van, vagy
+- **AC-11:** `compare_candidates(gaps: Sequence[CandidateGap]) -> Comparison | None`, ahol `CandidateGap(cv_id, alias, gap)` a
+  `tools/compare.py` kis modellje: a kötelező lefedettség szerint csökkenő sorrend,
+  azonos értéknél holtverseny (`rank` azonos, `tied=True`; a következő helyezés kihagyja a megosztott helyeket: 1, 1, 3;
+  holtversenyben a feltöltési sorrend marad). `None`, ha kettőnél kevesebb jelölt van, vagy
   bármelyiknél `None` a lefedettség. Az opcionális készségek nem döntenek.
 - **AC-12 (negatív):** A bemenet sorrendje (feltöltési sorrend) nem módosul; a kimenet nem tartalmaz
   pontszámot az `essential_coverage`-en kívül (nincs súlyozott pontszám).
-- **AC-13:** A megerősítés `has` döntése egy sorra, amelynek `line` értéke nem létezik, `InvalidConfirmation`
-  (a végpont ezt 422-re képezi le, T-24).
+- **AC-13:** A megerősítés `has` döntése egy sorra, amelynek `line` értéke hiányzik vagy nem létezik, `InvalidConfirmation`
+  (`extraction/rows.py`; a végpont ezt 422-re képezi le, T-24); ugyanez, ha a készség nem a foglalkozásé. Injekciógyanús sor
+  választható: a döntés az emberé (DESIGN 11.3).
 
 ## Tesztterv
 
@@ -98,4 +112,5 @@ előre megadott találatokkal (T-04).
 
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya pontosítva a kész kód és az M1 kiértékelője alapján, a tesztek előtt (belépési pontok, a pontos
+  említés jelöltjei, az emberi döntés elsőbbsége, a bizonyító sorok, a holtverseny számozása).

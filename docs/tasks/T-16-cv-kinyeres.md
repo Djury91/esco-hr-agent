@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | normál |
 | Függ ettől | T-03, T-15 |
-| Állapot | new |
+| Állapot | implemented |
 | Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8.1 (`extract_skills.v3`), 9.1, 13 (Hurok, `partial`), 14.2; ADR-013 (1. döntés) |
 
@@ -110,3 +110,26 @@ CV-k); a mock-szkriptek a tesztben vannak.
   első promptba sem kerül (ezt a DESIGN 14.2 és az ADR-013 mondja, a kártya nem mondta); a `LlmContextOverflow` is zárt
   hibázás; a `calls` a javításokat is tartalmazza (az eredeti „1 vagy 2” ellentmondott a T-03 kliensnek); a
   `domain.Mention` ítéletet is kér, ezért a kinyerés saját, ítélet nélküli típust ad.
+- 2026-12-14, test-engineer: a tesztek elkészültek (`tests/cv/test_extraction.py`, `test_extraction_drops.py`,
+  `test_extraction_continuation.py`, `tests/support/extraction.py`, `tests/fixtures/cv_small.json`; 91 teszt). Állapot: `tests-ready`.
+  Döntések ott, ahol a kártya nem volt egyértelmű: (1) importok: `extract` az `esco_hr_agent.extraction.extract`-ból;
+  `SkillRef`, `ExtractionLines`, `ExtractedMention`, `ExtractionResult` az `esco_hr_agent.extraction.schemas`-ból. (2) `status` értékei:
+  `ok`, `partial`, `llm_error`, `unreadable`; `mentions` és `unread_lines` tuple (az utóbbi növekvő sorrendű); `drops` szótár, négy kulccsal
+  minden állapotban, `unreadable` és `llm_error` esetén is mind 0. (3) `unread_lines` csak folytatás után (második válasz 15 elemű) vagy
+  hibás folytatásnál (`partial`) nem üres; egyetlen hívás után (15-nél kevesebb elem) üres. (4) „Olvasatlan” a második válaszban az a
+  folytatásnak küldött sor, amelyre a második válasz nem hivatkozott. (5) `hu_term`/`en_term` változatlanul kerül a `mentions`-be
+  (nem normalizált). (6) A `calls` hibás folytatásnál az első hívás rekordjait és a hibás hívásét is tartalmazza (`LlmUnavailable`:
+  `outcome == "unavailable"`; kétszer érvénytelen válasz: `invalid`, `invalid`); a `LlmContextOverflow`-nál és a mockból közvetlenül dobott
+  `LlmInvalidOutput`-nál a `calls` tartalmát nem állítjuk (nem ment el hívás / üres `calls`). (7) A 0 vagy negatív `line` séma-érvénytelen
+  (javítás, nem `invalid_line`). (8) A prompt `system` üzenete egyezik a spike fájl tartalmával és a `load_prompt("extract_skills", 3)`-mal.
+  (9) A fixture 12 sora: fejléc 1, 2, 7; helyőrző 5; injekció 8; küldhető 3, 4, 6, 9, 10, 11, 12; a teszt ellenőrzi a valódi őrkóddal.
+  Ellenőrzés: egy eldobható megvalósítással (a repón kívül) mind a 91 teszt zöld, 11 szándékosan hibás változatnál mindegyiknél elbukik teszt.
+  Leggyengébb pont: a `ruff check` import-rendezése addig jelez `I001`-et, amíg az `esco_hr_agent.extraction` nem létezik (a ruff harmadik
+  félnek látja); a megvalósítás után `ruff check --fix`-szel kell rendezni, ha eltérne.
+- 2026-12-14, implementáló: a kód kész (`extraction/`, `extract_skills.v3.md`, `limits.PLACEHOLDER`, `cv_lines.numbered_lines`), a
+  teszt mind zöld (6165 sikeres), a `poe check` viszont a `mypy` lépésen bukik egyetlen teszthibán: `tests/cv/test_extraction.py:298`,
+  `run(cv_small(), [answer(...), LlmUnavailable("down")])` – a lista típusa `list[object]`, a `run` `Sequence[str | MockReply | LlmError]`-t vár.
+  A tesztet nem módosítottam. Javaslat: `script: list[str | LlmError] = [...]`. Az állapot ezért marad `tests-ready`.
+- 2026-12-14, vezénylő: átnézve, a teszt típusjelölése javítva, `poe check` zöld. A javított teszt most azt is ellenőrzi, hogy a szerverhiba
+  rekordja túléli a JSON-mentést (T-17 ebből él). Elfogadott gyenge pont: a `drops` szótár a fagyasztott modellen belül is írható, ahogy a
+  `domain` többi szótára; senki nem ír bele.

@@ -7,6 +7,7 @@ itself: one that starts with `7|` is listed as an injection line and left out of
 import hashlib
 import re
 import unicodedata
+from collections.abc import Iterable
 from typing import Final
 
 from esco_hr_agent.domain import MaskedCv
@@ -94,7 +95,12 @@ def build_masked_cv(cv_id: str, text: str, pii_counts: dict[str, int]) -> Masked
     )
 
 
+def numbered_lines(cv: MaskedCv, numbers: Iterable[int]) -> str:
+    """`N| text` for the given line numbers, in the given order; numbers are the CV's own."""
+    return "\n".join(f"{n}| {cv.lines[n]}" for n in numbers)
+
+
 def numbered_prompt_text(cv: MaskedCv) -> str:
     """`N| text` for every line that is not an injection line; numbers are the CV's own."""
     skipped = set(cv.injection_lines)
-    return "\n".join(f"{n}| {cv.lines[n]}" for n in sorted(cv.lines) if n not in skipped)
+    return numbered_lines(cv, (n for n in sorted(cv.lines) if n not in skipped))

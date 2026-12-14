@@ -8,7 +8,7 @@
 | Típus | solo |
 | Függ ettől | T-16 |
 | Állapot | new |
-| Ág | `feat/t-17-kinyeresi-gyorsitotar` |
+| Ág | `feat/cs-06-cv-kinyeres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 9.3, 14.1 (Megőrzés), 16.1 (gyorsítótár nélkül is mér); ADR-013 (5. döntés); STATUS Q82 |
 
 ## Cél
@@ -30,24 +30,29 @@ Nem része a kártyának:
 
 ## Elfogadási kritériumok
 
-- **AC-1:** A kulcs: `sha256(maszkolt CV szöveg) + prompt verziója (extract_skills.v3) + a modell teljes
-  digestje`. A kulcs bármelyik tagjának változása más kulcsot ad.
-- **AC-2:** `ExtractionCache` protokoll: `get(key)`, `put(key, result, *, scope)`, `drop_session(session_id)`.
-  `scope` értéke `demo` (tartós) vagy `session:<id>`.
+- **AC-1:** A kulcs négy tagból áll: a **modellnek küldött** számozott szöveg (`numbered_prompt_text`) SHA-256-ja, a prompt neve
+  és verziója (`extract_skills.v3`), a promptfájl SHA-256-ja, a modell teljes digestje. Bármelyik változása más kulcsot ad.
+  (A küldött szövegből az injekciógyanús sor hiányzik, ezért ha a mintalista változik, a régi eredmény nem él tovább; a
+  promptfájl hash-e a verzióemelés nélküli átírást fogja meg.)
+- **AC-2:** `ExtractionCache` protokoll: `get(key, *, scope)`, `put(key, result, *, scope)`, `drop_session(session_id)`.
+  `scope` értéke `demo` (tartós) vagy `session:<id>`. Egy munkamenet a saját és a `demo` bejegyzéseket látja, a `demo` csak
+  a sajátjait.
 - **AC-3:** A tartós tár egy SQLite-fájl a `Settings.state_dir` alatt (`extraction_cache.sqlite`; a konténerben az
   `app-state` kötet, mert a `./data` ott csak olvasható, DESIGN 12.1); újraindítás
   után a `demo` bejegyzések megvannak. A munkamenetes bejegyzések csak memóriában élnek.
 - **AC-4 (negatív):** Csak érvényes eredmény (`status in {ok, partial}`) kerül be. `llm_error`,
   `unreadable` és minden kivétel soha nem; a következő hívás újra lefut.
 - **AC-5:** `extract_cached` találatnál 0 LLM-hívást végez, és a visszaadott eredményben a `calls` elemein
-  `cache_hit=True` áll (a trace-ben látszik); a találat az eredeti eredménnyel azonos tartalmú.
+  `cache_hit=True` áll; ezek a rekordok a futó csomópont hívásnaplójába is bekerülnek (`llm.base.call_log`), így a trace-ben
+  látszik a találat; a találat az eredeti eredménnyel azonos tartalmú.
 - **AC-6:** `drop_session(id)` az adott munkamenet minden bejegyzését törli, a `demo` bejegyzésekhez nem nyúl.
 - **AC-7:** A `Settings.extraction_cache` (`on`/`off`) kapcsoló: `off` esetén `get` mindig `None`, és `put`
   nem ír (az F4 alapfuttatásai és a terheléses teszt T3 ezt használják; DESIGN 15.3, 16.1).
 - **AC-8:** Két azonos tartalmú CV két munkamenetben nem osztozik a munkamenetes bejegyzésen (a kulcs
   azonos, de a `scope` más): egy munkamenet törlése nem érinti a másikét.
 - **AC-9 (negatív):** Sérült SQLite-fájl vagy beolvasási hiba nem dönti le a kérést: a gyorsítótár „nincs
-  találat”-ként viselkedik, és a hiba a trace-ben `cache_error` esemény.
+  találat”-ként viselkedik. A hiba egy `cache_error` naplósor a kivétel típusával és a kulccsal, CV-szöveg nélkül (a
+  `TraceEvent`-nek nincs általános eseménytípusa, ezért nem a trace-be kerül).
 - **AC-10:** Két egyidejű, azonos kulcsú kérés egy kinyerést futtat: a második megvárja az elsőt, és az eredményét
   kapja (kulcsonkénti zár). Ha az első hibázik, a második saját hívást indít.
 
@@ -77,4 +82,5 @@ Nem része a kártyának:
 
 ## Napló
 
-- (üres)
+- 2026-12-14, vezénylő: a kártya pontosítva a kész kód alapján (a kulcs a küldött szövegből készül; a `get` is kap `scope`-ot,
+  mert az AC-8 enélkül nem teljesíthető; a hiba a naplóba kerül).
