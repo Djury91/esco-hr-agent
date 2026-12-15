@@ -246,6 +246,8 @@ class Question(_Frozen):
             raise ValueError(f"the id {self.id} does not start with its category {self.category}")
         if self.intent not in CATEGORY_INTENTS[self.category]:
             raise ValueError(f"the intent {self.intent} is not asked in category {self.category}")
+        if len(set(self.cv_ids)) != len(self.cv_ids):
+            raise ValueError(f"a CV id appears twice in the cv_ids of {self.id}")
         wanted = CATEGORY_CV_COUNTS.get(self.category)
         if wanted is not None and len(self.cv_ids) != wanted:
             raise ValueError(
@@ -292,10 +294,10 @@ def _read_list(path: Path) -> list[Any]:
         loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as error:
         raise QuestionSetError(f"{path.name}: the file cannot be read: {error}") from error
-    if loaded is None:
-        return []
-    if not isinstance(loaded, list):
+    if loaded is not None and not isinstance(loaded, list):
         raise QuestionSetError(f"{path.name}: a list of entries is expected")
+    if not loaded:  # a cut or emptied file must stop the harness, not measure nothing
+        raise QuestionSetError(f"{path.name}: the file has no entries")
     return loaded
 
 

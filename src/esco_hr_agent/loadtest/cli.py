@@ -62,7 +62,11 @@ def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = N
     except ConfigError as error:
         print(f"Hibás beállítás: {error}", file=sys.stderr)
         return EXIT_STOPPED
-    return run_calibrate(settings, build_tools(settings))
+    try:
+        return run_calibrate(settings, build_tools(settings))
+    except KeyboardInterrupt:
+        print("A mérés megszakadt (Ctrl+C); a korábbi eredmény változatlan.", file=sys.stderr)
+        return EXIT_STOPPED
 
 
 if __name__ == "__main__":

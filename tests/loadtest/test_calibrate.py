@@ -445,6 +445,8 @@ def test_a_different_digest_warns_and_is_not_used(
         with_digest('{"prefill_tps": "fast", "decode_tps": 5, "model_digest": "DIGEST"}'),
         with_digest('{"prefill_tps": true, "decode_tps": 5, "model_digest": "DIGEST"}'),
         with_digest('{"prefill_tps": 1e999, "decode_tps": 5, "model_digest": "DIGEST"}'),
+        with_digest('{"prefill_tps": 20, "decode_tps": 1e6, "model_digest": "DIGEST"}'),
+        with_digest('{"prefill_tps": 0.05, "decode_tps": 5, "model_digest": "DIGEST"}'),
     ],
 )
 def test_a_broken_file_warns_and_the_defaults_stay(
@@ -631,6 +633,36 @@ def test_the_host_guard_stops_the_run_before_the_first_call(tmp_path: Path, host
     assert "memóriaőr" in " ".join(run.said)
     assert run.model.requests == []
     assert not calibration_path(run.settings).exists()
+
+
+@pytest.mark.parametrize("host", [Host(None, 0.5), Host(8.0, None)], ids=["free", "commit"])
+def test_an_unreadable_host_says_that_the_guard_reads_only_on_windows(
+    tmp_path: Path, host: Host
+) -> None:
+    run = setup(tmp_path, host=lambda: host)
+
+    code = run_calibrate(run.settings, run.tools)
+
+    said = " ".join(run.said)
+    assert code == EXIT_STOPPED
+    assert "csak Windowson" in said
+    assert "1,5 GB" not in said  # nothing is low: the reading is missing
+    assert run.model.requests == []
+
+
+def test_the_command_line_stops_on_ctrl_c_without_a_traceback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def interrupted(settings: Settings, tools: Any) -> int:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(cli, "run_calibrate", interrupted)
+    monkeypatch.setattr(cli, "build_tools", lambda settings: None)
+
+    code = cli.main(["calibrate"], env={"DATA_DIR": str(tmp_path)})
+
+    assert code == EXIT_STOPPED
+    assert "megszak" in capsys.readouterr().err.lower()
 
 
 def test_the_host_guard_is_asked_again_during_the_run(tmp_path: Path) -> None:

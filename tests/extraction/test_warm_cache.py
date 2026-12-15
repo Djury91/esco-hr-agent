@@ -459,12 +459,40 @@ def test_the_command_runs_without_a_lock_where_the_host_tools_are_not_installed(
     demo: Run, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The `api` image has no `psutil`, so `loadtest.runguard` cannot be imported there."""
-    monkeypatch.setitem(sys.modules, "esco_hr_agent.loadtest.runguard", None)
+    monkeypatch.setitem(sys.modules, "psutil", None)
+    monkeypatch.delitem(sys.modules, "esco_hr_agent.loadtest.runguard")
 
     code = cli.main(["warm-cache"], env=env_of(demo.settings), build=fake_build(demo))
 
     assert code == EXIT_OK
     assert len(stored_keys(demo.settings)) == SIX
+
+
+def test_a_broken_run_guard_is_not_taken_for_a_missing_psutil(
+    demo: Run, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Only a missing `psutil` may drop the lock; any other import error is a bug (STATUS Q138)."""
+    monkeypatch.setitem(sys.modules, "esco_hr_agent.loadtest.runguard", None)
+
+    with pytest.raises(ImportError):
+        cli.main(["warm-cache"], env=env_of(demo.settings), build=fake_build(demo))
+
+    assert demo.backend.calls == []
+
+
+def test_a_cache_that_cannot_be_opened_is_reported_without_a_traceback(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    config = settings(tmp_path)
+
+    def broken(config: Settings, emit: Callable[[str], None] = print) -> Tools:
+        raise OSError("csak olvasható a mappa")
+
+    code = cli.main(["warm-cache"], env=env_of(config), build=broken)
+
+    assert code == EXIT_STOPPED
+    assert "csak olvasható a mappa" in capsys.readouterr().err
+    assert not (config.data_dir / "index" / "run.lock").exists()
 
 
 def test_the_command_frees_the_lock_after_the_run(demo: Run) -> None:

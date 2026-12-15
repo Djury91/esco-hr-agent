@@ -26,10 +26,17 @@ azonosítót, ismeretlen kategóriát, szándékot vagy CV-t hibának vesz.
 
 ## Szabályok
 
-- **Szivárgási szabály.** A kérdések szövege, a CV-sorok (legalább 20 karakter) és a gold URI-k nem szerepelhetnek
-  a `src/esco_hr_agent/prompts/` fájljaiban, a `tests/` fixture-jeiben (az `tests/evaluation/` kivételével, amely
-  útvonalon olvassa őket) és a `data/synthetic/cvs/` bemutató CV-kben. Ezt `tests/evaluation/test_leakage.py` őrzi.
-  Ne fűzd be az eval szövegeit promptba, még példaként sem.
+- **Szivárgási szabály.** A kérdések szövege, a CV-sorok (legalább 20 karakter), bármely hét egymást követő szavuk
+  és a gold URI-k nem szerepelhetnek a `src/` fájljaiban (a promptokat is beleértve), a `tests/` fixture-jeiben (az
+  `tests/evaluation/` kivételével, amely útvonalon olvassa őket) és a `data/synthetic/cvs/` bemutató CV-kben; az
+  összevetés Unicode-normalizált (NFC). Ezt `tests/evaluation/test_leakage.py` őrzi. Ne fűzd be az eval szövegeit
+  promptba, még példaként sem.
+- **Nem a fejlesztési benchmark.** A `spikes/**/benchmarks/` `never_in_f4_eval` jelű fájljainak szövegeiből (R1: ezeken
+  választottuk a fúziós súlyokat, a reranker beállítását és a küszöböt) egyetlen hétszavas szakasz sem kerülhet az
+  eval kérdéseibe vagy CV-ibe; a teszt ezt is őrzi. **Ismert optimizmus:** a szövegek különböznek, de hat kérdés
+  foglalkozása (A1, A2, A3, B1, B2, E2) gold a `q_occ_ad.json`-ban, és a C1, D1 gold készségei közül néhány a
+  `q_skill_cv2.json`-ban: a visszakeresést ugyanezeken a foglalkozásokon is hangoltuk, ezért az A és a B eredménye
+  inkább felső becslés (STATUS Q138).
 - **Nem a fejlesztői készlet.** Az M1 12 önéletrajza (`spikes/reverse-matching/cvs/`) fejlesztői készlet: a
   súlyokat és a 0,835-ös küszöböt azokon választottuk (ADR-013). Ide nem másolható sor, név vagy elérhetőség, és az
   M1, valamint a bemutató CV-k foglalkozásai nem lehetnek gold-ok.

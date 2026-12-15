@@ -19,7 +19,7 @@ from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Final
 
 import httpx
 
@@ -63,11 +63,18 @@ def calibration_path(settings: Settings) -> Path:
     return settings.data_dir / "index" / CALIBRATION_FILE
 
 
+#: the token/s a CPU measurement can give; outside it the file is wrong, not the machine fast or
+#: slow (a decode of 1e6 would put every call at the floor of the time limit)
+MIN_PLAUSIBLE_TPS: Final = 0.1
+MAX_PLAUSIBLE_TPS: Final = 1000.0
+
+
 def _speed(value: object) -> float | None:
-    """A measured speed: a finite, positive number (a `bool` is not one)."""
+    """A measured speed: a finite number in the plausible range (a `bool` is not one)."""
     if isinstance(value, bool) or not isinstance(value, int | float):
         return None
-    return float(value) if math.isfinite(value) and value > 0 else None
+    plausible = math.isfinite(value) and MIN_PLAUSIBLE_TPS <= value <= MAX_PLAUSIBLE_TPS
+    return float(value) if plausible else None
 
 
 def _read_calibration(settings: Settings) -> tuple[float, float] | None:
@@ -84,7 +91,11 @@ def _read_calibration(settings: Settings) -> tuple[float, float] | None:
         prefill = decode = digest = None
     if prefill is None or decode is None or not isinstance(digest, str):
         _log.warning(
-            "A kalibrációs fájl (%s) hibás vagy nem olvasható; az alapértékek maradnak.", path
+            "A kalibrációs fájl (%s) hibás, nem olvasható, vagy a sebessége %s–%s token/s "
+            "tartományon kívül esik; az alapértékek maradnak.",
+            path,
+            MIN_PLAUSIBLE_TPS,
+            MAX_PLAUSIBLE_TPS,
         )
         return None
     if digest != settings.llm_digest:

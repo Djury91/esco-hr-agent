@@ -210,7 +210,13 @@ class Samples:
 
 
 def _check_host(tools: Tools) -> None:
-    if not host_guard(tools.host()):
+    host = tools.host()
+    if host.windows_free_gb is None or host.commit_fraction is None:
+        raise _RefusedError(
+            "A gazdagép memóriaőre nem tudja olvasni a szabad memóriát és a commitot: csak "
+            "Windowson olvas (STATUS Q134), ezért a mérés nem indul. Semmi nem íródott."
+        )
+    if not host_guard(host):
         raise _RefusedError(
             "A gazdagép memóriaőre nem engedi a mérést: legalább 1,5 GB szabad memória és 90% "
             "alatti commit kell (STATUS Q72). Semmi nem íródott."

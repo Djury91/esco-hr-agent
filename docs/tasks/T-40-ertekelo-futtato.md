@@ -112,8 +112,11 @@ Nem része a kártyának:
 - A megerősítési lista visszahívása a `data/synthetic/eval/gold_skills.yaml` soraiból jön: `match: exact` sor a kód
   által megerősíthető, `needs_confirmation` sor csak emberi megerősítéssel számít.
 - A D sorrend goldja holtverseny-csoportok listája (`[[a, b], [c]]`): egy csoporton belül bármely sorrend helyes.
-- A C pontosságnál a goldon kívüli találat hamis pozitív, mert a C CV-k szándékosan nem írnak más készségsort; a
-  jelentés ezt mondja ki, és a goldon kívüli találatokat kérdésenként listázza, hogy a második címkézés eldönthesse.
+- A C pontosságnál a goldon kívüli találat **nem** számít automatikusan hamis pozitívnak (a 15. csomag átnézése, STATUS
+  Q138: a C1 CV-ben egy-két további sor más ESCO-készséget is kifejezhet, a gold alsó korlát). A jelentés két számot
+  ad: a goldhoz mért pontosságot (szigorú) és a goldon kívüli találatok listáját kérdésenként, amelyet a második
+  címkézés dönt el; a visszahívás csak a goldhoz mért.
+- Egy üres vagy csonka kérdésfájl `QuestionSetError` (STATUS Q138): a futtató nem mérhet 0 kérdésen.
 
 ## Napló
 

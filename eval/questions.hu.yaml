@@ -29,8 +29,8 @@
   category: A
   intent: job_profile
   message: >-
-    Nem pincért, hanem recepcióst keresünk a családi panziónkba: ő fogadná a vendégeket, intézné a
-    foglalásokat, és a reggeli beosztást is ő egyeztetné.
+    Az irodaházunk földszintjén kávézó is működik, de most nem pincért, hanem recepcióst keresünk a
+    cégünk bejáratához: ő venné fel a telefont, fogadná az ügyfeleket, és útbaigazítaná a látogatókat.
   cv_ids: []
   gold:
     occupation_uris:
@@ -41,8 +41,11 @@
   note: >-
     A kért munkakör a „recepciós” (elsődleges címke, pontos egyezés várható), a „pincér” csak tagadva szerepel.
     A Q96 ellenőrzése a szavakat nézi, nem a jelentést, ezért a modell által kiemelt munkakörnévnek a
-    recepcióst kell adnia, és a tagadott foglalkozás nem lehet az eredmény. A másik, szállodai-panziós
-    recepciós foglalkozás nem a gold: a kérdés általános recepcióst ír, nem szálláshelyet.
+    recepcióst kell adnia, és a tagadott foglalkozás nem lehet az eredmény. Az ESCO „recepciós” leírása az
+    üzleti vállalkozások recepciója (telefon, ügyfelek fogadása, a látogatók útbaigazítása), ezt kéri az
+    üzenet. A „vendéglátó egység recepciósa” (szálloda, panzió, kemping) nem a gold, mert a munkahely iroda,
+    nem szálláshely. Az első változat panziót írt, ott ez utóbbi lett volna a helyes: a csomag-átnézés
+    után az üzenet átírva (STATUS Q138).
 
 - id: A3
   category: A
@@ -135,9 +138,10 @@
     bizonyítja: öt sor az ESCO-címkével kezdődik (csokoládét temperál, csokoládét önt, süt, új
     receptúrákat hoz létre, édességeket készít), öt saját szavakkal írja le a készséget (receptre
     dolgozik, bevonatot készít, tésztát gyúr, a süteményeket elrendezi, higiéniai szabályokat követ). A
-    gold a CV szövegéből készült, nem a rendszer kimenetéből; a CV a felsoroltakon kívül nem fejez ki más
-    készséget. A normalizálás nehézsége az, hogy a saját szavakkal írt sorok mellé a megfelelő ESCO-
-    készség kerüljön.
+    gold a CV szövegéből készült, nem a rendszer kimenetéből. A gold alsó korlát: egy-két további sor
+    (például az áru csomagolása, a kész darabok hűtése) más ESCO-készséget is kifejezhet, ezért a goldon
+    kívüli találat nem számít automatikusan hibának (STATUS Q138). A normalizálás nehézsége az, hogy a
+    saját szavakkal írt sorok mellé a megfelelő ESCO-készség kerüljön.
 
 - id: C2
   category: C

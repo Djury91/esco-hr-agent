@@ -109,7 +109,11 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   ügynöki ciklusban (ezt a `tests/tools/test_registry.py` őrzi).
 - A telepítési és mérési részben (STATUS Q134): a `calibrate` után az API-t újra kell indítani, mert a modell-háttér
   egyszer, induláskor olvassa a `calibration.json`-t; a memória-őr Windows-memóriaszámokat vár, ezért Linuxon a
-  `calibrate` és a `measure-memory` mindig megáll.
+  `calibrate` és a `measure-memory` mindig megáll; a `calibration.json` gépenként készül, másik gépre nem másolható
+  (a fájl csak a modell digestjét és a 0,1–1000 token/s tartományt ellenőrzi, a hardverprofilt nem; STATUS Q138).
+- Az értékelés korlátai között (STATUS Q138): a gold egy szerző olvasata, amíg a második címkézés el nem készül; hat
+  kérdés foglalkozása a visszakeresés hangolásához használt fejlesztési benchmarkban is gold volt (a szövegek mások),
+  ezért az A és a B eredménye inkább felső becslés.
 
 ## Napló
 

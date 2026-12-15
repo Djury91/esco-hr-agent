@@ -23,6 +23,7 @@ from esco_hr_agent.evaluation.questions import (
     Question,
     QuestionSetError,
     load_eval_cvs,
+    load_gold_skills,
     load_questions,
 )
 from esco_hr_agent.tools.calendars import load_calendar
@@ -113,6 +114,28 @@ def test_ac1_a_missing_field_is_an_error(tmp_path: Path, field: str) -> None:
 def test_ac1_an_unknown_field_is_an_error(tmp_path: Path) -> None:
     with pytest.raises(QuestionSetError):
         _load(tmp_path, [_changed(weight=2)])
+
+
+@pytest.mark.parametrize(
+    "text", ["", "# csak megjegyzés\n", "[]\n"], ids=["empty", "comment", "list"]
+)
+def test_review_a_file_without_entries_is_an_error_for_every_loader(
+    tmp_path: Path, text: str
+) -> None:
+    """A cut or emptied file must stop the harness, not give 100% of nothing (STATUS Q138)."""
+    path = tmp_path / "empty.yaml"
+    path.write_text(text, encoding="utf-8")
+
+    for load in (load_questions, load_eval_cvs, load_gold_skills):
+        with pytest.raises(QuestionSetError, match="no entries"):
+            load(path)
+
+
+def test_review_a_cv_named_twice_in_a_question_is_an_error(tmp_path: Path) -> None:
+    twice = _changed(cv_ids=[CV_ENTRY["cv_id"], CV_ENTRY["cv_id"]])
+
+    with pytest.raises(QuestionSetError, match="twice"):
+        _load(tmp_path, [twice])
 
 
 def test_ac1_a_duplicate_id_is_an_error(tmp_path: Path) -> None:

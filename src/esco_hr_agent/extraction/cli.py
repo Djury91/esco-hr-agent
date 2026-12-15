@@ -13,6 +13,7 @@ service runs without it; the compose ordering is the guard there.
 
 import argparse
 import os
+import sqlite3
 import sys
 from collections.abc import Callable, Mapping, Sequence
 
@@ -50,7 +51,9 @@ def build_tools(settings: Settings, emit: Callable[[str], None] = print) -> Tool
 def _locked(settings: Settings, run: Callable[[], int]) -> int:
     try:
         from esco_hr_agent.loadtest.runguard import AlreadyRunning, RunLock
-    except ImportError:
+    except ImportError as error:
+        if error.name != "psutil":  # only the missing host tools may drop the lock; a bug may not
+            raise
         return run()
     try:
         with RunLock.for_settings(settings, "warm-cache"):
@@ -58,6 +61,15 @@ def _locked(settings: Settings, run: Callable[[], int]) -> int:
     except AlreadyRunning as error:
         print(error)
         return EXIT_STOPPED
+
+
+def _run(settings: Settings, build: Build) -> int:
+    try:
+        tools = build(settings)
+    except (OSError, sqlite3.Error) as error:
+        print(f"A gyorsítótár vagy a modell nem készíthető elő: {error}", file=sys.stderr)
+        return EXIT_STOPPED
+    return run_warm_cache(settings, tools)
 
 
 def main(
@@ -76,7 +88,7 @@ def main(
         print(f"Hibás beállítás: {error}", file=sys.stderr)
         return EXIT_STOPPED
     try:
-        return _locked(settings, lambda: run_warm_cache(settings, build(settings)))
+        return _locked(settings, lambda: _run(settings, build))
     except KeyboardInterrupt:
         print(_RESUME_HINT, file=sys.stderr)
         return EXIT_INTERRUPTED
