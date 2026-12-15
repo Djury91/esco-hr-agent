@@ -1,7 +1,10 @@
 """The run matrix of the load test and its resumable engine (DESIGN 16.1, STATUS Q141; T-46).
 
-`MATRIX` is the table of DESIGN 16.1 without the optional T2: the runs T1, T3 to T7, each with its
-request count, concurrency, the settings of the stack it needs and the time it is expected to take.
+`MATRIX` is the table of DESIGN 16.1 without the optional T2: the runs T1, T3 to T7 and the two
+controls K1 (before T6) and K2 (after T7), each with its request count, concurrency, the settings of
+the stack it needs and the time it is expected to take. The controls run the same 10 requests on the
+stack of T3: the switches are set against them, never against T3, because the speed of the machine
+moves from run to run (STATUS Q159).
 A real run is long (50 requests take about 2.5 hours), so it goes in parts: `run_resumable` works
 the requests off through `runguard.ResumableRun`, one JSONL line per finished request, and a part
 ends before the time budget is over. The same command continues with the next request; a request
@@ -12,10 +15,11 @@ Up to `concurrency` requests are in flight at once: a new one starts as soon as 
 written. A request is written when it and all before it are finished, so a hard cut leaves at most
 `LOOKAHEAD * concurrency - 1` finished requests to repeat; a part that ends on time loses none.
 
-The same 10 requests: T6 and T7 are the first 10 of the 50 of T3 (same seed, same mix, same texts),
-so that their times and speeds can be set against the T3 ones. `plan_fingerprint` is the hash of
-what was sent, and `comparable` checks it. The settings a row needs are checked against the stack
-(`stack_problems`, read by `stack.py`), never against the environment of the client.
+The same 10 requests: K1, T6, T7 and K2 are the first 10 of the 50 of T3 (same seed, same mix,
+same texts), so that their times and speeds can be set against each other. `plan_fingerprint` is
+the hash of what was sent, and `comparable` checks it. The settings a row needs are checked
+against the stack (`stack_problems`, read by `stack.py`), never against the environment of the
+client.
 """
 
 import asyncio
@@ -160,6 +164,12 @@ MATRIX: Final[tuple[MatrixRow, ...]] = (
         ),
     ),
     MatrixRow(
+        "K1",
+        "Kontroll a T6 előtt: a T3 stackje, a T3 ugyanazon 10 kérése, 1",
+        "a kapcsolók szomszédos alapvonala: a gép sebessége futásról futásra változik (Q159)",
+        (_real("K1", "K1", SAME_REQUESTS, 1, "off", baseline="T3", mix_total=MIX_TOTAL),),
+    ),
+    MatrixRow(
         "T6",
         "Valódi LLM, LLAMA_ARG_CACHE_RAM=1024, 10 kérés, 1 (a T3 ugyanazon 10 kérése)",
         "az O2 hatása (STATUS Q73)",
@@ -186,6 +196,12 @@ MATRIX: Final[tuple[MatrixRow, ...]] = (
             ),
         ),
     ),
+    MatrixRow(
+        "K2",
+        "Kontroll a T7 után: a T3 stackje, a T3 ugyanazon 10 kérése, 1",
+        "a kapcsolók szomszédos alapvonala, a K1 párja (STATUS Q159)",
+        (_real("K2", "K2", SAME_REQUESTS, 1, "off", baseline="T3", mix_total=MIX_TOTAL),),
+    ),
 )
 
 
@@ -202,7 +218,8 @@ def find_row(row_id: str) -> MatrixRow | None:
 
 
 def real_request_total() -> int:
-    """The requests the real model answers in the whole matrix (DESIGN 16.1: 160)."""
+    """The requests the real model answers in the whole matrix (DESIGN 16.1: 180, with the two
+    controls of STATUS Q159)."""
     return sum(run.requests for run in all_runs() if not run.mock)
 
 

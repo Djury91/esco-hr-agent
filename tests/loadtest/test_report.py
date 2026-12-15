@@ -194,6 +194,23 @@ def t3_records(count: int = 50) -> list[StageRecord]:
     return [rec(n, 100.0, trace()) for n in range(count)]
 
 
+def write_controls(
+    root: Path,
+    seconds: tuple[float, float] = (100.0, 100.0),
+    *,
+    ollama_gib: tuple[float, float] = (4.0, 4.0),
+    decode_s: float = 20.0,
+) -> None:
+    """The two controls K1 and K2 around T6 and T7: the first ten requests of T3 on its stack."""
+    for run_id, each, gib in zip(("K1", "K2"), seconds, ollama_gib, strict=True):
+        write_run(
+            root,
+            run_id,
+            [rec(n, each, trace(decode_s=decode_s)) for n in range(10)],
+            snapshots=[snapshot("0. kérés után", ollama_gib=gib)],
+        )
+
+
 def full_set(root: Path) -> None:
     """Every run of the matrix a report needs, with the numbers of the module text."""
     write_run(
@@ -225,6 +242,7 @@ def full_set(root: Path) -> None:
         hardware=profile(extraction_cache="on"),
         snapshots=[snapshot(available_gib=1.0), snapshot(available_gib=0.8)],
     )
+    write_controls(root)
     write_run(
         root,
         "T6",
@@ -261,7 +279,7 @@ def report(
 def test_the_runs_that_have_their_files_are_read_and_the_others_are_not(
     runs: dict[str, LoadedRun],
 ) -> None:
-    assert list(runs) == ["T1-c1", "T3", "T4", "T6", "T7"]
+    assert list(runs) == ["T1-c1", "T3", "T4", "K1", "T6", "T7", "K2"]
     t3 = runs["T3"]
     assert t3.summary.requests == 50 and t3.summary.wall_s == 5000.0
     assert runs["T1-c1"].summary.mock is True and t3.summary.mock is False
@@ -478,7 +496,7 @@ def test_o1_o2_and_o5_come_with_their_expected_and_their_measured_effect(
     assert "T3 -> T4: 100,0 s -> 20,0 s (80,0% csökkenés)" in section
     assert "a közös előtag prefillje 47%-kal rövidebb" in section
     assert (
-        "T3 első 10 -> T6: kérésidő 100,0 s -> 80,0 s (20,0% csökkenés); "
+        "K1 és K2 -> T6: kérésidő 100,0 s -> 80,0 s (20,0% csökkenés); "
         "prefill kérésenként 40,0 s -> 30,0 s (25,0% csökkenés)"
     ) in section
     assert "O5 párhuzamos dekódolás" in section and "mérve, elvetve" in section
@@ -490,16 +508,16 @@ def test_an_optimisation_that_was_not_measured_says_so(tmp_path: Path) -> None:
     section = report(load_runs(tmp_path)).split("## Optimalizációk")[1].split("## Memória")[0]
 
     assert "nincs mérve (a T3 vagy a T4 hiányzik)" in section
-    assert "nincs mérve (nincs adat: a T6 vagy a T3 hiányzik)" in section
+    assert "nincs mérve (nincs adat: hiányzik K1, K2, T6" in section
 
 
 def test_o2_is_not_measured_on_another_sequence(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(tmp_path, "T6", [rec(n, 80.0, trace()) for n in range(10)], seed=2)
 
     section = report(load_runs(tmp_path)).split("## Optimalizációk")[1].split("## Memória")[0]
 
-    assert "érvénytelen összehasonlítás (T6): a T6 nem a T3 ugyanazon kérései" in section
+    assert "érvénytelen összehasonlítás (T6): a T6 nem a K1 ugyanazon kérései" in section
 
 
 # --- AC-12 and the memory section --------------------------------------------------------------
@@ -612,7 +630,7 @@ def test_the_report_shows_the_decisions_with_their_reasons_and_as_a_proposal(
 
 
 def test_a_cache_that_does_not_pay_off_stays_off(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(tmp_path, "T6", [rec(n, 95.0, trace()) for n in range(10)], snapshots=[snapshot()])
 
     found = evaluate_switches(load_runs(tmp_path))
@@ -623,10 +641,10 @@ def test_a_cache_that_does_not_pay_off_stays_off(tmp_path: Path) -> None:
 
 
 def test_the_border_of_fifteen_percent_comes_through_the_whole_chain(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(tmp_path, "T6", [rec(n, 85.0, trace()) for n in range(10)], snapshots=[snapshot()])
     other = tmp_path / "other"
-    write_run(other, "T3", t3_records())
+    write_controls(other)
     write_run(other, "T6", [rec(n, 85.1, trace()) for n in range(10)], snapshots=[snapshot()])
 
     exact, just_short = evaluate_switches(load_runs(tmp_path)), evaluate_switches(load_runs(other))
@@ -636,7 +654,7 @@ def test_the_border_of_fifteen_percent_comes_through_the_whole_chain(tmp_path: P
 
 
 def test_the_windows_memory_of_the_t6_run_decides_not_the_best_moment(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(
         tmp_path,
         "T6",
@@ -653,7 +671,7 @@ def test_the_windows_memory_of_the_t6_run_decides_not_the_best_moment(tmp_path: 
 
 
 def test_no_memory_snapshot_means_the_cache_stays_off(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(tmp_path, "T6", [rec(n, 50.0, trace()) for n in range(10)])
 
     found = evaluate_switches(load_runs(tmp_path))
@@ -663,7 +681,7 @@ def test_no_memory_snapshot_means_the_cache_stays_off(tmp_path: Path) -> None:
 
 
 def test_a_run_of_another_seed_is_no_comparison_and_decides_nothing(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(
         tmp_path, "T6", [rec(n, 50.0, trace()) for n in range(10)], seed=5, snapshots=[snapshot()]
     )
@@ -677,7 +695,7 @@ def test_a_run_of_another_seed_is_no_comparison_and_decides_nothing(tmp_path: Pa
 
 def test_a_failed_request_of_the_ten_stops_the_decision(tmp_path: Path) -> None:
     records = [rec(n, 50.0, trace()) for n in range(9)] + [rec(9, 50.0, trace(), status="error")]
-    write_run(tmp_path, "T3", t3_records())
+    write_controls(tmp_path)
     write_run(tmp_path, "T6", records, snapshots=[snapshot()])
 
     found = evaluate_switches(load_runs(tmp_path))
@@ -686,8 +704,56 @@ def test_a_failed_request_of_the_ten_stops_the_decision(tmp_path: Path) -> None:
     assert any("közös, hibátlan kérései: 9 (kell: 10)" in note for note in found.notes)
 
 
+# --- STATUS Q159: the switches are set against the adjacent controls, never against T3 ---------
+
+
+def test_q159_without_the_two_controls_no_switch_is_decided_even_with_t3(tmp_path: Path) -> None:
+    write_run(tmp_path, "T3", t3_records())
+    write_run(tmp_path, "K1", [rec(n, 100.0, trace()) for n in range(10)])
+    write_run(tmp_path, "T6", [rec(n, 50.0, trace()) for n in range(10)], snapshots=[snapshot()])
+
+    found = evaluate_switches(load_runs(tmp_path))
+
+    assert found.cache is None and found.mmap is None
+    assert any("hiányzik K2" in note and "Q159" in note for note in found.notes)
+
+
+def test_q159_a_slow_t3_does_not_turn_the_machine_drift_into_a_switch(tmp_path: Path) -> None:
+    """The night of T-47: T3's first ten were 72 s, the controls 55.6 and 56.0 s, T6 51.7 s.
+    Against T3 that is -28% (switch); against the controls -7.3% (stays off)."""
+    write_run(tmp_path, "T3", [rec(n, 72.0, trace()) for n in range(50)])
+    write_controls(tmp_path, (55.6, 56.0))
+    write_run(tmp_path, "T6", [rec(n, 51.7, trace()) for n in range(10)], snapshots=[snapshot()])
+
+    found = evaluate_switches(load_runs(tmp_path))
+
+    assert found.cache is not None and found.cache.switch is False
+    assert "55,8 s -> 51,7 s, csökkenés 7,3%" in found.cache.reason
+
+
+def test_q159_the_memory_saving_of_mmap_must_hold_against_each_control(tmp_path: Path) -> None:
+    write_controls(tmp_path, ollama_gib=(4.0, 3.25))
+    write_run(
+        tmp_path,
+        "T7",
+        [rec(n, 100.0, trace(decode_s=20.0)) for n in range(10)],
+        hardware=profile(use_mmap=True),
+        snapshots=[snapshot("0. kérés után", ollama_gib=2.5)],
+    )
+
+    found = evaluate_switches(load_runs(tmp_path))
+
+    assert found.mmap is not None and found.mmap.switch is False
+    # against the smaller control: 0.75 GiB (against their mean it would be 1.125, a switch)
+    assert "3,25 -> 2,50 GB, különbség 0,75 GB" in found.mmap.reason
+
+
+def test_q159_the_o2_line_of_the_report_is_not_set_against_t3(runs: dict[str, LoadedRun]) -> None:
+    assert "T3 első 10" not in report(runs)
+
+
 def test_the_mmap_rule_needs_the_counters_of_both_runs(tmp_path: Path) -> None:
-    write_run(tmp_path, "T3", [rec(n, 100.0, trace(decode_s=0.0)) for n in range(50)])
+    write_controls(tmp_path, decode_s=0.0)
     write_run(tmp_path, "T7", [rec(n, 100.0, trace()) for n in range(10)])
 
     found = evaluate_switches(load_runs(tmp_path))
@@ -732,7 +798,7 @@ def test_the_report_command_writes_the_file_in_one_step(
     assert text.startswith("# Terheléses mérés (T-46)")
     assert "Nincs becslés: Nincs kalibráció" in text  # no calibration.json in the data dir
     assert not output.with_suffix(".tmp").exists()
-    assert f"Jelentés: {output} (5 futás)" in capsys.readouterr().out
+    assert f"Jelentés: {output} (7 futás)" in capsys.readouterr().out
 
 
 def test_the_report_command_uses_the_calibration_file_of_the_data_dir(tmp_path: Path) -> None:

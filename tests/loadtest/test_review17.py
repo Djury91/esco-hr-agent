@@ -45,7 +45,6 @@ from loadtest.test_report import (
     rec,
     row_stack,
     snapshot,
-    t3_records,
     trace,
     write_run,
 )
@@ -342,13 +341,21 @@ def test_review_f2_the_three_switched_settings_may_differ_between_the_runs(
 # --- F3: the mmap memory of the same ten requests ----------------------------------------------
 
 
-def mmap_runs(tmp_path: Path, t3_first_ten_gib: float) -> Any:
-    first_ten = [snapshot(f"{n}. kérés után", ollama_gib=t3_first_ten_gib) for n in range(10)]
+def mmap_runs(tmp_path: Path, control_first_ten_gib: float) -> Any:
+    """The controls (STATUS Q159) carry snapshots outside the ten requests too, which never
+    count: only the memory of the same requests is set against T7."""
+    first_ten = [snapshot(f"{n}. kérés után", ollama_gib=control_first_ten_gib) for n in range(10)]
     later = [
         snapshot("30. kérés után", ollama_gib=6.0),
         snapshot("a rész indulása", ollama_gib=7.0),
     ]
-    write_run(tmp_path, "T3", t3_records(), snapshots=[*first_ten, *later])
+    for control in ("K1", "K2"):
+        write_run(
+            tmp_path,
+            control,
+            [rec(n, 100.0, trace()) for n in range(10)],
+            snapshots=[*first_ten, *later],
+        )
     write_run(
         tmp_path,
         "T7",

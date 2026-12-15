@@ -101,6 +101,14 @@ Az F4 terheléses teszt mindkettőt ugyanazon a 10 kérésen méri (DESIGN 16.1)
 - **`use_mmap: true`** (STATUS Q76). Átállunk rá, ha a decode legfeljebb 5%-kal lassul, és a
   konténer memóriája legalább 1 GB-tal kisebb.
 
+Pontosítás (2026-12-15, STATUS Q159): a küszöbök nem változnak, csak az alapvonal. A T6-ot és a
+T7-et nem a T3-hoz, hanem a két szomszédos kontrollhoz (K1 a T6 előtt, K2 a T7 után, a T3
+beállításaival és ugyanazon a 10 kérésen) mérjük, mert a gép sebessége futásról futásra változik:
+a T-47 éjszakáján a T3 első 10 kérése 29%-kal lassabb volt a két, egymással 1%-on belül egyező
+kontrollnál. Az idő a két kontroll átlaga, a decode a kettőé együtt; a memória-megtakarításnak
+mindkét kontrollhoz képest teljesülnie kell (a kisebb kontroll-csúcshoz mérve). Kontroll nélkül
+nincs döntés.
+
 ### Profilok
 
 `HW_PROFILE=low|default|high` alapértékeket ad (DESIGN 12.3). Mért csak a `default`. A `low`

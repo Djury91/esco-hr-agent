@@ -95,6 +95,8 @@ SETTING_KEYS: Final = (
     "hw_profile",
 )
 STACK_KEYS: Final = ("extraction_cache", "use_mmap", "llama_arg_cache_ram")
+#: the adjacent baseline of the switches: the controls before T6 and after T7 (STATUS Q159)
+CONTROLS: Final = ("K1", "K2")
 #: the profile paths that may differ between two compared runs: the settings that are switched
 SWITCHED_PATHS: Final = tuple(f"settings.{key}" for key in STACK_KEYS)
 
@@ -256,48 +258,69 @@ def _stack(loaded: LoadedRun) -> Mapping[str, Any]:
     return stack if isinstance(stack, Mapping) else {}
 
 
-def _same_ten(
-    base: LoadedRun | None, other: LoadedRun | None, other_id: str, notes: list[str]
-) -> list[int] | None:
-    """The request indexes both runs timed, if the two runs answered the same requests."""
-    if base is None or other is None:
-        notes.append(f"nincs adat: a {other_id} vagy a T3 hiányzik")
+def _adjacent(
+    runs: Mapping[str, LoadedRun], other_id: str, notes: list[str]
+) -> tuple[tuple[LoadedRun, ...], LoadedRun, list[int]] | None:
+    """The two controls, the switched run and the request indexes all three timed, if they
+    answered the same requests on a comparable machine.
+
+    The switches are set against the controls K1 (before T6) and K2 (after T7), never against T3:
+    the speed of the machine moves from run to run, and on the reference machine the first 10
+    requests of T3 were 29% slower than the two controls, which agreed within 1% (STATUS Q159).
+    """
+    other = runs.get(other_id)
+    controls = tuple(runs[control] for control in CONTROLS if control in runs)
+    if other is None or len(controls) != len(CONTROLS):
+        missing = [run_id for run_id in (*CONTROLS, other_id) if run_id not in runs]
+        notes.append(
+            f"nincs adat: hiányzik {', '.join(missing)} (a {other_id} szomszédos alapvonala a "
+            f"{' és a '.join(CONTROLS)} kontroll, STATUS Q159)"
+        )
         return None
-    problems = comparison_problems(base, other)
+    problems = [problem for control in controls for problem in comparison_problems(control, other)]
     if problems:
         notes.append(f"érvénytelen összehasonlítás ({other_id}): " + "; ".join(problems))
         return None
-    common = sorted(set(base.seconds) & set(other.seconds))
+    common = sorted(set(other.seconds).intersection(*(set(c.seconds) for c in controls)))
     if len(common) != SAME_REQUESTS:
         notes.append(
-            f"a {other.run.run_id} és a T3 közös, hibátlan kérései: {len(common)} "
+            f"a {other_id} és a két kontroll közös, hibátlan kérései: {len(common)} "
             f"(kell: {SAME_REQUESTS})"
         )
         return None
-    return common
+    return controls, other, common
 
 
 def evaluate_switches(runs: Mapping[str, LoadedRun]) -> SwitchReport:
-    """Decide both switches by the fixed rule from the measured runs (T3, T6, T7)."""
+    """Decide both switches by the fixed rule from the measured runs: T6 and T7, each against the
+    two controls K1 and K2 (STATUS Q159).
+
+    The time of a control is the mean over both controls of the same requests; the decode speed is
+    the one of both controls together. The memory saving of `use_mmap` must hold against each
+    control, so it is measured from the smaller control peak.
+    """
     notes: list[str] = []
-    t3, t6, t7 = runs.get("T3"), runs.get("T6"), runs.get("T7")
     cache = mmap = None
-    common = _same_ten(t3, t6, "T6", notes)
-    if t3 is not None and t6 is not None and common is not None:
+    found = _adjacent(runs, "T6", notes)
+    if found is not None:
+        controls, t6, common = found
         peaks = memory_peaks(t6.snapshots)
         cache = decide_cache_switch(
-            [t3.seconds[i] for i in common],
+            [control.seconds[i] for control in controls for i in common],
             [t6.seconds[i] for i in common],
             peaks.min_windows_free_gb,
             peaks.max_commit,
         )
-    common = _same_ten(t3, t7, "T7", notes)
-    if t3 is not None and t7 is not None and common is not None:
+    found = _adjacent(runs, "T7", notes)
+    if found is not None:
+        controls, t7, common = found
+        indexes = set(common)
+        control_peaks = [memory_peaks(during(c.snapshots, indexes)).ollama_gb for c in controls]
         mmap = decide_mmap_switch(
-            _decode_tps(t3.records, set(common)),
-            _decode_tps(t7.records, set(common)),
-            memory_peaks(during(t3.snapshots, set(common))).ollama_gb,
-            memory_peaks(during(t7.snapshots, set(common))).ollama_gb,
+            _decode_tps([r for control in controls for r in control.records], indexes),
+            _decode_tps(t7.records, indexes),
+            None if None in control_peaks else min(p for p in control_peaks if p is not None),
+            memory_peaks(during(t7.snapshots, indexes)).ollama_gb,
         )
     return SwitchReport(cache, mmap, tuple(notes))
 
@@ -306,7 +329,8 @@ def switches_text(runs: Mapping[str, LoadedRun]) -> str:
     """The two decisions as Hungarian lines, each with its reason, and the proposal note."""
     found = evaluate_switches(runs)
     lines = [
-        "A két kapcsoló (ADR-012, STATUS Q88; a szabály előre rögzített, mérés után nem változik):"
+        "A két kapcsoló (ADR-012, STATUS Q88; a szabály előre rögzített, mérés után nem változik; "
+        "az alapvonal a K1 és a K2 kontroll, STATUS Q159):"
     ]
     for name, decision in (("O2 prompt-gyorsítótár", found.cache), ("use_mmap", found.mmap)):
         lines.append(
@@ -562,7 +586,7 @@ def _ratio_text(before: float | None, after: float | None) -> str:
 
 
 def _optimisations(runs: Mapping[str, LoadedRun]) -> list[str]:
-    t3, t4, t6 = runs.get("T3"), runs.get("T4"), runs.get("T6")
+    t3, t4 = runs.get("T3"), runs.get("T4")
     o1 = "nincs mérve (a T3 vagy a T4 hiányzik)"
     if t3 is not None and t4 is not None:
         problems = comparison_problems(t3, t4)
@@ -574,26 +598,30 @@ def _optimisations(runs: Mapping[str, LoadedRun]) -> list[str]:
         else:
             o1 = "érvénytelen összehasonlítás: " + "; ".join(problems)
     notes: list[str] = []
-    common10 = _same_ten(t3, t6, "T6", notes)
+    found = _adjacent(runs, "T6", notes)
     o2 = "nincs mérve (" + "; ".join(notes) + ")"
-    if t3 is not None and t6 is not None and common10 is not None:
+    if found is not None:
+        controls, t6, common10 = found
         indexes = set(common10)
         time = _ratio_text(
-            mean([t3.seconds[i] for i in common10]), mean([t6.seconds[i] for i in common10])
+            mean([c.seconds[i] for c in controls for i in common10]),
+            mean([t6.seconds[i] for i in common10]),
         )
+        prefills = [_prefill_seconds(c.records, indexes) for c in controls]
         prefill = _ratio_text(
-            _prefill_seconds(t3.records, indexes), _prefill_seconds(t6.records, indexes)
+            None if None in prefills else mean([p for p in prefills if p is not None]),
+            _prefill_seconds(t6.records, indexes),
         )
         o2 = f"kérésidő {time}; prefill kérésenként {prefill}"
     return [
         "| Optimalizáció | Várt hatás | Mért hatás |",
         "|---|---|---|",
         f"| O1 kinyerési gyorsítótár | {O1_EXPECTED} | T3 -> T4: {o1} |",
-        f"| O2 prompt-előtag gyorsítótár | {O2_EXPECTED} | T3 első 10 -> T6: {o2} |",
+        f"| O2 prompt-előtag gyorsítótár | {O2_EXPECTED} | K1 és K2 -> T6: {o2} |",
         f"| O5 párhuzamos dekódolás | +16% átvitel, de minden kérés lassabb | {O5_NOTE} |",
         "",
-        "A T3, a T6 és a T7 hidegen indul (az Ollama-konténer előtte újraindul, T-47): mindhárom "
-        "első kérése a modell betöltését is fizeti, így a 10 kérés azonos feltételű.",
+        "A K1, a T6, a T7 és a K2 hidegen indul (az Ollama-konténer előtte újraindul, T-47): "
+        "mind a négy első kérése a modell betöltését is fizeti, így a 10 kérés azonos feltételű.",
     ]
 
 

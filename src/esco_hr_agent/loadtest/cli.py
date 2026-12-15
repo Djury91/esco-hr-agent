@@ -88,6 +88,8 @@ REAL_TIMEOUT_S = 900.0
 #: a part of a run ended on time; the same command goes on
 EXIT_PART = 3
 APPROVAL_NOTE = "automatikus, a kliensé (auto_steps: approve:client); a kiszolgáló ellenőrzi"
+#: the lock of one run in its own folder, a mock run's too (STATUS Q158)
+RUN_LOCK = "run.lock"
 
 
 @dataclass(frozen=True)
@@ -282,8 +284,11 @@ async def load_run(
         timeout_s=options.timeout_s or (MOCK_TIMEOUT_S if mock else REAL_TIMEOUT_S),
     )
     lock = RunLock(settings.data_dir / "index" / "run.lock", options.run_id, real_model=not mock)
-    with lock:
-        directory = settings.data_dir / "index" / "loadtest" / options.run_id
+    directory = settings.data_dir / "index" / "loadtest" / options.run_id
+    # one process at a time on a run, a mock run too: two clients on one folder wrote the same
+    # requests twice (T-47, T1-c8; STATUS Q158)
+    folder_lock = RunLock(directory / RUN_LOCK, options.run_id, real_model=True)
+    with lock, folder_lock:
         directory.mkdir(parents=True, exist_ok=True)
         profile = hardware_profile(hardware, settings)
         document = _read_document(directory / "run.json")
