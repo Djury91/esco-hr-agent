@@ -361,14 +361,16 @@ class Answer(_Model):
     """The Hungarian answer.
 
     `dropped` holds one reason for each sentence of the summary that the code left out, never the
-    sentence itself: the whole answer goes to the client. `citations` are the facts that the kept
-    sentences cite, with the numbers they had in the prompt.
+    sentence itself: the whole answer goes to the client. `kept` is how many sentences of the
+    summary stayed. `citations` are the facts that the kept sentences cite, with the numbers they
+    had in the prompt.
     """
 
     text: str
     sections: tuple[AnswerSection, ...] = ()
     citations: tuple[Citation, ...] = ()
     dropped: tuple[str, ...] = ()
+    kept: int = 0
     comparison: Comparison | None = None
 
     @property

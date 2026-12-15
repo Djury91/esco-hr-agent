@@ -9,9 +9,9 @@ from support.esco import COOK, mini_records
 from esco_hr_agent.config import FusionWeights, RagConstants
 from esco_hr_agent.evaluation.variants import (
     VARIANTS,
-    UnstemmedBm25Index,
     Variant,
     setup_of,
+    unstemmed_hu_index,
 )
 from esco_hr_agent.retrieval.base import Hit, QueryVariants
 from esco_hr_agent.retrieval.bm25 import Bm25Index
@@ -125,7 +125,7 @@ INFLECTED = "szakácsot"  # the accusative of the preferred Hungarian label "sza
 def test_the_unstemmed_index_does_not_find_an_inflected_form_that_the_stemmed_one_finds() -> None:
     cooks = [record for record in mini_records() if record.kind == "occupation"]
     stemmed = Bm25Index.build(cooks, "hu")
-    plain = UnstemmedBm25Index.from_records(cooks)
+    plain = unstemmed_hu_index(cooks)
 
     assert COOK in [uri for uri, _ in stemmed.search(INFLECTED, 5)]
     assert plain.search(INFLECTED, 5) == []
@@ -138,7 +138,7 @@ def test_the_unstemmed_index_refuses_a_repeated_uri() -> None:
     cook = next(record for record in mini_records() if record.uri == COOK)
 
     with pytest.raises(ValueError, match="kétszer"):
-        UnstemmedBm25Index.from_records([cook, cook])
+        unstemmed_hu_index([cook, cook])
 
 
 def hits_of(variant: Variant, text: str, rag: RagConstants | None = None) -> tuple[Hit, ...]:

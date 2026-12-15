@@ -11,6 +11,10 @@ for the categories A to D only (STATUS Q140).
 The gold is read as the card says: the job title is compared lenient (STATUS Q135), the order of
 D by tie groups (STATUS Q137), and a hit of C outside the gold is listed, not counted as a false
 positive: the gold is a lower bound (STATUS Q138).
+
+A result is measured only against the question it ran on: a result whose source is not the backend
+of its run, whose question is unknown, or whose fingerprint (question, CVs, gold skills) differs
+from the question of today is refused, never re-scored (STATUS Q165).
 """
 
 import re
@@ -27,6 +31,7 @@ from pydantic import BaseModel, ConfigDict
 from esco_hr_agent.evaluation.questions import (
     AmbiguousGold,
     CvSkillsGold,
+    GoldSkill,
     InjectionGold,
     JobGold,
     MatchGold,
@@ -36,6 +41,7 @@ from esco_hr_agent.evaluation.records import (
     Json,
     QuestionResult,
     RunRecord,
+    question_fingerprint,
     read_result,
     read_run,
 )
@@ -51,6 +57,8 @@ _RESULT_FILE: Final = "[A-F][1-9].json"
 _EPSILON: Final = 1e-9
 _HIT_RANKS: Final = (1, 3, 5)
 CV_CATEGORY: Final = "CV"
+#: a word of the shorter job title must be this long to match the start of a longer word
+_MIN_PREFIX: Final = 4
 
 
 class NotAMeasurement(Exception):  # noqa: N818 - a refusal of the report, not a failure
@@ -288,6 +296,11 @@ class RunMetrics(BaseModel):
     off_gold: dict[str, list[str]]
     drop_reasons: dict[str, int]
     samples: list[AnswerSample]
+    #: why the run is no measurement any more (`run.json` `taints`); the report refuses it
+    taints: list[str] = []
+    #: the dropped sentences of the answers by reason, and the kept ones (STATUS Q142)
+    answer_drops: dict[str, int] = {}
+    answer_kept: int = 0
 
     def metric(self, key: str, category: str) -> Metric | None:
         return next((m for m in self.metrics if m.key == key and m.category == category), None)
@@ -299,6 +312,7 @@ class MeasureContext:
 
     questions: Sequence[Question]
     raw_cvs: Mapping[str, str]
+    skills: Sequence[GoldSkill] = ()
 
 
 # --- the router ----------------------------------------------------------------------------------
@@ -308,12 +322,35 @@ def _squash(text: str) -> str:
     return " ".join(unicodedata.normalize("NFC", text).casefold().split())
 
 
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", _squash(text))
+
+
+def _starts_words(short: Sequence[str], long: Sequence[str]) -> bool:
+    """Every word of `short`, in order, is a word of `long` or the start of one (at least
+    `_MIN_PREFIX` letters): "titkár" matches "titkárnő" and "titkárt", "ács" never "szakács"."""
+    position = 0
+    for word in short:
+        while position < len(long) and not (
+            long[position] == word or (len(word) >= _MIN_PREFIX and long[position].startswith(word))
+        ):
+            position += 1
+        if position == len(long):
+            return False
+        position += 1
+    return True
+
+
 def titles_match(found: object, gold: str) -> bool:
-    """Lowercase, whitespace-normalised, lenient: equal, or one contains the other (STATUS Q135)."""
+    """Lowercase, whitespace-normalised, lenient by whole words (STATUS Q135): equal, or the words
+    of one title start the words of the other, in order. A piece inside a word is no match
+    (package 16 review, F8: "ács" is not in "szakács")."""
     if not isinstance(found, str) or not found.strip():
         return False
-    a, b = _squash(found), _squash(gold)
-    return a == b or a in b or b in a
+    a, b = _words(found), _words(gold)
+    if not a or not b:
+        return False
+    return a == b or _starts_words(a, b) or _starts_words(b, a)
 
 
 def _hit(passed: bool) -> Tally:
@@ -629,12 +666,18 @@ def _off_gold(question: Question, result: QuestionResult) -> list[str]:
 def measure_results(
     run: RunRecord, results: Sequence[QuestionResult], context: MeasureContext
 ) -> RunMetrics:
-    """The metrics of a run from its records; skipped questions are listed, never counted."""
+    """The metrics of a run from its records; skipped questions are listed, never counted.
+
+    `NotAMeasurement` when a result does not belong to the run or to the questions of today.
+    """
     by_id = {q.id: q for q in context.questions}
+    _check_results(run, results, by_id, context)
     scores: list[QuestionScore] = []
     skipped: list[SkippedQuestion] = []
     off_gold: dict[str, list[str]] = {}
     drop_reasons: dict[str, int] = {}
+    answer_drops: dict[str, int] = {}
+    answer_kept = 0
     samples: list[AnswerSample] = []
     for result in results:
         if result.status == "skipped":
@@ -643,6 +686,10 @@ def measure_results(
             )
             continue
         question = by_id[result.question_id]
+        reasons, kept = _answer_drops(result)
+        for reason, count in reasons.items():
+            answer_drops[reason] = answer_drops.get(reason, 0) + count
+        answer_kept += kept
         today = _today(run, question.category)
         tallies = measure_question(question, result, context, today)
         scores.append(
@@ -674,7 +721,58 @@ def measure_results(
         off_gold=off_gold,
         drop_reasons=drop_reasons,
         samples=samples,
+        taints=list(run.taints),
+        answer_drops=answer_drops,
+        answer_kept=answer_kept,
     )
+
+
+def _check_results(
+    run: RunRecord,
+    results: Sequence[QuestionResult],
+    by_id: Mapping[str, Question],
+    context: MeasureContext,
+) -> None:
+    """Refuse results that are not of this run's backend or not of today's questions."""
+    for result in results:
+        question = by_id.get(result.question_id)
+        if question is None:
+            raise NotAMeasurement(
+                f"A(z) {run.run_id} futásban ismeretlen kérdés eredménye van: "
+                f"{result.question_id}; a kérdéskészlet a futás óta megváltozott."
+            )
+        if result.source != run.backend:
+            raise NotAMeasurement(
+                f"A(z) {result.question_id} eredménye {result.source} háttérből van, a(z) "
+                f"{run.run_id} futás {run.backend}: a kettő nem keverhető."
+            )
+        if result.question_sha256 is None:
+            if run.backend == "ollama":
+                raise NotAMeasurement(
+                    f"A(z) {result.question_id} eredményének nincs kérdés-ujjlenyomata: nem "
+                    "tudni, melyik kérdésre és goldra futott."
+                )
+            continue
+        cvs = {cv_id: context.raw_cvs.get(cv_id, "") for cv_id in question.cv_ids}
+        if result.question_sha256 != question_fingerprint(question, cvs, context.skills):
+            raise NotAMeasurement(
+                f"A(z) {result.question_id} kérdés, a CV-i vagy a gold készségei a(z) "
+                f"{run.run_id} futás óta megváltoztak: az eredményét újra kell futtatni "
+                "(újrapontozni nem lehet, mert a megerősítés a goldból jön)."
+            )
+
+
+def _answer_drops(result: QuestionResult) -> tuple[dict[str, int], int]:
+    """The dropped sentences of the answer by reason code, and the kept sentences (STATUS Q142)."""
+    answer = result.answer or {}
+    reasons = answer.get("dropped_reasons")
+    kept = answer.get("kept_count")
+    counted = (
+        {str(reason): int(count) for reason, count in reasons.items()}
+        if isinstance(reasons, dict)
+        else {}
+    )
+    return counted, kept if isinstance(kept, int) else 0
 
 
 def measure_run(directory: Path, context: MeasureContext) -> RunMetrics:

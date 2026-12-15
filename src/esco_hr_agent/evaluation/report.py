@@ -155,6 +155,42 @@ def _refuse_if_marked(runs: Sequence[RunMetrics]) -> None:
             f"A jelentés nem ad számot NEM mérés futásból: {names}. "
             "A mock és az orákulum futás a csővezetéket és a mérőkódot igazolja, a rendszert nem."
         )
+    tainted = [run for run in runs if run.taints]
+    if tainted:
+        names = "; ".join(f"{run.run_id}: {', '.join(run.taints)}" for run in tainted)
+        raise NotAMeasurement(f"A jelentés nem ad számot szennyezett futásból: {names}.")
+
+
+#: what every run of one set must share, or its numbers are not of the same system (review F4)
+_SHARED: Final[dict[str, str]] = {
+    "backend": "háttér",
+    "model_tag": "modell",
+    "pinned_digest": "modell digest",
+    "seed": "seed",
+    "temperature": "hőmérséklet",
+    "extraction_cache": "kinyerési gyorsítótár",
+    "confirmation_policy": "átnéző",
+    "hardware_profile": "hardverprofil",
+}
+
+
+def _refuse_unlike(runs: Sequence[RunMetrics]) -> None:
+    """The runs of a set are repeats of one setup: any difference refuses the report."""
+    if len(runs) < 2:
+        return
+    first = runs[0]
+    differences = [
+        f"{name}: {first.run_id} és {run.run_id} eltér"
+        for field, name in _SHARED.items()
+        for run in runs[1:]
+        if getattr(run, field) != getattr(first, field)
+    ]
+    if differences:
+        raise NotAMeasurement(
+            "Egy halmaz futásai ugyanannak a beállításnak az ismétlései kell legyenek: "
+            + "; ".join(differences)
+            + ". Más beállítású futást a --baseline-run hasonlít össze."
+        )
 
 
 # --- the sections --------------------------------------------------------------------------------
@@ -298,6 +334,12 @@ def _lists_section(runs: Sequence[RunMetrics]) -> list[str]:
             )
         for reason, count in sorted(run.drop_reasons.items()):
             lines.append(f"- {run.run_id}: elvetett kinyert említés, ok `{reason}`: {count}")
+        sentences = run.answer_kept + sum(run.answer_drops.values())
+        for reason, count in sorted(run.answer_drops.items()):
+            lines.append(
+                f"- {run.run_id}: elejtett válaszmondat, ok `{reason}`: {count} / {sentences} "
+                f"mondat ({percent(count / sentences) if sentences else '-'})"
+            )
         for item in run.skipped:
             lines.append(f"- {run.run_id}, {item.question_id}: kihagyva (NEM mérés): {item.reason}")
         for question in run.missing:
@@ -342,8 +384,15 @@ def build_report(
     baseline_run: RunMetrics | None = None,
     first_measurement: bool = False,
 ) -> str:
-    """The report of the runs of a set; raises `NotAMeasurement` or `MissingBaseline`."""
+    """The report of the runs of a set; raises `NotAMeasurement` or `MissingBaseline`, and a
+    `ValueError` when asked both to be the first measurement and to compare with a baseline."""
+    if first_measurement and baseline_run is not None:
+        raise ValueError(
+            "A --first-measurement és a --baseline-run együtt nem adható: az első mérésnek nincs "
+            "alapfutása, a többi az alapfutáshoz hasonlít (STATUS Q142)."
+        )
     _refuse_if_marked(runs)
+    _refuse_unlike(runs)
     if baseline_run is not None:
         _refuse_if_marked([baseline_run])
     found = baselines(runs, baseline_run, first_measurement=first_measurement)

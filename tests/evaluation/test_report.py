@@ -97,7 +97,8 @@ def _results(*, hit: bool = True, extracted: int = 1, d_ok: bool = True) -> list
 
 
 def _run(run_id: str = "base-1", *, backend: str = "ollama", **kwargs: Any) -> RunMetrics:
-    return measure(QUESTIONS, _results(**kwargs), run=run_record(run_id=run_id, backend=backend))
+    results = [r.model_copy(update={"source": backend}) for r in _results(**kwargs)]
+    return measure(QUESTIONS, results, run=run_record(run_id=run_id, backend=backend))
 
 
 # --- AC-8 ---------------------------------------------------------------------------------------
@@ -122,7 +123,8 @@ def test_ac8_one_marked_run_among_good_ones_refuses_the_whole_report() -> None:
 
 
 def test_ac8_a_marked_baseline_run_is_refused_too_before_anything_is_said_of_its_gaps() -> None:
-    thin = measure(QUESTIONS[:1], _results()[:1], run=run_record(run_id="mock-0", backend="mock"))
+    one = [_results()[0].model_copy(update={"source": "mock"})]
+    thin = measure(QUESTIONS[:1], one, run=run_record(run_id="mock-0", backend="mock"))
 
     with pytest.raises(NotAMeasurement, match="mock-0"):
         build_report([_run()], run_set="x", baseline_run=thin)
@@ -331,12 +333,17 @@ def test_describe_shows_count_mean_and_the_absence_of_data() -> None:
 
 
 def _write_run(root: Path, run_id: str, backend: str) -> None:
-    from esco_hr_agent.evaluation.questions import load_questions
+    """A run folder as the runner writes it: the result has the run's backend as its source and
+    the fingerprint of its question over the real CVs and gold skills."""
+    from esco_hr_agent.evaluation.questions import load_eval_cvs, load_gold_skills, load_questions
+    from esco_hr_agent.evaluation.records import question_fingerprint
 
     folder = root / run_id
     write_run(folder, run_record(run_id=run_id, backend=backend))
     first = load_questions()[0]
-    write_result(folder, result_of(first, answer=_ANSWER))
+    cvs = {cv.cv_id: cv.path.read_text(encoding="utf-8") for cv in load_eval_cvs()}
+    sha = question_fingerprint(first, cvs, load_gold_skills())
+    write_result(folder, result_of(first, answer=_ANSWER, source=backend, question_sha256=sha))
 
 
 def test_the_report_command_refuses_a_marked_run_and_writes_nothing(

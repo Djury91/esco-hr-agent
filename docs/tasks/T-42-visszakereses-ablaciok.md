@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-12, T-13, T-41 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-42-visszakereses-ablaciok` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.2 (visszakeresési réteg), 15.3 (4.), 6.1 (állandók); ADR-004, ADR-009; STATUS Q19, Q25, Q30, Q48 |
 
@@ -113,3 +113,6 @@ Nem része a kártyának:
   - Mutációs menet (32 mutáns: változatok, hit@k és MRR, szivárgás-kizárás, félretett szűrő, betöltő): 3 túlélő (az angol index cseréje, ismétlődő azonosító, a hit@3 cél értéke) → 3 új teszt, mind elbukik; a végső futásban nincs túlélő.
   - Leggyengébb pont: a valódi futás (AC-9) még nem történt meg, az `open_real_tools` valódi fájlok nélkül csak a hibaágakon tesztelt; a szivárgás miatt a mért n kicsi (30 / 50), az intervallumok szélesek.
 - 2026-12-15, vezénylő, átnézés: az eltéréseket elfogadtam (Q145). A szinonima-halmazok a termék indexén szivárgók, ezért a valódi futás 30 + 50 lekérdezést számol; ez a termék valódi bemenete, az R1-gyel azonos feltételű mérés a T-49. A `split.json` E1-hash-ei CRLF-sorvéggel készültek (Windows); a teszt a tartalmat szigorúan veti össze, csak a sorvéget engedi. Javításra a csomagban: `Bm25Index.build(stem=...)`, a privát import megszűnik.
+- 2026-12-15, vezénylő, a csomag-átnézés javításai (Q166), teszttel előbb (`tests/evaluation/test_review16.py`):
+  - **F9:** `Tokenizer(lang, stem=False)` és `Bm25Index.build(records, lang, stem=False)`; a `variants.py` saját tokenizálója és privát importja megszűnt (`unstemmed_hu_index`). Szótövezés nélküli index nem menthető (a termék mindig szótövez).
+  - **F11:** ha a sűrű lista egy lekérdezésnél nem volt elérhető (`degraded`), a mérés `ToolUnavailable`-lel megáll; a lekérdezés nem számít tévesztésnek.

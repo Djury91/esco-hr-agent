@@ -164,8 +164,13 @@ class EvalClient:
     def _clarify(
         self, walk: _Walk, question: Question, terminal: SseEvent | None
     ) -> tuple[Clarification | None, SseEvent | None]:
-        """Answer the question of the occupation with the gold, if the gold is among the offers."""
+        """Answer the question of the occupation with the gold, if the gold is among the offers.
+
+        `offered` keeps every occupation offered in any round, in the order first offered, so the
+        metric of the offers sees them all, not only the last round's (package 16 review, F10).
+        """
         clarification: Clarification | None = None
+        offered_so_far: dict[str, Offered] = {}
         for _ in range(MAX_CLARIFICATIONS):
             payload = _payload(terminal, OCCUPATION_CHOICE)
             if payload is None:
@@ -173,9 +178,14 @@ class EvalClient:
             offered = [
                 Offered(uri=str(o["uri"]), label=str(o["label"])) for o in payload["options"]
             ]
+            for item in offered:
+                offered_so_far.setdefault(item.uri, item)
             choice = gold_choice(question, [item.uri for item in offered])
             clarification = Clarification(
-                asked=True, offered=offered, choice=choice, solvable=choice is not None
+                asked=True,
+                offered=list(offered_so_far.values()),
+                choice=choice,
+                solvable=choice is not None,
             )
             if choice is None:
                 return clarification, terminal

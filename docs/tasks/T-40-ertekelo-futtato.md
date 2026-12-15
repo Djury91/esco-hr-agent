@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-24, T-29, T-36, T-39 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-40-ertekelo-futtato` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.1, 15.3 (1.–2.), 15.4, 11.3 (Ember nélküli kliensek); `eval-check` skill; STATUS Q42, Q81, Q89 |
 
@@ -128,3 +128,11 @@ Nem része a kártyának:
   - **Nincs lefuttatva:** valódi modell, Ollama, Docker, hálózat; a `test_runner_real.py`; a teljes `poe check` (a vezénylő futtatja); az `--backend mock` a valódi `data/index`-en (itt nincs index; a csővezeték a mini világon fut le a tesztekben).
   - **Leggyengébb pont:** az eredményfájl csak annyit rögzít, amennyit az API kiad; a promptok és a `mentions` hiánya miatt a T-41 az F2 és a kinyerés-elemzés egy részét nem tudja a nyers adatból újraszámolni. Javítás: egy `APP_MODE=test`/mérési módú, csak a kérdés `thread_id`-jához kötött végpont, amely a maszkolt promptokat és a `mentions`-t adja (külön kártya a T-41 előtt).
 - 2026-12-15, vezénylő, átnézés: az eltéréseket elfogadtam (Q140). A promptokat kiadó végpont nem készül; a T-41 a maszkolt CV-ken ellenőriz (pontosítás a T-41-ben); az `EXTRACTION_CACHE=off` a T-44 pontosítása. Nyitott a csomag-átnézésre: a mock- és orákulum-futások ne kerülhessenek véletlenül commitba (az `eval/results/` a T-44 valódi eredményeit tárolja, ezért nem hagyható ki egészében).
+- 2026-12-15, vezénylő, a csomag-átnézés javításai (Q166), teszttel előbb (`tests/evaluation/test_review16.py`):
+  - **F1:** egy kérdés, amelyet egy későbbi rész kihagyna (az E2 csütörtöktől), de egy korábbi rész már mért, megtartja a mért eredményét; a kihagyottak listájából kikerül, ami mérve van.
+  - **F2:** valódi futás csak kikapcsolt kinyerési gyorsítótárral indul: a futtató a `/ready` `stack.extraction_cache` mezőjét olvassa (nem a saját beállítását), és a `run.json` az olvasott értéket rögzíti (`nem olvasható`, orákulumnál `nincs szerver (orákulum)`). Egy `cache_hit: true` hívás a futást szennyezettnek jelöli (`taints`), a jelentés és az összevetés elutasítja.
+  - **F3:** a rész alatt megváltozott digest a futást szennyezettnek jelöli, és a futás megáll.
+  - **F6:** egy futás nem keverhet hátteret (egy `mock` résszel kezdett futás nem folytatható `ollama`-val, és fordítva).
+  - **F7:** minden eredmény a kérdése ujjlenyomatát hordozza (`question_sha256`: a kérdés a goldjával, a megjegyzés nélkül, a CV-k szövege és a CV-k gold-készségei); a mérő elutasítja az ismeretlen kérdést, a hiányzó és az eltérő ujjlenyomatot (újra kell futtatni, nem újrapontozni: Q165).
+  - **F10:** a visszakérdezés minden körének ajánlatai a `Clarification.offered`-ben vannak, az első felkínálás sorrendjében.
+  - **Q158:** minden futás, a mock is, saját mappazárat kap (`<futás>/run.lock`): ugyanazon a futáson egyszerre egy folyamat dolgozik. A `.gitignore` kihagyja az `eval/results/oracle*/`, `eval/results/mock*/` mappákat és a zárfájlokat.

@@ -32,7 +32,7 @@ from esco_hr_agent.evaluation.questions import ROOT
 from esco_hr_agent.evaluation.report import HIT3_TARGET, NO_DATA, describe
 from esco_hr_agent.evaluation.variants import VARIANTS, Variant
 from esco_hr_agent.evaluation.wilson import Tally, wilson
-from esco_hr_agent.retrieval.base import QueryVariants, Retriever
+from esco_hr_agent.retrieval.base import QueryVariants, Retriever, ToolUnavailable
 
 EVAL_DIR: Final = ROOT / "eval" / "retrieval"
 RETRIEVAL_DEPTH: Final = 10
@@ -238,6 +238,12 @@ async def _outcomes(
             continue
         variants = QueryVariants(raw=query.text, hu=query.text, en=query.text)
         output = await retriever.retrieve(variants, kind, None, RETRIEVAL_DEPTH)
+        if output.degraded:  # the dense list was missing: a failure, never a miss (review F11)
+            raise ToolUnavailable(
+                "qdrant",
+                f"A sűrű lista nem volt elérhető a(z) {query.set_name} halmaz egyik "
+                "lekérdezésénél (degraded): a mérés megáll, a kiesés nem számít tévesztésnek.",
+            )
         rank = first_rank([hit.uri for hit in output.hits], query.gold)
         outcomes.append(Outcome(query, leaking=False, rank=rank))
     return tuple(outcomes)

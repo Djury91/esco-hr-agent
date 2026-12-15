@@ -75,6 +75,8 @@ def _run(
             ],
         ),
     ]
+    backend = changes.get("backend", "ollama")  # the runner records the run's backend
+    results = [r.model_copy(update={"source": backend}) for r in results]
     return measure(QUESTIONS, results, run=run_record(run_id=run_id, **changes))
 
 

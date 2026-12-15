@@ -125,6 +125,8 @@ class Vetted:
     cited: tuple[int, ...]
     dropped: tuple[str, ...]
     notice: str
+    #: how many sentences stayed (with `dropped`, the drop rate per reason; STATUS Q142)
+    kept_count: int = 0
 
 
 def _marked(token: re.Match[str]) -> str:
@@ -151,4 +153,5 @@ def vet_summary(text: str, truncated: bool, facts: Mapping[int, str]) -> Vetted:
         cited=cited_numbers(checked.kept),
         dropped=tuple(reasons),
         notice=notice(checked.kept, reasons),
+        kept_count=len(checked.kept),
     )

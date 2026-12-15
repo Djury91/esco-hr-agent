@@ -23,6 +23,7 @@ from esco_hr_agent.evaluation.records import (
     PartRecord,
     QuestionResult,
     RunRecord,
+    question_fingerprint,
 )
 
 S1, S2, S3, S4 = (
@@ -132,7 +133,24 @@ def measure(
     raw_cvs: Mapping[str, str] | None = None,
     run: RunRecord | None = None,
 ) -> RunMetrics:
-    return measure_results(run or run_record(), results, MeasureContext(questions, raw_cvs or {}))
+    """Measure the results as the runner records them: each with the fingerprint of its question
+    (unless the test set one), because a real run's result without one is refused."""
+    context = MeasureContext(questions, raw_cvs or {})
+    return measure_results(run or run_record(), stamped(results, context), context)
+
+
+def stamped(results: Sequence[QuestionResult], context: MeasureContext) -> list[QuestionResult]:
+    by_id = {q.id: q for q in context.questions}
+    out: list[QuestionResult] = []
+    for result in results:
+        question = by_id.get(result.question_id)
+        if result.question_sha256 is not None or question is None:
+            out.append(result)
+            continue
+        cvs = {cv_id: context.raw_cvs.get(cv_id, "") for cv_id in question.cv_ids}
+        sha = question_fingerprint(question, cvs, context.skills)
+        out.append(result.model_copy(update={"question_sha256": sha}))
+    return out
 
 
 def get(run: RunMetrics, key: str, category: str) -> Metric:

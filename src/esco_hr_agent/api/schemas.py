@@ -7,6 +7,7 @@ a CV or the text of an exception. The events of the stream (`NodeStart`, ..., `R
 base, `StreamEvent`, so that the encoder needs nothing but the class.
 """
 
+from collections import Counter
 from collections.abc import Sequence
 from datetime import datetime
 from typing import Annotated, Any, ClassVar, Final, Literal, Self
@@ -572,12 +573,15 @@ class MaskedCvView(_Body):
 
 
 class AnswerView(_Body):
-    """The answer; `dropped_count` is how many sentences the code left out (not the sentences)."""
+    """The answer; `dropped_count` is how many sentences the code left out (not the sentences),
+    `dropped_reasons` the same by reason code, `kept_count` how many stayed (STATUS Q142)."""
 
     text: str
     sections: list[SectionView]
     citations: list[CitationView]
     dropped_count: int
+    dropped_reasons: dict[str, int]
+    kept_count: int
     comparison: list[ComparisonRowView] | None
 
     @classmethod
@@ -587,6 +591,8 @@ class AnswerView(_Body):
             sections=[SectionView(title=s.title, text=s.text) for s in answer.sections],
             citations=[CitationView.of(citation) for citation in answer.citations],
             dropped_count=answer.dropped_count,
+            dropped_reasons=dict(Counter(answer.dropped)),
+            kept_count=answer.kept,
             comparison=_comparison_rows(answer.comparison),
         )
 

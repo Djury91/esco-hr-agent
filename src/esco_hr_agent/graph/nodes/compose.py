@@ -67,6 +67,7 @@ class _Summary:
     section: AnswerSection
     citations: tuple[Citation, ...] = ()
     dropped: tuple[str, ...] = ()
+    kept: int = 0
 
 
 def _plain(text: str, status: RunStatus, errors: tuple[ErrorEvent, ...] = ()) -> Composed:
@@ -92,6 +93,7 @@ def _sectioned(
         sections=tuple(sections),
         citations=summary.citations if summary else (),
         dropped=summary.dropped if summary else (),
+        kept=summary.kept if summary else 0,
         comparison=comparison,
     )
 
@@ -128,7 +130,7 @@ async def _summarise(deps: Deps, state: AgentState) -> _Summary:
         for number in vetted.cited
     )
     section = render.summary_section(vetted.kept_text, vetted.notice, citations)
-    return _Summary(section, citations, vetted.dropped)
+    return _Summary(section, citations, vetted.dropped, vetted.kept_count)
 
 
 # --- the cases of a search that found nothing, and of an occupation that is not in the catalogue --

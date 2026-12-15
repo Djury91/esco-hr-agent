@@ -16,12 +16,11 @@ constants, so it cannot drift away from them, and nothing is written back (STATU
 
 from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Final, Literal, get_args
+from typing import Final, Literal, get_args
 
 from esco_hr_agent.config import FusionWeights, RagConstants
 from esco_hr_agent.esco.models import Kind, Occupation, Skill
-from esco_hr_agent.retrieval.bm25 import Bm25Index, Tokenizer, _score_matrix
-from esco_hr_agent.retrieval.documents import bm25_hu_text
+from esco_hr_agent.retrieval.bm25 import Bm25Index
 from esco_hr_agent.retrieval.embedder import Embedder
 from esco_hr_agent.retrieval.hybrid import HybridRetriever, LexicalIndexes
 from esco_hr_agent.retrieval.vector_store import VectorStore
@@ -65,41 +64,10 @@ def setup_of(variant: Variant, deployed: RagConstants) -> VariantSetup:
     return VariantSetup(rag=rag, stem_hu=variant != "stemming_off")
 
 
-class _IdentityStemmer:
-    """Stands in for the Snowball stemmer: every word stays as it is."""
-
-    def stemWords(self, words: Iterable[str]) -> list[str]:  # noqa: N802 - the stemmer's name
-        return list(words)
-
-
-class _PlainTokenizer(Tokenizer):
-    """The product tokenizer (case, stop words, hyphens) without stemming."""
-
-    def __init__(self, lang: Literal["hu", "en"]) -> None:
-        super().__init__(lang)
-        self._stemmer = _IdentityStemmer()
-
-
-class UnstemmedBm25Index(Bm25Index):
-    """The Hungarian BM25 index of one kind over unstemmed tokens, for the `stemming_off` variant.
-
-    Built in memory from the records, never saved: it is a measurement tool, not a product index.
-    """
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self._tokenizer = _PlainTokenizer(self.lang)
-
-    @classmethod
-    def from_records(cls, records: Iterable[Record]) -> "UnstemmedBm25Index":
-        """Index the records of one kind; the documents are the product's Hungarian texts."""
-        ordered = sorted(records, key=lambda record: record.uri)
-        uris = tuple(record.uri for record in ordered)
-        if len(set(uris)) != len(uris):
-            raise ValueError("Egy URI kétszer szerepel az indexelendő rekordok között.")
-        tokenizer = _PlainTokenizer("hu")
-        documents = [tokenizer(bm25_hu_text(record)) for record in ordered]
-        return cls("hu", uris, _score_matrix(documents))
+def unstemmed_hu_index(records: Iterable[Record]) -> Bm25Index:
+    """The Hungarian BM25 index of one kind over unstemmed words, for the `stemming_off` variant:
+    the product's `Bm25Index.build` with `stem=False`, built in memory and never saved."""
+    return Bm25Index.build(records, "hu", stem=False)
 
 
 class VariantRetrievers:
@@ -126,7 +94,7 @@ class VariantRetrievers:
         self._records_of = records_of
         self._catalogue_uris = catalogue_uris
         self._deployed = deployed
-        self._unstemmed: dict[Kind, UnstemmedBm25Index] = {}
+        self._unstemmed: dict[Kind, Bm25Index] = {}
 
     def __call__(self, variant: Variant) -> HybridRetriever:
         setup = setup_of(variant, self._deployed)
@@ -143,5 +111,5 @@ class VariantRetrievers:
         if stem_hu:
             return product
         if kind not in self._unstemmed:
-            self._unstemmed[kind] = UnstemmedBm25Index.from_records(self._records_of(kind))
+            self._unstemmed[kind] = unstemmed_hu_index(self._records_of(kind))
         return LexicalIndexes(hu=self._unstemmed[kind], en=product.en)

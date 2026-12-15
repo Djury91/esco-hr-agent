@@ -18,9 +18,11 @@ half of the R1 benchmarks without a model: it needs the embedder file, the index
 
 import argparse
 import os
+import re
 import sys
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import AbstractContextManager, contextmanager
+from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Final, get_args
@@ -44,7 +46,7 @@ from esco_hr_agent.evaluation.questions import (
     load_gold_skills,
     load_questions,
 )
-from esco_hr_agent.evaluation.records import Backend, write_atomic
+from esco_hr_agent.evaluation.records import EXTRACTION_CACHE, Backend, write_atomic
 from esco_hr_agent.evaluation.report import MissingBaseline, build_report
 from esco_hr_agent.evaluation.retrieval_eval import (
     RetrievalDataError,
@@ -86,6 +88,8 @@ STACK_ENV: Final[dict[Backend, dict[str, str]]] = {
 }
 ALWAYS_ENV: Final = {"EXTRACTION_CACHE": "off"}
 QDRANT_TIMEOUT_S: Final = 30
+#: a run id or run set becomes a folder name: letters, digits, dot, dash, underscore (review F12)
+_NAME: Final = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 KINDS: Final[tuple[Kind, ...]] = get_args(Kind)
 RetrievalOpener = Callable[[Settings], AbstractContextManager[RetrievalTools]]
 
@@ -99,13 +103,25 @@ def ready_problem(ready: Mapping[str, Any], backend: Backend) -> str | None:
             f"A --backend {backend} nem egyezik az API háttérével "
             f"(mock: {ready.get('mock')}): a futás nem indul."
         )
+    stack = ready.get("stack")
+    cache = stack.get("extraction_cache") if isinstance(stack, Mapping) else None
+    if cache != EXTRACTION_CACHE:
+        return (
+            f"Az API kinyerési gyorsítótára nem kikapcsolt (/ready stack.extraction_cache: "
+            f"{cache}): indítsd a stacket EXTRACTION_CACHE=off beállítással (DESIGN 15.3)."
+        )
     return None
 
 
-def _api_tools(
-    settings: Settings, backend: Backend, base_url: str
-) -> tuple[QuestionBackend, Callable[[], Mapping[str, Any]]]:
-    """The client over the API and the function of the profile, or an `ApiError` if it is down."""
+@dataclass(frozen=True)
+class _ApiTools:
+    backend: QuestionBackend
+    profile: Callable[[], Mapping[str, Any]]
+    stack: Callable[[], Mapping[str, Any] | None]
+
+
+def _api_tools(settings: Settings, backend: Backend, base_url: str) -> _ApiTools:
+    """The client over the API, the profile and the stack it reads, or an `ApiError` if down."""
     api = ApiClient(base_url)
     problem = ready_problem(api.ready(), backend)
     if problem is not None:
@@ -115,7 +131,11 @@ def _api_tools(
     def profile() -> dict[str, Any]:
         return {**hardware_profile(source, settings), "api": {"model": api.ready().get("model")}}
 
-    return EvalClient(api, load_gold_skills(), source=backend), profile
+    def stack() -> Mapping[str, Any] | None:
+        found = api.ready().get("stack")
+        return found if isinstance(found, Mapping) else None
+
+    return _ApiTools(EvalClient(api, load_gold_skills(), source=backend), profile, stack)
 
 
 def _oracle_profile() -> dict[str, Any]:
@@ -127,21 +147,41 @@ def build_tools(settings: Settings, backend: Backend, base_url: str) -> EvalTool
     """Everything the runner needs: the questions, the CV texts and the backend."""
     questions = load_questions()
     cvs = {cv.cv_id: cv.path.read_text(encoding="utf-8") for cv in load_eval_cvs()}
+    skills = load_gold_skills()
     if backend == "oracle":
-        answerer: QuestionBackend = OracleClient(load_gold_skills())
-        profile: Callable[[], Mapping[str, Any]] = _oracle_profile
+        tools = _ApiTools(OracleClient(skills), _oracle_profile, lambda: None)
     else:
-        answerer, profile = _api_tools(settings, backend, base_url)
+        tools = _api_tools(settings, backend, base_url)
     today: date = datetime.now().astimezone().date()
     return EvalTools(
-        backend=answerer,
+        backend=tools.backend,
         questions=questions,
         cvs=cvs,
-        profile=profile,
+        profile=tools.profile,
         host=current_host,
         today=lambda: today,
         now=lambda: datetime.now(UTC).isoformat(timespec="seconds"),
+        stack=tools.stack,
+        skills=skills,
     )
+
+
+def checked_name(text: str, what: str) -> str:
+    """`text` trimmed, if it can be a folder name; a `ValueError` in Hungarian if not."""
+    name = text.strip()
+    if not _NAME.fullmatch(name) or ".." in name:
+        raise ValueError(
+            f"érvénytelen {what}: {text!r} (betű, szám, pont, kötőjel, aláhúzás; legfeljebb 64)"
+        )
+    return name
+
+
+def run_names(text: str) -> list[str]:
+    """The run ids of `--runs`: trimmed, checked, each once, in the order given."""
+    names = [checked_name(part, "futásazonosító") for part in text.split(",") if part.strip()]
+    if not names:
+        raise ValueError("a --runs nem nevez meg futást")
+    return list(dict.fromkeys(names))
 
 
 def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
@@ -175,26 +215,28 @@ def report_main(argv: Sequence[str]) -> int:
     when the report is refused (a run marked NEM mérés, a metric without a baseline)."""
     args = _report_arguments(argv)
     try:
+        run_set = checked_name(args.run_set, "jelentésmappa")
+        names = run_names(args.runs)
+        baseline_name = (
+            checked_name(args.baseline_run, "alapfutás") if args.baseline_run is not None else None
+        )
         context = MeasureContext(
             load_questions(),
             {cv.cv_id: cv.path.read_text(encoding="utf-8") for cv in load_eval_cvs()},
+            load_gold_skills(),
         )
-        runs = [measure_run(args.results_dir / run, context) for run in args.runs.split(",")]
-        baseline = (
-            measure_run(args.results_dir / args.baseline_run, context)
-            if args.baseline_run
-            else None
-        )
+        runs = [measure_run(args.results_dir / run, context) for run in names]
+        baseline = measure_run(args.results_dir / baseline_name, context) if baseline_name else None
         text = build_report(
             runs,
-            run_set=args.run_set,
+            run_set=run_set,
             baseline_run=baseline,
             first_measurement=args.first_measurement,
         )
-    except (NotAMeasurement, MissingBaseline, RunMissing, QuestionSetError) as error:
+    except (NotAMeasurement, MissingBaseline, RunMissing, QuestionSetError, ValueError) as error:
         print(f"A jelentés nem készült el: {error}", file=sys.stderr)
         return EXIT_STOPPED
-    target = args.results_dir / args.run_set / "report.md"
+    target = args.results_dir / run_set / "report.md"
     write_atomic(target, text)
     print(f"A jelentés elkészült: {target}")
     return 0
@@ -312,8 +354,9 @@ def main(
         categories = parse_categories(args.categories) if args.categories else ()
         values = {**(os.environ if env is None else env), **STACK_ENV[backend], **ALWAYS_ENV}
         settings = Settings.from_env(values)
+        run_id = checked_name(args.run, "futásazonosító")
         tools = build_tools(settings, backend, args.base_url or default_base_url())
-        config = EvalConfig(args.run, backend, args.results_dir, categories)
+        config = EvalConfig(run_id, backend, args.results_dir, categories)
         return run_eval(config, settings, tools)
     except (ValueError, ConfigError, QuestionSetError) as error:
         print(f"Hibás beállítás vagy kérdéskészlet: {error}", file=sys.stderr)

@@ -48,6 +48,8 @@ OFFERED_S6: Item = (
     "get ingredients ready",
 )
 NOT_OFFERED = "http://data.europa.eu/esco/occupation/not-in-the-mini-catalogue"
+#: the `/ready` stack of a server whose extraction cache is off, as a measurement needs it
+OFF: Mapping[str, Any] = {"extraction_cache": "off"}
 
 
 class ClientTransport(httpx.BaseTransport):
@@ -234,7 +236,10 @@ def tools_for(
     today: date = MONDAY,
     host: Memory | None = None,
     lines: list[str] | None = None,
+    stack: Mapping[str, Any] | None = OFF,
 ) -> EvalTools:
+    """The tools of a run; the server's `/ready` stack says the extraction cache is off unless
+    `stack` says otherwise (`None`: no server could be asked)."""
     emitted = lines if lines is not None else []
     return EvalTools(
         backend=backend,
@@ -245,6 +250,7 @@ def tools_for(
         today=lambda: today,
         now=lambda: "2026-12-14T08:00:00+00:00",
         emit=emitted.append,
+        stack=lambda: stack,
     )
 
 

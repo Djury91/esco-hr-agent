@@ -296,9 +296,10 @@ def test_ac10_and_ac11_the_run_names_its_policy_and_a_mock_run_is_no_measurement
 
 
 def test_ac11_the_cli_refuses_a_server_whose_backend_does_not_match() -> None:
-    assert cli.ready_problem({"ready": True, "mock": True}, "mock") is None
-    assert "nem egyezik" in str(cli.ready_problem({"ready": True, "mock": True}, "ollama"))
-    assert "nem egyezik" in str(cli.ready_problem({"ready": True, "mock": False}, "mock"))
+    off = {"stack": {"extraction_cache": "off"}}  # the cache check: test_review16 (F2)
+    assert cli.ready_problem({"ready": True, "mock": True, **off}, "mock") is None
+    assert "nem egyezik" in str(cli.ready_problem({"ready": True, "mock": True, **off}, "ollama"))
+    assert "nem egyezik" in str(cli.ready_problem({"ready": True, "mock": False, **off}, "mock"))
     assert "nem kész" in str(cli.ready_problem({"ready": False, "reasons": ["x"]}, "mock"))
 
 

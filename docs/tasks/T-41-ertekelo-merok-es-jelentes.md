@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-40 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-41-ertekelo-merok` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.2, 15.3 (2., 5.), 8.3, 11.3; `eval-check` skill; PRINCIPLES 3 |
 
@@ -124,3 +124,11 @@ Nem része a kártyának:
   - **Nincs lefuttatva:** valódi modell, Docker, hálózat; a teljes `poe check` (a vezénylő futtatja); a jelentés valódi futáson (T-44).
   - **Leggyengébb pont:** a mérők a rendszer kimenetének azt a részét látják, amit az API kiad: a `mentions`, a promptok és a mondatelvetés oka nincs a nyers adatban, ezért a személyes adat ellenőrzése a maszkolt CV-ken, a hűség és a nyelv emberi mintán fut. Javítás: egy mérési módú, szál-azonosítóhoz kötött végpont (külön kártya), vagy az elvetés okainak kivitele az `AnswerView`-ba.
 - 2026-12-15, vezénylő, átnézés: az eltéréseket elfogadtam (Q142). A `--first-measurement` csak az első alapfutáshoz, látható felirattal; az okonkénti elejtési arányhoz az `AnswerView` a 16. csomag javításaiban kiadja az okonkénti darabszámot. A `CLAUDE.md` `eval` sorát a `report` alparanccsal kiegészítettem; a README-korlát a T-48-ba került.
+- 2026-12-15, vezénylő, a csomag-átnézés javításai (Q166), teszttel előbb (`tests/evaluation/test_review16.py`):
+  - **F4:** a jelentés nem ad együtt eltérő beállítású futásokat („ismétlései” hiba), és az `--first-measurement` meg a `--baseline-run` együtt nem adható.
+  - **F5:** az alapfutás egy mérőszáma, amely a jelöltből hiányzik, `not_comparable` sor, nem csendes kimaradás; a különbségek listája kimondja, melyik mérőszám csak az egyik futásban van.
+  - **F7:** a mérő ellenőrzi az eredmények forrását és ujjlenyomatát (lásd T-40).
+  - **F8:** a `job_title` összevetés szóhatáros: egész szó vagy legalább 4 betűs szóeleje, a szavak sorrendjében (az `ács` már nem egyezik a `szakács`-csal, a `titkár` a `titkárnő`-vel igen). A Q135 engedékeny összevetésének szigorítása, mert az részszót is elfogadott.
+  - **F12:** a futás- és futáskészlet-nevek ellenőrzöttek (betű, szám, `-`, `_`, `.`, legfeljebb 64 karakter, `..` nélkül): a `--runs ../../etc` elutasítva.
+  - **Q142:** az `AnswerView` kiadja az elejtett mondatok okonkénti számát (`dropped_reasons`) és a megtartott mondatok számát (`kept_count`); a jelentés okonként `n / összes mondat (arány)` sort ír.
+  - **Leggyengébb pont:** a D kérdés az `EvalClient`-en át a `measure_results`-ig (router és D számlálók) teszttel lefedve.

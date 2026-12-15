@@ -107,18 +107,43 @@ def compare_runs(base: RunMetrics, candidate: RunMetrics) -> Comparison:
     for run in (base, candidate):
         if run.not_a_measurement:
             raise NotAMeasurement(f"a(z) {run.run_id} futás {run.marking}: nem hasonlítható össze")
+        if run.taints:
+            raise NotAMeasurement(
+                f"a(z) {run.run_id} futás szennyezett ({', '.join(run.taints)}): "
+                "nem hasonlítható össze"
+            )
     other = {(m.key, m.category): m for m in candidate.metrics}
+    mine = {(m.key, m.category) for m in base.metrics}
     rows = [
-        _row(metric, other[(metric.key, metric.category)])
+        _row(metric, other.get((metric.key, metric.category)) or _absent(metric))
         for metric in base.metrics
-        if (metric.key, metric.category) in other
     ]
+    only_base = [
+        f"{m.key} [{m.category}]" for m in base.metrics if (m.key, m.category) not in other
+    ]
+    only_candidate = [
+        f"{m.key} [{m.category}]" for m in candidate.metrics if (m.key, m.category) not in mine
+    ]
+    differences = _setup_differences(base, candidate)
+    if only_base:
+        differences.append(f"csak az alapfutásban van mérőszám: {', '.join(only_base)}")
+    if only_candidate:
+        differences.append(
+            f"csak a(z) {candidate.run_id} futásban van: {', '.join(only_candidate)}"
+        )
     return Comparison(
         base_run=base.run_id,
         candidate_run=candidate.run_id,
         rows=rows,
         verdict=_verdict(rows),
-        differences=_setup_differences(base, candidate),
+        differences=differences,
+    )
+
+
+def _absent(metric: Metric) -> Metric:
+    """The metric as the candidate has it when the candidate has none: no data, no value."""
+    return metric.model_copy(
+        update={"k": 0.0, "n": 0, "value": None, "interval": None, "status": "no_data"}
     )
 
 

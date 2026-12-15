@@ -7,6 +7,11 @@ is never redone, a cut one runs again, and a change of the hardware profile or o
 between two parts stops the run and names the difference. A real-model run holds the `RunLock` and
 stops when the host guard says the memory is short (STATUS Q72, Q89).
 
+A real-model run starts only when the server says its extraction cache is off (`/ready`, DESIGN
+15.3); `run.json` records what the server said, not a constant. A digest that changes during a part
+and a hit of the cache in a recorded call taint the run: no report takes it as a measurement. A
+question that a later part would skip (E2 from Thursday) keeps the result an earlier part measured.
+
 The runner records and never repairs: whatever the backend returns is written as it is.
 """
 
@@ -19,6 +24,7 @@ from typing import Any, Final, Protocol, get_args
 from esco_hr_agent.config import Settings
 from esco_hr_agent.evaluation.questions import (
     Category,
+    GoldSkill,
     InterviewGold,
     Question,
     QuestionSetError,
@@ -27,13 +33,18 @@ from esco_hr_agent.evaluation.questions import (
 from esco_hr_agent.evaluation.records import (
     CONFIRMATION_POLICY,
     EXTRACTION_CACHE,
+    NO_SERVER,
     NOT_A_MEASUREMENT,
     Backend,
     QuestionResult,
     RunRecord,
     SkippedQuestion,
     part_of,
+    question_fingerprint,
+    read_result,
     read_run,
+    result_path,
+    taint_run,
     write_result,
     write_run,
 )
@@ -63,6 +74,7 @@ SKIP_PAST_DAY: Final = (
     "nem számít bele)"
 )
 CATEGORIES: Final[tuple[str, ...]] = get_args(Category)
+RUN_LOCK: Final = "run.lock"
 
 
 class QuestionBackend(Protocol):
@@ -93,6 +105,10 @@ class EvalTools:
     today: Callable[[], date]
     now: Callable[[], str]
     emit: Callable[[str], None] = print
+    #: the `stack` of the server's `/ready` (`None`: no server, the oracle)
+    stack: Callable[[], Mapping[str, Any] | None] = lambda: None
+    #: the gold skills of the CVs, for the fingerprint of every result
+    skills: Sequence[GoldSkill] = ()
 
 
 def parse_categories(text: str) -> tuple[str, ...]:
@@ -150,17 +166,23 @@ def _digest_problem(profile: Mapping[str, Any], settings: Settings) -> str | Non
 def _record(
     config: EvalConfig,
     settings: Settings,
-    profile: Mapping[str, Any],
-    skipped: Sequence[SkippedQuestion],
-    estimated: int,
+    facts: "_PartFacts",
     tools: EvalTools,
 ) -> None:
-    """Write `run.json` for this part; the facts of the first part stay, the parts are added."""
+    """Write `run.json` for this part; the facts of the first part stay, the parts are added.
+
+    A question that this part measures, or that an earlier part measured, is no longer listed as
+    skipped (a skip of Thursday never hides the result of Monday).
+    """
     directory = config.results_dir / config.run_id
     part = part_of(config.categories or CATEGORIES, tools.now(), tools.today())
     earlier = read_run(directory)
     if earlier is not None:
-        merged = {item.question_id: item for item in (*earlier.skipped, *skipped)}
+        merged = {
+            item.question_id: item
+            for item in (*earlier.skipped, *facts.skipped)
+            if item.question_id not in facts.measured
+        }
         write_run(
             directory,
             earlier.model_copy(
@@ -176,20 +198,67 @@ def _record(
             not_a_measurement=config.backend != "ollama",
             marking=NOT_A_MEASUREMENT if config.backend != "ollama" else None,
             confirmation_policy=CONFIRMATION_POLICY,
-            extraction_cache=EXTRACTION_CACHE,
+            extraction_cache=facts.extraction_cache,
             temperature=settings.temperature,
             seed=settings.seed,
             model_tag=settings.llm_model,
             pinned_digest=settings.llm_digest,
-            hardware_profile=dict(profile),
-            estimated_seconds=estimated,
-            skipped=list(skipped),
+            hardware_profile=dict(facts.profile),
+            estimated_seconds=facts.estimated,
+            skipped=list(facts.skipped),
             parts=[part],
         ),
     )
 
 
-def _skip(config: EvalConfig, question: Question, reason: str) -> SkippedQuestion:
+@dataclass(frozen=True)
+class _PartFacts:
+    """What one part knows when it starts, for `run.json`."""
+
+    profile: Mapping[str, Any]
+    extraction_cache: str
+    skipped: Sequence[SkippedQuestion]
+    measured: frozenset[str]
+    estimated: int
+
+
+def _cache_of(config: EvalConfig, tools: EvalTools) -> tuple[str, str | None]:
+    """What the server says of its extraction cache, and why a real run cannot start, if so."""
+    stack = tools.stack()
+    if stack is None:
+        found = NO_SERVER if config.backend == "oracle" else "nem olvasható"
+    else:
+        found = str(stack.get("extraction_cache", "nem olvasható"))
+    if config.backend == "ollama" and found != EXTRACTION_CACHE:
+        return found, (
+            f"A szerver kinyerési gyorsítótára nem kikapcsolt (/ready stack.extraction_cache: "
+            f"{found}): a mérés nem indul. Indítsd a stacket EXTRACTION_CACHE=off beállítással "
+            "(DESIGN 15.3)."
+        )
+    return found, None
+
+
+def _measured(directory: Path, questions: Sequence[Question]) -> frozenset[str]:
+    """The questions that have a result other than a skip in the folder of the run."""
+    found: set[str] = set()
+    for question in questions:
+        path = result_path(directory, question.id)
+        if path.is_file() and read_result(path).status != "skipped":
+            found.add(question.id)
+    return frozenset(found)
+
+
+def _backend_problem(config: EvalConfig, directory: Path) -> str | None:
+    earlier = read_run(directory)
+    if earlier is None or earlier.backend == config.backend:
+        return None
+    return (
+        f"A(z) {config.run_id} futás korábbi részei {earlier.backend} háttérrel futottak, ez a "
+        f"rész {config.backend} háttérrel futna: egy futás nem keverhet hátteret."
+    )
+
+
+def _skip(config: EvalConfig, question: Question, reason: str, tools: EvalTools) -> SkippedQuestion:
     write_result(
         config.results_dir / config.run_id,
         QuestionResult(
@@ -198,9 +267,15 @@ def _skip(config: EvalConfig, question: Question, reason: str) -> SkippedQuestio
             source=config.backend,
             status="skipped",
             status_note=reason,
+            question_sha256=_fingerprint(question, tools),
         ),
     )
     return SkippedQuestion(question_id=question.id, reason=reason)
+
+
+def _fingerprint(question: Question, tools: EvalTools) -> str:
+    cvs = {cv_id: tools.cvs.get(cv_id, "") for cv_id in question.cv_ids}
+    return question_fingerprint(question, cvs, tools.skills)
 
 
 def _chosen(tools: EvalTools, config: EvalConfig) -> tuple[Question, ...]:
@@ -221,8 +296,12 @@ def run_eval(config: EvalConfig, settings: Settings, tools: EvalTools) -> int:
     2: the run did not start or had to stop (a Hungarian message says why; it can go on later).
     """
     chosen = _chosen(tools, config)
+    # every run, a mock one too, has one process at a time in its folder (STATUS Q158)
+    folder_lock = RunLock(
+        config.results_dir / config.run_id / RUN_LOCK, config.run_id, real_model=True
+    )
     try:
-        with RunLock.for_settings(settings, config.run_id):
+        with RunLock.for_settings(settings, config.run_id), folder_lock:
             return _locked(config, settings, tools, chosen)
     except AlreadyRunning as error:
         tools.emit(str(error))
@@ -233,15 +312,25 @@ def _locked(
     config: EvalConfig, settings: Settings, tools: EvalTools, chosen: tuple[Question, ...]
 ) -> int:
     real = config.backend == "ollama"
+    directory = config.results_dir / config.run_id
     profile = dict(tools.profile())
     problem = _digest_problem(profile, settings) if real else None
+    problem = problem or _backend_problem(config, directory)
+    cache, cache_problem = _cache_of(config, tools)
+    problem = problem or cache_problem
     if problem is not None:
         tools.emit(problem)
         return EXIT_STOPPED
     today = tools.today()
+    measured = _measured(directory, chosen)
     reasons = {q.id: skip_reason(q, today) for q in chosen}
+    for question in chosen:
+        if reasons[question.id] is not None and question.id in measured:
+            tools.emit(
+                f"{question.id}: ma nem mérhető, de egy korábbi rész már mérte; "
+                "az az eredmény marad."
+            )
     runnable = [q for q in chosen if reasons[q.id] is None]
-    directory = config.results_dir / config.run_id
     try:
         resumable = ResumableRun(
             config.run_id,
@@ -260,10 +349,21 @@ def _locked(
         f"Becsült futási idő: kb. {format_duration(estimated)} ({len(pending)} kérdés, "
         "kinyerési gyorsítótár nélkül, DESIGN 15.4)."
     )
-    skipped = [_skip(config, q, reason) for q in chosen if (reason := reasons[q.id]) is not None]
+    skipped = [
+        _skip(config, q, reason, tools)
+        for q in chosen
+        if (reason := reasons[q.id]) is not None and q.id not in measured
+    ]
     for item in skipped:
         tools.emit(f"{item.question_id}: kihagyva, {item.reason}")
-    _record(config, settings, profile, skipped, estimated, tools)
+    facts = _PartFacts(
+        profile=profile,
+        extraction_cache=cache,
+        skipped=skipped,
+        measured=measured | {q.id for q in runnable},
+        estimated=estimated,
+    )
+    _record(config, settings, facts, tools)
     return _work_off(config, tools, resumable, runnable, profile, real=real)
 
 
@@ -283,7 +383,12 @@ def _work_off(
         question = by_id[item]
         cvs = {cv_id: tools.cvs[cv_id] for cv_id in question.cv_ids}
         result = tools.backend.answer(question, cvs)
+        result = result.model_copy(update={"question_sha256": _fingerprint(question, tools)})
         write_result(directory, result)
+        if real and any(call.get("cache_hit") is True for call in result.llm_calls):
+            reason = f"kinyerési gyorsítótár-találat a(z) {question.id} kérdésnél"
+            taint_run(directory, reason)
+            tools.emit(f"A futás nem mérés többé: {reason} (a szerver gyorsítótára nem volt ki).")
         return {"status": result.status}
 
     guard = (lambda: host_guard(tools.host())) if real else None
@@ -294,6 +399,8 @@ def _work_off(
         return EXIT_FAILED
     after = _digest(tools.profile())
     if real and after != _digest(profile):
-        tools.emit(str(ProfileChanged([f"model.digest: {_digest(profile)!r} -> {after!r}"])))
+        change = f"model.digest: {_digest(profile)!r} -> {after!r}"
+        taint_run(directory, f"a modell digestje a rész alatt megváltozott ({change})")
+        tools.emit(str(ProfileChanged([change])))
         return EXIT_STOPPED
     return EXIT_STOPPED if summary.stopped_reason is not None else EXIT_OK

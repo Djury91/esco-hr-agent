@@ -11,6 +11,8 @@ the server, and so do the prompts. The masked CVs (what the model gets of a CV) 
 every call (tokens, `queue_ms`) are recorded instead.
 """
 
+import hashlib
+import json
 import re
 from collections.abc import Mapping, Sequence
 from datetime import date
@@ -30,7 +32,10 @@ from esco_hr_agent.evaluation.questions import (
 
 #: the reviewer of the run is flawless: the numbers are an upper bound (DESIGN 11.3, T-40 AC-10)
 CONFIRMATION_POLICY: Final = "gold_oracle_reviewer"
+#: what a real measurement needs from the server (`/ready` `stack.extraction_cache`, DESIGN 15.3)
 EXTRACTION_CACHE: Final = "off"
+#: what `run.json` says when no server was asked (the oracle answers from the gold)
+NO_SERVER: Final = "nincs szerver (orákulum)"
 RUN_FILE: Final = "run.json"
 NOT_A_MEASUREMENT: Final = "NEM mérés"
 
@@ -149,6 +154,9 @@ class QuestionResult(_Record):
     masked_cvs: dict[str, Json] = {}
     trace: list[Json] = []
     elapsed_s: float = 0.0
+    #: the fingerprint of what the question was when it ran (`question_fingerprint`); the report
+    #: refuses a result whose question, CVs or gold skills changed since (STATUS Q165)
+    question_sha256: str | None = None
 
 
 class SkippedQuestion(_Record):
@@ -181,6 +189,9 @@ class RunRecord(_Record):
     estimated_seconds: int
     skipped: list[SkippedQuestion]
     parts: list[PartRecord]
+    #: why the run cannot be a measurement any more (a digest that changed during a part, a hit of
+    #: the extraction cache); a report refuses a run that has any (package 16 review, F2, F3)
+    taints: list[str] = []
 
 
 def result_path(directory: Path, question_id: str) -> Path:
@@ -221,6 +232,38 @@ def read_run(directory: Path) -> RunRecord | None:
 
 def part_of(categories: Sequence[str], started_at: str, today: date) -> PartRecord:
     return PartRecord(categories=list(categories), started_at=started_at, today=today.isoformat())
+
+
+def taint_run(directory: Path, reason: str) -> None:
+    """Add `reason` to the taints of the run: from now on no report takes it as a measurement."""
+    record = read_run(directory)
+    if record is None or reason in record.taints:
+        return
+    write_run(directory, record.model_copy(update={"taints": [*record.taints, reason]}))
+
+
+def question_fingerprint(
+    question: Question, cvs: Mapping[str, str], skills: Sequence[GoldSkill]
+) -> str:
+    """The SHA-256 of everything a question's result depends on: the question with its gold (not
+    its note), the texts of its CVs (line ends normalised) and the gold skills of those CVs.
+
+    The evaluation client confirms skills from the gold, so a changed gold skill changes the run
+    itself, not only its score: such a result must run again, never be re-scored (STATUS Q165).
+    """
+    owned = sorted(
+        (skill.model_dump(mode="json") for skill in skills if skill.cv_id in question.cv_ids),
+        key=lambda item: json.dumps(item, sort_keys=True, ensure_ascii=False),
+    )
+    content = {
+        "question": question.model_dump(mode="json", exclude={"note"}),
+        "cvs": {
+            cv_id: cvs.get(cv_id, "").replace("\r\n", "\n") for cv_id in sorted(question.cv_ids)
+        },
+        "skills": owned,
+    }
+    text = json.dumps(content, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 # --- the facts about the gold skills before the confirmation -------------------------------------
