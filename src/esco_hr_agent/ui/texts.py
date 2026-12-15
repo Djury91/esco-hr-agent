@@ -71,6 +71,22 @@ def for_occupation(button: str, occupation: str) -> str:
     return f"{button}: {occupation}"
 
 
+MONTHS = (
+    "január",
+    "február",
+    "március",
+    "április",
+    "május",
+    "június",
+    "július",
+    "augusztus",
+    "szeptember",
+    "október",
+    "november",
+    "december",
+)
+WEEKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
+
 # --- the skill confirmation table (DESIGN 11.3) -------------------------------------------------
 
 TABLE_HEADER = "Készségek megerősítése"
@@ -305,4 +321,83 @@ INVALID_DETAILS = {
     "not_offered": "Ez a választás nem szerepelt a felajánlott lehetőségek között.",
     "not_asked": "A futás most nem foglalkozás-választásra vár.",
     "not_supported": "Ezt a funkciót ez a változat még nem támogatja.",
+    "unknown_interviewer": "Ez az interjúztató nem szerepel a naptárak között.",
 }
+#: the 422 kinds of an approval (`resume` with `approval`), by the kind the API names
+APPROVAL_DETAILS = {
+    "time_line_changed": ("Az időpont sorát nem lehet átírni. Másik időponthoz kérj új időpontot."),
+    "hash_mismatch": (
+        "Ez a piszkozat már nem érvényes. Kérj új levelet az „Interjú előkészítése” gombbal."
+    ),
+    "empty": "A levél szövege nem lehet üres.",
+    "not_encodable": "A levél olyan karaktert tartalmaz, amelyet nem tudok elküldeni.",
+    "not_asked": "A futás most nem jóváhagyásra vár.",
+}
+
+# --- the interview: settings, sheet, approval, outbox (DESIGN 11.2; T-36) ------------------------
+
+INTERVIEW_SETTINGS = "Interjú-beállítások"
+CALENDARS_LABEL = "Interjúztatói naptárak"
+CALENDARS_HELP = "Ha egyet sem választasz, az összes naptárat figyelembe veszem."
+CALENDARS_UNAVAILABLE = "A naptárak listáját most nem tudtam lekérni."
+CALENDARS_RETRY = "Naptárak újra lekérése"
+DURATION_LABEL = "Az interjú hossza (perc)"
+HIGHLIGHT_LABEL = "Kiemelt készségek (legfeljebb 5)"
+HIGHLIGHT_NEEDS_OCCUPATION = "A kiemelt készségek a kiválasztott foglalkozás kötelező készségei."
+CANDIDATE_LABEL = "Az interjú jelöltje"
+CANDIDATE_NEEDED = "Több önéletrajz van feltöltve: válaszd ki, kiről szóljon az interjú."
+
+INTERVIEW_TAB = "Interjú"
+OUTBOX_TAB = "Kimenő levelek (mock)"
+NO_SHEET = "Még nincs interjú-lap. Az „Interjú előkészítése” gombbal kérhetsz egyet."
+SHEET_HEADER = "Interjú-lap"
+OFFERED_SLOTS = "Javasolt időpontok"
+QUESTIONS_HEADER = "Interjúkérdések"
+NO_QUESTIONS = "Ehhez az interjúhoz most nincs kérdés."
+SOURCE_LABELS = {"llm": "nyelvi modell írta", "template": "sablonból"}
+UNKNOWN_SOURCE = "ismeretlen forrás"
+SENT_NOTE = "A levelet elküldtem (mock postaláda)"
+
+
+def pending_note(count: int) -> str:
+    return f"{count} kötelező készségre nem készült kérdés, mert a döntésük még függőben van."
+
+
+APPROVAL_HEADER = "Jóváhagyás"
+APPROVAL_INTRO = "A levél csak a te jóváhagyásod után megy el. Nézd át, és ha kell, javítsd."
+RECIPIENT = "Címzett"
+SUBJECT = "Tárgy"
+LETTER_LABEL = "A levél szövege (szerkeszthető)"
+VERIFIED_TIME_HEADER = "Ellenőrzött időpont:"
+VERIFIED_TIME_NOTE = (
+    "Ezt az időpontot egyeztettem a naptárakkal, és az „Időpont:” sort nem lehet átírni. "
+    "A levél többi részében szereplő időpontot nem ellenőrzöm: ha az eltér ettől, "
+    "az ellenőrzött időpont az érvényes."
+)
+PROTECTED_LINE = "A levél időpont-sora (nem írható át):"
+NO_VERIFIED_TIME = "A piszkozatban nem találtam ellenőrzött időpontot, ezért nem küldhető el."
+NO_RECIPIENT = (
+    "Ehhez a jelölthöz nincs e-mail-cím a CV-ben, ezért a levelet nem tudom elküldeni. "
+    "A szöveget kimásolhatod."
+)
+DRAFT_MISSING = "A piszkozat még nem töltődött be, ezért most nem lehet jóváhagyni."
+APPROVE = "Jóváhagyom és elküldöm"
+REJECT = "Elutasítom"
+APPROVED_SHOWN = "Jóváhagyom és elküldöm a meghívót."
+REJECTED_SHOWN = "Elutasítom a meghívót."
+
+OUTBOX_NOTE = "Ez egy mock postaláda: a levelek nem mennek ki valódi címre."
+OUTBOX_REFRESH = "Lista frissítése"
+OUTBOX_NOT_LOADED = "A lista még nincs betöltve."
+OUTBOX_EMPTY = "Még nem küldtem el levelet."
+
+CV_SKILLS_HEADER = "A CV-k készségei"
+CV_SKILLS_NOTE = (
+    "Ezek javaslatok, nem megerősített készségek. Lefedettséget és összehasonlítást "
+    "ehhez a listához nem számolok."
+)
+SUGGESTION_MARK = "javaslat"
+UNMATCHED_HEADER = "Nem találtam hozzá ESCO-készséget:"
+CV_SKILLS_NONE = "Ebből az önéletrajzból nem találtam készséget."
+
+RETRY_RUN = "Újra"

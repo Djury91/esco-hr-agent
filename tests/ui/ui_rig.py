@@ -279,6 +279,7 @@ class FakeApi:
     occupation_uri: str | None = None
     occupation_label: str = "szakács"
     occupation_lang: str = "hu"
+    essential_skills: list[dict[str, Any]] = field(default_factory=list)
     messages: deque[Handler | httpx.Response | Sequence[Event]] = field(default_factory=deque)
     resumes: deque[Handler | httpx.Response | Sequence[Event]] = field(default_factory=deque)
     plans: deque[dict[str, Any] | None] = field(default_factory=deque)
@@ -286,6 +287,8 @@ class FakeApi:
     run_view: Handler | None = None
     saves: deque[Handler | httpx.Response | dict[str, Any]] = field(default_factory=deque)
     masked: dict[str, dict[str, Any]] = field(default_factory=dict)
+    interviewers: list[str] | None = None
+    outbox: Handler | httpx.Response | list[dict[str, Any]] | None = None
     requests: list[Recorded] = field(default_factory=list)
     uploaded: int = 0
     sleeps: list[float] = field(default_factory=list)
@@ -310,6 +313,8 @@ class FakeApi:
             ("POST", f"/v1/runs/{THREAD}/resume"): lambda r: self._run(self.resumes, r),
             ("GET", f"/v1/runs/{THREAD}"): self._run_view,
             ("GET", "/v1/esco/occupation"): self._occupation,
+            ("GET", "/v1/interviewers"): self._interviewers,
+            ("GET", "/v1/outbox"): self._outbox,
         }
         handler = routes.get((request.method, path))
         if handler is None and path.startswith(f"/v1/sessions/{SESSION}/"):
@@ -384,8 +389,27 @@ class FakeApi:
 
     def _occupation(self, request: httpx.Request) -> httpx.Response:
         uri = request.url.params.get("uri")
-        body = {"uri": uri, "label": self.occupation_label, "display_lang": self.occupation_lang}
+        body = {
+            "uri": uri,
+            "label": self.occupation_label,
+            "display_lang": self.occupation_lang,
+            "essential_skills": self.essential_skills,
+        }
         return httpx.Response(200, json=body)
+
+    def _interviewers(self, request: httpx.Request) -> httpx.Response:
+        if self.interviewers is None:
+            return detail(503, "A szolgáltatás még nem kész.")
+        return httpx.Response(200, json={"interviewers": self.interviewers})
+
+    def _outbox(self, request: httpx.Request) -> httpx.Response:
+        if self.outbox is None:
+            return detail(503, "A kimenő levelek listája most nem olvasható.")
+        if isinstance(self.outbox, httpx.Response):
+            return self.outbox
+        if callable(self.outbox):
+            return self.outbox(request)
+        return httpx.Response(200, json={"entries": self.outbox})
 
 
 def plan_view(
@@ -569,8 +593,8 @@ def page_text(app: AppTest | ElementTree) -> str:
 PLAIN_TYPES = frozenset({"text", "dataframe", "code", "json"})
 
 
-def markdown_surfaces(app: AppTest) -> list[str]:
-    """The JSON of every element that the browser may render as Markdown (all but `PLAIN_TYPES`).
+def markdown_surfaces(app: AppTest, plain_types: frozenset[str] = PLAIN_TYPES) -> list[str]:
+    """The JSON of every element that the browser may render as Markdown (all but `plain_types`).
 
     Labels, options, captions, help texts, alerts and expander titles are among them: Streamlit
     renders Markdown in all of those, which is where a foreign text must already be inert.
@@ -581,7 +605,7 @@ def markdown_surfaces(app: AppTest) -> list[str]:
 
     def walk(node: Any) -> None:
         proto = getattr(node, "proto", None)
-        if proto is not None and not isinstance(proto, str) and node.type not in PLAIN_TYPES:
+        if proto is not None and not isinstance(proto, str) and node.type not in plain_types:
             found.append(MessageToJson(proto))
         for child in getattr(node, "children", {}).values():
             walk(child)
@@ -601,3 +625,94 @@ def memory(app: AppTest) -> UiData:
     data = app.session_state[STATE_KEY]
     assert isinstance(data, UiData)
     return data
+
+
+# --- the interview (T-36) -----------------------------------------------------------------------
+
+LETTER_TIME = "Időpont: 2026. december 22., kedd 10:00–11:00"
+LETTER = (
+    "Tisztelt Jelentkező!\n\n"
+    "Szeretnénk Önt interjúra meghívni a következő munkakörrel kapcsolatban: szakács.\n\n"
+    f"{LETTER_TIME}\n"
+    "Interjúztató: Kiss Anna\n"
+    "A helyszínről külön egyeztetünk.\n\n"
+    "Kérjük, jelezzen vissza, hogy az időpont megfelel-e Önnek.\n\n"
+    "Üdvözlettel: a HR-csapat"
+)
+DRAFT_HASH = "5b2f0c9d" * 8
+DAY_CONFIRMATION = "Így értettem: jövő hét kedd, 2026. december 22."
+ALL_FEATURES = ["cv_match", "cv_skills", "interview_prep", "job_profile"]
+
+
+def slot_view(day: int = 22, hour: int = 10, who: Sequence[str] = ("Kiss Anna",)) -> dict[str, Any]:
+    return {
+        "start": f"2026-12-{day:02d}T{hour:02d}:00:00+01:00",
+        "end": f"2026-12-{day:02d}T{hour + 1:02d}:00:00+01:00",
+        "participants": list(who),
+    }
+
+
+def question_view(number: int, source: str = "llm") -> dict[str, Any]:
+    return {
+        "skill_uri": f"{SKILL_URI}s-{number}",
+        "skill_label": f"készség {number}",
+        "question": f"Mesélj a(z) {number}. készségről?",
+        "source": source,
+    }
+
+
+def approval_payload(**changes: Any) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "type": "approval",
+        "alias": "Jelölt A",
+        "draft": {
+            "subject": "Meghívó interjúra: szakács",
+            "body": LETTER,
+            "draft_hash": DRAFT_HASH,
+            "recipient_placeholder": "[EMAIL_1]",
+            "slot": slot_view(22, 10),
+        },
+        "has_recipient": True,
+        "questions": [question_view(1), question_view(2, "template")],
+        "pending_count": 2,
+        "day_confirmation": DAY_CONFIRMATION,
+        "slots": [slot_view(22, 10), slot_view(22, 14), slot_view(23, 9)],
+    }
+    return {**payload, **changes}
+
+
+def approval_event(**changes: Any) -> Event:
+    payload = approval_payload(**changes)
+    return "interrupt", {"thread_id": THREAD, "type": "approval", "payload": payload}
+
+
+def interview_view(**changes: Any) -> dict[str, Any]:
+    view: dict[str, Any] = {
+        "alias": "Jelölt A",
+        "questions": [question_view(1), question_view(2, "template")],
+        "pending_count": 0,
+        "day_confirmation": None,
+        "slots": [slot_view()],
+        "sent_at": None,
+    }
+    return {**view, **changes}
+
+
+def final_with_interview(interview: dict[str, Any] | None, text: str = "Kész.") -> Event:
+    name, data = final_event(text)
+    return name, {**data, "interview": interview}
+
+
+def outbox_entry(number: int = 1, subject: str = "Meghívó interjúra: szakács") -> dict[str, Any]:
+    return {
+        "outbox_id": f"out-{number}",
+        "sent_at": "2026-12-15T10:00:00+01:00",
+        "subject": subject,
+        "slot_start": "2026-12-22T10:00:00+01:00",
+        "slot_end": "2026-12-22T11:00:00+01:00",
+        "recipient_placeholder": "[EMAIL_1]",
+    }
+
+
+def essential(number: int, label: str) -> dict[str, Any]:
+    return {"uri": skill_uri(number), "label": label, "lang": "hu"}

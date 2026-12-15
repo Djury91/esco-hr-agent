@@ -121,6 +121,14 @@ class ApiClient:
         every call, so the page asks once per CV."""
         return self._call("GET", f"/v1/sessions/{_part(session_id)}/cvs/{_part(cv_id)}/masked")
 
+    def interviewers(self) -> dict[str, Any]:
+        """The owners of the calendars of the server, in the order of the files."""
+        return self._call("GET", "/v1/interviewers")
+
+    def outbox(self) -> dict[str, Any]:
+        """The letters that were "sent", oldest first; there is no address in it."""
+        return self._call("GET", "/v1/outbox")
+
     def put_confirmations(
         self, session_id: str, occupation_uri: str, items: Sequence[dict[str, Any]]
     ) -> dict[str, Any]:
@@ -143,7 +151,7 @@ class ApiClient:
         return self._stream(f"/v1/sessions/{_part(session_id)}/messages", payload)
 
     def resume(self, thread_id: str, value: dict[str, Any]) -> Generator[SseEvent, None, None]:
-        """The paused run goes on with `value` (`{"clarify": {"choice": ...}}`)."""
+        """The paused run goes on with `value` (`{"clarify": ...}` or `{"approval": ...}`)."""
         return self._stream(f"/v1/runs/{_part(thread_id)}/resume", value)
 
     def _stream(self, path: str, body: dict[str, Any]) -> Generator[SseEvent, None, None]:

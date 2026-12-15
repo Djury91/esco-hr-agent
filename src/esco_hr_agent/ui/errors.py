@@ -72,7 +72,20 @@ def _invalid(detail: Any) -> str:
     """The message for the list form of a 422: the first error kind we have a sentence for."""
     if isinstance(detail, list):
         for problem in detail:
-            kind = problem.get("type") if isinstance(problem, dict) else None
-            if isinstance(kind, str) and kind in texts.INVALID_DETAILS:
-                return texts.INVALID_DETAILS[kind]
+            known = _known(problem)
+            if known is not None:
+                return known
     return texts.INVALID
+
+
+def _known(problem: Any) -> str | None:
+    """The sentence for one problem of the list. The same kind can mean two things (`not_asked`),
+    so a problem about the `approval` is looked up among the approval sentences first."""
+    if not isinstance(problem, dict):
+        return None
+    kind, place = problem.get("type"), problem.get("loc")
+    if not isinstance(kind, str):
+        return None
+    if isinstance(place, list) and place[:1] == ["approval"] and kind in texts.APPROVAL_DETAILS:
+        return texts.APPROVAL_DETAILS[kind]
+    return texts.INVALID_DETAILS.get(kind)

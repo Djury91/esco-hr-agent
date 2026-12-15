@@ -106,6 +106,11 @@ async def test_ac4_the_payload_has_what_the_sheet_shows(esco_catalogue: Catalogu
     assert payload["draft"]["body"] == draft.body
     assert payload["draft"]["draft_hash"] == draft.draft_hash
     assert payload["draft"]["recipient_placeholder"] == draft.recipient_placeholder
+    assert payload["draft"]["slot"] == {  # the time the code checked, apart from the text (Q136)
+        "start": draft.slot.start.isoformat(),
+        "end": draft.slot.end.isoformat(),
+        "participants": list(draft.slot.participants),
+    }
     assert payload["has_recipient"] is True
     assert payload["pending_count"] == pack.pending_count == 2
     assert payload["day_confirmation"] == CONFIRMATION
