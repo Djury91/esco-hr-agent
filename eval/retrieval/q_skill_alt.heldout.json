@@ -1,0 +1,462 @@
+{
+  "description": "E1 Q-ski: 100 skills sampled (seed 20261211) among those with an eligible hu alternative label; query = one such label; the benchmark index has no hu alternative labels. Built from ESCO v1.2.1 by build_bench.py.",
+  "release": "v1.2.1",
+  "set": "q_skill_alt",
+  "kind": "skill",
+  "split": "heldout",
+  "source_path": "spikes/embedding-retrieval/benchmarks/q_skill_alt.json",
+  "source_sha256": "7313b4bb14f24d8b82cc5b852ecd8f6bcae9b73ab9065cc812b573950f12a041",
+  "n": 50,
+  "items": [
+    {
+      "id": "ski006",
+      "text": "kezeli a középtávú célkitűzéseket",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f077719c-82ff-4035-9426-47c5eb554454"
+      ],
+      "gold_label": "teljesíti a középtávú célkitűzéseket / manage medium term objectives",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski008",
+      "text": "földrajzi információs rendszer alapján jelentéseket készít",
+      "gold": [
+        "http://data.europa.eu/esco/skill/bad66a63-4e3f-41f9-9e5d-a4d5f12f8d36"
+      ],
+      "gold_label": "GIS jelentéseket készít / create GIS reports",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski009",
+      "text": "turisztikai célpontokat határoz meg",
+      "gold": [
+        "http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1"
+      ],
+      "gold_label": "meghatározza a turisztikai célpontokat / develop tourism destinations",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski010",
+      "text": "drágakővágási formák",
+      "gold": [
+        "http://data.europa.eu/esco/skill/fefff561-afff-4063-8904-0c507bf15d3d"
+      ],
+      "gold_label": "drágakőmetszési formák / gem cutting forms",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski012",
+      "text": "ásványárak",
+      "gold": [
+        "http://data.europa.eu/esco/skill/abe9565e-3afd-4ec0-bdc8-75b9df414d9a"
+      ],
+      "gold_label": "az ásványok ára / minerals prices",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski014",
+      "text": "ékköveket vág",
+      "gold": [
+        "http://data.europa.eu/esco/skill/a65cfdbd-5369-42b7-a183-607b2d19410f"
+      ],
+      "gold_label": "drágaköveket vág / cut gem stones",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski016",
+      "text": "hírek elemzése",
+      "gold": [
+        "http://data.europa.eu/esco/skill/d523d7bf-cb3d-4310-9bf3-5670659c9b83"
+      ],
+      "gold_label": "hírelemzés / news analytics",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski018",
+      "text": "mérőműszerek",
+      "gold": [
+        "http://data.europa.eu/esco/skill/16c8eade-5c2b-4c9c-a60d-6799dbc758a3"
+      ],
+      "gold_label": "mérőberendezések / instrumentation equipment",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski020",
+      "text": "tanácsot ad felszerelés karbantartásával kapcsolatban",
+      "gold": [
+        "http://data.europa.eu/esco/skill/61a9e90d-9013-4323-b114-fb4bc7e6729e"
+      ],
+      "gold_label": "tanácsot ad berendezés karbantartásával kapcsolatban / advise on equipment maintenance",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski024",
+      "text": "halnépességre vonatkozó tanulmányokat végez",
+      "gold": [
+        "http://data.europa.eu/esco/skill/c857adde-6f65-43a2-9a9e-5516c51715b9"
+      ],
+      "gold_label": "halpopulációra vonatkozó tanulmányokat végez / conduct fish populations studies",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski025",
+      "text": "hatékonyan és eredményesen kezeli a készleteket",
+      "gold": [
+        "http://data.europa.eu/esco/skill/e705db38-4fcf-4069-b01f-3fbdda894cc1"
+      ],
+      "gold_label": "veszteségmentes módon kezeli a raktári készleteket / manage stock rotation",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski027",
+      "text": "támogatja az állatvédelmet",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f806d624-7700-4e47-9f7b-253d4d6ab9e5"
+      ],
+      "gold_label": "támogatja az állatjólétet / promote animal welfare",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski029",
+      "text": "terhes nőt kiropraktikai ellátásban részesít",
+      "gold": [
+        "http://data.europa.eu/esco/skill/63e9ebb3-3089-4692-80ed-76b9026c52c7"
+      ],
+      "gold_label": "várandós nőt kiropraktikai ellátásban részesít / provide chiropractic maternal healthcare",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski030",
+      "text": "építőipari brigádban dolgozik",
+      "gold": [
+        "http://data.europa.eu/esco/skill/4fa2d6ba-4fff-4f21-bddd-4a54ae840955"
+      ],
+      "gold_label": "építőbrigádban dolgozik / work in a construction team",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski032",
+      "text": "biciklikkel kapcsolatban tanácsot ad a vásárlóknak",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1ae87121-b1c6-4295-a8b6-63b055f653ff"
+      ],
+      "gold_label": "kerékpárokkal kapcsolatban tanácsot ad a vásárlóknak / advise customers on bicycles",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski033",
+      "text": "mikroelektronika karbantartását végzi",
+      "gold": [
+        "http://data.europa.eu/esco/skill/87a6436a-c83f-4afe-a93a-d807a988e0ec"
+      ],
+      "gold_label": "karbantartja a mikroelektronikát / maintain microelectronics",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski034",
+      "text": "finanszírozási feltételeket határoz meg",
+      "gold": [
+        "http://data.europa.eu/esco/skill/7236d0d1-127f-4307-a7d4-9730ee8a9167"
+      ],
+      "gold_label": "hitelfeltételeket határoz meg / determine loan conditions",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski035",
+      "text": "izotóppal jelzett gyógyszereket kezel",
+      "gold": [
+        "http://data.europa.eu/esco/skill/92d199f8-0313-42df-94be-09e12e0ed5a6"
+      ],
+      "gold_label": "radiofarmakonokat kezel / handle radiopharmaceuticals",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski036",
+      "text": "szaglás",
+      "gold": [
+        "http://data.europa.eu/esco/skill/d395175b-0902-4cfe-928c-f83d8bf12564"
+      ],
+      "gold_label": "szagok / olfaction",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski037",
+      "text": "italkeverékeket készít",
+      "gold": [
+        "http://data.europa.eu/esco/skill/81d5b408-e805-4788-8dbd-42f22e8fd199"
+      ],
+      "gold_label": "koktélokat készít / prepare mixed beverages",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski043",
+      "text": "számítógéppel segített mérnöki műveletekre szolgáló szoftvert használ",
+      "gold": [
+        "http://data.europa.eu/esco/skill/9ab0a456-e4f6-4070-a360-46e1009b6c0d"
+      ],
+      "gold_label": "CAE-szoftvert használ / use CAE software",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski044",
+      "text": "villamos berendezésekre vonatkozó szabványok",
+      "gold": [
+        "http://data.europa.eu/esco/skill/19ec88aa-c0b1-4515-ba10-56b6cf27369e"
+      ],
+      "gold_label": "elektronikus berendezésekre vonatkozó szabványok / electronic equipment standards",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski046",
+      "text": "munkavállalók átvilágítását végzi",
+      "gold": [
+        "http://data.europa.eu/esco/skill/d763af4e-9132-4596-a537-6a82410169ce"
+      ],
+      "gold_label": "elvégzi a munkavállalók átvilágítását / undertake employee screening",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski052",
+      "text": "gyepgondozás",
+      "gold": [
+        "http://data.europa.eu/esco/skill/c7d8f44f-d0ad-4039-8407-4b8576603856"
+      ],
+      "gold_label": "pázsitgondozás / lawn care",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski053",
+      "text": "online elemző feldolgozás",
+      "gold": [
+        "http://data.europa.eu/esco/skill/b0a3bb25-a02f-43ed-ab1f-994fa66a424a"
+      ],
+      "gold_label": "online analitikus feldolgozás / online analytical processing",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski058",
+      "text": "személyzetet tájékoztat",
+      "gold": [
+        "http://data.europa.eu/esco/skill/fbca4e43-3816-44cf-81a5-d7b5ae320c00"
+      ],
+      "gold_label": "útmutatást ad a személyzetnek / guide staff",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski059",
+      "text": "előkészíti a húsokat az ételek alapanyagaként",
+      "gold": [
+        "http://data.europa.eu/esco/skill/23b355ee-94db-4831-b16d-935adc5de1cd"
+      ],
+      "gold_label": "előkészíti a húst főzéshez sütéshez / prepare meat products for use in a dish",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski060",
+      "text": "halikrakészleteket gondoz",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f7f4d43e-86fb-4395-b52f-552f3c6ba9b4"
+      ],
+      "gold_label": "akvakultúraivadék-készleteket gondoz / culture aquaculture hatchery stocks",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski062",
+      "text": "bemutatja a termékjellemzőket",
+      "gold": [
+        "http://data.europa.eu/esco/skill/de7b8c6c-9ed4-4776-924c-4265dd1d9cde"
+      ],
+      "gold_label": "ismerteti a termékjellemzőket / demonstrate products' features",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski063",
+      "text": "jelzáloggal biztosított hitel",
+      "gold": [
+        "http://data.europa.eu/esco/skill/a727b46f-880a-4acb-9138-b7531b9d4121"
+      ],
+      "gold_label": "jelzáloghitel / mortgage loans",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski066",
+      "text": "a veszélyes hulladékot lerakja",
+      "gold": [
+        "http://data.europa.eu/esco/skill/40fa39b5-0f69-432a-b5ea-b01b5d98649a"
+      ],
+      "gold_label": "ártalmatlanítja a veszélyes hulladékot / dispose of hazardous waste",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski068",
+      "text": "türelmet gyakorol",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1bb3a4b7-c0e4-434a-850d-0d2874a9c251"
+      ],
+      "gold_label": "türelmet tanúsít / exercise patience",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski069",
+      "text": "kezeli a poggyászokat",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f8180a0a-fba3-43de-bab2-f25cb9d64ad7"
+      ],
+      "gold_label": "kezeli az útipoggyászokat / handle guest luggage",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski070",
+      "text": "az állatállományt mesterséges inszeminációra készíti fel",
+      "gold": [
+        "http://data.europa.eu/esco/skill/0551beb0-2e59-4e43-8883-d4a06400940f"
+      ],
+      "gold_label": "az állatállományt mesterséges megtermékenyítésre készíti fel / prepare livestock for artificial insemination",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski071",
+      "text": "reprocesszálás",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1ba3a076-6517-4dd9-b461-eb23ca25fbe9"
+      ],
+      "gold_label": "radioaktív anyagok újrafeldolgozása / nuclear reprocessing",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski073",
+      "text": "felméri a szállítási kockázatokat",
+      "gold": [
+        "http://data.europa.eu/esco/skill/20a9456e-eced-4ad3-88d7-ecc6b6d2bee5"
+      ],
+      "gold_label": "felméri a közlekedési kockázatokat / assess transport risks",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski075",
+      "text": "állati késztakarmány",
+      "gold": [
+        "http://data.europa.eu/esco/skill/6c268fb6-fb40-42ca-bbed-bdd2dd081f47"
+      ],
+      "gold_label": "késztakarmány / prepared animal feeds",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski078",
+      "text": "eredményekről szóló jelentést készít",
+      "gold": [
+        "http://data.europa.eu/esco/skill/d0f2f8a7-d935-4a6d-8e54-dcc3e5e2cbeb"
+      ],
+      "gold_label": "jelentéseket készít / present reports",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski082",
+      "text": "bicikliket szerel össze",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f89aac44-f964-4b3d-96ab-622a3c249fa9"
+      ],
+      "gold_label": "kerékpárokat szerel össze / assemble bicycles",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski083",
+      "text": "az optometrista rendelvényeknek megfelelően jár el",
+      "gold": [
+        "http://data.europa.eu/esco/skill/87d1cb89-8de1-4e15-8255-492323203237"
+      ],
+      "gold_label": "a látszerészi rendelvényeknek megfelelően jár el / comply with optical prescriptions",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski087",
+      "text": "kiosztja a fizetési lapokat",
+      "gold": [
+        "http://data.europa.eu/esco/skill/ee6a9d20-0132-4f31-9da3-32fdc5749a9b"
+      ],
+      "gold_label": "kiosztja a bérpapírokat / allocate paychecks",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski088",
+      "text": "krízismenedzsment",
+      "gold": [
+        "http://data.europa.eu/esco/skill/8e261d1c-12c0-498e-bfc2-ec0c16496c68"
+      ],
+      "gold_label": "válságkezelés / crisis intervention",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski091",
+      "text": "kávébabfajta",
+      "gold": [
+        "http://data.europa.eu/esco/skill/259225f8-c699-436f-8689-67e9cded258f"
+      ],
+      "gold_label": "kávébabfajták / types of coffee beans",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski092",
+      "text": "hozzáférést ellenőrző szoftvert alkalmaz",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5da73370-f6b9-417d-a94c-09bf01f84aa2"
+      ],
+      "gold_label": "hozzáférés-ellenőrző szoftvert alkalmaz / use access control software",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski093",
+      "text": "analgézia",
+      "gold": [
+        "http://data.europa.eu/esco/skill/43438fd0-3af5-48f9-8984-495dfc447b0f"
+      ],
+      "gold_label": "fájdalomcsillapítás / analgesics",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski094",
+      "text": "foci",
+      "gold": [
+        "http://data.europa.eu/esco/skill/4868410e-6245-4aa7-96f6-ee1ec52382a5"
+      ],
+      "gold_label": "labdarúgás / football",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski095",
+      "text": "kezeli a diákok felvételét",
+      "gold": [
+        "http://data.europa.eu/esco/skill/bde68bd3-16bd-4610-a31a-7de31efa3339"
+      ],
+      "gold_label": "irányítja a diákok felvételét / manage student admissions",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski096",
+      "text": "a Computer Numerical Control darálógépet kiszolgál",
+      "gold": [
+        "http://data.europa.eu/esco/skill/6f728d63-5c45-40b3-8bfd-e17c5dba28ad"
+      ],
+      "gold_label": "a CNC darálógépet kiszolgálja / tend CNC grinding machine",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski097",
+      "text": "fogyatékosság jellege",
+      "gold": [
+        "http://data.europa.eu/esco/skill/6b28bb69-a6ef-42d4-84df-46e498f09297"
+      ],
+      "gold_label": "fogyatékosság típusa jellege / disability types",
+      "query_equals_en_label": false
+    },
+    {
+      "id": "ski099",
+      "text": "ingakocsit működtet",
+      "gold": [
+        "http://data.europa.eu/esco/skill/b25af02e-40c8-4cc2-8b90-51f109a00a3b"
+      ],
+      "gold_label": "rakodókocsit működtet / operate shuttle car",
+      "query_equals_en_label": false
+    }
+  ]
+}

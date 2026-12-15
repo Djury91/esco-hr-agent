@@ -10,17 +10,25 @@ when the run did not start or had to stop (a Hungarian message, never a tracebac
 
 `eval report --run-set base --runs base-1,base-2,base-3 [--baseline-run ID]` measures the raw
 results of the runs and writes `eval/results/<run set>/report.md` (T-41).
+
+`eval retrieval` (`uv run poe eval-retrieval`, T-42) measures the retrieval layer on the held-out
+half of the R1 benchmarks without a model: it needs the embedder file, the index files and Qdrant
+(`compose.dev.yaml` opens it on `127.0.0.1:6333`) and writes `eval/results/retrieval/report.md`.
 """
 
 import argparse
 import os
 import sys
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import AbstractContextManager, contextmanager
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Final, get_args
 
 from esco_hr_agent.config import ConfigError, Settings
+from esco_hr_agent.esco.catalogue import Catalogue, CatalogueError
+from esco_hr_agent.esco.fetch import DEFAULT_RELEASE
+from esco_hr_agent.esco.models import Kind, Occupation, Skill
 from esco_hr_agent.evaluation.client import EvalClient
 from esco_hr_agent.evaluation.metrics import (
     MeasureContext,
@@ -38,6 +46,13 @@ from esco_hr_agent.evaluation.questions import (
 )
 from esco_hr_agent.evaluation.records import Backend, write_atomic
 from esco_hr_agent.evaluation.report import MissingBaseline, build_report
+from esco_hr_agent.evaluation.retrieval_eval import (
+    RetrievalDataError,
+    RetrievalTools,
+    catalogue_leak_check,
+    load_heldout,
+    run_retrieval_eval,
+)
 from esco_hr_agent.evaluation.runner import (
     EXIT_STOPPED,
     EvalConfig,
@@ -46,8 +61,20 @@ from esco_hr_agent.evaluation.runner import (
     parse_categories,
     run_eval,
 )
+from esco_hr_agent.evaluation.variants import VariantRetrievers
+from esco_hr_agent.ingest.pipeline import CATALOGUE_FILE, lexical_file_name
 from esco_hr_agent.loadtest.cli import current_host
 from esco_hr_agent.loadtest.hardware import SystemHardwareSource, hardware_profile
+from esco_hr_agent.retrieval.base import ToolUnavailable
+from esco_hr_agent.retrieval.embedder import QUERY_THREADS, OnnxE5Embedder
+from esco_hr_agent.retrieval.hybrid import load_lexical_indexes
+from esco_hr_agent.retrieval.model_files import ModelFileError, verify_model_files
+from esco_hr_agent.retrieval.vector_store import (
+    VectorStore,
+    VectorStoreError,
+    connect,
+    embedder_collection_name,
+)
 from esco_hr_agent.ui.client import ApiClient, default_base_url
 from esco_hr_agent.ui.errors import ApiError
 
@@ -58,6 +85,9 @@ STACK_ENV: Final[dict[Backend, dict[str, str]]] = {
     "oracle": {"LLM_BACKEND": "mock", "APP_MODE": "loadtest"},
 }
 ALWAYS_ENV: Final = {"EXTRACTION_CACHE": "off"}
+QDRANT_TIMEOUT_S: Final = 30
+KINDS: Final[tuple[Kind, ...]] = get_args(Kind)
+RetrievalOpener = Callable[[Settings], AbstractContextManager[RetrievalTools]]
 
 
 def ready_problem(ready: Mapping[str, Any], backend: Backend) -> str | None:
@@ -170,10 +200,112 @@ def report_main(argv: Sequence[str]) -> int:
     return 0
 
 
-def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = None) -> int:
+def _records_of(catalogue: Catalogue, kind: Kind) -> list[Occupation | Skill]:
+    getter = catalogue.get_occupation if kind == "occupation" else catalogue.get_skill
+    return [getter(uri) for uri in catalogue.uris_of(kind)]
+
+
+def _checked_store(settings: Settings, store: VectorStore) -> VectorStore:
+    try:
+        store.check_config()
+    except VectorStoreError:
+        raise
+    except Exception as error:
+        reason = f"A Qdrant nem érhető el: {settings.qdrant_url}."
+        raise ToolUnavailable("qdrant", reason) from error
+    return store
+
+
+@contextmanager
+def open_real_tools(settings: Settings) -> Iterator[RetrievalTools]:
+    """The product's indexes and embedder, as the API opens them; closed again on exit.
+
+    Needs the embedder file, `data/index/` (catalogue and BM25 files) and Qdrant with the
+    collection of the ingest. Anything missing is a `ModelFileError`, `CatalogueError`,
+    `ToolUnavailable` or `VectorStoreError`, never a partial measurement.
+    """
+    verify_model_files(settings.data_dir)
+    folder = settings.data_dir / "index"
+    embedder = OnnxE5Embedder.from_files(settings.data_dir, threads=QUERY_THREADS)
+    client = connect(settings.qdrant_url, QDRANT_TIMEOUT_S)
+    try:
+        name = embedder_collection_name(DEFAULT_RELEASE, embedder)
+        store = _checked_store(settings, VectorStore(client, name, embedder.dim))
+        with Catalogue.open(folder / CATALOGUE_FILE, expected_release=DEFAULT_RELEASE) as catalogue:
+            stemmed = {
+                kind: load_lexical_indexes(
+                    folder / lexical_file_name(kind, "hu"), folder / lexical_file_name(kind, "en")
+                )
+                for kind in KINDS
+            }
+            retrievers = VariantRetrievers(
+                store=store,
+                embedder=embedder,
+                stemmed=stemmed,
+                records_of=lambda kind: _records_of(catalogue, kind),
+                catalogue_uris={kind: catalogue.uris_of(kind) for kind in KINDS},
+                deployed=settings.rag,
+            )
+            yield RetrievalTools(
+                retrievers=retrievers,
+                is_leak=catalogue_leak_check(catalogue),
+                release=DEFAULT_RELEASE,
+                embedder=f"{embedder.model_id}@{embedder.revision[:8]} {embedder.precision}",
+                profile=hardware_profile(SystemHardwareSource(settings), settings),
+                deployed=settings.rag,
+            )
+    finally:
+        client.close()
+
+
+def _retrieval_arguments(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="eval retrieval", description=retrieval_main.__doc__)
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    return parser.parse_args(argv)
+
+
+def retrieval_main(
+    argv: Sequence[str],
+    *,
+    env: Mapping[str, str] | None = None,
+    open_tools: RetrievalOpener = open_real_tools,
+) -> int:
+    """Measure the five retrieval variants on the held-out sets and write
+    `<results>/retrieval/report.md`; exit 2 and a Hungarian message when it cannot run."""
+    args = _retrieval_arguments(argv)
+    try:
+        settings = Settings.from_env(os.environ if env is None else env)
+        sets = load_heldout()
+        with open_tools(settings) as tools:
+            day = datetime.now().astimezone().date()
+            text = run_retrieval_eval(sets, tools, day)
+    except (
+        ConfigError,
+        RetrievalDataError,
+        ModelFileError,
+        CatalogueError,
+        ToolUnavailable,
+        VectorStoreError,
+    ) as error:
+        print(f"A visszakeresési mérés nem indult el vagy megállt: {error}", file=sys.stderr)
+        return EXIT_STOPPED
+    target = args.results_dir / "retrieval" / "report.md"
+    write_atomic(target, text)
+    print(f"A jelentés elkészült: {target}")
+    return 0
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    env: Mapping[str, str] | None = None,
+    open_retrieval_tools: RetrievalOpener = open_real_tools,
+) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments[:1] == ["report"]:
         return report_main(arguments[1:])
+    if arguments[:1] == ["retrieval"]:
+        return retrieval_main(arguments[1:], env=env, open_tools=open_retrieval_tools)
     args = _arguments(argv)
     backend: Backend = args.backend
     try:

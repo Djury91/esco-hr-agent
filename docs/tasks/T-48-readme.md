@@ -111,6 +111,10 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   egyszer, induláskor olvassa a `calibration.json`-t; a memória-őr Windows-memóriaszámokat vár, ezért Linuxon a
   `calibrate` és a `measure-memory` mindig megáll; a `calibration.json` gépenként készül, másik gépre nem másolható
   (a fájl csak a modell digestjét és a 0,1–1000 token/s tartományt ellenőrzi, a hardverprofilt nem; STATUS Q138).
+- A visszakeresési abláció (T-42, STATUS Q145) a termék indexén 30 foglalkozás- és 50 készség-lekérdezést mér (a
+  szinonima-halmazok a termék indexén szivárgók); a README az n-t, a Wilson-intervallumot és a „nem azonos feltétel
+  az R1-gyel” mondatot közli, nem a 180/100-at; az MRR átlag, intervallum nélkül; nincs páros különbségteszt, csak
+  pontkülönbség a `weighted` változathoz. Ha a T-49 elkészül, annak bench-indexes táblája az R1-gyel azonos feltételű.
 - Az értékelés korlátai között (STATUS Q140, Q142): a személyes adat ellenőrzése a maszkolt CV-ken és a válaszokon
   fut, nem a promptokon (az API a promptot nem adja ki); az R1 és az M1 alapértéke más készleten készült, ezért nem
   azonos feltételű összevetés; a hűség és a nyelv emberi mintalapon mérve.
