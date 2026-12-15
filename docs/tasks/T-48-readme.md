@@ -111,6 +111,9 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   egyszer, induláskor olvassa a `calibration.json`-t; a memória-őr Windows-memóriaszámokat vár, ezért Linuxon a
   `calibrate` és a `measure-memory` mindig megáll; a `calibration.json` gépenként készül, másik gépre nem másolható
   (a fájl csak a modell digestjét és a 0,1–1000 token/s tartományt ellenőrzi, a hardverprofilt nem; STATUS Q138).
+- Az értékelés korlátai között (STATUS Q140, Q142): a személyes adat ellenőrzése a maszkolt CV-ken és a válaszokon
+  fut, nem a promptokon (az API a promptot nem adja ki); az R1 és az M1 alapértéke más készleten készült, ezért nem
+  azonos feltételű összevetés; a hűség és a nyelv emberi mintalapon mérve.
 - Az értékelés korlátai között (STATUS Q138): a gold egy szerző olvasata, amíg a második címkézés el nem készül; hat
   kérdés foglalkozása a visszakeresés hangolásához használt fejlesztési benchmarkban is gold volt (a szövegek mások),
   ezért az A és a B eredménye inkább felső becslés.

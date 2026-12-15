@@ -7,6 +7,9 @@ backend is declared with `--backend`: `ollama` (a real measurement, one run at a
 pipeline against a server with the mock model: marked "NEM mérés") or `oracle` (the gold answers,
 no server). The exit code is 0 when the part is done, 1 when the API cut a question (run again), 2
 when the run did not start or had to stop (a Hungarian message, never a traceback).
+
+`eval report --run-set base --runs base-1,base-2,base-3 [--baseline-run ID]` measures the raw
+results of the runs and writes `eval/results/<run set>/report.md` (T-41).
 """
 
 import argparse
@@ -19,6 +22,12 @@ from typing import Any, Final, get_args
 
 from esco_hr_agent.config import ConfigError, Settings
 from esco_hr_agent.evaluation.client import EvalClient
+from esco_hr_agent.evaluation.metrics import (
+    MeasureContext,
+    NotAMeasurement,
+    RunMissing,
+    measure_run,
+)
 from esco_hr_agent.evaluation.oracle import OracleClient
 from esco_hr_agent.evaluation.questions import (
     ROOT,
@@ -27,7 +36,8 @@ from esco_hr_agent.evaluation.questions import (
     load_gold_skills,
     load_questions,
 )
-from esco_hr_agent.evaluation.records import Backend
+from esco_hr_agent.evaluation.records import Backend, write_atomic
+from esco_hr_agent.evaluation.report import MissingBaseline, build_report
 from esco_hr_agent.evaluation.runner import (
     EXIT_STOPPED,
     EvalConfig,
@@ -116,7 +126,54 @@ def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _report_arguments(argv: Sequence[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="eval report", description=report_main.__doc__)
+    parser.add_argument("--run-set", required=True, help="a jelentés mappája, pl. base")
+    parser.add_argument("--runs", required=True, help="vesszővel elválasztott futásazonosítók")
+    parser.add_argument("--baseline-run", default=None, help="a korábbi futás, az alapvonal")
+    parser.add_argument(
+        "--first-measurement",
+        action="store_true",
+        help="a külső alapvonal nélküli mérőszámok alapvonala maga ez a futás (első mérés)",
+    )
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    return parser.parse_args(argv)
+
+
+def report_main(argv: Sequence[str]) -> int:
+    """Measure the runs and write `<results>/<run set>/report.md`; exit 2 and a Hungarian message
+    when the report is refused (a run marked NEM mérés, a metric without a baseline)."""
+    args = _report_arguments(argv)
+    try:
+        context = MeasureContext(
+            load_questions(),
+            {cv.cv_id: cv.path.read_text(encoding="utf-8") for cv in load_eval_cvs()},
+        )
+        runs = [measure_run(args.results_dir / run, context) for run in args.runs.split(",")]
+        baseline = (
+            measure_run(args.results_dir / args.baseline_run, context)
+            if args.baseline_run
+            else None
+        )
+        text = build_report(
+            runs,
+            run_set=args.run_set,
+            baseline_run=baseline,
+            first_measurement=args.first_measurement,
+        )
+    except (NotAMeasurement, MissingBaseline, RunMissing, QuestionSetError) as error:
+        print(f"A jelentés nem készült el: {error}", file=sys.stderr)
+        return EXIT_STOPPED
+    target = args.results_dir / args.run_set / "report.md"
+    write_atomic(target, text)
+    print(f"A jelentés elkészült: {target}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = None) -> int:
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments[:1] == ["report"]:
+        return report_main(arguments[1:])
     args = _arguments(argv)
     backend: Backend = args.backend
     try:
