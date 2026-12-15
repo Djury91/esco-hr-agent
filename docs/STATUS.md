@@ -45,8 +45,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-25 | Bemutató önéletrajzok és a bemutató mock háttér (1. szelet, solo) | M | T-03, T-04, T-06, T-15, T-16, T-21 | done (2026-12-15) | `feat/cs-10-felulet` | – |
 | T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet, solo) | M | T-23, T-25 | done (2026-12-15) | `feat/cs-10-felulet` | – |
 | T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet, solo) | M | T-24, T-26 | done (2026-12-15) | `feat/cs-10-felulet` | – |
-| T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | done (2026-12-15); az AC-13 és az AC-14 kézi próbája a próbaablakra vár | `feat/cs-11-docker` | 2026-12-15, csomag-átnézés után |
-| T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | done (2026-12-15); az AC-10 mérése a próbaablakra vár | `feat/cs-11-docker` | 2026-12-15, csomag-átnézés után |
+| T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | done (2026-12-15); AC-14 kipróbálva 2026-12-15 (a fő checkoutból), az AC-13 a T-47 T1 lépésével | `feat/cs-11-docker` | 2026-12-15, csomag-átnézés után |
+| T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | done (2026-12-15); AC-10 mérve 2026-12-15: „nem fér el” (Q156) | `feat/cs-11-docker` | 2026-12-15, csomag-átnézés után |
 | T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
@@ -54,7 +54,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | done (2026-12-15) | `feat/cs-13-interju` | 2026-12-15, csomag-átnézés után |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
 | T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | done (2026-12-15); két böngészős próba (a szerkesztés a kattintás előtt, a választók feliratai) a próbaablakra vár (Q136) | `feat/cs-14-felulet-interju` | 2026-12-15, csomag-átnézés után |
-| T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | done (2026-12-15); az AC-9 és az AC-10 kézi futása a próbaablakra vár | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
+| T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | done (2026-12-15); AC-9 lefutott 2026-12-15, az AC-10 (warm-cache) a T-47 után (Q152) | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
 | T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | done (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
 | T-39 | Értékelő készlet II: C és D kérdések, CV-k, gold készségek (F4, 3. szelet, solo) | M | T-38 | done (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
 | T-40 | Értékelő futtató: kliens, orákulum, folytatható futás (F4, 3. szelet, solo) | M | T-24, T-29, T-36, T-39 | done (2026-12-15) | `feat/cs-16-ertekelo-futtato` | 2026-12-15, csomag-átnézés után |
