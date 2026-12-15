@@ -7,7 +7,7 @@
 | Méret | S |
 | Típus | solo |
 | Függ ettől | T-44, T-46 |
-| Állapot | new |
+| Állapot | done |
 | Ág | `feat/t-47-terheles-futtatasa` |
 | Design-hivatkozás | `docs/DESIGN.md` § 16.1–16.4, 12.2, 20.1; ADR-012; STATUS Q9, Q73, Q76, Q88, Q89; `load-testing` skill |
 
@@ -158,3 +158,9 @@ Sodródás-korrigált (a két kontroll átlaga, 55,8 s): T6 51,7 s (-7,3%, a kü
 **Ellenőrzés.** `uv run pytest tests/loadtest/test_loadtest_report_present.py -q` -> `8 passed in 0.09s`; `ruff check . --no-cache` -> `All checks passed!`; `ruff format --check .` -> `556 files already formatted`; `mypy` -> `Success: no issues found in 352 source files`. A teljes `poe check`-et a vezénylő futtatja.
 
 **Leggyengébb pont és javítása.** Egyetlen mérés soronként, és a gép sebessége futások közt 40–60 token/s között ingadozott: a T3 mint alap ezért használhatatlan volt, csak a kontrollok mentették meg a T6/T7 összevetést. Javítás: a mátrixba kontroll-sorok kellenek (a kapcsolódöntés alapja a közvetlenül előtte és utána futott, kapcsolatlan kontroll), és a `warm-cache` utáni T4-újrafutás. A statikus teszt csak a szerkezetet őrzi (az AC-3 ellenőrzése a közös jelölésre épül).
+- 2026-12-16, vezénylő, átvétel: az eredményt elfogadtam (Q168). A kapcsolók a két kontrollhoz mérve maradnak
+  kikapcsolva; a generált javaslat a T3-hoz mért, ezért érvénytelen, a kód már a kontrollokhoz mér (Q159, a
+  mátrix K1 és K2 sora). A 12.2 első tartaléklépése (`use_mmap: true`) a felhasználó döntése (Q167). A T4 és a
+  T5 a `warm-cache` (T-37 AC-10) után újrafut, addig az O1 „nincs mérve”. A T1-c8 kettős írását a futásonkénti
+  mappazár zárja ki (Q158). A hosszú parancsot a harness a háttérbe teszi: az ágens ezért a részeket egyenként, szkriptből
+  indította, egyszerre egy példányban.
