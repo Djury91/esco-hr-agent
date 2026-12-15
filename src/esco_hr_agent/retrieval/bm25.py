@@ -75,17 +75,22 @@ class Tokenizer:
 
     Safe to share between threads: a PyStemmer instance "must not be called concurrently", so a
     lock lets one thread at a time use it (stemming a query takes microseconds).
+
+    `stem=False` keeps the words as they are (the `stemming_off` ablation of T-42); everything
+    else (case, stop words, hyphens) stays the product's.
     """
 
-    def __init__(self, lang: Lang) -> None:
+    def __init__(self, lang: Lang, *, stem: bool = True) -> None:
         _check_lang(lang)
         self._stop_words = _STOP_WORDS[lang]
-        self._stemmer = Stemmer.Stemmer(_STEMMER_NAMES[lang])
+        self._stemmer = Stemmer.Stemmer(_STEMMER_NAMES[lang]) if stem else None
         self._stemmer_lock = Lock()
 
     def __call__(self, text: str) -> list[str]:
         clean = unicodedata.normalize("NFC", text).replace(_SOFT_HYPHEN, "").lower()
         words = [word for word in _TOKEN.findall(clean) if word not in self._stop_words]
+        if self._stemmer is None:
+            return words
         with self._stemmer_lock:
             return list(self._stemmer.stemWords(words))
 
@@ -119,12 +124,13 @@ class Bm25Index:
     file belong to the same catalogue release, and which temporary files to clean up.
     """
 
-    def __init__(self, lang: Lang, uris: tuple[str, ...], csc: _Csc) -> None:
+    def __init__(self, lang: Lang, uris: tuple[str, ...], csc: _Csc, *, stem: bool = True) -> None:
         self._lang = lang
         self._uris = uris
         self._position = {uri: position for position, uri in enumerate(uris)}
         self._csc = csc
-        self._tokenizer = Tokenizer(lang)
+        self._stem = stem
+        self._tokenizer = Tokenizer(lang, stem=stem)
         self._model = _scorer(csc, len(uris))
 
     @property
@@ -137,17 +143,21 @@ class Bm25Index:
         return self._uris
 
     @classmethod
-    def build(cls, records: Iterable[Occupation | Skill], lang: Lang) -> Self:
-        """Index the records of one kind; a duplicate URI is an error, no records is fine."""
+    def build(cls, records: Iterable[Occupation | Skill], lang: Lang, *, stem: bool = True) -> Self:
+        """Index the records of one kind; a duplicate URI is an error, no records is fine.
+
+        `stem=False` builds the index of the `stemming_off` ablation: documents and queries keep
+        their words unstemmed. Such an index lives in memory only: `save` refuses it.
+        """
         _check_lang(lang)
         text_of = bm25_hu_text if lang == "hu" else bm25_en_text
         ordered = sorted(records, key=lambda record: record.uri)
         uris = tuple(record.uri for record in ordered)
         if len(set(uris)) != len(uris):
             raise ValueError("Egy URI kétszer szerepel az indexelendő rekordok között.")
-        tokenizer = Tokenizer(lang)
+        tokenizer = Tokenizer(lang, stem=stem)
         documents = [tokenizer(text_of(record)) for record in ordered]
-        return cls(lang, uris, _score_matrix(documents))
+        return cls(lang, uris, _score_matrix(documents), stem=stem)
 
     def search(
         self, query: str, k: int, within: Collection[str] | None = None
@@ -170,6 +180,8 @@ class Bm25Index:
 
     def save(self, path: Path) -> None:
         """Write the index to `path` atomically (see the class docstring for who owns what)."""
+        if not self._stem:
+            raise ValueError("Szótövezés nélküli BM25-index nem menthető: csak mérőeszköz (T-42).")
         meta = _Meta(format=_FORMAT, lang=self._lang, uris=list(self._uris), vocab=self._csc.vocab)
         buffer = io.BytesIO()
         np.savez(

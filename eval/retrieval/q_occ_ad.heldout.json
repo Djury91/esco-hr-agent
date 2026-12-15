@@ -1,0 +1,350 @@
+{
+  "description": "R1 Q-occ-ad (STATUS Q30): 60 synthetic Hungarian job-ad snippets (2-3 sentences, some name the role with a Hungarian synonym, some only describe it) with gold ESCO v1.2.1 occupation URIs (any listed URI counts as a hit; the first is the primary). Written by the R1 spike agent for R1 fusion-weight, reranker and threshold fitting ONLY: a dev/held-out material, separate from the M1 CVs, and it must NEVER enter the F4 eval set.",
+  "release": "v1.2.1",
+  "set": "q_occ_ad",
+  "kind": "occupation",
+  "split": "heldout",
+  "source_path": "spikes/reranker/benchmarks/q_occ_ad.json",
+  "source_sha256": "1c5d0b385af25ef89d29ba064a95dd7aa063e882377fd93f8747f38af36d8e6c",
+  "n": 30,
+  "items": [
+    {
+      "id": "ad02",
+      "text": "Teraszos étterembe vendégszerető felszolgálót keresünk hétvégi műszakokra. A feladat a rendelések felvétele, az ételek és italok kihordása, valamint a számlák lezárása.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/d5db9d5c-2ebf-4a54-a79a-1b7e7ff70471"
+      ],
+      "gold_labels": [
+        "pincér/pincérnő / waiter/waitress"
+      ]
+    },
+    {
+      "id": "ad03",
+      "text": "Négycsillagos szállodánk front office csapatába várunk munkatársat a vendégek be- és kijelentkeztetésére, a foglalások kezelésére és a vendégek kérdéseinek megválaszolására. Angol nyelvtudás szükséges.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/82025c02-9082-416c-998b-f51eb0359ee6",
+        "http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82"
+      ],
+      "gold_labels": [
+        "vendéglátó egység recepciósa / hospitality establishment receptionist",
+        "recepciós / receptionist"
+      ]
+    },
+    {
+      "id": "ad04",
+      "text": "Logisztikai központunkba keresünk kollégát áruátvételre, a beérkező szállítmányok ellenőrzésére és a polcokra történő betárolásra. Két műszakos munkarend.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/bea705fe-06ac-4147-b8e0-6e8ac1208d8f",
+        "http://data.europa.eu/esco/occupation/808becc8-5a4e-4e71-a043-c2ea32b56ae3"
+      ],
+      "gold_labels": [
+        "raktáros / warehouse worker",
+        "anyagmozgató / materials handler"
+      ]
+    },
+    {
+      "id": "ad05",
+      "text": "Gyakorlattal és érvényes jogosítvánnyal rendelkező targoncást keresünk raklapos áru mozgatására és kamionok rakodására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/eeac6251-1974-42f5-91ed-513c6c883755"
+      ],
+      "gold_labels": [
+        "targonca vezetője / forklift operator"
+      ]
+    },
+    {
+      "id": "ad06",
+      "text": "Nemzetközi fuvarozásra keresünk C+E kategóriás jogosítvánnyal és GKI-kártyával rendelkező gépkocsivezetőt, heti fordulóval.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/45037d43-a8f5-4f46-b332-b2935bc305f4"
+      ],
+      "gold_labels": [
+        "tehergépkocsi-vezető, kamionsofőr / cargo vehicle driver"
+      ]
+    },
+    {
+      "id": "ad07",
+      "text": "Könyvelőirodánk mérlegképes kollégát keres kis- és középvállalkozások teljes körű könyvelésére, áfabevallások és éves beszámolók elkészítésére.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/eda0d957-3c3c-4139-b89a-a18bc9e18897",
+        "http://data.europa.eu/esco/occupation/c3aae59e-1441-4b3e-bdd1-6da50dc7cf42"
+      ],
+      "gold_labels": [
+        "könyvelő / accountant",
+        "számviteli ügyintéző / bookkeeper"
+      ]
+    },
+    {
+      "id": "ad08",
+      "text": "Kis családi cégünk irodájába keresünk megbízható asszisztenst iktatásra, levelezésre, telefonok fogadására és az irodaszerek beszerzésére.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/6c999fc7-c6b7-4ef3-a4b9-af124a1783a2",
+        "http://data.europa.eu/esco/occupation/044d78cc-f62f-4532-83a5-8e04f2889652"
+      ],
+      "gold_labels": [
+        "irodai ügyintéző / office clerk",
+        "igazgatási asszisztens / administrative assistant"
+      ]
+    },
+    {
+      "id": "ad11",
+      "text": "Fejlesztőt keresünk webshopunk front-end és back-end fejlesztésére; elvárás a JavaScript, a React és a REST API-k ismerete.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+        "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
+      ],
+      "gold_labels": [
+        "webfejlesztő / web developer",
+        "szoftverfejlesztő / software developer"
+      ]
+    },
+    {
+      "id": "ad12",
+      "text": "Java nyelven dolgozó programozót keresünk vállalatirányítási rendszerünk új moduljainak fejlesztésére és a meglévő kód karbantartására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+        "http://data.europa.eu/esco/occupation/bd272aee-adc9-4a06-a15c-a73b4b4a46a7"
+      ],
+      "gold_labels": [
+        "szoftverfejlesztő / software developer",
+        "IKT alkalmazásfejlesztő / ICT application developer"
+      ]
+    },
+    {
+      "id": "ad16",
+      "text": "Marketingcsapatunkba keresünk junior munkatársat kampányok előkészítésére, hírlevelek összeállítására és rendezvényeink promóciójának támogatására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/47e81c7f-2d04-4a60-a8ff-9913c36d8344",
+        "http://data.europa.eu/esco/occupation/21af40bb-2ae3-4fc7-9b28-d2cdd8308912"
+      ],
+      "gold_labels": [
+        "marketingasszisztens / marketing assistant",
+        "promóciós asszisztens / promotion assistant"
+      ]
+    },
+    {
+      "id": "ad20",
+      "text": "A havi bérszámfejtés, a járulékbevallások és a munkaügyi nyilvántartás vezetése lesz az új kolléga feladata; bérszámfejtő program ismerete előny.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/ade351da-7bda-424e-8682-bbdcab2a25be"
+      ],
+      "gold_labels": [
+        "bérelszámoló / payroll clerk"
+      ]
+    },
+    {
+      "id": "ad22",
+      "text": "Lakóépületek villamos hálózatának kiépítésére és felújítására keresünk szakembert; a feladat a kábelezés, az elosztószekrények bekötése és a hibakeresés.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/33960bab-4423-4808-af6c-ec2b485dba41",
+        "http://data.europa.eu/esco/occupation/4910419f-b4af-4f59-b544-9dbebc8a74f0",
+        "http://data.europa.eu/esco/occupation/5dbb9cf0-b226-402c-a295-2f42ef05ff8b"
+      ],
+      "gold_labels": [
+        "épületvillamossági szerelő / building electrician",
+        "villanyszerelő / electrician",
+        "háztartási villanyszerelő / domestic electrician"
+      ]
+    },
+    {
+      "id": "ad27",
+      "text": "Lakásfelújításokhoz keresünk szobafestőt glettelésre, falfestésre és mázolásra.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/15620506-fb5d-49cd-87a2-1c9047fb406a"
+      ],
+      "gold_labels": [
+        "festő és mázoló / construction painter"
+      ]
+    },
+    {
+      "id": "ad34",
+      "text": "Magánóvodánk óvónőt keres 3–6 éves gyermekek csoportjába; játékos fejlesztő foglalkozások tervezése és kapcsolattartás a szülőkkel.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83"
+      ],
+      "gold_labels": [
+        "óvodapedagógus / early years teacher"
+      ]
+    },
+    {
+      "id": "ad36",
+      "text": "Szalonunkba keresünk szakembert női és férfi hajvágásra, hajfestésre és melírozásra; saját vendégkör előny.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/099c6bb0-22d3-4c5d-8bf5-70910af381ef"
+      ],
+      "gold_labels": [
+        "fodrász / hairdresser"
+      ]
+    },
+    {
+      "id": "ad37",
+      "text": "Szépségszalonunkba keresünk kollégát arckezelésekre, szempilla- és szemöldökfestésre, gyantázásra.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/a1e1a788-2352-4172-8fcf-1f985a6968b0"
+      ],
+      "gold_labels": [
+        "kozmetikus / aesthetician"
+      ]
+    },
+    {
+      "id": "ad40",
+      "text": "Specialty kávézónkba keresünk kollégát eszpresszóalapú italok készítésére, tejhabosításra és a kávégép napi tisztítására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/bf7d8b16-4e2c-48ef-b44e-dc25b2d0ab61"
+      ],
+      "gold_labels": [
+        "barista / barista"
+      ]
+    },
+    {
+      "id": "ad41",
+      "text": "Belvárosi koktélbárunkba keresünk pultost koktélok és italok keverésére, a bárpult feltöltésére és a vendégek kiszolgálására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/2f5e38a0-6578-4665-bdbd-e2ab505be140",
+        "http://data.europa.eu/esco/occupation/e20816a9-51d0-410b-b2c6-cbc22c1c4256"
+      ],
+      "gold_labels": [
+        "mixer bárpultos / bartender",
+        "koktélpultos / cocktail bartender"
+      ]
+    },
+    {
+      "id": "ad42",
+      "text": "Menzánk konyhájára keresünk segítőt zöldségtisztításra, mosogatásra és a konyha takarítására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e1cf6897-158d-4b48-a39e-2a3a8cac216c",
+        "http://data.europa.eu/esco/occupation/f756fdab-7726-4c48-bfcc-94ff8810fc08"
+      ],
+      "gold_labels": [
+        "konyhai kisegítő / kitchen assistant",
+        "ételkiosztó tálaló konyhai kisegítő / kitchen porter"
+      ]
+    },
+    {
+      "id": "ad43",
+      "text": "Csomagok kiszállítására keresünk B kategóriás jogosítvánnyal rendelkező kollégát céges furgonnal Budapest területén.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/0c408028-c48f-4df8-ba5d-c3d3be15f5a2"
+      ],
+      "gold_labels": [
+        "gépkocsi- és kisteherautó-vezető / car and van delivery driver"
+      ]
+    },
+    {
+      "id": "ad44",
+      "text": "Fuvarszervezőt keresünk, aki megrendeléseket vesz fel, alvállalkozó fuvarozókat koordinál és nyomon követi a szállítmányokat.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/49e28648-4fa8-4b36-ac4d-781c108547bf",
+        "http://data.europa.eu/esco/occupation/39803100-c338-4f01-ad2c-085d488920ca",
+        "http://data.europa.eu/esco/occupation/56fa783a-cca4-42ef-8862-1fb6e43f215c"
+      ],
+      "gold_labels": [
+        "árufuvarozói ügyintéző / freight transport dispatcher",
+        "szállítási, szállítmányozási nyilvántartó / forwarding manager",
+        "nemzetközi szállítmányozási koordinátor / international forwarding operations coordinator"
+      ]
+    },
+    {
+      "id": "ad45",
+      "text": "Gyártó cégünk beszerzési osztályára keresünk munkatársat árajánlatok bekérésére, beszállítók összehasonlítására és megrendelések kiadására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/29fa406d-de89-4515-be8d-0fe7bda993f1",
+        "http://data.europa.eu/esco/occupation/c8b296be-54ae-48cf-be21-031fa8457937"
+      ],
+      "gold_labels": [
+        "anyaggazdálkodó, felvásárló / purchaser",
+        "logisztikai ügyintéző / supply chain assistant"
+      ]
+    },
+    {
+      "id": "ad46",
+      "text": "Belső fejlesztési projektjeink ütemezésére, költségkeretük és kockázataik követésére és a csapatok közötti koordinációra keresünk projektvezetőt; PRINCE2-minősítés előny.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/bea99fea-0383-4c63-b944-70d4799de2c5"
+      ],
+      "gold_labels": [
+        "projektmenedzser / project manager"
+      ]
+    },
+    {
+      "id": "ad50",
+      "text": "Társasházak és cégek zöldfelületeinek gondozására keresünk kollégát fűnyírásra, sövénynyírásra és növényültetésre.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e7970c7a-7769-4002-87d3-0a8ea94fdd6f",
+        "http://data.europa.eu/esco/occupation/a48b9a5a-5ded-482d-8cda-7fd097a32c16",
+        "http://data.europa.eu/esco/occupation/a10eb17a-3c78-4f7a-a1da-8f31146339d3"
+      ],
+      "gold_labels": [
+        "tájkertész / landscape gardener",
+        "kertész-gondnok / groundsman/groundswoman",
+        "kertészeti alkalmazott / garden labourer"
+      ]
+    },
+    {
+      "id": "ad54",
+      "text": "Angol–magyar szakfordítót keresünk műszaki dokumentációk és használati útmutatók fordítására, fordítástámogató szoftverek ismeretével.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/1a07bd7d-2e1d-4930-a84a-1a442b8f2a44"
+      ],
+      "gold_labels": [
+        "fordító / translator"
+      ]
+    },
+    {
+      "id": "ad56",
+      "text": "Helyközi járatainkra keresünk D kategóriás jogosítvánnyal rendelkező buszsofőrt.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/00cee175-1376-43fb-9f02-ba3d7a910a58"
+      ],
+      "gold_labels": [
+        "autóbuszvezető / bus driver"
+      ]
+    },
+    {
+      "id": "ad57",
+      "text": "Patikánkba keresünk asszisztenst a vények kiváltásában, a gyógyszerkészlet kezelésében és a betegek tájékoztatásában való közreműködésre.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/c1a86d6d-7785-43e1-994b-958eba58fff7",
+        "http://data.europa.eu/esco/occupation/7b74626d-b487-48a1-9e80-47faf9928210"
+      ],
+      "gold_labels": [
+        "gyógyszertári asszisztens / pharmacy assistant",
+        "gyógyszertári szakasszisztens / pharmacy technician"
+      ]
+    },
+    {
+      "id": "ad58",
+      "text": "Élelmiszerüzletünk vezetésére keresünk kollégát, aki irányítja az eladókat, beosztást készít, árut rendel és felel a bolti forgalomért.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/9e81adde-9983-44fa-b74b-c548d0dbfbdd",
+        "http://data.europa.eu/esco/occupation/bdfb48e0-79dc-4b63-8470-db2e03b37326"
+      ],
+      "gold_labels": [
+        "boltvezető / shop manager",
+        "üzletvezető / shop supervisor"
+      ]
+    },
+    {
+      "id": "ad59",
+      "text": "Lakásfelújításokhoz keresünk szakembert csempe és járólap lerakására és fugázására.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/02447817-ea01-4d8b-b09c-8bc128e447e6"
+      ],
+      "gold_labels": [
+        "hidegburkoló / tile fitter"
+      ]
+    },
+    {
+      "id": "ad60",
+      "text": "Egyedi konyhabútorok és beépített szekrények gyártására és helyszíni beépítésére keresünk asztalost.",
+      "gold": [
+        "http://data.europa.eu/esco/occupation/e1416610-ad08-4f37-8b46-9f99632a5c0f",
+        "http://data.europa.eu/esco/occupation/bc61af54-0c3b-411c-a434-4b0d23c6fcce"
+      ],
+      "gold_labels": [
+        "bútorasztalos / cabinet maker",
+        "konyhabútor-szerelő / kitchen unit installer"
+      ]
+    }
+  ]
+}

@@ -47,3 +47,8 @@ desktop.ini
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# mock and oracle eval runs check the pipeline, they are no measurement (STATUS Q142)
+eval/results/oracle*/
+eval/results/mock*/
+eval/results/**/run.lock*

@@ -86,6 +86,16 @@ Nem része a kártyának:
   folytatás megáll (T-40 AC-7).
 - A `docs/measurements/eval-f4.md` a README (T-48) funkcionális eredményfejezetének forrása.
 
+## Pontosítás a T-40-ből (STATUS Q140)
+
+- Az értékelő stack `EXTRACTION_CACHE=off` beállítással indul (a kinyerési gyorsítótár szerverbeállítás, a kliens nem
+  látja); a futtató a saját beállítását a `run.json`-ba írja, a futtatási napló a stack indító parancsát is rögzíti.
+- Az E2 („ezen a héten csütörtök”) csak hétfőtől szerdáig futtatható; a futás napját ehhez kell választani.
+- Az E kategória egy részben vagy minden része ugyanazon a napon fusson, különben a várt nap ellenőrzése „nincs adat”
+  (T-41, STATUS Q142).
+- Az első alapfutás jelentése `--first-measurement`-tel készül, a 2. és 3. futásé `--baseline-run base-1`-gyel; a
+  mock- és orákulum-futás nem kerül commitba az `eval/results/` alá.
+
 ## Napló
 
 - (üres)

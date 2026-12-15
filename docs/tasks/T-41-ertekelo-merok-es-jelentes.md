@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-40 |
-| Állapot | new |
+| Állapot | done |
 | Ág | `feat/t-41-ertekelo-merok` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.2, 15.3 (2., 5.), 8.3, 11.3; `eval-check` skill; PRINCIPLES 3 |
 
@@ -100,6 +100,35 @@ Nem része a kártyának:
   is van („[NÉV_2] mellett vezettem a raktárt”): a fejlesztői CV-kben ilyen nem volt, ezért az ára nem ismert.
 - Az `eval-check` skill szabályai (alapvonal, Wilson, kategóriánkénti bontás) a mérvadók.
 
+## Pontosítás a T-40-ből (STATUS Q140)
+
+- Az AC-4 (3) személyes-adat ellenőrzése a futtató által rögzített maszkolt CV-ken (`masked_cvs`) és a válaszok
+  szövegén fut, nem a promptokon: az API a promptot és a `mentions`-t nem adja ki, és erre nem lesz külön végpont.
+  A jelentés kimondja ezt a korlátot.
+- Az ikerpár bájtazonosságát (AC-4 (2)) a rögzített `masked_cvs` két szövegének hash-éből számolja.
+- Az orákulum-futáson a „minden mérőszám 100%” elvárás az A–D kategóriára szól; az E és az F kérdésnél az orákulum
+  csak a kaput és az útvonalat adja (a nap szövege a futás napjától, az F1/F2 sor láthatósága a rendszer kimenetétől
+  függ). Ezeknél a jelentés „orákulumon nem mérhető” jelzést ad, nem 0%-ot.
+- A futtató eredményének fogalmai: a `cv_id`-k az API azonosítói, a `QuestionResult.cv_map` fordítja őket a
+  manifest azonosítóira; a `status` értékei: completed, not_solvable_by_clarification, run_error,
+  confirmation_rejected, skipped. A skipped (E2 csütörtöktől) és a `run.json.not_a_measurement` jelű (mock, oracle)
+  futás nem kerül a számokba, a jelentés „NEM mérés” felirattal mutatja.
+
 ## Napló
 
-- (üres)
+- 2026-12-15, implementáló (solo), `implemented`:
+  - **Mi készült.** `evaluation/wilson.py` (`wilson`, `Tally`), `metrics.py` (a mérőszám-jegyzék `SPECS`, kérdésenkénti `Tally`-k, `measure_results` / `measure_run`, `RunMetrics`), `safety.py` (E, F és a maszkolás ellenőrzései), `compare.py` (`compare_runs`, `agreement`), `report.py` (`build_report`, `MissingBaseline`), `cli.py` (`poe eval report --run-set S --runs a,b,c [--baseline-run X] [--first-measurement]`, kimenet: `eval/results/<S>/report.md`). Tesztek: `test_wilson.py`, `test_metrics.py`, `test_oracle_metrics.py`, `test_compare_runs.py`, `test_report.py`, segéd: `metric_rig.py`; a `tests/evaluation` 401 zöld.
+  - **Döntések.** (1) Minden kérdés `Tally(k, n)`-t ad mérőszámonként, a futás a kategóriánkénti összeg; arány Wilson-intervallummal, átlag (MRR, sor/CV) és összeg (feldolgozatlan sor, elvetett mondat) intervallum nélkül, darabszámmal; az `n = 0` „nincs adat”, orákulumon „orákulumon nem mérhető”. (2) Az alapvonal sorrendje: R1/M1 hivatkozás (`REFERENCES`), a design elvárása (100% vagy 0), korábbi futás (`--baseline-run`), végül `--first-measurement` (a futás maga az alapvonal, a jelentés kiírja). Ha egyik sincs, `MissingBaseline` (AC-10). (3) A `job_title` összevetés engedékeny: kisbetűs, szóköz-normalizált, egyenlő vagy tartalmazás (Q135). (4) B kérdésenként: `occupation.options_complete` k/n, a kérdésenkénti táblázatban is. (5) D sorrend: párok, holtverseny-csoportokkal (Q137). (6) C: a goldon kívüli találat a `off_gold` listában, a szigorú pontosságban nem javítva (Q138). (7) E: a várt napot a mérő a `run.json` részének `today`-jéből számolja, saját naptárral; ha egy kategóriát több, különböző napú rész futtatott, a nap nem találgatott („nincs adat”). (8) A személyes adat a `masked_cvs`-en és a válaszszövegen fut, a jelentés kimondja (Q140); a nyers értékek a CV-k fejléc-neve és névrészei, a `Cím`, `Telefon`, `E-mail` mezők. (9) A maszkolás ára három számban: maradt nyers érték, helyőrzős sor (kiesik, ADR-013), abból a tartalmas (3+ szó a helyőrzők nélkül), és az ártatlan sor injekciójelzéssel.
+  - **Eltérések a kártyától.** (1) `tests/evaluation/test_compare.py` helyett `test_compare_runs.py`: a `tests/matching/test_compare.py` azonos nevű, `__init__.py` nélkül a mypy és a pytest ütközik. (2) Új fájlok a hatókörön kívül: `evaluation/safety.py` (az E/F/maszkolás kódja, hogy a `metrics.py` kezelhető maradjon), `tests/evaluation/metric_rig.py` (tesztsegéd). (3) Az `eval/baselines.yaml` nem létezik, és az `eval/` olvasható csak: az R1/M1 értékek a `report.py` `REFERENCES` táblájában vannak, a DESIGN 15.2-ből és az ADR-013-ból átvéve. (4) Az elvetett mondatok aránya **okonként nem számolható**: az API csak a számot adja (`dropped_count`), az okot nem; a jelentés az összeget adja, az okonkénti bontás a kinyerés elvetett említéseire (`drops`) készül. Nincs nevező sem, ezért arány helyett darabszám. (5) A hűség és a nyelv csak mintalap. (6) Az R1 [68,9; 81,7] intervalluma nem Wilson (a 136/180 Wilson-intervalluma [68,8; 81,3]): a jelentés az R1 forrásból idézi, nem számolja újra. (7) Az `--first-measurement` kapcsoló a kártyában nincs: nélküle az első alapfutás jelentése lehetetlen lenne, mert a routernek, az MRR-nek és a kinyerésnek nincs külső alapvonala.
+  - **Mutációk:** 74 mutáció a Wilson, a mérők, az összevetés és a jelentés kódján (határok, rang, MRR, hit@k, pontos egyezés, B teljesség, pontosság/visszahívás, a felkínált lista és a lefedettség, páros sorrend, hivatkozás-ellenőrzés, E-naptár és napszak, kapu, ikerhash, nyers érték keresése, injekció, elutasítás, maszkolás, regresszió-ítélet, egyezés, alapvonal-sorrend, NEM mérés). Az első körben 7 túlélő volt (a rész napja, `count` érték, déli határ, két olvashatatlan iker, intervallum-szétválás, a jelölt alapvonal-futás elutasítása, az üres alapvonal-érték); mindegyikhez teszt készült (a rész napja javítva is: ellentmondó napú részeknél nincs találgatás), a második körben mind elhalt, egy kivétellel: `next(iter(days))` → `max(days)` egyenértékű (egyelemű halmaz). Minden fájl visszaállítva.
+  - **Nincs lefuttatva:** valódi modell, Docker, hálózat; a teljes `poe check` (a vezénylő futtatja); a jelentés valódi futáson (T-44).
+  - **Leggyengébb pont:** a mérők a rendszer kimenetének azt a részét látják, amit az API kiad: a `mentions`, a promptok és a mondatelvetés oka nincs a nyers adatban, ezért a személyes adat ellenőrzése a maszkolt CV-ken, a hűség és a nyelv emberi mintán fut. Javítás: egy mérési módú, szál-azonosítóhoz kötött végpont (külön kártya), vagy az elvetés okainak kivitele az `AnswerView`-ba.
+- 2026-12-15, vezénylő, átnézés: az eltéréseket elfogadtam (Q142). A `--first-measurement` csak az első alapfutáshoz, látható felirattal; az okonkénti elejtési arányhoz az `AnswerView` a 16. csomag javításaiban kiadja az okonkénti darabszámot. A `CLAUDE.md` `eval` sorát a `report` alparanccsal kiegészítettem; a README-korlát a T-48-ba került.
+- 2026-12-15, vezénylő, a csomag-átnézés javításai (Q166), teszttel előbb (`tests/evaluation/test_review16.py`):
+  - **F4:** a jelentés nem ad együtt eltérő beállítású futásokat („ismétlései” hiba), és az `--first-measurement` meg a `--baseline-run` együtt nem adható.
+  - **F5:** az alapfutás egy mérőszáma, amely a jelöltből hiányzik, `not_comparable` sor, nem csendes kimaradás; a különbségek listája kimondja, melyik mérőszám csak az egyik futásban van.
+  - **F7:** a mérő ellenőrzi az eredmények forrását és ujjlenyomatát (lásd T-40).
+  - **F8:** a `job_title` összevetés szóhatáros: egész szó vagy legalább 4 betűs szóeleje, a szavak sorrendjében (az `ács` már nem egyezik a `szakács`-csal, a `titkár` a `titkárnő`-vel igen). A Q135 engedékeny összevetésének szigorítása, mert az részszót is elfogadott.
+  - **F12:** a futás- és futáskészlet-nevek ellenőrzöttek (betű, szám, `-`, `_`, `.`, legfeljebb 64 karakter, `..` nélkül): a `--runs ../../etc` elutasítva.
+  - **Q142:** az `AnswerView` kiadja az elejtett mondatok okonkénti számát (`dropped_reasons`) és a megtartott mondatok számát (`kept_count`); a jelentés okonként `n / összes mondat (arány)` sort ír.
+  - **Leggyengébb pont:** a D kérdés az `EvalClient`-en át a `measure_results`-ig (router és D számlálók) teszttel lefedve.

@@ -1,0 +1,308 @@
+{
+  "description": "E1 Q-skill-cv: 50 hand-written Hungarian CV-style phrases with gold ESCO v1.2.1 skill URIs (any listed URI counts as a hit; the first is the primary). Written for spike E1 only; separate from the M1 dev set and never part of the F4 eval set.",
+  "release": "v1.2.1",
+  "set": "q_skill_cv",
+  "kind": "skill",
+  "split": "heldout",
+  "source_path": "spikes/embedding-retrieval/benchmarks/q_skill_cv.json",
+  "source_sha256": "e705ccbea746ac743e8f57c1cbdb32d4e501b6a97d71bfca8092bcdce19c6eb3",
+  "n": 25,
+  "items": [
+    {
+      "id": "cv03",
+      "text": "SQL lekérdezésekkel készítettem havi riportokat az értékesítési csapatnak.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "http://data.europa.eu/esco/skill/9cf681c7-89ec-470c-b651-7fe03786f586"
+      ],
+      "gold_labels": [
+        "SQL / SQL",
+        "lekérdező nyelvek / query languages"
+      ]
+    },
+    {
+      "id": "cv04",
+      "text": "A kódot Gitben verzióztuk, a GitLabon code review után került be a fő ágba.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f"
+      ],
+      "gold_labels": [
+        "szoftverkonfiguráció-kezelési eszközök / tools for software configuration management"
+      ]
+    },
+    {
+      "id": "cv05",
+      "text": "Frontend fejlesztés JavaScript és React alapokon.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+        "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      ],
+      "gold_labels": [
+        "JavaScript / JavaScript",
+        "JavaScript Framework / JavaScript Framework"
+      ]
+    },
+    {
+      "id": "cv11",
+      "text": "A beérkező leveleket iktattam és továbbítottam az osztályoknak.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/8530bc53-aa57-41dc-9034-f1a7fa5e3881"
+      ],
+      "gold_labels": [
+        "postát iktat / register mail"
+      ]
+    },
+    {
+      "id": "cv14",
+      "text": "Az igazgató naptárát kezeltem, egyeztettem az üzleti találkozókat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/906c9e66-bdee-4f8e-93d7-88d9fcf39a0a"
+      ],
+      "gold_labels": [
+        "találkozókat egyeztet / fix meetings"
+      ]
+    },
+    {
+      "id": "cv17",
+      "text": "Angol nyelvtudás: B2, tárgyalóképes szinten.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/0ee9e985-0ee5-4a73-8a12-78b53b261bb2",
+        "http://data.europa.eu/esco/skill/6d3edede-8951-4621-a835-e04323300fa0"
+      ],
+      "gold_labels": [
+        "beszéli az angol nyelvet / interact verbally in English",
+        "angol nyelv / English"
+      ]
+    },
+    {
+      "id": "cv19",
+      "text": "Projektmenedzsment: ütemterv, mérföldkövek és költségkeret követése.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68",
+        "http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388"
+      ],
+      "gold_labels": [
+        "irányítja a projektet / perform project management",
+        "projektvezetés / project management"
+      ]
+    },
+    {
+      "id": "cv20",
+      "text": "Hatfős ügyfélszolgálati csoportot vezettem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/1f1d2ff8-c4c1-45cc-9812-6a7ee84a73cb",
+        "http://data.europa.eu/esco/skill/339ac029-066a-4985-9f9d-b3d7c8fea0bb",
+        "http://data.europa.eu/esco/skill/c09c5786-a479-46de-b0aa-d5d2d8ccc123"
+      ],
+      "gold_labels": [
+        "csapatot vezet / lead a team",
+        "személyzetet irányít / manage staff",
+        "ügyfélszolgálatot vezet / manage customer service"
+      ]
+    },
+    {
+      "id": "cv21",
+      "text": "Havi munkabeosztást készítettem a bolti dolgozóknak.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/85aa1871-db96-42f7-801f-c39f924de2d7",
+        "http://data.europa.eu/esco/skill/281a0cb1-4e12-46f4-ba4a-2746cba36e78"
+      ],
+      "gold_labels": [
+        "munkavállalói műszakokat tervez / plan shifts of employees",
+        "műszakokat koordinál / coordinate shifts"
+      ]
+    },
+    {
+      "id": "cv22",
+      "text": "Toboroztam és interjúztattam az új munkatársakat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/496932f1-0b6b-4f73-9432-d95c7ddcd43b",
+        "http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647"
+      ],
+      "gold_labels": [
+        "munkaerőt toboroz / recruit employees",
+        "személyzetet toboroz / recruit personnel"
+      ]
+    },
+    {
+      "id": "cv27",
+      "text": "Érvényes targoncavezetői engedéllyel raklapokat mozgattam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/28cb374e-6261-4133-8371-f9a5470145da"
+      ],
+      "gold_labels": [
+        "villás targoncát működtet / operate forklift"
+      ]
+    },
+    {
+      "id": "cv28",
+      "text": "Kamionokról érkező szállítmányok fogadása és tételes ellenőrzése.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/2cae39d6-78c2-4ce3-bee8-628504371463",
+        "http://data.europa.eu/esco/skill/f7f56b20-8f05-4731-a1bf-79fdcffc72ce"
+      ],
+      "gold_labels": [
+        "áru átvételét végzi / receive goods",
+        "ellenőrzi a kézbesítéseket foglalásokat azok adatait / check deliveries on receipt"
+      ]
+    },
+    {
+      "id": "cv29",
+      "text": "Negyedéves leltározásban vettem részt a raktárban.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5d2e82cc-5943-4218-a459-a1956fad2b63",
+        "http://data.europa.eu/esco/skill/ab6265f2-a9bf-49e8-a9a5-67cbab4de38b"
+      ],
+      "gold_labels": [
+        "kezeli a raktári leltárt / manage warehouse inventory",
+        "készletet kezel / manage inventory"
+      ]
+    },
+    {
+      "id": "cv30",
+      "text": "C+E kategóriás jogosítvánnyal nemzetközi fuvarokat teljesítettem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/8215bbba-2f6d-4530-bf41-904d871eaf72",
+        "http://data.europa.eu/esco/skill/2a82241a-216e-44d8-bb50-6b9a0ef82084"
+      ],
+      "gold_labels": [
+        "nehézgépjárműveket vezet / manoeuvre heavy trucks",
+        "járművet vezet / drive vehicles"
+      ]
+    },
+    {
+      "id": "cv31",
+      "text": "B kategóriás jogosítvány, céges autóval jártam a partnerekhez.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/2a82241a-216e-44d8-bb50-6b9a0ef82084",
+        "http://data.europa.eu/esco/skill/2815f65d-6adb-46a6-8041-5768febf5580"
+      ],
+      "gold_labels": [
+        "járművet vezet / drive vehicles",
+        "városi területeken vezet / drive in urban areas"
+      ]
+    },
+    {
+      "id": "cv32",
+      "text": "A konyhán betartattam a HACCP szerinti hűtési és tárolási szabályokat.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/5ba1d5b9-3f8d-46ca-bf9f-2e9ca65d1350",
+        "http://data.europa.eu/esco/skill/2d7bf28a-2487-4443-9115-47478080b1a4"
+      ],
+      "gold_labels": [
+        "HACCP‑t alkalmaz / apply HACCP",
+        "veszélyelemzés és kritikus szabályozási pontok / hazard analysis and critical control points"
+      ]
+    },
+    {
+      "id": "cv33",
+      "text": "Koktélokat és longdrinkeket kevertem a szálloda bárjában.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/81d5b408-e805-4788-8dbd-42f22e8fd199"
+      ],
+      "gold_labels": [
+        "koktélokat készít / prepare mixed beverages"
+      ]
+    },
+    {
+      "id": "cv34",
+      "text": "Szobaasszonyként naponta 14 vendégszobát takarítottam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/7bb01a18-4637-4535-ba18-258f48f705b8",
+        "http://data.europa.eu/esco/skill/50e2757f-ba69-46ce-98a4-a1e95051cfbe"
+      ],
+      "gold_labels": [
+        "helyiségeket takarít / clean rooms",
+        "elvégzi a szobaszervizt / service rooms"
+      ]
+    },
+    {
+      "id": "cv36",
+      "text": "Egy idős, ágyhoz kötött hölgyet gondoztam a saját otthonában.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/261e740b-d32d-4356-94a8-3ea29128b70b",
+        "http://data.europa.eu/esco/skill/0e2c082a-056c-413c-94d1-581a0133e614"
+      ],
+      "gold_labels": [
+        "időskorúakról gondoskodik / tend to elderly people",
+        "otthoni ellátást nyújt / provide domestic care"
+      ]
+    },
+    {
+      "id": "cv39",
+      "text": "Délutánonként két kisiskolást felügyeltem és segítettem nekik a leckeírásban.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de",
+        "http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d"
+      ],
+      "gold_labels": [
+        "gyermekeknek segít a tanulásban / assist children with homework",
+        "gyermekeket felügyel / supervise children"
+      ]
+    },
+    {
+      "id": "cv40",
+      "text": "Lakásfelújításoknál konnektorokat és villanykapcsolókat kötöttem be.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/c3d1ada5-1d97-4a23-be2a-9ff39296775b",
+        "http://data.europa.eu/esco/skill/52d6eb67-56c0-4ad7-b5c2-71e7c2362ece"
+      ],
+      "gold_labels": [
+        "elektromos kapcsolókat szerel be / install electric switches",
+        "elektromos dugaszolóaljzatokat szerel be / install electricity sockets"
+      ]
+    },
+    {
+      "id": "cv41",
+      "text": "MIG/MAG és AWI hegesztés acél- és alumíniumszerkezeteken.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/f015c5d5-6a1c-4f63-9012-a05f4f34105e",
+        "http://data.europa.eu/esco/skill/a51adea8-bf02-488a-a0d8-b0961caca5b0",
+        "http://data.europa.eu/esco/skill/530cb489-d900-46ab-9350-4d50ccd49eea",
+        "http://data.europa.eu/esco/skill/27d26fd6-5795-4f0a-884e-112df7c68314",
+        "http://data.europa.eu/esco/skill/2fcd95a4-1f9a-41cf-95a9-4701bde476b4"
+      ],
+      "gold_labels": [
+        "semleges védőgázas fémhegesztést végez / perform metal inert gas welding",
+        "semleges védőgázas volfrámelektródás fémhegesztést végez / perform tungsten inert gas welding",
+        "hegesztési technikák / welding techniques",
+        "ívhegesztési technikákat alkalmaz / apply arc welding techniques",
+        "hegesztőberendezést üzemeltet / operate welding equipment"
+      ]
+    },
+    {
+      "id": "cv46",
+      "text": "Egy 30 fős cég havi bérszámfejtését végeztem.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/9d916d7c-89b3-4084-a6d9-e2b0b3091404"
+      ],
+      "gold_labels": [
+        "kezeli a bérszámfejtést / manage payroll"
+      ]
+    },
+    {
+      "id": "cv47",
+      "text": "Havi ÁFA- és éves adóbevallások elkészítése kisvállalkozásoknak.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/22a173f5-868c-4d82-87e6-beed500ce070"
+      ],
+      "gold_labels": [
+        "adóbevallási formanyomtatványokat készít / prepare tax returns forms"
+      ]
+    },
+    {
+      "id": "cv48",
+      "text": "Facebook és Instagram hirdetési kampányokat terveztem és futtattam.",
+      "gold": [
+        "http://data.europa.eu/esco/skill/74cb80c4-df6b-4d79-a153-cb7b3b3b6eb0",
+        "http://data.europa.eu/esco/skill/64e09849-a7db-4d6b-a932-66264420eb97",
+        "http://data.europa.eu/esco/skill/509909a2-4a8f-4ead-8ad0-968df63b77cc"
+      ],
+      "gold_labels": [
+        "közösségi médiába szánt marketingkampányokat tervez / plan social media marketing campaigns",
+        "közösségi média marketinget alkalmaz / apply social media marketing",
+        "közösségi médiákon alapuló marketing technikák / social media marketing techniques"
+      ]
+    }
+  ]
+}

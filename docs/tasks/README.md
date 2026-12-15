@@ -1,6 +1,6 @@
 # Feladatkártyák
 
-48 kártya a DESIGN 19.2 szerint: 46 a három szeletben, kettő (T-35, T-43) csak akkor, ha marad idő. Az állapotuk a [STATUS](../STATUS.md) „Kártyák”
+49 kártya: a DESIGN 19.2 szerinti 48 és a T-49 (STATUS Q145); 46 a három szeletben, három (T-35, T-43, T-49) csak akkor, ha marad idő. Az állapotuk a [STATUS](../STATUS.md) „Kártyák”
 táblájában van. Egy kártya egy implementáló egy munkamenete.
 
 ## Munkacsomagok (STATUS Q92)
@@ -35,7 +35,7 @@ használt.
 | 18 | T-44, T-47 | a két éjszakai futás |
 | 19 | T-48 | README |
 | | **Ha marad idő** (STATUS Q93) | |
-| 20 | T-35, T-43 | korlátozott keresés Qdrant nélkül; a B módszer ablációja |
+| 20 | T-35, T-43, T-49 | korlátozott keresés Qdrant nélkül; a B módszer ablációja; visszakeresés a bench-indexen (STATUS Q145) |
 
 **Vastagon** a 13 garancia-kártya: itt külön test-engineer írja meg előre a teszteket, mert ezeken
 múlik, hogy a rendszer nem talál ki készséget, nem enged ki személyes adatot, és nem küld levelet

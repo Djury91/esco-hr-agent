@@ -357,6 +357,7 @@ def full_state() -> AgentState:
         sections=(AnswerSection(title="Összegzés", text="Rövid szöveg."),),
         citations=(Citation(number=1, text="ESCO szakács", uri=COOK),),
         dropped=("nincs forrás",),
+        kept=1,
         comparison=Comparison(
             rows=(ComparisonRow(cv_id="cv-a", alias="A jelölt", coverage=0.5, rank=1, tied=True),)
         ),

@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-12, T-13, T-41 |
-| Állapot | new |
+| Állapot | done |
 | Ág | `feat/t-42-visszakereses-ablaciok` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.2 (visszakeresési réteg), 15.3 (4.), 6.1 (állandók); ADR-004, ADR-009; STATUS Q19, Q25, Q30, Q48 |
 
@@ -90,6 +90,29 @@ Nem része a kártyának:
 - A gazdagépről futtatva a Qdrant a `compose.dev.yaml`-lal érhető el (T-28 AC-15).
 - Ez a kártya LLM-et nem használ: gyors, a valódi futás nem terheli a modellt.
 
+## Pontosítás indítás előtt (STATUS Q143)
+
+- A `split.json` szabálya: „Fit on dev only; report on heldout. Never the F4 eval set.” A félretett fél tehát a
+  visszakeresési jelentés készlete; a „F4 eval set” a 16 kérdés és CV-i, ezekbe továbbra sem kerülhet benchmark-szöveg
+  (a `test_leakage.py` ezt őrzi, és a másolatok nem kerülnek az `eval_texts` forrásai közé).
+- Az AC-1 hash-feltétele: a `split.json` a **teljes forrásfájl** SHA-256-ját rögzíti, ezért a félretett felet
+  tartalmazó másolat hash-e nem egyezhet vele. Helyette: a másolat fejléce rögzíti a forrás útvonalát és a
+  `split.json` szerinti `source_sha256`-ot, a `split` mezője `heldout`; a teszt (ha a `spikes/` megvan) ellenőrzi,
+  hogy a forrásfájl hash-e a `split.json`-belivel egyezik, és hogy a másolat tételei pontosan a félretett azonosítók,
+  tartalmukban változatlanul. A másolat nem viszi tovább a `never_in_f4_eval` jelzőt (ez a fejlesztési forrásfájlé).
+- A poe `eval-retrieval` sor a `pyproject.toml`-ban közvetlenül az `eval = …` sor után, a `CLAUDE.md` sora közvetlenül
+  az `eval` sor után áll (STATUS Q139: a párhuzamos 17. csomag máshova ír).
+
 ## Napló
 
-- (üres)
+- 2026-12-15, implementáló (solo; a tesztek-először szabályt nem tartottam be: a `variants.py` és a `retrieval_eval.py` első változata a tesztek előtt készült, a tesztek utánuk, a mutációs menet pótolta a hiányt): **implemented**.
+  - Új: `eval/retrieval/` (5 másolat + `split.json` + `README.md`), `evaluation/variants.py`, `evaluation/retrieval_eval.py`, `cli.py` (`retrieval` alparancs, `open_real_tools`), poe `eval-retrieval` és a `CLAUDE.md` sora közvetlenül az `eval` után; tesztek: `test_variants.py`, `test_retrieval_eval.py`, `test_retrieval_data.py`, `test_retrieval_real.py` (`embed` + `docker`, nem futtattam), segéd: `tests/evaluation/retrieval_rig.py`.
+  - **Fő lelet (AC-7 és AC-8 együtt):** a termék indexe a magyar alternatív címkéket is tartalmazza, a `q_occ` és a `q_skill_alt` lekérdezései pedig éppen ezek a címkék. A félretett felet a termék katalógusának címketáblájával ellenőriztem (a `_label_rows` és a `normalise_label` szerint): `q_occ` 150/150, `q_skill_alt` 50/50 szivárgó, a `q_occ_ad`, `q_skill_cv`, `q_skill_cv2` 0. A kártya szerint a szivárgó nem számít bele, ezért a valódi futás **n = 30 foglalkozás- (álláshirdetések) és n = 50 készség-lekérdezésen** (CV-mondatok) mér, nem 180 / 100-on; a jelentés halmazonként kiírja az összes / szivárgó / számított darabszámot, és az R1-sorok nem azonos feltételűek. A szinonima-halmazok mérése bench-szerű indexet (magyar alternatív címkék nélkül) kívánna: új kártya (T-48 előtt döntendő).
+  - **AC-1, a hash:** a `split.json` három E1-fájljának rögzített hash-e a CRLF sorvégű (Windows-on írt) változaté; a repóban LF van (`.gitattributes`), ezért a nyers hash nem egyezik. A teszt a LF és a CRLF alakot is elfogadja, a tartalom azonos (a q_occ_ad és a q_skill_cv2 hash-e nyersen is egyezik).
+  - **Eltérések:** (1) az MRR@10 átlag, nem arány: összeg és darabszám áll mellette, Wilson nélkül (a T-41 `wilson` a tört `k`-t elutasítja); (2) minden változat a telepített `k = 20`-szal fut, így az `rrf_1_1` az R1 `k = 60`-as 1:1 alapvonalától eltér (egyszerre egy változó); az R1 sorai külön, jelölve állnak; (3) `evaluate_retrieval` kapott egy `is_leak` kulcsszavas paramétert (AC-8); (4) nincs `--limit`: a 10 lekérdezéses próba az `embed` teszt; (5) a `stemming_off` a `bm25._score_matrix` privát függvényt használja, mert a `Bm25Index.build` mindig szótövez (a `bm25.py` nem része a kártyának).
+  - Mutációs menet (32 mutáns: változatok, hit@k és MRR, szivárgás-kizárás, félretett szűrő, betöltő): 3 túlélő (az angol index cseréje, ismétlődő azonosító, a hit@3 cél értéke) → 3 új teszt, mind elbukik; a végső futásban nincs túlélő.
+  - Leggyengébb pont: a valódi futás (AC-9) még nem történt meg, az `open_real_tools` valódi fájlok nélkül csak a hibaágakon tesztelt; a szivárgás miatt a mért n kicsi (30 / 50), az intervallumok szélesek.
+- 2026-12-15, vezénylő, átnézés: az eltéréseket elfogadtam (Q145). A szinonima-halmazok a termék indexén szivárgók, ezért a valódi futás 30 + 50 lekérdezést számol; ez a termék valódi bemenete, az R1-gyel azonos feltételű mérés a T-49. A `split.json` E1-hash-ei CRLF-sorvéggel készültek (Windows); a teszt a tartalmat szigorúan veti össze, csak a sorvéget engedi. Javításra a csomagban: `Bm25Index.build(stem=...)`, a privát import megszűnik.
+- 2026-12-15, vezénylő, a csomag-átnézés javításai (Q166), teszttel előbb (`tests/evaluation/test_review16.py`):
+  - **F9:** `Tokenizer(lang, stem=False)` és `Bm25Index.build(records, lang, stem=False)`; a `variants.py` saját tokenizálója és privát importja megszűnt (`unstemmed_hu_index`). Szótövezés nélküli index nem menthető (a termék mindig szótövez).
+  - **F11:** ha a sűrű lista egy lekérdezésnél nem volt elérhető (`degraded`), a mérés `ToolUnavailable`-lel megáll; a lekérdezés nem számít tévesztésnek.
