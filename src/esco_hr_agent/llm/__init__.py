@@ -15,6 +15,7 @@ from esco_hr_agent.llm.base import (
     recording_calls,
 )
 from esco_hr_agent.llm.client import LLMClient, StructuredResult
+from esco_hr_agent.llm.demo_mock import DemoMockBackend
 from esco_hr_agent.llm.factory import create_llm
 from esco_hr_agent.llm.mock import MockBackend, MockReply, UnscriptedCall
 from esco_hr_agent.llm.prompts import Prompt, PromptNotFound, load_prompt
@@ -22,6 +23,7 @@ from esco_hr_agent.llm.schema import RecursiveSchemaError, ollama_schema
 
 __all__ = [
     "ChatTurn",
+    "DemoMockBackend",
     "LLMBackend",
     "LLMClient",
     "LlmCallRecord",

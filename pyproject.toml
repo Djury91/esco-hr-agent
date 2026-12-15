@@ -48,7 +48,11 @@ api = [
     "python-multipart>=0.0.34",
     "uvicorn>=0.57.0",
 ]
-ui = []
+ui = [
+    "httpx>=0.29.0",
+    "pyyaml>=6.0.4,<7",
+    "streamlit==1.68.*",
+]
 
 [tool.uv]
 default-groups = ["dev", "ml", "api", "ui"]
@@ -74,6 +78,11 @@ ignore_missing_imports = true
 # bm25s ships no type information either.
 [[tool.mypy.overrides]]
 module = "bm25s"
+ignore_missing_imports = true
+
+# protobuf has no stubs here; the UI tests read the elements of a page through it.
+[[tool.mypy.overrides]]
+module = "google.protobuf.*"
 ignore_missing_imports = true
 
 # onnxruntime ships no type information either.

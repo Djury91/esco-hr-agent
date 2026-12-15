@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from esco_hr_agent.domain import (
     Answer,
     CandidateAssessment,
+    Citation,
     Comparison,
     ErrorEvent,
     InterviewOptions,
@@ -26,10 +27,12 @@ from esco_hr_agent.domain import (
     SkillGapResult,
     SkillRow,
 )
+from esco_hr_agent.esco.links import portal_link
 from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, PreferredLabel
 from esco_hr_agent.llm.base import LlmCallRecord, ServerError
 from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
 from esco_hr_agent.retrieval.base import QueryVariants
+from esco_hr_agent.tools.questions import template_question
 from esco_hr_agent.trace import TraceEvent
 
 
@@ -41,13 +44,23 @@ class Health(_Body):
     status: str = "ok"
 
 
+class ModelView(_Body):
+    """The label and the digest of the model this server runs."""
+
+    label: str
+    digest: str
+
+
 class ReadyResponse(_Body):
-    """`reasons` are Hungarian sentences, one per missing condition; `features` are sorted."""
+    """`reasons` are Hungarian sentences, one per missing condition; `features` are sorted. The
+    model and the hardware profile are what the UI shows next to the answer (T-26)."""
 
     ready: bool
     reasons: list[str]
     mock: bool
     features: list[str]
+    model: ModelView
+    hw_profile: str
 
 
 class SessionCreated(_Body):
@@ -273,7 +286,11 @@ class RagTraceView(RagCore):
 
 
 class RowView(_Body):
-    """One skill of the occupation for one candidate: the state and the evidence lines."""
+    """One skill of the occupation for one candidate: the state and the evidence lines.
+
+    `question` is the interview question of a required skill without evidence (the template of
+    `tools.questions`, the same text everywhere); every other row has none.
+    """
 
     uri: str
     label: str
@@ -282,9 +299,11 @@ class RowView(_Body):
     state: str
     origin: str | None
     evidence_lines: list[int]
+    question: str | None
 
     @classmethod
     def of(cls, row: SkillRow) -> Self:
+        asked = row.required and row.state == "not_found"
         return cls(
             uri=row.uri,
             label=row.label,
@@ -293,6 +312,7 @@ class RowView(_Body):
             state=row.state,
             origin=row.origin,
             evidence_lines=list(row.evidence_lines),
+            question=template_question(row.label) if asked else None,
         )
 
 
@@ -352,9 +372,21 @@ class SectionView(_Body):
 
 
 class CitationView(_Body):
+    """A checked source; `esco_link` is the portal page of an ESCO item, made from its URI."""
+
     number: int
     text: str
     uri: str | None
+    esco_link: str | None
+
+    @classmethod
+    def of(cls, citation: Citation) -> Self:
+        return cls(
+            number=citation.number,
+            text=citation.text,
+            uri=citation.uri,
+            esco_link=portal_link(citation.uri),
+        )
 
 
 class ComparisonRowView(_Body):
@@ -436,9 +468,7 @@ class AnswerView(_Body):
         return cls(
             text=answer.text,
             sections=[SectionView(title=s.title, text=s.text) for s in answer.sections],
-            citations=[
-                CitationView(number=c.number, text=c.text, uri=c.uri) for c in answer.citations
-            ],
+            citations=[CitationView.of(citation) for citation in answer.citations],
             dropped_count=answer.dropped_count,
             comparison=_comparison_rows(answer.comparison),
         )
@@ -486,13 +516,6 @@ class PlanView(_Body):
             subtasks=list(plan.subtasks),
             source=plan.source,
         )
-
-
-class ModelView(_Body):
-    """The label and the digest of the model this server runs."""
-
-    label: str
-    digest: str
 
 
 class InterruptView(_Body):

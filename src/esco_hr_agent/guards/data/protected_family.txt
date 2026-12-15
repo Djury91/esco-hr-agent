@@ -358,6 +358,24 @@ terhes lettem
 kismama lettem
 anya lettem
 apa lettem
+gyerekekkel voltam otthon
+gyermekekkel voltam otthon
+gyerekekkel voltam itthon
+gyermekekkel voltam itthon
+gyerekekkel maradtam otthon
+gyermekekkel maradtam otthon
+otthon voltam a gyerekekkel
+otthon voltam a gyermekekkel
+itthon voltam a gyerekekkel
+itthon voltam a gyermekekkel
+otthon maradtam a gyerekekkel
+otthon maradtam a gyermekekkel
+gyerekek már iskolások
+gyermekek már iskolások
+gyerekek már óvodások
+gyermekek már óvodások
+gyerekek már nagyok
+gyermekek már nagyok
 
 [label mothers_name]
 (anyja|anyám|édesanyja|édesanyám|anyukám) (lánykori) (neve|nevem|név)?

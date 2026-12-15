@@ -1,0 +1,194 @@
+"""The two live panels: "Az ágens lépései" and "RAG eredmény" (DESIGN 11.2; T-26 AC-5, AC-6).
+
+The logs fill from the events of a run; the row builders turn them into plain strings, and the
+`render_*` functions draw them. Tables are `st.dataframe`: its cells are text, never Markdown, so
+a label from a model or a CV cannot become a link or an image there. Texts outside a table go
+through `st.text` or `plain`. The panels show what the API says and compute nothing of their own
+about a result; the sums are those of one node, never across the levels of a subgraph.
+"""
+
+from dataclasses import dataclass, field
+from typing import Any
+
+import streamlit as st
+
+from esco_hr_agent.ui import texts
+from esco_hr_agent.ui.payload import dict_of, dicts_of, int_of, strings_of, text_of
+
+#: a run of `cv_match` has dozens of steps (every skill search is a few); the table scrolls
+STEPS_HEIGHT = 420
+
+
+@dataclass
+class Step:
+    """One node run, from `node_start` to `node_end`."""
+
+    node: str
+    parent: str | None
+    running: bool = True
+    elapsed_ms: int | None = None
+    llm_calls: int = 0
+    prompt_tokens: int = 0
+    output_tokens: int = 0
+    queue_ms: int = 0
+    retries: int = 0
+    server_errors: list[tuple[int, int]] = field(default_factory=list)
+    alias: str | None = None
+
+
+@dataclass
+class StepLog:
+    """The nodes of the run in the order they started; `Send` branches are separate steps."""
+
+    steps: list[Step] = field(default_factory=list)
+    pending_alias: str | None = None
+
+    def start(self, event: dict[str, Any]) -> None:
+        self.steps.append(Step(text_of(event.get("node")), _parent(event)))
+
+    def candidate(self, alias: str) -> None:
+        """A candidate is ready: its `node_end` comes in the same update, right after."""
+        self.pending_alias = alias
+
+    def finish(self, event: dict[str, Any]) -> None:
+        node, parent = text_of(event.get("node")), _parent(event)
+        step = next(
+            (s for s in self.steps if s.running and (s.node, s.parent) == (node, parent)), None
+        )
+        if step is None:  # an end without its start: show it, do not lose it
+            step = Step(node, parent)
+            self.steps.append(step)
+        step.running = False
+        elapsed = event.get("elapsed_ms")
+        step.elapsed_ms = elapsed if isinstance(elapsed, int) else None
+        made = [c for c in dicts_of(event.get("llm_calls")) if not c.get("cache_hit")]
+        step.llm_calls = len(dicts_of(event.get("llm_calls")))
+        step.prompt_tokens = int_of(event.get("prompt_tokens"))
+        step.output_tokens = int_of(event.get("output_tokens"))
+        step.queue_ms = sum(int_of(call.get("queue_ms")) for call in made)
+        step.retries = int_of(event.get("retries"))
+        step.server_errors = [
+            (int_of(error.get("code")), int_of(error.get("lost_ms")))
+            for call in made
+            for error in dicts_of(call.get("server_errors"))
+        ]
+        if node == "assess_candidate" and self.pending_alias is not None:
+            step.alias, self.pending_alias = self.pending_alias, None
+
+
+@dataclass
+class RagLog:
+    """The searches of the run, as the `rag` events came."""
+
+    searches: list[dict[str, Any]] = field(default_factory=list)
+
+    def add(self, event: dict[str, Any]) -> None:
+        self.searches.append(event)
+
+
+def _parent(event: dict[str, Any]) -> str | None:
+    parent = event.get("parent")
+    return parent if isinstance(parent, str) else None
+
+
+# --- rows ---------------------------------------------------------------------------------------
+
+
+def step_rows(log: StepLog) -> list[dict[str, str]]:
+    """One row per step, in the columns of `texts.COLUMNS_STEPS`."""
+    return [_step_row(step) for step in log.steps]
+
+
+def _step_row(step: Step) -> dict[str, str]:
+    name = texts.NODE_LABELS.get(step.node, step.node)
+    if step.alias is not None:
+        name = f"{name}: {step.alias}"
+    if step.parent is not None:
+        name = texts.SUBGRAPH_PREFIX + name
+    errors = ", ".join(f"{code} ({lost} ms)" for code, lost in step.server_errors)
+    values = (
+        name,
+        texts.STEP_RUNNING if step.running else texts.STEP_DONE,
+        "" if step.elapsed_ms is None else str(step.elapsed_ms),
+        "" if step.running else str(step.llm_calls),
+        "" if step.running else f"{step.prompt_tokens} / {step.output_tokens}",
+        "" if step.running else str(step.queue_ms),
+        "" if step.running else str(step.retries),
+        errors,
+    )
+    return dict(zip(texts.COLUMNS_STEPS, values, strict=True))
+
+
+def hit_rows(attempt: dict[str, Any]) -> list[dict[str, str]]:
+    """One row per hit; the rank is the place in the list the API gave."""
+    rows = []
+    for rank, hit in enumerate(dicts_of(attempt.get("hits")), start=1):
+        cos = hit.get("cos")
+        similarity = (
+            f"{cos:.3f}".replace(".", ",")
+            if isinstance(cos, float | int) and not isinstance(cos, bool)
+            else texts.KEYWORD_ONLY
+        )
+        values = (
+            str(rank),
+            text_of(hit.get("label")),
+            text_of(hit.get("uri")),
+            similarity,
+            text_of(hit.get("lang")),
+        )
+        rows.append(dict(zip(texts.COLUMNS_HITS, values, strict=True)))
+    return rows
+
+
+def verdict_text(verdict: Any) -> str:
+    return texts.VERDICTS.get(text_of(verdict), texts.UNKNOWN_VERDICT)
+
+
+def retry_count(search: dict[str, Any]) -> int:
+    """The attempts after the first one."""
+    return max(0, len(dicts_of(search.get("attempts"))) - 1)
+
+
+# --- drawing ------------------------------------------------------------------------------------
+
+
+def render_steps(log: StepLog, plan: dict[str, Any] | None, *, running: bool) -> None:
+    """The plan on top (while it is not known and the run is going: a note), the steps below."""
+    st.subheader(texts.STEPS_HEADER)
+    subtasks = strings_of(dict_of(plan).get("subtasks"))
+    if plan is None and running:
+        st.caption(texts.PLAN_PENDING)
+    if subtasks:
+        st.caption(texts.PLAN_HEADER)
+        for number, task in enumerate(subtasks, start=1):
+            st.text(f"{number}. {task}")
+    if log.steps:
+        st.dataframe(step_rows(log), hide_index=True, width="stretch", height=STEPS_HEIGHT)
+    else:
+        st.caption(texts.NO_STEPS)
+
+
+def render_rag(log: RagLog) -> None:
+    """Every search with its queries, hits, verdict and retries."""
+    st.subheader(texts.RAG_HEADER)
+    if not log.searches:
+        st.caption(texts.NO_SEARCH)
+    for search in log.searches:
+        _render_search(search)
+
+
+def _render_search(search: dict[str, Any]) -> None:
+    kind = texts.KINDS.get(text_of(search.get("kind")), "")
+    st.text(f"{kind}: {text_of(search.get('query'))}")
+    for number, attempt in enumerate(dicts_of(search.get("attempts")), start=1):
+        query = dict_of(attempt.get("query"))
+        st.text(
+            f"{number}. kísérlet: {text_of(query.get('raw'))} | hu: {text_of(query.get('hu'))}"
+            f" | en: {text_of(query.get('en'))}"
+        )
+        rows = hit_rows(attempt)
+        if rows:
+            st.dataframe(rows, hide_index=True, width="stretch")
+    st.caption(texts.SIMILARITY_NOTE)
+    st.text(f"{texts.VERDICT}: {verdict_text(search.get('verdict'))}")
+    st.text(f"{texts.RETRIES}: {retry_count(search)}")

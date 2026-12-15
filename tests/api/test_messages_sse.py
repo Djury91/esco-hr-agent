@@ -39,6 +39,7 @@ from esco_hr_agent.api.deps import UNKNOWN_CV, ActiveRun
 from esco_hr_agent.api.schemas import RunError
 from esco_hr_agent.api.sse import PING, RunStream
 from esco_hr_agent.domain import Confirmation
+from esco_hr_agent.esco.links import esco_link
 from esco_hr_agent.llm.mock import MockBackend
 
 EMAIL = "dezso.teszt@example.org"
@@ -261,6 +262,9 @@ def test_ac3_a_job_profile_streams_start_end_pairs_of_the_nodes_and_one_final(
     assert final["answer"]["text"] == state["answer"].text
     assert final["status"] == state["status"] == "done"
     assert COOK in {c["uri"] for c in final["answer"]["citations"]}
+    # the UI opens the portal page; the concept URI itself is no page of the portal
+    links = {c["uri"]: c["esco_link"] for c in final["answer"]["citations"]}
+    assert links[COOK] == esco_link("occupation", COOK)
     assert final["errors"] == []
 
 

@@ -60,6 +60,7 @@ from esco_hr_agent.api.deps import UNKNOWN_CV, UNKNOWN_SESSION, Runtime
 from esco_hr_agent.api.schemas import CandidateView, ComparisonRowView
 from esco_hr_agent.esco.models import Occupation
 from esco_hr_agent.llm.mock import MockBackend
+from esco_hr_agent.tools.questions import template_question
 
 #: a skill of the waiter that the cook does not have
 FOREIGN = skill(10)
@@ -1029,3 +1030,29 @@ async def test_ac16_two_saves_at_the_same_time_lose_no_decision(
         # the save that came second answers from both decisions
         rows = states(candidate_of(two.json(), alfa))
         assert (rows[S2], rows[S4]) == (("confirmed", "user"), ("confirmed", "user"))
+
+
+# --- T-27: the interview question of a row ---------------------------------------------
+
+
+def test_t27_a_required_row_without_evidence_has_the_template_question_and_no_other_row_has_one(
+    client: TestClient, runtime: Runtime
+) -> None:
+    seeded = kitchens(runtime, "alfa", "beta")
+    alfa, beta = seeded.cv_ids
+
+    body = put(client, seeded.session_id, [has(alfa, S5, seeded.line(0, "áruátvétel"))]).json()
+
+    for candidate in body["candidates"]:
+        for row in candidate["rows"]:
+            asked = row["required"] and row["state"] == "not_found"
+            expected = template_question(row["label"]) if asked else None
+            assert row["question"] == expected, (candidate["alias"], row["uri"])
+    # the two states that need no question: the decided row and the one that still waits
+    assert candidate_of(body, alfa)["rows"][4]["question"] is None
+    assert [row["question"] for row in candidate_of(body, beta)["rows"] if row["uri"] == S5] == [
+        None
+    ]
+    # the optional row that finds nothing has none: the interview asks about required skills only
+    optional = [row for row in candidate_of(body, alfa)["rows"] if not row["required"]]
+    assert optional and all(row["question"] is None for row in optional)

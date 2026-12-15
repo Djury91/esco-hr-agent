@@ -126,6 +126,24 @@ Nem része a kártyának:
 - A szerver leálláskor 5 s után szakítja meg a nyitott folyamokat (`api/app.py`), utána zárja a fájljait: az `api` szolgáltatás `stop_grace_period`
   értéke legalább 15 s legyen, hogy a Docker ne lője le közben.
 
+## Pontosítás a T-26-ból
+
+- A `ui` kép a `data/synthetic/cvs/` mappát csak olvasásra kapja (a beépített minták listája a felületen). A képben csak a `ui` csoport van; a csomag a `src`
+  mappából, a közös függőségek (`langgraph`, `pydantic`) telepítése nélkül töltődik be. Teszt: a kész képben `import esco_hr_agent.ui.app` lefut.
+
+## Pontosítások (2026-12-15, a kész kódhoz igazítva)
+
+- **`ui` kép:** `uv sync --frozen --no-install-project --only-group ui`, a csomag `PYTHONPATH=/app/src`-ről töltődik be (a projekt telepítése a `langgraph`-ot is behozná). Környezet:
+  `API_URL=http://api:8000`, `SAMPLE_CVS_DIR=/app/data/synthetic/cvs`; a mappa csak olvasható kötet. Indítás: `streamlit run` a `ui/app.py`-ra, `--server.address 0.0.0.0`,
+  `--server.headless true`, `--browser.gatherUsageStats false`.
+- **`api` kép:** `--no-default-groups --group ml --group api`; `DATA_DIR=/app/data` (csak olvasható), `STATE_DIR=/app/app-state`. Az `ingest` ugyanez a kép, de a `./data` írható kötet.
+- **Nem root felhasználó** mindkét képben. Az `app-state` mappát a kép hozza létre a felhasználó tulajdonában, különben az első induláskor a névvel ellátott kötet a rooté lesz, és a SQLite nem tud írni.
+- **Healthcheck a vékony képben:** nincs `curl`; `python -c` és `urllib` kell. A Qdrant képében sincs `curl`: a próba módját a `v1.20.3` képen kell kipróbálni (pl. `bash` és `/dev/tcp`).
+- **Naptárak:** a T-33 után az `api` a `data/synthetic/calendars/` mappát is olvassa; ez a `./data` kötetben benne van, külön teendő nincs. A kimenő levelek (`outbox.sqlite`) az `app-state` kötetbe kerülnek.
+- **`.dockerignore`:** a `data/` egésze kizárható (kötetből jön), így a kép nem függ a helyi adatoktól; a `.claude/`, a `tests/` és a `**/__pycache__/` is.
+- **Sorvégek:** a `.gitattributes` már LF sorvéget ír elő; teszt nézze, hogy a `docker/ollama-init.sh`-ban nincs `\r` (különben a konténerben „not found” hibával áll le).
+- **Párhuzamosság (Q116):** képépítés és a `docker` jelölőjű próba csak akkor futhat, amikor más nehéz lépés nem.
+
 ## Napló
 
 - (üres)

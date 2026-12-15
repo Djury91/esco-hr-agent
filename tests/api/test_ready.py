@@ -103,7 +103,7 @@ def test_health_is_ok_even_when_nothing_is_ready(world: World) -> None:
 # AC-8, AC-12
 
 
-def test_everything_true_is_ready_with_the_four_fields(app_client: TestClient) -> None:
+def test_everything_true_is_ready_with_the_six_fields(app_client: TestClient) -> None:
     response = app_client.get("/ready")
 
     assert response.status_code == 200
@@ -112,7 +112,29 @@ def test_everything_true_is_ready_with_the_four_fields(app_client: TestClient) -
         "reasons": [],
         "mock": True,
         "features": ["cv_match", "job_profile"],
+        "model": {"label": "mock", "digest": "mock"},
+        "hw_profile": "default",
     }
+
+
+def test_the_not_ready_answer_names_the_model_and_the_profile_too(world: World) -> None:
+    (world.index_dir / CATALOGUE_FILE).unlink()
+
+    with running(world, ready=False) as client:
+        response = client.get("/ready")
+
+    assert response.status_code == 503
+    body = response.json()
+    assert body["model"] == {"label": "mock", "digest": "mock"}
+    assert body["hw_profile"] == "default"
+
+
+def test_the_profile_of_the_settings_is_reported(world: World) -> None:
+    app = create_app(world.settings(hw_profile="low"), world.override())
+
+    with TestClient(app) as client:
+        wait_until_ready(client)
+        assert client.get("/ready").json()["hw_profile"] == "low"
 
 
 def test_the_real_backend_is_not_marked_mock(world: World) -> None:
