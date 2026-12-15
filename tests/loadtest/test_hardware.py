@@ -266,18 +266,40 @@ def test_unreachable_or_broken_ollama_gives_none() -> None:
     assert broken.model_digest("any") is None
 
 
-def test_image_digest_comes_from_docker_with_an_argument_list() -> None:
+def test_image_digest_is_read_from_the_running_ollama_container() -> None:
+    """Review: compose pulls `tag@digest`, so the tag alone may name no local image; the image
+    of the running container is what was measured."""
+    answers = {
+        "docker ps": "c0ffee\n",
+        "docker inspect": "sha256:c4cec4c4\n",
+        "docker image inspect": json.dumps([f"ollama/ollama@{DIGEST}"]),
+    }
     seen: list[list[str]] = []
 
     def runner(args: Any) -> str | None:
         seen.append(list(args))
-        return json.dumps([f"ollama/ollama@{DIGEST}"])
+        return next(a for p, a in answers.items() if " ".join(args).startswith(p))
 
-    source = SystemHardwareSource(Settings(), runner=runner)
+    assert SystemHardwareSource(Settings(), runner=runner).ollama_image_digest() == DIGEST
+    assert seen == [
+        [
+            "docker",
+            "ps",
+            "--filter",
+            "label=com.docker.compose.service=ollama",
+            "--format",
+            "{{.ID}}",
+        ],
+        ["docker", "inspect", "--format", "{{.Image}}", "c0ffee"],
+        ["docker", "image", "inspect", "--format", "{{json .RepoDigests}}", "sha256:c4cec4c4"],
+    ]
 
-    assert source.ollama_image_digest() == DIGEST
-    assert seen[0][:3] == ["docker", "image", "inspect"]
-    assert OLLAMA_IMAGE in seen[0]
+
+@pytest.mark.parametrize("listed", ["", "one\ntwo"])
+def test_no_or_two_ollama_containers_give_no_image_digest(listed: str) -> None:
+    source = SystemHardwareSource(Settings(), runner=lambda _args: listed)
+
+    assert source.ollama_image_digest() is None
 
 
 @pytest.mark.parametrize("output", [None, "not json"])

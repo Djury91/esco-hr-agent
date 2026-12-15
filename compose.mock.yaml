@@ -10,6 +10,7 @@ x-hardening: &hardening
 
 services:
   qdrant:
+    networks: [back]
     image: qdrant/qdrant:v1.20.3
     volumes:
       - qdrant-data:/qdrant/storage
@@ -29,6 +30,7 @@ services:
     restart: unless-stopped
 
   ingest:
+    networks: [back]
     build:
       context: .
       target: api
@@ -46,6 +48,7 @@ services:
     restart: "no"
 
   api:
+    networks: [front, back]
     build:
       context: .
       target: api
@@ -79,6 +82,7 @@ services:
     restart: unless-stopped
 
   ui:
+    networks: [front]
     build:
       context: .
       target: ui
@@ -103,6 +107,11 @@ services:
       retries: 6
       start_period: 20s
     restart: unless-stopped
+
+# The UI handles CV text: it reaches the API only, never Qdrant (no auth) or Ollama.
+networks:
+  front:
+  back:
 
 volumes:
   qdrant-data:

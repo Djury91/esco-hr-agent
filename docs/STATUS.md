@@ -45,8 +45,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-25 | Bemutató önéletrajzok és a bemutató mock háttér (1. szelet, solo) | M | T-03, T-04, T-06, T-15, T-16, T-21 | done (2026-12-15) | `feat/cs-10-felulet` | – |
 | T-26 | Streamlit felület I: kliens, csevegés, oldalsáv, panelek, foglalkozás-választás (1. szelet, solo) | M | T-23, T-25 | done (2026-12-15) | `feat/cs-10-felulet` | – |
 | T-27 | Streamlit felület II: készség-megerősítési táblázat (1. szelet, solo) | M | T-24, T-26 | done (2026-12-15) | `feat/cs-10-felulet` | – |
-| T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | new | `feat/t-28-docker-es-compose` | – |
-| T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | new | `feat/t-29-memoria-meres` | – |
+| T-28 | Dockerfile, `compose.yaml`, `compose.mock.yaml` (1. szelet, solo) | M | T-13, T-22, T-26 | done (2026-12-15); az AC-13 és az AC-14 kézi próbája a próbaablakra vár | `feat/cs-11-docker` | 2026-12-15, csomag-átnézés után |
+| T-29 | Memóriamérés (12.2), futásőr és hardverprofil-rögzítés (1. szelet, solo) | M | T-28 | done (2026-12-15); az AC-10 mérése a próbaablakra vár | `feat/cs-11-docker` | 2026-12-15, csomag-átnézés után |
 | T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |

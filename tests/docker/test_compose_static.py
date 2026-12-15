@@ -311,6 +311,24 @@ def test_ui_gets_the_sample_cvs_read_only_and_nothing_else(base: dict[str, Servi
     assert environment(ui)["API_URL"] == "http://api:8000"
 
 
+def networks_of(service: Service) -> set[str]:
+    """The networks of a service, whether they are written as a list or as a mapping."""
+    raw = service.get("networks", [])
+    return set(raw if isinstance(raw, list) else dict(raw))
+
+
+@pytest.mark.parametrize("name", ["compose.yaml", "compose.mock.yaml"])
+def test_the_ui_reaches_only_the_api(repo_root: Path, name: str) -> None:
+    """Review: the UI handles CV text; it has no route to Qdrant (no auth) or to Ollama."""
+    found = services(repo_root, name)
+
+    assert set(load(repo_root, name)["networks"]) == {"front", "back"}
+    assert networks_of(found["ui"]) == {"front"}
+    assert networks_of(found["api"]) == {"front", "back"}
+    for other in set(found) - {"ui", "api"}:
+        assert networks_of(found[other]) == {"back"}, other
+
+
 def test_only_the_api_writes_the_state_volume(base: dict[str, Service]) -> None:
     users = [
         name

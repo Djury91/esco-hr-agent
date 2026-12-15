@@ -7,9 +7,12 @@ request) and a fake HTTP server for `/api/tags`. Nothing here starts Docker or a
 import json
 import os
 import shutil
+import signal
+import socket
 import subprocess
 import sys
 import threading
+import time
 from collections.abc import Iterator
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -155,17 +158,48 @@ def run_script(
     for name in ("LLM_MODEL", "LLM_DIGEST"):
         if env is None or name not in env:
             environment.pop(name, None)
-    result = subprocess.run(
-        [str(BASH), str(repo_root / SCRIPT)],
-        cwd=tmp_path,
-        env=environment,
-        capture_output=True,
-        text=True,
-        timeout=60,
-        check=False,
-    )
+    returncode, output = run_bounded([str(BASH), str(repo_root / SCRIPT)], tmp_path, environment)
     pulls = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
-    return Run(result.returncode, result.stdout + result.stderr, [p for p in pulls if "pull" in p])
+    return Run(returncode, output, [p for p in pulls if "pull" in p])
+
+
+def run_bounded(
+    args: list[str], cwd: Path, env: dict[str, str], timeout: float = 60
+) -> tuple[int, str]:
+    """Runs the script and fails the test, instead of hanging it, when the script never ends.
+
+    `subprocess.run(timeout=...)` kills only the script's own bash; a subshell still holding the
+    output pipe then blocks the read forever (seen on Windows), so the whole tree is killed.
+    """
+    process = subprocess.Popen(
+        args,
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        encoding="utf-8",
+        errors="replace",
+        start_new_session=sys.platform != "win32",
+    )
+    try:
+        output, _ = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        kill_tree(process)
+        try:
+            output, _ = process.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            output = "(no output: the pipe stayed open after the kill)"
+        pytest.fail(f"the script did not end in {timeout} s; its output:\n{output}")
+    return process.returncode, output
+
+
+def kill_tree(process: "subprocess.Popen[str]") -> None:
+    if sys.platform == "win32":
+        subprocess.run(
+            ["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True, check=False
+        )
+    else:
+        os.killpg(process.pid, signal.SIGKILL)
 
 
 # AC-8: the content of the script
@@ -328,6 +362,74 @@ def test_model_and_digest_can_be_overridden_by_the_environment(
 
     assert result.returncode == 0, result.output
     assert result.pulls == []
+
+
+@pytest.mark.parametrize("digest", ["sha256:" + PINNED, PINNED.upper(), PINNED[:63], PINNED + "0"])
+def test_a_digest_setting_the_api_refuses_stops_the_script(
+    repo_root: Path, tmp_path: Path, server: FakeOllamaServer, digest: str
+) -> None:
+    """Review: `Settings` refuses these, so the stack must not get past the model check."""
+    server.models = [(MODEL, PINNED)]
+
+    result = run_script(repo_root, tmp_path, server, env={"LLM_DIGEST": digest})
+
+    assert result.returncode != 0
+    assert "LLM_DIGEST" in result.output
+    assert result.pulls == []
+    with pytest.raises(ValueError):
+        Settings(llm_digest=digest)
+
+
+class HangingServer:
+    """Answers the head of a response and then never closes the connection."""
+
+    def __init__(self) -> None:
+        self._socket = socket.socket()
+        self._socket.bind(("127.0.0.1", 0))
+        self._socket.listen(1)
+        self._done = threading.Event()
+        self._thread = threading.Thread(target=self._serve, daemon=True)
+
+    def _serve(self) -> None:
+        try:
+            connection, _ = self._socket.accept()
+        except OSError:
+            return
+        with connection:
+            connection.recv(4096)
+            connection.sendall(b"HTTP/1.0 200 OK\r\nContent-Type: application/json\r\n\r\n{")
+            self._done.wait(30)
+
+    @property
+    def address(self) -> str:
+        host, port = self._socket.getsockname()[:2]
+        return f"http://{host}:{port}"
+
+    def __enter__(self) -> "HangingServer":
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self._done.set()
+        self._socket.close()
+        self._thread.join(5)
+
+
+def test_a_server_that_never_finishes_its_answer_fails_in_time(
+    repo_root: Path, tmp_path: Path, server: FakeOllamaServer
+) -> None:
+    """Review: reading `/api/tags` has a time limit, so a stuck Ollama cannot hang the start."""
+    with HangingServer() as hanging:
+        started = time.monotonic()
+        result = run_script(
+            repo_root, tmp_path, server, host=hanging.address,
+            env={"OLLAMA_INIT_READ_TIMEOUT_S": "2"},
+        )  # fmt: skip
+        elapsed = time.monotonic() - started
+
+    assert result.returncode != 0
+    assert "időben" in result.output
+    assert elapsed < 20
 
 
 def test_the_host_can_be_given_without_a_scheme(

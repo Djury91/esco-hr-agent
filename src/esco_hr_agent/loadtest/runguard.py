@@ -13,8 +13,10 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from types import TracebackType
@@ -30,6 +32,8 @@ START_TIME_TOLERANCE_S = 1.0
 GUARD_STOP_REASON = "a gazdagép memóriaőre leállította a futást (STATUS Q72)"
 _RUN_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _MISSING = "<hiányzik>"
+#: the lock file is not there (between a release and the next link)
+_GONE = object()
 
 
 class HostMemory(Protocol):
@@ -90,7 +94,14 @@ class RunLock:
 
     The lock file is created complete (written under a temporary name, then linked into place),
     so no other process ever reads a half-written one. A lock whose process is gone, or whose
-    process id was reused by another process, is replaced.
+    process id was reused by another process, is replaced; a corrupt one too. A lock file that is
+    there but cannot be read (another process has it open, a folder in its place) is never
+    replaced: the run is refused.
+
+    Replacing a stale lock happens under a guard, an operating-system lock on `run.lock.guard`
+    that the system frees when its process dies. Two processes that find the same stale lock
+    therefore never both win: the second looks again under the guard and finds the first one's
+    live lock. The guard file stays in place (deleting it would open the same race again).
     """
 
     def __init__(
@@ -132,15 +143,20 @@ class RunLock:
             return
         self._path.parent.mkdir(parents=True, exist_ok=True)
         owner = LockOwner(self._pid(), self._start_time(self._pid()), self._run_id)
-        for _ in range(2):
+        for _ in range(3):
             if self._link(owner):
                 self._held = True
                 return
-            holder = self._read()
-            if holder is not None and self._alive(holder):
+            holder = self._holder()
+            if holder is _GONE:
+                continue
+            if isinstance(holder, LockOwner) and self._alive(holder):
                 raise AlreadyRunning(holder)
-            self._path.unlink(missing_ok=True)
-        raise AlreadyRunning(self._read())
+            if self._take_over(owner):
+                self._held = True
+                return
+        holder = self._holder()
+        raise AlreadyRunning(holder if isinstance(holder, LockOwner) else None)
 
     def release(self) -> None:
         if self._held and self._read() == LockOwner(
@@ -163,16 +179,50 @@ class RunLock:
             staging.unlink(missing_ok=True)
         return True
 
+    def _take_over(self, owner: LockOwner) -> bool:
+        """Replace a lock judged stale, under the guard; look at it again there first, because
+        another process may have taken it over since."""
+        with self._guard():
+            holder = self._holder()
+            if holder is not _GONE:
+                if isinstance(holder, LockOwner) and self._alive(holder):
+                    raise AlreadyRunning(holder)
+                self._path.unlink()
+            return self._link(owner)
+
+    @contextmanager
+    def _guard(self) -> Iterator[None]:
+        """The operating-system lock of the takeover; busy means another process takes over now,
+        and the run is refused rather than waited for."""
+        path = self._path.with_name(f"{self._path.name}.guard")
+        descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
+        try:
+            try:
+                _lock_descriptor(descriptor, lock=True)
+            except OSError:
+                raise AlreadyRunning(None) from None
+            try:
+                yield
+            finally:
+                _lock_descriptor(descriptor, lock=False)
+        finally:
+            os.close(descriptor)
+
+    def _holder(self) -> object:
+        """The owner of the lock file; `None` if it is corrupt (it is replaced), `_GONE` if it
+        is not there. A file that is there but cannot be read refuses the run."""
+        try:
+            text = self._path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            return _GONE
+        except OSError:
+            raise AlreadyRunning(None) from None
+        return _parse_owner(text)
+
     def _read(self) -> LockOwner | None:
         try:
-            data = json.loads(self._path.read_text(encoding="utf-8"))
-            started = data["started_at"]
-            return LockOwner(
-                int(data["pid"]),
-                None if started is None else float(started),
-                str(data["run_id"]),
-            )
-        except (OSError, ValueError, KeyError, TypeError):
+            return _parse_owner(self._path.read_text(encoding="utf-8"))
+        except OSError:
             return None
 
     def _alive(self, owner: LockOwner) -> bool:
@@ -180,6 +230,31 @@ class RunLock:
         if started is None:
             return False
         return owner.started_at is None or abs(started - owner.started_at) < START_TIME_TOLERANCE_S
+
+
+def _parse_owner(text: str) -> LockOwner | None:
+    try:
+        data = json.loads(text)
+        started = data["started_at"]
+        return LockOwner(
+            int(data["pid"]), None if started is None else float(started), str(data["run_id"])
+        )
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def _lock_descriptor(descriptor: int, *, lock: bool) -> None:
+    """Take (exclusive, non-blocking: `OSError` if another holds it) or give back the lock on
+    the first byte of the file. The system also gives it back when the process dies."""
+    if sys.platform == "win32":
+        import msvcrt
+
+        os.lseek(descriptor, 0, os.SEEK_SET)
+        msvcrt.locking(descriptor, msvcrt.LK_NBLCK if lock else msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(descriptor, (fcntl.LOCK_EX | fcntl.LOCK_NB) if lock else fcntl.LOCK_UN)
 
 
 # --------------------------------------------------------------------------- the resumable run
@@ -349,22 +424,32 @@ class ResumableRun:
             return
         records = self._read_complete_lines()
         header = records[0] if records else None
-        if header is None or header.get("kind") != "header":
+        if not isinstance(header, dict) or header.get("kind") != "header":
             raise RunStateError(
                 f"{self._path.name}: hiányzik a fejléc, a folytatás nem biztonságos"
             )
+        if not isinstance(header.get("profile"), dict):
+            raise RunStateError(f"{self._path.name}: a fejlécből hiányzik a hardverprofil")
         differences = profile_differences(header["profile"], self._profile)
         if differences:
             raise ProfileChanged(differences)
         for record in records[1:]:
-            if record.get("kind") == "item":
+            if not isinstance(record, dict) or record.get("kind") != "item":
+                continue
+            try:
                 self._durations[str(record["item"])] = float(record["seconds"])
+            except (KeyError, TypeError, ValueError):
+                raise RunStateError(
+                    f"{self._path.name}: hiányos sor, a folytatás nem biztonságos"
+                ) from None
 
-    def _read_complete_lines(self) -> list[dict[str, Any]]:
+    def _read_complete_lines(self) -> list[Any]:
         text = self._path.read_text(encoding="utf-8")
         *complete, tail = text.split("\n")
-        if tail:
-            self._path.write_text("".join(f"{line}\n" for line in complete), encoding="utf-8")
+        if tail:  # a cut last line: the file is rewritten without it, in one step
+            staging = self._path.with_name(f"{self._path.name}.tmp")
+            staging.write_text("".join(f"{line}\n" for line in complete), encoding="utf-8")
+            staging.replace(self._path)
         try:
             return [json.loads(line) for line in complete]
         except ValueError:

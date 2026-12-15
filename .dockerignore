@@ -2,6 +2,9 @@
 private/
 .env
 .env.*
+**/private/
+**/.env
+**/.env.*
 .git/
 .gitattributes
 .github/

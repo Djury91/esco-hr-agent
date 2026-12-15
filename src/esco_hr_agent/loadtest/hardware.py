@@ -200,8 +200,26 @@ class SystemHardwareSource:
         return version if isinstance(version, str) else None
 
     def ollama_image_digest(self) -> str | None:
+        """The digest of the image the running `ollama` service was made from. Compose pulls
+        `tag@digest`, so the tag alone may name no local image; the container is what ran."""
+        listed = self._runner(
+            [
+                "docker",
+                "ps",
+                "--filter",
+                "label=com.docker.compose.service=ollama",
+                "--format",
+                "{{.ID}}",
+            ]
+        )
+        containers = (listed or "").split()
+        if len(containers) != 1:
+            return None
+        image = self._runner(["docker", "inspect", "--format", "{{.Image}}", containers[0]]) or ""
+        if not image.strip():
+            return None
         out = self._runner(
-            ["docker", "image", "inspect", OLLAMA_IMAGE, "--format", "{{json .RepoDigests}}"]
+            ["docker", "image", "inspect", "--format", "{{json .RepoDigests}}", image.strip()]
         )
         if out is None:
             return None

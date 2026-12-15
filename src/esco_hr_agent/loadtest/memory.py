@@ -50,6 +50,8 @@ LOAD_MESSAGE = (
 # profile and the run lock are those of a real-model run.
 _STACK_ENV = {"LLM_BACKEND": "ollama", "APP_MODE": "normal"}
 EXIT_OK = 0
+#: the outcome of a load that ran to its end
+LOAD_DONE = "lefutott"
 EXIT_FAILED = 1
 EXIT_STOPPED = 2
 _SIZE = re.compile(r"\s*([0-9]+(?:\.[0-9]+)?)\s*([A-Za-z]+)\s*")
@@ -222,7 +224,9 @@ def _unreadable(snapshot: MemorySnapshot) -> tuple[str, ...]:
     if vm is None or vm.swap_used_bytes is None:
         missing.append("a VM cserehely-használata")
     containers = snapshot.containers
-    if containers is None or any(box.oom_killed is None for box in containers):
+    if containers is not None and not containers:
+        missing.append("a konténerek (egy sem látszik: áll a stack, vagy rossz a projekt neve)")
+    elif containers is None or any(box.oom_killed is None for box in containers):
         missing.append("a konténerek OOM-állapota")
     return tuple(missing)
 
@@ -302,13 +306,21 @@ def parse_docker_stats(text: str) -> dict[str, tuple[int | None, int | None]]:
     return found
 
 
-def parse_oom_flags(text: str) -> dict[str, bool]:
-    """Lines of `docker inspect --format '{{.Name}} {{.State.OOMKilled}}'` as `{name: flag}`."""
-    flags: dict[str, bool] = {}
+def parse_oom_flags(text: str) -> dict[str, bool | None]:
+    """Lines of `docker inspect --format '{{.Name}} {{.State.OOMKilled}} {{.RestartCount}}'` as
+    `{name: flag}`. Docker clears `OOMKilled` when the restart policy starts a killed container
+    again, so a container that restarted and says `false` has an unknown flag, not a clean one.
+    """
+    flags: dict[str, bool | None] = {}
     for line in text.splitlines():
-        name, _, flag = line.strip().rpartition(" ")
-        if name and flag in ("true", "false"):
-            flags[name.lstrip("/")] = flag == "true"
+        words = line.split()
+        if len(words) != 3 or words[1] not in ("true", "false") or not words[2].isdecimal():
+            continue
+        name = words[0].lstrip("/")
+        if words[1] == "true":
+            flags[name] = True
+        else:
+            flags[name] = None if int(words[2]) > 0 else False
     return flags
 
 
@@ -352,19 +364,25 @@ class SystemSnapshotSource:
         runner: CommandRunner = run_command,
         project: str | None = None,
         windows: Callable[[], tuple[float, float] | None] = windows_memory,
+        vm_commands: Sequence[Sequence[str]] | None = None,
     ) -> None:
         self._runner = runner
         self._project = project
         self._windows = windows
+        default = _WINDOWS_VM_FREE if sys.platform == "win32" else (["free", "-m"],)
+        self._vm_commands = default if vm_commands is None else vm_commands
 
     def vm_memory(self) -> VmMemory | None:
-        commands = _WINDOWS_VM_FREE if sys.platform == "win32" else (["free", "-m"],)
-        for command in commands:
+        """The first answer with an `available` column; without one anywhere, the first answer
+        (its totals go into the report, the verdict stays unknown)."""
+        first: VmMemory | None = None
+        for command in self._vm_commands:
             out = self._runner(command)
             parsed = parse_free(out) if out else None
-            if parsed is not None:
+            if parsed is not None and parsed.available_bytes is not None:
                 return parsed
-        return None
+            first = first or parsed
+        return first
 
     def containers(self) -> tuple[ContainerMemory, ...] | None:
         listed = self._runner(
@@ -395,11 +413,17 @@ class SystemSnapshotSource:
             return []
         return ["--filter", f"label=com.docker.compose.project={self._project}"]
 
-    def _oom_flags(self, names: Sequence[str]) -> dict[str, bool]:
+    def _oom_flags(self, names: Sequence[str]) -> dict[str, bool | None]:
         if not names:
             return {}
         out = self._runner(
-            ["docker", "inspect", "--format", "{{.Name}} {{.State.OOMKilled}}", *names]
+            [
+                "docker",
+                "inspect",
+                "--format",
+                "{{.Name}} {{.State.OOMKilled}} {{.RestartCount}}",
+                *names,
+            ]
         )
         return parse_oom_flags(out or "")
 
@@ -464,7 +488,7 @@ class ApiLoad:
                         if self._cancel.is_set():
                             self._outcome = "leállítva"
                             return
-            self._outcome = "lefutott"
+            self._outcome = LOAD_DONE
         except (httpx.HTTPError, ValueError, KeyError) as error:
             self._outcome = f"hiba: {type(error).__name__}"
 
@@ -475,10 +499,18 @@ class Measurement:
     samples: tuple[MemorySnapshot, ...]
     load_outcome: str
     stopped_by_guard: bool
+    #: one more look when the load is over: an OOM in the last interval is not missed
+    after_load: MemorySnapshot | None = None
 
     @property
     def snapshots(self) -> tuple[MemorySnapshot, ...]:
-        return (self.after_start, *self.samples)
+        last = () if self.after_load is None else (self.after_load,)
+        return (self.after_start, *self.samples, *last)
+
+    @property
+    def load_ran(self) -> bool:
+        """The load ran to its end and was sampled at least once (AC-9)."""
+        return self.load_outcome == LOAD_DONE and bool(self.samples)
 
 
 def measure(
@@ -506,7 +538,8 @@ def measure(
             break
     if not load.finished() and not stopped:
         load.stop()
-    return Measurement(after_start, tuple(samples), load.outcome(), stopped)
+    after_load = take_snapshot(source, "terhelés után")
+    return Measurement(after_start, tuple(samples), load.outcome(), stopped, after_load)
 
 
 # ------------------------------------------------------------------------------------ the report
@@ -648,17 +681,35 @@ def _measure_and_write(settings: Settings, tools: Tools, report: Path) -> int:
         )
         return EXIT_STOPPED
     profile = hardware_profile(tools.hardware, settings)
+    model = profile["model"]
+    if settings.llm_backend == "ollama" and (
+        model["digest"] is None or model["digest"] != model["pinned_digest"]
+    ):
+        tools.emit(
+            "A futó modell digestje nem olvasható, vagy nem a rögzített (várt: "
+            f"{model['pinned_digest']}, kapott: {model['digest'] or 'nincs adat'}); a mérés így "
+            "nem volna megismételhető. Indítsd a stacket a compose.dev.yaml-lel is, hogy az "
+            "Ollama a 127.0.0.1:11434 címen elérhető legyen. Semmi nem íródott."
+        )
+        return EXIT_STOPPED
     measurement = measure(tools.snapshots, tools.load, sleep=tools.sleep, clock=tools.clock)
     raised = (memory_setting_gb(profile["wsl"]["memory"]) or 0.0) >= WSL_RAISED_MEMORY_GB
-    verdict = worst_verdict(
-        [
-            evaluate_memory(snap, use_mmap=settings.use_mmap is True, wsl_memory_raised=raised)
-            for snap in measurement.snapshots
-        ]
-    )
+    verdicts = [
+        evaluate_memory(snap, use_mmap=settings.use_mmap is True, wsl_memory_raised=raised)
+        for snap in measurement.snapshots
+    ]
+    if not measurement.stopped_by_guard and not measurement.load_ran:
+        unread = (
+            f"a terhelés alatti memória (a terhelés: {measurement.load_outcome}, "
+            f"minta: {len(measurement.samples)})"
+        )
+        verdicts.append(MemoryVerdict(Status.UNKNOWN, (), (unread,), Action.NONE))
+    verdict = worst_verdict(verdicts)
     write_report(report, render_report(profile, measurement, verdict))
     tools.emit(f"Jelentés: {report}\n{verdict.message}")
-    return EXIT_STOPPED if measurement.stopped_by_guard else EXIT_OK
+    if measurement.stopped_by_guard:
+        return EXIT_STOPPED
+    return EXIT_OK if measurement.load_ran else EXIT_FAILED
 
 
 def main(argv: Sequence[str] | None = None) -> int:

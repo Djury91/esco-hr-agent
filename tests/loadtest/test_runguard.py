@@ -14,6 +14,7 @@ import pytest
 from esco_hr_agent.config import Settings
 from esco_hr_agent.loadtest.runguard import (
     AlreadyRunning,
+    LockOwner,
     ProfileChanged,
     ResumableRun,
     RunLock,
@@ -173,6 +174,74 @@ def test_an_unreadable_lock_file_is_replaced(tmp_path: Path, content: str) -> No
 
     with real_lock(path, "new"):
         assert json.loads(path.read_text(encoding="utf-8"))["run_id"] == "new"
+
+
+def _started(pid: int) -> float | None:
+    """Process 4242 is gone; 7 and 8 are alive."""
+    return {7: 600.0, 8: 700.0}.get(pid)
+
+
+def test_two_takeovers_of_one_stale_lock_leave_one_holder(tmp_path: Path) -> None:
+    """Review: the other process takes the stale lock over between our look and our takeover."""
+    path = tmp_path / "run.lock"
+    real_lock(path, "old", pid=lambda: 4242, start_time=lambda _pid: 100.0).acquire()
+    first = real_lock(path, "first", pid=lambda: 7, start_time=_started)
+
+    class Late(RunLock):
+        def _take_over(self, owner: LockOwner) -> bool:
+            first.acquire()
+            return super()._take_over(owner)
+
+    with pytest.raises(AlreadyRunning) as refused:
+        Late(path, "second", real_model=True, pid=lambda: 8, start_time=_started).acquire()
+
+    assert refused.value.owner is not None
+    assert refused.value.owner.run_id == "first"
+    assert json.loads(path.read_text(encoding="utf-8"))["run_id"] == "first"
+
+
+def test_a_takeover_while_another_one_runs_is_refused_and_touches_nothing(tmp_path: Path) -> None:
+    path = tmp_path / "run.lock"
+    real_lock(path, "old", pid=lambda: 4242, start_time=lambda _pid: 100.0).acquire()
+
+    with real_lock(path, "other")._guard(), pytest.raises(AlreadyRunning) as refused:
+        real_lock(path, "new", start_time=lambda _pid: None).acquire()
+
+    assert refused.value.owner is None
+    assert json.loads(path.read_text(encoding="utf-8"))["run_id"] == "old"
+
+
+def test_a_lock_that_exists_but_cannot_be_read_is_not_taken(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review: a sharing violation on a live lock is not a dead lock (fail closed)."""
+    path = tmp_path / "run.lock"
+    real_lock(path, "first", pid=lambda: 4242, start_time=lambda _pid: 100.0).acquire()
+    real_read = Path.read_text
+
+    def denied(self: Path, *args: Any, **kwargs: Any) -> str:
+        if self == path:
+            raise PermissionError(13, "a fájlt más folyamat használja")
+        return real_read(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", denied)
+    with pytest.raises(AlreadyRunning) as refused:
+        real_lock(path, "second", start_time=lambda _pid: None).acquire()
+    monkeypatch.undo()
+
+    assert refused.value.owner is None
+    assert json.loads(path.read_text(encoding="utf-8"))["run_id"] == "first"
+
+
+def test_a_folder_in_the_place_of_the_lock_refuses_the_run(tmp_path: Path) -> None:
+    path = tmp_path / "run.lock"
+    path.mkdir()
+
+    with pytest.raises(AlreadyRunning) as refused:
+        real_lock(path).acquire()
+
+    assert refused.value.owner is None
+    assert path.is_dir()
 
 
 def test_release_does_not_delete_a_lock_that_is_not_ours(tmp_path: Path) -> None:
@@ -495,6 +564,24 @@ def test_a_file_without_a_header_is_not_resumed(tmp_path: Path) -> None:
     (tmp_path / "run-1.jsonl").write_text('{"kind": "item", "item": "a", "seconds": 1}\n')
 
     with pytest.raises(RunStateError, match="fejléc"):
+        make_run(tmp_path, Clock(), [])
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ['{"kind": "header"}'],
+        ["[1, 2]"],
+        [json.dumps({"kind": "header", "profile": PROFILE}), '{"kind": "item", "item": "a"}'],
+        [json.dumps({"kind": "header", "profile": PROFILE}), '{"kind": "item", "seconds": 1}'],
+    ],
+)
+def test_a_header_or_a_line_with_missing_fields_is_not_resumed(
+    tmp_path: Path, lines: list[str]
+) -> None:
+    (tmp_path / "run-1.jsonl").write_text("".join(f"{line}\n" for line in lines))
+
+    with pytest.raises(RunStateError):
         make_run(tmp_path, Clock(), [])
 
 

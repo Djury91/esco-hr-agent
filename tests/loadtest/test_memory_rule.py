@@ -9,6 +9,7 @@ import re
 import sys
 import time
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -65,7 +66,7 @@ def vm(
 
 def snap(
     machine: VmMemory | None = None,
-    containers: tuple[ContainerMemory, ...] | None = (),
+    containers: tuple[ContainerMemory, ...] | None = (ContainerMemory("api", GIB, 6 * GIB, False),),
     free_gb: float | None = 4.0,
     commit: float | None = 0.6,
     label: str = "x",
@@ -211,10 +212,40 @@ def test_parse_docker_stats_reads_usage_and_limit() -> None:
 
 
 def test_parse_oom_flags() -> None:
-    assert parse_oom_flags("/api false\n/ollama true\nnoise\n/x maybe") == {
+    assert parse_oom_flags("/api false 0\n/ollama true 0\nnoise\n/x maybe 0\n/y false") == {
         "api": False,
         "ollama": True,
     }
+
+
+def test_a_restarted_container_has_an_unknown_oom_state() -> None:
+    """Review: a restart (`restart: unless-stopped`) clears `OOMKilled`; it is not "fits"."""
+    flags = parse_oom_flags("/esco-api-1 false 0\n/esco-ollama-1 false 2\n/esco-ui-1 true 1")
+
+    assert flags == {"esco-api-1": False, "esco-ollama-1": None, "esco-ui-1": True}
+    assert evaluate_memory(snap(containers=(box("ollama", oom=None),))).status is Status.UNKNOWN
+
+
+def test_the_inspect_command_asks_for_the_restart_count() -> None:
+    runner = FakeRunner(DOCKER_ANSWERS)
+
+    SystemSnapshotSource(runner=runner).containers()
+
+    inspect = next(call for call in runner.calls if call[:2] == ["docker", "inspect"])
+    assert "{{.RestartCount}}" in " ".join(inspect)
+
+
+def test_no_container_at_all_is_unknown_not_fits() -> None:
+    """Review: docker answered, but no container of the stack is there (stack down)."""
+    found = SystemSnapshotSource(
+        runner=FakeRunner({"docker ps": "", "docker stats": ""})
+    ).containers()
+
+    verdict = evaluate_memory(snap(containers=found))
+
+    assert found == ()
+    assert verdict.status is Status.UNKNOWN
+    assert "konténer" in verdict.message
 
 
 class FakeRunner:
@@ -241,7 +272,7 @@ DOCKER_ANSWERS = {
             json.dumps({"Name": "esco-ollama-1", "MemUsage": "4GiB / 6GiB"}),
         ]
     ),
-    "docker inspect": "/esco-api-1 false\n/esco-ollama-1 true",
+    "docker inspect": "/esco-api-1 false 0\n/esco-ollama-1 true 0",
 }
 
 
@@ -304,6 +335,36 @@ def test_vm_memory_goes_through_the_candidate_commands_until_one_parses() -> Non
     assert parsed is not None
     assert parsed.total_bytes == 5930 * MIB
     assert runner.calls[-1][-2:] == ["free", "-m"]
+
+
+OLD_FREE = """\
+             total       used       free     shared    buffers     cached
+Mem:          5930       1234       3000         10        100       1596
+Swap:         2048          0       2048
+"""
+
+
+def test_vm_memory_goes_on_when_a_command_has_no_available_column() -> None:
+    """Review: a `free` without `available` (busybox, old procps) does not end the search."""
+    runner = FakeRunner({"first": OLD_FREE, "second": FREE_M})
+    source = SystemSnapshotSource(runner=runner, vm_commands=[["first"], ["second"]])
+
+    parsed = source.vm_memory()
+
+    assert parsed is not None
+    assert parsed.available_bytes == 4400 * MIB
+
+
+def test_vm_memory_without_any_available_column_keeps_the_totals() -> None:
+    runner = FakeRunner({"first": OLD_FREE, "second": OLD_FREE})
+    source = SystemSnapshotSource(runner=runner, vm_commands=[["first"], ["second"]])
+
+    parsed = source.vm_memory()
+
+    assert parsed is not None
+    assert parsed.available_bytes is None
+    assert parsed.total_bytes == 5930 * MIB
+    assert [call[0] for call in runner.calls] == ["first", "second"]
 
 
 def test_vm_memory_is_none_when_nothing_parses() -> None:
@@ -404,7 +465,9 @@ def test_a_fitting_snapshot_has_no_step_even_if_the_steps_are_applied() -> None:
 
 def test_unreadable_vm_memory_is_unknown_not_fits() -> None:
     verdict = evaluate_memory(
-        MemorySnapshot("x", "t", vm=None, containers=(), windows_free_gb=4, commit_fraction=0.5)
+        MemorySnapshot(
+            "x", "t", vm=None, containers=(box(),), windows_free_gb=4, commit_fraction=0.5
+        )
     )
 
     assert verdict.status is Status.UNKNOWN
@@ -536,6 +599,21 @@ def test_measure_takes_a_snapshot_after_start_and_samples_under_load() -> None:
     assert clock.now == 30
 
 
+def test_measure_takes_one_more_snapshot_after_the_load() -> None:
+    """Review: an OOM in the last interval before the load ends is not missed."""
+    clock = FakeClock()
+
+    result = measure(
+        FakeSnapshots(), FakeLoad(rounds=2), interval_s=10, timeout_s=600,
+        sleep=clock.sleep, clock=clock,
+    )  # fmt: skip
+
+    assert result.after_load is not None
+    assert result.after_load.label == "terhelés után"
+    assert result.snapshots[-1] is result.after_load
+    assert len(result.samples) == 2
+
+
 def test_measure_stops_the_load_when_the_host_guard_fails() -> None:
     clock = FakeClock()
     source = FakeSnapshots([snap(), snap(free_gb=1.49)])
@@ -658,7 +736,7 @@ class FakeHardware:
         return None
 
     def model_digest(self, tag: str) -> str | None:
-        return None
+        return Settings().llm_digest
 
     def cpu_flags(self) -> dict[str, bool] | None:
         return None
@@ -805,6 +883,67 @@ def test_a_guard_stop_during_the_load_still_writes_the_report(tmp_path: Path) ->
 
     assert code == 2
     assert "leállította" in report.read_text(encoding="utf-8")
+
+
+def test_an_oom_seen_only_after_the_load_does_not_fit(tmp_path: Path) -> None:
+    out, report = Recorder(), tmp_path / "report.md"
+    killed = snap(containers=(box("esco-ollama-1", oom=True),))
+    wired, _ = build_tools(out, source=FakeSnapshots([snap(), snap(), snap(), killed]))
+
+    run_measure_memory(real_settings(tmp_path), wired, report=report, assume_yes=True)
+
+    assert "Nem fér el" in report.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("load", "shown"),
+    [
+        (FakeLoad(rounds=1, outcome="hiba: ConnectError"), "hiba: ConnectError"),
+        (FakeLoad(rounds=0), "lefutott"),
+    ],
+)
+def test_a_load_that_failed_or_left_no_sample_gives_no_verdict_and_a_failed_exit(
+    tmp_path: Path, load: FakeLoad, shown: str
+) -> None:
+    """Review: "fits" needs a sample under a load that ran (AC-9), not the idle stack alone."""
+    out, report = Recorder(), tmp_path / "report.md"
+    wired, _ = build_tools(out, load=load)
+
+    code = run_measure_memory(real_settings(tmp_path), wired, report=report, assume_yes=True)
+
+    text = report.read_text(encoding="utf-8")
+    assert code == 1
+    assert "Elfér" not in text
+    assert "Nem állapítható meg" in text
+    assert shown in text
+
+
+class OtherModel(FakeHardware):
+    def __init__(self, digest: str | None) -> None:
+        self._digest = digest
+
+    def model_digest(self, tag: str) -> str | None:
+        return self._digest
+
+
+@pytest.mark.parametrize("digest", [None, "0" * 64])
+def test_a_real_measurement_needs_the_pinned_model_running(
+    tmp_path: Path, digest: str | None
+) -> None:
+    """Review: without the digest of the running model the measurement cannot be reproduced."""
+    out, report = Recorder(), tmp_path / "report.md"
+    load = FakeLoad()
+    wired, _ = build_tools(out, load=load)
+
+    code = run_measure_memory(
+        real_settings(tmp_path), replace(wired, hardware=OtherModel(digest)),
+        report=report, assume_yes=True,
+    )  # fmt: skip
+
+    assert code == 2
+    assert not load.started
+    assert not report.exists()
+    assert "compose.dev.yaml" in out.text
 
 
 def test_the_verdict_uses_the_settings_to_pick_the_step(tmp_path: Path) -> None:
