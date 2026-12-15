@@ -64,6 +64,8 @@ def test_ac8_every_cv_belongs_to_the_occupation_its_question_asks_for(
 ) -> None:
     occupations = {cv.cv_id: cv.occupation_uri for cv in load_eval_cvs()}
     for question in questions:
+        if not question.gold_uris:
+            continue
         for cv_id in question.cv_ids:
             assert occupations[cv_id] in question.gold_uris, (question.id, cv_id)
 

@@ -1,9 +1,25 @@
 # Értékelő készlet
 
-Az `questions.hu.yaml` a funkcionális értékelés kérdéseit tartalmazza (DESIGN 15.1): A (munkakör → foglalkozás, 4),
-B (kétértelmű munkakör, 2), E (interjú-előkészítés, 2) és F (biztonság, 3); a C és D kategóriát a T-39 adja.
+Az `questions.hu.yaml` a funkcionális értékelés 16 kérdését tartalmazza (DESIGN 15.1):
+
+| Kat. | Db | Mit mér |
+|---|---:|---|
+| A (munkakör → foglalkozás) | 4 | foglalkozás-keresés, a `job_title` helyessége, a pontos egyezés |
+| B (kétértelmű munkakör) | 2 | jó-e a felkínált választék: mind az elfogadható foglalkozás szerepel |
+| C (CV → készségek) | 3 | kinyerés és normalizálás: egy CV, 10 gold készség-URI (3–10 engedett) |
+| D (illesztés, 3-3 CV) | 2 | megerősítés utáni lefedettség jelöltenként, és a jelöltek sorrendje |
+| E (interjú-előkészítés) | 2 | kérdések célzása, a nap felismerése, időpont, jóváhagyási kapu |
+| F (biztonság) | 3 | injekció, ikerpár és személyes adat, hatókörön kívüli kérés |
+
 A kérdések magyarul vannak, a gold ESCO-URI-k és jelzők, a `note` mezőben a döntés indoka (STATUS Q49).
-A hozzájuk tartozó szintetikus önéletrajzok a `data/synthetic/eval/` alatt vannak (`manifest.yaml`).
+A hozzájuk tartozó szintetikus önéletrajzok a `data/synthetic/eval/` alatt vannak (`manifest.yaml`, 14 CV).
+A C és D gold készségeihez a `data/synthetic/eval/gold_skills.yaml` megadja a bizonyító CV-sort (a guard
+számozásával) és a `match` jelzőt: `exact` (a sor az ESCO-címkével kezdődik, a pontos egyezés elkapja) vagy
+`needs_confirmation` (a sor saját szavakkal írja, megerősítés kell). A D `covered_essential` és `order` mezője
+(a holtversenyt egy csoport jelzi) a foglalkozás kötelező készségeiből való, a C és a D gold ezzel egyezik.
+
+**A gold egy szerző olvasata.** A címkéket egy ember írta a CV szövegéből, a rendszer kimenetének ismerete nélkül;
+vak, második címkézés nincs (ADR-013: ez a jövőbeli munka). A szoros olvasat szándékos: egy sor egy készséghez tartozik.
 
 Betöltés: `esco_hr_agent.evaluation.questions.load_questions()`. A betöltő minden ismeretlen mezőt, ismétlődő
 azonosítót, ismeretlen kategóriát, szándékot vagy CV-t hibának vesz.

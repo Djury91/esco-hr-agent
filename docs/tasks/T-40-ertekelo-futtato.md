@@ -107,6 +107,14 @@ Nem része a kártyának:
   „gyógyszertáros”), nem ESCO-címke: az összevetés kisbetűs, szóköz-normalizált, és a 15.2 mérőszám ezt mondja ki.
 - A B kérdések eredménye kérdésenként is jelenjen meg, ne csak összesítve, amíg a B goldot második ember át nem nézte.
 
+## Pontosítás a T-39-ből (STATUS Q137)
+
+- A megerősítési lista visszahívása a `data/synthetic/eval/gold_skills.yaml` soraiból jön: `match: exact` sor a kód
+  által megerősíthető, `needs_confirmation` sor csak emberi megerősítéssel számít.
+- A D sorrend goldja holtverseny-csoportok listája (`[[a, b], [c]]`): egy csoporton belül bármely sorrend helyes.
+- A C pontosságnál a goldon kívüli találat hamis pozitív, mert a C CV-k szándékosan nem írnak más készségsort; a
+  jelentés ezt mondja ki, és a goldon kívüli találatokat kérdésenként listázza, hogy a második címkézés eldönthesse.
+
 ## Napló
 
 - (üres)

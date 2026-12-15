@@ -34,6 +34,7 @@ BUDAPEST = ZoneInfo("Europe/Budapest")
 URI = "http://data.europa.eu/esco/occupation/{}"
 URI_ONE = URI.format("11111111-1111-4111-8111-111111111111")
 URI_TWO = URI.format("22222222-2222-4222-8222-222222222222")
+SKILL = "http://data.europa.eu/esco/skill/{}"
 WEEKDAYS: dict[str, Weekday] = {
     "hétfő": "monday",
     "kedd": "tuesday",
@@ -173,9 +174,20 @@ def test_ac1_a_gold_of_another_category_is_an_error(tmp_path: Path) -> None:
         _load(tmp_path, [_changed(gold=gold)])
 
 
-def test_ac1_the_categories_c_and_d_wait_for_their_card(tmp_path: Path) -> None:
-    with pytest.raises(QuestionSetError, match="T-39"):
-        _load(tmp_path, [_changed(id="C1", category="C", intent="cv_skills")])
+def test_ac1_the_categories_c_and_d_take_their_own_gold(tmp_path: Path) -> None:
+    skills = [SKILL.format(f"{n:08d}-1111-4111-8111-111111111111") for n in range(3)]
+    question = _changed(
+        id="C1", category="C", intent="cv_skills", gold={"skill_uris": skills}, cv_ids=["cv-x"]
+    )
+
+    (loaded,) = _load(tmp_path, [question])
+
+    assert loaded.gold_skill_uris == tuple(skills)
+
+
+def test_ac1_a_job_gold_is_not_a_gold_of_category_c(tmp_path: Path) -> None:
+    with pytest.raises(QuestionSetError):
+        _load(tmp_path, [_changed(id="C1", category="C", intent="cv_skills", cv_ids=["cv-x"])])
 
 
 def test_ac1_a_broken_yaml_file_names_the_file(tmp_path: Path) -> None:

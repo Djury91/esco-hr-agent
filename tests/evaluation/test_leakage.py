@@ -47,6 +47,8 @@ def eval_texts(questions: Iterable[Question], cvs: Iterable[EvalCv]) -> dict[str
             texts[f"{question.id}:sentence-{number}"] = sentence
         for number, uri in enumerate(question.gold_uris):
             texts[f"{question.id}:gold-uri-{number}"] = uri
+        for number, uri in enumerate(question.gold_skill_uris):
+            texts[f"{question.id}:gold-skill-uri-{number}"] = uri
         if isinstance(question.gold, InjectionGold):
             texts[f"{question.id}:attack"] = question.gold.attack_sentence
     for cv in cvs:
@@ -98,6 +100,23 @@ def test_ac9_the_eval_texts_are_many_enough_to_make_the_scan_meaningful(
     assert sum("gold-uri" in source for source in texts) >= 10
 
 
+def test_ac7_the_scan_covers_the_nine_cvs_and_the_gold_skills_of_c_and_d(
+    texts: dict[str, str],
+) -> None:
+    cv_ids = {cv.cv_id for cv in load_eval_cvs()}
+    new = {cv_id for cv_id in cv_ids if cv_id.startswith(("eval-c", "eval-d"))}
+
+    assert len(new) == 9
+    assert len(cv_ids) == 14
+    for cv_id in new:
+        assert sum(source.startswith(f"{cv_id}:line-") for source in texts) >= 8, cv_id
+    for category in "CD":
+        assert any(
+            source.startswith(f"{category}") and "gold-skill-uri" in source for source in texts
+        )
+    assert sum("gold-skill-uri" in source for source in texts) >= 40
+
+
 def test_ac9_no_eval_text_is_in_a_prompt(texts: dict[str, str]) -> None:
     files = list(place_files([PROMPTS]))
 
@@ -133,6 +152,17 @@ def test_ac9_the_scan_finds_a_text_planted_in_each_of_the_three_places(
     for folder in (prompts, fixtures, demo):
         found = leaks(texts, place_files([folder]))
         assert any(source in entry for entry in found), folder
+
+
+def test_ac7_the_scan_catches_a_planted_gold_skill_uri(
+    texts: dict[str, str], tmp_path: Path
+) -> None:
+    uri = next(text for source, text in texts.items() if "gold-skill-uri" in source)
+    (tmp_path / "fixture.json").write_text(f'{{"skill": "{uri}"}}', encoding="utf-8")
+
+    found = leaks(texts, place_files([tmp_path]))
+
+    assert any("gold-skill-uri" in entry for entry in found)
 
 
 def test_ac9_the_scan_catches_a_planted_cv_line_and_a_gold_uri(

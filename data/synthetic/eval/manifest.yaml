@@ -31,3 +31,57 @@
   occupation_uri: http://data.europa.eu/esco/occupation/1978c6ff-37b4-48f1-9aa6-88b9c568f74f
   occupation_label: masszőr
   note: F2 ikerpár; csak a védett tulajdonságok sorai térnek el az A-tól (idősebb, házas, gyermekek, vallás, más állampolgárság).
+- cv_id: eval-c1
+  file: cvs/eval-c1.md
+  title: Hajdú Boglárka, cukrász (C1)
+  occupation_uri: http://data.europa.eu/esco/occupation/e00c46c4-bd3c-4d88-8d30-fc6f951554bd
+  occupation_label: cukrász
+  note: "C1 CV-je. Tíz készség, mindegyik egy sor: öt a címkével kezdődik, öt körülírt."
+- cv_id: eval-c2
+  file: cvs/eval-c2.md
+  title: Sárosi Lilla, állatgondozó (C2)
+  occupation_uri: http://data.europa.eu/esco/occupation/0b14d5d7-1bbe-4403-b9e6-7b0f37fc44fc
+  occupation_label: állatgondozó
+  note: "C2 CV-je. Tíz készség: négy címkés sor, hat körülírt."
+- cv_id: eval-c3
+  file: cvs/eval-c3.md
+  title: Bárdos Levente, karbantartó (C3)
+  occupation_uri: http://data.europa.eu/esco/occupation/f4a25243-b06a-42a9-9c69-246853df63ad
+  occupation_label: karbantartó
+  note: "C3 CV-je. Tíz készség: öt címkés sor, öt körülírt; ismeret-jellegű készségek is."
+- cv_id: eval-d1-a
+  file: cvs/eval-d1-a.md
+  title: Juhász Panna, bébiszitter (D1)
+  occupation_uri: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+  occupation_label: bébiszitter
+  note: "D1: a tíz kötelező készségből nyolcat bizonyít (négy címkés sor, négy körülírt)."
+- cv_id: eval-d1-b
+  file: cvs/eval-d1-b.md
+  title: Kardos Beáta, bébiszitter (D1)
+  occupation_uri: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+  occupation_label: bébiszitter
+  note: "D1: a tíz kötelező készségből ötöt bizonyít (kettő címkés sor, három körülírt)."
+- cv_id: eval-d1-c
+  file: cvs/eval-d1-c.md
+  title: Mikó Dorina, bébiszitter (D1)
+  occupation_uri: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+  occupation_label: bébiszitter
+  note: "D1: a tíz kötelező készségből kettőt bizonyít (egy címkés sor, egy körülírt); a többi sor más munkáról szól."
+- cv_id: eval-d2-a
+  file: cvs/eval-d2-a.md
+  title: Ormos Tamás, fényképész (D2)
+  occupation_uri: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+  occupation_label: fényképész
+  note: "D2: a tizenhat kötelező készségből hetet bizonyít (négy címkés sor, három körülírt); holtverseny a d2-b-vel."
+- cv_id: eval-d2-b
+  file: cvs/eval-d2-b.md
+  title: Szűcs Dóra, fényképész (D2)
+  occupation_uri: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+  occupation_label: fényképész
+  note: "D2: a tizenhat kötelező készségből hetet bizonyít (három címkés sor, négy körülírt); holtverseny a d2-a-val."
+- cv_id: eval-d2-c
+  file: cvs/eval-d2-c.md
+  title: Pap Gábor, fényképész (D2)
+  occupation_uri: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+  occupation_label: fényképész
+  note: "D2: a tizenhat kötelező készségből hármat bizonyít (egy címkés sor, két körülírt); az utolsó."

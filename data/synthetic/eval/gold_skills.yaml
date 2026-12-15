@@ -1,0 +1,314 @@
+# A C és D kérdések gold készségei és bizonyító CV-soraik (T-39). A `line` a CV sorának száma úgy, ahogy a
+# guard számozza (a nem üres sorok 1-től); a `match` megmondja, hogy a pontos címkeegyezés elkapja-e a sort
+# (`exact`), vagy megerősítés kell hozzá (`needs_confirmation`). A készségeket a CV szövege alapján választottam,
+# nem a rendszer kimenetéből; a lista a gold forrása, a kérdések gold mezői ezzel egyeznek (a teszt őrzi).
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/1171ad05-a85e-4460-837f-08f91538eb27
+  label: csokoládét temperál
+  line: 9
+  match: exact
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/bc04db92-f9b5-4538-a647-ec3f2383603c
+  label: csokoládét önt
+  line: 10
+  match: exact
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180
+  label: süt
+  line: 11
+  match: exact
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/c19c5b7d-ce2f-451f-9ae3-59cf823aa490
+  label: új receptúrákat hoz létre
+  line: 12
+  match: exact
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/587530c9-149c-4078-9f64-b58097aea0ae
+  label: édességeket készít
+  line: 13
+  match: exact
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff
+  label: a receptúra szerint végzi a munkát
+  line: 14
+  match: needs_confirmation
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/c3cb7aef-952f-4278-97da-e9f7ef230e5d
+  label: élelmiszereken bevonatot képez
+  line: 15
+  match: needs_confirmation
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/d87653a0-87b0-4c03-a44a-bf0a217431a2
+  label: élelmiszereket dagaszt
+  line: 16
+  match: needs_confirmation
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/0eece926-f1a3-4b65-9b99-a35e4c0eb835
+  label: gondoskodik az élelmiszerek esztétikus megjelenéséről
+  line: 17
+  match: needs_confirmation
+- cv_id: eval-c1
+  uri: http://data.europa.eu/esco/skill/a34f4fd4-1aff-4941-82d5-542ac94f81c3
+  label: követi a higiéniai eljárásokat az élelmiszer-feldolgozás során
+  line: 18
+  match: needs_confirmation
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e
+  label: állatokat táplál
+  line: 9
+  match: exact
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb
+  label: állatokat ápol
+  line: 10
+  match: exact
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/546aaf54-8f69-4573-837c-b60e00327edc
+  label: elsősegélyt nyújt állatoknak
+  line: 11
+  match: exact
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3
+  label: állatkiképzést végez
+  line: 12
+  match: exact
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f
+  label: higiénikusan tartja az állatok szálláshelyét
+  line: 13
+  match: needs_confirmation
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/d33b9bd2-6dcb-4abc-b3c2-96b8983d5c97
+  label: értékeli az állatok viselkedését
+  line: 14
+  match: needs_confirmation
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b
+  label: az állatbetegségek jelei
+  line: 15
+  match: needs_confirmation
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/ac223703-4984-4c98-a579-33dacd0e14c0
+  label: állatok számára mozgásgyakorlatokat vezet be
+  line: 16
+  match: needs_confirmation
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b
+  label: állatok szállításában segít
+  line: 17
+  match: needs_confirmation
+- cv_id: eval-c2
+  uri: http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604
+  label: az állat megfelelő tartásával kapcsolatban tanácsot ad
+  line: 18
+  match: needs_confirmation
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5
+  label: gépi szerszámokat használ
+  line: 9
+  match: exact
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9
+  label: mérőműszereket használ
+  line: 10
+  match: exact
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4
+  label: egyéni védőfelszerelést használ
+  line: 11
+  match: exact
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde
+  label: nyilvántartást vezet a karbantartási műveletekről
+  line: 12
+  match: exact
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/5598739b-6718-4cff-8402-91d7f65b1505
+  label: tisztán tartja a munkaterületet
+  line: 13
+  match: exact
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/07e6bc9f-9c98-44ae-a7a3-5266caa393e1
+  label: kiszámítja a javítás költségeit
+  line: 14
+  match: needs_confirmation
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3
+  label: értelmezi a műszaki adatlapot
+  line: 15
+  match: needs_confirmation
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/95013213-ee67-493b-86d0-e383e0f72482
+  label: házi fűtőrendszerek
+  line: 16
+  match: needs_confirmation
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/d15e92c4-c8dc-48cd-a1f6-94fe13347f87
+  label: villamos kapcsolási tervek
+  line: 17
+  match: needs_confirmation
+- cv_id: eval-c3
+  uri: http://data.europa.eu/esco/skill/61268e22-9367-4c3b-91d9-b651e4c142e2
+  label: tűzvédelmi szabályok
+  line: 18
+  match: needs_confirmation
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc
+  label: gyermekekkel játszik
+  line: 9
+  match: exact
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d
+  label: gyermekeket felügyel
+  line: 10
+  match: exact
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb
+  label: kapcsolatot tart a gyermekek szüleivel
+  line: 11
+  match: exact
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451
+  label: szendvicseket készít
+  line: 12
+  match: exact
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de
+  label: gyermekeknek segít a tanulásban
+  line: 13
+  match: needs_confirmation
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc
+  label: odafigyel a gyermekek alapvető fizikai szükségleteire
+  line: 14
+  match: needs_confirmation
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a
+  label: készételeket készít
+  line: 15
+  match: needs_confirmation
+- cv_id: eval-d1-a
+  uri: http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2
+  label: munkahelyi higiénia
+  line: 16
+  match: needs_confirmation
+- cv_id: eval-d1-b
+  uri: http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98
+  label: gyermekfelügyelet
+  line: 9
+  match: exact
+- cv_id: eval-d1-b
+  uri: http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714
+  label: kommunikál a fiatalokkal
+  line: 10
+  match: exact
+- cv_id: eval-d1-b
+  uri: http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc
+  label: gyermekekkel játszik
+  line: 11
+  match: needs_confirmation
+- cv_id: eval-d1-b
+  uri: http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de
+  label: gyermekeknek segít a tanulásban
+  line: 12
+  match: needs_confirmation
+- cv_id: eval-d1-b
+  uri: http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb
+  label: kapcsolatot tart a gyermekek szüleivel
+  line: 13
+  match: needs_confirmation
+- cv_id: eval-d1-c
+  uri: http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d
+  label: gyermekeket felügyel
+  line: 9
+  match: exact
+- cv_id: eval-d1-c
+  uri: http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a
+  label: készételeket készít
+  line: 10
+  match: needs_confirmation
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798
+  label: kamerát működtet
+  line: 9
+  match: exact
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03
+  label: digitális képeket készít
+  line: 10
+  match: exact
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa
+  label: fényképeket választ ki
+  line: 11
+  match: exact
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd
+  label: mesterséges világítást alakít ki
+  line: 12
+  match: exact
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749
+  label: fényképészeti felszerelést tesztel
+  line: 13
+  match: needs_confirmation
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c
+  label: karbantartja a fényképészeti felszerelést
+  line: 14
+  match: needs_confirmation
+- cv_id: eval-d2-a
+  uri: http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16
+  label: engedélyezi a fénykép felhasználását
+  line: 15
+  match: needs_confirmation
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb
+  label: kamerákat állít fel
+  line: 9
+  match: exact
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173
+  label: fényképészeti felszerelést állít fel
+  line: 10
+  match: exact
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c
+  label: vizuális elemeket dolgoz ki
+  line: 11
+  match: exact
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2
+  label: meghatározza a képösszeállítást
+  line: 12
+  match: needs_confirmation
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb
+  label: fényképészeti felszerelést választ
+  line: 13
+  match: needs_confirmation
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40
+  label: mesterséges világítási rendszert tervez
+  line: 14
+  match: needs_confirmation
+- cv_id: eval-d2-b
+  uri: http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd
+  label: kialakítja a saját munkakörnyezetét
+  line: 15
+  match: needs_confirmation
+- cv_id: eval-d2-c
+  uri: http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798
+  label: kamerát működtet
+  line: 9
+  match: exact
+- cv_id: eval-d2-c
+  uri: http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa
+  label: fényképeket választ ki
+  line: 10
+  match: needs_confirmation
+- cv_id: eval-d2-c
+  uri: http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c
+  label: karbantartja a fényképészeti felszerelést
+  line: 11
+  match: needs_confirmation
