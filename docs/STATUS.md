@@ -61,7 +61,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-41 | Értékelő mérőszámok, Wilson-intervallum, jelentés (F4, 3. szelet, solo) | M | T-40 | done (2026-12-15) | `feat/cs-16-ertekelo-futtato` | 2026-12-15, csomag-átnézés után |
 | T-42 | Visszakeresési értékelés a félretett félen és az LLM nélküli ablációk (F4, 3. szelet, solo) | M | T-12, T-13, T-41 | done (2026-12-15) | `feat/cs-16-ertekelo-futtato` | 2026-12-15, csomag-átnézés után |
 | T-43 | A B módszer mint a megerősítési lista második forrása, ablációs kód (ha marad idő, solo) | S | T-18, T-41 | new | `feat/t-43-b-modszer-ablacio` | – |
-| T-44 | Az értékelés lefuttatása: orákulum, három alapfutás, qwen3-abláció (F4, 3. szelet, solo) | S | T-37, T-41, T-42 | new | `feat/t-44-ertekeles-futtatasa` | – |
+| T-44 | Az értékelés lefuttatása: orákulum, három alapfutás, qwen3-abláció (F4, 3. szelet, solo) | S | T-37, T-41, T-42 | in_progress (a kód kész; a futás éjjel és szerdán) | `feat/t-44-ertekeles-futtatasa` | – |
 | T-45 | Terheléses kliens: kéréskeverék, ember nélküli lépések, mérőszámok (F4, 3. szelet, solo) | M | T-24, T-29, T-33, T-36 | done (2026-12-15) | `feat/cs-17-terheles-kliens` | – |
 | T-46 | Terheléses mátrix, kalibrációs becslés, jelentés és a két kapcsoló szabálya (F4, 3. szelet, solo) | M | T-37, T-45 | done (2026-12-15) | `feat/cs-17-terheles-kliens` | – |
 | T-47 | A terheléses teszt lefuttatása és a jelentés (F4, 3. szelet, solo) | S | T-44, T-46 | new | `feat/t-47-terheles-futtatasa` | – |
