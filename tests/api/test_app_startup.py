@@ -29,13 +29,14 @@ def test_the_lifespan_builds_the_parts(world: World, app_client: TestClient) -> 
 
     deps = runtime.readiness.deps
     assert isinstance(deps, Deps)
-    assert deps.features == {"job_profile", "cv_match", "cv_skills"}
+    assert deps.features == {"job_profile", "cv_match", "cv_skills", "interview_prep"}
     assert deps.raw_store is runtime.store
     assert deps.extraction_cache is runtime.cache
     assert deps.catalogue.release == "v1.2.1"
     assert isinstance(runtime.checkpointer, AsyncSqliteSaver)
     assert (world.state_dir / "checkpoints.sqlite").is_file()
     assert (world.state_dir / "cv_store.sqlite").is_file()
+    assert (world.state_dir / "outbox.sqlite").is_file()
 
 
 def test_the_checkpointer_restores_our_own_types_in_strict_mode(app_client: TestClient) -> None:

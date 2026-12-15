@@ -7,6 +7,7 @@ starts the app with the mock LLM over that world and waits until `/ready` says y
 
 import asyncio
 import hashlib
+import shutil
 import time
 from collections.abc import Callable, Coroutine, Iterator
 from contextlib import contextmanager
@@ -53,6 +54,7 @@ TEST_SPEC = ModelSpec(
     ),
 )
 POLL_S = 0.01
+CALENDAR_SOURCE = Path(__file__).resolve().parents[2] / "data" / "synthetic" / "calendars"
 
 
 class FakeClock:
@@ -122,6 +124,10 @@ def build_world(tmp_path: Path) -> World:
     for path, content in TEST_FILES.items():
         (folder / path).parent.mkdir(parents=True, exist_ok=True)
         (folder / path).write_bytes(content)
+    calendars = data_dir / "synthetic" / "calendars"  # the synthetic ones of the repository (T-33)
+    calendars.mkdir(parents=True)
+    for source in sorted(CALENDAR_SOURCE.glob("*.yaml")):
+        shutil.copy(source, calendars / source.name)
     embedder = HashEmbedder()
     client = QdrantClient(":memory:")
     store = VectorStore(client, embedder_collection_name(MINI_RELEASE, embedder))

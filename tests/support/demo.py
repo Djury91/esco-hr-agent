@@ -13,13 +13,14 @@ from typing import Any
 from langgraph.checkpoint.memory import InMemorySaver
 
 from esco_hr_agent.config import RagConstants, Settings
-from esco_hr_agent.domain import ChatRequest, OccupationRef
+from esco_hr_agent.domain import ChatRequest, Intent, OccupationRef
 from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.extraction.extract import extract
 from esco_hr_agent.extraction.normalise import normalise_mentions
 from esco_hr_agent.extraction.rows import build_rows
 from esco_hr_agent.graph.build import MainGraph, build_graph
 from esco_hr_agent.graph.checkpoint import checkpoint_serializer
+from esco_hr_agent.llm.base import LlmRequest, RawChat
 from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.llm.demo_mock import DemoMockBackend
 from esco_hr_agent.rag.search import make_search_esco
@@ -104,3 +105,67 @@ async def confirmed_essentials(
     rows = build_rows(cv, mentions, occupation, (), catalogue)
     confirmed = sum(1 for row in rows if row.required and row.state == "confirmed")
     return confirmed, len(extracted.calls)
+
+
+# --- the interview on the demo mock (T-33 AC-15) -----------------------------------------------
+
+INTERVIEW_FEATURES: frozenset[Intent] = frozenset({*CV_MATCH_FEATURES, "interview_prep"})
+
+
+class RecordingDemoMock(DemoMockBackend):
+    """The demo mock that remembers the names of the prompts it was asked, in order."""
+
+    def __init__(self) -> None:
+        self.prompts: list[str] = []
+
+    async def chat(self, request: LlmRequest, json_schema: dict[str, Any] | None) -> RawChat:
+        self.prompts.append(request.prompt_name)
+        return await super().chat(request, json_schema)
+
+
+@dataclass(frozen=True)
+class DemoInterviewRig:
+    """The main graph on the demo mock with `interview_prep` on; `raw` holds message and CVs."""
+
+    graph: MainGraph
+    raw: InMemoryRawStore
+    backend: RecordingDemoMock
+
+
+def make_demo_interview_rig(catalogue: Catalogue) -> DemoInterviewRig:
+    """Like `make_demo_rig`, with the interview on, and the default outbox, calendars and clock."""
+    backend = RecordingDemoMock()
+    client = LLMClient(backend)
+    search = make_search_esco(
+        retriever=FakeRetriever({"szakács": STRONG_ANSWER}, default=RetrievalOutput(hits=())),
+        catalogue=catalogue,
+        llm=client,
+        rag=RagConstants(),
+    )
+    raw = InMemoryRawStore()
+    deps = build_deps(
+        llm=client,
+        catalogue=catalogue,
+        search=search,
+        raw_store=raw,
+        settings=Settings(app_mode="test"),
+        features=INTERVIEW_FEATURES,
+    )
+    return DemoInterviewRig(
+        build_graph(deps, InMemorySaver(serde=checkpoint_serializer())), raw, backend
+    )
+
+
+async def run_demo_interview(
+    rig: DemoInterviewRig, message: str, occupation_uri: str, cvs: dict[str, str] | None = None
+) -> dict[str, Any]:
+    """Run the request with the occupation of the session already chosen (the demo plan has no
+    job title for an interview, so the session must know the position)."""
+    rig.raw.put("msg-1", message)
+    for cv_id, text in (cvs or {}).items():
+        rig.raw.put(cv_id, text)
+    request = ChatRequest(
+        message_ref="msg-1", cv_ids=tuple(cvs or {}), session_occupation_uri=occupation_uri
+    )
+    result: dict[str, Any] = await rig.graph.ainvoke({"request": request}, config("demo-interview"))
+    return result

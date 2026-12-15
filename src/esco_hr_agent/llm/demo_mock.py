@@ -2,9 +2,9 @@
 
 It lets the product run end to end in the `demo` and `loadtest` modes without a model. Every
 answer comes from a plain rule that reads only the labelled blocks of `request.user`
-(`<message>`, `<query>`, `<cv>`, `<facts>`); the system prompt and the text outside the blocks
-are never read. A block is data: `tagged` turns `<` and `>` in it into angle quotes, so it cannot
-close its block, and a rule never follows an instruction in it beyond its own keywords.
+(`<message>`, `<query>`, `<cv>`, `<facts>`, `<skills>`); the system prompt and the text outside
+the blocks are never read. A block is data: `tagged` turns `<` and `>` in it into angle quotes, so
+it cannot close its block, and a rule never follows an instruction in it beyond its own keywords.
 
 The answers are not model answers and are not shown as such: the digest names the rule set, so
 the extraction cache never mixes them with the answers of a real model. Change a rule, raise the
@@ -233,6 +233,29 @@ def _summary(user: str) -> str:
     return ""
 
 
+# --- interview_questions.v1 ----------------------------------------------------------------------
+
+_SKILL_LINE: Final = re.compile(r"(\d{1,9})\. (.+)")
+_MAX_ASKED: Final = 5
+_MAX_LABEL_CHARS: Final = 150
+
+
+def _questions(user: str) -> str:
+    """One simple question for each numbered skill of the `<skills>` block, in its order.
+
+    The name of the skill is data: it is put into the question as it stands (the block has
+    already turned its angle brackets into quotes) and is never read as an instruction.
+    """
+    questions: list[dict[str, Any]] = []
+    for raw in _block(user, "skills").split("\n"):
+        found = _SKILL_LINE.fullmatch(raw.strip())
+        if found is not None and len(questions) < _MAX_ASKED:
+            label = found[2][:_MAX_LABEL_CHARS].rstrip(" .")
+            text = f"Mesélne egy példát arra, hogyan dolgozott már a következővel: {label}?"
+            questions.append({"n": int(found[1]), "question": text})
+    return json.dumps({"questions": questions}, ensure_ascii=False)
+
+
 # --- the backend ---------------------------------------------------------------------------------
 
 _RULES: Final[dict[str, Callable[[str], str]]] = {
@@ -240,6 +263,7 @@ _RULES: Final[dict[str, Callable[[str], str]]] = {
     "rewrite_query.v1": _rewrite,
     "extract_skills.v3": _extract,
     "summary.v1": _summary,
+    "interview_questions.v1": _questions,
 }
 
 

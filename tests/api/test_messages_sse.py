@@ -101,7 +101,7 @@ def test_ac1_the_cvs_default_to_all_of_the_session_and_the_rest_of_the_body_reac
         assert request.confirmations == (confirmation,)
         assert request.intent_hint == "cv_match" and request.reselect is False
 
-        options = {"interviewers": ["Anna", "Bence"], "duration_min": 45}
+        options = {"interviewers": ["Interjúztató A", "Interjúztató B"], "duration_min": 45}
         named = send(
             client,
             session_id,
@@ -113,7 +113,7 @@ def test_ac1_the_cvs_default_to_all_of_the_session_and_the_rest_of_the_body_reac
         request = graph_values(client, thread_of(named))["request"]
         assert request.cv_ids == (second,)  # named, and a repeated id counts once
         assert request.interview_options.duration_min == 45
-        assert request.interview_options.interviewers == ("Anna", "Bence")
+        assert request.interview_options.interviewers == ("Interjúztató A", "Interjúztató B")
         assert [e.data["candidate"]["cv_id"] for e in named if e.name == "candidate"] == [second]
 
 
@@ -146,7 +146,7 @@ def test_ac2_a_cv_match_streams_every_kind_of_event_with_its_named_fields(world:
         },
         "rag": {"thread_id", "query", "kind", "verdict", "attempts"},
         "candidate": {"thread_id", "candidate"},
-        "final": {"thread_id", "status", "answer", "errors"},
+        "final": {"thread_id", "status", "answer", "errors", "interview"},
     }
     assert len({event.data["thread_id"] for event in events}) == 1
     assert names(events)[-1] == "final"

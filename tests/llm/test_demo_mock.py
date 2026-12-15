@@ -416,7 +416,7 @@ async def test_ac10_a_long_fact_list_is_answered_in_linear_time() -> None:
 
 
 @pytest.mark.parametrize(
-    "name", ["interview_questions.v1", "plan.v2", "warm_up", "", "repair_json.v1"]
+    "name", ["interview_questions.v2", "plan.v2", "warm_up", "", "repair_json.v1"]
 )
 async def test_ac10_an_unknown_prompt_name_raises_unscripted_call(name: str) -> None:
     with pytest.raises(UnscriptedCall):

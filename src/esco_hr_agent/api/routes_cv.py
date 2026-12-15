@@ -25,6 +25,7 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 
 from esco_hr_agent.api.cv_store import SessionFull, UnknownSession
 from esco_hr_agent.api.deps import (
+    BODY_TOO_BIG,
     MAX_BODY_BYTES,
     UNKNOWN_SESSION,
     LiveSession,
@@ -62,7 +63,6 @@ _WRONG_TYPE = (
     "Csak text/plain, application/json, application/pdf vagy multipart/form-data fogadható."
 )
 _TOO_BIG_PDF = "A PDF legfeljebb 2 MB lehet."
-_TOO_BIG_TEXT = "A kérés törzse legfeljebb 1 MB lehet."
 
 
 class _JsonUpload(BaseModel):
@@ -96,7 +96,7 @@ async def _document(request: Request, runtime: Runtime) -> CvText:
         return CvText(text=_text_of(await read_body(request), kind), pages=1)
     if kind not in (_PDF, _FORM):
         raise HTTPException(status_code=415, detail=_WRONG_TYPE)
-    data = await (_form_file(request) if kind == _FORM else _limited_body(request, MAX_PDF_BYTES))
+    data = await (_form_file(request) if kind == _FORM else _pdf_body(request))
     if len(data) > (MAX_PDF_BYTES if data.startswith(_PDF_START) else MAX_BODY_BYTES):
         raise _too_big(data)
     try:
@@ -108,25 +108,8 @@ async def _document(request: Request, runtime: Runtime) -> CvText:
 
 def _too_big(data: bytes) -> HTTPException:
     return HTTPException(
-        status_code=413, detail=_TOO_BIG_PDF if data.startswith(_PDF_START) else _TOO_BIG_TEXT
+        status_code=413, detail=_TOO_BIG_PDF if data.startswith(_PDF_START) else BODY_TOO_BIG
     )
-
-
-async def _limited_chunks(request: Request, limit: int) -> AsyncGenerator[bytes, None]:
-    """The body chunk by chunk; a chunk over `limit` is a 413 and nothing more is read."""
-    declared = request.headers.get("content-length", "")
-    if declared.isdigit() and int(declared) > limit:
-        raise HTTPException(status_code=413, detail=_TOO_BIG_PDF)
-    seen = 0
-    async for chunk in request.stream():
-        seen += len(chunk)
-        if seen > limit:
-            raise HTTPException(status_code=413, detail=_TOO_BIG_PDF)
-        yield chunk
-
-
-async def _limited_body(request: Request, limit: int) -> bytes:
-    return b"".join([chunk async for chunk in _limited_chunks(request, limit)])
 
 
 class _InMemoryParser(MultiPartParser):
@@ -135,9 +118,18 @@ class _InMemoryParser(MultiPartParser):
     spool_max_size = MAX_PDF_BYTES + _FORM_OVERHEAD
 
 
+async def _pdf_body(request: Request) -> bytes:
+    return await read_body(request, MAX_PDF_BYTES, _TOO_BIG_PDF)
+
+
+async def _in_one_chunk(body: bytes) -> AsyncGenerator[bytes, None]:
+    yield body
+
+
 async def _form_file(request: Request) -> bytes:
     """The bytes of the one `file` field of a multipart body; anything else in it is a 422."""
-    stream = _limited_chunks(request, MAX_PDF_BYTES + _FORM_OVERHEAD)
+    body = await read_body(request, MAX_PDF_BYTES + _FORM_OVERHEAD, _TOO_BIG_PDF)
+    stream = _in_one_chunk(body)
     parser = _InMemoryParser(
         request.headers, stream, max_files=1, max_fields=0, max_part_size=_FORM_OVERHEAD
     )

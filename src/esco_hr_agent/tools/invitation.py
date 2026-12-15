@@ -28,7 +28,7 @@ from esco_hr_agent.tools.outbox import Letter, Outbox
 ApprovalReason = Literal["no_decision", "rejected", "hash_mismatch", "draft_changed"]
 EditProblem = Literal["empty", "not_encodable", "time_line_changed"]
 
-_PLACEHOLDER: Final = "[EMAIL_1]"
+RECIPIENT_PLACEHOLDER: Final = "[EMAIL_1]"
 _SUBJECT: Final = "Meghívó interjúra"
 _NO_PLACE: Final = "A helyszínről külön egyeztetünk."
 _TIME_LABEL: Final = "időpont:"
@@ -84,7 +84,7 @@ def draft_invitation(
         cv_id=cv_id,
         subject=f"{_SUBJECT}: {label}",
         body=body,
-        recipient_placeholder=_PLACEHOLDER,
+        recipient_placeholder=RECIPIENT_PLACEHOLDER,
         slot=slot,
         draft_hash="",
     )
@@ -120,11 +120,16 @@ def with_body(draft: InvitationDraft, body: str) -> InvitationDraft:
 
 
 def edited_body_problem(draft: InvitationDraft, body: str) -> EditProblem | None:
-    """Why `body` cannot be the letter of `draft` after an edit, or `None` if it can.
+    """Why `body` cannot be the letter of `draft` after an edit, or `None` if it can."""
+    return edit_problem(draft.body, body)
+
+
+def edit_problem(original: str, body: str) -> EditProblem | None:
+    """Why `body` cannot replace the letter `original`, or `None` if it can.
 
     It must have text and be encodable (a lone surrogate is not). The time line is the one fact the
     code has checked against the calendars (Q119), so the letter must keep exactly the lines that
-    start with "Időpont:" of the draft: not changed, not removed, no second one. A line counts
+    start with "Időpont:" of the original: not changed, not removed, no second one. A line counts
     whatever its case, the spaces before it and the hidden characters in it.
     """
     if not body.strip():
@@ -133,7 +138,7 @@ def edited_body_problem(draft: InvitationDraft, body: str) -> EditProblem | None
         body.encode("utf-8")
     except UnicodeEncodeError:
         return "not_encodable"
-    return None if _time_lines(body) == _time_lines(draft.body) else "time_line_changed"
+    return None if _time_lines(body) == _time_lines(original) else "time_line_changed"
 
 
 def _time_lines(body: str) -> list[str]:

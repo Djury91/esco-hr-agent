@@ -43,6 +43,7 @@ RUN_BUSY = "Ebben a munkamenetben már fut egy kérés."
 SHUTTING_DOWN = "A szolgáltatás leáll, kérlek próbáld újra később."
 #: a request body may be 1 MB at most; the framework has no limit of its own
 MAX_BODY_BYTES: Final = 1024 * 1024
+BODY_TOO_BIG: Final = "A kérés törzse legfeljebb 1 MB lehet."
 
 
 @dataclass(frozen=True, slots=True)
@@ -272,18 +273,20 @@ def refusal(error: RunRefused) -> HTTPException:
     return HTTPException(status_code=404, detail=UNKNOWN_SESSION)
 
 
-async def read_body(request: Request) -> bytes:
-    """The body, chunk by chunk, up to `MAX_BODY_BYTES`; a longer one is 413."""
+async def read_body(
+    request: Request, limit: int = MAX_BODY_BYTES, too_big: str = BODY_TOO_BIG
+) -> bytes:
+    """The body, chunk by chunk, up to `limit` bytes; a longer one is 413 with the text `too_big`.
+
+    The reading stops at the first chunk over the limit, and a declared length over it is refused
+    before any chunk is taken.
+    """
     declared = request.headers.get("content-length", "")
-    if declared.isdigit() and int(declared) > MAX_BODY_BYTES:
-        raise _too_big()
+    if declared.isdigit() and int(declared) > limit:
+        raise HTTPException(status_code=413, detail=too_big)
     body = bytearray()
     async for chunk in request.stream():
         body += chunk
-        if len(body) > MAX_BODY_BYTES:
-            raise _too_big()
+        if len(body) > limit:
+            raise HTTPException(status_code=413, detail=too_big)
     return bytes(body)
-
-
-def _too_big() -> HTTPException:
-    return HTTPException(status_code=413, detail="A kérés törzse legfeljebb 1 MB lehet.")

@@ -9,7 +9,7 @@ base, `StreamEvent`, so that the encoder needs nothing but the class.
 
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Any, ClassVar, Literal, Self
+from typing import Any, ClassVar, Final, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -20,19 +20,31 @@ from esco_hr_agent.domain import (
     Comparison,
     ErrorEvent,
     InterviewOptions,
+    InterviewPack,
+    InterviewQuestion,
     MaskedCv,
     Plan,
     RunStatus,
     SchedulingConstraints,
+    SendReceipt,
     SkillGapResult,
     SkillRow,
+    Slot,
 )
+from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.esco.links import portal_link
 from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, PreferredLabel
-from esco_hr_agent.graph.render import Suggestion, is_skills_only, suggestions_of, unmatched_of
+from esco_hr_agent.graph.render import (
+    Suggestion,
+    is_skills_only,
+    suggestions_of,
+    unmatched_of,
+    vetted_suggestions,
+)
 from esco_hr_agent.llm.base import LlmCallRecord, ServerError
 from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
 from esco_hr_agent.retrieval.base import QueryVariants
+from esco_hr_agent.tools.outbox import OutboxEntry
 from esco_hr_agent.tools.questions import template_question
 from esco_hr_agent.trace import TraceEvent
 
@@ -99,13 +111,45 @@ class _Request(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
 
 
+MAX_INTERVIEWERS: Final = 5
+MAX_HIGHLIGHTED: Final = 5
+MIN_DURATION_MIN: Final = 15
+MAX_DURATION_MIN: Final = 240
+#: the longest letter a user may send back from the approval
+MAX_EDITED_BODY: Final = 5000
+
+
+class InterviewOptionsBody(_Request):
+    """The interview wishes of a message. The names of the interviewers are checked against the
+    calendars of the server by the route; the rest is checked here, strictly (a duration that
+    is not positive breaks the finder, a huge one overflows it)."""
+
+    interviewers: list[str] = Field(default_factory=list, max_length=MAX_INTERVIEWERS)
+    duration_min: int = Field(default=60, ge=MIN_DURATION_MIN, le=MAX_DURATION_MIN)
+    highlighted: list[str] = Field(default_factory=list, max_length=MAX_HIGHLIGHTED)
+
+    @field_validator("interviewers")
+    @classmethod
+    def _each_once(cls, names: list[str]) -> list[str]:
+        if len(set(names)) != len(names):
+            raise ValueError("an interviewer is named twice")
+        return names
+
+    def as_options(self) -> InterviewOptions:
+        return InterviewOptions(
+            interviewers=tuple(self.interviewers),
+            duration_min=self.duration_min,
+            highlighted=tuple(self.highlighted),
+        )
+
+
 class MessageBody(_Request):
     """`POST /v1/sessions/{id}/messages`; `cv_ids` left out means every CV of the session."""
 
     message: str
     cv_ids: list[str] | None = None
     intent_hint: IntentHint | None = None
-    interview_options: InterviewOptions | None = None
+    interview_options: InterviewOptionsBody | None = None
     reselect: bool = False
 
     @field_validator("message")
@@ -122,11 +166,22 @@ class ClarifyValue(_Request):
     choice: str
 
 
+class ApprovalValue(_Request):
+    """The decision on a draft: the hash it is about and, on approval, the edited letter.
+
+    The hash and the letter are checked against the open question before the run goes on.
+    """
+
+    decision: Literal["approve", "reject"]
+    draft_hash: str
+    edited_body: str | None = Field(default=None, max_length=MAX_EDITED_BODY)
+
+
 class ResumeBody(_Request):
     """`POST /v1/runs/{thread_id}/resume`: exactly one of the two values."""
 
     clarify: ClarifyValue | None = None
-    approval: dict[str, Any] | None = None
+    approval: ApprovalValue | None = None
 
     @model_validator(mode="after")
     def _exactly_one(self) -> Self:
@@ -388,8 +443,13 @@ class CandidateView(_Body):
     unmatched: list[UnmatchedView]
 
     @classmethod
-    def of(cls, candidate: CandidateAssessment) -> Self:
+    def of(cls, candidate: CandidateAssessment, catalogue: Catalogue | None = None) -> Self:
+        """The view; with a `catalogue`, a suggested skill it does not know is left out, as in the
+        text of the answer. Every view the API sends is built with the catalogue."""
         skills_only = is_skills_only(candidate)
+        suggestions = suggestions_of(candidate)
+        if catalogue is not None:
+            suggestions, _ = vetted_suggestions(catalogue, suggestions)
         return cls(
             cv_id=candidate.cv_id,
             alias=candidate.alias,
@@ -398,9 +458,7 @@ class CandidateView(_Body):
             drops=dict(candidate.drops),
             rows=[RowView.of(row) for row in candidate.rows],
             gap=GapView.of(candidate.gap) if candidate.gap is not None else None,
-            suggested=[SuggestedView.of(item) for item in suggestions_of(candidate)]
-            if skills_only
-            else [],
+            suggested=[SuggestedView.of(item) for item in suggestions] if skills_only else [],
             unmatched=[
                 UnmatchedView(text=item.text, line=item.line) for item in unmatched_of(candidate)
             ]
@@ -463,10 +521,11 @@ class ConfirmationsView(_Body):
         candidates: Sequence[CandidateAssessment],
         comparison: Comparison | None,
         warnings: Sequence[ConfirmationWarning],
+        catalogue: Catalogue,
     ) -> Self:
         return cls(
             occupation_uri=occupation_uri,
-            candidates=[CandidateView.of(candidate) for candidate in candidates],
+            candidates=[CandidateView.of(candidate, catalogue) for candidate in candidates],
             comparison=_comparison_rows(comparison),
             warnings=list(warnings),
         )
@@ -539,6 +598,102 @@ class ErrorView(_Body):
     @classmethod
     def of(cls, error: ErrorEvent) -> Self:
         return cls(code=error.code, node=error.node, message=error.message, fatal=error.fatal)
+
+
+class InterviewQuestionView(_Body):
+    """A question of the interview, with the skill it is about and who wrote it."""
+
+    skill_uri: str
+    skill_label: str
+    question: str
+    source: str
+
+    @classmethod
+    def of(cls, question: InterviewQuestion) -> Self:
+        return cls(
+            skill_uri=question.skill_uri,
+            skill_label=question.skill_label,
+            question=question.question,
+            source=question.source,
+        )
+
+
+class SlotView(_Body):
+    """A free time of the interviewers; `start` and `end` are ISO times, as in the approval."""
+
+    start: str
+    end: str
+    participants: list[str]
+
+    @classmethod
+    def of(cls, slot: Slot) -> Self:
+        return cls(
+            start=slot.start.isoformat(),
+            end=slot.end.isoformat(),
+            participants=list(slot.participants),
+        )
+
+
+class InterviewView(_Body):
+    """The sheet of the interview (T-36 draws it): never the letter, the address or a CV id.
+
+    `sent_at` is `None` until a letter has really been sent.
+    """
+
+    alias: str
+    questions: list[InterviewQuestionView]
+    pending_count: int
+    day_confirmation: str | None
+    slots: list[SlotView]
+    sent_at: datetime | None
+
+    @classmethod
+    def of(cls, pack: InterviewPack, receipt: SendReceipt | None) -> Self:
+        return cls(
+            alias=pack.candidate_alias,
+            questions=[InterviewQuestionView.of(question) for question in pack.questions],
+            pending_count=pack.pending_count,
+            day_confirmation=pack.day_confirmation,
+            slots=[SlotView.of(slot) for slot in pack.slots],
+            sent_at=receipt.sent_at if receipt is not None else None,
+        )
+
+
+class OutboxEntryView(_Body):
+    """A "sent" letter: the subject, the time, the receipt and the placeholder of the recipient.
+
+    The address, the text of the letter, the hash of the draft and the id of the CV stay out.
+    """
+
+    outbox_id: str
+    sent_at: datetime
+    subject: str
+    slot_start: datetime
+    slot_end: datetime
+    recipient_placeholder: str
+
+    @classmethod
+    def of(cls, entry: OutboxEntry, placeholder: str) -> Self:
+        return cls(
+            outbox_id=entry.outbox_id,
+            sent_at=entry.sent_at,
+            subject=entry.subject,
+            slot_start=entry.slot_start,
+            slot_end=entry.slot_end,
+            recipient_placeholder=placeholder,
+        )
+
+
+class OutboxView(_Body):
+    """`GET /v1/outbox`: the letters that were sent, oldest first."""
+
+    entries: list[OutboxEntryView]
+
+
+class InterviewersView(_Body):
+    """`GET /v1/interviewers`: the owners of the calendars, in the order of the files."""
+
+    interviewers: list[str]
 
 
 class PlanView(_Body):
@@ -681,6 +836,7 @@ class FinalEvent(StreamEvent):
     status: RunStatus
     answer: AnswerView
     errors: list[ErrorView]
+    interview: InterviewView | None
 
 
 class RunError(StreamEvent):

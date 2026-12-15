@@ -7,7 +7,7 @@ and what is unreadable is a Hungarian 422 with the reason.
 
 import logging
 import tempfile
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import Iterator
 from typing import Any
 
 import pytest
@@ -22,7 +22,6 @@ from support.pdf import (
 
 from api.api_rig import runtime_of
 from esco_hr_agent.api.deps import MAX_BODY_BYTES
-from esco_hr_agent.api.routes_cv import _limited_chunks
 from esco_hr_agent.graph import messages
 from esco_hr_agent.tools.cv_text import MAX_PDF_BYTES, MAX_PDF_PAGES
 
@@ -247,55 +246,7 @@ def test_a_multipart_body_far_over_the_limit_is_413_and_never_stored(
     assert cvs_of(app_client, session_id) == []
 
 
-class _Chunks:
-    """A request that counts how many chunks were taken from its stream."""
-
-    def __init__(self, count: int, size: int, declared: str | None = None) -> None:
-        self.headers = {} if declared is None else {"content-length": declared}
-        self.taken = 0
-        self._count, self._size = count, size
-
-    async def stream(self) -> AsyncIterator[bytes]:
-        for _ in range(self._count):
-            self.taken += 1
-            yield b"0" * self._size
-
-
-async def _drain(request: _Chunks, limit: int) -> list[bytes]:
-    stream: Any = request
-    return [chunk async for chunk in _limited_chunks(stream, limit)]
-
-
-async def test_the_limit_stops_the_reading_and_does_not_wait_for_the_end() -> None:
-    from fastapi import HTTPException
-
-    request = _Chunks(count=1000, size=1024)
-
-    with pytest.raises(HTTPException) as caught:
-        await _drain(request, 10 * 1024)
-
-    assert caught.value.status_code == 413
-    assert request.taken == 11  # the chunk that went over the limit was the last one taken
-
-
-async def test_the_limit_lets_through_exactly_what_it_allows() -> None:
-    request = _Chunks(count=10, size=1024)
-
-    chunks = await _drain(request, 10 * 1024)
-
-    assert sum(map(len, chunks)) == 10 * 1024
-
-
-async def test_a_declared_length_over_the_limit_is_refused_before_any_chunk() -> None:
-    from fastapi import HTTPException
-
-    request = _Chunks(count=3, size=10, declared=str(10 * 1024 + 1))
-
-    with pytest.raises(HTTPException) as caught:
-        await _drain(request, 10 * 1024)
-
-    assert caught.value.status_code == 413
-    assert request.taken == 0
+# the limit of the reader itself is tested in `test_body_limits.py` (T-33 step B)
 
 
 # --- the form: one file, in memory ---------------------------------------------------------------

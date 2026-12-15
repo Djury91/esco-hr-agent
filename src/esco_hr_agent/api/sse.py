@@ -36,6 +36,7 @@ from esco_hr_agent.api.schemas import (
     RagEvent,
     StreamEvent,
 )
+from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.trace import TraceEvent
 
 PING: Final = ": ping\n\n"
@@ -50,8 +51,9 @@ def encode(event: StreamEvent) -> str:
 class EventTranslator:
     """Turns the chunks of one run into events; remembers the names of the tasks it saw."""
 
-    def __init__(self, thread_id: str) -> None:
+    def __init__(self, thread_id: str, catalogue: Catalogue) -> None:
         self._thread_id = thread_id
+        self._catalogue = catalogue
         self._names: dict[str, str] = {}
 
     def feed(self, part: StreamPart[Any, Any]) -> list[StreamEvent]:
@@ -110,7 +112,9 @@ class EventTranslator:
 
     def _candidates(self, update: Mapping[str, Any]) -> list[StreamEvent]:
         return [
-            CandidateEvent(thread_id=self._thread_id, candidate=CandidateView.of(candidate))
+            CandidateEvent(
+                thread_id=self._thread_id, candidate=CandidateView.of(candidate, self._catalogue)
+            )
             for candidate in update.get("candidates", ())
         ]
 
