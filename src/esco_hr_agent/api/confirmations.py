@@ -230,7 +230,9 @@ def _view(
         if assessment.occupation_uri == occupation.uri
     ]
     gaps = [CandidateGap(cv_id=c.cv_id, alias=c.alias, gap=c.gap) for c in listed]
-    return ConfirmationsView.of(occupation.uri, listed, compare_candidates(gaps), warnings)
+    return ConfirmationsView.of(
+        occupation.uri, listed, compare_candidates(gaps), warnings, catalogue
+    )
 
 
 def _refreshed(

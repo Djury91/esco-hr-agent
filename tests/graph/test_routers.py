@@ -73,6 +73,8 @@ ROUTER_OF_NODE = {
     "approve_and_send": "route_after_approve",
 }
 CVS = ("cv-a", "cv-b")
+#: the CV an interview is about when the message names the second candidate (Q118)
+TARGET = "cv-b"
 BLANKS = ["", " ", "\t\n", chr(0xA0)]  # none of them is a job title
 JOB = "szakács"
 
@@ -86,7 +88,12 @@ DOC_ROWS: list[tuple[str, str, str]] = [
     ("`guard_input`", "egyébként", "plan"),
     ("bármelyik", "végzetes hiba (`errors` bármelyik eleme `fatal`)", "compose_answer"),
     ("`plan`", "`intent == out_of_scope`", "compose_answer"),
-    ("`plan`", "a szándékhoz hiányzik a CV vagy a munkakör", "compose_answer"),
+    (
+        "`plan`",
+        "a szándékhoz hiányzik a CV vagy a munkakör, "
+        "vagy az interjúhoz több CV közül nincs megnevezve a jelölt",
+        "compose_answer",
+    ),
     (
         "`plan`",
         "`job_profile`, vagy `cv_match` / `interview_prep` új munkakörnévvel (`job_title`)",
@@ -115,7 +122,8 @@ DOC_ROWS: list[tuple[str, str, str]] = [
         "compose_answer",
     ),
     ("`select_occupation`", "`job_profile`", "compose_answer"),
-    ("`select_occupation`", "`cv_match` / `interview_prep` CV-vel", "assess_candidate"),
+    ("`select_occupation`", "`cv_match` CV-vel", "assess_candidate"),
+    ("`select_occupation`", "`interview_prep` CV-vel", "assess_candidate"),
     ("`select_occupation`", "`interview_prep` CV nélkül", "prepare_interview"),
     ("`assess_candidate`", "`interview_prep`", "prepare_interview"),
     ("`assess_candidate`", "egyébként", "compose_answer"),
@@ -186,7 +194,13 @@ def normal_routes(errors: Sequence[ErrorEvent] = ()) -> dict[str, tuple[AgentSta
             "prepare_interview",
         ),
         "route_after_assess": (
-            make_state(intent="interview_prep", cv_ids=CVS, selected=occupation(), errors=errors),
+            make_state(
+                intent="interview_prep",
+                cv_ids=CVS,
+                selected=occupation(),
+                errors=errors,
+                target=TARGET,
+            ),
             "prepare_interview",
         ),
         "route_after_prepare": (_prepare_state(draft=True, errors=errors), "approve_and_send"),
@@ -253,6 +267,28 @@ CASES: list[Case] = [
         make_state(intent="interview_prep"),
         "compose_answer",
     ),
+    # Q118: with several CVs the interview needs the named candidate, else the answer asks
+    Case(
+        5,
+        "interview_prep-several-cvs-no-name-new-title",
+        "route_after_plan",
+        make_state(intent="interview_prep", job_title=JOB, cv_ids=CVS),
+        "compose_answer",
+    ),
+    Case(
+        5,
+        "interview_prep-several-cvs-no-name-session",
+        "route_after_plan",
+        make_state(intent="interview_prep", cv_ids=CVS, session_uri=COOK),
+        "compose_answer",
+    ),
+    Case(
+        5,
+        "interview_prep-several-cvs-no-name-reselect",
+        "route_after_plan",
+        make_state(intent="interview_prep", job_title=JOB, cv_ids=CVS, reselect=True),
+        "compose_answer",
+    ),
     # 6: a new search
     Case(
         6, "job_profile", "route_after_plan", make_state(intent="job_profile"), "resolve_occupation"
@@ -285,6 +321,20 @@ CASES: list[Case] = [
         make_state(intent="cv_match", job_title=JOB, cv_ids=CVS, session_uri=COOK),
         "resolve_occupation",
     ),
+    Case(
+        6,
+        "interview_prep-new-title-named-candidate",
+        "route_after_plan",
+        make_state(intent="interview_prep", job_title=JOB, cv_ids=CVS, target=TARGET),
+        "resolve_occupation",
+    ),
+    Case(
+        6,
+        "interview_prep-new-title-one-cv",
+        "route_after_plan",
+        make_state(intent="interview_prep", job_title=JOB, cv_ids=("cv-a",), target="cv-a"),
+        "resolve_occupation",
+    ),
     # 7: the earlier choice lives
     Case(
         7,
@@ -297,7 +347,7 @@ CASES: list[Case] = [
         7,
         "interview_prep-session-cv",
         "route_after_plan",
-        make_state(intent="interview_prep", cv_ids=CVS, session_uri=COOK),
+        make_state(intent="interview_prep", cv_ids=CVS, session_uri=COOK, target=TARGET),
         "select_occupation",
     ),
     Case(
@@ -305,6 +355,13 @@ CASES: list[Case] = [
         "interview_prep-session-no-cv",
         "route_after_plan",
         make_state(intent="interview_prep", session_uri=COOK),
+        "select_occupation",
+    ),
+    Case(
+        7,
+        "interview_prep-session-one-cv",
+        "route_after_plan",
+        make_state(intent="interview_prep", cv_ids=("cv-a",), session_uri=COOK, target="cv-a"),
         "select_occupation",
     ),
     # 8: "módosítom"
@@ -331,6 +388,15 @@ CASES: list[Case] = [
     ),
     Case(
         8,
+        "interview_prep-session-named-candidate",
+        "route_after_plan",
+        make_state(
+            intent="interview_prep", cv_ids=CVS, session_uri=COOK, reselect=True, target=TARGET
+        ),
+        "resolve_occupation",
+    ),
+    Case(
+        8,
         "cv_match-title",
         "route_after_plan",
         make_state(intent="cv_match", job_title=JOB, cv_ids=CVS, reselect=True),
@@ -350,7 +416,7 @@ CASES: list[Case] = [
     ),
     Case(11, "exact", "route_after_resolve", _resolve_state("exact"), "select_occupation"),
     Case(11, "ambiguous", "route_after_resolve", _resolve_state("ambiguous"), "select_occupation"),
-    # 12-15: select_occupation
+    # 12-16: select_occupation
     Case(
         12,
         "none-of-these",
@@ -373,68 +439,75 @@ CASES: list[Case] = [
         Fan("match", CVS),
     ),
     Case(
-        14,
-        "interview_prep-with-cv",
+        15,
+        "interview_prep-named-candidate",
         "route_after_select",
-        make_state(intent="interview_prep", cv_ids=CVS, selected=occupation()),
-        Fan("match", CVS),
+        make_state(intent="interview_prep", cv_ids=CVS, selected=occupation(), target=TARGET),
+        Fan("match", (TARGET,)),
     ),
     Case(
         15,
+        "interview_prep-one-cv",
+        "route_after_select",
+        make_state(intent="interview_prep", cv_ids=("cv-a",), selected=occupation(), target="cv-a"),
+        Fan("match", ("cv-a",)),
+    ),
+    Case(
+        16,
         "interview_prep-no-cv",
         "route_after_select",
         make_state(intent="interview_prep", selected=occupation()),
         "prepare_interview",
     ),
-    # 16-17: assess_candidate
+    # 17-18: assess_candidate
     Case(
-        16,
+        17,
         "interview_prep",
         "route_after_assess",
         make_state(intent="interview_prep", cv_ids=CVS, selected=occupation()),
         "prepare_interview",
     ),
     Case(
-        17,
+        18,
         "cv_match",
         "route_after_assess",
         make_state(intent="cv_match", cv_ids=CVS, selected=occupation()),
         "compose_answer",
     ),
     Case(
-        17,
+        18,
         "cv_skills",
         "route_after_assess",
         make_state(intent="cv_skills", cv_ids=CVS),
         "compose_answer",
     ),
-    # 18-19: prepare_interview
+    # 19-20: prepare_interview
     Case(
-        18,
+        19,
         "no-draft-no-time",
         "route_after_prepare",
         _prepare_state(draft=False, slots=False),
         "compose_answer",
     ),
     Case(
-        18,
+        19,
         "no-draft-with-slots",
         "route_after_prepare",
         _prepare_state(draft=False, slots=True),
         "compose_answer",
     ),
     Case(
-        18,
+        19,
         "no-interview-at-all",
         "route_after_prepare",
         make_state(intent="interview_prep", cv_ids=CVS, selected=occupation()),
         "compose_answer",
     ),
-    Case(19, "draft", "route_after_prepare", _prepare_state(draft=True), "approve_and_send"),
-    # 20: approve_and_send
-    Case(20, "with-draft", "route_after_approve", _prepare_state(draft=True), "compose_answer"),
+    Case(20, "draft", "route_after_prepare", _prepare_state(draft=True), "approve_and_send"),
+    # 21: approve_and_send
+    Case(21, "with-draft", "route_after_approve", _prepare_state(draft=True), "compose_answer"),
     Case(
-        20,
+        21,
         "nothing-else",
         "route_after_approve",
         make_state(intent=None),
@@ -614,7 +687,7 @@ def test_a_cv_skills_run_needs_no_job_and_ignores_the_session_and_the_title() ->
 def test_a_blank_job_title_is_not_a_new_job_title_and_keeps_the_session_choice(
     intent: str, title: str
 ) -> None:
-    state = make_state(intent=intent, job_title=title, cv_ids=CVS, session_uri=COOK)
+    state = make_state(intent=intent, job_title=title, cv_ids=CVS, session_uri=COOK, target=TARGET)
 
     assert route_after_plan(state) == "select_occupation"
 
@@ -637,15 +710,19 @@ def test_a_job_profile_does_not_need_a_title_at_all(title: str) -> None:
 
 
 def test_a_job_title_with_spaces_around_it_is_a_title() -> None:
-    state = make_state(intent="cv_match", job_title="  szakács ", cv_ids=CVS, session_uri=COOK)
+    state = make_state(
+        intent="cv_match", job_title="  szakács ", cv_ids=CVS, session_uri=COOK, target=TARGET
+    )
 
     assert route_after_plan(state) == "resolve_occupation"
 
 
 @pytest.mark.parametrize("intent", ["cv_match", "interview_prep"])
 def test_a_new_title_beats_the_stored_choice(intent: str) -> None:
-    with_both = make_state(intent=intent, job_title=JOB, cv_ids=CVS, session_uri=COOK)
-    session_only = make_state(intent=intent, cv_ids=CVS, session_uri=COOK)
+    with_both = make_state(
+        intent=intent, job_title=JOB, cv_ids=CVS, session_uri=COOK, target=TARGET
+    )
+    session_only = make_state(intent=intent, cv_ids=CVS, session_uri=COOK, target=TARGET)
 
     assert route_after_plan(with_both) == "resolve_occupation"
     assert route_after_plan(session_only) == "select_occupation"
@@ -674,6 +751,7 @@ def test_reselect_sends_all_three_intents_to_a_new_search(
         cv_ids=CVS if with_cv else (),
         session_uri=session,
         reselect=True,
+        target=TARGET if with_cv and intent == "interview_prep" else None,
     )
 
     assert route_after_plan(state) == "resolve_occupation"
@@ -684,7 +762,11 @@ def test_without_reselect_the_same_states_follow_the_title_and_the_session(
     intent: str, session: str | None, with_cv: bool, title: str | None
 ) -> None:
     state = make_state(
-        intent=intent, job_title=title, cv_ids=CVS if with_cv else (), session_uri=session
+        intent=intent,
+        job_title=title,
+        cv_ids=CVS if with_cv else (),
+        session_uri=session,
+        target=TARGET if with_cv and intent == "interview_prep" else None,
     )
 
     expected = "resolve_occupation" if intent == "job_profile" or title else "select_occupation"
@@ -791,13 +873,81 @@ def test_select_sends_each_cv_with_the_occupation_and_only_its_own_confirmations
     ]
 
 
-def test_select_in_an_interview_with_cvs_also_fans_out_in_match_mode() -> None:
-    state = make_state(intent="interview_prep", cv_ids=CVS, selected=occupation())
+def test_select_in_an_interview_sends_only_the_named_candidate_in_match_mode() -> None:
+    """Q118: one interview is about one candidate; the other CV is never read."""
+    state = make_state(intent="interview_prep", cv_ids=CVS, selected=occupation(), target=TARGET)
 
     result = route_after_select(state)
 
     assert isinstance(result, list)
-    assert {send.arg.mode for send in result} == {"match"}
+    assert [send.node for send in result] == ["assess_candidate"]
+    (task,) = [send.arg for send in result]
+    assert (task.cv_id, task.mode) == (TARGET, "match")
+    assert task.occupation == occupation()
+
+
+@pytest.mark.parametrize("target", [None, "cv-unknown"])
+def test_an_interview_without_a_valid_candidate_never_fans_out(target: str | None) -> None:
+    """Fail closed: the `plan` node asks first, so this state is a bug and must read no CV."""
+    state = make_state(intent="interview_prep", cv_ids=CVS, selected=occupation(), target=target)
+
+    assert route_after_select(state) == "compose_answer"
+
+
+def test_the_alias_of_the_named_candidate_follows_the_upload_order() -> None:
+    """Q118: "B jelölt" is the second upload, also when it is the only one that runs."""
+    state = make_state(
+        intent="interview_prep",
+        cv_ids=("cv-c", "cv-a", "cv-b"),
+        selected=occupation(),
+        target="cv-a",
+    )
+
+    result = route_after_select(state)
+
+    assert isinstance(result, list)
+    assert [(send.arg.cv_id, send.arg.alias) for send in result] == [("cv-a", "B jelölt")]
+
+
+def test_the_named_candidate_gets_only_her_own_confirmations() -> None:
+    mine = confirmation("cv-b", COOK, SKILL_1)
+    other = confirmation("cv-a", COOK, SKILL_1)
+    state = make_state(
+        intent="interview_prep",
+        cv_ids=CVS,
+        selected=occupation(),
+        target=TARGET,
+        confirmations=[other, mine],
+    )
+
+    result = route_after_select(state)
+
+    assert isinstance(result, list)
+    assert [send.arg.confirmations for send in result] == [(mine,)]
+
+
+@pytest.mark.parametrize("with_title", [True, False])
+def test_several_cvs_and_no_named_candidate_never_start_a_search(with_title: bool) -> None:
+    """Q118 / DESIGN 4.3 row 5: the answer asks, and nothing runs on a CV that is not needed."""
+    state = make_state(
+        intent="interview_prep",
+        job_title=JOB if with_title else None,
+        cv_ids=("cv-a", "cv-b", "cv-c"),
+        session_uri=None if with_title else COOK,
+    )
+
+    assert route_after_plan(state) == "compose_answer"
+
+
+def test_the_name_is_not_needed_for_a_cv_match_or_without_a_cv() -> None:
+    """Only an interview with several CVs asks who it is about."""
+    assert (
+        route_after_plan(make_state(intent="cv_match", job_title=JOB, cv_ids=CVS))
+        == "resolve_occupation"
+    )
+    assert route_after_plan(make_state(intent="interview_prep", job_title=JOB)) == (
+        "resolve_occupation"
+    )
 
 
 def test_select_for_a_cv_match_without_any_cv_does_not_fan_out_into_nothing() -> None:

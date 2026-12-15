@@ -29,6 +29,7 @@ from esco_hr_agent.api.schemas import (
     FinalEvent,
     InterruptEvent,
     InterruptView,
+    InterviewView,
     ModelView,
     PlanView,
     RagTraceView,
@@ -39,6 +40,7 @@ from esco_hr_agent.api.schemas import (
     TraceView,
 )
 from esco_hr_agent.api.sse import EventTranslator, RunStream
+from esco_hr_agent.esco.catalogue import Catalogue
 from esco_hr_agent.graph.build import MainGraph, build_graph
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.graph.state import AgentState
@@ -136,7 +138,9 @@ def launch_run(runtime: Runtime, deps: Deps, run: ActiveRun, graph_input: GraphI
     try:
         graph = main_graph(runtime, deps)
         config = run_config(runtime, run.thread_id)
-        runtime.runs.launch(run, lambda active: _drive(runtime, graph, active, graph_input, config))
+        runtime.runs.launch(
+            run, lambda active: _drive(runtime, graph, active, graph_input, config, deps.catalogue)
+        )
         if run.task is not None:
             run.task.add_done_callback(lambda _task: _end_stream(run))
     except BaseException:
@@ -151,13 +155,14 @@ async def _drive(
     run: ActiveRun,
     graph_input: GraphInput,
     config: RunnableConfig,
+    catalogue: Catalogue,
 ) -> None:
     """The task of a run: stream the graph into the queue and end it with one closing event.
 
     The closing event goes out last, when the checkpoint is written and the thread is free: a
     client may answer the question, or read the trace, the moment it sees the event.
     """
-    translator = EventTranslator(run.thread_id)
+    translator = EventTranslator(run.thread_id, catalogue)
     closing: list[StreamEvent] = []
     try:
         parts = graph.astream(
@@ -216,7 +221,14 @@ async def _finish(
         status=status,
         answer=AnswerView.of(answer),
         errors=[ErrorView.of(error) for error in values.get("errors", ())],
+        interview=_interview_of(values),
     )
+
+
+def _interview_of(values: Mapping[str, Any]) -> InterviewView | None:
+    """The sheet of the interview of a run that prepared one; the time of the sending, if sent."""
+    pack = values.get("interview")
+    return None if pack is None else InterviewView.of(pack, values.get("sent"))
 
 
 def _remember(store: CvStore, session_id: str, values: Mapping[str, Any]) -> None:

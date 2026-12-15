@@ -80,7 +80,7 @@ def _resume_model(offered: frozenset[str]) -> type[_ChoiceResume]:
     return OfferedChoice
 
 
-def _invalid_resume(error: ValidationError) -> InvalidResumeValue:
+def refused_resume(error: ValidationError) -> InvalidResumeValue:
     """The first problem of a refused resume value as an `InvalidResumeValue`."""
     first = error.errors(include_url=False, include_input=False)[0]
     cause = first.get("ctx", {}).get("error")
@@ -183,7 +183,7 @@ def make_select_occupation(deps: Deps) -> Node:
         try:
             answer = interrupt(_payload(options), response_schema=_resume_model(offered))
         except ValidationError as error:
-            raise _invalid_resume(error) from None
+            raise refused_resume(error) from None
         chosen = (
             None if answer.choice == NONE_CHOICE else occupation_ref(deps.catalogue, answer.choice)
         )

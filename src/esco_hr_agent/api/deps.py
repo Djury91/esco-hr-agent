@@ -34,6 +34,7 @@ from esco_hr_agent.llm.base import LLMBackend
 from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.retrieval.embedder import Embedder
 from esco_hr_agent.retrieval.model_files import E5_SMALL_FP32, ModelSpec
+from esco_hr_agent.tools.outbox import Outbox
 
 UNKNOWN_SESSION = "Ismeretlen vagy lejárt munkamenet."
 UNKNOWN_CV = "Ismeretlen önéletrajz ebben a munkamenetben."
@@ -42,6 +43,7 @@ RUN_BUSY = "Ebben a munkamenetben már fut egy kérés."
 SHUTTING_DOWN = "A szolgáltatás leáll, kérlek próbáld újra később."
 #: a request body may be 1 MB at most; the framework has no limit of its own
 MAX_BODY_BYTES: Final = 1024 * 1024
+BODY_TOO_BIG: Final = "A kérés törzse legfeljebb 1 MB lehet."
 
 
 @dataclass(frozen=True, slots=True)
@@ -182,6 +184,8 @@ class RunRegistry:
 class Runtime:
     """Everything the lifespan opened. `tasks` are the background tasks it stops at shutdown.
 
+    `outbox` is the file of "sent" letters (`app-state/outbox.sqlite`); the lifespan closes it.
+
     `model` is the label of the backend; `graph` is the compiled graph and the `Deps` it was
     built from (`runs.main_graph`).
     """
@@ -192,6 +196,7 @@ class Runtime:
     checkpointer: AsyncSqliteSaver
     llm: LLMClient
     readiness: Readiness
+    outbox: Outbox
     model: str = ""
     ping_s: float = 15.0
     tasks: list[asyncio.Task[None]] = field(default_factory=list)
@@ -268,18 +273,20 @@ def refusal(error: RunRefused) -> HTTPException:
     return HTTPException(status_code=404, detail=UNKNOWN_SESSION)
 
 
-async def read_body(request: Request) -> bytes:
-    """The body, chunk by chunk, up to `MAX_BODY_BYTES`; a longer one is 413."""
+async def read_body(
+    request: Request, limit: int = MAX_BODY_BYTES, too_big: str = BODY_TOO_BIG
+) -> bytes:
+    """The body, chunk by chunk, up to `limit` bytes; a longer one is 413 with the text `too_big`.
+
+    The reading stops at the first chunk over the limit, and a declared length over it is refused
+    before any chunk is taken.
+    """
     declared = request.headers.get("content-length", "")
-    if declared.isdigit() and int(declared) > MAX_BODY_BYTES:
-        raise _too_big()
+    if declared.isdigit() and int(declared) > limit:
+        raise HTTPException(status_code=413, detail=too_big)
     body = bytearray()
     async for chunk in request.stream():
         body += chunk
-        if len(body) > MAX_BODY_BYTES:
-            raise _too_big()
+        if len(body) > limit:
+            raise HTTPException(status_code=413, detail=too_big)
     return bytes(body)
-
-
-def _too_big() -> HTTPException:
-    return HTTPException(status_code=413, detail="A kérés törzse legfeljebb 1 MB lehet.")

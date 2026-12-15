@@ -7,6 +7,10 @@ session are stopped first and waited for (a run that is still alive would write 
 the delete, with nobody to own it), then the thread ids are read from the session and the session
 leaves the store last, so a failure in between leaves a session that a second call erases
 completely.
+
+The outbox keeps the address and the text of a sent letter by the id of the CV. It forgets both
+after the runs are stopped (a letter that is still being written would put the address back) and
+before the CVs go from the store, which is where the ids of the session are read from.
 """
 
 import asyncio
@@ -49,6 +53,8 @@ async def erase_session(runtime: Runtime, session_id: str) -> None:
         session = runtime.store.get_session(session_id, expired_too=True)
         if session is None:
             return
+        cv_ids = [cv.cv_id for cv in session.cvs]
+        await asyncio.to_thread(runtime.outbox.forget_candidates, cv_ids)
         for thread_id in session.thread_ids:
             await runtime.checkpointer.adelete_thread(thread_id)
         await _flush_checkpoint_log(runtime)

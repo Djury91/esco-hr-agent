@@ -10,11 +10,6 @@
       "Bash(git log *)",
       "Bash(git show *)"
     ],
-    "ask": [
-      "Bash(git push *)",
-      "Bash(gh repo create *)",
-      "Bash(gh pr merge *)"
-    ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",

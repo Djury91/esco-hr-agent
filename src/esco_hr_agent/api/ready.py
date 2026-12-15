@@ -16,6 +16,7 @@ results and never waits. Before a check has run its reason is "Még ellenőrzöm
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
+from datetime import datetime
 from typing import Protocol, get_args, runtime_checkable
 
 from qdrant_client import QdrantClient
@@ -42,15 +43,20 @@ from esco_hr_agent.retrieval.vector_store import (
     connect,
     embedder_collection_name,
 )
+from esco_hr_agent.tools.calendars import Calendar, CalendarError, load_calendar
+from esco_hr_agent.tools.outbox import Outbox
 
-#: what this build can do (the first slice): the job profile and the CV match
-FEATURES: frozenset[Intent] = frozenset({"job_profile", "cv_match"})
+#: what this build can do: the job profile, the CV match, the skills of a CV and the interview
+FEATURES: frozenset[Intent] = frozenset({"job_profile", "cv_match", "cv_skills", "interview_prep"})
 _KINDS: tuple[Kind, ...] = get_args(Kind)
 _QDRANT_TIMEOUT_S = 10
 _CATALOGUE = "a katalógus"
 _MODEL = "a beágyazó modellfájl"
+_CALENDARS = "a naptárak"
 _INDEX = "az index"
-_ORDER = (_CATALOGUE, _MODEL, _INDEX)
+_ORDER = (_CATALOGUE, _MODEL, _CALENDARS, _INDEX)
+_NO_CALENDAR = "Nincs betölthető naptár: az interjúhoz legalább egy naptár kell."
+_BAD_CALENDAR = "A naptárak nem olvashatók."
 _log = logging.getLogger(__name__)
 
 
@@ -82,6 +88,9 @@ class Readiness:
         llm: LLMClient,
         cache: ExtractionCache,
         raw_store: RawStore,
+        outbox: Outbox,
+        contact_of: Callable[[str], str | None],
+        now: Callable[[], datetime],
         model_spec: ModelSpec,
         embedder: Embedder | None = None,
         qdrant: QdrantClient | None = None,
@@ -91,12 +100,17 @@ class Readiness:
         self._llm = llm
         self._cache = cache
         self._raw_store = raw_store
+        self._outbox = outbox
+        self._contact_of = contact_of
+        self._now = now
         self._spec = model_spec
         self._embedder = embedder
         self._qdrant = qdrant
         self._owns_qdrant = qdrant is None
         self._catalogue: Catalogue | None = None
         self._results: dict[str, str | None] = {}
+        self._calendars: tuple[Calendar, ...] = ()
+        self._retrieval: tuple[Catalogue, HybridRetriever] | None = None
         self._deps: Deps | None = None
         self._closed = False
 
@@ -147,7 +161,9 @@ class Readiness:
     async def _data_checks(self) -> None:
         await self._check(_CATALOGUE, self._open_catalogue)
         await self._check(_MODEL, self._verify_model)
+        await self._check(_CALENDARS, self._load_calendars)
         await self._check(_INDEX, self._open_index)
+        self._assemble()
 
     async def _check(self, name: str, check: Callable[[], str | None]) -> None:
         if name in self._results and self._results[name] is None:
@@ -197,8 +213,13 @@ class Readiness:
             return error.reason
         except (VectorStoreError, ModelFileError) as error:
             return str(error)
-        self._deps = self._build_deps(self._catalogue, retriever)
+        self._retrieval = (self._catalogue, retriever)
         return None
+
+    def _assemble(self) -> None:
+        """Build the `Deps` once the index and the calendars are both there, whichever came last."""
+        if self._deps is None and self._retrieval is not None and self._calendars:
+            self._deps = self._build_deps(*self._retrieval)
 
     def _retriever(self, catalogue: Catalogue) -> HybridRetriever:
         if self._embedder is None:
@@ -247,7 +268,25 @@ class Readiness:
             settings=self._settings,
             features=FEATURES,
             extraction_cache=self._cache,
+            outbox=self._outbox,
+            calendars=self._calendars,
+            contact_of=self._contact_of,
+            now=self._now,
         )
+
+    def _load_calendars(self) -> str | None:
+        """Read the synthetic calendars of the interviewers; the reason names no path or line.
+
+        Without a calendar there is no interview, so a missing folder, an empty one and a file that
+        cannot be trusted keep the service from being ready, and a check that failed is repeated.
+        """
+        folder = self._settings.data_dir / "synthetic" / "calendars"
+        try:
+            self._calendars = tuple(load_calendar(path) for path in sorted(folder.glob("*.yaml")))
+        except CalendarError as error:
+            _log.warning("calendars_unreadable: %s", type(error).__name__)
+            return _BAD_CALENDAR
+        return None if self._calendars else _NO_CALENDAR
 
     # Reading
 

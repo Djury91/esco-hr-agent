@@ -18,6 +18,12 @@ ERROR_SEARCH_UNAVAILABLE = "search_unavailable"
 ERROR_UNKNOWN_SESSION_OCCUPATION = "unknown_session_occupation"
 ERROR_CANDIDATE_FAILED = "candidate_failed"
 ERROR_UNKNOWN_URI = "unknown_uri"
+ERROR_CONSTRAINT_MISMATCH = "constraint_mismatch"
+ERROR_QUESTIONS_REPLACED = "questions_replaced"
+ERROR_NO_RECIPIENT = "no_recipient"
+ERROR_OUTBOX_BUSY = "outbox_busy"
+ERROR_TIME_PASSED = "send_time_passed"
+ERROR_SEND_REFUSED = "send_refused"
 
 LLM_UNAVAILABLE = "A nyelvi modell átmenetileg nem elérhető, kérlek próbáld újra később."
 NOT_AVAILABLE = "Ez a funkció ebben a változatban még nem érhető el."
@@ -29,6 +35,17 @@ UNKNOWN_SESSION_OCCUPATION = (
 CANDIDATE_FAILED = "Egy jelölt értékelése nem sikerült, kérlek próbáld újra később."
 GENERAL_UNAVAILABLE = "A szolgáltatás átmenetileg nem elérhető, kérlek próbáld újra később."
 UNKNOWN_URI = "Néhány ESCO-elem nem szerepel a katalógusban, ezért kihagytam a válaszból."
+CONSTRAINT_MISMATCH = (
+    "A modell javaslata eltért az üzenettől, ezért az üzenet szövegét vettem figyelembe."
+)
+QUESTIONS_REPLACED = (
+    "Néhány kérdést sablonra cseréltem, mert a modell szövege nem felelt meg az ellenőrzésnek."
+)
+NOT_SENT = "A meghívót nem küldtem el."
+NO_RECIPIENT = "A meghívót nem küldtem el: a CV-ben nincs e-mail-cím."
+OUTBOX_BUSY = "A meghívót most nem tudtam elküldeni. Kérd újra az interjú előkészítését."
+TIME_PASSED = "A meghívót nem küldtem el: az időpont már elmúlt."
+SEND_REFUSED = "A meghívót nem küldtem el: a küldés ellenőrzése nem engedte át, ez programhiba."
 
 ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
     ERROR_LLM_UNAVAILABLE: (LLM_UNAVAILABLE, "unavailable"),
@@ -37,6 +54,12 @@ ERROR_TEXTS: Mapping[str, tuple[str, RunStatus]] = {
     ERROR_UNKNOWN_SESSION_OCCUPATION: (UNKNOWN_SESSION_OCCUPATION, "no_result"),
     ERROR_CANDIDATE_FAILED: (CANDIDATE_FAILED, "unavailable"),
     ERROR_UNKNOWN_URI: (UNKNOWN_URI, "done"),
+    ERROR_CONSTRAINT_MISMATCH: (CONSTRAINT_MISMATCH, "done"),
+    ERROR_QUESTIONS_REPLACED: (QUESTIONS_REPLACED, "done"),
+    ERROR_NO_RECIPIENT: (NO_RECIPIENT, "no_result"),
+    ERROR_OUTBOX_BUSY: (OUTBOX_BUSY, "unavailable"),
+    ERROR_TIME_PASSED: (TIME_PASSED, "no_result"),
+    ERROR_SEND_REFUSED: (SEND_REFUSED, "unavailable"),
 }
 
 
@@ -98,6 +121,27 @@ def cv_too_long(cv_id: str, limit: int) -> str:
     )
 
 
+# --- an uploaded file that cannot be read (T-34) -------------------------------------------------
+
+UNREADABLE_DOCUMENT: Mapping[str, str] = {
+    "encrypted": "jelszóval védett PDF, ezt nem tudom megnyitni",
+    "image_only": "kép alapú PDF, OCR nincs",
+    "too_large": "a fájl túl nagy vagy túl összetett (legfeljebb 2 MB lehet)",
+    "too_many_pages": "a PDF legfeljebb 5 oldalas lehet",
+    "corrupt": "sérült fájl, vagy nem PDF és nem UTF-8 szöveg",
+}
+
+
+def unreadable_document(reason: str) -> str:
+    """The 422 text of an uploaded file; it names the reason and never anything of the file.
+
+    A reason that is not in the table is told as a corrupt file, never as a missing text.
+    """
+    return (
+        f"A fájl nem olvasható: {UNREADABLE_DOCUMENT.get(reason, UNREADABLE_DOCUMENT['corrupt'])}."
+    )
+
+
 # --- the answers without a result -----------------------------------------------------------------
 
 NOT_UNDERSTOOD = (
@@ -125,6 +169,8 @@ NEEDS_JOB = (
     "Az összevetéshez munkakör is kell: kérlek írd le, milyen munkakörre keresel embert, "
     "vagy válassz ki egyet."
 )
+
+ASK_WHO = "Melyik jelölttel készüljön az interjú? Írd meg például így: a B jelölttel."
 
 # --- the question of `select_occupation` ----------------------------------------------------------
 
@@ -208,12 +254,16 @@ def not_found_row(label: str, uri: str) -> str:
     return f"- {label} ({uri}): {NOT_FOUND_IN_CV}"
 
 
+def _unread_clause(unread_lines: tuple[int, ...]) -> str:
+    """The sentence start that says how much of a CV was not read."""
+    return f"A CV {len(unread_lines)} sorát nem tudtam feldolgozni ({_numbered(unread_lines)} sor)"
+
+
 def half_read_note(unread_lines: tuple[int, ...]) -> str:
     """Why there is no coverage for a CV that was not read to the end or has no skill."""
     if not unread_lines:
         return "Nem találtam készséget ebben a CV-ben, ezért nem számolok lefedettséget."
-    where = f"{len(unread_lines)} sorát nem tudtam feldolgozni ({_numbered(unread_lines)} sor)"
-    return f"A CV {where}, ezért nem számolok lefedettséget."
+    return f"{_unread_clause(unread_lines)}, ezért nem számolok lefedettséget."
 
 
 def injection_note(lines: tuple[int, ...]) -> str:
@@ -240,6 +290,30 @@ def coverage_line(matched: int, total: int) -> str:
 def coverage_sentence(matched: int, total: int) -> str:
     """The coverage as the first line of the section of a candidate."""
     return f"{coverage_line(matched, total)}."
+
+
+# --- the skills of a CV, without an occupation (T-34) ---------------------------------------------
+
+NEEDS_CV_SKILLS = "A készségek kinyeréséhez önéletrajz kell: kérlek tölts fel legalább egyet."
+SUGGESTION_NOTE = "A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket."
+NO_SKILL_IN_CV = "Nem találtam ESCO-készséghez köthető említést ebben a CV-ben."
+UNMATCHED_HEAD = "Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):"
+
+
+def suggestion_row(label: str, uri: str, lines: tuple[int, ...], english: bool) -> str:
+    """One suggested ESCO skill with the CV lines that evidence it; the code only suggests."""
+    name = f"{label} {ENGLISH_NAME}" if english else label
+    return f"- {name} ({uri}): javaslat, a CV {_numbered(lines)} sora alapján"
+
+
+def unmatched_row(line: int, text: str) -> str:
+    """One mention that no ESCO skill matched, with its (masked) CV line."""
+    return f"- {line}. sor: {text}"
+
+
+def skills_half_read_note(unread_lines: tuple[int, ...]) -> str:
+    """Why the list of a CV that was not read to the end may be incomplete."""
+    return f"{_unread_clause(unread_lines)}, ezért a lista nem biztos, hogy teljes."
 
 
 # --- the comparison -------------------------------------------------------------------------------
@@ -352,3 +426,59 @@ def subtask_assess(alias: str) -> str:
 def subtask_extract(alias: str) -> str:
     """The step of reading the skills of one candidate."""
     return f"{alias} készségeinek kinyerése"
+
+
+# --- the interview (T-33) -------------------------------------------------------------------------
+
+NO_CANDIDATE_ALIAS = "jelölt"
+SECTION_DAY = "A kért nap"
+SECTION_QUESTIONS = "Interjúkérdések"
+SECTION_SLOTS = "Javasolt időpontok"
+SECTION_INVITATION = "Meghívó"
+SECTION_APPROVED_TEXT = "A jóváhagyott levél"
+NEEDS_JOB_INTERVIEW = (
+    "Az interjú előkészítéséhez munkakör is kell: kérlek írd le, milyen munkakörre keresel embert, "
+    "vagy válassz ki egyet."
+)
+NO_COMMON_TIME = (
+    "Nem találtam közös szabad időpontot az interjúztatók naptárában. "
+    "Próbáld meg másik nappal, vagy kevesebb interjúztatóval."
+)
+NO_DRAFT_WITHOUT_TIME = "Időpont nélkül meghívó-piszkozat sem készült."
+NO_QUESTIONS = "Nincs olyan kötelező készség, amelyre kérdést kellene írni."
+NO_CV_NO_DRAFT = "Önéletrajz nélkül nincs kinek meghívót írni, ezért piszkozat és jóváhagyás nincs."
+INVITATION_SENT = "A meghívót elküldtem."
+TEMPLATE_QUESTIONS = {
+    "llm_unavailable": "a nyelvi modell nem volt elérhető",
+    "context_overflow": "a kérés túl hosszú volt a modellnek",
+    "invalid_output": "a modell nem adott használható választ",
+}
+
+
+def question_row(skill_label: str, question: str) -> str:
+    """One interview question under the name of the skill it asks about."""
+    return f"- {skill_label}: {question}"
+
+
+def pending_questions_note(count: int) -> str:
+    """How many essential skills wait for the user's decision; they get no question yet."""
+    return (
+        f"{count} kötelező készségről még nincs döntés, ezekre nem készült kérdés. "
+        "Ha a CV sorai nem bizonyítják őket, a következő futásban azok is kapnak kérdést."
+    )
+
+
+def template_questions_note(reason: str) -> str:
+    """Why the questions come from the template and not from the model."""
+    why = TEMPLATE_QUESTIONS.get(reason, "a modell kérdései nem voltak használhatók")
+    return f"A kérdéseket sablonból készítettem, mert {why}."
+
+
+def slot_row(day: str, start: str, end: str, participants: str) -> str:
+    """One offered time: the day, the hours and the interviewers."""
+    return f"- {day} {start}–{end} ({participants})"
+
+
+def invitation_sent(outbox_id: str, sent_at: str) -> str:
+    """The receipt of a letter that went out."""
+    return f"{INVITATION_SENT} Nyugta: {outbox_id}, {sent_at}."

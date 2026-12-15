@@ -2,7 +2,7 @@
 
 The tables and every URI come from templates (`graph/render.py`). The model writes only the short
 summary of a job profile, from numbered facts, and the code keeps the sentences it can verify
-(`graph/facts.py`); about a candidate it writes nothing.
+(`graph/facts.py`); about a candidate, and about the skills of a CV, it writes nothing.
 
 The node is the one end of every route, so it never raises for a thin or odd state: what it cannot
 explain ends in the general "not available" answer, never in an empty one. The order of the cases
@@ -24,8 +24,10 @@ from esco_hr_agent.domain import (
     Citation,
     Comparison,
     ErrorEvent,
+    InterviewPack,
     OccupationRef,
     RunStatus,
+    Slot,
 )
 from esco_hr_agent.graph import messages, render
 from esco_hr_agent.graph.deps import Deps
@@ -36,10 +38,12 @@ from esco_hr_agent.graph.facts import (
     vet_summary,
 )
 from esco_hr_agent.graph.nodes import Node
-from esco_hr_agent.graph.routers import COMPOSE_ANSWER
+from esco_hr_agent.graph.routers import COMPOSE_ANSWER, interview_cv_id
 from esco_hr_agent.graph.state import AgentState
+from esco_hr_agent.guards.constraints import hungarian_date
 from esco_hr_agent.llm.base import LlmContextOverflow, LlmRequest, LlmUnavailable
 from esco_hr_agent.llm.prompts import load_prompt, tagged
+from esco_hr_agent.tools.calendars import DAY_NAMES, TIMEZONE
 from esco_hr_agent.tools.compare import CandidateGap, compare_candidates
 from esco_hr_agent.trace import traced
 
@@ -234,6 +238,149 @@ def _cv_match(deps: Deps, state: AgentState) -> Composed:
     return _not_in_catalogue(deps, occupation) or _matches(deps, state, occupation, candidates)
 
 
+def _skill_sections(
+    deps: Deps, state: AgentState, candidates: list[CandidateAssessment]
+) -> tuple[list[AnswerSection], int]:
+    """One section a candidate, with the suggestions the catalogue knows, and the count left out."""
+    masked = state.get("masked_cvs", {})
+    sections: list[AnswerSection] = []
+    left_out = 0
+    for candidate in candidates:
+        kept, dropped = render.vetted_suggestions(deps.catalogue, render.suggestions_of(candidate))
+        injection = masked[candidate.cv_id].injection_lines if candidate.cv_id in masked else ()
+        sections.append(render.cv_skills_section(candidate, kept, injection))
+        left_out += dropped
+    return sections, left_out
+
+
+def _cv_skills(deps: Deps, state: AgentState) -> Composed:
+    """The skills of each CV as suggestions; a template, no occupation, no coverage, no model."""
+    if not state["request"].cv_ids:
+        return _plain(messages.NEEDS_CV_SKILLS, "needs_input")
+    candidates = state.get("candidates", [])
+    if not candidates:
+        return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+    sections, left_out = _skill_sections(deps, state, candidates)
+    return Composed(_sectioned(sections), _match_status(candidates), _notes(left_out))
+
+
+# --- the interview (a template, no model call) ----------------------------------------------------
+
+_SEND_FAILURES = (
+    messages.ERROR_NO_RECIPIENT,
+    messages.ERROR_OUTBOX_BUSY,
+    messages.ERROR_TIME_PASSED,
+)
+
+
+def _slot_row(slot: Slot) -> str:
+    start, end = slot.start.astimezone(TIMEZONE), slot.end.astimezone(TIMEZONE)
+    day = f"{hungarian_date(start.date())} ({DAY_NAMES[start.weekday()]})"
+    names = ", ".join(slot.participants)
+    return messages.slot_row(day, f"{start:%H:%M}", f"{end:%H:%M}", names)
+
+
+def _questions_section(pack: InterviewPack) -> AnswerSection:
+    lines = [messages.question_row(q.skill_label, q.question) for q in pack.questions]
+    lines = lines or [messages.NO_QUESTIONS]
+    if pack.fallback_reason is not None:
+        lines.append(messages.template_questions_note(pack.fallback_reason))
+    if pack.pending_count:
+        lines.append(messages.pending_questions_note(pack.pending_count))
+    return AnswerSection(title=messages.SECTION_QUESTIONS, text="\n".join(lines))
+
+
+def _slots_section(pack: InterviewPack, has_candidate: bool) -> AnswerSection:
+    if not pack.slots:
+        text = messages.NO_COMMON_TIME
+        text = f"{text} {messages.NO_DRAFT_WITHOUT_TIME}" if has_candidate else text
+        return AnswerSection(title=messages.SECTION_SLOTS, text=text)
+    text = "\n".join(_slot_row(slot) for slot in pack.slots)
+    if not has_candidate:
+        text = f"{text}\n{messages.NO_CV_NO_DRAFT}"
+    return AnswerSection(title=messages.SECTION_SLOTS, text=text)
+
+
+def _outcome(state: AgentState, pack: InterviewPack) -> tuple[AnswerSection, RunStatus]:
+    """What happened to the letter after the decision of the user, and the status it gives."""
+    approval = state.get("approval")
+    if approval is None or pack.draft is None:
+        return _invitation_section(messages.NOT_SENT), "unavailable"
+    if approval.decision == "reject":
+        return _invitation_section(messages.NOT_SENT), "done"
+    receipt = state.get("sent")
+    if receipt is not None:
+        when = f"{receipt.sent_at.astimezone(TIMEZONE):%Y-%m-%d %H:%M}"
+        return _invitation_section(messages.invitation_sent(receipt.outbox_id, when)), "done"
+    failure = next((e.code for e in state.get("errors", []) if e.code in _SEND_FAILURES), None)
+    if failure is None:
+        return _invitation_section(messages.NOT_SENT), "unavailable"
+    text, status = messages.error_text(failure)
+    if failure == messages.ERROR_NO_RECIPIENT:
+        letter = messages.titled(messages.SECTION_APPROVED_TEXT, _approved_text(state, pack))
+        text = f"{text}\n\n{letter}"
+    return _invitation_section(text), status
+
+
+def _approved_text(state: AgentState, pack: InterviewPack) -> str:
+    """The letter as the user approved it, to be copied when nobody could be written to."""
+    approval = state.get("approval")
+    edited = approval.edited_body if approval is not None else None
+    return edited if edited is not None else (pack.draft.body if pack.draft else "")
+
+
+def _invitation_section(text: str) -> AnswerSection:
+    return AnswerSection(title=messages.SECTION_INVITATION, text=text)
+
+
+def _unassessed(state: AgentState, cv_id: str) -> Composed | None:
+    """The answer when the candidate of the interview could not be assessed; else `None`."""
+    candidate = next((c for c in state.get("candidates", []) if c.cv_id == cv_id), None)
+    if candidate is not None and candidate.status in ("ok", "partial"):
+        return None
+    if candidate is not None and candidate.status == "unreadable":
+        return _plain(messages.CANDIDATE_UNREADABLE, "no_result")
+    return _plain(messages.CANDIDATE_NOT_ASSESSED, "unavailable")
+
+
+def _interview_sections(
+    state: AgentState, occupation: OccupationRef, pack: InterviewPack, has_candidate: bool
+) -> tuple[list[AnswerSection], RunStatus]:
+    sections = [render.occupation_section(occupation)]
+    if pack.day_confirmation:
+        sections.append(AnswerSection(title=messages.SECTION_DAY, text=pack.day_confirmation))
+    sections.append(_questions_section(pack))
+    sections.append(_slots_section(pack, has_candidate))
+    if pack.draft is None:
+        return sections, "no_result" if has_candidate else "done"
+    outcome, status = _outcome(state, pack)
+    return [*sections, outcome], status
+
+
+def _interview(deps: Deps, state: AgentState) -> Composed:
+    """The questions, the day, the times and the fate of the letter, from the pack of the node."""
+    request, plan = state["request"], state["plan"]
+    if not plan.job_title and not request.session_occupation_uri:
+        return _plain(messages.NEEDS_JOB_INTERVIEW, "needs_input")
+    cv_id = interview_cv_id(state)
+    if request.cv_ids and cv_id is None:
+        return _plain(messages.ASK_WHO, "needs_input")
+    unresolved = _unresolved(state)
+    if unresolved is not None:
+        return unresolved
+    occupation, pack = state.get("selected_occupation"), state.get("interview")
+    if occupation is None or pack is None:
+        return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+    missing = _not_in_catalogue(deps, occupation)
+    if missing is not None:
+        return missing
+    unassessed = _unassessed(state, cv_id) if cv_id is not None else None
+    if unassessed is not None:
+        return unassessed
+    sections, status = _interview_sections(state, occupation, pack, cv_id is not None)
+    return Composed(_sectioned(sections), status)
+
+
 # --- the node -------------------------------------------------------------------------------------
 
 
@@ -256,6 +403,10 @@ async def compose(deps: Deps, state: AgentState) -> Composed:
         return await _job_profile(deps, state)
     if plan.intent == "cv_match":
         return _cv_match(deps, state)
+    if plan.intent == "cv_skills":
+        return _cv_skills(deps, state)
+    if plan.intent == "interview_prep":
+        return _interview(deps, state)
     return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
 
 

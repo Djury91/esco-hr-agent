@@ -2,8 +2,10 @@
 
 Every check that can refuse the request comes before anything is written: the session and the
 thread (404), the readiness (503), the size and the shape of the body (413, 422), the CVs (422),
-another run of the session (409), the state of the thread (409) and the choice against the offered
-options (422). Only then is the message kept in the store and the run started. The answers name a
+another run of the session (409), the state of the thread (409) and the answer against the open
+question (422): an occupation among the offered ones, an approval of the offered draft, with a
+letter that keeps its time line. The interview wishes are checked against the calendars before the
+thread is kept. Only then is the message kept in the store and the run started. The answers name a
 field and a rule, never a value.
 """
 
@@ -36,16 +38,24 @@ from esco_hr_agent.api.runs import (
     run_config,
     start_run,
 )
-from esco_hr_agent.api.schemas import MessageBody, ResumeBody, RunView
+from esco_hr_agent.api.schemas import (
+    ApprovalValue,
+    ClarifyValue,
+    MessageBody,
+    ResumeBody,
+    RunView,
+)
 from esco_hr_agent.api.sse import RunStream
-from esco_hr_agent.domain import ChatRequest, Intent
+from esco_hr_agent.domain import ChatRequest, Intent, InterviewOptions
 from esco_hr_agent.graph.deps import Deps
+from esco_hr_agent.graph.nodes.approve import APPROVAL
 from esco_hr_agent.graph.nodes.select import (
     NONE_CHOICE,
     OCCUPATION_CHOICE,
     InvalidResumeValue,
     check_choice,
 )
+from esco_hr_agent.tools.invitation import edit_problem
 
 router = APIRouter()
 NOT_PAUSED = "A futás nem vár válaszra."
@@ -59,6 +69,7 @@ async def post_message(
     body = parsed_body(MessageBody, await read_body(request))
     cv_ids = _cv_ids(session, body)
     hint = _intent_hint(session, body)
+    options = _interview_options(body, deps)
     try:
         runtime.runs.check_free(session.session_id)
         ref, thread_id = await asyncio.to_thread(_keep, runtime.store, session.session_id, body)
@@ -72,7 +83,7 @@ async def post_message(
         session_occupation_uri=session.occupation_uri,
         confirmations=session.confirmations,
         intent_hint=hint,
-        interview_options=body.interview_options,
+        interview_options=options,
         reselect=body.reselect,
         session_id=session.session_id,
     )
@@ -128,6 +139,19 @@ def _intent_hint(session: Session, body: MessageBody) -> Intent | None:
     return body.intent_hint or _DEFAULT_RESELECT_INTENT
 
 
+def _interview_options(body: MessageBody, deps: Deps) -> InterviewOptions | None:
+    """The interview wishes of the request; an interviewer must own one of the calendars."""
+    given = body.interview_options
+    if given is None:
+        return None
+    known = {calendar.owner for calendar in deps.calendars}
+    for position, name in enumerate(given.interviewers):
+        if name not in known:
+            loc: list[str | int] = ["interview_options", "interviewers", position]
+            raise _unprocessable(loc, "unknown_interviewer")
+    return given.as_options()
+
+
 def _keep(store: CvStore, session_id: str, body: MessageBody) -> tuple[str, str]:
     """The raw message into the store and the next thread of the session (blocking)."""
     return store.add_message(session_id, body.message), store.next_thread_id(session_id)
@@ -146,11 +170,16 @@ async def _checked_value(
 
 
 def _resume_value(body: ResumeBody, question: Question) -> dict[str, Any]:
-    if body.clarify is None:  # the approval is checked by the card that builds it (T-33)
-        raise _unprocessable(["approval"], "not_supported")
+    if body.approval is not None:
+        return _approval_value(body.approval, question)
+    assert body.clarify is not None  # the body has exactly one of the two values
+    return _choice_value(body.clarify, question)
+
+
+def _choice_value(clarify: ClarifyValue, question: Question) -> dict[str, Any]:
     if question.type != OCCUPATION_CHOICE:
         raise _unprocessable(["clarify"], "not_asked")
-    choice = body.clarify.choice
+    choice = clarify.choice
     offered = frozenset(
         option["uri"] for option in question.payload.get("options", ()) if "uri" in option
     )
@@ -163,5 +192,23 @@ def _resume_value(body: ResumeBody, question: Question) -> dict[str, Any]:
     return {"choice": choice}
 
 
-def _unprocessable(loc: list[str], kind: str) -> HTTPException:
+def _approval_value(approval: ApprovalValue, question: Question) -> dict[str, Any]:
+    """The decision, if it is about the offered draft and (on approval) the letter keeps its time.
+
+    Nothing is sent from here: a value that is refused never reaches the checkpoint, and the run
+    waits for a good one.
+    """
+    if question.type != APPROVAL:
+        raise _unprocessable(["approval"], "not_asked")
+    draft = question.payload["draft"]
+    if approval.draft_hash != draft["draft_hash"]:
+        raise _unprocessable(["approval", "draft_hash"], "hash_mismatch")
+    if approval.decision == "approve" and approval.edited_body is not None:
+        problem = edit_problem(draft["body"], approval.edited_body)
+        if problem is not None:
+            raise _unprocessable(["approval", "edited_body"], problem)
+    return approval.model_dump()
+
+
+def _unprocessable(loc: list[str | int], kind: str) -> HTTPException:
     return HTTPException(status_code=422, detail=[{"loc": loc, "type": kind}])

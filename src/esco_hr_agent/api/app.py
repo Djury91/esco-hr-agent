@@ -14,6 +14,7 @@ import os
 import sys
 from collections.abc import AsyncIterator, Callable, Mapping
 from contextlib import AbstractAsyncContextManager, AsyncExitStack, asynccontextmanager
+from datetime import datetime
 
 import aiosqlite
 import langsmith
@@ -22,7 +23,14 @@ from fastapi import FastAPI
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from starlette.responses import JSONResponse
 
-from esco_hr_agent.api import confirmations, routes_cv, routes_esco, routes_runs, sessions
+from esco_hr_agent.api import (
+    confirmations,
+    routes_cv,
+    routes_esco,
+    routes_outbox,
+    routes_runs,
+    sessions,
+)
 from esco_hr_agent.api.cv_store import CvStore
 from esco_hr_agent.api.deps import DepsOverride, Runtime, RuntimeDep
 from esco_hr_agent.api.errors import install_error_handling
@@ -33,6 +41,8 @@ from esco_hr_agent.extraction.cache import create_cache
 from esco_hr_agent.graph.checkpoint import checkpoint_serializer
 from esco_hr_agent.llm.client import LLMClient
 from esco_hr_agent.llm.factory import create_llm
+from esco_hr_agent.tools.calendars import TIMEZONE
+from esco_hr_agent.tools.outbox import Outbox
 
 _TRACING_VARIABLES = (
     "LANGSMITH_TRACING",
@@ -59,6 +69,7 @@ def create_app(settings: Settings, deps_override: DepsOverride | None = None) ->
     app.include_router(routes_runs.router)
     app.include_router(confirmations.router)
     app.include_router(routes_esco.router)
+    app.include_router(routes_outbox.router)
     app.add_api_route("/health", _health)
     app.add_api_route("/ready", _ready)
     return app
@@ -117,6 +128,9 @@ async def _start(settings: Settings, override: DepsOverride, stack: AsyncExitSta
         clock=override.clock,
     )
     stack.callback(store.close)
+    now = _budapest_time(override.clock)
+    outbox = await asyncio.to_thread(Outbox, settings.state_dir / "outbox.sqlite", clock=now)
+    stack.callback(outbox.close)
     checkpointer = await _open_checkpointer(settings, stack)
     backend = override.llm_backend or create_llm(settings)
     llm = LLMClient(backend)
@@ -127,6 +141,9 @@ async def _start(settings: Settings, override: DepsOverride, stack: AsyncExitSta
         llm=llm,
         cache=cache,
         raw_store=store,
+        outbox=outbox,
+        contact_of=store.resolve_contact,
+        now=now,
         model_spec=override.model_spec,
         embedder=override.embedder,
         qdrant=override.qdrant,
@@ -139,6 +156,7 @@ async def _start(settings: Settings, override: DepsOverride, stack: AsyncExitSta
         checkpointer,
         llm,
         readiness,
+        outbox,
         model=backend.model,
         ping_s=override.ping_s,
     )
@@ -150,6 +168,15 @@ async def _start(settings: Settings, override: DepsOverride, stack: AsyncExitSta
     # Last in, first out: the runs end before the tasks, the checkpoint file and the store close.
     stack.push_async_callback(runtime.runs.stop_all)
     return runtime
+
+
+def _budapest_time(clock: Callable[[], float]) -> Callable[[], datetime]:
+    """The clock of the graph and of the outbox: the time of `clock` in Europe/Budapest."""
+
+    def now() -> datetime:
+        return datetime.fromtimestamp(clock(), TIMEZONE)
+
+    return now
 
 
 async def _open_checkpointer(settings: Settings, stack: AsyncExitStack) -> AsyncSqliteSaver:

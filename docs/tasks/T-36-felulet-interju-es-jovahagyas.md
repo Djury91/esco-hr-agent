@@ -77,6 +77,20 @@ Nem része a kártyának:
 - Az „5-nél megáll” szabályt a felület és az API egyaránt érvényesíti (a T-33 `interview_options` ellenőrzése);
   ha az API nem ellenőrzi, jelezd a naplóban.
 
+## Pontosítás a T-33-ból
+
+- A lap adatai kész adatok: futás közben az `interrupt` payloadja (`draft`, `has_recipient`, `questions`, `pending_count`, `day_confirmation`, `slots`), utána a `final.interview`.
+- Egy interjú egy jelöltről szól (Q118): több CV-nél a lapon jelöltet kell választani, és a kérés `cv_ids` mezőjében csak ez az egy megy.
+- A naptárak neve a `GET /v1/interviewers`-ből jön. `has_recipient: false` esetén a lap előre jelzi, hogy nincs e-mail-cím, és a „Jóváhagyom és elküldöm” gomb tiltott; a szöveg másolható.
+- A szerkesztett levélben az időpont sora nem változhat (Q119); a 422 (`time_line_changed`) szövege: „Az időpont sorát nem lehet átírni. Másik időponthoz kérj új időpontot.”
+
+## Pontosítás a 13. csomag átnézéséből (STATUS Q133)
+
+- A jóváhagyásra váró levél mellett mindig látszik a kód által ellenőrzött időpont (a `draft.slot`), a levél
+  szövegétől külön. A kód csak az „Időpont:” sort ellenőrzi; ha a szerkesztett szöveg máshol más időpontot ír
+  („Találkozunk szerdán 12-kor”), azt nem veszi észre, ezért a döntést hozó embernek a mező mellett kell látnia,
+  mi az érvényes időpont.
+
 ## Napló
 
 - (üres)
