@@ -83,6 +83,18 @@ Nem része a kártyának:
   a T-45 tesztjei ASGI-átvitellel futnak, amely nem streamel.
 - A valódi futás világában legyen függő megerősítési sor, hogy a `cv_match` megerősítési lépése is lefusson.
 
+## Pontosítás a T-46-ból (STATUS Q144)
+
+- Egy sor futtatása: `uv run poe loadtest-matrix <sor> --base-url http://127.0.0.1:8000 --seed 1`, ugyanazzal a
+  `--seed`-del minden sorra, ismételve, amíg a kilépési kód 0 (a 3 azt jelenti: a rész véget ért, futtasd újra).
+- Előbb `uv run poe calibrate`, aztán a T1 mock-sor (legalább a `T1-c1`, a `compose.mock.yaml`-lal), csak utána a
+  jelentés (`poe loadtest-report`) és a javaslat (`poe loadtest-switches`). A kapcsolót csak külön kártya vagy az
+  ADR-012 módosítása állítja át, jóváhagyás után.
+- A memóriapillanatképekhez a Docker legyen elérhető, különben a gyorsítótár-kapcsoló adathiány miatt „marad”. Az első
+  valódi T4-pillanatképet szemmel is ellenőrizni kell (a naplóba).
+- A T4 és a T5 hideg gyorsítótárral indul, ha a T3-é nem közös: a gyorsítótár állapotát a T4 előtt el kell dönteni és
+  a naplóba írni.
+
 ## Napló
 
 - (üres)

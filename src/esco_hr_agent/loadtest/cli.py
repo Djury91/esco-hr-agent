@@ -1,11 +1,17 @@
-"""The command line of the measurements: `poe calibrate` (T-37) and `poe loadtest` (T-45).
+"""The command line of the measurements: `poe calibrate` (T-37), `poe loadtest` (T-45) and the
+matrix, the report and the switches of the load test (T-46).
 
 Like `measure-memory`, the commands measure the real stack: unless the environment says
 otherwise, the settings are those of a real-model run (`LLM_BACKEND=ollama`, `APP_MODE=normal`).
 `run` is the load client: it calls a running API (`--base-url`), whatever backend that one has,
 and writes the records of the run under `data/index/loadtest/<run id>/`.
+`run` goes in resumable parts (`runguard.ResumableRun`): the same command with the same `--run-id`
+continues with the next request. A real-model part ends before `--part-seconds` (default 540) are
+over; then the exit code is 3 and the command is to be run again.
+`matrix` runs the rows of DESIGN 16.1, `report` writes `docs/measurements/loadtest.md`, `switches`
+prints the proposal of the two open switches (it changes no setting).
 The exit code is 0 after a written result, 1 if the measurement failed, 2 if it did not start or
-had to stop (a Hungarian message, never a traceback).
+had to stop (a Hungarian message, never a traceback), 3 after a part of a run that is not finished.
 """
 
 import argparse
@@ -25,23 +31,43 @@ from esco_hr_agent.config import ConfigError, Settings
 from esco_hr_agent.esco.catalogue import Catalogue, CatalogueError
 from esco_hr_agent.esco.fetch import DEFAULT_RELEASE
 from esco_hr_agent.ingest.pipeline import CATALOGUE_FILE
-from esco_hr_agent.llm.ollama import OllamaBackend
+from esco_hr_agent.llm.ollama import OllamaBackend, calibration_path
 from esco_hr_agent.loadtest.calibrate import EXIT_STOPPED, Tools, run_calibrate
-from esco_hr_agent.loadtest.client import LoadClient, run_load
+from esco_hr_agent.loadtest.client import LoadClient
+from esco_hr_agent.loadtest.estimate import Calibration, CalibrationUnavailable, load_calibration
 from esco_hr_agent.loadtest.hardware import (
     HardwareSource,
     SystemHardwareSource,
     hardware_profile,
 )
 from esco_hr_agent.loadtest.jobtexts import BUILT_IN_SEEDS, OccupationSeed, occupation_seeds
-from esco_hr_agent.loadtest.memory import windows_memory
-from esco_hr_agent.loadtest.metrics import StageRecord, render, summarise
-from esco_hr_agent.loadtest.mix import SHARES, build_requests, route_counts
+from esco_hr_agent.loadtest.matrix import (
+    DEFAULT_PART_SECONDS,
+    MEMORY_FILE,
+    MatrixRun,
+    MemorySampler,
+    find_row,
+    first_requests,
+    plan_text,
+    run_resumable,
+    setting_problems,
+)
+from esco_hr_agent.loadtest.memory import SnapshotSource, SystemSnapshotSource, windows_memory
+from esco_hr_agent.loadtest.metrics import render, summarise
+from esco_hr_agent.loadtest.mix import SHARES, route_counts
+from esco_hr_agent.loadtest.report import (
+    DEFAULT_REPORT,
+    build_report,
+    load_runs,
+    switches_text,
+    write_report,
+)
 from esco_hr_agent.loadtest.runguard import (
-    GUARD_STOP_REASON,
     AlreadyRunning,
     HostMemory,
+    ProfileChanged,
     RunLock,
+    RunStateError,
     format_duration,
     host_guard,
 )
@@ -57,6 +83,8 @@ REAL_REQUESTS = 50
 REAL_SECONDS_PER_REQUEST = 179.0
 MOCK_TIMEOUT_S = 120.0
 REAL_TIMEOUT_S = 900.0
+#: a part of a run ended on time; the same command goes on
+EXIT_PART = 3
 APPROVAL_NOTE = "automatikus, a kliensé (auto_steps: approve:client); a kiszolgáló ellenőrzi"
 
 
@@ -100,6 +128,10 @@ class RunOptions:
     timeout_s: float | None
     run_id: str
     seconds_per_request: float
+    #: the time one part of a real-model run may take; `None` is the default of the backend
+    part_seconds: float | None = None
+    #: the row of the matrix this run belongs to (T-46); `None` for a free `run`
+    matrix: MatrixRun | None = None
 
 
 def _seeds(settings: Settings) -> tuple[OccupationSeed, ...]:
@@ -146,18 +178,75 @@ def _write_json(path: Path, document: Mapping[str, Any]) -> None:
     path.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _matrix_problems(run: MatrixRun | None, mock: bool, settings: Settings) -> list[str]:
+    """What stops a matrix run from starting: the wrong backend or the wrong settings."""
+    if run is None:
+        return []
+    found: list[str] = []
+    if run.mock != mock:
+        found.append(
+            f"a háttér {'mock' if mock else 'valódi'}, a(z) {run.run_id} futáshoz "
+            f"{'mock' if run.mock else 'valódi'} kell"
+        )
+    if not run.mock:
+        found += setting_problems(run, settings)
+    return found
+
+
+def _part_seconds(options: RunOptions, mock: bool) -> float | None:
+    """The budget of one part: given, or 540 s for a real model, none for a mock; 0 is none."""
+    given = options.part_seconds
+    if given is None:
+        return None if mock else DEFAULT_PART_SECONDS
+    return given if given > 0 else None
+
+
+def _same_run(document: Mapping[str, Any], options: RunOptions, count: int) -> bool:
+    """A run is continued only with the options it started with (the requests would differ)."""
+    saved = document.get("options")
+    matrix = document.get("matrix")
+    return (
+        document.get("seed") == options.seed
+        and isinstance(saved, Mapping)
+        and saved.get("requests") == count
+        and saved.get("concurrency") == options.concurrency
+        and (matrix is None) == (options.matrix is None)
+    )
+
+
+def _read_document(path: Path) -> dict[str, Any] | None:
+    try:
+        document: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return document
+
+
 async def load_run(
-    http: httpx.AsyncClient, settings: Settings, options: RunOptions, hardware: HardwareSource
+    http: httpx.AsyncClient,
+    settings: Settings,
+    options: RunOptions,
+    hardware: HardwareSource,
+    memory: SnapshotSource | None = None,
 ) -> int:
-    """The whole run over `http`: the checks, the records, the summary; the exit code."""
+    """The whole run over `http`: the checks, the records, the summary; the exit code.
+
+    The run is resumable: the same `run_id` continues with the next request. `memory` is where
+    the snapshots of a real-model run come from (T-46); a mock run takes none.
+    """
     ready = await _ready(http)
     if ready is None:
         return EXIT_STOPPED
     mock = ready.get("mock") is True  # an unknown backend is treated as a real one
+    problems = _matrix_problems(options.matrix, mock, settings)
+    if problems:
+        print("A mátrix futása nem indul: " + "; ".join(problems), file=sys.stderr)
+        return EXIT_STOPPED
     count = options.requests or (MOCK_REQUESTS if mock else REAL_REQUESTS)
     samples_dir = default_samples_dir()
     samples = load_samples(samples_dir)
-    planned = build_requests(count, options.seed, seeds=_seeds(settings), samples=samples)
+    total = options.matrix.total if options.matrix else count
+    planned = first_requests(count, total, options.seed, seeds=_seeds(settings), samples=samples)
     client = LoadClient(
         http,
         {sample.cv_id: read_sample_text(samples_dir, sample) for sample in samples},
@@ -168,40 +257,74 @@ async def load_run(
         directory = settings.data_dir / "index" / "loadtest" / options.run_id
         directory.mkdir(parents=True, exist_ok=True)
         profile = hardware_profile(hardware, settings)
-        _write_json(directory / "run.json", _run_document(options, ready, count, profile))
+        document = _read_document(directory / "run.json")
+        if document is not None and not _same_run(document, options, count):
+            print(
+                f"A(z) {options.run_id} futás másik beállításokkal indult (mag, kérésszám, "
+                "párhuzamosság vagy mátrix-sor): ugyanazzal a paranccsal folytatható, vagy "
+                "adj új --run-id értéket.",
+                file=sys.stderr,
+            )
+            return EXIT_STOPPED
+        _write_json(directory / "run.json", _run_document(options, ready, count, profile, document))
         print(
             f"{options.run_id}: {count} kérés, {options.concurrency} párhuzamos; "
             f"{_estimate(count, mock, options.seconds_per_request)}"
         )
-        with (directory / "requests.jsonl").open("w", encoding="utf-8") as lines:
-
-            def keep(record: StageRecord) -> None:
-                lines.write(json.dumps(record.to_json(), ensure_ascii=False) + "\n")
-                lines.flush()
-
-            result = await run_load(
+        try:
+            outcome = await run_resumable(
                 client,
                 planned,
+                directory=directory,
+                run_id=options.run_id,
+                profile=profile,
                 concurrency=options.concurrency,
-                sink=keep,
+                seconds_per_request=options.seconds_per_request,
                 guard=None if mock else lambda: host_guard(current_host()),
-                stop_reason=GUARD_STOP_REASON,
+                part_seconds=_part_seconds(options, mock),
+                emit=_quiet if mock else print,
+                memory=_sampler(memory, directory) if not mock else None,
             )
-    summary = summarise(result.records, wall_s=result.wall_s, mock=mock)
+        except (ProfileChanged, RunStateError, ValueError) as error:
+            print(error, file=sys.stderr)
+            return EXIT_STOPPED
+    summary = summarise(outcome.records, wall_s=outcome.wall_s, mock=mock)
     _write_json(directory / "summary.json", summary.to_json())
     print(render(summary))
-    if result.stopped_reason is not None:
-        print(f"A futás leállt: {result.stopped_reason}", file=sys.stderr)
+    if outcome.stopped_reason is not None:
+        print(f"A futás leállt: {outcome.stopped_reason}", file=sys.stderr)
         return EXIT_STOPPED
+    if outcome.part_ended:
+        print(
+            f"A rész véget ért, {outcome.remaining} kérés hátra: futtasd ugyanazt a parancsot "
+            f"(--run-id {options.run_id}), és a következő kéréssel folytatja.",
+            file=sys.stderr,
+        )
+        return EXIT_PART
     return 0
 
 
+def _quiet(_message: str) -> None:
+    """A mock run prints no line per request."""
+
+
+def _sampler(source: SnapshotSource | None, directory: Path) -> MemorySampler | None:
+    return None if source is None else MemorySampler(source, directory / MEMORY_FILE)
+
+
 def _run_document(
-    options: RunOptions, ready: Mapping[str, Any], count: int, profile: Mapping[str, Any]
+    options: RunOptions,
+    ready: Mapping[str, Any],
+    count: int,
+    profile: Mapping[str, Any],
+    earlier: Mapping[str, Any] | None,
 ) -> dict[str, Any]:
-    return {
+    now = dt.datetime.now(dt.UTC).isoformat()
+    parts = [*earlier.get("parts", [])] if earlier is not None else []
+    document: dict[str, Any] = {
         "run_id": options.run_id,
-        "started_at": dt.datetime.now(dt.UTC).isoformat(),
+        "started_at": earlier["started_at"] if earlier is not None else now,
+        "parts": [*parts, now],
         "base_url": options.base_url,
         "seed": options.seed,
         "options": {
@@ -213,13 +336,23 @@ def _run_document(
         "server": dict(ready),
         "hardware_profile": dict(profile),
     }
+    if options.matrix is not None:
+        run = options.matrix
+        document["matrix"] = {
+            "row": run.row,
+            "run_id": run.run_id,
+            "mix_total": run.total,
+        }
+    return document
 
 
 async def _connected_run(settings: Settings, options: RunOptions) -> int:
     async with httpx.AsyncClient(
         base_url=options.base_url, timeout=httpx.Timeout(None, connect=10.0)
     ) as http:
-        return await load_run(http, settings, options, SystemHardwareSource(settings))
+        return await load_run(
+            http, settings, options, SystemHardwareSource(settings), SystemSnapshotSource()
+        )
 
 
 def run_loadtest(settings: Settings, options: RunOptions) -> int:
@@ -260,11 +393,113 @@ def _add_run_parser(commands: Any) -> None:
     )
 
 
+# ------------------------------------------------------------------ the matrix, report, switches
+
+
+def _matrix_options(args: argparse.Namespace, run: MatrixRun) -> RunOptions:
+    return RunOptions(
+        base_url=args.base_url,
+        requests=run.requests,
+        concurrency=run.concurrency,
+        seed=args.seed,
+        timeout_s=args.timeout,
+        run_id=run.run_id,
+        seconds_per_request=run.seconds_per_request,
+        part_seconds=args.part_seconds,
+        matrix=run,
+    )
+
+
+def run_matrix(settings: Settings, args: argparse.Namespace) -> int:
+    """Print the matrix, or run one row of it (every run of the row, in order, resumably)."""
+    if args.row is None:
+        print(plan_text())
+        return 0
+    row = find_row(args.row)
+    if row is None:
+        print(
+            f"Ismeretlen mátrix-sor: {args.row}. A sorok: T1, T3, T4, T5, T6, T7.", file=sys.stderr
+        )
+        return EXIT_STOPPED
+    print(f"{row.row}: {row.title}; becsült idő: {format_duration(row.estimated_seconds)}")
+    for run in row.runs:
+        code = run_loadtest(settings, _matrix_options(args, run))
+        if code != 0:
+            return code
+    return 0
+
+
+def _runs_root(settings: Settings, args: argparse.Namespace) -> Path:
+    return args.root or settings.data_dir / "index" / "loadtest"
+
+
+def run_report(settings: Settings, args: argparse.Namespace) -> int:
+    """Write the report from the runs on disk; nothing is written if there is no run."""
+    runs = load_runs(_runs_root(settings, args))
+    if not runs:
+        print(
+            "Nincs futás a mappában, a jelentés nem készült el. Semmi nem íródott.", file=sys.stderr
+        )
+        return EXIT_STOPPED
+    try:
+        calibration: Calibration | CalibrationUnavailable = load_calibration(
+            calibration_path(settings)
+        )
+    except CalibrationUnavailable as unavailable:
+        calibration = unavailable
+    write_report(args.output, build_report(runs, calibration, now=dt.datetime.now(dt.UTC)))
+    print(f"Jelentés: {args.output} ({len(runs)} futás)")
+    return 0
+
+
+def run_switches(settings: Settings, args: argparse.Namespace) -> int:
+    """Print the proposal of the two switches; no setting is changed."""
+    runs = load_runs(_runs_root(settings, args))
+    if not runs:
+        print("Nincs futás a mappában, nincs miből dönteni.", file=sys.stderr)
+        return EXIT_STOPPED
+    print(switches_text(runs))
+    return 0
+
+
+def _add_matrix_parsers(commands: Any) -> None:
+    matrix = commands.add_parser(
+        "matrix", help="a terheléses mátrix kiírása, vagy egy sora futtatása"
+    )
+    matrix.add_argument("row", nargs="?", help="a sor (T1, T3, T4, T5, T6, T7); nélküle a terv")
+    matrix.add_argument("--base-url", default=DEFAULT_BASE_URL, help="az API címe")
+    matrix.add_argument("--seed", type=int, default=1, help="a keverék sorrendjét döntő mag")
+    matrix.add_argument("--timeout", type=float, help="egy kérés időkorlátja másodpercben")
+    matrix.add_argument(
+        "--part-seconds",
+        type=float,
+        help="egy rész legfeljebb ennyi másodpercig tart (valódi: 540; 0: korlát nélkül)",
+    )
+    report = commands.add_parser("report", help="a jelentés megírása a futásokból")
+    report.add_argument("--root", type=Path, help="a futások mappája (alap: data/index/loadtest)")
+    report.add_argument("--output", type=Path, default=DEFAULT_REPORT, help="a jelentés helye")
+    switches = commands.add_parser("switches", help="a két kapcsoló javaslata a mérésekből")
+    switches.add_argument("--root", type=Path, help="a futások mappája (alap: data/index/loadtest)")
+
+
+def _dispatch(settings: Settings, args: argparse.Namespace) -> int:
+    if args.command == "run":
+        return run_loadtest(settings, _run_options(args))
+    if args.command == "matrix":
+        return run_matrix(settings, args)
+    if args.command == "report":
+        return run_report(settings, args)
+    if args.command == "switches":
+        return run_switches(settings, args)
+    return run_calibrate(settings, build_tools(settings))
+
+
 def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="loadtest", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("calibrate", help="prefill, decode és beágyazás sebességének mérése")
     _add_run_parser(commands)
+    _add_matrix_parsers(commands)
     args = parser.parse_args(argv)
     try:
         settings = Settings.from_env({**_STACK_ENV, **(os.environ if env is None else env)})
@@ -272,9 +507,7 @@ def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = N
         print(f"Hibás beállítás: {error}", file=sys.stderr)
         return EXIT_STOPPED
     try:
-        if args.command == "run":
-            return run_loadtest(settings, _run_options(args))
-        return run_calibrate(settings, build_tools(settings))
+        return _dispatch(settings, args)
     except KeyboardInterrupt:
         print("A mérés megszakadt (Ctrl+C); a korábbi eredmény változatlan.", file=sys.stderr)
         return EXIT_STOPPED
