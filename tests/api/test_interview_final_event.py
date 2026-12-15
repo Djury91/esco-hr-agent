@@ -57,7 +57,7 @@ PAYLOAD_KEYS = {
     "day_confirmation",
     "slots",
 }
-DRAFT_KEYS = {"subject", "body", "draft_hash", "recipient_placeholder"}
+DRAFT_KEYS = {"subject", "body", "draft_hash", "recipient_placeholder", "slot"}
 
 
 def test_the_interview_of_a_sent_letter_has_its_sheet_and_the_time_of_sending(world: World) -> None:
@@ -147,6 +147,7 @@ def test_the_question_of_the_approval_carries_the_payload_of_the_node(world: Wor
 
         assert set(offered.payload) == PAYLOAD_KEYS
         assert set(offered.draft) == DRAFT_KEYS
+        assert set(offered.draft["slot"]) == SLOT_KEYS
         assert offered.payload["has_recipient"] is True
         assert all(set(q) == QUESTION_KEYS for q in offered.payload["questions"])
         assert all(set(s) == SLOT_KEYS for s in offered.payload["slots"])

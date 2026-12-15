@@ -19,7 +19,7 @@ from esco_hr_agent.samples import (
     load_samples,
     read_sample_text,
 )
-from esco_hr_agent.ui import texts
+from esco_hr_agent.ui import interview, texts
 from esco_hr_agent.ui.chat import ensure_session, handle_error, request_message
 from esco_hr_agent.ui.client import ApiClient
 from esco_hr_agent.ui.errors import ApiError
@@ -36,6 +36,7 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
     _render_upload(client, data, enabled)
     _render_samples(client, data, enabled)
     _render_cv_list(data)
+    interview.render_settings(client, data, info, enabled=enabled)
     st.subheader(texts.QUICK_HEADER)
     _render_quick(data, info, enabled)
     st.divider()
@@ -154,7 +155,8 @@ def _render_quick(data: UiData, info: ReadyInfo, enabled: bool) -> None:
         ("cv_skills", texts.QUICK_SKILLS, texts.SKILLS_MESSAGE, False),
         ("interview_prep", texts.QUICK_INTERVIEW, texts.INTERVIEW_MESSAGE, True),
     ):
-        problem = _problem(intent, info, needs_occupation and chosen is None)
+        waits_for_candidate = intent == "interview_prep" and interview.lacks_candidate(data)
+        problem = _problem(intent, info, needs_occupation and chosen is None, waits_for_candidate)
         names = chosen if needs_occupation and intent in info.features else None
         st.button(
             label if names is None else texts.for_occupation(label, names),
@@ -169,12 +171,16 @@ def _render_quick(data: UiData, info: ReadyInfo, enabled: bool) -> None:
             st.caption(problem)
 
 
-def _problem(intent: str, info: ReadyInfo, lacks_occupation: bool) -> str | None:
+def _problem(
+    intent: str, info: ReadyInfo, lacks_occupation: bool, lacks_candidate: bool = False
+) -> str | None:
     """Why a quick button is disabled, in Hungarian, or `None`."""
     if intent not in info.features:
         return texts.FEATURE_UNAVAILABLE
     if lacks_occupation:
         return texts.NEEDS_OCCUPATION
+    if lacks_candidate:
+        return texts.CANDIDATE_NEEDED
     return None
 
 

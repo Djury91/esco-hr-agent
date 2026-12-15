@@ -11,7 +11,7 @@ unexpected exception) the page is free again in the `finally` of `run_pending`.
 import logging
 from collections.abc import Callable, Generator
 from contextlib import closing
-from typing import Any
+from typing import Any, Literal
 
 import streamlit as st
 
@@ -35,6 +35,8 @@ from esco_hr_agent.ui.state import (
 #: after the node ended, and an answer that never comes must not become a flood of requests
 PLAN_ATTEMPTS = 6
 OCCUPATION_QUESTION = "occupation_choice"
+APPROVAL_QUESTION = "approval"
+UNAVAILABLE = "unavailable"
 TERMINAL = frozenset({"final", "error", "interrupt"})
 HINTS = frozenset({"job_profile", "cv_match", "cv_skills", "interview_prep"})
 _log = logging.getLogger(__name__)
@@ -61,6 +63,8 @@ def request_message(
         body["intent_hint"] = intent_hint
     if reselect:
         body["reselect"] = True
+    elif intent_hint == "interview_prep":
+        body.update(data.interview.extras())
     data.messages.append(ChatEntry("user", message if shown is None else shown))
     _queue(data, Pending("message", body))
 
@@ -71,6 +75,38 @@ def request_resume(data: UiData, choice: str, shown: str) -> None:
         return
     data.messages.append(ChatEntry("user", shown))
     _queue(data, Pending("resume", {"clarify": {"choice": choice}}))
+
+
+def request_approval(
+    data: UiData,
+    decision: Literal["approve", "reject"],
+    draft_hash: str,
+    edited_body: str | None,
+) -> None:
+    """Queue the decision on the draft of the open approval. `draft_hash` is the hash of the draft
+    the page showed; it must be the one of the open approval, and without one nothing is queued.
+    A rejection never carries a text."""
+    if data.busy or data.pending is not None or not draft_hash:
+        return
+    offered = dict_of(dict_of(data.approval).get("draft")).get("draft_hash")
+    if offered != draft_hash:
+        return
+    shown = texts.APPROVED_SHOWN if decision == "approve" else texts.REJECTED_SHOWN
+    data.messages.append(ChatEntry("user", shown))
+    value = {
+        "decision": decision,
+        "draft_hash": draft_hash,
+        "edited_body": edited_body if decision == "approve" else None,
+    }
+    _queue(data, Pending("resume", {"approval": value}))
+
+
+def request_retry(data: UiData) -> None:
+    """ "Újra": the last message goes again as it was, without a new line in the conversation."""
+    body = data.last_message
+    if data.busy or data.pending is not None or body is None:
+        return
+    _queue(data, Pending("message", dict(body)))
 
 
 def request_reselect(data: UiData) -> None:
@@ -90,6 +126,8 @@ def request_reselect(data: UiData) -> None:
 
 
 def _queue(data: UiData, pending: Pending) -> None:
+    if pending.kind == "message":
+        data.last_message = dict(pending.body)
     data.pending = pending
     data.busy = True
     data.error = None
@@ -138,6 +176,12 @@ def _execute(
     else:
         events = client.resume(_thread_of(data), pending.body)
     consume(events, client, data, on_update)
+    if _approves(pending) and data.final is None:
+        data.outbox_stale = True  # the letter may have gone before the line broke: look again
+
+
+def _approves(pending: Pending) -> bool:
+    return dict_of(pending.body.get("approval")).get("decision") == "approve"
 
 
 def ensure_session(client: ApiClient, data: UiData) -> str:
@@ -163,6 +207,7 @@ def handle_error(data: UiData, error: ApiError) -> None:
         data.error = texts.SESSION_EXPIRED
     elif error.kind == "not_paused":
         data.question = None
+        data.approval = None
 
 
 def note_failure(data: UiData, error: ApiError) -> None:
@@ -186,8 +231,9 @@ def consume(
         for event in events:
             name = text_of(event.get("event"))
             payload = dict_of(event.get("data"))
-            if data.question is not None and name != "interrupt":
-                data.question = None  # the run went on: the old question is answered
+            if name != "interrupt":  # the run went on: the old question is answered
+                data.question = None
+                data.approval = None
             _apply(name, payload, data)
             if name == "node_end" and text_of(payload.get("node")) == "plan":
                 plan_ended = True
@@ -245,6 +291,8 @@ def _apply(name: str, payload: dict[str, Any], data: UiData) -> None:
         _on_interrupt(payload, data)
     elif name == "final":
         data.final = payload
+        if dict_of(payload.get("interview")).get("sent_at"):
+            data.outbox_stale = True
         data.messages.append(
             ChatEntry("assistant", text_of(dict_of(payload.get("answer")).get("text")), payload)
         )
@@ -253,11 +301,20 @@ def _apply(name: str, payload: dict[str, Any], data: UiData) -> None:
 
 
 def _on_interrupt(payload: dict[str, Any], data: UiData) -> None:
-    if text_of(payload.get("type")) == OCCUPATION_QUESTION:
+    kind = text_of(payload.get("type"))
+    if kind == OCCUPATION_QUESTION:
         data.question = dict_of(payload.get("payload"))
         data.question_serial += 1
+    elif kind == APPROVAL_QUESTION and _has_draft(dict_of(payload.get("payload"))):
+        data.approval = dict_of(payload.get("payload"))
+        data.approval_serial += 1
     else:  # a question this version of the UI cannot show must not hang the run in silence
         data.error = texts.UNEXPECTED
+
+
+def _has_draft(question: dict[str, Any]) -> bool:
+    """An approval without a draft object is not one this page can show: it is a broken event."""
+    return isinstance(question.get("draft"), dict)
 
 
 def _fetch_plan(client: ApiClient, data: UiData) -> None:
@@ -285,12 +342,31 @@ def render_history(data: UiData) -> None:
                 st.error(plain(entry.text))
             else:
                 st.markdown(plain(entry.text))
+    _render_retry(data)
     if data.error:
         st.error(plain(data.error))
 
 
+def _render_retry(data: UiData) -> None:
+    """ "Újra" under the newest answer when it says that the service was not available."""
+    last = data.messages[-1] if data.messages else None
+    if last is None or last.answer is None or not _unavailable(last.answer):
+        return
+    st.button(
+        texts.RETRY_RUN, key="retry-run", disabled=data.busy, on_click=request_retry, args=(data,)
+    )
+
+
+def _unavailable(final: dict[str, Any]) -> bool:
+    return text_of(final.get("status")) == UNAVAILABLE
+
+
 def _render_answer(final: dict[str, Any]) -> None:
     answer = dict_of(final.get("answer"))
+    if _unavailable(final):  # no hit, no source, no table: only the honest "not available"
+        st.error(plain(text_of(answer.get("text"))))
+        st.caption(texts.STATUS_NOTES[UNAVAILABLE])
+        return
     st.markdown(plain(text_of(answer.get("text"))))
     note = texts.STATUS_NOTES.get(text_of(final.get("status")))
     if note:

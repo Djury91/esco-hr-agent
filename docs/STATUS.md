@@ -53,7 +53,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | done (2026-12-15) | `feat/cs-13-interju` | 2026-12-15, csomag-átnézés után |
 | T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | done (2026-12-15) | `feat/cs-13-interju` | 2026-12-15, csomag-átnézés után |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
-| T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | new | `feat/t-36-felulet-interju` | – |
+| T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | done (2026-12-15); két böngészős próba (a szerkesztés a kattintás előtt, a választók feliratai) a próbaablakra vár (Q136) | `feat/cs-14-felulet-interju` | 2026-12-15, csomag-átnézés után |
 | T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | new | `feat/t-37-calibrate-es-warm-cache` | – |
 | T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | new | `feat/t-38-ertekelesi-keszlet-1` | – |
 | T-39 | Értékelő készlet II: C és D kérdések, CV-k, gold készségek (F4, 3. szelet, solo) | M | T-38 | new | `feat/t-39-ertekelesi-keszlet-2` | – |
@@ -208,6 +208,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q131 | Automatikusan elfogadva (Q120): a 13. csomag átnézésének F1-ét most javítjuk, teszttel előbb: a munkamenet törlése (és a lejárat) megvárja a már futó levélküldést, így a cím és a levél nem marad az outboxban. | T-33 |
 | Q132 | Automatikusan elfogadva (Q120): a kiemelt készség elemhossza legfeljebb 200 karakter (F8). | T-33 |
 | Q133 | Automatikusan elfogadva (Q120): az F2 a T-36-ba kerül (a levél mellett látszik az ellenőrzött időpont); az F3, F5, F6 a README korlátai közé (T-48); az F4-hez nem kell változtatás (meglévő teszt őrzi), az F7 apróság, naplóban. | T-33, T-34, T-36, T-48 |
+| Q136 | Automatikusan elfogadva (Q120): a 14. csomag átnézésének javításai, teszttel előbb. A jóváhagyási payload `draft.slot`-ot is visz (`start`, `end`, `participants`), a lap ezt mutatja ellenőrzött időpontként, alatta a levél védett „Időpont:” sorát; egyik nélkül sem küldhető. A levélmező hossza a szerver korlátja (5000), de sosem rövidebb a piszkozatnál; a naptárválasztó legfeljebb 5; a `hash_mismatch` szövege új levelet kér oldal-újratöltés helyett; ha a jóváhagyás utáni folyam megszakad, a lap újra lekéri a kimenő leveleket; a `cv_skills` lista akkor is megjelenik, ha a futás terve nem olvasható (a jelöltek `suggested`/`unmatched` mezőjéből). Böngészőben kell megnézni, a próbaablakban (Q121): a levélmező szerkesztése rögzül-e a gombnyomás előtt (F1), és a választók feliratai nem mutatnak-e fordított perjelet (F6). | T-33, T-36 |
 
 ### Nyitott
 

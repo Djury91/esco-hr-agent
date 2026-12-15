@@ -33,6 +33,7 @@ from esco_hr_agent.domain import (
     InterviewPack,
     InvitationDraft,
     SendReceipt,
+    Slot,
 )
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.deps import Deps
@@ -97,19 +98,21 @@ def _payload(state: AgentState, pack: InterviewPack, draft: InvitationDraft) -> 
             "body": draft.body,
             "draft_hash": draft.draft_hash,
             "recipient_placeholder": draft.recipient_placeholder,
+            "slot": _slot_view(draft.slot),  # the time the code checked, apart from the text
         },
         "has_recipient": masked is not None and masked.pii_counts.get("EMAIL", 0) > 0,
         "questions": [question.model_dump() for question in pack.questions],
         "pending_count": pack.pending_count,
         "day_confirmation": pack.day_confirmation,
-        "slots": [
-            {
-                "start": slot.start.isoformat(),
-                "end": slot.end.isoformat(),
-                "participants": list(slot.participants),
-            }
-            for slot in pack.slots
-        ],
+        "slots": [_slot_view(slot) for slot in pack.slots],
+    }
+
+
+def _slot_view(slot: Slot) -> dict[str, Any]:
+    return {
+        "start": slot.start.isoformat(),
+        "end": slot.end.isoformat(),
+        "participants": list(slot.participants),
     }
 
 

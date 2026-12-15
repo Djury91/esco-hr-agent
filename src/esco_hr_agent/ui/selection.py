@@ -8,7 +8,7 @@ the name, once per URI. Nothing here decides anything; a failed read changes not
 from esco_hr_agent.ui import texts
 from esco_hr_agent.ui.client import ApiClient
 from esco_hr_agent.ui.errors import ApiError
-from esco_hr_agent.ui.payload import text_of
+from esco_hr_agent.ui.payload import dicts_of, text_of
 from esco_hr_agent.ui.state import Occupation, UiData
 
 
@@ -35,4 +35,10 @@ def _named(client: ApiClient, uri: str) -> Occupation:
     except ApiError:
         return Occupation(uri, texts.FALLBACK_OCCUPATION, "hu")
     label = text_of(record.get("label"))
-    return Occupation(uri, label or texts.FALLBACK_OCCUPATION, text_of(record.get("display_lang")))
+    skills = tuple(
+        (text_of(skill.get("uri")), text_of(skill.get("label")))
+        for skill in dicts_of(record.get("essential_skills"))
+        if text_of(skill.get("uri")) and text_of(skill.get("label"))
+    )
+    lang = text_of(record.get("display_lang"))
+    return Occupation(uri, label or texts.FALLBACK_OCCUPATION, lang, skills)

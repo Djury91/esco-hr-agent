@@ -13,7 +13,16 @@ from typing import Any
 import streamlit as st
 from streamlit.delta_generator import DeltaGenerator
 
-from esco_hr_agent.ui import chat, confirmations, occupation_choice, panels, sidebar, texts
+from esco_hr_agent.ui import (
+    chat,
+    confirmations,
+    cv_skills,
+    interview,
+    occupation_choice,
+    panels,
+    sidebar,
+    texts,
+)
 from esco_hr_agent.ui.client import ApiClient, default_base_url
 from esco_hr_agent.ui.errors import ApiError
 from esco_hr_agent.ui.safe_text import plain
@@ -98,6 +107,8 @@ def main() -> None:
         disabled=not usable,
     )
     confirmations.render(client, data, enabled=usable)
+    cv_skills.render(client, data)
+    interview.render(client, data, info, enabled=usable)
     render_footer()
     draw_panels(steps_slot, rag_slot, data)
     if data.pending is not None:

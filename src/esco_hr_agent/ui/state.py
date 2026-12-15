@@ -18,6 +18,9 @@ from esco_hr_agent.ui.payload import dict_of, dicts_of, strings_of, text_of
 STATE_KEY = "ui"
 _SERIALS = count(1)
 CLIENT_KEY = "api_client"
+#: the API refuses more highlighted skills than this; the page stops earlier (T-36 AC-5)
+MAX_HIGHLIGHTED = 5
+DEFAULT_DURATION_MIN = 60
 
 
 @dataclass(frozen=True)
@@ -76,9 +79,38 @@ class Pending:
 
 @dataclass(frozen=True)
 class Occupation:
+    """The chosen occupation. `essential` are its required skills as `(uri, label)` pairs, the
+    candidates of the highlighted skills of an interview."""
+
     uri: str
     label: str
     lang: str
+    essential: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass
+class InterviewSettings:
+    """What the sidebar has set for the interview; it goes out with the interview button only."""
+
+    interviewers: list[str] = field(default_factory=list)
+    duration_min: int = DEFAULT_DURATION_MIN
+    highlighted: list[str] = field(default_factory=list)
+    candidate: str | None = None
+
+    def extras(self) -> dict[str, Any]:
+        """The fields of the request that the settings fill. The options are left out while they
+        say what the server does anyway; at most five highlights ever go out."""
+        extras: dict[str, Any] = {}
+        highlighted = list(dict.fromkeys(self.highlighted))[:MAX_HIGHLIGHTED]
+        if self.interviewers or self.duration_min != DEFAULT_DURATION_MIN or highlighted:
+            extras["interview_options"] = {
+                "interviewers": list(self.interviewers),
+                "duration_min": self.duration_min,
+                "highlighted": highlighted,
+            }
+        if self.candidate is not None:
+            extras["cv_ids"] = [self.candidate]
+        return extras
 
 
 Decision = Literal["has", "has_not", "later"]
@@ -180,6 +212,16 @@ class UiData:
     ready_stale: bool = False
     job_form_open: bool = False
     field_serial: int = 0
+    last_message: dict[str, Any] | None = None
+    approval: dict[str, Any] | None = None
+    approval_serial: int = 0
+    interviewers: list[str] | None = None
+    interviewers_problem: str | None = None
+    interview: InterviewSettings = field(default_factory=InterviewSettings)
+    outbox: list[dict[str, Any]] | None = None
+    outbox_problem: str | None = None
+    outbox_stale: bool = False
+    skill_texts: dict[str, CvText] = field(default_factory=dict)
 
 
 def ui_data(store: MutableMapping[Any, Any]) -> UiData:
@@ -199,6 +241,7 @@ def reset_turn(data: UiData) -> None:
     data.candidates = []
     data.final = None
     data.question = None
+    data.approval = None
     data.thread_id = None
 
 
@@ -212,4 +255,7 @@ def forget_session(data: UiData) -> None:
     data.table = None
     data.job_form_open = False
     data.field_serial += 1
+    data.last_message = None
+    data.interview.candidate = None
+    data.skill_texts = {}
     reset_turn(data)
