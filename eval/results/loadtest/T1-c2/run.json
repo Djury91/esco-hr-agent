@@ -1,0 +1,151 @@
+{
+  "run_id": "T1-c2",
+  "started_at": "2026-12-15T17:44:07.152976+00:00",
+  "parts": [
+    "2026-12-15T17:44:07.152976+00:00",
+    "2026-12-15T17:49:25.456439+00:00",
+    "2026-12-15T17:53:42.345946+00:00"
+  ],
+  "base_url": "http://127.0.0.1:8000",
+  "seed": 1,
+  "options": {
+    "requests": 200,
+    "concurrency": 2,
+    "timeout_s": null
+  },
+  "mix": {
+    "shares": {
+      "job_profile": 40,
+      "cv_match": 30,
+      "cv_skills": 15,
+      "interview_prep": 10,
+      "out_of_scope": 5
+    },
+    "counts": {
+      "job_profile": 80,
+      "cv_match": 60,
+      "cv_skills": 30,
+      "interview_prep": 20,
+      "out_of_scope": 10
+    },
+    "approvals": "automatikus, a kliensé (auto_steps: approve:client); a kiszolgáló ellenőrzi"
+  },
+  "server": {
+    "ready": true,
+    "reasons": [],
+    "mock": true,
+    "features": [
+      "cv_match",
+      "cv_skills",
+      "interview_prep",
+      "job_profile"
+    ],
+    "model": {
+      "label": "demo-mock",
+      "digest": "demo-mock-v1"
+    },
+    "hw_profile": "default",
+    "stack": {
+      "extraction_cache": "on",
+      "use_mmap": null
+    }
+  },
+  "stack": {
+    "extraction_cache": "on",
+    "use_mmap": null
+  },
+  "plan": {
+    "sha256": "fa3d7e7ac25115208b6a5e3c060fbb5d8d1799835261f1e4397b26493fe39977",
+    "head_sha256": "8070b7a41147a95ade1191a977fbc8308d030c6c5a340ddd4212ee183604f0b9",
+    "head": 10
+  },
+  "hardware_profile": {
+    "cpu": {
+      "model": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+      "physical_cores": 4,
+      "logical_cores": 8,
+      "flags": {
+        "avx": true,
+        "avx2": true,
+        "avx512f": true
+      }
+    },
+    "docker_version": "27.2.0",
+    "code": {
+      "commit": "2ba2a49055d14c15bc17dc17641063626977b99d",
+      "src_tree": "49fe96a1b3a222c03d1520516e8171a157e859d8",
+      "lock": "806843c40d99028dc8319084e1ef34d2d2578702",
+      "dirty": false
+    },
+    "ram_bytes": 16859447296,
+    "os": "Windows 11 10.0.26300",
+    "wsl": {
+      "memory": "6GB",
+      "swap": null,
+      "autoMemoryReclaim": "dropCache"
+    },
+    "pagefile": "c:\\pagefile.sys 8192 16384",
+    "ollama": {
+      "version": null,
+      "image_digest": null
+    },
+    "model": {
+      "tag": "gemma3:4b-it-q4_K_M",
+      "pinned_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "digest": null
+    },
+    "hw_profile": "default",
+    "settings": {
+      "llm_backend": "ollama",
+      "app_mode": "normal",
+      "hw_profile": "default",
+      "embedder_precision": "fp32",
+      "llm_model": "gemma3:4b-it-q4_K_M",
+      "llm_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_thread": 4,
+      "ollama_num_parallel": 1,
+      "llama_arg_cache_ram": 0,
+      "use_mmap": null,
+      "max_message_chars": 3000,
+      "max_cv_chars": 6000,
+      "max_cvs": 5,
+      "recursion_limit": 25,
+      "session_ttl_hours": 24,
+      "prefill_tokens_per_s": 36.0,
+      "decode_tokens_per_s": 8.8,
+      "ollama_url": "http://127.0.0.1:11434",
+      "qdrant_url": "http://127.0.0.1:6333",
+      "data_dir": "E:\\work\\Projects\\chatbot\\data",
+      "state_dir": "app-state",
+      "extraction_cache": "on",
+      "rag": {
+        "occupation_fusion": {
+          "bm25_hu": 0.1,
+          "bm25_en": 0.1,
+          "dense": 1.0
+        },
+        "skill_fusion": {
+          "bm25_hu": 0.5,
+          "bm25_en": 0.5,
+          "dense": 1.0
+        },
+        "rrf_k": 20,
+        "list_depth": 100,
+        "tau_low_occupation": 0.856,
+        "tau_low_skill": 0.851,
+        "tau_low_skill_filtered": 0.835,
+        "max_attempts_occupation": 2,
+        "max_attempts_skill": 1,
+        "offered_candidates": 5
+      }
+    }
+  },
+  "matrix": {
+    "row": "T1",
+    "run_id": "T1-c2",
+    "mix_total": 200
+  }
+}

@@ -114,4 +114,47 @@ Nem része a kártyának:
 
 ## Napló
 
-- (üres)
+### 2026-12-15 éjjel – a mátrix lefuttatva (evaluator ágens)
+
+**Mi futott.** Referenciagép: i7-1165G7, 4 mag, 16 GB RAM, a Docker VM 6 GB; kód `2ba2a49`; modell `gemma3:4b-it-q4_K_M`, digest `68ceab7e...38df7`; Ollama 0.40.21. Egyszerre egy valódi-modelles futás, üres gép, a sorok `--seed 1`-gyel, `--part-seconds 400`-zal (a kontrollok kivételével, lásd lent).
+
+| Futás | Kilépési kód(ok) | Idő (helyi) |
+|---|---|---|
+| T1 (mock, `compose.mock.yaml`) | 0 | 18:41–18:56 (a c8 újrafutott) |
+| T3 | 3 x 11, majd 0 | 18:57–20:11 |
+| T4 | 3 x 13, majd 0 | 20:12–21:36 |
+| T5 (c2, c4) | 3 x 9, majd 0 | 21:36–22:29 |
+| T3-kontroll-a | 3, 3 (14 kérés kész) | 22:30–22:48 |
+| T6 | 3, majd 0 | 22:49–22:58 |
+| T7 | 3, majd 0 | 22:58–23:08 |
+| T3-kontroll-b | 3, 3 (13 kérés kész) | 23:09–23:27 |
+
+Minden valódi sor előtt a stack `up -d --wait --force-recreate ollama api`-val a sor három beállításával indult, a `/ready` `stack` mezőjét ellenőriztem (T3: off/false, T4 és T5: on/false, T6: off/false + cache RAM 1024, T7: off/true). A T4 és T5 közt a stack nem változott, nem indítottam újra. A parancsok a `poe loadtest-matrix <sor> --base-url http://127.0.0.1:8000 --seed 1 --part-seconds 400` ismételve.
+
+**Döntés a T4 előtt (Q144, Q152).** A kinyerési gyorsítótár hidegen indult: a `warm-cache` nem futott. Következmény: a T4 és a T5 nulla találatot mért (lásd a jelentés O1 szakaszát).
+
+**T-28 AC-13 bizonyíték (mock stack).** `curl .../ready` -> 200, `curl http://127.0.0.1:8501` -> 200 (UI), a `/ready` `{"ready":true,"mock":true,...,"stack":{"extraction_cache":"on","use_mmap":null}}`; a T1 négy futásán a `job_profile` kérések mind sikeresek (80 / futás), hibaarány 0,0%. Az első tartalom ideje a teljes időnél kisebb (Q141): `T1-c1` `cv_match/run` 99 ms a 1490 ms ellen, mind a 165 tartalmat adó kérésnél mind a négy futáson.
+
+**Eltérések és zavarok.**
+1. A T1 első indításakor a harness a 180 s-nál hosszabb parancsot a háttérbe tette, én a folytató parancsot újraindítottam, így két kliens írta a `T1-c8` mappát (201 ismétlődő rekord). A mappa `T1-c8.invalid-1855` néven félre van téve (nem törölve), a sor újrafutott (200 kérés, 0 hiba, 177,7 s). Tanulság: a harness minden 180 s feletti parancsot a háttérbe tesz, a "nem háttérben" szabály ezzel nem tartható; a futtatást ezután egy scriptben (kimenet fájlba, `EXIT` sor) indítottam, és soha nem futott két példány.
+2. A vezénylő üzenete (Q159, Q160) szerint a T6 és a T7 két kontrollfutással lett keretezve (a T3 stackjén, a T3 terve: `plan.sha256` egyezik, `86c677c8...0017a0`). A sima `poe loadtest` parancsnak nincs `--part-seconds` kapcsolója (csak a mátrixnak), ezért a kontrollok az alapértelmezett 540 s-os részekkel futottak; egy rész kb. 8,5 perc. A kontrollok mappái (`T3-kontroll-a`, `-b`) nem mátrix-futások, a generált jelentés nem szerepelteti őket; a jelentés kézi része igen.
+3. A generált `loadtest-switches` a T3-hoz mér, és a gép sebességének változása miatt nem érvényes (a T3 első 10 kérése 29%-kal lassabb, mint a két kontroll átlaga). A sodródás-korrigált összevetés a jelentésben.
+4. A `poe loadtest-matrix` terve a T3-ra 2 ó 29 percet becsült, a mért 71 perc (a kalibráció lassabb sebességgel számol).
+
+**`poe loadtest-switches` kimenete (a generált, T3-hoz mért, nem érvényes javaslat):**
+
+```text
+- O2 prompt-gyorsítótár: LLAMA_ARG_CACHE_RAM=1024: átáll; teljesült: a kérések átlagos ideje legalább 15%-kal csökken (72,1 s -> 51,8 s, csökkenés 28,2%); teljesült: a Windows szabad memóriája 1,5 GB felett marad (3,90 GB); teljesült: a commit 90% alatt marad (66,8%)
+- use_mmap: use_mmap: true: marad; teljesült: a decode legfeljebb 5%-kal lassul (8,7 -> 10,4 token/s, lassulás -20,6%); nem teljesült: a konténer memóriája legalább 1 GB-tal kisebb (3,59 -> 3,24 GB, különbség 0,35 GB)
+Ez javaslat: a kód a konfigurációt nem módosítja. A váltást a vezénylő hagyja jóvá, és külön kártya vagy ADR-módosítás végzi.
+```
+
+Sodródás-korrigált (a két kontroll átlaga, 55,8 s): T6 51,7 s (-7,3%, a küszöb 15%: nem teljesül, **marad**); T7 decode -0,4% (teljesül), konténer-memória 0,37 GiB kevesebb (a küszöb 1 GiB: nem teljesül, **marad**). A T6 VM-cserehelye 1,53 GiB (medián) a kontrollok 0,55–0,69-éhez képest; a T7 VM használt memóriája -0,9 GiB.
+
+**Nulla gyorsítótár-találat (Q160).** A T4 és T5 minden nyomában `cache_hits` = 0; a T3 és a T4 azonos munkát végzett (124 hívás, 83 363 prompt-, 23 715 kimeneti token). Ok: a kliens kérésenként új munkamenetet nyit, a munkamenet-hatókörű bejegyzések csak a memóriában élnek és a munkamenettel megszűnnek (`extraction/cache.py`); a kérések között csak a `demo` hatókörű (SQLite) bejegyzés találhat, azt csak a `warm-cache` írja (`extraction/warm.py`), az pedig nem futott. A CV-k ismétlődnek (a `cv_match` mindig `cv-01..03`). Nem terméshiba, a T4 sor tervezési hiánya; a T4/T5 újrafuttatandó a `warm-cache` után.
+
+**AC -> bizonyíték.** AC-1: `docs/measurements/loadtest.md` (generált rész + kézi rész), `tests/loadtest/test_loadtest_report_present.py` (8 teszt zöld). AC-2: a "Futások ideje és beállításai" tábla. AC-3: a közös jelölés és a futásonkénti szakaszok profil-hashe és digestje. AC-4: az O1 szakasz (mérve, de **nincs hatás**: 0 találat). AC-5: "A két kapcsoló" és "Kontrollfutások" (a javaslat, nem döntés). AC-6: futásonkénti becslés/mérés táblák. AC-7: "A mérés korlátai". AC-8: "A 6 GB-os VM cserehelye soronként" – "Nem fér el", a 12.2 első lépése `use_mmap: true` megnevezve; a kártyába/ADR-be vezetés a vezénylő dolga. AC-9: a parancsok fent.
+
+**Ellenőrzés.** `uv run pytest tests/loadtest/test_loadtest_report_present.py -q` -> `8 passed in 0.09s`; `ruff check . --no-cache` -> `All checks passed!`; `ruff format --check .` -> `556 files already formatted`; `mypy` -> `Success: no issues found in 352 source files`. A teljes `poe check`-et a vezénylő futtatja.
+
+**Leggyengébb pont és javítása.** Egyetlen mérés soronként, és a gép sebessége futások közt 40–60 token/s között ingadozott: a T3 mint alap ezért használhatatlan volt, csak a kontrollok mentették meg a T6/T7 összevetést. Javítás: a mátrixba kontroll-sorok kellenek (a kapcsolódöntés alapja a közvetlenül előtte és utána futott, kapcsolatlan kontroll), és a `warm-cache` utáni T4-újrafutás. A statikus teszt csak a szerkezetet őrzi (az AC-3 ellenőrzése a közös jelölésre épül).

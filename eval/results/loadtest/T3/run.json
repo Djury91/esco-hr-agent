@@ -1,0 +1,161 @@
+{
+  "run_id": "T3",
+  "started_at": "2026-12-15T17:57:41.079145+00:00",
+  "parts": [
+    "2026-12-15T17:57:41.079145+00:00",
+    "2026-12-15T18:04:16.673857+00:00",
+    "2026-12-15T18:10:20.290520+00:00",
+    "2026-12-15T18:17:58.619772+00:00",
+    "2026-12-15T18:24:10.828304+00:00",
+    "2026-12-15T18:31:19.333537+00:00",
+    "2026-12-15T18:37:34.598250+00:00",
+    "2026-12-15T18:43:44.421198+00:00",
+    "2026-12-15T18:50:09.341442+00:00",
+    "2026-12-15T18:56:37.638286+00:00",
+    "2026-12-15T19:03:11.046161+00:00",
+    "2026-12-15T19:08:28.104565+00:00"
+  ],
+  "base_url": "http://127.0.0.1:8000",
+  "seed": 1,
+  "options": {
+    "requests": 50,
+    "concurrency": 1,
+    "timeout_s": null
+  },
+  "mix": {
+    "shares": {
+      "job_profile": 40,
+      "cv_match": 30,
+      "cv_skills": 15,
+      "interview_prep": 10,
+      "out_of_scope": 5
+    },
+    "counts": {
+      "job_profile": 20,
+      "cv_match": 15,
+      "cv_skills": 8,
+      "interview_prep": 5,
+      "out_of_scope": 2
+    },
+    "approvals": "automatikus, a kliensé (auto_steps: approve:client); a kiszolgáló ellenőrzi"
+  },
+  "server": {
+    "ready": true,
+    "reasons": [],
+    "mock": false,
+    "features": [
+      "cv_match",
+      "cv_skills",
+      "interview_prep",
+      "job_profile"
+    ],
+    "model": {
+      "label": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
+    },
+    "hw_profile": "default",
+    "stack": {
+      "extraction_cache": "off",
+      "use_mmap": false
+    }
+  },
+  "stack": {
+    "extraction_cache": "off",
+    "use_mmap": false,
+    "llama_arg_cache_ram": 0
+  },
+  "plan": {
+    "sha256": "86c677c8a1f3c95e8edf5f96a24366121f80cf8bd8597d06bbfc8994c30017a0",
+    "head_sha256": "fac8a3b859476693dd77757d2bb1501720351d67fbeff088bd73bf19303fa8e1",
+    "head": 10
+  },
+  "hardware_profile": {
+    "cpu": {
+      "model": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+      "physical_cores": 4,
+      "logical_cores": 8,
+      "flags": {
+        "avx": true,
+        "avx2": true,
+        "avx512f": true
+      }
+    },
+    "docker_version": "27.2.0",
+    "code": {
+      "commit": "2ba2a49055d14c15bc17dc17641063626977b99d",
+      "src_tree": "49fe96a1b3a222c03d1520516e8171a157e859d8",
+      "lock": "806843c40d99028dc8319084e1ef34d2d2578702",
+      "dirty": false
+    },
+    "ram_bytes": 16859447296,
+    "os": "Windows 11 10.0.26300",
+    "wsl": {
+      "memory": "6GB",
+      "swap": null,
+      "autoMemoryReclaim": "dropCache"
+    },
+    "pagefile": "c:\\pagefile.sys 8192 16384",
+    "ollama": {
+      "version": "0.40.21",
+      "image_digest": "sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd"
+    },
+    "model": {
+      "tag": "gemma3:4b-it-q4_K_M",
+      "pinned_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
+    },
+    "hw_profile": "default",
+    "settings": {
+      "llm_backend": "ollama",
+      "app_mode": "normal",
+      "hw_profile": "default",
+      "embedder_precision": "fp32",
+      "llm_model": "gemma3:4b-it-q4_K_M",
+      "llm_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_thread": 4,
+      "ollama_num_parallel": 1,
+      "llama_arg_cache_ram": 0,
+      "use_mmap": null,
+      "max_message_chars": 3000,
+      "max_cv_chars": 6000,
+      "max_cvs": 5,
+      "recursion_limit": 25,
+      "session_ttl_hours": 24,
+      "prefill_tokens_per_s": 36.0,
+      "decode_tokens_per_s": 8.8,
+      "ollama_url": "http://127.0.0.1:11434",
+      "qdrant_url": "http://127.0.0.1:6333",
+      "data_dir": "E:\\work\\Projects\\chatbot\\data",
+      "state_dir": "app-state",
+      "extraction_cache": "on",
+      "rag": {
+        "occupation_fusion": {
+          "bm25_hu": 0.1,
+          "bm25_en": 0.1,
+          "dense": 1.0
+        },
+        "skill_fusion": {
+          "bm25_hu": 0.5,
+          "bm25_en": 0.5,
+          "dense": 1.0
+        },
+        "rrf_k": 20,
+        "list_depth": 100,
+        "tau_low_occupation": 0.856,
+        "tau_low_skill": 0.851,
+        "tau_low_skill_filtered": 0.835,
+        "max_attempts_occupation": 2,
+        "max_attempts_skill": 1,
+        "offered_candidates": 5
+      }
+    }
+  },
+  "matrix": {
+    "row": "T3",
+    "run_id": "T3",
+    "mix_total": 50
+  }
+}
