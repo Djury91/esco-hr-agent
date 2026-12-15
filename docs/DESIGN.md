@@ -1272,16 +1272,20 @@ A 9.2 számaiból, gyorsítótár nélkül:
 | T3 | Valódi LLM, **kinyerési gyorsítótár nélkül** | 50 | 1 | valós késleltetés útvonalanként, a legrosszabb eset | 2,5 óra |
 | T4 | Valódi LLM, gyorsítótárral | 50 | 1 | az O1 optimalizáció hatása (STATUS Q82) | 0,5 óra |
 | T5 | Valódi LLM, gyorsítótárral | 2 × 20 | 2, 4 | sorban állás; várható, hogy az átvitel nem nő | 0,4 óra |
-| T6 | Valódi LLM, `LLAMA_ARG_CACHE_RAM=1024` | 10 | 1 | az O2 hatása (STATUS Q73), a T3 ugyanazon 10 kéréséhez mérve | 0,5 óra |
-| T7 | Valódi LLM, `use_mmap: true` | 10 | 1 | memória és sebesség (STATUS Q76), ugyanazon a 10 kérésen | 0,5 óra |
-| | **Valódi modell összesen** | 160 | | | **4,4 óra** |
+| K1 | Valódi LLM, a T3 beállításai (kontroll a T6 előtt) | 10 | 1 | a kapcsolók szomszédos alapvonala, a T3 ugyanazon 10 kérése (STATUS Q159) | 0,5 óra |
+| T6 | Valódi LLM, `LLAMA_ARG_CACHE_RAM=1024` | 10 | 1 | az O2 hatása (STATUS Q73), a K1 és a K2 átlagához mérve | 0,5 óra |
+| T7 | Valódi LLM, `use_mmap: true` | 10 | 1 | memória és sebesség (STATUS Q76), ugyanazon a 10 kérésen, a K1 és a K2 átlagához mérve | 0,5 óra |
+| K2 | Valódi LLM, a T3 beállításai (kontroll a T7 után) | 10 | 1 | a K1 párja (STATUS Q159) | 0,5 óra |
+| | **Valódi modell összesen** | 180 | | | **5,4 óra** |
 
 A 2,5 óra: 50 × 179 s, a 9.2 súlyozott átlaga. Az értékeléssel együtt (15.4) a valódi-modelles
 futások kb. 7 órát kérnek, 20%-os tartalékkal 8,5 órát. Ez két felügyelet nélküli éjszaka a
 referenciagépen, a STATUS Q9 keretében. Minden futás **indulás előtt kiírja a becsült időt**, és
 megszakítás után folytatható. A T6 és a T7 azért csak 10 kérés, mert sebességkülönbséget mérnek
 azonos hívásokon, és ezt az Ollama saját számlálói (token/s) is mutatják; az átállás szabálya az
-ADR-012-ben előre rögzített.
+ADR-012-ben előre rögzített. Az alapvonal nem a T3, hanem a két szomszédos kontroll (K1 a T6 előtt,
+K2 a T7 után, a T3 stackjén): a referenciagép sebessége futásról futásra változott, a T3 első 10
+kérése 29%-kal lassabb volt a két, egymással 1%-on belül egyező kontrollnál (T-47, STATUS Q159).
 
 A kérések keveréke rögzített: 40% `job_profile`, 30% `cv_match` (3 CV), 15% `cv_skills` (1 CV),
 10% `interview_prep` (1 CV) automatikus jóváhagyással, 5% `out_of_scope`. A munkaköri szövegek az

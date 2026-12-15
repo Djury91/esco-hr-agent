@@ -676,7 +676,11 @@ def test_report_writes_no_data_as_a_number() -> None:
 
 
 def test_report_headings_match_the_template_file(repo_root: Path) -> None:
-    template = (repo_root / "docs/measurements/memory-first-start.md").read_text(encoding="utf-8")
+    """The committed file is the template until AC-10 is measured, then the measured report.
+    Either way its headings are those of the report. A template holds no number; a measured
+    report holds numbers only with their provenance: when, on which code and model, and the
+    verdict (PRINCIPLES 3; STATUS Q157)."""
+    document = (repo_root / "docs/measurements/memory-first-start.md").read_text(encoding="utf-8")
     clock = FakeClock()
     result = measure(FakeSnapshots(), FakeLoad(rounds=0), sleep=clock.sleep, clock=clock)
 
@@ -685,9 +689,15 @@ def test_report_headings_match_the_template_file(repo_root: Path) -> None:
     def headings(markdown: str) -> list[str]:
         return re.findall(r"^#{1,2} .+$", markdown, flags=re.MULTILINE)
 
-    assert headings(text) == headings(template)
-    assert "még nem mérve" in template.lower()
-    assert not re.search(r"\d+[.,]\d+ ?GiB", template)
+    assert headings(text) == headings(document)
+    if "még nem mérve" in document.lower():
+        assert not re.search(r"\d+[.,]\d+ ?GiB", document)
+    else:
+        assert re.search(r"^\*\*Mérve:\*\* \d{4}-\d\d-\d\dT\d\d:\d\d", document, re.MULTILINE)
+        assert '"commit": "' in document and '"dirty": false' in document
+        assert re.search(r'"digest": "[0-9a-f]{64}"', document)
+        verdict = document.split("## Verdikt", 1)[1].strip()
+        assert verdict and "még nem mérve" not in verdict.lower()
 
 
 # ------------------------------------------------------------------------------------ the command

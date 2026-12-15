@@ -1,0 +1,120 @@
+{
+  "percentile_method": "legközelebbi rang",
+  "think_time": "A felhasználó gondolkodási és olvasási ideje nincs a mért időben: a kliens a kérdésekre azonnal válaszol, és csak a kiszolgáló dolgozik.",
+  "requests": 200,
+  "failed_requests": 0,
+  "error_rate": 0.0,
+  "http_5xx": 0,
+  "server_errors": 0,
+  "repairs": 0,
+  "client_retries": 0,
+  "wall_s": 148.61342080007307,
+  "throughput_per_min": 80.74640860426315,
+  "routes": [
+    {
+      "route": "cv_match",
+      "stage": "confirm",
+      "ok": 60,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 224.74300002795644,
+        "p95": 238.48860000725836,
+        "p99": 259.70589998178184
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    },
+    {
+      "route": "cv_match",
+      "stage": "run",
+      "ok": 60,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 1490.3012000140734,
+        "p95": 1608.3179999841377,
+        "p99": 1712.6056000124663
+      },
+      "first_content_ms": {
+        "p50": 98.95059998962097,
+        "p95": 104.04649999691173,
+        "p99": 105.07920000236481
+      }
+    },
+    {
+      "route": "cv_skills",
+      "stage": "run",
+      "ok": 30,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 532.4247000098694,
+        "p95": 1024.776500009466,
+        "p99": 1054.4364999805111
+      },
+      "first_content_ms": {
+        "p50": 505.2399999985937,
+        "p95": 979.6711000089999,
+        "p99": 1012.6652999897487
+      }
+    },
+    {
+      "route": "interview_prep",
+      "stage": "run",
+      "ok": 20,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 43.34279999602586,
+        "p95": 54.723799985367805,
+        "p99": 56.1398999998346
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    },
+    {
+      "route": "job_profile",
+      "stage": "run",
+      "ok": 80,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 216.1793000122998,
+        "p95": 385.6894000200555,
+        "p99": 498.3862999943085
+      },
+      "first_content_ms": {
+        "p50": 71.21100000222214,
+        "p95": 88.68139999685809,
+        "p99": 190.48859999747947
+      }
+    },
+    {
+      "route": "out_of_scope",
+      "stage": "run",
+      "ok": 10,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 24.5266999991145,
+        "p95": 27.405800006818026,
+        "p99": 27.405800006818026
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    }
+  ],
+  "node_share": {
+    "assess_candidate": 0.8990878458312597,
+    "compose_answer": 0.056161120040467666,
+    "resolve_occupation": 0.026654809206393237,
+    "guard_input": 0.013939314823729062,
+    "select_occupation": 0.00332063279675606,
+    "plan": 0.0008362773013943395
+  },
+  "prefill_share": "n/a (mock)",
+  "decode_share": "n/a (mock)",
+  "queue_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "percentile_method": "legközelebbi rang",
+  "think_time": "A felhasználó gondolkodási és olvasási ideje nincs a mért időben: a kliens a kérdésekre azonnal válaszol, és csak a kiszolgáló dolgozik.",
+  "requests": 14,
+  "failed_requests": 0,
+  "error_rate": 0.0,
+  "http_5xx": 0,
+  "server_errors": 0,
+  "repairs": 0,
+  "client_retries": 0,
+  "wall_s": 1059.5690660000255,
+  "throughput_per_min": 0.7927751261851012,
+  "routes": [
+    {
+      "route": "cv_match",
+      "stage": "confirm",
+      "ok": 5,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 232.64679999556392,
+        "p95": 239.3439000006765,
+        "p99": 239.3439000006765
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    },
+    {
+      "route": "cv_match",
+      "stage": "run",
+      "ok": 5,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 151035.75799998362,
+        "p95": 152428.5925999866,
+        "p99": 152428.5925999866
+      },
+      "first_content_ms": {
+        "p50": 12979.362799989758,
+        "p95": 13235.990599991055,
+        "p99": 13235.990599991055
+      }
+    },
+    {
+      "route": "interview_prep",
+      "stage": "run",
+      "ok": 2,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 12427.740699989954,
+        "p95": 13132.750200020382,
+        "p99": 13132.750200020382
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    },
+    {
+      "route": "job_profile",
+      "stage": "run",
+      "ok": 6,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 42240.40690000402,
+        "p95": 49629.88459999906,
+        "p99": 49629.88459999906
+      },
+      "first_content_ms": {
+        "p50": 14428.18580000312,
+        "p95": 14787.114200007636,
+        "p99": 14787.114200007636
+      }
+    },
+    {
+      "route": "out_of_scope",
+      "stage": "run",
+      "ok": 1,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 12543.740099994466,
+        "p95": 12543.740099994466,
+        "p99": 12543.740099994466
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    }
+  ],
+  "node_share": {
+    "assess_candidate": 0.7976362747067998,
+    "plan": 0.10565282461120051,
+    "compose_answer": 0.09604786887054388,
+    "resolve_occupation": 0.0004772928489936607,
+    "guard_input": 0.00016153661280799602,
+    "select_occupation": 2.420234965415968e-05
+  },
+  "prefill_share": 0.39179762941754703,
+  "decode_share": 0.608202370582453,
+  "queue_ms": {
+    "p50": 0.0,
+    "p95": 146303.0,
+    "p99": 146303.0
+  }
+}

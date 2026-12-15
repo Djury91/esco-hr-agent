@@ -53,7 +53,7 @@ def run_of(run_id: str) -> Any:
 
 
 def test_the_matrix_has_the_rows_of_the_design_without_the_optional_t2() -> None:
-    assert [row.row for row in MATRIX] == ["T1", "T3", "T4", "T5", "T6", "T7"]
+    assert [row.row for row in MATRIX] == ["T1", "T3", "T4", "T5", "K1", "T6", "T7", "K2"]
     assert find_row("t3") is MATRIX[1]
     assert find_row("T2") is None
 
@@ -70,20 +70,31 @@ def test_the_runs_have_the_request_counts_and_concurrency_of_the_design() -> Non
         "T4": (50, 1, False),
         "T5-c2": (20, 2, False),
         "T5-c4": (20, 4, False),
+        "K1": (10, 1, False),
         "T6": (10, 1, False),
         "T7": (10, 1, False),
+        "K2": (10, 1, False),
     }
 
 
-def test_the_real_model_answers_160_requests_in_the_whole_matrix() -> None:
-    assert real_request_total() == 160
+def test_the_real_model_answers_180_requests_with_the_two_controls_of_q159() -> None:
+    assert real_request_total() == 180
 
 
 def test_the_estimated_hours_are_those_of_the_design() -> None:
     hours = {row.row: round(row.estimated_seconds / 3600, 1) for row in MATRIX}
 
-    assert hours == {"T1": 0.0, "T3": 2.5, "T4": 0.5, "T5": 0.4, "T6": 0.5, "T7": 0.5}
-    assert round(real_estimated_seconds() / 3600, 1) == 4.4
+    assert hours == {
+        "T1": 0.0,
+        "T3": 2.5,
+        "T4": 0.5,
+        "T5": 0.4,
+        "K1": 0.5,
+        "T6": 0.5,
+        "T7": 0.5,
+        "K2": 0.5,
+    }
+    assert round(real_estimated_seconds() / 3600, 1) == 5.4
 
 
 def test_the_uncached_runs_cost_179_seconds_a_request_and_the_cached_ones_38() -> None:
@@ -94,8 +105,10 @@ def test_the_uncached_runs_cost_179_seconds_a_request_and_the_cached_ones_38() -
         "T4": 38.0,
         "T5-c2": 38.0,
         "T5-c4": 38.0,
+        "K1": 179.0,
         "T6": 179.0,
         "T7": 179.0,
+        "K2": 179.0,
     }
 
 
@@ -111,8 +124,10 @@ def test_each_run_names_the_settings_it_needs() -> None:
         "T4": ("on", 0, False),
         "T5-c2": ("on", 0, False),
         "T5-c4": ("on", 0, False),
+        "K1": ("off", 0, False),
         "T6": ("off", 1024, False),
         "T7": ("off", 0, True),
+        "K2": ("off", 0, False),
     }
 
 
@@ -124,8 +139,10 @@ def test_every_run_has_a_baseline_it_is_set_against() -> None:
         "T4": "T3",
         "T5-c2": "T4",
         "T5-c4": "T4",
+        "K1": "T3",
         "T6": "T3",
         "T7": "T3",
+        "K2": "T3",
     }
 
 
@@ -135,7 +152,7 @@ def test_the_plan_prints_the_time_of_every_row_before_anything_runs() -> None:
     assert "T3: Valódi LLM, kinyerési gyorsítótár nélkül" in text
     assert "50 kérés; becsült idő: 2 óra 29 perc" in text
     assert "T1: Mock LLM" in text and "becsült idő: percek" in text
-    assert "160 kérés, becsült idő: 4 óra 25 perc" in text
+    assert "180 kérés, becsült idő: 5 óra 25 perc" in text
 
 
 # --- AC-3: the same 10 requests ----------------------------------------------------------------
@@ -145,8 +162,8 @@ def key_of(request: Any) -> tuple[int, str, str, tuple[str, ...], bool]:
     return (request.index, request.route, request.message, request.cv_ids, request.auto_approve)
 
 
-@pytest.mark.parametrize("run_id", ["T6", "T7"])
-def test_t6_and_t7_are_the_first_ten_requests_of_t3(run_id: str) -> None:
+@pytest.mark.parametrize("run_id", ["K1", "T6", "T7", "K2"])
+def test_t6_t7_and_the_controls_are_the_first_ten_requests_of_t3(run_id: str) -> None:
     t3 = planned_requests(run_of("T3"), 7)
     other = planned_requests(run_of(run_id), 7)
 
@@ -712,7 +729,7 @@ def test_the_matrix_command_without_a_row_prints_the_plan(
     code = cli.run_matrix(settings_in(tmp_path), matrix_args(None))
 
     assert code == 0
-    assert "160 kérés, becsült idő: 4 óra 25 perc" in capsys.readouterr().out
+    assert "180 kérés, becsült idő: 5 óra 25 perc" in capsys.readouterr().out
 
 
 def test_an_unknown_row_is_a_message(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

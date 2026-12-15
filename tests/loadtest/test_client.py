@@ -952,3 +952,44 @@ async def test_the_real_app_keeps_an_approval_the_client_was_not_told_to_give(
 
     assert (record.status, record.error) == ("error", "unexpected_question:approval")
     assert sent == ()
+
+
+# --- STATUS Q158: one process at a time on a run, a mock run too -------------------------------
+
+
+async def test_q158_a_mock_run_is_refused_while_another_process_works_on_its_folder(
+    tmp_path: Path,
+) -> None:
+    api = api_for(4, 2)
+    folder = tmp_path / "index" / "loadtest" / "T1-c8"
+    other = RunLock(folder / cli.RUN_LOCK, "T1-c8", real_model=True)
+
+    with other, pytest.raises(AlreadyRunning):
+        await load_run(
+            api.client(),
+            settings_in(tmp_path),
+            options(requests=4, seed=2, run_id="T1-c8"),
+            FakeSource(),
+        )
+
+    assert api.sessions == []
+    assert not (folder / "requests.jsonl").exists()
+
+
+async def test_q158_the_folder_lock_of_a_mock_run_is_held_during_it_and_let_go_after(
+    tmp_path: Path,
+) -> None:
+    api = api_for(4, 2)
+    lock = tmp_path / "index" / "loadtest" / "T1-c1" / cli.RUN_LOCK
+    seen: list[bool] = []
+    api.on_message = lambda: seen.append(lock.exists())
+
+    await load_run(
+        api.client(),
+        settings_in(tmp_path),
+        options(requests=4, seed=2, run_id="T1-c1"),
+        FakeSource(),
+    )
+
+    assert seen and all(seen)
+    assert not lock.exists()
