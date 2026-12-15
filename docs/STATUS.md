@@ -200,6 +200,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q123 | Automatikusan elfogadva (Q120): a bemutató önéletrajzok címe nem minősíti a jelöltet („(erős)”, „(részleges)”, „(gyenge)” kikerült), mert döntés előtt látszik. A jegyzet marad: a bemutatót vezetőnek szól. | T-25 |
 | Q124 | Automatikusan elfogadva (Q120): futás közbeni újabb kattintásra a felület nem küld második kérést; a kattintás elvész, és a felület kimondja, hogy az első futás megszakadt. | T-26, T-27 |
 | Q125 | A Q117 szerint egy szálra álltunk vissza (2026-12-15): a 13. csomag új alapra tételekor egy tesztben (`tests/api/test_ready.py`) két egysoros várt értéket kellett kézzel összefésülni. A már futó T-28 befejeződik; utána egyszerre egy ágens dolgozik, amíg a felhasználó vissza nem adja a két szálat. | Q114, Q117 |
+| Q126 | Vissza két szálra (a felhasználó jóváhagyta, 2026-12-15): az ütközés két egysoros, gépies összefésülés volt, a 11. (Docker) és a 13. csomag (API) nem nyúl közös fájlhoz. A Q117 szabálya marad. | Q117, Q125 |
 
 ### Nyitott
 
