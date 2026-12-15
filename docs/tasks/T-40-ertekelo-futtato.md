@@ -99,6 +99,14 @@ Nem része a kártyának:
 - A modell digestjét az AC-7-hez minden rész előtt és után az Ollama `/api/tags` végpontjából olvasd, ne a beállításból: az API a digestet csak a bemelegítéskor ellenőrzi (T-07 napló).
 - A T-23-ból: a `GET /v1/runs/{thread_id}` mezői: `thread_id`, `state` (`running`, `paused`, `finished`, `failed`), `status`, `plan`, `trace`, `rag_traces`, `errors`, `model`, `interrupt`. A válasz szövege csak a `final` eseményben van, a hívások promptja egyikben sem (az AC-hez a promptot a harnessnek kell előállítania vagy az elvárást pontosítani kell).
 
+## Pontosítás a T-38-ból (STATUS Q135)
+
+- Az E2 goldja „ezen a héten, csütörtök délután”: csak hétfőtől szerdáig futtatva értelmes. Csütörtöktől a futtató
+  hagyja ki és jelölje (nem bukott, hanem nem mérhető), ne számolja bele a pontszámba.
+- A `job_title` az A3, A4, B1 és B2 kérdésnél köznyelvi név („óvodai nevelő”, „könyvtári munkatárs”, „titkár”,
+  „gyógyszertáros”), nem ESCO-címke: az összevetés kisbetűs, szóköz-normalizált, és a 15.2 mérőszám ezt mondja ki.
+- A B kérdések eredménye kérdésenként is jelenjen meg, ne csak összesítve, amíg a B goldot második ember át nem nézte.
+
 ## Napló
 
 - (üres)

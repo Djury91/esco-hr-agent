@@ -55,7 +55,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
 | T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | done (2026-12-15); két böngészős próba (a szerkesztés a kattintás előtt, a választók feliratai) a próbaablakra vár (Q136) | `feat/cs-14-felulet-interju` | 2026-12-15, csomag-átnézés után |
 | T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | implemented (2026-12-15); az AC-9 és az AC-10 kézi futása a próbaablakra vár | `feat/cs-15-kalibracio-es-ertekeles` | – |
-| T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | new | `feat/t-38-ertekelesi-keszlet-1` | – |
+| T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | implemented (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | – |
 | T-39 | Értékelő készlet II: C és D kérdések, CV-k, gold készségek (F4, 3. szelet, solo) | M | T-38 | new | `feat/t-39-ertekelesi-keszlet-2` | – |
 | T-40 | Értékelő futtató: kliens, orákulum, folytatható futás (F4, 3. szelet, solo) | M | T-24, T-29, T-36, T-39 | new | `feat/t-40-ertekelo-futtato` | – |
 | T-41 | Értékelő mérőszámok, Wilson-intervallum, jelentés (F4, 3. szelet, solo) | M | T-40 | new | `feat/t-41-ertekelo-merok` | – |
@@ -209,6 +209,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q132 | Automatikusan elfogadva (Q120): a kiemelt készség elemhossza legfeljebb 200 karakter (F8). | T-33 |
 | Q133 | Automatikusan elfogadva (Q120): az F2 a T-36-ba kerül (a levél mellett látszik az ellenőrzött időpont); az F3, F5, F6 a README korlátai közé (T-48); az F4-hez nem kell változtatás (meglévő teszt őrzi), az F7 apróság, naplóban. | T-33, T-34, T-36, T-48 |
 | Q134 | Automatikusan elfogadva (Q120): a T-37 követő tételei. (1) A `warm-cache` zárjának útvonala a `STATE_DIR`-be vagy a `Settings`-be kerül, mielőtt a `psutil` az `api` csoportba kerülne (a konténerben a `./data` csak olvasható, ma zár nélkül fut). (2) Ha a `calibrate` kézi futása (AC-9) időtúllépéssel megáll, a mérőhívások fix, nagyvonalú korlátot kapnak (ma az alapsebességből jön: kb. 70 s és 30 s). (3) A README-be: a `calibrate` után az API-t újra kell indítani, és a memória-őr Linuxon megállítja a `calibrate`-et. | T-37, T-48 |
+| Q135 | Automatikusan elfogadva (Q120): a T-38 eltérései elfogadva. Az értékelő készlet 5 CV-vel indul (E: 1, F: 4), mert az AC-4 szerint az E2-nek nincs CV-je; a gold mezők bővültek (`also_mentioned`, `attack_sentence`, az E és F kérdések foglalkozása). A T-40 kezelje: az E2 („ezen a héten csütörtök délután”) csak hétfőtől szerdáig futtatható, csütörtöktől kihagyva és jelölve; a köznyelvi `job_title` (A3, A4, B) összevetése engedékeny. A B1 és B2 goldját egy második ember nézi át az orákulum-futás (T-44) előtt (lásd a felhasználó teendőjét). | T-38, T-40, T-44 |
 | Q136 | Automatikusan elfogadva (Q120): a 14. csomag átnézésének javításai, teszttel előbb. A jóváhagyási payload `draft.slot`-ot is visz (`start`, `end`, `participants`), a lap ezt mutatja ellenőrzött időpontként, alatta a levél védett „Időpont:” sorát; egyik nélkül sem küldhető. A levélmező hossza a szerver korlátja (5000), de sosem rövidebb a piszkozatnál; a naptárválasztó legfeljebb 5; a `hash_mismatch` szövege új levelet kér oldal-újratöltés helyett; ha a jóváhagyás utáni folyam megszakad, a lap újra lekéri a kimenő leveleket; a `cv_skills` lista akkor is megjelenik, ha a futás terve nem olvasható (a jelöltek `suggested`/`unmatched` mezőjéből). Böngészőben kell megnézni, a próbaablakban (Q121): a levélmező szerkesztése rögzül-e a gombnyomás előtt (F1), és a választók feliratai nem mutatnak-e fordított perjelet (F6). | T-33, T-36 |
 
 ### Nyitott
@@ -217,7 +218,7 @@ Nincs nyitott tétel.
 
 ### A felhasználó teendője (nem döntés)
 
-Nincs (az L1 értékelés és az M1 második címkézés 2026-12-13-án elkészült).
+- A T-38 két kétértelmű kérdésének (B1, B2) helyes válaszait (gold) nézd át az orákulum-futás (T-44) előtt: az `eval/questions.hu.yaml` B1 és B2 bejegyzése, a `note` mezőben az indoklással. Kérdés: elfogadható-e mindegyik foglalkozás, főleg a B2-nél a gyógyszerész (STATUS Q135). Nem sürgős: a T-44 előtt kell.
 
 ### Következő lépések (átadás új sessionnek)
 
