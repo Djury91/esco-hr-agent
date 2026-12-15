@@ -21,7 +21,14 @@ from esco_hr_agent.ui.payload import dict_of, dicts_of, text_of
 from esco_hr_agent.ui.safe_text import esco_url, plain
 from esco_hr_agent.ui.selection import refresh_occupation
 from esco_hr_agent.ui.sse import SseEvent
-from esco_hr_agent.ui.state import ChatEntry, Pending, UiData, forget_session, reset_turn
+from esco_hr_agent.ui.state import (
+    ChatEntry,
+    Pending,
+    TableState,
+    UiData,
+    forget_session,
+    reset_turn,
+)
 
 #: how often the plan is asked for while the run goes on: it appears in the checkpoint a moment
 #: after the node ended, and an answer that never comes must not become a flood of requests
@@ -29,6 +36,8 @@ PLAN_ATTEMPTS = 6
 OCCUPATION_QUESTION = "occupation_choice"
 TERMINAL = frozenset({"final", "error", "interrupt"})
 HINTS = frozenset({"job_profile", "cv_match", "cv_skills", "interview_prep"})
+#: the failures after which the service may have changed: `/ready` is read again
+_SERVICE_FAILURES = frozenset({"unreachable", "timeout", "unavailable", "server", "stream_broken"})
 
 
 # --- the first step: a click writes the request down ------------------------------------------
@@ -140,11 +149,19 @@ def handle_error(data: UiData, error: ApiError) -> None:
     """A refused or broken call. A 422 on a resume leaves the question open (AC-9); a 404 means
     that the session is gone: the UI starts a new one and says so."""
     data.error = error.message
+    note_failure(data, error)
     if error.kind == "not_found":
         forget_session(data)
         data.error = texts.SESSION_EXPIRED
     elif error.kind == "not_paused":
         data.question = None
+
+
+def note_failure(data: UiData, error: ApiError) -> None:
+    """A call that failed because of the service, not because of the request: the page asks
+    `/ready` again before it trusts the model line it has."""
+    if error.kind in _SERVICE_FAILURES:
+        data.ready_stale = True
 
 
 def consume(
@@ -179,7 +196,27 @@ def consume(
         _fetch_plan(client, data)
     if ended and data.final is not None:
         refresh_occupation(client, data)
+        update_table(data)
     on_update()
+
+
+def update_table(data: UiData) -> None:
+    """The table follows the run. Another occupation ends it; a finished `cv_match` run opens a
+    new one; every other run (a question, a job, the skills of the CVs) leaves it as it is, with
+    the unsaved decisions in it."""
+    occupation = data.occupation
+    if data.table is not None and (
+        occupation is None or data.table.occupation_uri != occupation.uri
+    ):
+        data.table = None
+    answer = dict_of(dict_of(data.final).get("answer"))
+    matched = text_of(dict_of(data.plan).get("intent")) == "cv_match"
+    if occupation is None or not matched or text_of(dict_of(data.final).get("status")) != "done":
+        return
+    if data.candidates:
+        comparison = dicts_of(answer.get("comparison")) if answer.get("comparison") else None
+        order = [cv.cv_id for cv in data.cvs]
+        data.table = TableState.of(occupation.uri, data.candidates, comparison, order)
 
 
 def _apply(name: str, payload: dict[str, Any], data: UiData) -> None:

@@ -124,7 +124,9 @@ def test_the_base_url_comes_from_the_environment(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setenv("API_URL", "http://elsewhere:9000")
     assert default_base_url() == "http://elsewhere:9000"
     monkeypatch.delenv("API_URL")
-    assert default_base_url() == "http://localhost:8000"
+    # the API listens on 127.0.0.1 only; "localhost" tries ::1 first, which on Windows costs about
+    # two seconds on every new connection before it falls back
+    assert default_base_url() == "http://127.0.0.1:8000"
 
 
 # --- the reader of the stream -------------------------------------------------------------------

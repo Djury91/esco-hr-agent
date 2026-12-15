@@ -30,6 +30,7 @@ from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, Pr
 from esco_hr_agent.llm.base import LlmCallRecord, ServerError
 from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
 from esco_hr_agent.retrieval.base import QueryVariants
+from esco_hr_agent.tools.questions import template_question
 from esco_hr_agent.trace import TraceEvent
 
 
@@ -283,7 +284,11 @@ class RagTraceView(RagCore):
 
 
 class RowView(_Body):
-    """One skill of the occupation for one candidate: the state and the evidence lines."""
+    """One skill of the occupation for one candidate: the state and the evidence lines.
+
+    `question` is the interview question of a required skill without evidence (the template of
+    `tools.questions`, the same text everywhere); every other row has none.
+    """
 
     uri: str
     label: str
@@ -292,9 +297,11 @@ class RowView(_Body):
     state: str
     origin: str | None
     evidence_lines: list[int]
+    question: str | None
 
     @classmethod
     def of(cls, row: SkillRow) -> Self:
+        asked = row.required and row.state == "not_found"
         return cls(
             uri=row.uri,
             label=row.label,
@@ -303,6 +310,7 @@ class RowView(_Body):
             state=row.state,
             origin=row.origin,
             evidence_lines=list(row.evidence_lines),
+            question=template_question(row.label) if asked else None,
         )
 
 

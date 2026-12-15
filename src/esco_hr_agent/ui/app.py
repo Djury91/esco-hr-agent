@@ -13,7 +13,7 @@ from typing import Any
 import streamlit as st
 from streamlit.delta_generator import DeltaGenerator
 
-from esco_hr_agent.ui import chat, occupation_choice, panels, sidebar, texts
+from esco_hr_agent.ui import chat, confirmations, occupation_choice, panels, sidebar, texts
 from esco_hr_agent.ui.client import ApiClient, default_base_url
 from esco_hr_agent.ui.errors import ApiError
 from esco_hr_agent.ui.safe_text import plain
@@ -34,14 +34,17 @@ def get_client(store: MutableMapping[Any, Any]) -> ApiClient:
 
 
 def load_ready(client: ApiClient, data: UiData) -> tuple[ReadyInfo | None, str | None]:
-    """`/ready` as the page needs it, or the reason that it cannot be had. A ready answer is
-    kept: the model and the profile do not change under a running server."""
-    if data.ready is not None and data.ready.ready:
-        return data.ready, None
+    """`/ready` as the page needs it, or the reason that it cannot be had. A ready answer is kept
+    (the model and the profile do not change under a running server) until a call fails because of
+    the service: then `/ready` is asked again, and a failure of that keeps the old answer."""
+    kept = data.ready if data.ready is not None and data.ready.ready else None
+    if kept is not None and not data.ready_stale:
+        return kept, None
     try:
         data.ready = ReadyInfo.parse(client.ready())
-    except ApiError as error:
-        return None, error.message
+    except ApiError as error:  # a page that worked keeps working; the next action says what failed
+        return (kept, None) if kept is not None else (None, error.message)
+    data.ready_stale = False
     return data.ready, None
 
 
@@ -94,6 +97,7 @@ def main() -> None:
         args=(data,),
         disabled=not usable,
     )
+    confirmations.render(client, data, enabled=usable)
     render_footer()
     draw_panels(steps_slot, rag_slot, data)
     if data.pending is not None:

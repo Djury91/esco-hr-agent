@@ -10,7 +10,8 @@ import json
 import logging
 import os
 import time
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Sequence
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import quote
 
@@ -18,10 +19,12 @@ import httpx
 
 from esco_hr_agent.ui import texts
 from esco_hr_agent.ui.errors import ApiError, from_status
+from esco_hr_agent.ui.payload import dicts_of, list_of, text_of
 from esco_hr_agent.ui.sse import SseEvent, read_events
 
 API_URL_ENV = "API_URL"
-DEFAULT_API_URL = "http://localhost:8000"
+#: the address the API listens on by default; "localhost" would try ::1 first (slow on Windows)
+DEFAULT_API_URL = "http://127.0.0.1:8000"
 #: a busy session is retried for about two seconds: a run that was just cut stops a moment later
 BUSY_RETRIES = 8
 BUSY_PAUSE_S = 0.25
@@ -32,6 +35,23 @@ _STREAM_TIMEOUT = httpx.Timeout(30.0, connect=5.0, read=60.0)
 # httpx logs the URL of every request at INFO, and the URL holds an id.
 for _name in ("httpx", "httpcore"):
     logging.getLogger(_name).setLevel(logging.WARNING)
+
+
+@dataclass(frozen=True)
+class Problem:
+    """One refused item of a batch: its place (`index` is `None` for the batch itself) and kind."""
+
+    index: int | None
+    field: str
+    kind: str
+
+
+class BatchRejectedError(ApiError):
+    """A save that the API answered with 422 and a list of problems: nothing was saved."""
+
+    def __init__(self, error: ApiError, problems: Sequence[Problem]) -> None:
+        super().__init__(error.kind, error.message, error.status)
+        self.problems = tuple(problems)
 
 
 def default_base_url() -> str:
@@ -96,6 +116,24 @@ class ApiClient:
     def get_occupation(self, uri: str) -> dict[str, Any]:
         return self._call("GET", "/v1/esco/occupation", params={"uri": uri})
 
+    def get_masked_cv(self, session_id: str, cv_id: str) -> dict[str, Any]:
+        """The CV as the model got it: masked, in numbered lines. The server makes it anew on
+        every call, so the page asks once per CV."""
+        return self._call("GET", f"/v1/sessions/{_part(session_id)}/cvs/{_part(cv_id)}/masked")
+
+    def put_confirmations(
+        self, session_id: str, occupation_uri: str, items: Sequence[dict[str, Any]]
+    ) -> dict[str, Any]:
+        """Save a batch of decisions; a refused batch raises `BatchRejectedError`."""
+        path = f"/v1/sessions/{_part(session_id)}/confirmations"
+        body = {"occupation_uri": occupation_uri, "items": list(items)}
+        response = self._send("PUT", path, json=body)
+        if response.status_code == 422:
+            raise BatchRejectedError(
+                from_status(422, _body_of(response)), _problems(_body_of(response))
+            )
+        return self._answer(response)
+
     # --- streams -------------------------------------------------------------------------------
 
     def stream_message(
@@ -141,10 +179,16 @@ class ApiClient:
     # --- helpers -------------------------------------------------------------------------------
 
     def _call(self, method: str, path: str, **options: Any) -> dict[str, Any]:
+        return self._answer(self._send(method, path, **options))
+
+    def _send(self, method: str, path: str, **options: Any) -> httpx.Response:
         try:
-            response = self._http.request(method, path, **options)
+            return self._http.request(method, path, **options)
         except (httpx.HTTPError, httpx.InvalidURL) as error:
             raise _transport_error(error, streaming=False) from None
+
+    @staticmethod
+    def _answer(response: httpx.Response) -> dict[str, Any]:
         if response.status_code >= 400:
             raise from_status(response.status_code, _body_of(response))
         if response.status_code == 204:
@@ -192,6 +236,20 @@ def _object(body: Any) -> dict[str, Any]:
     if not isinstance(body, dict):
         raise ApiError("protocol", texts.PROTOCOL)
     return body
+
+
+def _problems(body: Any) -> list[Problem]:
+    """The problems of a 422 `detail`; `loc` is `["items", 3, "line"]` or `["occupation_uri"]`."""
+    detail = body.get("detail") if isinstance(body, dict) else None
+    return [_problem(entry) for entry in dicts_of(detail)]
+
+
+def _problem(entry: dict[str, Any]) -> Problem:
+    place = list_of(entry.get("loc"))
+    kind = text_of(entry.get("type"))
+    if len(place) > 1 and place[0] == "items" and isinstance(place[1], int):
+        return Problem(place[1], text_of(place[2]) if len(place) > 2 else "", kind)
+    return Problem(None, text_of(place[0]) if place else "", kind)
 
 
 def _part(identifier: str) -> str:

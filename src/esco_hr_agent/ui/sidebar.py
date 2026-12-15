@@ -154,8 +154,8 @@ def _render_quick(data: UiData, info: ReadyInfo, enabled: bool) -> None:
         ("cv_skills", texts.QUICK_SKILLS, texts.SKILLS_MESSAGE, False),
         ("interview_prep", texts.QUICK_INTERVIEW, texts.INTERVIEW_MESSAGE, True),
     ):
-        names = chosen if needs_occupation else None
         problem = _problem(intent, info, needs_occupation and chosen is None)
+        names = chosen if needs_occupation and intent in info.features else None
         st.button(
             label if names is None else texts.for_occupation(label, names),
             key=f"quick-{intent}",

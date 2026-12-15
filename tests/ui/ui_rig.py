@@ -20,7 +20,14 @@ from streamlit.testing.v1 import AppTest
 from streamlit.testing.v1.element_tree import ElementTree, parse_tree_from_messages
 
 from esco_hr_agent.ui.client import ApiClient
-from esco_hr_agent.ui.state import CLIENT_KEY, STATE_KEY, UiData
+from esco_hr_agent.ui.state import (
+    CLIENT_KEY,
+    STATE_KEY,
+    CvEntry,
+    Occupation,
+    TableState,
+    UiData,
+)
 
 APP_FILE = Path(__file__).resolve().parents[2] / "src" / "esco_hr_agent" / "ui" / "app.py"
 BASE = "http://api.test"
@@ -277,6 +284,8 @@ class FakeApi:
     plans: deque[dict[str, Any] | None] = field(default_factory=deque)
     upload: Handler | None = None
     run_view: Handler | None = None
+    saves: deque[Handler | httpx.Response | dict[str, Any]] = field(default_factory=deque)
+    masked: dict[str, dict[str, Any]] = field(default_factory=dict)
     requests: list[Recorded] = field(default_factory=list)
     uploaded: int = 0
     sleeps: list[float] = field(default_factory=list)
@@ -303,9 +312,35 @@ class FakeApi:
             ("GET", "/v1/esco/occupation"): self._occupation,
         }
         handler = routes.get((request.method, path))
+        if handler is None and path.startswith(f"/v1/sessions/{SESSION}/"):
+            handler = self._session_part(request.method, path)
         if handler is None:
             return detail(404, "Ismeretlen vagy lejárt munkamenet.")
         return handler(request)
+
+    def _session_part(self, method: str, path: str) -> Handler | None:
+        """The confirmations and the masked CVs of the session (T-27)."""
+        if (method, path) == ("PUT", f"/v1/sessions/{SESSION}/confirmations"):
+            return self._save
+        if method == "GET" and path.endswith("/masked"):
+            cv_id = path.removesuffix("/masked").rsplit("/", 1)[-1]
+            return lambda request: self._masked_cv(cv_id)
+        return None
+
+    def _save(self, request: httpx.Request) -> httpx.Response:
+        assert self.saves, "a save nobody expected"
+        item = self.saves.popleft()
+        if isinstance(item, httpx.Response):
+            return item
+        if callable(item):
+            return item(request)
+        return httpx.Response(200, json=item)
+
+    def _masked_cv(self, cv_id: str) -> httpx.Response:
+        body = self.masked.get(cv_id)
+        if body is None:
+            return detail(404, "Ismeretlen vagy lejárt munkamenet.")
+        return httpx.Response(200, json=body)
 
     def _ready(self, request: httpx.Request) -> httpx.Response:
         if isinstance(self.ready, httpx.Response):
@@ -374,6 +409,135 @@ def open_app(api: FakeApi, *, run: bool = True) -> AppTest:
     app = AppTest.from_file(str(APP_FILE), default_timeout=20)
     app.session_state[CLIENT_KEY] = api.client()
     return app.run() if run else app
+
+
+# --- the confirmation table (T-27) --------------------------------------------------------------
+
+SKILL_URI = "http://data.europa.eu/esco/skill/"
+
+
+def skill_row(
+    number: int,
+    label: str | None = None,
+    *,
+    state: str = "pending",
+    required: bool = True,
+    lines: Sequence[int] = (),
+    lang: str = "hu",
+) -> dict[str, Any]:
+    """A row as `RowView` sends it. `question` follows the API: only a required row that was not
+    found has one."""
+    name = label or f"készség {number}"
+    asked = required and state == "not_found"
+    return {
+        "uri": f"{SKILL_URI}s-{number}",
+        "label": name,
+        "lang": lang,
+        "required": required,
+        "state": state,
+        "origin": "user" if state == "confirmed" else None,
+        "evidence_lines": list(lines),
+        "question": f"Mondana rá példát: {name}?" if asked else None,
+    }
+
+
+def skill_uri(number: int) -> str:
+    return f"{SKILL_URI}s-{number}"
+
+
+def candidate_view(
+    cv_id: str,
+    alias: str,
+    rows: Sequence[dict[str, Any]],
+    *,
+    status: str = "ok",
+    unread: Sequence[int] = (),
+    coverage: float | None = None,
+) -> dict[str, Any]:
+    """A candidate as `CandidateView` sends it. The gap lists follow the rows; the coverage is the
+    one the test names (the API's number is not computed here, and is `None` while it waits)."""
+
+    def uris(required: bool, state: str) -> list[str]:
+        return [r["uri"] for r in rows if r["required"] is required and r["state"] == state]
+
+    gap = {
+        "essential_matched": uris(True, "confirmed"),
+        "essential_pending": uris(True, "pending"),
+        "essential_not_found": uris(True, "not_found"),
+        "optional_matched": uris(False, "confirmed"),
+        "optional_pending": uris(False, "pending"),
+        "optional_not_found": uris(False, "not_found"),
+        "unknown_skills": [],
+        "essential_coverage": coverage,
+    }
+    return {
+        "cv_id": cv_id,
+        "alias": alias,
+        "status": status,
+        "unread_lines": list(unread),
+        "drops": {},
+        "rows": list(rows),
+        "gap": None if status not in ("ok", "partial") else gap,
+    }
+
+
+def masked_body(
+    cv_id: str, lines: Sequence[str], *, injection: Sequence[int] = ()
+) -> dict[str, Any]:
+    """The masked CV as `MaskedCvView` sends it; the lines are numbered from 1."""
+    return {
+        "cv_id": cv_id,
+        "alias": "x",
+        "lines": [{"number": n, "text": t} for n, t in enumerate(lines, start=1)],
+        "injection_lines": list(injection),
+        "header_lines": [],
+    }
+
+
+def confirmations_answer(
+    candidates: Sequence[dict[str, Any]],
+    *,
+    comparison: Sequence[dict[str, Any]] | None = None,
+    warnings: Sequence[tuple[str, str]] = (),
+) -> dict[str, Any]:
+    return {
+        "occupation_uri": COOK_URI,
+        "candidates": list(candidates),
+        "comparison": None if comparison is None else list(comparison),
+        "warnings": [
+            {"cv_id": cv, "skill_uri": skill, "warning": "injection_suspect"}
+            for cv, skill in warnings
+        ],
+    }
+
+
+def open_table(
+    api: FakeApi,
+    candidates: Sequence[dict[str, Any]],
+    *,
+    comparison: Sequence[dict[str, Any]] | None = None,
+    cv_lines: int = 10,
+    serve_cvs: bool = True,
+) -> AppTest:
+    """The page with the table of a finished `cv_match` run already in the memory, as if the run
+    had just ended. The masked CVs are served as `cv_lines` plain lines each, unless the test
+    put its own into `api.masked`."""
+    api.occupation_uri = COOK_URI
+    for found in candidates if serve_cvs else ():
+        cv_id = found["cv_id"]
+        api.masked.setdefault(
+            cv_id, masked_body(cv_id, [f"sor {n}" for n in range(1, cv_lines + 1)])
+        )
+    app = open_app(api, run=False)
+    app.session_state[STATE_KEY] = UiData(
+        session_id=SESSION,
+        cvs=[CvEntry(found["cv_id"], found["alias"], 0) for found in candidates],
+        occupation=Occupation(COOK_URI, "szakács", "hu"),
+        table=TableState.of(
+            COOK_URI, candidates, None if comparison is None else list(comparison), []
+        ),
+    )
+    return app.run()
 
 
 def live_tree() -> ElementTree:

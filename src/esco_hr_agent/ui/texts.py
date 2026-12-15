@@ -71,6 +71,144 @@ def for_occupation(button: str, occupation: str) -> str:
     return f"{button}: {occupation}"
 
 
+# --- the skill confirmation table (DESIGN 11.3) -------------------------------------------------
+
+TABLE_HEADER = "Készségek megerősítése"
+NOT_FOUND_IN_CV = "nem találtam rá bizonyítékot a CV-ben"
+STATE_LABELS = {
+    "confirmed": "megvan",
+    "pending": "megerősítésre vár",
+    "not_found": NOT_FOUND_IN_CV,
+}
+DECISION_LABELS = {"has": "Igen, bizonyítja", "has_not": "Nem bizonyítja", "later": "Később"}
+REST_NOT_PROVEN = "A többi nem bizonyított"
+REST_HELP = (
+    "A még „Később” állapotú, megerősítésre váró kötelező sorokat „Nem bizonyítja” állapotra "
+    "állítja. Nem ment el semmit."
+)
+OPTIONAL_HEADER = "Opcionális készségek"
+LINE_LABEL = "A CV sora"
+LINE_MISSING = "Add meg a CV sorának számát, enélkül nem küldöm el ezt a döntést."
+LINE_UNKNOWN = "Ilyen számú sor nincs az önéletrajzban."
+LINE_SUSPECT = (
+    "Ezt a sort a minta-ellenőrzés utasításgyanúsnak jelölte. "
+    "A mintalista tévedhet, a döntés a tiéd."
+)
+CV_HEADER = "Az önéletrajz maszkolt, számozott szövege"
+CV_SUSPECT_MARK = "[gyanús sor]"
+CV_UNREAD_MARK = "[nem dolgoztam fel]"
+CV_UNAVAILABLE = "Az önéletrajz szövegét most nem tudtam lekérni."
+CV_RETRY = "Újra lekérem"
+SAVE = "Döntések mentése"
+SAVE_ALL = "Minden jelölt döntéseinek mentése"
+NEW_MATCH = "Új illesztés indítása"
+CANDIDATE_BLOCKED = "Ezt az önéletrajzot nem tudtam kiértékelni, ezért nincs hozzá lista."
+STALE_OCCUPATION = (
+    "Közben másik foglalkozás lett kiválasztva, ezért ez a lista már nem menthető. "
+    "Indíts új illesztést."
+)
+STALE_NOT_ASSESSED = (
+    "Ehhez a foglalkozáshoz az egyik önéletrajzot még nem értékeltem, ezért a lista nem menthető. "
+    "Indíts új illesztést."
+)
+SAVE_REFUSED = (
+    "A köteg hibás, ezért semmit nem mentettem el. A döntéseid megmaradtak: "
+    "javítsd őket, aztán mentsd újra."
+)
+BATCH_PROBLEMS = {
+    "unknown_line": "ilyen sor nincs az önéletrajzban",
+    "line_required": "add meg a CV sorának számát",
+    "foreign_skill": "ez a készség nem tartozik a foglalkozáshoz",
+    "unknown_cv": "ez az önéletrajz nem tartozik a munkamenethez",
+    "duplicate": "ugyanarra a készségre kétszer is érkezett döntés",
+}
+UNKNOWN_PROBLEM = "a kérés ezen a ponton hibás"
+NOT_FOUND_QUESTIONS = (
+    "Interjúkérdések azokhoz a kötelező készségekhez, amelyekre nem találtam rá bizonyítékot "
+    "a CV-ben:"
+)
+COMPARISON_HEADER = "Összehasonlítás"
+COMPARISON_COLUMNS = ("Helyezés", "Jelölt", "Kötelező lefedettség", "Opcionális (megvan / összes)")
+TIE = "holtverseny"
+COMPARISON_NOTE = (
+    "Az opcionális készségek csak tájékoztatnak, a sorrendet nem befolyásolják. A döntést te hozod."
+)
+
+
+def found_intro(candidates: int, skills: int) -> str:
+    return (
+        f"{candidates} önéletrajzban {skills} kötelező készséghez találtam lehetséges "
+        "bizonyítékot. Nézd át őket; a lefedettséget és az összehasonlítást utána számolom ki."
+    )
+
+
+def reviewed(alias: str, done: int, total: int) -> str:
+    return f"{alias}: {done} / {total} átnézve"
+
+
+def optional_header(count: int) -> str:
+    return f"{OPTIONAL_HEADER} ({count})"
+
+
+def evidence_line(number: int, text: str) -> str:
+    return f"{number}. sor: {text}"
+
+
+def unsaved(count: int) -> str:
+    return f"{count} elmentetlen döntés"
+
+
+def saved(count: int) -> str:
+    return f"Elmentettem {count} döntést."
+
+
+def suspect_candidate(alias: str, numbers: list[int]) -> str:
+    lines = ", ".join(str(number) for number in numbers)
+    return (
+        f"{alias}: a minta-ellenőrzés a CV {lines}. sorát utasításgyanúsnak jelölte, ezért "
+        "a modellnek nem adtam át. Ha szerinted ártalmatlan, te megjelölhetsz rajta készséget; "
+        "a döntés a tiéd."
+    )
+
+
+def coverage(matched: int, total: int, percent: int) -> str:
+    return f"Megerősített bizonyíték: {matched} / {total} kötelező készségre ({percent}%)."
+
+
+def unread_note(count: int) -> str:
+    if count <= 0:
+        return "Az önéletrajzot nem tudtam végigolvasni, ezért a lefedettséget nem számolom ki."
+    return (
+        f"Az önéletrajz {count} sorát nem tudtam feldolgozni, ezért a lefedettséget nem "
+        "számolom ki. A sorokat megjelöltem a szövegben."
+    )
+
+
+NO_SKILL_NOTE = (
+    "Ebből az önéletrajzból nem sikerült készséget kinyernem, ezért nincs lefedettségi szám."
+)
+
+
+def waiting_block(alias: str, rows: int) -> str:
+    return f"{alias}: még {rows} sor vár döntésre, ezért nem hasonlítom össze a jelölteket."
+
+
+def unread_block(alias: str) -> str:
+    return f"{alias}: az önéletrajzot nem olvastam végig, ezért nem hasonlítom össze a jelölteket."
+
+
+def no_skill_block(alias: str) -> str:
+    return f"{alias}: nem találtam benne készséget, ezért nem hasonlítom össze a jelölteket."
+
+
+def blocked_block(alias: str) -> str:
+    return f"{alias}: nem sikerült kiértékelni, ezért nem hasonlítom össze a jelölteket."
+
+
+def problem_line(alias: str, skill: str, problem: str) -> str:
+    return f"{alias}, {skill}: {problem}"
+
+
 # --- chat ---------------------------------------------------------------------------------------
 
 CHAT_PLACEHOLDER = "Írd le, milyen munkakört keresel"

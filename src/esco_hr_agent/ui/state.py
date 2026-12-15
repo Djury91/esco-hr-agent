@@ -7,14 +7,16 @@ knows one reaches the session): they live here and nowhere else, never in the UR
 exception text or the page.
 """
 
-from collections.abc import MutableMapping
+from collections.abc import MutableMapping, Sequence
 from dataclasses import dataclass, field
+from itertools import count
 from typing import Any, Literal, Self
 
 from esco_hr_agent.ui.panels import RagLog, StepLog
-from esco_hr_agent.ui.payload import dict_of, strings_of, text_of
+from esco_hr_agent.ui.payload import dict_of, dicts_of, strings_of, text_of
 
 STATE_KEY = "ui"
+_SERIALS = count(1)
 CLIENT_KEY = "api_client"
 
 
@@ -79,6 +81,79 @@ class Occupation:
     lang: str
 
 
+Decision = Literal["has", "has_not", "later"]
+
+
+@dataclass
+class Choice:
+    """The button state of one row that is not saved yet. `later` is the absence of a choice and
+    is never stored; `line` is the CV line a `has` rests on."""
+
+    decision: Decision
+    line: int | None = None
+
+
+def fresh_serial() -> int:
+    """A number no table and no widget key of this process has had: a new table must not meet
+    the widget states of an old one."""
+    return next(_SERIALS)
+
+
+@dataclass
+class CvText:
+    """The masked CV of one candidate as the API sent it, or why it could not be had."""
+
+    lines: dict[int, str] = field(default_factory=dict)
+    injection_lines: frozenset[int] = frozenset()
+    problem: str | None = None
+
+
+@dataclass
+class TableState:
+    """The skill confirmation table: what the last `cv_match` run (or the last save) answered, and
+    what the user has pressed since. It outlives the questions asked in between: only a save, a new
+    match, a new or expired session or another occupation ends it.
+
+    `serial` is part of every widget key; a new value (`fresh_serial`) gives every widget a fresh
+    state, which is how the buttons are set from `choices` after a save or a bulk change, and what
+    keeps a new table from meeting the widget states of an old one.
+    """
+
+    occupation_uri: str
+    candidates: list[dict[str, Any]]
+    comparison: list[dict[str, Any]] | None
+    found_total: int
+    warnings: set[tuple[str, str]] = field(default_factory=set)
+    choices: dict[tuple[str, str], Choice] = field(default_factory=dict)
+    cv_texts: dict[str, CvText] = field(default_factory=dict)
+    serial: int = field(default_factory=fresh_serial)
+    notice: str | None = None
+    problems: list[str] = field(default_factory=list)
+    error: str | None = None
+    stale: str | None = None
+
+    @classmethod
+    def of(
+        cls,
+        occupation_uri: str,
+        candidates: Sequence[dict[str, Any]],
+        comparison: list[dict[str, Any]] | None,
+        upload_order: Sequence[str],
+    ) -> Self:
+        """The table of a finished `cv_match` run. The candidates arrive in the order they were
+        ready; the page shows them in upload order. `found_total` is the number the introduction
+        names: the required rows that have evidence lines, counted once, when the table opens."""
+        place = {cv_id: number for number, cv_id in enumerate(upload_order)}
+        ordered = sorted(candidates, key=lambda c: place.get(text_of(c.get("cv_id")), len(place)))
+        found = sum(
+            1
+            for candidate in ordered
+            for row in dicts_of(candidate.get("rows"))
+            if row.get("required") is True and row.get("evidence_lines")
+        )
+        return cls(occupation_uri, ordered, comparison, found)
+
+
 @dataclass
 class UiData:
     """The whole memory of the page; see the module text."""
@@ -100,7 +175,9 @@ class UiData:
     final: dict[str, Any] | None = None
     steps: StepLog = field(default_factory=StepLog)
     rag: RagLog = field(default_factory=RagLog)
+    table: TableState | None = None
     ready: ReadyInfo | None = None
+    ready_stale: bool = False
     job_form_open: bool = False
     field_serial: int = 0
 
@@ -132,6 +209,7 @@ def forget_session(data: UiData) -> None:
     data.occupation = None
     data.occupation_message = None
     data.turn_message = None
+    data.table = None
     data.job_form_open = False
     data.field_serial += 1
     reset_turn(data)
