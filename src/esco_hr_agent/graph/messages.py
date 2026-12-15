@@ -121,6 +121,27 @@ def cv_too_long(cv_id: str, limit: int) -> str:
     )
 
 
+# --- an uploaded file that cannot be read (T-34) -------------------------------------------------
+
+UNREADABLE_DOCUMENT: Mapping[str, str] = {
+    "encrypted": "jelszóval védett PDF, ezt nem tudom megnyitni",
+    "image_only": "kép alapú PDF, OCR nincs",
+    "too_large": "a fájl túl nagy vagy túl összetett (legfeljebb 2 MB lehet)",
+    "too_many_pages": "a PDF legfeljebb 5 oldalas lehet",
+    "corrupt": "sérült fájl, vagy nem PDF és nem UTF-8 szöveg",
+}
+
+
+def unreadable_document(reason: str) -> str:
+    """The 422 text of an uploaded file; it names the reason and never anything of the file.
+
+    A reason that is not in the table is told as a corrupt file, never as a missing text.
+    """
+    return (
+        f"A fájl nem olvasható: {UNREADABLE_DOCUMENT.get(reason, UNREADABLE_DOCUMENT['corrupt'])}."
+    )
+
+
 # --- the answers without a result -----------------------------------------------------------------
 
 NOT_UNDERSTOOD = (
@@ -233,12 +254,16 @@ def not_found_row(label: str, uri: str) -> str:
     return f"- {label} ({uri}): {NOT_FOUND_IN_CV}"
 
 
+def _unread_clause(unread_lines: tuple[int, ...]) -> str:
+    """The sentence start that says how much of a CV was not read."""
+    return f"A CV {len(unread_lines)} sorát nem tudtam feldolgozni ({_numbered(unread_lines)} sor)"
+
+
 def half_read_note(unread_lines: tuple[int, ...]) -> str:
     """Why there is no coverage for a CV that was not read to the end or has no skill."""
     if not unread_lines:
         return "Nem találtam készséget ebben a CV-ben, ezért nem számolok lefedettséget."
-    where = f"{len(unread_lines)} sorát nem tudtam feldolgozni ({_numbered(unread_lines)} sor)"
-    return f"A CV {where}, ezért nem számolok lefedettséget."
+    return f"{_unread_clause(unread_lines)}, ezért nem számolok lefedettséget."
 
 
 def injection_note(lines: tuple[int, ...]) -> str:
@@ -265,6 +290,30 @@ def coverage_line(matched: int, total: int) -> str:
 def coverage_sentence(matched: int, total: int) -> str:
     """The coverage as the first line of the section of a candidate."""
     return f"{coverage_line(matched, total)}."
+
+
+# --- the skills of a CV, without an occupation (T-34) ---------------------------------------------
+
+NEEDS_CV_SKILLS = "A készségek kinyeréséhez önéletrajz kell: kérlek tölts fel legalább egyet."
+SUGGESTION_NOTE = "A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket."
+NO_SKILL_IN_CV = "Nem találtam ESCO-készséghez köthető említést ebben a CV-ben."
+UNMATCHED_HEAD = "Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):"
+
+
+def suggestion_row(label: str, uri: str, lines: tuple[int, ...], english: bool) -> str:
+    """One suggested ESCO skill with the CV lines that evidence it; the code only suggests."""
+    name = f"{label} {ENGLISH_NAME}" if english else label
+    return f"- {name} ({uri}): javaslat, a CV {_numbered(lines)} sora alapján"
+
+
+def unmatched_row(line: int, text: str) -> str:
+    """One mention that no ESCO skill matched, with its (masked) CV line."""
+    return f"- {line}. sor: {text}"
+
+
+def skills_half_read_note(unread_lines: tuple[int, ...]) -> str:
+    """Why the list of a CV that was not read to the end may be incomplete."""
+    return f"{_unread_clause(unread_lines)}, ezért a lista nem biztos, hogy teljes."
 
 
 # --- the comparison -------------------------------------------------------------------------------

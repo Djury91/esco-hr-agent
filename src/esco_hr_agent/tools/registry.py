@@ -5,6 +5,9 @@ gives. What a function gets from its surroundings (the catalogue, the search) is
 `Deps`; it is not an input the caller can set.
 """
 
+import binascii
+from base64 import b64decode
+
 from langchain_core.tools import BaseTool, StructuredTool
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -12,6 +15,7 @@ from esco_hr_agent.esco.models import Kind
 from esco_hr_agent.graph.deps import Deps
 from esco_hr_agent.rag.state import RagResult
 from esco_hr_agent.tools.compare import CandidateGap, compare_candidates
+from esco_hr_agent.tools.cv_text import CvText, UnreadableDocument, read_cv_text
 from esco_hr_agent.tools.esco_lookup import esco_lookup
 from esco_hr_agent.tools.skill_gap import skill_gap
 
@@ -38,12 +42,17 @@ class _GapInput(_Input):
     pending_uris: list[str] = Field(description="Skills that wait for a decision.")
 
 
+class _CvTextInput(_Input):
+    content_base64: str = Field(description="The bytes of the PDF or text file, in base64.")
+
+
 class _CompareInput(_Input):
     gaps: list[CandidateGap] = Field(description="The skill gap of every candidate.")
 
 
 def langchain_tools(deps: Deps) -> list[BaseTool]:
-    """`search_esco`, `esco_lookup`, `skill_gap` and `compare_candidates`, bound to `deps`."""
+    """`search_esco`, `esco_lookup`, `skill_gap`, `compare_candidates` and `extract_cv_text`,
+    bound to `deps`."""
 
     async def search(
         query: str,
@@ -55,6 +64,13 @@ def langchain_tools(deps: Deps) -> list[BaseTool]:
         return await deps.search(
             query, kind, filter_uris, exact_terms=exact_terms or (), en_query=en_query
         )
+
+    async def cv_text(content_base64: str) -> CvText:
+        try:
+            data = b64decode(content_base64, validate=True)
+        except binascii.Error:
+            raise UnreadableDocument("corrupt") from None
+        return await read_cv_text(data, max_cv_chars=deps.settings.max_cv_chars)
 
     return [
         StructuredTool.from_function(
@@ -82,5 +98,11 @@ def langchain_tools(deps: Deps) -> list[BaseTool]:
             name="compare_candidates",
             description="Rank the candidates by essential coverage; none if it cannot be done.",
             args_schema=_CompareInput,
+        ),
+        StructuredTool.from_function(
+            coroutine=cv_text,
+            name="extract_cv_text",
+            description="The raw text of a CV file (text PDF, 2 MB, 5 pages, or UTF-8 text).",
+            args_schema=_CvTextInput,
         ),
     ]

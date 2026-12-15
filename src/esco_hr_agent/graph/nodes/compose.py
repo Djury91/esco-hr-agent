@@ -2,7 +2,7 @@
 
 The tables and every URI come from templates (`graph/render.py`). The model writes only the short
 summary of a job profile, from numbered facts, and the code keeps the sentences it can verify
-(`graph/facts.py`); about a candidate it writes nothing.
+(`graph/facts.py`); about a candidate, and about the skills of a CV, it writes nothing.
 
 The node is the one end of every route, so it never raises for a thin or odd state: what it cannot
 explain ends in the general "not available" answer, never in an empty one. The order of the cases
@@ -238,6 +238,32 @@ def _cv_match(deps: Deps, state: AgentState) -> Composed:
     return _not_in_catalogue(deps, occupation) or _matches(deps, state, occupation, candidates)
 
 
+def _skill_sections(
+    deps: Deps, state: AgentState, candidates: list[CandidateAssessment]
+) -> tuple[list[AnswerSection], int]:
+    """One section a candidate, with the suggestions the catalogue knows, and the count left out."""
+    masked = state.get("masked_cvs", {})
+    sections: list[AnswerSection] = []
+    left_out = 0
+    for candidate in candidates:
+        kept, dropped = render.vetted_suggestions(deps.catalogue, render.suggestions_of(candidate))
+        injection = masked[candidate.cv_id].injection_lines if candidate.cv_id in masked else ()
+        sections.append(render.cv_skills_section(candidate, kept, injection))
+        left_out += dropped
+    return sections, left_out
+
+
+def _cv_skills(deps: Deps, state: AgentState) -> Composed:
+    """The skills of each CV as suggestions; a template, no occupation, no coverage, no model."""
+    if not state["request"].cv_ids:
+        return _plain(messages.NEEDS_CV_SKILLS, "needs_input")
+    candidates = state.get("candidates", [])
+    if not candidates:
+        return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")
+    sections, left_out = _skill_sections(deps, state, candidates)
+    return Composed(_sectioned(sections), _match_status(candidates), _notes(left_out))
+
+
 # --- the interview (a template, no model call) ----------------------------------------------------
 
 _SEND_FAILURES = (
@@ -377,6 +403,8 @@ async def compose(deps: Deps, state: AgentState) -> Composed:
         return await _job_profile(deps, state)
     if plan.intent == "cv_match":
         return _cv_match(deps, state)
+    if plan.intent == "cv_skills":
+        return _cv_skills(deps, state)
     if plan.intent == "interview_prep":
         return _interview(deps, state)
     return _plain(messages.GENERAL_UNAVAILABLE, "unavailable")

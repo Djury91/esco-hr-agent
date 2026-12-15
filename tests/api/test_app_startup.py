@@ -29,7 +29,7 @@ def test_the_lifespan_builds_the_parts(world: World, app_client: TestClient) -> 
 
     deps = runtime.readiness.deps
     assert isinstance(deps, Deps)
-    assert deps.features == {"job_profile", "cv_match"}
+    assert deps.features == {"job_profile", "cv_match", "cv_skills"}
     assert deps.raw_store is runtime.store
     assert deps.extraction_cache is runtime.cache
     assert deps.catalogue.release == "v1.2.1"

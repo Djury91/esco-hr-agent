@@ -29,6 +29,7 @@ from esco_hr_agent.domain import (
 )
 from esco_hr_agent.esco.links import portal_link
 from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, PreferredLabel
+from esco_hr_agent.graph.render import Suggestion, is_skills_only, suggestions_of, unmatched_of
 from esco_hr_agent.llm.base import LlmCallRecord, ServerError
 from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
 from esco_hr_agent.retrieval.base import QueryVariants
@@ -342,8 +343,39 @@ class GapView(_Body):
         )
 
 
+class SuggestedView(_Body):
+    """An ESCO skill suggested for a CV without an occupation, with the lines that evidence it."""
+
+    uri: str
+    label: str
+    lang: str
+    lines: list[int]
+    exact: bool
+
+    @classmethod
+    def of(cls, suggestion: Suggestion) -> Self:
+        return cls(
+            uri=suggestion.uri,
+            label=suggestion.label,
+            lang=suggestion.lang,
+            lines=list(suggestion.lines),
+            exact=suggestion.exact,
+        )
+
+
+class UnmatchedView(_Body):
+    """A mention of a CV that no ESCO skill matched; `text` is the masked CV line."""
+
+    text: str
+    line: int
+
+
 class CandidateView(_Body):
-    """The result for one CV. The lines the model read (`mentions`) stay on the server."""
+    """The result for one CV. The lines the model read (`mentions`) stay on the server.
+
+    `suggested` and `unmatched` are filled only for a run without an occupation (`cv_skills`);
+    then `rows` and `gap` stay empty.
+    """
 
     cv_id: str
     alias: str
@@ -352,9 +384,12 @@ class CandidateView(_Body):
     drops: dict[str, int]
     rows: list[RowView]
     gap: GapView | None
+    suggested: list[SuggestedView]
+    unmatched: list[UnmatchedView]
 
     @classmethod
     def of(cls, candidate: CandidateAssessment) -> Self:
+        skills_only = is_skills_only(candidate)
         return cls(
             cv_id=candidate.cv_id,
             alias=candidate.alias,
@@ -363,6 +398,14 @@ class CandidateView(_Body):
             drops=dict(candidate.drops),
             rows=[RowView.of(row) for row in candidate.rows],
             gap=GapView.of(candidate.gap) if candidate.gap is not None else None,
+            suggested=[SuggestedView.of(item) for item in suggestions_of(candidate)]
+            if skills_only
+            else [],
+            unmatched=[
+                UnmatchedView(text=item.text, line=item.line) for item in unmatched_of(candidate)
+            ]
+            if skills_only
+            else [],
         )
 
 

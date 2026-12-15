@@ -58,7 +58,9 @@ def build_graph(deps: Deps, checkpointer: BaseCheckpointSaver[Any] | None) -> Ma
     graph.add_edge(START, GUARD_INPUT)
     graph.add_conditional_edges(GUARD_INPUT, route_after_guard, [PLAN, COMPOSE_ANSWER])
     graph.add_conditional_edges(
-        PLAN, route_after_plan, [RESOLVE_OCCUPATION, SELECT_OCCUPATION, COMPOSE_ANSWER]
+        PLAN,
+        route_after_plan,
+        [RESOLVE_OCCUPATION, SELECT_OCCUPATION, ASSESS_CANDIDATE, COMPOSE_ANSWER],
     )
     graph.add_conditional_edges(
         RESOLVE_OCCUPATION, route_after_resolve, [SELECT_OCCUPATION, COMPOSE_ANSWER]

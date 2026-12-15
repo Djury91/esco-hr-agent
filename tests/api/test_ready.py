@@ -111,7 +111,7 @@ def test_everything_true_is_ready_with_the_six_fields(app_client: TestClient) ->
         "ready": True,
         "reasons": [],
         "mock": True,
-        "features": ["cv_match", "job_profile"],
+        "features": ["cv_match", "cv_skills", "job_profile"],
         "model": {"label": "mock", "digest": "mock"},
         "hw_profile": "default",
     }

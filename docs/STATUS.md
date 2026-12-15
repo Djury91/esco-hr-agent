@@ -51,7 +51,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | A lépés (gráf) implemented (2026-12-15) | `feat/cs-13-interju` | – |
-| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | new | `feat/cs-13-interju` | – |
+| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | implemented (2026-12-15) | `feat/cs-13-interju` | – |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
 | T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | new | `feat/t-36-felulet-interju` | – |
 | T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | new | `feat/t-37-calibrate-es-warm-cache` | – |

@@ -46,8 +46,8 @@ from esco_hr_agent.retrieval.vector_store import (
 from esco_hr_agent.tools.calendars import Calendar, CalendarError, load_calendar
 from esco_hr_agent.tools.outbox import Outbox
 
-#: what this build can do (the first slice): the job profile and the CV match
-FEATURES: frozenset[Intent] = frozenset({"job_profile", "cv_match"})
+#: what this build can do: the job profile, the CV match and the skills of a CV
+FEATURES: frozenset[Intent] = frozenset({"job_profile", "cv_match", "cv_skills"})
 _KINDS: tuple[Kind, ...] = get_args(Kind)
 _QDRANT_TIMEOUT_S = 10
 _CATALOGUE = "a katalógus"

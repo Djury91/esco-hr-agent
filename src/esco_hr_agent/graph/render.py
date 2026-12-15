@@ -7,12 +7,14 @@ know; they report how many items they left out.
 """
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 from esco_hr_agent.domain import (
     AnswerSection,
     CandidateAssessment,
     Citation,
     Comparison,
+    Mention,
     OccupationRef,
     SkillRow,
 )
@@ -140,6 +142,87 @@ def candidate_section(
     asks = essential_counts(candidate) is not None
     for row in rows:
         lines.extend(_row_lines(row, asks=asks))
+    return AnswerSection(title=candidate.alias, text="\n".join(lines))
+
+
+# --- the skills of a CV, without an occupation (T-34) ---------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class Suggestion:
+    """An ESCO skill the code suggests for a CV: the lines that evidence it, and whether a label of
+    the skill was matched exactly (`exact`) or the skill is only the best candidate."""
+
+    uri: str
+    label: str
+    lang: str
+    lines: tuple[int, ...]
+    exact: bool
+
+
+def is_skills_only(candidate: CandidateAssessment) -> bool:
+    """Whether the candidate comes from a run without an occupation (`cv_skills`)."""
+    return candidate.occupation_uri is None
+
+
+def suggestions_of(candidate: CandidateAssessment) -> tuple[Suggestion, ...]:
+    """The skills the mentions point to, each once, in the order of their first CV line.
+
+    A mention with a verdict gives its first (best) candidate; the same skill found on several
+    lines is one suggestion with all the lines. An `insufficient` mention gives none.
+    """
+    found: dict[str, Suggestion] = {}
+    for mention in sorted(candidate.mentions, key=lambda item: item.line):
+        if mention.verdict == "insufficient" or not mention.candidates:
+            continue
+        best, exact = mention.candidates[0], mention.verdict == "exact"
+        before = found.get(best.uri)
+        lines = (mention.line,) if before is None else tuple(sorted({*before.lines, mention.line}))
+        exact = exact or (before is not None and before.exact)
+        found[best.uri] = Suggestion(best.uri, best.label, best.lang, lines, exact)
+    return tuple(found.values())
+
+
+def unmatched_of(candidate: CandidateAssessment) -> tuple[Mention, ...]:
+    """The mentions no ESCO skill matched, in CV line order."""
+    return tuple(sorted(candidate.unmatched, key=lambda mention: mention.line))
+
+
+def vetted_suggestions(
+    catalogue: Catalogue, suggestions: Sequence[Suggestion]
+) -> tuple[tuple[Suggestion, ...], int]:
+    """The suggestions the catalogue knows, and how many were left out."""
+    kept = tuple(item for item in suggestions if catalogue.exists(item.uri, "skill"))
+    return kept, len(suggestions) - len(kept)
+
+
+def cv_skills_section(
+    candidate: CandidateAssessment,
+    suggestions: Sequence[Suggestion],
+    injection_lines: tuple[int, ...],
+) -> AnswerSection:
+    """The suggested skills of one CV, then the mentions that matched nothing; no coverage."""
+    if candidate.status == "unreadable":
+        return AnswerSection(title=candidate.alias, text=messages.CANDIDATE_UNREADABLE)
+    if candidate.status == "llm_error":
+        return AnswerSection(title=candidate.alias, text=messages.CANDIDATE_NOT_ASSESSED)
+    lines: list[str] = []
+    if candidate.unread_lines:
+        lines.append(messages.skills_half_read_note(candidate.unread_lines))
+    if injection_lines:
+        lines.append(messages.injection_note(injection_lines))
+    if suggestions:
+        lines.append(messages.SUGGESTION_NOTE)
+    lines.extend(
+        messages.suggestion_row(item.label, item.uri, item.lines, item.lang == "en")
+        for item in suggestions
+    )
+    unmatched = unmatched_of(candidate)
+    if unmatched:
+        lines.append(messages.UNMATCHED_HEAD)
+        lines.extend(messages.unmatched_row(mention.line, mention.text) for mention in unmatched)
+    if not suggestions and not unmatched:
+        lines.append(messages.NO_SKILL_IN_CV)
     return AnswerSection(title=candidate.alias, text="\n".join(lines))
 
 
