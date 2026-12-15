@@ -442,3 +442,14 @@ def test_the_percent_is_a_whole_number_rounded_half_up(
     matched: int, total: int, expected: int
 ) -> None:
     assert percent(matched, total) == expected
+
+
+def test_with_every_number_but_no_comparison_from_the_api_the_page_says_so() -> None:
+    """The API leaves the order out only while something waits; if it is missing anyway, the
+    section says that there is none instead of showing an empty header."""
+    app = open_table(
+        FakeApi(), [decided("cv-a", "A jelölt", 1, 2), decided("cv-b", "B jelölt", 2, 2)]
+    )
+
+    assert len(app.dataframe) == 0
+    assert "Az összehasonlítás most nem érhető el." in shown(app)

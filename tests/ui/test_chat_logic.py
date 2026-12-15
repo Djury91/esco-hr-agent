@@ -153,7 +153,10 @@ def test_the_page_is_free_after_a_bug() -> None:
     assert SESSION not in (data.error or "")
 
 
-def test_the_page_is_free_when_streamlit_stops_the_script() -> None:
+def test_a_click_that_cut_the_stream_does_not_send_a_second_request() -> None:
+    """A second click during a run makes Streamlit stop the script that reads the stream. The
+    callback of that click runs before the next draw: it must find the page busy and drop the
+    click, and the user is told that the first run was cut."""
     api = FakeApi()
     data = queued()
 
@@ -163,7 +166,28 @@ def test_the_page_is_free_when_streamlit_stops_the_script() -> None:
     with pytest.raises(Stop):
         run_pending(api.client(), data, stop)
 
-    assert (data.busy, data.pending) == (False, None)
+    assert data.pending is None
+    assert data.busy is True
+    assert data.error == (
+        "A futás megszakadt, mert közben újra kattintottál. A választ nem láttam; "
+        "ha kell, kérd újra."
+    )
+    request_message(data, "még egyszer")
+    request_resume(data, "first", "az első")
+    assert data.pending is None
+    assert [m.text for m in data.messages] == ["szakács"]
+
+
+def test_the_next_draw_frees_the_page_after_a_cut_stream() -> None:
+    api = FakeApi()
+    api.messages.append(standard_run())
+    app = open_app(api)
+    memory(app).busy = True
+
+    app.run()
+
+    assert memory(app).busy is False
+    assert not app.chat_input[0].disabled
 
 
 def test_without_a_queued_request_there_is_nothing_to_do_and_nothing_to_redraw() -> None:

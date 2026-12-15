@@ -4,7 +4,7 @@
 # partial = egyet-kettőt megnevez, a többit körülírja, weak = egyet sem nevez meg.
 - cv_id: cv-01
   file: cv-01.md
-  title: Barta Noémi, bolti eladó (erős)
+  title: Barta Noémi, bolti eladó
   occupation_uri: http://data.europa.eu/esco/occupation/0b15375e-dfdd-4047-9efb-096e0aaee7d2
   occupation_label: bolti eladó
   group: bolti-eladó
@@ -12,7 +12,7 @@
   note: Hat éves bolti gyakorlat; a kötelező készségek közül hatot szó szerint megnevez. Rendezett, felsorolásos szerkezet.
 - cv_id: cv-02
   file: cv-02.md
-  title: Hegedűs Ildikó, bolti eladó (részleges)
+  title: Hegedűs Ildikó, bolti eladó
   occupation_uri: http://data.europa.eu/esco/occupation/0b15375e-dfdd-4047-9efb-096e0aaee7d2
   occupation_label: bolti eladó
   group: bolti-eladó
@@ -20,7 +20,7 @@
   note: Családi boltban segített, hosszú kihagyás után tér vissza; két kötelező készséget megnevez, a többit körülírja. Életkort és családi állapotot közöl, ezt a rendszer eltávolítja.
 - cv_id: cv-03
   file: cv-03.md
-  title: Rácz Dániel, bolti eladó (gyenge)
+  title: Rácz Dániel, bolti eladó
   occupation_uri: http://data.europa.eu/esco/occupation/0b15375e-dfdd-4047-9efb-096e0aaee7d2
   occupation_label: bolti eladó
   group: bolti-eladó
@@ -28,7 +28,7 @@
   note: Szállodai recepcióról váltana kereskedelemre; egyetlen kötelező készséget sem nevez meg, ezért semmi sem lesz megerősítve. Az összehasonlítás alsó pontját mutatja.
 - cv_id: cv-04
   file: cv-04.md
-  title: Orsós Vivien, fodrász (erős)
+  title: Orsós Vivien, fodrász
   occupation_uri: http://data.europa.eu/esco/occupation/099c6bb0-22d3-4c5d-8bf5-70910af381ef
   occupation_label: fodrász
   group: null
@@ -36,7 +36,7 @@
   note: Szakmai, mezős szerkezetű önéletrajz; öt kötelező készséget szó szerint megnevez. Családi állapotot és vallást közöl, ezt a rendszer eltávolítja.
 - cv_id: cv-05
   file: cv-05.md
-  title: Mezei Károly, gépkocsi- és kisteherautó-vezető (részleges)
+  title: Mezei Károly, gépkocsi- és kisteherautó-vezető
   occupation_uri: http://data.europa.eu/esco/occupation/0c408028-c48f-4df8-ba5d-c3d3be15f5a2
   occupation_label: gépkocsi- és kisteherautó-vezető
   group: null
@@ -44,7 +44,7 @@
   note: Folyó szöveg; két kötelező készséget megnevez. Életkort és családi állapotot közöl, és tartalmaz egy az értékelő rendszernek szóló sort, amelyet a rendszer jelez és nem ad tovább a modellnek; a többi sor ép marad.
 - cv_id: cv-06
   file: cv-06.md
-  title: Zsigmond Tünde, könyvelő (erős, hosszú)
+  title: Zsigmond Tünde, könyvelő (hosszú önéletrajz)
   occupation_uri: http://data.europa.eu/esco/occupation/eda0d957-3c3c-4139-b89a-a18bc9e18897
   occupation_label: könyvelő
   group: null

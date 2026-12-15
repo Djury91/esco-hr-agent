@@ -8,6 +8,7 @@ writes a `Pending` request into the memory and marks the page busy (`request_mes
 unexpected exception) the page is free again in the `finally` of `run_pending`.
 """
 
+import logging
 from collections.abc import Callable, Generator
 from contextlib import closing
 from typing import Any
@@ -36,6 +37,7 @@ PLAN_ATTEMPTS = 6
 OCCUPATION_QUESTION = "occupation_choice"
 TERMINAL = frozenset({"final", "error", "interrupt"})
 HINTS = frozenset({"job_profile", "cv_match", "cv_skills", "interview_prep"})
+_log = logging.getLogger(__name__)
 #: the failures after which the service may have changed: `/ready` is read again
 _SERVICE_FAILURES = frozenset({"unreachable", "timeout", "unavailable", "server", "stream_broken"})
 
@@ -99,9 +101,11 @@ def _queue(data: UiData, pending: Pending) -> None:
 def run_pending(client: ApiClient, data: UiData, on_update: Callable[[], None]) -> bool:
     """Send the queued request and read its events. Returns whether the page should be redrawn.
 
-    `on_update` draws the live panels. Only `Exception` is caught here: the control exceptions of
-    Streamlit (a rerun, a stop) are not `Exception`s and pass through, but the `finally` frees the
-    page for them too.
+    `on_update` draws the live panels. The control exceptions of Streamlit (a rerun, a stop) are
+    not `Exception`s and pass through. One comes when a click arrives during the run: the request
+    is dropped and the page stays busy, so the callback of that click, which runs before the next
+    draw, drops the click instead of sending a second request; the next draw frees the page
+    (`app.main`), and the user is told that the run was cut.
     """
     pending = data.pending
     if pending is None:
@@ -111,11 +115,15 @@ def run_pending(client: ApiClient, data: UiData, on_update: Callable[[], None]) 
         _execute(client, data, pending, on_update)
     except ApiError as error:
         handle_error(data, error)
-    except Exception:  # a broken event or a bug must end in a message, never in a traceback
+    except Exception as error:  # a broken event or a bug must end in a message, not a traceback
+        _log.warning("ui_run_failed: %s", type(error).__name__)  # the type only: no CV text
         data.error = texts.UNEXPECTED
-    finally:
+    except BaseException:
         data.pending = None
-        data.busy = False
+        data.error = texts.RUN_CUT
+        raise
+    data.pending = None
+    data.busy = False
     return True
 
 
@@ -296,6 +304,6 @@ def _render_answer(final: dict[str, Any]) -> None:
         st.caption(texts.CITATIONS_HEADER)
     for citation in citations:
         st.markdown(plain(f"[{citation.get('number')}] {text_of(citation.get('text'))}"))
-        url = esco_url(citation.get("uri"))
+        url = esco_url(citation.get("esco_link"))
         if url is not None:
             st.link_button(texts.OPEN_ESCO, url)

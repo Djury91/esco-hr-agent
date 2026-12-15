@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from esco_hr_agent.domain import (
     Answer,
     CandidateAssessment,
+    Citation,
     Comparison,
     ErrorEvent,
     InterviewOptions,
@@ -26,6 +27,7 @@ from esco_hr_agent.domain import (
     SkillGapResult,
     SkillRow,
 )
+from esco_hr_agent.esco.links import portal_link
 from esco_hr_agent.esco.models import Description, FallbackField, LabelLists, PreferredLabel
 from esco_hr_agent.llm.base import LlmCallRecord, ServerError
 from esco_hr_agent.rag.state import RagAttempt, RagHit, RagTrace
@@ -370,9 +372,21 @@ class SectionView(_Body):
 
 
 class CitationView(_Body):
+    """A checked source; `esco_link` is the portal page of an ESCO item, made from its URI."""
+
     number: int
     text: str
     uri: str | None
+    esco_link: str | None
+
+    @classmethod
+    def of(cls, citation: Citation) -> Self:
+        return cls(
+            number=citation.number,
+            text=citation.text,
+            uri=citation.uri,
+            esco_link=portal_link(citation.uri),
+        )
 
 
 class ComparisonRowView(_Body):
@@ -454,9 +468,7 @@ class AnswerView(_Body):
         return cls(
             text=answer.text,
             sections=[SectionView(title=s.title, text=s.text) for s in answer.sections],
-            citations=[
-                CitationView(number=c.number, text=c.text, uri=c.uri) for c in answer.citations
-            ],
+            citations=[CitationView.of(citation) for citation in answer.citations],
             dropped_count=answer.dropped_count,
             comparison=_comparison_rows(answer.comparison),
         )

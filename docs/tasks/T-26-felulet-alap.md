@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-23, T-25 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-10-felulet` |
 | Design-hivatkozás | `docs/DESIGN.md` § 8 (MOCK jelzés), 11.2, 14.4 (lábléc), 4.3 (visszakérdezés); STATUS Q43 |
 

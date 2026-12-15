@@ -32,8 +32,9 @@ def fetch(client: ApiClient, session_id: str | None, cv_id: str) -> CvText:
     except ApiError as error:
         return CvText(problem=error.message)
     lines = {
-        int_of(line.get("number")): text_of(line.get("text"))
+        number: text_of(line.get("text"))
         for line in dicts_of(body.get("lines"))
+        if (number := int_of(line.get("number"))) >= 1  # a line without a number is left out
     }
     suspect = frozenset(
         number for number in list_of(body.get("injection_lines")) if isinstance(number, int)

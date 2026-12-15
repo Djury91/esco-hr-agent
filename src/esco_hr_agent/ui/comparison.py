@@ -125,7 +125,11 @@ def render(table: TableState) -> None:
     reasons = blockers(table.candidates)
     for reason in reasons:
         st.text(reason)
-    rows = [] if reasons else comparison_rows(table)
-    if rows:
-        st.dataframe(rows, hide_index=True, width="stretch")
-        st.caption(texts.COMPARISON_NOTE)
+    if reasons:
+        return
+    rows = comparison_rows(table)
+    if not rows:
+        st.text(texts.NO_COMPARISON)
+        return
+    st.dataframe(rows, hide_index=True, width="stretch")
+    st.caption(texts.COMPARISON_NOTE)

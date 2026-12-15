@@ -143,6 +143,13 @@ def test_ac1_the_manifest_names_every_field_of_every_cv() -> None:
         )
 
 
+def test_the_title_of_a_sample_does_not_judge_the_candidate() -> None:
+    """The title is shown before any decision; how well a CV fits is for the user to find out."""
+    for entry in _manifest():
+        words = set(re.findall(r"\w+", entry["title"].casefold()))
+        assert not words & {"erős", "részleges", "gyenge", "strong", "partial", "weak"}, entry
+
+
 def test_ac1_the_cvs_are_hungarian() -> None:
     for name in FILES:
         text = read_cv(name)

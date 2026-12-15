@@ -20,6 +20,7 @@ from esco_hr_agent.ui import texts
 from esco_hr_agent.ui.client import BatchRejectedError, Problem
 from esco_hr_agent.ui.comparison import percent
 from esco_hr_agent.ui.confirmations import build_items, is_ready, is_suspect, save, widget_key
+from esco_hr_agent.ui.cv_view import fetch
 from esco_hr_agent.ui.errors import ApiError
 from esco_hr_agent.ui.safe_text import plain
 from esco_hr_agent.ui.state import (
@@ -385,7 +386,7 @@ def test_ac4_an_unavailable_cv_text_is_said_and_asked_again_only_on_request() ->
     app.button(key=f"cv-retry-{table_of(app).serial}-cv-a").click().run()
 
     assert len(api.sent("GET", "/cv-a/masked")) == 2
-    assert any(v.startswith("1   egy") or v.startswith("1  egy") for v in shown(app))
+    assert any(v.startswith("1   egy\n2   kettő") for v in shown(app))
 
 
 def test_ac4_without_the_cv_text_a_yes_with_a_line_is_still_sent_for_the_server_to_check() -> None:
@@ -1412,3 +1413,49 @@ def match_run(
     events += [("candidate", {"thread_id": THREAD, "candidate": c}) for c in candidates]
     events.append(final_event("Kész.", status=status, comparison=comparison))
     return events
+
+
+# --- found in the package review -----------------------------------------------------------------
+
+UNSAVED_LOST = "Egy új illesztés elveti az elmentetlen döntéseidet, ezért előbb mentsd el őket."
+
+
+def test_while_a_decision_is_unsaved_the_page_says_that_a_new_match_drops_it() -> None:
+    app = open_table(FakeApi(), pair())
+    assert UNSAVED_LOST not in [c.value for c in app.caption]
+
+    decide(app, "cv-a", 1, "has_not")
+
+    assert UNSAVED_LOST in [c.value for c in app.caption]
+
+
+def test_a_save_answer_without_candidates_saves_nothing_on_the_page() -> None:
+    """An answer that lists no candidate cannot be the answer of a save that had items: the page
+    keeps the decisions and says that it could not read the answer."""
+    api = FakeApi()
+    app = open_table(api, pair())
+    decide(app, "cv-a", 1, "has_not")
+    api.saves.append(confirmations_answer([]))
+
+    press(app, "save-all")
+
+    assert list(table_of(app).choices) == [("cv-a", skill_uri(1))]
+    assert not [v for v in shown(app) if v.startswith("Elmentettem")]
+    assert table_of(app).error == "Az API válaszát nem tudtam értelmezni."
+    assert [c["cv_id"] for c in table_of(app).candidates] == ["cv-a", "cv-b"]
+
+
+@pytest.mark.parametrize("number", [None, 0, -1, "2", True, 2.0], ids=repr)
+def test_a_cv_line_without_a_real_number_is_left_out(number: object) -> None:
+    api = FakeApi()
+    api.masked["cv-a"] = {
+        "cv_id": "cv-a",
+        "alias": "x",
+        "lines": [{"number": 1, "text": "egy"}, {"number": number, "text": "rossz"}],
+        "injection_lines": [],
+        "header_lines": [],
+    }
+
+    cv = fetch(api.client(), SESSION, "cv-a")
+
+    assert cv.lines == {1: "egy"}

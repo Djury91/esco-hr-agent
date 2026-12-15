@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-24, T-26 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-27-felulet-keszseg-megerosites` |
 | Design-hivatkozás | `docs/DESIGN.md` § 11.3 (Előtte, Közben, Utána), 14.2, 14.3; STATUS Q44, Q69 |
 
@@ -146,3 +146,17 @@ Pontosítások a T-26 után (2026-12-15):
   nem fordul elő: 3039 foglalkozásból 0 ilyen (lekérdezés a `catalogue.sqlite`-on). Ezért API-bővítés most nem kell. Javítva: a felület alapcíme `http://127.0.0.1:8000`, mert az API csak ott
   figyel, és Windowson a `localhost` előbb az IPv6-ot próbálja. Mérve el nem érhető címre: `localhost` 4,75 s, `127.0.0.1` 2,59 s.
 - 2026-12-15, vezénylő: `uv run poe check`: ruff és formázás tiszta (453 fájl), mypy „no issues found in 267 source files”, „8538 passed, 24 deselected in 439.47s”.
+- 2026-12-15, vezénylő, a 10. csomag átnézése után (egy ágens, csak olvasott), javítva, tesztekkel előbb (mind bukott előtte):
+  (1) A válasz hivatkozásainál a valódi API-val sosem jelent meg az „ESCO oldalán” gomb: a `CitationView.uri` a fogalom URI-ja (`http://data.europa.eu/esco/...`), a felület pedig csak portálcímet
+  fogad el; a teszt portálcímet hamisított. Most a `CitationView` kap egy `esco_link` mezőt (`esco.links.portal_link`, csak foglalkozás- és készség-URI-ból, szigorú mintával), a felület azt
+  használja, és a teszt valódi URI-val fut. (2) Futás közbeni második kattintás: a Streamlit leállítja a folyamot olvasó futást, és a kattintás visszahívása utána fut le. Eddig a `finally`
+  felszabadította az oldalt, így a második kattintás második kérést küldött, az első futás pedig szó nélkül megszakadt. Most az oldal foglalt marad, a sorban álló kattintás elvész, a következő
+  rajzolás szabadít fel, és a felület megmondja, hogy a futás megszakadt. (3) Elmentetlen döntésnél a táblázat figyelmeztet, hogy egy új illesztés elveti őket. (4) Mentés után jelölt nélküli
+  válasz: nem „Elmentettem”, hanem értelmezési hiba, a döntések maradnak. (5) Ha minden szám megvan, de az API nem adott sorrendet, a szakasz kimondja, hogy nincs összehasonlítás. (6) A
+  maszkolt CV szám nélküli sora kimarad (eddig a 0-s kulcson ütközött). (7) Az álláshirdetés szövegét a gomb visszahívása olvassa, nem a rajzoláskor kötött érték (ugyanabban a körben
+  változhat). (8) A bemutató CV-k címe nem minősít („(erős)”, „(részleges)”, „(gyenge)” kikerült): a cím döntés előtt látszik. A jegyzet marad, mert a bemutatót vezetőnek szól.
+  (9) Váratlan hibánál a napló a kivétel típusát rögzíti, a szövegét nem.
+  Elfogadott, nem javított pontok: a felület maga számolja a bevezető „N önéletrajzban M készséghez” számait, az „átnézve” számlálót (a saját, még el nem mentett kattintásokkal együtt) és az
+  összehasonlító táblázat celláját a hiánylistákból. Mind kijelzés az API soraiból, döntést nem hoz; a cella ugyanazt adja, mint a `coverage` mező, mert a listák az összes kötelező
+  készséget lefedik. A tabulátorral kezdődő CV-sor kódblokként jelenik meg: csak a kinézet hibás, link vagy HTML így sem él. Böngészős kézi teszt még nincs; a próbaablakban (Q121) készül.
+- 2026-12-15, vezénylő: `uv run poe check` a javítások után: ruff és formázás tiszta (454 fájl), mypy „no issues found in 268 source files”, „8565 passed, 24 deselected in 426.39s”.

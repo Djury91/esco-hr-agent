@@ -35,6 +35,9 @@ FOOTER_1 = (
     "Ez a szolgáltatás az Európai Bizottság ESCO osztályozását használja. "
     "Az adatok a v1.2.1 kiadás magyar és angol nyelvű, átalakított részhalmazai."
 )
+#: a citation as the API sends it: the concept URI and its page on the portal, written out
+OCCUPATION_URI = COOK_URI
+OCCUPATION_LINK = f"https://esco.ec.europa.eu/hu/classification/occupation?uri={COOK_URI}"
 FOOTER_2 = "Mesterséges intelligenciával dolgozó döntéstámogató eszköz. A döntést ember hozza."
 
 
@@ -253,8 +256,10 @@ def test_ac2_the_notes_of_the_run_and_the_citations_are_shown() -> None:
     final = final_event(
         "Szöveg.",
         citations=[
-            {"number": 1, "text": "szakács", "uri": "https://esco.ec.europa.eu/hu/x?uri=u"},
-            {"number": 2, "text": "másik", "uri": None},
+            {"number": 1, "text": "szakács", "uri": OCCUPATION_URI, "esco_link": OCCUPATION_LINK},
+            {"number": 2, "text": "másik", "uri": None, "esco_link": None},
+            # a link that is not on the portal is never offered, whatever the API says
+            {"number": 3, "text": "harmadik", "uri": OCCUPATION_URI, "esco_link": OCCUPATION_URI},
         ],
     )
     final[1]["errors"] = [
@@ -267,8 +272,13 @@ def test_ac2_the_notes_of_the_run_and_the_citations_are_shown() -> None:
 
     message = app.chat_message[1]
     assert "Egy tétel kimaradt\\." in values(message.caption)
-    assert values(message.markdown)[-2:] == ["\\[1\\] szakács", "\\[2\\] másik"]
-    assert len(message.get("link_button")) == 1
+    assert values(message.markdown)[-3:] == [
+        "\\[1\\] szakács",
+        "\\[2\\] másik",
+        "\\[3\\] harmadik",
+    ]
+    (button,) = message.get("link_button")
+    assert button.proto.url == OCCUPATION_LINK
 
 
 def test_ac2_a_second_message_is_a_second_run_of_the_same_session() -> None:

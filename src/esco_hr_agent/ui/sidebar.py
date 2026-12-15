@@ -200,7 +200,7 @@ def _render_job_form(data: UiData, info: ReadyInfo, enabled: bool) -> None:
             key="job-send",
             disabled=not enabled or not description.strip(),
             on_click=_send_job,
-            args=(data, description),
+            args=(data,),
         )
 
 
@@ -208,7 +208,12 @@ def _open_job_form(data: UiData) -> None:
     data.job_form_open = True
 
 
-def _send_job(data: UiData, description: str) -> None:
+def _send_job(data: UiData) -> None:
+    """The text is read here and not bound at the draw: the box and the button can change in one
+    round trip, and the latest text is the one the user sees."""
+    description = st.session_state.get(f"job-{data.field_serial}")
+    if not isinstance(description, str) or not description.strip():
+        return
     data.job_form_open = False
     data.field_serial += 1
     request_message(data, description, intent_hint="job_profile")

@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-03, T-04, T-06, T-15, T-16, T-21 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/cs-10-felulet` |
 | Design-hivatkozás | `docs/DESIGN.md` § 11.2 (oldalsáv), 12.1 (hat bemutató CV), 14.1, 15.1; ADR-013 (fejlesztői készlet); CLAUDE.md (Synthetic CVs only) |
 

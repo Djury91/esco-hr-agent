@@ -406,3 +406,16 @@ def test_a_path_that_is_a_directory_does_not_hide_the_sidebar(
     assert not app.exception
     assert "A bemutató önéletrajzok most nem érhetők el." in values(app.sidebar.caption)
     assert not app.sidebar.selectbox
+
+
+def test_the_job_description_sent_is_the_one_in_the_box_when_the_button_is_pressed() -> None:
+    """The box and the button can change in one round trip; the text sent is the latest one."""
+    api = FakeApi()
+    app = open_app(api)
+    named(app, "Kit keresel?").click().run()
+    app.sidebar.text_area[1].set_value("régi szöveg").run()
+
+    app.sidebar.text_area[1].set_value("új szöveg")
+    app.button(key="job-send").click().run()
+
+    assert [r.json["message"] for r in api.sent("POST", "/messages")] == ["új szöveg"]

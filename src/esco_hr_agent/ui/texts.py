@@ -295,6 +295,11 @@ PROTOCOL = "Az API válaszát nem tudtam értelmezni."
 STREAM_BROKEN = "A kapcsolat megszakadt, mielőtt a válasz megérkezett."
 NO_FINAL = "A futás lezárás nélkül véget ért, ezért nincs válasz. Próbáld újra."
 UNEXPECTED = "Váratlan hiba történt a felületen. Próbáld újra."
+UNSAVED_LOST = "Egy új illesztés elveti az elmentetlen döntéseidet, ezért előbb mentsd el őket."
+NO_COMPARISON = "Az összehasonlítás most nem érhető el."
+RUN_CUT = (
+    "A futás megszakadt, mert közben újra kattintottál. A választ nem láttam; ha kell, kérd újra."
+)
 INVALID_DETAILS = {
     "no_earlier_choice": "Még nincs korábbi választásod, amit módosíthatnál.",
     "not_offered": "Ez a választás nem szerepelt a felajánlott lehetőségek között.",

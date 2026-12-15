@@ -159,10 +159,12 @@ def _fail(data: UiData, table: TableState, error: ApiError) -> None:
 
 
 def _accept(table: TableState, answer: dict[str, Any], items: list[dict[str, Any]]) -> None:
-    saved = {(text_of(item["cv_id"]), text_of(item["skill_uri"])) for item in items}
     candidates = dicts_of(answer.get("candidates"))
-    if candidates:
-        table.candidates = candidates
+    if not candidates:  # a save with items always lists the candidates it was made for
+        table.error = texts.PROTOCOL
+        return
+    saved = {(text_of(item["cv_id"]), text_of(item["skill_uri"])) for item in items}
+    table.candidates = candidates
     rows = answer.get("comparison")
     table.comparison = dicts_of(rows) if isinstance(rows, list) else None
     for key in saved:
@@ -224,7 +226,10 @@ def render(client: ApiClient, data: UiData, *, enabled: bool) -> None:
         on_click=save,
         args=(client, data),
     )
-    st.caption(texts.unsaved(len(build_items(table))))
+    unsaved = len(build_items(table))
+    st.caption(texts.unsaved(unsaved))
+    if unsaved:
+        st.caption(texts.UNSAVED_LOST)
     tabs = st.tabs([plain(text_of(c.get("alias"))) for c in table.candidates], key="table-tabs")
     for tab, candidate in zip(tabs, table.candidates, strict=True):
         with tab:
