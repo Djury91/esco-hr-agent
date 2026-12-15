@@ -14,6 +14,9 @@ results of the runs and writes `eval/results/<run set>/report.md` (T-41).
 `eval retrieval` (`uv run poe eval-retrieval`, T-42) measures the retrieval layer on the held-out
 half of the R1 benchmarks without a model: it needs the embedder file, the index files and Qdrant
 (`compose.dev.yaml` opens it on `127.0.0.1:6333`) and writes `eval/results/retrieval/report.md`.
+
+`eval plan` prints the runs, their parts and the estimates; `eval status` prints where the runs in
+`eval/results/` stand, whether the oracle gate is open, and the next command (T-44).
 """
 
 import argparse
@@ -39,6 +42,13 @@ from esco_hr_agent.evaluation.metrics import (
     measure_run,
 )
 from esco_hr_agent.evaluation.oracle import OracleClient
+from esco_hr_agent.evaluation.plan import (
+    oracle_gate,
+    plan_runs,
+    render_plan,
+    render_status,
+    states_of,
+)
 from esco_hr_agent.evaluation.questions import (
     ROOT,
     QuestionSetError,
@@ -337,6 +347,31 @@ def retrieval_main(
     return 0
 
 
+def plan_main(argv: Sequence[str], *, status: bool) -> int:
+    """Print the plan of the runs, or where they stand in `<results>` (T-44); exit 2 and a
+    Hungarian message when the question set cannot be read."""
+    parser = argparse.ArgumentParser(prog="eval status" if status else "eval plan")
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    args = parser.parse_args(argv)
+    try:
+        questions = load_questions()
+        runs = plan_runs(questions, Settings())
+        if not status:
+            print(render_plan(runs))
+            return 0
+        context = MeasureContext(
+            questions,
+            {cv.cv_id: cv.path.read_text(encoding="utf-8") for cv in load_eval_cvs()},
+            load_gold_skills(),
+        )
+        gate = oracle_gate(args.results_dir, context)
+        print(render_status(states_of(args.results_dir, runs, questions), gate))
+    except QuestionSetError as error:
+        print(f"Hibás kérdéskészlet: {error}", file=sys.stderr)
+        return EXIT_STOPPED
+    return 0
+
+
 def main(
     argv: Sequence[str] | None = None,
     *,
@@ -346,6 +381,8 @@ def main(
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments[:1] == ["report"]:
         return report_main(arguments[1:])
+    if arguments[:1] in (["plan"], ["status"]):
+        return plan_main(arguments[1:], status=arguments[0] == "status")
     if arguments[:1] == ["retrieval"]:
         return retrieval_main(arguments[1:], env=env, open_tools=open_retrieval_tools)
     args = _arguments(argv)
