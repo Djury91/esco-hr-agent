@@ -10,6 +10,7 @@ text and the status code only.
 
 import asyncio
 import json
+import logging
 import math
 import threading
 import time
@@ -17,7 +18,8 @@ from collections import deque
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from typing import Any
+from pathlib import Path
+from typing import Any, Final
 
 import httpx
 
@@ -40,6 +42,8 @@ _TAGS_TIMEOUT_S = 10
 _SERVER_ERROR_TEXT = "A modellszerver hibát adott."
 _NOT_WARMED = "A modell még nem melegedett be: a bemelegítő hívás nem futott le."
 _WARM_UP = LlmRequest("warm_up", "Válaszolj egyetlen szóval.", "Szia", num_predict=8)
+CALIBRATION_FILE = "calibration.json"
+_log = logging.getLogger(__name__)
 
 
 def call_timeout_s(
@@ -52,6 +56,76 @@ def call_timeout_s(
     seconds = 2 * (prompt_tokens / prefill_tps + num_predict / decode_tps)
     # round first: 40.000000000000004 must not become 50
     return max(MIN_TIMEOUT_S, math.ceil(round(seconds, 6) / 10) * 10)
+
+
+def calibration_path(settings: Settings) -> Path:
+    """Where `calibrate` writes its result (T-37) and the time limit reads it."""
+    return settings.data_dir / "index" / CALIBRATION_FILE
+
+
+#: the token/s a CPU measurement can give; outside it the file is wrong, not the machine fast or
+#: slow (a decode of 1e6 would put every call at the floor of the time limit)
+MIN_PLAUSIBLE_TPS: Final = 0.1
+MAX_PLAUSIBLE_TPS: Final = 1000.0
+
+
+def _speed(value: object) -> float | None:
+    """A measured speed: a finite number in the plausible range (a `bool` is not one)."""
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    plausible = math.isfinite(value) and MIN_PLAUSIBLE_TPS <= value <= MAX_PLAUSIBLE_TPS
+    return float(value) if plausible else None
+
+
+def _read_calibration(settings: Settings) -> tuple[float, float] | None:
+    """The measured `(prefill, decode)` speeds, or `None`: no file, a broken one (a warning), or
+    one measured on another model (a warning). A file is never half used."""
+    path = calibration_path(settings)
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        prefill, decode = _speed(data["prefill_tps"]), _speed(data["decode_tps"])
+        digest = data["model_digest"]
+    except (OSError, ValueError, KeyError, TypeError):
+        prefill = decode = digest = None
+    if prefill is None or decode is None or not isinstance(digest, str):
+        _log.warning(
+            "A kalibrációs fájl (%s) hibás, nem olvasható, vagy a sebessége %s–%s token/s "
+            "tartományon kívül esik; az alapértékek maradnak.",
+            path,
+            MIN_PLAUSIBLE_TPS,
+            MAX_PLAUSIBLE_TPS,
+        )
+        return None
+    if digest != settings.llm_digest:
+        _log.warning(
+            "A kalibrációs fájl (%s) más modellre készült (digest: %s, a beállított: %s); "
+            "nem használjuk, futtasd újra a calibrate parancsot.",
+            path,
+            digest,
+            settings.llm_digest,
+        )
+        return None
+    return prefill, decode
+
+
+def calibrated_speeds(settings: Settings) -> tuple[float, float]:
+    """The `(prefill, decode)` token/s of the time limit (ADR-012, T-37).
+
+    A speed the operator set (`PREFILL_TOKENS_PER_S`, `DECODE_TOKENS_PER_S`) wins. Otherwise the
+    speeds of `calibration.json` count, if the file is whole and was measured on the configured
+    model digest; otherwise the settings' defaults (36 / 8.8) stay.
+    """
+    measured = _read_calibration(settings)
+    prefill, decode = settings.prefill_tokens_per_s, settings.decode_tokens_per_s
+    if measured is None:
+        return prefill, decode
+    explicit = settings.model_fields_set
+    return (
+        prefill if "prefill_tokens_per_s" in explicit else measured[0],
+        decode if "decode_tokens_per_s" in explicit else measured[1],
+    )
 
 
 def _ms_since(started: float) -> int:
@@ -220,6 +294,7 @@ class OllamaBackend:
         # for an http:// address. A given transport brings its own.
         self._tls = httpx.create_ssl_context(trust_env=False) if transport is None else True
         self._not_ready: str | None = _NOT_WARMED
+        self._prefill_tps, self._decode_tps = calibrated_speeds(settings)
 
     @property
     def model(self) -> str:
@@ -254,10 +329,7 @@ class OllamaBackend:
                 num_ctx=settings.num_ctx,
             )
         limit_s = call_timeout_s(
-            prompt_tokens,
-            request.num_predict,
-            settings.prefill_tokens_per_s,
-            settings.decode_tokens_per_s,
+            prompt_tokens, request.num_predict, self._prefill_tps, self._decode_tps
         )
         return await self._send(request, json_schema, limit_s)
 

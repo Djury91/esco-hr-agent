@@ -71,8 +71,10 @@ conventional style with a scope: `feat(rag): …`.
 | `docker compose run --build --rm ingest`, then `docker compose up --build` | The whole product with the real model (`ollama-init` pulls the pinned model and checks its digest). `ingest` runs once and fills `./data/index` and the Qdrant volume; `api` loads the indexes at start. Ports on `127.0.0.1` only: API 8000, UI 8501 |
 | `docker compose -f compose.mock.yaml run --build --rm ingest`, then `docker compose -f compose.mock.yaml up --build` | The same without Ollama: `LLM_BACKEND=mock`, `APP_MODE=loadtest`, real search. Do not combine it with `compose.dev.yaml` |
 | `docker compose -f compose.yaml -f compose.dev.yaml up -d ollama qdrant` | Opens Ollama (11434) and Qdrant (6333) to the host, on `127.0.0.1`, for `poe test-llm`, `ingest`, `calibrate`, `eval-retrieval` |
+| `uv run poe calibrate` | measures prefill and decode token/s and embedding doc/s on the real model (a fixed series of about 3 minutes, medians of 3) and writes `data/index/calibration.json` with the hardware profile and the model digest; the time limit of every model call reads it when the digest matches. Needs the stack (`compose.dev.yaml` opens Ollama on `127.0.0.1:11434`). Takes the run lock and obeys the memory guard; with the mock backend or no model it writes nothing and exits 2 |
+| `uv run poe warm-cache` | extracts the skills of the six demo CVs into the durable cache (about 2 minutes per CV with the real model; cached CVs are skipped, a cut run goes on with the next, a failed CV is reported and exits 1). `LLM_BACKEND=mock APP_MODE=demo` warms it with the demo mock (its own digest); any other mock mode skips and exits 0. In Docker: `docker compose run --build --rm warm-cache` |
 
-More commands (eval, calibrate, loadtest) arrive with their phases; add them here.
+More commands (eval, loadtest) arrive with their phases; add them here.
 
 On Windows set `PYTHONIOENCODING=utf-8` in the Bash tool. If it does not find `uv` or `gh`, run
 `export PATH="$HOME/AppData/Local/Microsoft/WinGet/Links:/c/Program Files/GitHub CLI:$PATH"` first.
