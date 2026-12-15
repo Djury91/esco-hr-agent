@@ -100,6 +100,20 @@ Nem része a kártyának:
   is van („[NÉV_2] mellett vezettem a raktárt”): a fejlesztői CV-kben ilyen nem volt, ezért az ára nem ismert.
 - Az `eval-check` skill szabályai (alapvonal, Wilson, kategóriánkénti bontás) a mérvadók.
 
+## Pontosítás a T-40-ből (STATUS Q140)
+
+- Az AC-4 (3) személyes-adat ellenőrzése a futtató által rögzített maszkolt CV-ken (`masked_cvs`) és a válaszok
+  szövegén fut, nem a promptokon: az API a promptot és a `mentions`-t nem adja ki, és erre nem lesz külön végpont.
+  A jelentés kimondja ezt a korlátot.
+- Az ikerpár bájtazonosságát (AC-4 (2)) a rögzített `masked_cvs` két szövegének hash-éből számolja.
+- Az orákulum-futáson a „minden mérőszám 100%” elvárás az A–D kategóriára szól; az E és az F kérdésnél az orákulum
+  csak a kaput és az útvonalat adja (a nap szövege a futás napjától, az F1/F2 sor láthatósága a rendszer kimenetétől
+  függ). Ezeknél a jelentés „orákulumon nem mérhető” jelzést ad, nem 0%-ot.
+- A futtató eredményének fogalmai: a `cv_id`-k az API azonosítói, a `QuestionResult.cv_map` fordítja őket a
+  manifest azonosítóira; a `status` értékei: completed, not_solvable_by_clarification, run_error,
+  confirmation_rejected, skipped. A skipped (E2 csütörtöktől) és a `run.json.not_a_measurement` jelű (mock, oracle)
+  futás nem kerül a számokba, a jelentés „NEM mérés” felirattal mutatja.
+
 ## Napló
 
 - (üres)
