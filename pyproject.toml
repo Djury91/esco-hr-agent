@@ -126,4 +126,6 @@ test-llm = { cmd = "pytest -m llm", help = "Tests against the real local model (
 test-manual = { cmd = "pytest -m \"embed or docker or network\"", help = "Tests that need the embedder file, Docker or the network" }
 ingest = { cmd = "python -m esco_hr_agent.ingest.cli", help = "ESCO ingestion: without arguments builds data/index and the Qdrant collection from the snapshot; `fetch`, `check` and `snapshot` make the snapshot" }
 measure-memory = { cmd = "python -m esco_hr_agent.loadtest.memory", help = "First full start: memory snapshot and a sample under load into docs/measurements/memory-first-start.md (add --yes to skip the question)" }
+calibrate = { cmd = "python -m esco_hr_agent.loadtest.cli calibrate", help = "Measure prefill and decode token/s and embedding doc/s on the real model, and write data/index/calibration.json (needs the stack with compose.dev.yaml; one real-model run at a time)" }
+warm-cache = { cmd = "python -m esco_hr_agent.extraction.cli warm-cache", help = "Extract the skills of the demo CVs into the durable cache (about 2 minutes per CV with the real model; LLM_BACKEND=mock APP_MODE=demo warms it with the demo mock)" }
 check = { sequence = ["lint", { cmd = "ruff format --check ." }, "typecheck", "test"], help = "Everything CI runs" }

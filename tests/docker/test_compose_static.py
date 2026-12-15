@@ -86,7 +86,7 @@ def dev(repo_root: Path) -> dict[str, Service]:
 
 
 def test_services_of_the_base_file(base: dict[str, Service]) -> None:
-    assert set(base) == {"ollama", "ollama-init", "qdrant", "ingest", "api", "ui"}
+    assert set(base) == {"ollama", "ollama-init", "qdrant", "ingest", "warm-cache", "api", "ui"}
 
 
 def test_ollama_and_ollama_init_use_the_pinned_image(base: dict[str, Service]) -> None:
@@ -329,14 +329,14 @@ def test_the_ui_reaches_only_the_api(repo_root: Path, name: str) -> None:
         assert networks_of(found[other]) == {"back"}, other
 
 
-def test_only_the_api_writes_the_state_volume(base: dict[str, Service]) -> None:
+def test_only_the_api_and_the_cache_warm_up_use_the_state_volume(base: dict[str, Service]) -> None:
     users = [
         name
         for name, service in base.items()
         if "app-state:/app/app-state" in service.get("volumes", [])
     ]
 
-    assert users == ["api"]
+    assert sorted(users) == ["api", "warm-cache"]
 
 
 def test_every_bind_mount_of_the_api_and_ui_is_read_only(
@@ -347,6 +347,73 @@ def test_every_bind_mount_of_the_api_and_ui_is_read_only(
             for volume in services_of_file[name]["volumes"]:
                 if str(volume).startswith("./"):
                     assert str(volume).endswith(":ro"), volume
+
+
+# T-37, AC-11: the cache warm-up
+
+
+def test_warm_cache_runs_once_in_the_setup_profile_after_ingest_and_the_model_check(
+    base: dict[str, Service],
+) -> None:
+    warm = base["warm-cache"]
+
+    assert warm["profiles"] == ["setup"]
+    assert warm.get("restart", "no") == "no"
+    assert depends_on(warm) == {
+        "ingest": "service_completed_successfully",
+        "ollama-init": "service_completed_successfully",
+    }
+    assert warm["command"] == ["python", "-m", "esco_hr_agent.extraction.cli", "warm-cache"]
+
+
+def test_warm_cache_reads_the_data_folder_and_writes_the_state_volume(
+    base: dict[str, Service],
+) -> None:
+    warm = base["warm-cache"]
+
+    assert "./data:/app/data:ro" in warm["volumes"]
+    assert "app-state:/app/app-state" in warm["volumes"]
+    assert [v for v in warm["volumes"] if str(v).startswith("./")] == ["./data:/app/data:ro"]
+
+
+def test_warm_cache_uses_the_same_model_state_folder_and_ollama_as_the_api(
+    base: dict[str, Service],
+) -> None:
+    warm_env, api_env = environment(base["warm-cache"]), environment(base["api"])
+
+    for variable in (
+        "LLM_MODEL",
+        "LLM_DIGEST",
+        "LLM_BACKEND",
+        "APP_MODE",
+        "DATA_DIR",
+        "STATE_DIR",
+        "OLLAMA_URL",
+    ):
+        assert warm_env[variable] == api_env[variable], variable
+    assert warm_env["LLM_BACKEND"] == "ollama"
+
+
+def test_warm_cache_is_built_from_the_api_target_with_the_same_hardening(
+    base: dict[str, Service],
+) -> None:
+    warm = base["warm-cache"]
+
+    assert warm["build"] == {"context": ".", "target": "api"}
+    assert warm["cap_drop"] == ["ALL"]
+    assert "no-new-privileges:true" in warm["security_opt"]
+    assert "ports" not in warm
+    assert networks_of(warm) == {"back"}
+
+
+def test_the_mock_file_has_no_warm_cache(mock: dict[str, Service]) -> None:
+    assert "warm-cache" not in mock
+
+
+def test_every_variable_of_warm_cache_is_one_the_code_reads(base: dict[str, Service]) -> None:
+    known = {field.upper() for field in Settings.model_fields} | EXTRA_VARIABLES
+
+    assert set(environment(base["warm-cache"])) <= known
 
 
 # Our services: environment names and hardening

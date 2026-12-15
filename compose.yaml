@@ -1,5 +1,6 @@
 # The whole product with the real model (DESIGN 12.1). Start:
 #   docker compose run --build --rm ingest     (once; builds the indexes into ./data/index)
+#   docker compose run --build --rm warm-cache (optional; about 2 minutes per demo CV, fills the cache)
 #   docker compose up --build
 # Every published port is bound to 127.0.0.1. Qdrant and Ollama are reachable inside the
 # network only; `compose.dev.yaml` opens them for host commands.
@@ -80,6 +81,31 @@ services:
     depends_on:
       qdrant:
         condition: service_healthy
+    restart: "no"
+
+  warm-cache:
+    networks: [back]
+    build:
+      context: .
+      target: api
+    <<: *hardening
+    profiles: [setup]
+    command: ["python", "-m", "esco_hr_agent.extraction.cli", "warm-cache"]
+    environment:
+      <<: *model
+      LLM_BACKEND: ollama
+      APP_MODE: normal
+      DATA_DIR: /app/data
+      STATE_DIR: /app/app-state
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - ./data:/app/data:ro
+      - app-state:/app/app-state
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+      ollama-init:
+        condition: service_completed_successfully
     restart: "no"
 
   api:
