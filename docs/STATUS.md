@@ -197,6 +197,9 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q120 | 2026-12-15-től ideiglenesen, a felhasználó visszavonásáig a vezénylő saját javaslatai automatikusan elfogadottak; mindegyik „automatikusan elfogadva (Q120)” jelölést kap. Törlésre, jogosultságra és a tiltott műveletekre nem vonatkozik. | minden kártya |
 | Q121 | Automatikusan elfogadva (Q120): a hosszú, valódi modelles próbák külön ablakban futnak, amikor egyik ágens sem dolgozik: a valódi modelles tesztek, a kézi tesztek (beágyazó, Qdrant, hálózat), és az első teljes próba a kész felületen. Hiba esetén kártya születik belőle. | T-27 és T-33 (A) után |
 | Q122 | Automatikusan elfogadva (Q120): a T-34 (készséglista és PDF-feltöltés) a 13. csomagba kerül, a T-33 API-lépése elé, hogy a 2. szál ne várjon a 10. csomagra. A 14. csomagban a T-36 marad. | T-33, T-34, T-36 |
+| Q123 | Automatikusan elfogadva (Q120): a bemutató önéletrajzok címe nem minősíti a jelöltet („(erős)”, „(részleges)”, „(gyenge)” kikerült), mert döntés előtt látszik. A jegyzet marad: a bemutatót vezetőnek szól. | T-25 |
+| Q124 | Automatikusan elfogadva (Q120): futás közbeni újabb kattintásra a felület nem küld második kérést; a kattintás elvész, és a felület kimondja, hogy az első futás megszakadt. | T-26, T-27 |
+| Q125 | A Q117 szerint egy szálra álltunk vissza (2026-12-15): a 13. csomag új alapra tételekor egy tesztben (`tests/api/test_ready.py`) két egysoros várt értéket kellett kézzel összefésülni. A már futó T-28 befejeződik; utána egyszerre egy ágens dolgozik, amíg a felhasználó vissza nem adja a két szálat. | Q114, Q117 |
 
 ### Nyitott
 
