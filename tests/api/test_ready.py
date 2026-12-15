@@ -114,6 +114,7 @@ def test_everything_true_is_ready_with_the_six_fields(app_client: TestClient) ->
         "features": ["cv_match", "cv_skills", "interview_prep", "job_profile"],
         "model": {"label": "mock", "digest": "mock"},
         "hw_profile": "default",
+        "stack": {"extraction_cache": "on", "use_mmap": None},
     }
 
 
@@ -127,6 +128,17 @@ def test_the_not_ready_answer_names_the_model_and_the_profile_too(world: World) 
     body = response.json()
     assert body["model"] == {"label": "mock", "digest": "mock"}
     assert body["hw_profile"] == "default"
+
+
+def test_review_the_stack_settings_a_measurement_needs_are_reported(world: World) -> None:
+    """STATUS Q146: the load test reads these from the server, not from its own environment."""
+    app = create_app(world.settings(extraction_cache="off", use_mmap=True), world.override())
+
+    with TestClient(app) as client:
+        wait_until_ready(client)
+        stack = client.get("/ready").json()["stack"]
+
+    assert stack == {"extraction_cache": "off", "use_mmap": True}
 
 
 def test_the_profile_of_the_settings_is_reported(world: World) -> None:

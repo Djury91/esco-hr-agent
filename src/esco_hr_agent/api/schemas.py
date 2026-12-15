@@ -64,9 +64,19 @@ class ModelView(_Body):
     digest: str
 
 
+class StackView(_Body):
+    """The settings of this server a measurement must know (STATUS Q146): the load test reads
+    them here, not from its own environment. `use_mmap` goes to Ollama with every call; `None`
+    means it is not sent, and Ollama's CPU default (off) holds."""
+
+    extraction_cache: Literal["on", "off"]
+    use_mmap: bool | None
+
+
 class ReadyResponse(_Body):
     """`reasons` are Hungarian sentences, one per missing condition; `features` are sorted. The
-    model and the hardware profile are what the UI shows next to the answer (T-26)."""
+    model and the hardware profile are what the UI shows next to the answer (T-26); `stack` is
+    for the load test (T-46)."""
 
     ready: bool
     reasons: list[str]
@@ -74,6 +84,7 @@ class ReadyResponse(_Body):
     features: list[str]
     model: ModelView
     hw_profile: str
+    stack: StackView
 
 
 class SessionCreated(_Body):

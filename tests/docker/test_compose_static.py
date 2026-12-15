@@ -146,6 +146,22 @@ def test_ollama_environment_is_the_measured_reference(base: dict[str, Service]) 
     assert env["LLAMA_ARG_CACHE_RAM"] == "0"
 
 
+def test_review_the_load_test_override_names_the_three_settings_without_a_default(
+    repo_root: Path,
+) -> None:
+    """STATUS Q146: a row of the load test sets the three settings it is about, and only those;
+    a missing one stops `docker compose` (`:?`) instead of falling back to a default."""
+    override = services(repo_root, "compose.loadtest.yaml")
+
+    assert set(override) == {"api", "ollama"}
+    api, ollama = environment(override["api"]), environment(override["ollama"])
+    assert set(api) == {"EXTRACTION_CACHE", "USE_MMAP"}
+    assert set(ollama) == {"LLAMA_ARG_CACHE_RAM"}
+    for name, value in {**api, **ollama}.items():
+        assert value.startswith("${" + name + ":?"), value
+    assert set(override) <= set(services(repo_root, "compose.yaml"))
+
+
 def test_ollama_does_not_set_the_thread_count(base: dict[str, Service]) -> None:
     assert "num_thread" not in {key.lower() for key in environment(base["ollama"])}
 

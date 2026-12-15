@@ -21,7 +21,7 @@ from typing import Protocol, get_args, runtime_checkable
 
 from qdrant_client import QdrantClient
 
-from esco_hr_agent.api.schemas import ModelView, ReadyResponse
+from esco_hr_agent.api.schemas import ModelView, ReadyResponse, StackView
 from esco_hr_agent.config import Settings
 from esco_hr_agent.domain import Intent
 from esco_hr_agent.esco.catalogue import Catalogue, CatalogueError
@@ -135,6 +135,10 @@ class Readiness:
             features=sorted(FEATURES),
             model=ModelView(label=self._backend.model, digest=self._llm.digest),
             hw_profile=self._settings.hw_profile,
+            stack=StackView(
+                extraction_cache=self._settings.extraction_cache,
+                use_mmap=self._settings.use_mmap,
+            ),
         )
 
     async def run_forever(self, poll_s: float) -> None:
