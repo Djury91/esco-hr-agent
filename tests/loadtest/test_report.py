@@ -130,6 +130,28 @@ def profile(**settings: Any) -> dict[str, Any]:
     }
 
 
+def row_stack(run_id: str) -> dict[str, Any]:
+    """The stack settings the row of `run_id` needs, as the load client records them."""
+    run = next(run for run in all_runs() if run.run_id == run_id)
+    return {
+        "extraction_cache": run.extraction_cache or "on",
+        "use_mmap": run.mmap,
+        "llama_arg_cache_ram": 0 if run.cache_ram is None else run.cache_ram,
+    }
+
+
+def row_plan(run_id: str) -> dict[str, Any]:
+    """A fingerprint of the planned requests: T6 and T7 are the first ten of the T3 fifty."""
+    run = next(run for run in all_runs() if run.run_id == run_id)
+    if run.mock:
+        return {"sha256": f"mock-{run.requests}", "head_sha256": "mock-head", "head": 10}
+    if run.requests == 10:
+        return {"sha256": "first-ten", "head_sha256": "first-ten", "head": 10}
+    if run.requests == 50:
+        return {"sha256": "all-fifty", "head_sha256": "first-ten", "head": 10}
+    return {"sha256": f"own-{run.run_id}", "head_sha256": f"own-head-{run.run_id}", "head": 10}
+
+
 def write_run(
     root: Path,
     run_id: str,
@@ -140,6 +162,9 @@ def write_run(
     wall_s: float = 100.0,
     snapshots: Sequence[MemorySnapshot] = (),
     hardware: dict[str, Any] | None = None,
+    stack: dict[str, Any] | None = None,
+    plan: dict[str, Any] | None = None,
+    matrix_run_id: str | None = None,
 ) -> None:
     run = next(run for run in all_runs() if run.run_id == run_id)
     folder = root / run_id
@@ -148,8 +173,10 @@ def write_run(
         "run_id": run_id,
         "seed": seed,
         "options": {"requests": run.requests, "concurrency": run.concurrency, "timeout_s": None},
-        "matrix": {"row": run.row, "run_id": run_id, "mix_total": run.total},
+        "matrix": {"row": run.row, "run_id": matrix_run_id or run_id, "mix_total": run.total},
         "server": {"ready": True, "mock": mock},
+        "stack": row_stack(run_id) if stack is None else stack,
+        "plan": row_plan(run_id) if plan is None else plan,
         "hardware_profile": hardware or profile(),
     }
     (folder / "run.json").write_text(json.dumps(document), encoding="utf-8")
@@ -180,7 +207,13 @@ def full_set(root: Path) -> None:
         wall_s=100.0,
         hardware=profile(),
     )
-    write_run(root, "T3", t3_records(), wall_s=5000.0, snapshots=[snapshot(ollama_gib=4.0)])
+    write_run(
+        root,
+        "T3",
+        t3_records(),
+        wall_s=5000.0,
+        snapshots=[snapshot("0. kérés után", ollama_gib=4.0)],
+    )
     write_run(
         root,
         "T4",
@@ -206,7 +239,7 @@ def full_set(root: Path) -> None:
         [rec(n, 100.0, trace(decode_s=20.5)) for n in range(10)],
         wall_s=1000.0,
         hardware=profile(use_mmap=True),
-        snapshots=[snapshot(ollama_gib=2.5)],
+        snapshots=[snapshot("0. kérés után", ollama_gib=2.5)],
     )
 
 
@@ -270,7 +303,10 @@ def test_every_run_shows_the_measures_of_the_design_through_the_shared_render(
     text = report(runs)
 
     assert "Kérések: 50, hibás: 0 (hibaarány: 0.0%)" in text
-    assert "Átviteli sebesség: 0.6 kérés/perc (5000.0 mp alatt)" in text
+    assert (
+        "Átviteli sebesség: 0.6 kérés/perc (5000.0 mp alatt; csak a sikeres kérések, 0 "
+        "sikertelen kimaradt)"
+    ) in text
     assert "job_profile/run: ok 50, hiba 0, kihagyva 0; 100000 / 100000 / 100000" in text
     assert "első tartalom: 50000 / 50000 / 50000" in text
     assert "Csomópontonkénti időarány: extract 90.0%, search 10.0%" in text
@@ -315,7 +351,10 @@ def test_every_run_section_carries_profile_digest_settings_and_baseline(
     assert "Hardverprofil: `" in section
     assert f"modell digest: `{DIGEST}`" in section
     assert "llama_arg_cache_ram=1024" in section and "extraction_cache=off" in section
-    assert "Alap, amihez a számok mérve vannak: T3 (ugyanaz a keverék és mag)" in section
+    assert (
+        "Alap, amihez a számok mérve vannak: T3 (ugyanazok a kérések, azonos hardverprofil, "
+        "a sor beállításai)"
+    ) in section
     t3 = text.split("### T3:")[1].split("### T4:")[0]
     assert "a kalibrációs becslés" in t3
     mock = text.split("### T1-c1:")[1].split("### T3:")[0]
@@ -460,7 +499,7 @@ def test_o2_is_not_measured_on_another_sequence(tmp_path: Path) -> None:
 
     section = report(load_runs(tmp_path)).split("## Optimalizációk")[1].split("## Memória")[0]
 
-    assert "érvénytelen összehasonlítás: a T6 nem a T3 ugyanazon kérései" in section
+    assert "érvénytelen összehasonlítás (T6): a T6 nem a T3 ugyanazon kérései" in section
 
 
 # --- AC-12 and the memory section --------------------------------------------------------------

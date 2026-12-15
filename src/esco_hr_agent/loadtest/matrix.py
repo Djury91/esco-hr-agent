@@ -7,16 +7,20 @@ the requests off through `runguard.ResumableRun`, one JSONL line per finished re
 ends before the time budget is over. The same command continues with the next request; a request
 that finished is never repeated, one that was cut off runs again.
 
-Up to `concurrency` requests are in flight at once (a window that slides with the finished
-requests); a request is written when it and all before it are finished, so a cut leaves at most
-`concurrency - 1` finished requests to repeat.
+Up to `concurrency` requests are in flight at once: a new one starts as soon as any of them ends
+(STATUS Q146, F6), but never more than `LOOKAHEAD * concurrency` past the oldest one not yet
+written. A request is written when it and all before it are finished, so a hard cut leaves at most
+`LOOKAHEAD * concurrency - 1` finished requests to repeat; a part that ends on time loses none.
 
-The same 10 requests: T6 and T7 are the first 10 of the 50 of T3 (same seed, same mix), so that
-their times and speeds can be set against the T3 ones. `comparable` checks that.
+The same 10 requests: T6 and T7 are the first 10 of the 50 of T3 (same seed, same mix, same texts),
+so that their times and speeds can be set against the T3 ones. `plan_fingerprint` is the hash of
+what was sent, and `comparable` checks it. The settings a row needs are checked against the stack
+(`stack_problems`, read by `stack.py`), never against the environment of the client.
 """
 
 import asyncio
 import dataclasses
+import hashlib
 import json
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -24,7 +28,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final, Literal
 
-from esco_hr_agent.config import Settings
 from esco_hr_agent.loadtest.client import LoadClient
 from esco_hr_agent.loadtest.jobtexts import BUILT_IN_SEEDS, OccupationSeed
 from esco_hr_agent.loadtest.memory import (
@@ -51,6 +54,8 @@ DEFAULT_PART_SECONDS: Final = 540.0
 MEMORY_INTERVAL_S: Final = 30.0
 MEMORY_FILE: Final = "memory.jsonl"
 REQUESTS_FILE: Final = "requests.jsonl"
+#: how many windows of `concurrency` requests may run ahead of the oldest one not yet written
+LOOKAHEAD: Final = 2
 
 Cache = Literal["on", "off"]
 
@@ -243,21 +248,60 @@ def planned_requests(
     return first_requests(run.requests, run.total, seed, seeds=seeds, samples=samples)
 
 
-def setting_problems(run: MatrixRun, settings: Settings) -> list[str]:
-    """What differs between the settings of this process and what the run needs (empty: fine)."""
+def stack_problems(run: MatrixRun, stack: Mapping[str, Any] | None) -> list[str]:
+    """What differs between the settings of the stack and what the run needs (empty: fine).
+
+    `stack` is what `stack.stack_settings` read from the stack; a setting it does not have could
+    not be read, which is a problem too, never a pass. `use_mmap` `None` means the API does not
+    send it, and Ollama's CPU default (off, DESIGN 13) holds.
+    """
+    if run.mock:
+        return []
+    found = stack or {}
     problems: list[str] = []
-    if run.extraction_cache is not None and settings.extraction_cache != run.extraction_cache:
-        problems.append(
-            f"EXTRACTION_CACHE: {settings.extraction_cache!r}, "
-            f"a futáshoz {run.extraction_cache!r} kell"
+    if run.extraction_cache is not None:
+        problems += _differs(
+            "EXTRACTION_CACHE", found, "extraction_cache", run.extraction_cache, "a /ready"
         )
-    if run.cache_ram is not None and settings.llama_arg_cache_ram != run.cache_ram:
-        problems.append(
-            f"LLAMA_ARG_CACHE_RAM: {settings.llama_arg_cache_ram}, a futáshoz {run.cache_ram} kell"
+    if run.cache_ram is not None:
+        problems += _differs(
+            "LLAMA_ARG_CACHE_RAM", found, "llama_arg_cache_ram", run.cache_ram, "az Ollama-konténer"
         )
-    if run.mmap is not None and (settings.use_mmap is True) != run.mmap:
-        problems.append(f"USE_MMAP: {settings.use_mmap!r}, a futáshoz {run.mmap} kell")
+    if run.mmap is not None:
+        if "use_mmap" not in found:
+            problems.append("USE_MMAP: nem olvasható (a /ready nem mondja meg)")
+        elif (found["use_mmap"] is True) != run.mmap:
+            problems.append(f"USE_MMAP: a stacké {found['use_mmap']!r}, a futáshoz {run.mmap} kell")
     return problems
+
+
+def _differs(
+    name: str, stack: Mapping[str, Any], key: str, needed: object, where: str
+) -> list[str]:
+    if key not in stack:
+        return [f"{name}: nem olvasható ({where} nem mondja meg)"]
+    if stack[key] != needed:
+        return [f"{name}: a stacké {stack[key]!r}, a futáshoz {needed!r} kell"]
+    return []
+
+
+def plan_sha256(planned: Sequence[PlannedRequest]) -> str:
+    """The hash of the requests as they are sent: index, route, text, CVs and approval."""
+    rows = [
+        [request.index, request.route, request.message, list(request.cv_ids), request.auto_approve]
+        for request in planned
+    ]
+    text = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def plan_fingerprint(planned: Sequence[PlannedRequest]) -> dict[str, Any]:
+    """The hash of all the planned requests and of their first `SAME_REQUESTS` (T6, T7)."""
+    return {
+        "sha256": plan_sha256(planned),
+        "head_sha256": plan_sha256(planned[:SAME_REQUESTS]),
+        "head": SAME_REQUESTS,
+    }
 
 
 def comparable(
@@ -266,11 +310,18 @@ def comparable(
     first_records: Sequence[StageRecord],
     second_records: Sequence[StageRecord],
 ) -> bool:
-    """True if two runs answered the same requests: the same seed, the same mix, and the same
-    index and route for every request of the second run (the first may have more)."""
+    """True if two runs answered the same requests: the same seed and mix, the same planned
+    requests by their fingerprint (the second may be the first ten of the first), and the same
+    index and route for every request of the second run. A run without a fingerprint is never
+    comparable: what it sent cannot be shown."""
     if first.get("seed") != second.get("seed"):
         return False
     if _mix_total(first) != _mix_total(second):
+        return False
+    ours, theirs = first.get("plan"), second.get("plan")
+    if not isinstance(ours, Mapping) or not isinstance(theirs, Mapping):
+        return False
+    if theirs.get("sha256") not in (ours.get("sha256"), ours.get("head_sha256")):
         return False
     routes = {(record.index, record.route) for record in first_records}
     return all((record.index, record.route) in routes for record in second_records)
@@ -335,7 +386,16 @@ def _state_lines(path: Path) -> list[dict[str, Any]]:
 
 
 def _finished(state: Path) -> list[dict[str, Any]]:
-    return [line for line in _state_lines(state) if line.get("kind") == "item"]
+    """The finished items of a state file, each once: if two processes wrote the same request,
+    the first line counts (STATUS Q146, F9)."""
+    seen: set[str] = set()
+    found: list[dict[str, Any]] = []
+    for line in _state_lines(state):
+        if line.get("kind") != "item" or str(line.get("item")) in seen:
+            continue
+        seen.add(str(line.get("item")))
+        found.append(line)
+    return found
 
 
 def _write_requests(path: Path, state: Path) -> None:
@@ -381,7 +441,7 @@ class MemorySampler:
         path: Path,
         *,
         interval_s: float = MEMORY_INTERVAL_S,
-        clock: Callable[[], float] = time.monotonic,
+        clock: Callable[[], float] = time.perf_counter,
     ) -> None:
         self._source = source
         self._path = path
@@ -411,7 +471,13 @@ class _StopError(Exception):
 
 
 class _Window:
-    """Up to `concurrency` requests in flight; they finish into a result, read in order."""
+    """Up to `concurrency` requests in flight; they finish into a result, read in order.
+
+    A new request starts whenever one in flight ends (not only when the oldest is read), so a
+    slow request does not lower the concurrency; at most `LOOKAHEAD * concurrency` requests run
+    ahead of the oldest one not read yet. `finished` gets the own time of every request that
+    ended, for the time budget of the part.
+    """
 
     def __init__(
         self,
@@ -419,31 +485,64 @@ class _Window:
         pending: Sequence[PlannedRequest],
         concurrency: int,
         stop_reason: Callable[[int], str | None],
+        *,
+        finished: Callable[[float], None] | None = None,
+        clock: Callable[[], float] = time.perf_counter,
     ) -> None:
         self._client = client
         self._pending = list(pending)
         self._position = {str(planned.index): n for n, planned in enumerate(self._pending)}
         self._concurrency = concurrency
         self._stop_reason = stop_reason
+        self._finished = finished
+        self._clock = clock
         self._tasks: dict[str, asyncio.Task[list[StageRecord]]] = {}
         self._next = 0
+        self._oldest = 0
+        self._stopped: str | None = None
 
-    async def records_of(self, item: str) -> list[StageRecord]:
-        reason: str | None = None
-        limit = min(len(self._pending), self._position[item] + self._concurrency)
-        while self._next < limit:
+    def _running(self) -> list[asyncio.Task[list[StageRecord]]]:
+        return [task for task in self._tasks.values() if not task.done()]
+
+    def _fill(self) -> None:
+        """Start requests while a slot is free, the window allows it and nothing says stop."""
+        while (
+            self._stopped is None
+            and self._next < len(self._pending)
+            and self._next < self._oldest + LOOKAHEAD * self._concurrency
+            and len(self._running()) < self._concurrency
+        ):
             reason = self._stop_reason(self._next)
             if reason is not None:
-                break
+                self._stopped = reason
+                return
             planned = self._pending[self._next]
-            self._tasks[str(planned.index)] = asyncio.ensure_future(
-                self._client.run_request(planned)
-            )
+            task = asyncio.ensure_future(self._timed(planned))
+            task.add_done_callback(self._ended)
+            self._tasks[str(planned.index)] = task
             self._next += 1
-        task = self._tasks.get(item)
-        if task is None:
-            raise _StopError(reason or GUARD_STOP_REASON)
-        return await task
+
+    def _ended(self, task: asyncio.Task[list[StageRecord]]) -> None:
+        if not task.cancelled():
+            self._fill()
+
+    async def _timed(self, planned: PlannedRequest) -> list[StageRecord]:
+        began = self._clock()
+        records = await self._client.run_request(planned)
+        if self._finished is not None:
+            self._finished(self._clock() - began)
+        return records
+
+    async def records_of(self, item: str) -> list[StageRecord]:
+        self._oldest = self._position[item]
+        self._fill()
+        while item not in self._tasks:
+            running = self._running()
+            if self._stopped is not None or not running:
+                raise _StopError(self._stopped or GUARD_STOP_REASON)
+            await asyncio.wait(running, return_when=asyncio.FIRST_COMPLETED)
+            self._fill()
+        return await self._tasks[item]
 
     async def cancel(self) -> None:
         tasks = [task for task in self._tasks.values() if not task.done()]
@@ -501,11 +600,13 @@ async def run_resumable(
     part_seconds: float | None,
     emit: Callable[[str], None],
     memory: MemorySampler | None = None,
-    clock: Callable[[], float] = time.monotonic,
+    clock: Callable[[], float] = time.perf_counter,
+    on_start: Callable[[], None] | None = None,
 ) -> Outcome:
     """Work the requests off through a `ResumableRun`; the files stay consistent at any cut.
 
-    `ResumableRun` raises `ProfileChanged` or `RunStateError` while it is built, before any work.
+    `ResumableRun` raises `ProfileChanged` or `RunStateError` while it is built, before any work;
+    `on_start` is called only after that (the caller writes its `run.json` there, STATUS Q146).
     """
     if concurrency < 1:
         raise ValueError("the concurrency must be at least 1")
@@ -518,6 +619,8 @@ async def run_resumable(
         emit=emit,
         clock=clock,
     )
+    if on_start is not None:
+        on_start()
     requests_path = directory / REQUESTS_FILE
     _write_requests(requests_path, state.path)
     waiting = set(state.pending())
@@ -527,15 +630,15 @@ async def run_resumable(
         [request for request in planned if str(request.index) in waiting],
         concurrency,
         lambda started: _stop_reason(guard, part, started),
+        finished=part.finished,
+        clock=clock,
     )
     if memory is not None:
         memory.sample("a rész indulása", force=True)
     loop = asyncio.get_running_loop()
 
     def work(item: str) -> list[dict[str, Any]]:
-        began = clock()
         records = asyncio.run_coroutine_threadsafe(window.records_of(item), loop).result()
-        part.finished(clock() - began)
         lines = [record.to_json() for record in records]
         with requests_path.open("a", encoding="utf-8", newline="\n") as handle:
             handle.writelines(json.dumps(line, ensure_ascii=False) + "\n" for line in lines)

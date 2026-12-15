@@ -1,0 +1,15 @@
+# The settings of one row of the load-test matrix (T-46, T-47; STATUS Q146). Use it on top of
+# compose.yaml (and compose.dev.yaml for the host ports), for example for T6:
+#   EXTRACTION_CACHE=off USE_MMAP=false LLAMA_ARG_CACHE_RAM=1024 docker compose -f compose.yaml \
+#     -f compose.dev.yaml -f compose.loadtest.yaml up -d --force-recreate ollama api
+# Every value must be given: there is no default, so a row never runs with a setting it did not
+# name. The load client reads them back from the stack (`/ready` and the Ollama container) and
+# refuses a row whose settings differ.
+services:
+  api:
+    environment:
+      EXTRACTION_CACHE: "${EXTRACTION_CACHE:?add meg: on vagy off}"
+      USE_MMAP: "${USE_MMAP:?add meg: true vagy false}"
+  ollama:
+    environment:
+      LLAMA_ARG_CACHE_RAM: "${LLAMA_ARG_CACHE_RAM:?add meg: 0 vagy 1024}"

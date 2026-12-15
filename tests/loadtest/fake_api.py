@@ -123,6 +123,9 @@ class FakeApi:
         self.run_view_statuses: list[int] = []
         self.run_trace: list[dict[str, Any]] = STANDARD_TRACE
         self.confirm_status = 200
+        #: the draft hashes this fake offered; an approval of another one is refused, as the
+        #: server refuses it
+        self.issued_hashes: set[str] = set()
         self.cv_status = 201
         self.session_status = 201
         self.message_replies: dict[str, Reply] = {}
@@ -195,7 +198,15 @@ class FakeApi:
             self.in_flight -= 1
         if reply.status != 200:
             return Response(status_code=reply.status)
+        self.remember_drafts(reply)
         return Response(text_of(reply, thread), media_type="text/event-stream")
+
+    def remember_drafts(self, reply: Reply) -> None:
+        """The hashes of the drafts a reply offers, as the server keeps the one it offered."""
+        for _name, data in reply.events:
+            payload = data.get("payload") if isinstance(data, dict) else None
+            if isinstance(data, dict) and data.get("type") == "approval" and payload:
+                self.issued_hashes.add(str(payload["draft"]["draft_hash"]))
 
     def standard(self, message: str) -> Reply:
         route = self.routes.get(message) or message.partition(":")[0]
@@ -216,7 +227,11 @@ class FakeApi:
         self.calls.append(("POST", request.url.path, body))
         if refused(ResumeBody, body):
             return Response(status_code=422)
+        approval = body.get("approval")
+        if isinstance(approval, dict) and approval.get("draft_hash") not in self.issued_hashes:
+            return Response(status_code=422)  # the server's `hash_mismatch` (STATUS Q146)
         reply = self.resume_reply(body)
+        self.remember_drafts(reply)
         text = text_of(reply, request.path_params["thread"])
         return Response(text, media_type="text/event-stream")
 
@@ -225,6 +240,8 @@ class FakeApi:
         self.calls.append(("PUT", request.url.path, body))
         if refused(ConfirmationsBody, body):
             return Response(status_code=422)
+        if body["occupation_uri"] != self.session_body.get("occupation_uri"):
+            return Response(status_code=422)  # not the occupation of the session (STATUS Q146)
         return Response(status_code=self.confirm_status)
 
     async def run_view(self, request: Request) -> Response:

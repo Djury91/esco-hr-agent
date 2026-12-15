@@ -37,6 +37,7 @@ from esco_hr_agent.loadtest.matrix import (
     read_snapshots,
     request_seconds,
     row_of,
+    stack_problems,
 )
 from esco_hr_agent.loadtest.memory import (
     WSL_RAISED_MEMORY_GB,
@@ -93,6 +94,9 @@ SETTING_KEYS: Final = (
     "extraction_cache",
     "hw_profile",
 )
+STACK_KEYS: Final = ("extraction_cache", "use_mmap", "llama_arg_cache_ram")
+#: the profile paths that may differ between two compared runs: the settings that are switched
+SWITCHED_PATHS: Final = tuple(f"settings.{key}" for key in STACK_KEYS)
 
 
 @dataclass(frozen=True)
@@ -123,13 +127,22 @@ def _read_json(path: Path) -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
-def load_runs(root: Path) -> dict[str, LoadedRun]:
-    """The runs of the matrix that have their files under `root`, by run id."""
+def load_runs(root: Path, skipped: list[str] | None = None) -> dict[str, LoadedRun]:
+    """The runs of the matrix that have their files under `root`, by run id.
+
+    A folder counts only if its `run.json` says it is that run of the matrix (a free
+    `run --run-id T6` is not T6); the others are named in `skipped` (STATUS Q146).
+    """
     found: dict[str, LoadedRun] = {}
     for run in all_runs():
         folder = root / run.run_id
         document = _read_json(folder / "run.json")
         if document is None or not (folder / REQUESTS_FILE).exists():
+            continue
+        matrix = document.get("matrix")
+        if not isinstance(matrix, Mapping) or matrix.get("run_id") != run.run_id:
+            if skipped is not None:
+                skipped.append(run.run_id)
             continue
         records = tuple(read_records(folder / REQUESTS_FILE))
         done = _read_json(folder / "summary.json") or {}
@@ -184,6 +197,17 @@ class MemoryPeaks:
         return max(used) if used else None
 
 
+def during(snapshots: Sequence[MemorySnapshot], indexes: set[int]) -> list[MemorySnapshot]:
+    """The snapshots taken after one of the requests `indexes` (`"<n>. kérés után"`): the memory
+    of the same requests, so that a longer run does not show a higher peak (STATUS Q146)."""
+    found: list[MemorySnapshot] = []
+    for snapshot in snapshots:
+        head, dot, _rest = snapshot.label.partition(".")
+        if dot and head.isdigit() and int(head) in indexes:
+            found.append(snapshot)
+    return found
+
+
 def memory_peaks(snapshots: Sequence[MemorySnapshot]) -> MemoryPeaks:
     containers: dict[str, float] = {}
     for snapshot in snapshots:
@@ -209,6 +233,29 @@ class SwitchReport:
     notes: tuple[str, ...]
 
 
+def comparison_problems(base: LoadedRun, other: LoadedRun) -> list[str]:
+    """Why two runs cannot be set against each other (empty: they can): a stack that is not the
+    one of its row, another hardware profile (the switched settings aside), or other requests."""
+    problems = [
+        f"{loaded.run.run_id}: {problem}"
+        for loaded in (base, other)
+        for problem in stack_problems(loaded.run, _stack(loaded))
+    ]
+    problems += [
+        f"a hardverprofil eltér: {difference}"
+        for difference in profile_differences(base.profile, other.profile)
+        if not difference.startswith(SWITCHED_PATHS)
+    ]
+    if not comparable(base.document, other.document, base.records, other.records):
+        problems.append(f"a {other.run.run_id} nem a {base.run.run_id} ugyanazon kérései")
+    return problems
+
+
+def _stack(loaded: LoadedRun) -> Mapping[str, Any]:
+    stack = loaded.document.get("stack")
+    return stack if isinstance(stack, Mapping) else {}
+
+
 def _same_ten(
     base: LoadedRun | None, other: LoadedRun | None, other_id: str, notes: list[str]
 ) -> list[int] | None:
@@ -216,10 +263,9 @@ def _same_ten(
     if base is None or other is None:
         notes.append(f"nincs adat: a {other_id} vagy a T3 hiányzik")
         return None
-    if not comparable(base.document, other.document, base.records, other.records):
-        notes.append(
-            f"érvénytelen összehasonlítás: a {other.run.run_id} nem a T3 ugyanazon kérései"
-        )
+    problems = comparison_problems(base, other)
+    if problems:
+        notes.append(f"érvénytelen összehasonlítás ({other_id}): " + "; ".join(problems))
         return None
     common = sorted(set(base.seconds) & set(other.seconds))
     if len(common) != SAME_REQUESTS:
@@ -250,8 +296,8 @@ def evaluate_switches(runs: Mapping[str, LoadedRun]) -> SwitchReport:
         mmap = decide_mmap_switch(
             _decode_tps(t3.records, set(common)),
             _decode_tps(t7.records, set(common)),
-            memory_peaks(t3.snapshots).ollama_gb,
-            memory_peaks(t7.snapshots).ollama_gb,
+            memory_peaks(during(t3.snapshots, set(common))).ollama_gb,
+            memory_peaks(during(t7.snapshots, set(common))).ollama_gb,
         )
     return SwitchReport(cache, mmap, tuple(notes))
 
@@ -296,25 +342,46 @@ def _settings_line(profile: Mapping[str, Any]) -> str:
     return ", ".join(f"{key}={settings[key]}" for key in SETTING_KEYS if key in settings)
 
 
+def _stack_line(loaded: LoadedRun) -> str:
+    stack = _stack(loaded)
+    found = [f"{key}={stack[key]}" for key in STACK_KEYS if key in stack]
+    return ", ".join(found) if found else "nincs adat"
+
+
+def _baseline_text(loaded: LoadedRun, runs: Mapping[str, LoadedRun]) -> str:
+    """The baseline of the run, and whether the files show it is a valid one (STATUS Q146)."""
+    run = loaded.run
+    if run.mock:
+        return "nincs: ez a keret LLM nélküli költsége (a becslés T_mock-ja)"
+    if not run.baseline:
+        return "a kalibrációs becslés"
+    base = runs.get(run.baseline)
+    if base is None:
+        return f"{run.baseline} (nincs adat: a futás hiányzik)"
+    if run.mix_total is None and run.requests != base.run.requests:
+        return f"{run.baseline} (más kérések: csak az átvitel és a kérésidő vethető össze)"
+    problems = comparison_problems(base, loaded)
+    if problems:
+        return f"{run.baseline} (érvénytelen összevetés: {'; '.join(problems)})"
+    return f"{run.baseline} (ugyanazok a kérések, azonos hardverprofil, a sor beállításai)"
+
+
 def _model_digest(profile: Mapping[str, Any]) -> str:
     model = profile.get("model")
     digest = model.get("digest") if isinstance(model, Mapping) else None
     return str(digest) if digest else "nincs adat"
 
 
-def _context(loaded: LoadedRun) -> list[str]:
+def _context(loaded: LoadedRun, runs: Mapping[str, LoadedRun]) -> list[str]:
     """What every number of the run is read against: profile, model, settings, baseline."""
     run, profile = loaded.run, loaded.profile
-    baseline = (
-        f"{run.baseline} (ugyanaz a keverék és mag)" if run.baseline else "a kalibrációs becslés"
-    )
-    if run.mock:
-        baseline = "nincs: ez a keret LLM nélküli költsége (a becslés T_mock-ja)"
     return [
         f"- Hardverprofil: `{profile_hash(profile)[:12]}` (a teljes profil a Hardverprofil "
         f"szakaszban) · modell digest: `{_model_digest(profile)}`",
-        f"- Beállítások: {_settings_line(profile)}",
-        f"- Alap, amihez a számok mérve vannak: {baseline}",
+        "- A stack beállítása (a /ready-ből és az Ollama-konténerből olvasva): "
+        f"{_stack_line(loaded)}",
+        f"- A mérőkliens beállításai (nem a stacké): {_settings_line(profile)}",
+        f"- Alap, amihez a számok mérve vannak: {_baseline_text(loaded, runs)}",
         f"- Kérések: {loaded.summary.requests}, párhuzamosság: {run.concurrency}, "
         f"mag: {loaded.document.get('seed')}",
     ]
@@ -391,7 +458,12 @@ def _run_sections(
     t_mock = _t_mock(runs)
     lines: list[str] = []
     for loaded in runs.values():
-        lines += [f"### {loaded.run.run_id}: {row_of(loaded.run).title}", "", *_context(loaded), ""]
+        lines += [
+            f"### {loaded.run.run_id}: {row_of(loaded.run).title}",
+            "",
+            *_context(loaded, runs),
+            "",
+        ]
         lines += ["```text", render(loaded.summary), "```", ""]
         if not loaded.run.mock:
             lines += [*_estimate_table(loaded, calibration, t_mock), ""]
@@ -493,13 +565,14 @@ def _optimisations(runs: Mapping[str, LoadedRun]) -> list[str]:
     t3, t4, t6 = runs.get("T3"), runs.get("T4"), runs.get("T6")
     o1 = "nincs mérve (a T3 vagy a T4 hiányzik)"
     if t3 is not None and t4 is not None:
-        if comparable(t3.document, t4.document, t3.records, t4.records):
+        problems = comparison_problems(t3, t4)
+        if not problems:
             common = sorted(set(t3.seconds) & set(t4.seconds))
             o1 = _ratio_text(
                 mean([t3.seconds[i] for i in common]), mean([t4.seconds[i] for i in common])
             )
         else:
-            o1 = "érvénytelen összehasonlítás (nem ugyanaz a keverék és mag)"
+            o1 = "érvénytelen összehasonlítás: " + "; ".join(problems)
     notes: list[str] = []
     common10 = _same_ten(t3, t6, "T6", notes)
     o2 = "nincs mérve (" + "; ".join(notes) + ")"
@@ -518,6 +591,9 @@ def _optimisations(runs: Mapping[str, LoadedRun]) -> list[str]:
         f"| O1 kinyerési gyorsítótár | {O1_EXPECTED} | T3 -> T4: {o1} |",
         f"| O2 prompt-előtag gyorsítótár | {O2_EXPECTED} | T3 első 10 -> T6: {o2} |",
         f"| O5 párhuzamos dekódolás | +16% átvitel, de minden kérés lassabb | {O5_NOTE} |",
+        "",
+        "A T3, a T6 és a T7 hidegen indul (az Ollama-konténer előtte újraindul, T-47): mindhárom "
+        "első kérése a modell betöltését is fizeti, így a 10 kérés azonos feltételű.",
     ]
 
 

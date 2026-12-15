@@ -32,7 +32,7 @@ from esco_hr_agent.loadtest.matrix import (
     real_request_total,
     request_seconds,
     run_resumable,
-    setting_problems,
+    stack_problems,
     stage_record_from_json,
 )
 from esco_hr_agent.loadtest.memory import ContainerMemory, VmMemory
@@ -188,7 +188,8 @@ def record(index: int, route: str = "job_profile", **changes: Any) -> StageRecor
 
 
 def document(seed: int = 1, total: int = 50) -> dict[str, Any]:
-    return {"seed": seed, "matrix": {"mix_total": total}}
+    plan = {"sha256": "same-ten", "head_sha256": "same-ten", "head": 10}
+    return {"seed": seed, "matrix": {"mix_total": total}, "plan": plan}
 
 
 def test_runs_of_the_same_seed_and_mix_are_comparable() -> None:
@@ -216,7 +217,7 @@ def test_another_sequence_is_an_invalid_comparison(
 
 
 def test_a_run_without_a_matrix_block_is_compared_by_its_request_count() -> None:
-    free = {"seed": 1, "options": {"requests": 50}}
+    free = {"seed": 1, "options": {"requests": 50}, "plan": document()["plan"]}
 
     assert comparable(free, document(), [record(0)], [record(0)]) is True
 
@@ -224,18 +225,20 @@ def test_a_run_without_a_matrix_block_is_compared_by_its_request_count() -> None
 # --- the settings of a run ---------------------------------------------------------------------
 
 
-def test_the_settings_of_the_process_must_match_the_row() -> None:
-    assert setting_problems(run_of("T3"), Settings(extraction_cache="off")) == []
-    assert (
-        setting_problems(run_of("T6"), Settings(extraction_cache="off", llama_arg_cache_ram=1024))
-        == []
-    )
-    assert setting_problems(run_of("T7"), Settings(extraction_cache="off", use_mmap=True)) == []
-    assert setting_problems(run_of("T4"), Settings(extraction_cache="on", use_mmap=False)) == []
+def stack(cache: str = "off", cache_ram: int = 0, mmap: bool | None = False) -> dict[str, Any]:
+    """The settings of the stack as the load client reads them (STATUS Q146)."""
+    return {"extraction_cache": cache, "use_mmap": mmap, "llama_arg_cache_ram": cache_ram}
+
+
+def test_the_settings_of_the_stack_must_match_the_row() -> None:
+    assert stack_problems(run_of("T3"), stack()) == []
+    assert stack_problems(run_of("T6"), stack(cache_ram=1024)) == []
+    assert stack_problems(run_of("T7"), stack(mmap=True)) == []
+    assert stack_problems(run_of("T4"), stack(cache="on")) == []
 
 
 def test_every_difference_is_named() -> None:
-    problems = setting_problems(run_of("T6"), Settings(extraction_cache="on", use_mmap=True))
+    problems = stack_problems(run_of("T6"), stack(cache="on", mmap=True))
 
     assert len(problems) == 3
     assert "EXTRACTION_CACHE" in problems[0] and "LLAMA_ARG_CACHE_RAM" in problems[1]
@@ -243,7 +246,7 @@ def test_every_difference_is_named() -> None:
 
 
 def test_a_mock_run_needs_no_settings() -> None:
-    assert setting_problems(run_of("T1-c4"), Settings(extraction_cache="off", use_mmap=True)) == []
+    assert stack_problems(run_of("T1-c4"), stack(cache="on", mmap=True)) == []
 
 
 # --- the record files --------------------------------------------------------------------------
@@ -507,18 +510,28 @@ def matrix_options(run_id: str, **changes: Any) -> RunOptions:
     )
 
 
-async def test_a_matrix_run_writes_its_row_into_run_json(tmp_path: Path, good_host: None) -> None:
+def real_api(use_mmap: bool | None = None) -> FakeApi:
+    """A real-model fake whose /ready reports the stack a row needs (STATUS Q146)."""
     api = api_for(50, 1, mock=False)
-    settings = Settings(
-        llm_backend="ollama",
-        app_mode="normal",
-        data_dir=tmp_path,
-        extraction_cache="off",
-        llama_arg_cache_ram=1024,
-    )
+    api.ready["stack"] = {"extraction_cache": "off", "use_mmap": use_mmap}
+    return api
+
+
+def real_settings(tmp_path: Path) -> Settings:
+    """The settings of the client: they no longer decide whether a row may start."""
+    return Settings(llm_backend="ollama", app_mode="normal", data_dir=tmp_path)
+
+
+async def test_a_matrix_run_writes_its_row_into_run_json(tmp_path: Path, good_host: None) -> None:
+    api = real_api()
+    settings = real_settings(tmp_path)
 
     code = await load_run(
-        api.client(), settings, matrix_options("T6", part_seconds=0), FakeSource()
+        api.client(),
+        settings,
+        matrix_options("T6", part_seconds=0),
+        FakeSource(),
+        cache_ram=lambda: 1024,
     )
 
     run = read_json(tmp_path / "index" / "loadtest" / "T6" / "run.json")
@@ -532,16 +545,16 @@ async def test_t6_sends_the_first_ten_requests_of_the_fifty(
 ) -> None:
     from esco_hr_agent.loadtest.mix import build_requests
 
-    api = api_for(50, 1, mock=False)
-    settings = Settings(
-        llm_backend="ollama",
-        app_mode="normal",
-        data_dir=tmp_path,
-        extraction_cache="off",
-        llama_arg_cache_ram=1024,
-    )
+    api = real_api()
+    settings = real_settings(tmp_path)
 
-    await load_run(api.client(), settings, matrix_options("T6", part_seconds=0), FakeSource())
+    await load_run(
+        api.client(),
+        settings,
+        matrix_options("T6", part_seconds=0),
+        FakeSource(),
+        cache_ram=lambda: 1024,
+    )
 
     sent = [body["message"] for method, path, body in api.calls if path.endswith("/messages")]
     assert sent == [r.message for r in build_requests(50, 1)[:10]]
@@ -592,20 +605,19 @@ async def test_a_row_with_other_settings_than_it_needs_does_not_start(
 async def test_a_real_matrix_run_holds_the_lock_and_takes_memory_snapshots(
     tmp_path: Path, good_host: None
 ) -> None:
-    api = api_for(50, 1, mock=False)
+    api = real_api(use_mmap=True)
     lock = tmp_path / "index" / "run.lock"
     seen: list[bool] = []
     api.on_message = lambda: seen.append(lock.exists())
-    settings = Settings(
-        llm_backend="ollama",
-        app_mode="normal",
-        data_dir=tmp_path,
-        extraction_cache="off",
-        use_mmap=True,
-    )
+    settings = real_settings(tmp_path)
 
     await load_run(
-        api.client(), settings, matrix_options("T7", part_seconds=0), FakeSource(), FakeMemory()
+        api.client(),
+        settings,
+        matrix_options("T7", part_seconds=0),
+        FakeSource(),
+        FakeMemory(),
+        cache_ram=lambda: 0,
     )
 
     assert seen and all(seen) and not lock.exists()

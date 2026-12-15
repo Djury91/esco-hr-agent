@@ -85,7 +85,12 @@ class Stopwatch:
 
 
 class LoadClient:
-    """Runs the requests of the mix against one API; `clock` is monotonic, `wall` the epoch."""
+    """Runs the requests of the mix against one API; `clock` is monotonic, `wall` the epoch.
+
+    The default clock is `time.perf_counter`: on Windows with Python 3.12 `time.monotonic` ticks
+    in 15.6 ms steps (GetTickCount64), too coarse for the ms latencies of the mock run (STATUS
+    Q146).
+    """
 
     def __init__(
         self,
@@ -93,7 +98,7 @@ class LoadClient:
         cv_texts: Mapping[str, str],
         *,
         timeout_s: float,
-        clock: Clock = time.monotonic,
+        clock: Clock = time.perf_counter,
         wall: Clock = time.time,
         sleep: Sleep = asyncio.sleep,
     ) -> None:
@@ -228,7 +233,11 @@ class LoadClient:
         watch.open()
         try:
             session = await self._call("GET", f"/v1/sessions/{session_id}")
-            body = {"occupation_uri": session.json()["occupation_uri"], "items": items}
+            occupation = session.json()["occupation_uri"]
+            if not isinstance(occupation, str):
+                # no chosen occupation: the server would refuse the batch, the client asks nothing
+                raise _RequestError("no_occupation")
+            body = {"occupation_uri": occupation, "items": items}
             await self._call("PUT", f"/v1/sessions/{session_id}/confirmations", json=body)
         except _RequestError as error:
             failure = error
@@ -378,7 +387,7 @@ async def run_load(
     sink: Sink,
     guard: Guard | None = None,
     stop_reason: str = "",
-    clock: Clock = time.monotonic,
+    clock: Clock = time.perf_counter,
 ) -> RunResult:
     """Run the requests with `concurrency` workers; `guard` is asked before each one starts."""
     if concurrency < 1:

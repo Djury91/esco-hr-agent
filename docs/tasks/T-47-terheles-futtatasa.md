@@ -17,6 +17,14 @@ A T1 és a T3–T7 futások lefutnak a referenciagépen, a jelentés a bizonyít
 két kapcsoló az előre rögzített szabály szerint dől el. A **kód** a T-45 és T-46; ez a kártya a **futás**, rövid,
 folytatható részekben, két éjszakára osztva, az értékelés (T-44) **után** (egyszerre egy valódi-modelles futás).
 
+## Pontosítás: a T-44 előtt fut (STATUS Q148)
+
+- A felhasználó döntése: a T-47 a T-44 **előtt** fut, 2026-12-15 éjjel, üres gépen. A „Függ ettől: T-44” csak a
+  sorrendet jelentette (egyszerre egy valódi-modelles futás), adatfüggés nincs: a T-44 qwen3-futása abláció, a
+  termék modellje a gemma3 marad (ADR-007). Az előrehozás előnye: a qwen3-abláció modellcseréje után nem kell a
+  gemma3-at visszaállítani a mérés előtt.
+- A mátrix egy éjszakába fér (kb. 4 óra 25 perc), a „két éjszaka” tartalék marad.
+
 ## Hatókör
 
 Módosítható fájlok:
@@ -94,6 +102,15 @@ Nem része a kártyának:
   valódi T4-pillanatképet szemmel is ellenőrizni kell (a naplóba).
 - A T4 és a T5 hideg gyorsítótárral indul, ha a T3-é nem közös: a gyorsítótár állapotát a T4 előtt el kell dönteni és
   a naplóba írni.
+
+## Pontosítás a 17. csomag átnézéséből (STATUS Q146)
+
+- Egy valódi sor stackje a `compose.loadtest.yaml`-lal indul, a sor három beállításával (mindhárom kötelező), például
+  a T6-hoz: `EXTRACTION_CACHE=off USE_MMAP=false LLAMA_ARG_CACHE_RAM=1024 docker compose -f compose.yaml -f
+  compose.dev.yaml -f compose.loadtest.yaml up -d --force-recreate ollama api`. A kliens a `/ready`-ből és az
+  Ollama-konténerből olvassa vissza őket, és más beállítással a sor nem indul.
+- A T3, a T6 és a T7 előtt az Ollama-konténer újraindul (`--force-recreate`), hogy mindhárom hidegen induljon: az első
+  kérésük a modell betöltését is fizeti, így a 10 kérés azonos feltételű.
 
 ## Napló
 

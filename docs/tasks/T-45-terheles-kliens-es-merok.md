@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-24, T-29, T-33, T-36 |
-| Állapot | implemented |
+| Állapot | done |
 | Ág | `feat/t-45-terheles-kliens` |
 | Design-hivatkozás | `docs/DESIGN.md` § 16.1 (keverék, kliens), 16.2, 11.3 (Ember nélküli kliensek); `load-testing` skill; STATUS Q42, Q89 |
 

@@ -217,7 +217,9 @@ def summarise(records: Sequence[StageRecord], *, wall_s: float, mock: bool) -> S
         repairs=sum(t.repairs for t in traces),
         client_retries=sum(t.client_retries for t in traces),
         wall_s=wall_s,
-        throughput_per_min=len(indexes) * 60 / wall_s if indexes and wall_s > 0 else None,
+        throughput_per_min=(
+            len(indexes - failed) * 60 / wall_s if indexes and wall_s > 0 else None
+        ),
         routes=_route_stats(records),
         node_share=_node_share(traces),
         prefill_share=prefill / (prefill + decode) if prefill + decode > 0 else None,
@@ -268,7 +270,10 @@ def render(summary: Summary) -> str:
         f"Kérések: {summary.requests}, hibás: {summary.failed_requests} "
         f"(hibaarány: {_percent(summary.error_rate, NA_NO_DATA)})",
         f"Átviteli sebesség: {_number(summary.throughput_per_min, NA_NO_DATA)} kérés/perc "
-        f"({summary.wall_s:.1f} mp alatt)",
+        f"({summary.wall_s:.1f} mp alatt; csak a sikeres kérések, {summary.failed_requests} "
+        "sikertelen kimaradt)",
+        "A késleltetési percentilisek a sikeres kérésekből: a hibás és az időtúllépéses kérés "
+        "a hibaarányban van, nem a percentilisekben.",
         f"5xx válaszok: {summary.http_5xx}; a modellszerver 5xx-ei: {summary.server_errors}; "
         f"javító hívások: {summary.repairs}; a kliens újrapróbálásai: {summary.client_retries}",
         f"Percentilisek módszere: {PERCENTILE_METHOD}.",
