@@ -1,0 +1,109 @@
+# The product without a model (DESIGN 12.1): the mock backend answers, the search is real. For
+# the demo on a machine without a model and for the load test baseline. Start:
+#   docker compose -f compose.mock.yaml run --build --rm ingest     (once)
+#   docker compose -f compose.mock.yaml up --build
+# There is no Ollama here, so `compose.dev.yaml` does not go with this file.
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333
+          && printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3
+          && read -r status <&3
+          && [[ "$$status" == *" 200 "* ]]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  ingest:
+    build:
+      context: .
+      target: api
+    <<: *hardening
+    profiles: [setup]
+    command: ["python", "-m", "esco_hr_agent.ingest.cli", "all", "--download-model"]
+    environment:
+      DATA_DIR: /app/data
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      target: api
+    <<: *hardening
+    environment:
+      API_HOST: 0.0.0.0
+      LLM_BACKEND: mock
+      APP_MODE: loadtest
+      DATA_DIR: /app/data
+      STATE_DIR: /app/app-state
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./data:/app/data:ro
+      - app-state:/app/app-state
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/ready", timeout=4)
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 180s
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      target: ui
+    <<: *hardening
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./data/synthetic/cvs:/app/data/synthetic/cvs:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8501/_stcore/health", timeout=4)
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  qdrant-data:
+  app-state:

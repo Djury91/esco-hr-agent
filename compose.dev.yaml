@@ -1,0 +1,10 @@
+# Opens Ollama and Qdrant to the host, on 127.0.0.1 only, for the commands that run outside
+# Docker (`poe test-llm`, `ingest`, `calibrate`, `eval-retrieval`):
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d ollama qdrant
+services:
+  ollama:
+    ports:
+      - "127.0.0.1:11434:11434"
+  qdrant:
+    ports:
+      - "127.0.0.1:6333:6333"

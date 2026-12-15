@@ -1,8 +1,7 @@
 """Test runner setup: markers, async, pinned LangGraph, CI workflow (T-01, AC-9..11, AC-13).
 
-The four `test_sample_*` tests carry one marker each. They keep `poe test-llm` and
-`poe test-manual` from ending with pytest's exit code 5 ("no tests collected") until real marked
-tests exist, and they give the selection checks below something to select.
+The selection checks collect the real test files of each marker (listed below) with the
+arguments of the `poe` tasks and look at which files are selected.
 """
 
 import asyncio
@@ -17,20 +16,37 @@ from pathlib import Path
 import pytest
 
 MARKERS = ("llm", "embed", "docker", "network")
-SELF = Path(__file__)
+LLM_FILES = {"tests/llm/test_ollama_real.py"}
+MANUAL_FILES = {
+    "tests/ingest/test_fetch_network.py",
+    "tests/ingest/test_pipeline_real.py",
+    "tests/retrieval/test_embedder_real.py",
+    "tests/retrieval/test_vector_store_server.py",
+    "tests/docker/test_docker_run.py",
+}
 
 
-def collected_by(repo_root: Path, *pytest_args: str) -> set[str]:
-    """Names of the tests of this file that pytest collects with the given arguments."""
+def collected_files(repo_root: Path, *pytest_args: str) -> set[str]:
+    """The marked test files that pytest collects (at least one test) with the given arguments."""
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", str(SELF), "--collect-only", "-q", *pytest_args],
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            *sorted(LLM_FILES | MANUAL_FILES),
+            "--collect-only",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            *pytest_args,
+        ],
         cwd=repo_root,
         capture_output=True,
         text=True,
         check=False,
     )
-    assert result.returncode == 0, result.stdout + result.stderr
-    return set(re.findall(r"::(test_sample_\w+)", result.stdout))
+    assert result.returncode in (0, 5), result.stdout + result.stderr
+    return set(re.findall(r"^(tests/\S+?\.py)::", result.stdout.replace("\\", "/"), re.MULTILINE))
 
 
 def poe_pytest_args(repo_root: Path, task: str) -> list[str]:
@@ -39,26 +55,6 @@ def poe_pytest_args(repo_root: Path, task: str) -> list[str]:
     command = shlex.split(pyproject["tool"]["poe"]["tasks"][task]["cmd"])
     assert command[0] == "pytest"
     return command[1:]
-
-
-@pytest.mark.llm
-def test_sample_llm() -> None:
-    """Placeholder for `poe test-llm`; it does not call a model."""
-
-
-@pytest.mark.embed
-def test_sample_embed() -> None:
-    """Placeholder for `poe test-manual`."""
-
-
-@pytest.mark.docker
-def test_sample_docker() -> None:
-    """Placeholder for `poe test-manual`."""
-
-
-@pytest.mark.network
-def test_sample_network() -> None:
-    """Placeholder for `poe test-manual`."""
 
 
 def test_all_four_markers_are_registered(pytestconfig: pytest.Config) -> None:
@@ -74,20 +70,20 @@ def test_strict_markers_and_default_deselection_are_configured(pytestconfig: pyt
     assert "not llm and not embed and not docker and not network" in addopts
 
 
-def test_default_run_skips_every_marked_sample(repo_root: Path) -> None:
-    assert collected_by(repo_root) == set()
+def test_default_run_skips_every_marked_file(repo_root: Path) -> None:
+    assert collected_files(repo_root) == set()
 
 
 def test_test_llm_task_selects_only_the_llm_tests(repo_root: Path) -> None:
-    selected = collected_by(repo_root, *poe_pytest_args(repo_root, "test-llm"))
+    selected = collected_files(repo_root, *poe_pytest_args(repo_root, "test-llm"))
 
-    assert selected == {"test_sample_llm"}
+    assert selected == LLM_FILES
 
 
-def test_test_manual_task_selects_embed_docker_and_network(repo_root: Path) -> None:
-    selected = collected_by(repo_root, *poe_pytest_args(repo_root, "test-manual"))
+def test_test_manual_task_selects_embed_docker_and_network_but_not_llm(repo_root: Path) -> None:
+    selected = collected_files(repo_root, *poe_pytest_args(repo_root, "test-manual"))
 
-    assert selected == {"test_sample_embed", "test_sample_docker", "test_sample_network"}
+    assert selected == MANUAL_FILES
 
 
 async def test_async_tests_run_without_a_marker() -> None:
