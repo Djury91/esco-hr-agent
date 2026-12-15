@@ -134,3 +134,4 @@ Az alábbiak felülírják a fenti AC-k érintett részeit.
   (3) Az API `CandidateView.suggested` listája nincs a katalógusra szűrve, csak a válasz szövege; a találatok a katalógusból épült indexből jönnek, ma nem térhetnek el. Hely: a T-33 B lépése
   (ott úgyis változik a `schemas.py`). (4) A `deps.read_body` és a `routes_cv._limited_chunks` ugyanazt a korlátot kezeli kétszer; a T-33 B lépésében a `read_body` kap egy `limit` paramétert.
 - 2026-12-15, vezénylő: `uv run poe check`: ruff és formázás tiszta (424 fájl), mypy „no issues found in 245 source files”, „8503 passed, 24 deselected in 393.56s”.
+- 2026-12-15, vezénylő, a 13. csomag átnézése után (F3, Q133): az `asyncio.wait_for` a `to_thread`-ben futó pypdf-kinyerést nem állítja le, a kérés 422-t kap, de a szál az oldal végéig dolgozik (a határidőt oldalanként nézi). Egy felhasználós prototípusban marad; a T-48 korlátai közé került. Ha kell: külön folyamat kemény leállítással, vagy kisebb (1–2 MB) folyamkorlát.

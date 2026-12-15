@@ -9,7 +9,7 @@ base, `StreamEvent`, so that the encoder needs nothing but the class.
 
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Any, ClassVar, Final, Literal, Self
+from typing import Annotated, Any, ClassVar, Final, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -113,6 +113,8 @@ class _Request(BaseModel):
 
 MAX_INTERVIEWERS: Final = 5
 MAX_HIGHLIGHTED: Final = 5
+#: an ESCO skill URI is well under this; a longer item is no skill and would only fill the state
+MAX_HIGHLIGHT_CHARS: Final = 200
 MIN_DURATION_MIN: Final = 15
 MAX_DURATION_MIN: Final = 240
 #: the longest letter a user may send back from the approval
@@ -126,7 +128,9 @@ class InterviewOptionsBody(_Request):
 
     interviewers: list[str] = Field(default_factory=list, max_length=MAX_INTERVIEWERS)
     duration_min: int = Field(default=60, ge=MIN_DURATION_MIN, le=MAX_DURATION_MIN)
-    highlighted: list[str] = Field(default_factory=list, max_length=MAX_HIGHLIGHTED)
+    highlighted: list[Annotated[str, Field(max_length=MAX_HIGHLIGHT_CHARS)]] = Field(
+        default_factory=list, max_length=MAX_HIGHLIGHTED
+    )
 
     @field_validator("interviewers")
     @classmethod

@@ -50,8 +50,8 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-30 | `find_interview_slots` és a szintetikus naptárak (2. szelet, solo) | M | T-01 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-31 | `draft_invitation`, `send_invitation` és a mock outbox (2. szelet) | M | T-22, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
 | T-32 | Interjú-megkötések (8.4) és interjúkérdések (2. szelet) | M | T-03, T-18, T-30 | done | `feat/cs-12-idopont-meghivo-kerdesek` | 2026-12-14, csomag-átnézés után |
-| T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | implemented, A és B lépés (2026-12-15) | `feat/cs-13-interju` | – |
-| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | implemented (2026-12-15) | `feat/cs-13-interju` | – |
+| T-33 | `prepare_interview`, `approve_and_send`, az `interview_prep` útvonal (2. szelet) | M | T-19, T-21, T-23, T-30, T-31, T-32 | done (2026-12-15) | `feat/cs-13-interju` | 2026-12-15, csomag-átnézés után |
+| T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | done (2026-12-15) | `feat/cs-13-interju` | 2026-12-15, csomag-átnézés után |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
 | T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | new | `feat/t-36-felulet-interju` | – |
 | T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | new | `feat/t-37-calibrate-es-warm-cache` | – |
@@ -204,6 +204,10 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q127 | A felhasználó jóváhagyta (2026-12-15): a modellt ellenőrző `ollama-init.sh` a valódi Ollama-konténerben is lefut, a próbaablakban (Q121), amikor semmi más nem fut; előbb megnézem, rajta van-e már a modell a meglévő köteten, és csak hiányzó modellnél tölt le (3,35 GB). | T-28 |
 | Q128 | Automatikusan elfogadva (Q120): a DESIGN 12.2 szabályában a VM „szabad memóriája” a `free` `available` oszlopa (a lapgyorsítótár nélkül), nem a `free` oszlop, mert a VM a gyorsítótárral szándékosan kitölti a keretét. A jelentés mindkét oszlopot rögzíti; a GB itt GiB. A mérés előtt rögzítve, nem egy eredmény kedvéért. | T-29 |
 | Q129 | Automatikusan elfogadva (Q120), a felhasználó megerősítette (2026-12-15): a Claude Code automatikus tömörítése az alapértelmezett beállításon marad, nem állítunk küszöböt; az állapot úgyis fájlokban él (STATUS, kártyák). Ha a felhasználó mégis állítani akar, a `/autocompact` paranccsal maga teszi meg; a vezénylő nem nyúl a beállításfájlokhoz. | munkamód |
+| Q130 | A felhasználó döntése (2026-12-15): a Bash-parancsok kérdés nélkül futnak, a `git push`, a `gh pr merge` és a `gh repo create` is (a három „ask” szabály kikerült a `.claude/settings.json`-ból; a helyi `.claude/settings.local.json` engedi a `Bash`-t). A tiltások maradnak (`rm -rf`, a `.env` olvasása). Minden Bash-parancs egy helyi naplóba kerül (hook, a repón kívül), és a vezénylő minden válasza végén összefoglalja, mi futott. | munkamód |
+| Q131 | Automatikusan elfogadva (Q120): a 13. csomag átnézésének F1-ét most javítjuk, teszttel előbb: a munkamenet törlése (és a lejárat) megvárja a már futó levélküldést, így a cím és a levél nem marad az outboxban. | T-33 |
+| Q132 | Automatikusan elfogadva (Q120): a kiemelt készség elemhossza legfeljebb 200 karakter (F8). | T-33 |
+| Q133 | Automatikusan elfogadva (Q120): az F2 a T-36-ba kerül (a levél mellett látszik az ellenőrzött időpont); az F3, F5, F6 a README korlátai közé (T-48); az F4-hez nem kell változtatás (meglévő teszt őrzi), az F7 apróság, naplóban. | T-33, T-34, T-36, T-48 |
 
 ### Nyitott
 

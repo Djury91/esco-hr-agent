@@ -12,10 +12,12 @@ address and the body go, the id of the (deleted) CV, the subject, the time and t
 because the draft must still be sent only once.
 """
 
+import asyncio
 import threading
 from dataclasses import dataclass, field
 from typing import Any
 
+import pytest
 from fastapi.testclient import TestClient
 from support.interview import MESSAGE, MESSAGE_B, QUESTIONS
 
@@ -33,7 +35,17 @@ from api.interview_rig import (
     outbox_entries,
     script_interview,
 )
-from api.run_rig import StuckBackend, calm, new_session, resume, send, serving, until, upload
+from api.run_rig import (
+    StuckBackend,
+    calm,
+    new_session,
+    resume,
+    send,
+    serving,
+    thread_of,
+    until,
+    upload,
+)
 
 
 @dataclass
@@ -205,6 +217,54 @@ async def test_a_run_that_is_still_working_is_stopped_before_the_outbox_forgets(
         assert not watch.run_was_active
         assert backend.cancelled == 1
         await running_message
+
+
+async def test_an_erase_waits_for_a_send_that_is_already_writing(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Package review F1: a cancelled `to_thread` call keeps running. If the erase did not wait
+    for the send, the row the send writes after `forget_candidates` would keep the address and
+    the body of the letter after the session is gone."""
+    at_today(world)
+    case = interview_cv()
+    script_interview(world, [case])
+    async with serving(world) as served:
+        session_id = await served.session()
+        await served.upload(session_id, case)
+        events = await served.message(session_id, MESSAGE)
+        assert events[-1].name == "interrupt" and events[-1].data["type"] == "approval"
+        thread_id = thread_of(events)
+        draft_hash = str(events[-1].data["payload"]["draft"]["draft_hash"])
+        outbox = served.runtime.outbox
+        writing, release, written = threading.Event(), threading.Event(), threading.Event()
+        write = outbox.write_after_approval
+
+        def held_write(letter: Any) -> Any:
+            writing.set()
+            release.wait(10)
+            try:
+                return write(letter)
+            finally:
+                written.set()
+
+        monkeypatch.setattr(outbox, "write_after_approval", held_write)
+        approving = asyncio.create_task(
+            served.http.post(f"/v1/runs/{thread_id}/resume", json=approval_value(draft_hash))
+        )
+        await until(writing.is_set, "the send to be inside the outbox write")
+        erasing = asyncio.create_task(served.http.delete(f"/v1/sessions/{session_id}"))
+        await asyncio.sleep(0.3)
+        erase_waited = not erasing.done()
+        release.set()
+        assert (await asyncio.wait_for(erasing, 10)).status_code == 204
+        assert await asyncio.to_thread(written.wait, 10)
+        await asyncio.wait_for(approving, 10)
+
+        assert erase_waited, "the erase returned while the send was still writing"
+        (entry,) = outbox.list_entries()
+        assert (entry.recipient, entry.body) == ("", "")
+        assert ADDRESS.encode() not in bytes_below(world.state_dir)
+        assert BODY_PHRASE.encode() not in bytes_below(world.state_dir)
 
 
 def test_a_message_names_the_second_cv_and_the_erase_forgets_both(world: World) -> None:

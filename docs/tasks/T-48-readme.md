@@ -102,6 +102,11 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
 - A korlátok között szerepeljen az is, hogy a felhasználó **üzenetéből** a védett elvárás („csak 30 év alatti nőt”) nem
   kerül ki: a modell látja, de a pontszámba nem számíthat, mert az csak ESCO-készségből készül.
 - A korlátok között szerepeljen, hogy a prototípus egy gépre készült: nincs bejelentkezés, és a munkamenetek száma nincs korlátozva (T-22); a portok ezért csak `127.0.0.1`-en érhetők el.
+- A korlátok között szerepeljen (STATUS Q133, a 13. csomag átnézése): a PDF-kinyerés időkorlátja a kérést zárja le,
+  a szálat nem állítja le, így egy kóros oldal sokáig foglalhat egy szálat (egy felhasználós gépre készült);
+  a `GET /v1/outbox` minden munkamenet leveleit mutatja (tárgy, idő, nyugta; cím és szöveg nélkül), mert nincs
+  bejelentkezés; a `send_invitation` eszköz a jóváhagyást a hívójától kapja, ezért nem kerülhet modell kezébe
+  ügynöki ciklusban (ezt a `tests/tools/test_registry.py` őrzi).
 
 ## Napló
 

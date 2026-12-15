@@ -98,6 +98,7 @@ REFUSED: list[tuple[str, str, object]] = [
     ("six skills to highlight", "highlighted", {"highlighted": _skills(6)}),
     ("a highlight that is no list", "highlighted", {"highlighted": SKILL.format(1)}),
     ("a number as a highlight", "highlighted", {"highlighted": [5]}),
+    ("a highlight longer than any skill URI", "highlighted", {"highlighted": ["x" * 201]}),
     ("another field", "", {"TITOK-mezo": 1}),
 ]
 

@@ -22,6 +22,7 @@ The raw address is looked up in the sending tool at the last moment and never re
 import asyncio
 import logging
 import sqlite3
+from collections.abc import Callable
 from typing import Any, Literal, Self
 
 from langgraph.types import interrupt
@@ -158,7 +159,7 @@ async def _send_approved(
 ) -> dict[str, Any]:
     """Send the approved letter; a failure to expect is a note and an empty `sent`."""
     try:
-        receipt = await asyncio.to_thread(_send_in_time, deps, draft, decision)
+        receipt = await _finish_in_thread(_send_in_time, deps, draft, decision)
     except _TimePassed:
         return _not_sent(decision, messages.ERROR_TIME_PASSED)
     except NoRecipient:
@@ -174,6 +175,32 @@ async def _send_approved(
             "errors": [messages.fatal_error(messages.ERROR_SEND_REFUSED, APPROVE_AND_SEND)],
         }
     return {"approval": decision, "sent": receipt}
+
+
+async def _finish_in_thread(
+    send: Callable[[Deps, InvitationDraft, ApprovalDecision], SendReceipt],
+    deps: Deps,
+    draft: InvitationDraft,
+    decision: ApprovalDecision,
+) -> SendReceipt:
+    """Run the send on a worker thread and wait for it to end even when the run is cancelled.
+
+    A cancelled `to_thread` call keeps running on its thread. The erase of a session stops the
+    runs and only then forgets the candidates in the outbox, so a send that wrote its row after
+    the forget would leave the address and the letter in the file (package review F1). Here the
+    run ends only after the send, and then the cancel goes on.
+    """
+    work = asyncio.ensure_future(asyncio.to_thread(send, deps, draft, decision))
+    cancelled = False
+    while not work.done():
+        try:
+            await asyncio.wait({work})  # never cancels `work` and never raises its error
+        except asyncio.CancelledError:
+            cancelled = True
+    if cancelled:
+        work.exception()  # read it, so that asyncio does not report it as never retrieved
+        raise asyncio.CancelledError
+    return work.result()
 
 
 def _send_in_time(deps: Deps, draft: InvitationDraft, decision: ApprovalDecision) -> SendReceipt:
