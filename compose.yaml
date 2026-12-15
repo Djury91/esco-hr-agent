@@ -1,0 +1,158 @@
+# The whole product with the real model (DESIGN 12.1). Start:
+#   docker compose run --build --rm ingest     (once; builds the indexes into ./data/index)
+#   docker compose up --build
+# Every published port is bound to 127.0.0.1. Qdrant and Ollama are reachable inside the
+# network only; `compose.dev.yaml` opens them for host commands.
+
+x-model: &model
+  LLM_MODEL: ${LLM_MODEL:-gemma3:4b-it-q4_K_M}
+  LLM_DIGEST: ${LLM_DIGEST:-68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7}
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  ollama:
+    networks: [back]
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KEEP_ALIVE: "-1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      LLAMA_ARG_CACHE_RAM: "0"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  ollama-init:
+    networks: [back]
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    entrypoint: ["/usr/bin/bash", "/docker/ollama-init.sh"]
+    environment:
+      <<: *model
+      OLLAMA_HOST: http://ollama:11434
+    volumes:
+      - ./docker/ollama-init.sh:/docker/ollama-init.sh:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  qdrant:
+    networks: [back]
+    image: qdrant/qdrant:v1.20.3
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333
+          && printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3
+          && read -r status <&3
+          && [[ "$$status" == *" 200 "* ]]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  ingest:
+    networks: [back]
+    build:
+      context: .
+      target: api
+    <<: *hardening
+    profiles: [setup]
+    command: ["python", "-m", "esco_hr_agent.ingest.cli", "all", "--download-model"]
+    environment:
+      DATA_DIR: /app/data
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    networks: [front, back]
+    build:
+      context: .
+      target: api
+    <<: *hardening
+    environment:
+      <<: *model
+      API_HOST: 0.0.0.0
+      LLM_BACKEND: ollama
+      APP_MODE: normal
+      DATA_DIR: /app/data
+      STATE_DIR: /app/app-state
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - ./data:/app/data:ro
+      - app-state:/app/app-state
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/ready", timeout=4)
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 180s
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+  ui:
+    networks: [front]
+    build:
+      context: .
+      target: ui
+    <<: *hardening
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./data/synthetic/cvs:/app/data/synthetic/cvs:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8501/_stcore/health", timeout=4)
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+# The UI handles CV text: it reaches the API only, never Qdrant (no auth) or Ollama.
+networks:
+  front:
+  back:
+
+volumes:
+  ollama-models:
+  qdrant-data:
+  app-state:

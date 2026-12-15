@@ -1,0 +1,27 @@
+# Nothing personal, secret or built goes into the build context. The data comes from the volume.
+private/
+.env
+.env.*
+**/private/
+**/.env
+**/.env.*
+.git/
+.gitattributes
+.github/
+.claude/
+.venv/
+**/__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.sqlite
+*.sqlite-journal
+*.pdf
+app-state/
+spikes/
+tests/
+docs/
+data/
+data/raw/
+data/index/
+data/models/
