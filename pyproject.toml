@@ -28,6 +28,7 @@ dev = [
     "mypy>=1.13",
     "poethepoet>=0.30",
     "pre-commit>=4.0",
+    "psutil>=7.2.2",
     "pytest>=8.3",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
@@ -90,6 +91,11 @@ ignore_missing_imports = true
 module = "onnxruntime"
 ignore_missing_imports = true
 
+# psutil ships no type information, and a stub package would be one more dependency.
+[[tool.mypy.overrides]]
+module = "psutil"
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
@@ -118,4 +124,5 @@ test = { cmd = "pytest", help = "All tests with the mock LLM" }
 test-llm = { cmd = "pytest -m llm", help = "Tests against the real local model (slow)" }
 test-manual = { cmd = "pytest -m \"embed or docker or network\"", help = "Tests that need the embedder file, Docker or the network" }
 ingest = { cmd = "python -m esco_hr_agent.ingest.cli", help = "ESCO ingestion: without arguments builds data/index and the Qdrant collection from the snapshot; `fetch`, `check` and `snapshot` make the snapshot" }
+measure-memory = { cmd = "python -m esco_hr_agent.loadtest.memory", help = "First full start: memory snapshot and a sample under load into docs/measurements/memory-first-start.md (add --yes to skip the question)" }
 check = { sequence = ["lint", { cmd = "ruff format --check ." }, "typecheck", "test"], help = "Everything CI runs" }
