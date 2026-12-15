@@ -77,6 +77,12 @@ Nem része a kártyának:
   szabad memóriája 1,5 GB alá megy vagy a commit 90% fölé.
 - A `docs/measurements/loadtest.md` a README teljesítményfejezetének forrása (T-48).
 
+## Pontosítás a T-45-ből (STATUS Q141)
+
+- Az első mock-futáson ellenőrizni kell, hogy az első tartalom ideje (`first_content_ms`) kisebb a teljes időnél:
+  a T-45 tesztjei ASGI-átvitellel futnak, amely nem streamel.
+- A valódi futás világában legyen függő megerősítési sor, hogy a `cv_match` megerősítési lépése is lefusson.
+
 ## Napló
 
 - (üres)

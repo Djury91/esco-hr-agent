@@ -95,6 +95,16 @@ Nem része a kártyának:
 - Kiindulás (másolni): `spikes/reverse-matching/m1_common.py` (`mem_snapshot`, `memory_ok`) és
   `spikes/llm-speed/ollama_lib.py` (a számlálók); a T-29 már átvette.
 
+## Pontosítás a T-45-ből (STATUS Q141)
+
+- A valódi terheléses futás folytatható legyen: a `load_run` a `runguard.ResumableRun`-nal részekre bontható
+  (50 valódi kérés kb. 2,5 óra; a hosszú valódi modelles futás 10 percnél rövidebb, folytatható részekben,
+  előtérben megy). Megszakítás után ugyanaz a parancs a következő kéréssel folytatja, a kész kérések nem ismétlődnek.
+- A mátrix és a jelentés a `loadtest/metrics.py` `summarise`, `render` és `percentiles` függvényét és a
+  `PERCENTILE_METHOD`, `THINK_TIME_NOTE` állandót használja, nem írja újra.
+- A becslés a `calibration.json`-t és a mock-futás `T_mock` idejét veszi; a kérésenkénti alapbecslés 179 s
+  kikapcsolt kinyerési gyorsítótárral, a T4 gyorsítótáras futáshoz `--seconds-per-request 38`.
+
 ## Napló
 
 - (üres)
