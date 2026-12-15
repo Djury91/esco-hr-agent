@@ -54,9 +54,9 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | T-34 | `cv_skills` útvonal és PDF-feltöltés (2. szelet, solo) | M | T-19, T-21, T-22 | done (2026-12-15) | `feat/cs-13-interju` | 2026-12-15, csomag-átnézés után |
 | T-35 | Korlátozott mód Qdrant nélkül (`degraded`) (ha marad idő, solo) | S | T-12, T-22 | new | `feat/t-35-korlatozott-mod` | – |
 | T-36 | Felület III: jóváhagyás, interjú-lap, `cv_skills` lista (2. szelet, solo) | M | T-27, T-33, T-34 | done (2026-12-15); két böngészős próba (a szerkesztés a kattintás előtt, a választók feliratai) a próbaablakra vár (Q136) | `feat/cs-14-felulet-interju` | 2026-12-15, csomag-átnézés után |
-| T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | implemented (2026-12-15); az AC-9 és az AC-10 kézi futása a próbaablakra vár | `feat/cs-15-kalibracio-es-ertekeles` | – |
-| T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | implemented (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | – |
-| T-39 | Értékelő készlet II: C és D kérdések, CV-k, gold készségek (F4, 3. szelet, solo) | M | T-38 | implemented (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | – |
+| T-37 | `calibrate` és `warm-cache` (3. szelet, solo) | M | T-07, T-17, T-25, T-28, T-29 | done (2026-12-15); az AC-9 és az AC-10 kézi futása a próbaablakra vár | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
+| T-38 | Értékelő készlet I: séma, A, B, E, F kérdések és CV-ik, szivárgás-teszt (F4, 3. szelet, solo) | M | T-09, T-15, T-25, T-30 | done (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
+| T-39 | Értékelő készlet II: C és D kérdések, CV-k, gold készségek (F4, 3. szelet, solo) | M | T-38 | done (2026-12-15) | `feat/cs-15-kalibracio-es-ertekeles` | 2026-12-15, csomag-átnézés után |
 | T-40 | Értékelő futtató: kliens, orákulum, folytatható futás (F4, 3. szelet, solo) | M | T-24, T-29, T-36, T-39 | new | `feat/t-40-ertekelo-futtato` | – |
 | T-41 | Értékelő mérőszámok, Wilson-intervallum, jelentés (F4, 3. szelet, solo) | M | T-40 | new | `feat/t-41-ertekelo-merok` | – |
 | T-42 | Visszakeresési értékelés a félretett félen és az LLM nélküli ablációk (F4, 3. szelet, solo) | M | T-12, T-13, T-41 | new | `feat/t-42-visszakereses-ablaciok` | – |
