@@ -107,6 +107,9 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   a `GET /v1/outbox` minden munkamenet leveleit mutatja (tárgy, idő, nyugta; cím és szöveg nélkül), mert nincs
   bejelentkezés; a `send_invitation` eszköz a jóváhagyást a hívójától kapja, ezért nem kerülhet modell kezébe
   ügynöki ciklusban (ezt a `tests/tools/test_registry.py` őrzi).
+- A telepítési és mérési részben (STATUS Q134): a `calibrate` után az API-t újra kell indítani, mert a modell-háttér
+  egyszer, induláskor olvassa a `calibration.json`-t; a memória-őr Windows-memóriaszámokat vár, ezért Linuxon a
+  `calibrate` és a `measure-memory` mindig megáll.
 
 ## Napló
 
