@@ -90,6 +90,19 @@ Nem része a kártyának:
 - A gazdagépről futtatva a Qdrant a `compose.dev.yaml`-lal érhető el (T-28 AC-15).
 - Ez a kártya LLM-et nem használ: gyors, a valódi futás nem terheli a modellt.
 
+## Pontosítás indítás előtt (STATUS Q143)
+
+- A `split.json` szabálya: „Fit on dev only; report on heldout. Never the F4 eval set.” A félretett fél tehát a
+  visszakeresési jelentés készlete; a „F4 eval set” a 16 kérdés és CV-i, ezekbe továbbra sem kerülhet benchmark-szöveg
+  (a `test_leakage.py` ezt őrzi, és a másolatok nem kerülnek az `eval_texts` forrásai közé).
+- Az AC-1 hash-feltétele: a `split.json` a **teljes forrásfájl** SHA-256-ját rögzíti, ezért a félretett felet
+  tartalmazó másolat hash-e nem egyezhet vele. Helyette: a másolat fejléce rögzíti a forrás útvonalát és a
+  `split.json` szerinti `source_sha256`-ot, a `split` mezője `heldout`; a teszt (ha a `spikes/` megvan) ellenőrzi,
+  hogy a forrásfájl hash-e a `split.json`-belivel egyezik, és hogy a másolat tételei pontosan a félretett azonosítók,
+  tartalmukban változatlanul. A másolat nem viszi tovább a `never_in_f4_eval` jelzőt (ez a fejlesztési forrásfájlé).
+- A poe `eval-retrieval` sor a `pyproject.toml`-ban közvetlenül az `eval = …` sor után, a `CLAUDE.md` sora közvetlenül
+  az `eval` sor után áll (STATUS Q139: a párhuzamos 17. csomag máshova ír).
+
 ## Napló
 
 - (üres)
