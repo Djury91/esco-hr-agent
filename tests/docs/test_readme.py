@@ -264,7 +264,7 @@ def test_the_install_section_has_prerequisites_steps_mock_mode_and_profiles() ->
     section = _section("Telepítés")
     needed = [
         ".wslconfig",
-        "memory=6GB",
+        "memory=7GB",  # STATUS Q193
         "autoMemoryReclaim=dropCache",
         "8 GB",
         "docker compose run --build --rm ingest",

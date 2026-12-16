@@ -26,12 +26,14 @@ A rendszer **döntéstámogató**. Jelöltet nem utasít el, a döntést mindig 
 
   ```ini
   [wsl2]
-  memory=6GB
+  memory=7GB
 
   [experimental]
   autoMemoryReclaim=dropCache
   ```
 
+- A 7 GB a friss memóriamérés után a javasolt keret (STATUS Q193). A terheléses teszt és az értékelés még
+  6 GB-os VM-mel készült.
 - Legalább 8 GB-os Windows-lapozófájl. Futás közben ne legyen más nehéz program (ADR-012, DESIGN 12.2).
 - Fejlesztéshez: Python 3.12 és [`uv`](https://docs.astral.sh/uv/).
 
@@ -404,7 +406,9 @@ CV-készségek, 10% interjú-előkészítés, 5% hatókörön kívüli kérés.
 | O2 (`LLAMA_ARG_CACHE_RAM=1024`), azonos 10 kérés, átlagos kérésidő (s) | 56,1 → 53,1 (-5,3%) | `docs/measurements/loadtest.md` |
 | O5, két kérés párhuzamosan: átvitel a T4-hez képest (kérés/perc) | 2,5 a 2,3 helyett | `docs/measurements/loadtest.md` |
 | A VM használt memóriája a `use_mmap: true` próbán, a T-50 előtt (T7, GiB) | 5,10 és 5,07 → 4,19 (-0,9) | `docs/measurements/loadtest.md` |
-| Első teljes indítás a T-50 után (`use_mmap: true`), a VM használt és elérhető memóriája (GiB) | 4,01–4,11; 1,46–1,58 | `docs/measurements/memory-first-start.md` |
+| Első teljes indítás a T-50 után (`use_mmap: true`), 9 órája futó 6 GB-os VM: használt, elérhető, cserehely (GiB) | 4,01–4,11; 1,46–1,58; 0,70–0,87 | `docs/measurements/memory-first-start.md` |
+| Ugyanez friss 6 GB-os VM-mel: használt, elérhető, cserehely (GiB) | 4,05–4,21; 1,35–1,52; 0,42–0,57 | `docs/measurements/memory-6gb-friss-vm.md` |
+| Ugyanez friss 7 GB-os VM-mel: használt, elérhető, cserehely (GiB) | 4,15–4,35; 2,20–2,40; 0,24–0,29 | `docs/measurements/memory-first-start.md` |
 | Memória-csúcs konténerenként a T4-ben (GiB): `ollama`, `api`, `qdrant` | 3,52; 1,13; 0,14 | `docs/measurements/loadtest.md` |
 | Az `ingest` teljes építése (perc) | 9,1 | `docs/measurements/ingest.md` |
 
@@ -423,11 +427,13 @@ párhuzamosság nem ad átvitelt (**O5: mérve, elvetve**): a kérések az Ollam
   kimenet megváltozik, pedig a hőmérséklet 0.
 - **`use_mmap` (T-50):** a kapcsoló szabálya (ADR-012) nem teljesült, mert a konténer memóriája nem lett elég kisebb. A VM használt memóriája viszont a táblázat szerint kisebb. Ezért a DESIGN 12.2 első lépéseként a termék a **T-50** óta `use_mmap: true`-val tölti a modellt (STATUS Q167); méréshez `USE_MMAP=false` kapcsolja ki.
 
-**A memória ítélete (DESIGN 12.2): Nem fér el.** A teljes termék a 6 GB-os VM-ben cserehelyet
-használ, a futás ettől még lefut. A `use_mmap` bekapcsolása (T-50) után a VM-ben a táblázat szerint
-több memória marad szabadon, de a mérő 9 órája futó VM-en a cserehely már a terhelés előtt sem volt
-üres; ezért az ítélet nem változott. A friss VM-es újramérés hátra van (STATUS Q188), és ha az is „Nem
-fér el”, a 2. lépés (`memory=7GB`) a felhasználó döntése (STATUS Q189).
+**A memória ítélete (DESIGN 12.2): Nem fér el.** A szabály szigorú: a VM egyáltalán nem használhat
+cserehelyet. A termék ettől még fut; a terheléses teszt és az értékelés a 6 GB-os VM-ben lefutott.
+Mindkét előre rögzített lépés megtörtént: a `use_mmap: true` (T-50) és a 7 GB-os VM (STATUS Q189). A
+friss 7 GB-os VM-ben a táblázat szerint kb. 0,9 GiB-tal több memória marad elérhető, és a cserehely
+kb. a felére esik, de már az indulás után megjelenik. Ezért a javasolt beállítás a `memory=7GB`
+(STATUS Q193). Hogy a cserehelyet az indulás csúcsa vagy tartós hiány okozza, azt a lapozás forgalmának
+mérése döntené el; ez leadás utáni munka.
 
 ### Korlátok
 
@@ -452,7 +458,8 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
 - **A megerősítés munka.** Aki siet, gondolkodás nélkül végigkattintja, és akkor az emberi kontroll
   csak látszat. Nincs előre jelölt igen, és nincs „mindent elfogadok” gomb. Hogy ez elég-e, valódi
   felhasználókkal derülne ki; ezt nem mértük.
-- **A teljes termék memóriája nem fér el** a 6 GB-os VM-ben cserehelyhasználat nélkül (lásd fent).
+- **A teljes termék memóriája a szigorú szabály szerint nem fér el:** 6 és 7 GB-os VM-ben is használ
+  egy kevés cserehelyet (lásd a Teljesítmény fejezetet). A javasolt keret a 7 GB.
 - **A kimenet nem ismételhető meg pontosan.** Hőmérséklet 0 és rögzített seed mellett is eltérhet. Ezért
   nincs garancia, amely arra épül, hogy a modell kétszer ugyanazt írja; a garanciák kódból jönnek.
 - **A foglalkozás-keresés hit@3 célja** (legalább 80%) nem igazolt: a pontbecslés a félretett félen és
