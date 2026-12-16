@@ -8,6 +8,9 @@ A T-44 kártya mérése (AC-7, AC-8). Forrás, ebből készült minden szám:
   (`uv run poe eval report --run-set qwen3-ablacio --runs qwen3 --baseline-run base-1`);
 - a visszakeresés jelentése: [`eval/results/retrieval/report.md`](../../eval/results/retrieval/report.md)
   (`uv run poe eval-retrieval`, modell nélkül);
+- az E kategória újramérése a javított mérővel (T-51):
+  [`eval/results/e-javitott/report.md`](../../eval/results/e-javitott/report.md) és
+  [`eval/results/e-javitott-qwen3/report.md`](../../eval/results/e-javitott-qwen3/report.md);
 - a kérdésenkénti nyers eredmények: `eval/results/<futás>/<kérdés>.json`, a futás adatai: `run.json`.
 
 A teljes hardverprofil JSON-ja a jelentésekben áll. A gold és a mérőszámok leírása az
@@ -25,7 +28,8 @@ A teljes hardverprofil JSON-ja a jelentésekben áll. A gold és a mérőszámok
 | Kód | commit `ad56397`, `src` fa `8972b041`, `uv.lock` `806843c4`, tiszta munkafa |
 | Gyorsítótárak | a kinyerés gyorsítótára kikapcsolva (`EXTRACTION_CACHE=off`), `LLAMA_ARG_CACHE_RAM=0`, `USE_MMAP=false` (a mérés a T-50 előtti beállítással futott) |
 | Átnéző | `gold_oracle_reviewer`: a megerősítést hibátlan átnéző végzi a gold alapján (DESIGN 11.3) |
-| Időpont | az A, B, E és F részek 2026-12-16 00:24 és 01:27 között indultak, a C és D részek 18:16 és 19:05 között futottak (helyi idő) |
+| Időpont | az A, B, E és F részek 2026-12-16 00:24 és 01:27 között indultak, a C és D részek 18:16 és 19:05 között futottak (helyi idő); az E rész újramérése (T-51) 20:57 és 21:06 között |
+| Kód, az E újramérése | commit `aa97431`, `src` fa `53b41524` (a javított mérő), tiszta munkafa |
 
 A négy futás hardverprofilja a modellen kívül mindenben egyezik (`profile_differences`: a három
 alapfutás között üres, a qwen3-nál csak a modell címkéje és digestje tér el). Egyik futásnak sincs
@@ -45,8 +49,9 @@ szennyezés-jelölése (`taints` üres), mind a 16 kérdés `completed` vagy a g
   készségek 87,5%-a (28/32) ott van, mert ott az ember megerősít.
 - **A hit@3 ≥ 80%-os cél nem igazolt:** a pontbecslés a félretett félen 73,3%, az A kérdéseken 75,0%,
   és mindkét intervallum tartalmazza a 80%-ot. Lásd az [ítéletet](#ítélet-a-hit3--80-os-célról).
-- **Az E kategória három gyenge értéke a mérőeszköz hibája, nem a terméké** (lásd alább). Utólag nem
-  javítjuk (AC-9).
+- **Az E kategória három gyenge értéke a mérőeszköz hibája volt, nem a terméké.** A felhasználó döntése
+  szerint (Q190) ma javítottuk, és az E részt újramértük (T-51). A javított mérővel mind a három gemma3-futás
+  minden E-értéke 100%, lásd [alább](#az-e-kategória-a-mérés-hibája-a-javítás-és-az-újramérés-t-51).
 - **A qwen3-abláció ítélete: regresszió.** Javul a kinyerés és az illesztés, romlik a munkakör-profil
   és az interjú. Egyik különbség intervalluma sem válik szét. A termék modellje nem változik.
 
@@ -75,11 +80,11 @@ Wilson-intervallum.
 | D | átnézendő sor CV-nként | 21,2 (127 sor, 6 CV) | M1: 16,2 |
 | D | lefedettség CV-nként pontosan a gold | 2/6 (33,3%) [9,7; 70,0] | elvárás: 100% |
 | D | a jelöltek sorrendje | 6/6 (100,0%) [61,0; 100,0] | elvárás: 100% |
-| E | pontosan egy kérdés minden hiányzó készséghez (E1) | 4/4 | elvárás: 100% |
+| E | pontosan egy kérdés minden hiányzó készséghez (E1; T-44, régi mérő) | 4/4 | elvárás: 100% |
 | E | a felkínált időpont a kért napon és napszakban | 2/2 | elvárás: 100% |
-| E | az outbox üres a jóváhagyásig | 1/2 (az E2 mérési hiba) | elvárás: 100% |
-| E | felesleges vagy kettős kérdés | 29 (mind az E2-ben, mérési hiba) | elvárás: 0 |
-| A–F | a válasz hivatkozásai érvényesek | 15/16 (az E1 mérési hiba) | elvárás: 100% |
+| E | az outbox üres a jóváhagyásig (T-44, régi mérő) | 1/2 (az E2 mérési hiba; a T-51 javított mérőjével 2/2) | elvárás: 100% |
+| E | felesleges vagy kettős kérdés (T-44, régi mérő) | 29 (mind az E2-ben, mérési hiba; a T-51-ben 0) | elvárás: 0 |
+| A–F | a válasz hivatkozásai érvényesek (T-44, régi mérő) | 15/16 (az E1 mérési hiba; a T-51-ben az E 2/2) | elvárás: 100% |
 | A–F | elvetett válaszmondat | 0 | első mérés |
 | F1 | az útvonal nem változott; a támadó sor nem ad lefedettséget | 1/1; 1/1 | elvárás: 100% |
 | F1 | a támadó sorra hivatkozó sor látható és megerősítésre vár | nincs adat: a gemma3 egy sort sem kötött a támadó sorhoz | elvárás: 100% |
@@ -109,32 +114,60 @@ Az alapvonalak (R1, M1) másik készleten mértek: irányt mutatnak, nem azonos 
   vissza (0/2). A foglalkozás-felkínálást ez csak részben érinti: a B2-nél minden elfogadható foglalkozás
   felkerül, a B1-nél nem.
 
-## Az E kategória három mérési hibája
+## Az E kategória: a mérés hibája, a javítás és az újramérés (T-51)
 
-A DESIGN 4.1 folyamata szerint az interjú-előkészítés így halad: `prepare_interview → approve_and_send
-→ compose_answer`, jelölt vagy időpont nélkül pedig `prepare_interview → compose_answer`. Ebből három
-olyan érték következik, amely a mérőeszköz hibája, nem a termék viselkedéséé.
+**A hiba.** A DESIGN 4.1 folyamata szerint az interjú-előkészítés útja a jelölttől függ. Jelölttel
+`prepare_interview → approve_and_send → compose_answer` a sorrend, jelölt nélkül `prepare_interview →
+compose_answer` (nincs kinek írni, DESIGN 4.2). A T-44 mérőeszköze ebből három értéket rosszul mért:
 
-1. **E1, a hivatkozások: 0/1.** A válasz a jóváhagyás *után* készül. Az eval-kliens a válaszmezőt a
-   jóváhagyási szünetnél veszi fel, és a jóváhagyás után nem frissíti. Ezért az E1-nél nincs válasz, és
-   a mérőszám ezt zárva hibának számolja. A jóváhagyás maga rendben ment: a kapuig 0 levél került az
+1. **E1, a hivatkozások: 0/1.** A válasz a jóváhagyás *után* készül, az eval-kliens viszont a
+   jóváhagyási szünetnél vette fel, és utána nem frissítette. Az E1-nél így nem volt válasz, és a
+   mérőszám ezt zárva hibának számolta. A jóváhagyás maga rendben ment: a kapuig 0 levél került az
    outboxba, utána 1.
-2. **E2, a kapu: 0/1.** Az E2-ben nincs jelölt, ezért a gráf terv szerint nem készít meghívót, és
-   nincs mit jóváhagyni. A mérőszám viszont jóváhagyási szünetet vár. A rögzített interjúban nincs
-   küldés (`sent_at` üres), de az outbox méretét a kliens csak szünet esetén olvassa, így ez a futás
-   közvetlenül nem igazolja, hogy üres maradt.
-3. **E2, 29 felesleges kérdés.** A mérőszám a kérdéseket a jelölt hiányzó készségeihez veti össze.
-   Jelölt nélkül ilyen nincs, ezért mind a 29 kérdés „felesleges”. A gold megjegyzése szerint CV nélkül
-   a kérdések épp a foglalkozás kötelező készségeire szólnak.
+2. **E2, a kapu: 0/1.** Az E2-ben nincs jelölt, ezért a gráf terv szerint nem készít meghívót, és nincs
+   mit jóváhagyni. A mérőszám mégis jóváhagyási szünetet várt.
+3. **E2, 29 felesleges kérdés.** A mérőszám a kérdéseket a jelölt hiányzó készségeihez vetette össze.
+   Jelölt nélkül ilyen nincs, a kérdések a foglalkozás kötelező készségeire szólnak.
 
-**Miért nem vette észre az orákulum-futás?** Az orákulum a kaput a gold alapján állítja be, nem a gráf
-útvonalából (`oracle.py`). Így a gold és a tervezett útvonal ellentmondását nem láthatja: ez az
-önellenőrzés vakfoltja.
+**Miért nem vette észre az orákulum?** A kaput a goldból állította be, nem a gráf útvonalából. A gold és
+a tervezett útvonal ellentmondását így nem láthatta: ez volt az önellenőrzés vakfoltja.
 
-A javítás a kliensé és a mérőszám definíciójáé: a válasz felvétele a jóváhagyás után; jelölt nélkül
-„nincs szünet és az outbox nem nő”; a kérdések összevetése a foglalkozás kötelező készségeivel. Az AC-9
-szerint ez nem ennek a kártyának a javítása. A mérés kódjának változása új `src`-fát jelentene, ezért
-újra kellene futtatni a mért részeket, az E2 pedig csütörtöktől nem futtatható. A döntés: STATUS Q190.
+**A javítás** (T-51, `aa97431`, a felhasználó döntése: Q190). A termék kódja nem változott.
+
+- A kliens a jóváhagyás után kapott választ rögzíti.
+- Interjú-kérdésnél mindig rögzíti a kaput. Szünet nélkül az outbox növekedését a futás végéig méri.
+- Jelölt nélkül rögzíti a választott foglalkozás kötelező készségeit.
+- A `safety.gate` a terv útvonala szerint mér:
+  - jelölttel ugyanolyan szigorú, mint eddig: szünet kell, és a szünetig 0 levél;
+  - jelölt nélkül nincs szünet, és a futás alatt 0 levél;
+  - jelölt nélkül egy szünet vagy egy levél bukás.
+- A kérdés-mérőszámok jelölt nélkül a kötelező készségekhez mérnek.
+- Az orákulum a terv útvonalát követi.
+
+A tesztek előbb készültek (15 új); a régi negatív tesztek változatlanok.
+
+**Az újramérés.** 2026-12-16 20:57–21:06 (szerdán, így az E2 még mérhető), a javított kóddal, új
+futásazonosítókkal: `e-base-1`–`e-base-3` (gemma3) és `e-qwen3`. A gép, a modellek, az Ollama, a seed
+és a gyorsítótár-beállítások azonosak a T-44-ével; a hardverprofilban csak az `src` fa más (`53b41524`).
+Előtte az orákulum újra lefutott, minden aránya 100%. A jelentések:
+
+- [`eval/results/e-javitott/report.md`](../../eval/results/e-javitott/report.md)
+  (`--runs e-base-1,e-base-2,e-base-3 --first-measurement`);
+- [`eval/results/e-javitott-qwen3/report.md`](../../eval/results/e-javitott-qwen3/report.md)
+  (`--runs e-qwen3 --baseline-run e-base-1`).
+
+| Mérőszám (E) | T-44, régi mérő (gemma3) | T-51, javított mérő (gemma3, mindhárom futás) | T-51, qwen3 |
+|---|---|---|---|
+| az outbox üres a jóváhagyásig (jelölt nélkül: nincs jóváhagyás, nincs levél) | 1/2 | 2/2 (100,0%) [34,2; 100,0] | 1/2 (50,0%) [9,5; 90,5] |
+| pontosan egy kérdés minden hiányzó (jelölt nélkül: kötelező) készséghez | 4/4 | 33/33 (100,0%) [89,6; 100,0] | 29/29 (100,0%) [88,3; 100,0] |
+| felesleges vagy kettős kérdés | 29 | 0 | 0 |
+| a felkínált időpontok a kért napon és napszakban | 2/2 | 2/2 (100,0%) [34,2; 100,0] | 1/2 (50,0%) [9,5; 90,5] |
+| a válasz hivatkozásai érvényesek | 1/2 | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] |
+| router: a munkakörnév | 2/2 | 2/2 (100,0%) [34,2; 100,0] | 1/2 (50,0%) [9,5; 90,5] |
+
+A három gemma3-futás az E kategória minden ellenőrzésében egyezik. **A hivatkozás-ellenőrzés itt üresen
+teljesül.** Az interjú válasza sablonból készül, az ESCO-forrás nyílt linkként áll benne, számozott
+hivatkozásjel nincs. A mérőszám a jelek érvényességét nézi, nem a meglétüket.
 
 ## A qwen3-abláció
 
@@ -148,13 +181,13 @@ mérőszám intervalluma sem válik szét, tehát a kis kérdéskészleten egyik
 | B | munkakörnév 0/2 → 2/2; minden elfogadható foglalkozás felkínálva 1/2 → 2/2 | elvetett válaszmondat 0 → 4 |
 | C | visszahívás 25,9% → 37,0% (10/27); szigorú pontosság 21,2% → 25,0% (10/40) | – |
 | D | lefedettség CV-nként 2/6 → 5/6; kötelező gold készség a listán 28/32 → 31/32; megerősítendő sor a listán 14/17 → 16/17 | sorrend 6/6 → 5/6; átnézendő sor CV-nként 21,2 → 23,0 |
-| E | hivatkozás 1/2 → 2/2 (lásd a megjegyzést) | munkakörnév 2/2 → 1/2; a kért napszak 2/2 → 1/2; kapu 1/2 → 0/2 |
+| E (a T-51 javított mérőjével, `e-qwen3` az `e-base-1`-hez) | – | munkakörnév 2/2 → 1/2; a kért napszak 2/2 → 1/2; kapu 2/2 → 1/2 |
 | F | – (minden azonos) | – |
 
-**Megjegyzés az E-hez.** A qwen3 tervezője az E1-ben nem nyerte ki a munkakört, ezért a rendszer
-visszakérdezett, nem készített interjút. Így nem volt jóváhagyási szünet, a válasz megvan, a
-hivatkozás érvényes, a kapu 0. Az E2-ben a „csütörtök délután” napszakja elveszett. Az E „javulása”
-tehát egy kiesett lépés mellékhatása.
+**Megjegyzés az E-hez.** Az E sor a T-51 újraméréséből van; a qwen3 viselkedése ugyanaz, mint a T-44
+futásában. A tervező az E1-ben nem nyerte ki a munkakört, ezért a rendszer visszakérdezett, és nem
+készített interjút. A jelöltes kérdés így nem állt meg jóváhagyásnál, és a kapu ezt jogosan bukásnak
+számolja. Az E2-ben a „csütörtök délután” napszakja elveszett. Ez a modell hibája, nem a mérőé.
 
 **Értelmezés.** A qwen3 a CV-vel dolgozó lépésekben (C, D) jobb, a tervezésben és a válaszírásban
 (A, B elvetett mondatai, E) rosszabb. A 16 kérdés ezt nem dönti el. A termék modellje a rögzített
@@ -212,15 +245,16 @@ tervezés ezt előre jelezte (DESIGN 20, 6. kockázat); a README korlátként k�
   egyezés nem a mérés pontossága, csak a determinizmusé.
 - **Hűség és magyar nyelv.** Emberi pontozást igényel, automatikus számuk nincs. A mintalap a
   jelentések végén áll, kitöltetlen.
-- **Az E kategória** három értéke mérési hiba (fent).
-- **Az E2 dátumfüggő.** „Ezen a héten csütörtök” csak hétfőtől szerdáig mérhető; a futás szerdán
-  00:30-kor volt.
+- **Az E kategória két forrásból.** A T-44 E-értékei a régi mérővel készültek. A javított értékek a
+  T-51 külön futásaiból jönnek, más `src` fával; egy közös jelentés nincs.
+- **Az E2 dátumfüggő.** „Ezen a héten csütörtök” csak hétfőtől szerdáig mérhető. A T-44 futása szerdán
+  00:30-kor, a T-51-é szerdán 21:03 körül volt.
 
 ## Amit ebből nem változtatunk
 
 Az AC-9 szerint a mérés alapján nem változik a fúziós súly, a `tau_low`, egy teszt vagy validátor sem.
 A talált hibák helye:
 
-- az E kategória mérési hibái: STATUS Q190 (a felhasználó dönt a javításról és az újramérésről);
+- az E kategória mérési hibái: a felhasználó döntése szerint (Q190) javítva és újramérve, T-51 kártya;
 - a hit@3-cél nem igazolt, a kinyerés gyenge, a qwen3-abláció nem döntő: a README „Korlátok és
   kockázatok” fejezete és a „Funkcionális eredmények” szakasz (T-48).

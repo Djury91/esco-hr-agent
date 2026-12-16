@@ -7,8 +7,8 @@
 | Méret | S |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-40, T-41, T-44 |
-| Állapot | in_progress |
-| Ág | `fix/t-51-e-meres` (kód), a futások és a jelentés külön ágon |
+| Állapot | done (2026-12-16) |
+| Ág | `fix/t-51-e-meres` (kód, `aa97431`), `feat/t-51-e-ujrameres` (futások, jelentés) |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.1 (a gráf útvonalai), 4.2 (`prepare_interview`), 15.1 (E sor); STATUS Q190 |
 
 ## Cél
@@ -88,3 +88,29 @@ Nem része a kártyának:
     - Az orákulum kapuja a CV-től függ.
     - A DESIGN 15.1 E sora a CV nélküli esettel bővült.
   - Az `eval`-tesztek: 579 zöld.
+
+- 2026-12-16, vezénylő, az újramérés (AC-7):
+  - **Előtte.** A teljes check zöld volt (10808 passed), a CI is; összevonva `aa97431`-ként. A régi
+    orákulum-eredmény `eval/results/oracle-t44/` néven megmaradt (helyi, nem kerül commitba). Az új
+    orákulum-futás minden aránya 100% (`oracle_gate` üres).
+  - **A futások.** A T-44 beállításaival: `EXTRACTION_CACHE=off`, `USE_MMAP=false`, `LLAMA_ARG_CACHE_RAM=0`,
+    seed 42, hőmérséklet 0; a `/ready` `stack` mezője ezt mutatta.
+    - `e-base-1`, `e-base-2`, `e-base-3` (gemma3): 20:57–21:05, egyenként kb. 2,5 perc.
+    - `e-qwen3`: 21:05–21:06.
+
+    A hardverprofil a `base-1`-étől csak az `src` fában tér el (`53b41524`). Taint nincs.
+  - **Az eredmény** (`eval/results/e-javitott/report.md`):
+    - A gemma3 mindhárom futásban minden E-ellenőrzésen átmegy:
+      - kapu 2/2;
+      - egy kérdés minden hiányzó vagy kötelező készséghez 33/33;
+      - felesleges kérdés 0;
+      - nap és napszak 2/2;
+      - hivatkozás 2/2.
+    - A qwen3 (`e-javitott-qwen3`) ugyanazt a modellhibát mutatja, mint a T-44-ben: az E1-ben nem nyeri ki a
+      munkakört (a kapu ott jogosan 0), az E2-ben elveszti a napszakot.
+  - **Leggyengébb pont.**
+    - **A hivatkozás-ellenőrzés üresen teljesül.** Az interjú válaszában számozott hivatkozásjel nincs (az ESCO
+      forrás nyílt link), így az ellenőrzés a jelek hiánya miatt teljesül. Egy szigorúbb mérőszám azt is
+      nézné, hogy a válasz ESCO-linkje a választott foglalkozásé. Ez új kártya volna; az `eval-f4.md` és a
+      README kimondja.
+    - **Két kódverzió.** Az E-értékek más `src` fával készültek, mint a többi kategória.

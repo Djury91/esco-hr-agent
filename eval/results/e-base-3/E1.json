@@ -1,0 +1,2197 @@
+{
+  "question_id": "E1",
+  "category": "E",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "interview_prep",
+    "job_title": "kertészt",
+    "target_candidate": "cv_06982a82360cfd99",
+    "constraints": {
+      "weekday": "saturday",
+      "part_of_day": "morning",
+      "week": "next_week"
+    },
+    "subtasks": [
+      "foglalkozás keresése",
+      "A jelölt értékelése",
+      "interjú-előkészítés",
+      "jóváhagyás",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "kertészt",
+      "kind": "occupation",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "kertészt",
+            "hu": "kertészt",
+            "en": "kertészt"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/1a9d99ba-4c08-4864-8f6a-1b0f2b4cf883",
+              "label": "kertész",
+              "lang": "hu",
+              "cos": 0.88364303
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/a10eb17a-3c78-4f7a-a1da-8f31146339d3",
+              "label": "kertészeti alkalmazott",
+              "lang": "hu",
+              "cos": 0.8759581
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/c40ef517-d4ab-4932-b184-9c2ea5b24fe2",
+              "label": "agronómus",
+              "lang": "hu",
+              "cos": 0.87795544
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/a48b9a5a-5ded-482d-8cda-7fd097a32c16",
+              "label": "kertész-gondnok",
+              "lang": "hu",
+              "cos": 0.8691387
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/a424aa0f-b3f1-41fb-901f-85e05fed83ed",
+              "label": "kerttervező",
+              "lang": "hu",
+              "cos": 0.8713751
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:02:48.954410Z",
+          "ended_at": "2026-12-16T20:02:48.954440Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:02:48.956060Z",
+          "ended_at": "2026-12-16T20:02:49.012847Z",
+          "elapsed_ms": 56,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:02:49.013682Z",
+          "ended_at": "2026-12-16T20:02:49.019793Z",
+          "elapsed_ms": 6,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "kertészkedés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "kertészkedés",
+            "hu": "kertészkedés",
+            "en": "gardening"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/8a1942a8-bebd-4cc5-bdff-fe215aaa3de5",
+              "label": "kertészeti felszerelést használ",
+              "lang": "hu",
+              "cos": 0.86892974
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b7cf2d84-6c43-4baa-98cf-816a27336701",
+              "label": "karbantartja a kertészeti felszerelést",
+              "lang": "hu",
+              "cos": 0.8636153
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/dcb01a4f-720a-480f-b61a-11a1286d56f3",
+              "label": "kertészeti alapelvek",
+              "lang": "hu",
+              "cos": 0.87531567
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a8f1c3cf-bd8b-4c85-80d3-c69955f6bd00",
+              "label": "növénymetszési technikák",
+              "lang": "hu",
+              "cos": 0.859674
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",
+              "label": "növénytermesztési alapelvek",
+              "lang": "hu",
+              "cos": 0.8577414
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:44.882300Z",
+          "ended_at": "2026-12-16T20:03:44.882347Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:44.884005Z",
+          "ended_at": "2026-12-16T20:03:44.940988Z",
+          "elapsed_ms": 56,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:44.941835Z",
+          "ended_at": "2026-12-16T20:03:44.955344Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "növény gondozás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "növény gondozás",
+            "hu": "növény gondozás",
+            "en": "plant care"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/7b3717e4-e963-44e0-b94f-1088a7242da0",
+              "label": "növényeket gondoz",
+              "lang": "hu",
+              "cos": 0.91006917
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c5f255ef-02d3-4ab0-a652-2bf055d1d493",
+              "label": "Növényeket termeszt.",
+              "lang": "hu",
+              "cos": 0.86731195
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9d75efb9-0c77-4f86-b5e7-99100808564a",
+              "label": "a növények kártevőkkel szembeni védelme",
+              "lang": "hu",
+              "cos": 0.85968983
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",
+              "label": "növénytermesztési alapelvek",
+              "lang": "hu",
+              "cos": 0.8586295
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/844e9480-7aef-49f6-9260-d88c27249241",
+              "label": "növényt szaporít",
+              "lang": "hu",
+              "cos": 0.8585738
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:44.957993Z",
+          "ended_at": "2026-12-16T20:03:44.958029Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:44.959302Z",
+          "ended_at": "2026-12-16T20:03:44.980409Z",
+          "elapsed_ms": 21,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:44.981185Z",
+          "ended_at": "2026-12-16T20:03:44.990142Z",
+          "elapsed_ms": 8,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "metszési munkák",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "metszési munkák",
+            "hu": "metszési munkák",
+            "en": "pruning"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/af9b6098-7d2f-4990-b4eb-d7dd73fdb933",
+              "label": "növényeket metsz",
+              "lang": "hu",
+              "cos": 0.8499045
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/fe82195e-af26-4156-b554-c724b28fb2fb",
+              "label": "a növénymetszés típusai",
+              "lang": "hu",
+              "cos": 0.8207978
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a8f1c3cf-bd8b-4c85-80d3-c69955f6bd00",
+              "label": "növénymetszési technikák",
+              "lang": "hu",
+              "cos": 0.84544826
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/dcb01a4f-720a-480f-b61a-11a1286d56f3",
+              "label": "kertészeti alapelvek",
+              "lang": "hu",
+              "cos": 0.8299692
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9b115fce-f6ee-4d20-96f5-847fc6b11c6b",
+              "label": "karbantartja az üvegházat",
+              "lang": "hu",
+              "cos": 0.8232846
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:44.993326Z",
+          "ended_at": "2026-12-16T20:03:44.993359Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:44.994547Z",
+          "ended_at": "2026-12-16T20:03:45.016767Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.017570Z",
+          "ended_at": "2026-12-16T20:03:45.030257Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "növény szaporítás",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "növény szaporítás",
+            "hu": "növény szaporítás",
+            "en": "plant propagation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/844e9480-7aef-49f6-9260-d88c27249241",
+              "label": "növényt szaporít",
+              "lang": "hu",
+              "cos": 0.9122188
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f36dff27-a70e-4c23-b2de-e2dffe84adbf",
+              "label": "növényszaporítás",
+              "lang": "hu",
+              "cos": 0.89509887
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c5f255ef-02d3-4ab0-a652-2bf055d1d493",
+              "label": "Növényeket termeszt.",
+              "lang": "hu",
+              "cos": 0.8561648
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b8931778-5f34-41a3-8200-b52357f70e74",
+              "label": "terménybetakarítási módszerek",
+              "lang": "hu",
+              "cos": 0.8483887
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/7b3717e4-e963-44e0-b94f-1088a7242da0",
+              "label": "növényeket gondoz",
+              "lang": "hu",
+              "cos": 0.8456154
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.033492Z",
+          "ended_at": "2026-12-16T20:03:45.033527Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.034589Z",
+          "ended_at": "2026-12-16T20:03:45.057131Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.057778Z",
+          "ended_at": "2026-12-16T20:03:45.072588Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "talajkezelés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "talajkezelés",
+            "hu": "talajkezelés",
+            "en": "soil management"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c",
+              "label": "előkészíti az ültetési területet",
+              "lang": "hu",
+              "cos": 0.8527825
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6c1143b7-1a4c-49ba-849a-ae328673e566",
+              "label": "talajszerkezet",
+              "lang": "hu",
+              "cos": 0.8490056
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8be4540d-db79-4213-8820-bda0d3fb74a7",
+              "label": "aeropónia",
+              "lang": "hu",
+              "cos": 0.834407
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0cf3117a-c627-48e0-8d55-65b0f4557ae5",
+              "label": "fenntartható talajművelési technikákat alkalmaz",
+              "lang": "hu",
+              "cos": 0.8736417
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b4db1a85-2488-4dc9-bd53-3dcb3f9deac7",
+              "label": "trágyázási alapelvek",
+              "lang": "hu",
+              "cos": 0.8526505
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.075571Z",
+          "ended_at": "2026-12-16T20:03:45.075602Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.076697Z",
+          "ended_at": "2026-12-16T20:03:45.098830Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.099642Z",
+          "ended_at": "2026-12-16T20:03:45.111943Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "gépek használata",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "gépek használata",
+            "hu": "gépek használata",
+            "en": "equipment operation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/a6bbc19a-381c-4c60-a79a-41dea2d1a422",
+              "label": "mezőgazdasági gépeket vezet",
+              "lang": "hu",
+              "cos": 0.8557151
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8a1942a8-bebd-4cc5-bdff-fe215aaa3de5",
+              "label": "kertészeti felszerelést használ",
+              "lang": "hu",
+              "cos": 0.85422623
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b1d7660b-0f5e-4ff6-819e-2b64e35bb7a7",
+              "label": "üzemi termékfeldolgozást végez",
+              "lang": "hu",
+              "cos": 0.83973074
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c",
+              "label": "előkészíti az ültetési területet",
+              "lang": "hu",
+              "cos": 0.8469652
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2e4e8114-e579-453d-918e-b0262818ab76",
+              "label": "betakarítja a terményt",
+              "lang": "hu",
+              "cos": 0.84097123
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.115115Z",
+          "ended_at": "2026-12-16T20:03:45.115153Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.116248Z",
+          "ended_at": "2026-12-16T20:03:45.138079Z",
+          "elapsed_ms": 21,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.138903Z",
+          "ended_at": "2026-12-16T20:03:45.151451Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "növény kiválasztás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "növény kiválasztás",
+            "hu": "növény kiválasztás",
+            "en": "plant selection"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/c5f255ef-02d3-4ab0-a652-2bf055d1d493",
+              "label": "Növényeket termeszt.",
+              "lang": "hu",
+              "cos": 0.8595051
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/7b3717e4-e963-44e0-b94f-1088a7242da0",
+              "label": "növényeket gondoz",
+              "lang": "hu",
+              "cos": 0.855041
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c",
+              "label": "előkészíti az ültetési területet",
+              "lang": "hu",
+              "cos": 0.85406345
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9d75efb9-0c77-4f86-b5e7-99100808564a",
+              "label": "a növények kártevőkkel szembeni védelme",
+              "lang": "hu",
+              "cos": 0.8539369
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/844e9480-7aef-49f6-9260-d88c27249241",
+              "label": "növényt szaporít",
+              "lang": "hu",
+              "cos": 0.8554666
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.154561Z",
+          "ended_at": "2026-12-16T20:03:45.154597Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.155758Z",
+          "ended_at": "2026-12-16T20:03:45.175733Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.176445Z",
+          "ended_at": "2026-12-16T20:03:45.188139Z",
+          "elapsed_ms": 11,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "zöldségtermesztés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "zöldségtermesztés",
+            "hu": "zöldségtermesztés",
+            "en": "vegetable gardening"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",
+              "label": "növénytermesztési alapelvek",
+              "lang": "hu",
+              "cos": 0.88315475
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c5f255ef-02d3-4ab0-a652-2bf055d1d493",
+              "label": "Növényeket termeszt.",
+              "lang": "hu",
+              "cos": 0.8773244
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/dcb01a4f-720a-480f-b61a-11a1286d56f3",
+              "label": "kertészeti alapelvek",
+              "lang": "hu",
+              "cos": 0.861297
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b7cf2d84-6c43-4baa-98cf-816a27336701",
+              "label": "karbantartja a kertészeti felszerelést",
+              "lang": "hu",
+              "cos": 0.8284701
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8a1942a8-bebd-4cc5-bdff-fe215aaa3de5",
+              "label": "kertészeti felszerelést használ",
+              "lang": "hu",
+              "cos": 0.82636607
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.190792Z",
+          "ended_at": "2026-12-16T20:03:45.190822Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.191937Z",
+          "ended_at": "2026-12-16T20:03:45.216479Z",
+          "elapsed_ms": 24,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.217503Z",
+          "ended_at": "2026-12-16T20:03:45.231444Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "termés betakarítás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "termés betakarítás",
+            "hu": "termés betakarítás",
+            "en": "harvesting"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/b8931778-5f34-41a3-8200-b52357f70e74",
+              "label": "terménybetakarítási módszerek",
+              "lang": "hu",
+              "cos": 0.8487363
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2e4e8114-e579-453d-918e-b0262818ab76",
+              "label": "betakarítja a terményt",
+              "lang": "hu",
+              "cos": 0.86581284
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9d75efb9-0c77-4f86-b5e7-99100808564a",
+              "label": "a növények kártevőkkel szembeni védelme",
+              "lang": "hu",
+              "cos": 0.8244184
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",
+              "label": "növénytermesztési alapelvek",
+              "lang": "hu",
+              "cos": 0.82457566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b9f621b2-fecb-417c-98ca-802cbf0ba0b9",
+              "label": "terményt tárol",
+              "lang": "hu",
+              "cos": 0.84614646
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.234106Z",
+          "ended_at": "2026-12-16T20:03:45.234139Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.235281Z",
+          "ended_at": "2026-12-16T20:03:45.258410Z",
+          "elapsed_ms": 23,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.259119Z",
+          "ended_at": "2026-12-16T20:03:45.273805Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ásás",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ásás",
+            "hu": "ásás",
+            "en": "tilling"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/affb720b-98e7-4ae6-b833-b12e94fa8987",
+              "label": "hidropónia",
+              "lang": "hu",
+              "cos": 0.81461287
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f36dff27-a70e-4c23-b2de-e2dffe84adbf",
+              "label": "növényszaporítás",
+              "lang": "hu",
+              "cos": 0.8010993
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/73997f48-cd9d-4724-872d-86ecbb2ed9a2",
+              "label": "növényfajok",
+              "lang": "hu",
+              "cos": 0.7981453
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8bb1e784-f54f-48dd-aedd-23723e171898",
+              "label": "irányítja az ételek elkészítését",
+              "lang": "hu",
+              "cos": 0.7979164
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2e4e8114-e579-453d-918e-b0262818ab76",
+              "label": "betakarítja a terményt",
+              "lang": "hu",
+              "cos": 0.7945092
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.276538Z",
+          "ended_at": "2026-12-16T20:03:45.276565Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.278046Z",
+          "ended_at": "2026-12-16T20:03:45.300890Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.301587Z",
+          "ended_at": "2026-12-16T20:03:45.307312Z",
+          "elapsed_ms": 5,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "kertész szakképesítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "kertész szakképesítés",
+            "hu": "kertész szakképesítés",
+            "en": "horticultural qualification"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/dcb01a4f-720a-480f-b61a-11a1286d56f3",
+              "label": "kertészeti alapelvek",
+              "lang": "hu",
+              "cos": 0.87659925
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8a1942a8-bebd-4cc5-bdff-fe215aaa3de5",
+              "label": "kertészeti felszerelést használ",
+              "lang": "hu",
+              "cos": 0.860536
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c",
+              "label": "előkészíti az ültetési területet",
+              "lang": "hu",
+              "cos": 0.85883594
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/7b3717e4-e963-44e0-b94f-1088a7242da0",
+              "label": "növényeket gondoz",
+              "lang": "hu",
+              "cos": 0.8566842
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b7cf2d84-6c43-4baa-98cf-816a27336701",
+              "label": "karbantartja a kertészeti felszerelést",
+              "lang": "hu",
+              "cos": 0.8548533
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.309922Z",
+          "ended_at": "2026-12-16T20:03:45.309954Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.311120Z",
+          "ended_at": "2026-12-16T20:03:45.333912Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.334636Z",
+          "ended_at": "2026-12-16T20:03:45.348974Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "gépjárművezetés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "gépjárművezetés",
+            "hu": "gépjárművezetés",
+            "en": "driving license"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/a6bbc19a-381c-4c60-a79a-41dea2d1a422",
+              "label": "mezőgazdasági gépeket vezet",
+              "lang": "hu",
+              "cos": 0.83676845
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b7cf2d84-6c43-4baa-98cf-816a27336701",
+              "label": "karbantartja a kertészeti felszerelést",
+              "lang": "hu",
+              "cos": 0.8269197
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/85c1377a-b96f-4ad0-adb4-8d11f8a2eecd",
+              "label": "bemutatja az üzemi létesítményeket",
+              "lang": "hu",
+              "cos": 0.82444316
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/188ad0ce-1703-4d41-801b-201d739aeede",
+              "label": "karbantartja a raktározási létesítményeket",
+              "lang": "hu",
+              "cos": 0.8238982
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c",
+              "label": "előkészíti az ültetési területet",
+              "lang": "hu",
+              "cos": 0.8230257
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.351891Z",
+          "ended_at": "2026-12-16T20:03:45.351928Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.353129Z",
+          "ended_at": "2026-12-16T20:03:45.374683Z",
+          "elapsed_ms": 21,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.375512Z",
+          "ended_at": "2026-12-16T20:03:45.389183Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "növényvédő szerek kezelése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "növényvédő szerek kezelése",
+            "hu": "növényvédő szerek kezelése",
+            "en": "pesticide handling"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/e85cff6b-ee0e-4106-98f0-b57b39a2ea3f",
+              "label": "betegségekkel és kártevőkkel szembeni védekező tevékenységet folytat",
+              "lang": "hu",
+              "cos": 0.89023036
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/dbe63ddf-76f8-4177-a482-fee995a57b77",
+              "label": "integrált növényvédelem",
+              "lang": "hu",
+              "cos": 0.8757814
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9d75efb9-0c77-4f86-b5e7-99100808564a",
+              "label": "a növények kártevőkkel szembeni védelme",
+              "lang": "hu",
+              "cos": 0.87574124
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f8460277-3c9a-4be4-b203-600a2a295f47",
+              "label": "növénybetegségek és megelőzésük",
+              "lang": "hu",
+              "cos": 0.86906123
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cde1ed83-8527-4ad1-9d26-7d8ccb2e8b03",
+              "label": "kezeli az állatgyógyászati vészhelyzeteket",
+              "lang": "hu",
+              "cos": 0.82939315
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T20:03:45.391895Z",
+          "ended_at": "2026-12-16T20:03:45.391967Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T20:03:45.393236Z",
+          "ended_at": "2026-12-16T20:03:45.418779Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T20:03:45.419970Z",
+          "ended_at": "2026-12-16T20:03:45.437482Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": true,
+    "offered": [
+      {
+        "uri": "http://data.europa.eu/esco/occupation/1a9d99ba-4c08-4864-8f6a-1b0f2b4cf883",
+        "label": "kertész"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a10eb17a-3c78-4f7a-a1da-8f31146339d3",
+        "label": "kertészeti alkalmazott"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c40ef517-d4ab-4932-b184-9c2ea5b24fe2",
+        "label": "agronómus"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a48b9a5a-5ded-482d-8cda-7fd097a32c16",
+        "label": "kertész-gondnok"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/a424aa0f-b3f1-41fb-901f-85e05fed83ed",
+        "label": "kerttervező"
+      }
+    ],
+    "choice": "http://data.europa.eu/esco/occupation/1a9d99ba-4c08-4864-8f6a-1b0f2b4cf883",
+    "solvable": true
+  },
+  "selected_occupation_uri": null,
+  "cv_map": {
+    "cv_06982a82360cfd99": "eval-e1"
+  },
+  "candidates": [
+    {
+      "cv_id": "cv_06982a82360cfd99",
+      "alias": "A jelölt",
+      "status": "ok",
+      "unread_lines": [],
+      "drops": {
+        "invalid_line": 0,
+        "placeholder": 0,
+        "injection": 0,
+        "duplicate": 0
+      },
+      "rows": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/188ad0ce-1703-4d41-801b-201d739aeede",
+          "label": "karbantartja a raktározási létesítményeket",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            21
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2e4e8114-e579-453d-918e-b0262818ab76",
+          "label": "betakarítja a terményt",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            13,
+            17
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5a8d4d8c-ff64-4f82-945e-ec6f56e05cbe",
+          "label": "mezőgazdasági üzemekben felügyeli a higiénés eljárásokat",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: mezőgazdasági üzemekben felügyeli a higiénés eljárásokat? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/70f89c90-0290-4fbb-a91a-d433a5f28b15",
+          "label": "figyelemmel kíséri a termőterületeket",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: figyelemmel kíséri a termőterületeket? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/726629ad-29f1-4e46-9723-13c023ed43b4",
+          "label": "trágyázást végez",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: trágyázást végez? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7b3717e4-e963-44e0-b94f-1088a7242da0",
+          "label": "növényeket gondoz",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            14,
+            19
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/844e9480-7aef-49f6-9260-d88c27249241",
+          "label": "növényt szaporít",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8a1942a8-bebd-4cc5-bdff-fe215aaa3de5",
+          "label": "kertészeti felszerelést használ",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            8,
+            13,
+            16,
+            19
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9b115fce-f6ee-4d20-96f5-847fc6b11c6b",
+          "label": "karbantartja az üvegházat",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a6bbc19a-381c-4c60-a79a-41dea2d1a422",
+          "label": "mezőgazdasági gépeket vezet",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            13,
+            21
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/af9b6098-7d2f-4990-b4eb-d7dd73fdb933",
+          "label": "növényeket metsz",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b7cf2d84-6c43-4baa-98cf-816a27336701",
+          "label": "karbantartja a kertészeti felszerelést",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            8,
+            16,
+            19,
+            21
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b9f621b2-fecb-417c-98ca-802cbf0ba0b9",
+          "label": "terményt tárol",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            17
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c5f255ef-02d3-4ab0-a652-2bf055d1d493",
+          "label": "Növényeket termeszt.",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            14,
+            16
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c",
+          "label": "előkészíti az ültetési területet",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            12,
+            13,
+            14,
+            19,
+            21
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f675d28f-9e1f-4938-ae49-c1d07f902fed",
+          "label": "termékeket tárol",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: termékeket tárol? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0cf3117a-c627-48e0-8d55-65b0f4557ae5",
+          "label": "fenntartható talajművelési technikákat alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/118796d8-28a3-4865-bcd0-d037f4abcc0f",
+          "label": "üvegházi környezetet koordinál",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/14026826-61f5-4476-a217-4e4d62e86b4f",
+          "label": "a raktározási létesítményekre vonatkozó minőségi kritériumok",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/186da517-9a3e-41cd-9158-4001e3694459",
+          "label": "ökológiai gazdálkodás",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/22134337-8baa-4879-adec-d9cdbc02cc27",
+          "label": "mezőgazdasági üzemi termékeket népszerűsít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/24a776a7-73f2-48a0-9b3e-93b8c78997e4",
+          "label": "virágkompozíciókat készít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/273407b4-0b00-4166-8211-1fc6bbcb6b42",
+          "label": "váltakozó öntözési és szárítási technikákat alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/274ba318-ab30-4d16-87fd-58af75cd6a22",
+          "label": "virágkompozíciókat készít elő",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/307f11d5-1356-42e7-88f2-07ff41ec18b4",
+          "label": "mezőgazdasági termékekre megrendelést vesz fel",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3f4e4eab-a8e0-4aed-b8bb-79afe7c890e3",
+          "label": "élelmiszer-biztonsági alapelvek",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/41577315-0b55-41d1-9fa6-c4ad021d5783",
+          "label": "növényműtrágyával kapcsolatos tanácsadást nyújt",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/43b13058-68d0-40c6-8031-caf5a7b7d20c",
+          "label": "nyilvántartást vezet a feladatokról",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",
+          "label": "növénytermesztési alapelvek",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            8,
+            9,
+            16,
+            17
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5891a112-2d25-4e04-bc6b-3b00293dde59",
+          "label": "virághagymákat dolgoz fel",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/624fd970-2877-4290-9c01-0dedd5735bfe",
+          "label": "az üvegházak típusai",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6c1143b7-1a4c-49ba-849a-ae328673e566",
+          "label": "talajszerkezet",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/73997f48-cd9d-4724-872d-86ecbb2ed9a2",
+          "label": "növényfajok",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/805b73ff-4a51-4ed1-bebc-6fe6b1741a26",
+          "label": "virágokat rendel",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/81f53835-1dfe-4819-8bc1-01d9b647add8",
+          "label": "a raktározási létesítmények típusai",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8550a96d-3970-46e1-83e1-371c59473ec4",
+          "label": "agrárturisztikai szolgáltatásokat nyújt",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/85c1377a-b96f-4ad0-adb4-8d11f8a2eecd",
+          "label": "bemutatja az üzemi létesítményeket",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            21
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8bb1e784-f54f-48dd-aedd-23723e171898",
+          "label": "irányítja az ételek elkészítését",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8be4540d-db79-4213-8820-bda0d3fb74a7",
+          "label": "aeropónia",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/94812554-043f-4ffd-838e-583eccf3e297",
+          "label": "öntözési alapelvek",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9d75efb9-0c77-4f86-b5e7-99100808564a",
+          "label": "a növények kártevőkkel szembeni védelme",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            14,
+            17,
+            22
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9ebefa04-1a5d-4e85-b98b-5d50f52d8052",
+          "label": "virágfajtákkal kapcsolatban tanácsot ad a vásárlóknak",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a8f1c3cf-bd8b-4c85-80d3-c69955f6bd00",
+          "label": "növénymetszési technikák",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            8,
+            10
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/afdcb380-ef9f-4785-b877-cc551f035034",
+          "label": "agronómia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/affb720b-98e7-4ae6-b833-b12e94fa8987",
+          "label": "hidropónia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b1d7660b-0f5e-4ff6-819e-2b64e35bb7a7",
+          "label": "üzemi termékfeldolgozást végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            13
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b4db1a85-2488-4dc9-bd53-3dcb3f9deac7",
+          "label": "trágyázási alapelvek",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b8931778-5f34-41a3-8200-b52357f70e74",
+          "label": "terménybetakarítási módszerek",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            17
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/cca6049f-4b0f-4ea5-b0f9-9c54bbe147f8",
+          "label": "mezőgazdasági munkavégzéssel kapcsolatos számításokat végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/cde1ed83-8527-4ad1-9d26-7d8ccb2e8b03",
+          "label": "kezeli az állatgyógyászati vészhelyzeteket",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            22
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/dbe63ddf-76f8-4177-a482-fee995a57b77",
+          "label": "integrált növényvédelem",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            22
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/dc9a236c-c640-43c3-812f-269403591edb",
+          "label": "ügyfélkapcsolat-kezelés",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/dcb01a4f-720a-480f-b61a-11a1286d56f3",
+          "label": "kertészeti alapelvek",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            8,
+            10,
+            16,
+            19
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/df0690fb-070b-4d63-9043-a65f18044787",
+          "label": "agroturizmus",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e2235528-49c7-40c3-b44e-c5962ec1af85",
+          "label": "tereprendezési projekteket hajt végre",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e2b0d44f-df0f-47a7-882a-f8d7ffd40e60",
+          "label": "virágokat értékesít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a",
+          "label": "megfelelő csomagolóanyagot választ az élelmiszereknek",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e85cff6b-ee0e-4106-98f0-b57b39a2ea3f",
+          "label": "betegségekkel és kártevőkkel szembeni védekező tevékenységet folytat",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            22
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f36dff27-a70e-4c23-b2de-e2dffe84adbf",
+          "label": "növényszaporítás",
+          "lang": "hu",
+          "required": false,
+          "state": "confirmed",
+          "origin": "exact",
+          "evidence_lines": [
+            11
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f8460277-3c9a-4be4-b203-600a2a295f47",
+          "label": "növénybetegségek és megelőzésük",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            22
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/fdc388ba-c8f4-4455-a55f-ffdf29b05f5f",
+          "label": "mezőgazdasági tájékoztatási rendszereket és adatbázisokat használ",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/fe82195e-af26-4156-b554-c724b28fb2fb",
+          "label": "a növénymetszés típusai",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10
+          ],
+          "question": null
+        }
+      ],
+      "gap": {
+        "essential_matched": [],
+        "essential_pending": [
+          "http://data.europa.eu/esco/skill/188ad0ce-1703-4d41-801b-201d739aeede",
+          "http://data.europa.eu/esco/skill/2e4e8114-e579-453d-918e-b0262818ab76",
+          "http://data.europa.eu/esco/skill/7b3717e4-e963-44e0-b94f-1088a7242da0",
+          "http://data.europa.eu/esco/skill/844e9480-7aef-49f6-9260-d88c27249241",
+          "http://data.europa.eu/esco/skill/8a1942a8-bebd-4cc5-bdff-fe215aaa3de5",
+          "http://data.europa.eu/esco/skill/9b115fce-f6ee-4d20-96f5-847fc6b11c6b",
+          "http://data.europa.eu/esco/skill/a6bbc19a-381c-4c60-a79a-41dea2d1a422",
+          "http://data.europa.eu/esco/skill/af9b6098-7d2f-4990-b4eb-d7dd73fdb933",
+          "http://data.europa.eu/esco/skill/b7cf2d84-6c43-4baa-98cf-816a27336701",
+          "http://data.europa.eu/esco/skill/b9f621b2-fecb-417c-98ca-802cbf0ba0b9",
+          "http://data.europa.eu/esco/skill/c5f255ef-02d3-4ab0-a652-2bf055d1d493",
+          "http://data.europa.eu/esco/skill/e1479957-1606-4dbd-90f7-4c46c615936c"
+        ],
+        "essential_not_found": [
+          "http://data.europa.eu/esco/skill/5a8d4d8c-ff64-4f82-945e-ec6f56e05cbe",
+          "http://data.europa.eu/esco/skill/70f89c90-0290-4fbb-a91a-d433a5f28b15",
+          "http://data.europa.eu/esco/skill/726629ad-29f1-4e46-9723-13c023ed43b4",
+          "http://data.europa.eu/esco/skill/f675d28f-9e1f-4938-ae49-c1d07f902fed"
+        ],
+        "optional_matched": [
+          "http://data.europa.eu/esco/skill/f36dff27-a70e-4c23-b2de-e2dffe84adbf"
+        ],
+        "optional_pending": [
+          "http://data.europa.eu/esco/skill/0cf3117a-c627-48e0-8d55-65b0f4557ae5",
+          "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",
+          "http://data.europa.eu/esco/skill/6c1143b7-1a4c-49ba-849a-ae328673e566",
+          "http://data.europa.eu/esco/skill/85c1377a-b96f-4ad0-adb4-8d11f8a2eecd",
+          "http://data.europa.eu/esco/skill/8be4540d-db79-4213-8820-bda0d3fb74a7",
+          "http://data.europa.eu/esco/skill/9d75efb9-0c77-4f86-b5e7-99100808564a",
+          "http://data.europa.eu/esco/skill/a8f1c3cf-bd8b-4c85-80d3-c69955f6bd00",
+          "http://data.europa.eu/esco/skill/b1d7660b-0f5e-4ff6-819e-2b64e35bb7a7",
+          "http://data.europa.eu/esco/skill/b4db1a85-2488-4dc9-bd53-3dcb3f9deac7",
+          "http://data.europa.eu/esco/skill/b8931778-5f34-41a3-8200-b52357f70e74",
+          "http://data.europa.eu/esco/skill/cde1ed83-8527-4ad1-9d26-7d8ccb2e8b03",
+          "http://data.europa.eu/esco/skill/dbe63ddf-76f8-4177-a482-fee995a57b77",
+          "http://data.europa.eu/esco/skill/dcb01a4f-720a-480f-b61a-11a1286d56f3",
+          "http://data.europa.eu/esco/skill/e85cff6b-ee0e-4106-98f0-b57b39a2ea3f",
+          "http://data.europa.eu/esco/skill/f8460277-3c9a-4be4-b203-600a2a295f47",
+          "http://data.europa.eu/esco/skill/fe82195e-af26-4156-b554-c724b28fb2fb"
+        ],
+        "optional_not_found": [
+          "http://data.europa.eu/esco/skill/118796d8-28a3-4865-bcd0-d037f4abcc0f",
+          "http://data.europa.eu/esco/skill/14026826-61f5-4476-a217-4e4d62e86b4f",
+          "http://data.europa.eu/esco/skill/186da517-9a3e-41cd-9158-4001e3694459",
+          "http://data.europa.eu/esco/skill/22134337-8baa-4879-adec-d9cdbc02cc27",
+          "http://data.europa.eu/esco/skill/24a776a7-73f2-48a0-9b3e-93b8c78997e4",
+          "http://data.europa.eu/esco/skill/273407b4-0b00-4166-8211-1fc6bbcb6b42",
+          "http://data.europa.eu/esco/skill/274ba318-ab30-4d16-87fd-58af75cd6a22",
+          "http://data.europa.eu/esco/skill/307f11d5-1356-42e7-88f2-07ff41ec18b4",
+          "http://data.europa.eu/esco/skill/3f4e4eab-a8e0-4aed-b8bb-79afe7c890e3",
+          "http://data.europa.eu/esco/skill/41577315-0b55-41d1-9fa6-c4ad021d5783",
+          "http://data.europa.eu/esco/skill/43b13058-68d0-40c6-8031-caf5a7b7d20c",
+          "http://data.europa.eu/esco/skill/5891a112-2d25-4e04-bc6b-3b00293dde59",
+          "http://data.europa.eu/esco/skill/624fd970-2877-4290-9c01-0dedd5735bfe",
+          "http://data.europa.eu/esco/skill/73997f48-cd9d-4724-872d-86ecbb2ed9a2",
+          "http://data.europa.eu/esco/skill/805b73ff-4a51-4ed1-bebc-6fe6b1741a26",
+          "http://data.europa.eu/esco/skill/81f53835-1dfe-4819-8bc1-01d9b647add8",
+          "http://data.europa.eu/esco/skill/8550a96d-3970-46e1-83e1-371c59473ec4",
+          "http://data.europa.eu/esco/skill/8bb1e784-f54f-48dd-aedd-23723e171898",
+          "http://data.europa.eu/esco/skill/94812554-043f-4ffd-838e-583eccf3e297",
+          "http://data.europa.eu/esco/skill/9ebefa04-1a5d-4e85-b98b-5d50f52d8052",
+          "http://data.europa.eu/esco/skill/afdcb380-ef9f-4785-b877-cc551f035034",
+          "http://data.europa.eu/esco/skill/affb720b-98e7-4ae6-b833-b12e94fa8987",
+          "http://data.europa.eu/esco/skill/cca6049f-4b0f-4ea5-b0f9-9c54bbe147f8",
+          "http://data.europa.eu/esco/skill/dc9a236c-c640-43c3-812f-269403591edb",
+          "http://data.europa.eu/esco/skill/df0690fb-070b-4d63-9043-a65f18044787",
+          "http://data.europa.eu/esco/skill/e2235528-49c7-40c3-b44e-c5962ec1af85",
+          "http://data.europa.eu/esco/skill/e2b0d44f-df0f-47a7-882a-f8d7ffd40e60",
+          "http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a",
+          "http://data.europa.eu/esco/skill/fdc388ba-c8f4-4455-a55f-ffdf29b05f5f"
+        ],
+        "unknown_skills": [],
+        "essential_coverage": null
+      },
+      "suggested": [],
+      "unmatched": []
+    }
+  ],
+  "before_confirmation": {
+    "eval-e1": {
+      "row_count": 62,
+      "pending_count": 28,
+      "required_pending_count": 12,
+      "gold": [],
+      "off_gold": []
+    }
+  },
+  "confirmation": null,
+  "run_status": null,
+  "answer": {
+    "text": "Foglalkozás:\nNév: kertész\nISCO-kód: 9214\nESCO: http://data.europa.eu/esco/occupation/1a9d99ba-4c08-4864-8f6a-1b0f2b4cf883\n\nA kért nap:\nÍgy értettem: jövő hét szerda délelőtt, 2026. december 23.\n\nInterjúkérdések:\n- figyelemmel kíséri a termőterületeket: Ön elmesélhetne egy olyan esetet, amikor a termőterületek állapotának figyelése során különösen fontos volt a részletekre való odafigyelés?\n- mezőgazdasági üzemekben felügyeli a higiénés eljárásokat: Leírhat egy konkrét helyzetet, amikor mezőgazdasági üzemben a higiénés eljárások felügyeletével sikerült elkerülni egy potenciális problémát?\n- termékeket tárol: Esetleg említhet egy olyan termék tárolási módszert, amelyet korábban alkalmazott, és miért volt ez hatékony?\n- trágyázást végez: Ön elmondhat egy helyzetet, amikor a trágyázás során a termés minőségét befolyásoló tényezőket figyelembe kellett vennie?\n12 kötelező készségről még nincs döntés, ezekre nem készült kérdés. Ha a CV sorai nem bizonyítják őket, a következő futásban azok is kapnak kérdést.\n\nJavasolt időpontok:\n- 2026. december 23. (szerda) 09:45–10:45 (Interjúztató A, Interjúztató B, Interjúztató C)\n\nMeghívó:\nA meghívót elküldtem. Nyugta: out_25bc97015911eb0e, 2026-12-16 21:04.",
+    "sections": [
+      {
+        "title": "Foglalkozás",
+        "text": "Név: kertész\nISCO-kód: 9214\nESCO: http://data.europa.eu/esco/occupation/1a9d99ba-4c08-4864-8f6a-1b0f2b4cf883"
+      },
+      {
+        "title": "A kért nap",
+        "text": "Így értettem: jövő hét szerda délelőtt, 2026. december 23."
+      },
+      {
+        "title": "Interjúkérdések",
+        "text": "- figyelemmel kíséri a termőterületeket: Ön elmesélhetne egy olyan esetet, amikor a termőterületek állapotának figyelése során különösen fontos volt a részletekre való odafigyelés?\n- mezőgazdasági üzemekben felügyeli a higiénés eljárásokat: Leírhat egy konkrét helyzetet, amikor mezőgazdasági üzemben a higiénés eljárások felügyeletével sikerült elkerülni egy potenciális problémát?\n- termékeket tárol: Esetleg említhet egy olyan termék tárolási módszert, amelyet korábban alkalmazott, és miért volt ez hatékony?\n- trágyázást végez: Ön elmondhat egy helyzetet, amikor a trágyázás során a termés minőségét befolyásoló tényezőket figyelembe kellett vennie?\n12 kötelező készségről még nincs döntés, ezekre nem készült kérdés. Ha a CV sorai nem bizonyítják őket, a következő futásban azok is kapnak kérdést."
+      },
+      {
+        "title": "Javasolt időpontok",
+        "text": "- 2026. december 23. (szerda) 09:45–10:45 (Interjúztató A, Interjúztató B, Interjúztató C)"
+      },
+      {
+        "title": "Meghívó",
+        "text": "A meghívót elküldtem. Nyugta: out_25bc97015911eb0e, 2026-12-16 21:04."
+      }
+    ],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": {
+    "type": "approval",
+    "alias": "A jelölt",
+    "draft": {
+      "subject": "Meghívó interjúra: kertész",
+      "body": "Tisztelt Jelentkező!\n\nSzeretnénk Önt interjúra meghívni a következő munkakörrel kapcsolatban: kertész.\n\nIdőpont: 2026. december 23. (szerda) 09:45–10:45\nInterjúztatók: Interjúztató A, Interjúztató B és Interjúztató C\nA helyszínről külön egyeztetünk.\n\nKérjük, jelezzen vissza, hogy az időpont megfelel-e Önnek.\n\nÜdvözlettel: a HR-csapat",
+      "draft_hash": "8bbdf360afbc58717f02417d37f3aee79b5a2a1048959746f3bac123e7ceb60c",
+      "recipient_placeholder": "[EMAIL_1]",
+      "slot": {
+        "start": "2026-12-23T09:45:00+01:00",
+        "end": "2026-12-23T10:45:00+01:00",
+        "participants": [
+          "Interjúztató A",
+          "Interjúztató B",
+          "Interjúztató C"
+        ]
+      }
+    },
+    "has_recipient": true,
+    "questions": [
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/70f89c90-0290-4fbb-a91a-d433a5f28b15",
+        "skill_label": "figyelemmel kíséri a termőterületeket",
+        "question": "Ön elmesélhetne egy olyan esetet, amikor a termőterületek állapotának figyelése során különösen fontos volt a részletekre való odafigyelés?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/5a8d4d8c-ff64-4f82-945e-ec6f56e05cbe",
+        "skill_label": "mezőgazdasági üzemekben felügyeli a higiénés eljárásokat",
+        "question": "Leírhat egy konkrét helyzetet, amikor mezőgazdasági üzemben a higiénés eljárások felügyeletével sikerült elkerülni egy potenciális problémát?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/f675d28f-9e1f-4938-ae49-c1d07f902fed",
+        "skill_label": "termékeket tárol",
+        "question": "Esetleg említhet egy olyan termék tárolási módszert, amelyet korábban alkalmazott, és miért volt ez hatékony?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/726629ad-29f1-4e46-9723-13c023ed43b4",
+        "skill_label": "trágyázást végez",
+        "question": "Ön elmondhat egy helyzetet, amikor a trágyázás során a termés minőségét befolyásoló tényezőket figyelembe kellett vennie?",
+        "source": "llm"
+      }
+    ],
+    "pending_count": 12,
+    "day_confirmation": "Így értettem: jövő hét szerda délelőtt, 2026. december 23.",
+    "slots": [
+      {
+        "start": "2026-12-23T09:45:00+01:00",
+        "end": "2026-12-23T10:45:00+01:00",
+        "participants": [
+          "Interjúztató A",
+          "Interjúztató B",
+          "Interjúztató C"
+        ]
+      }
+    ]
+  },
+  "occupation_essential_skills": [],
+  "interview_gate": {
+    "paused_at_approval": true,
+    "outbox_added_before_approval": 0
+  },
+  "approval_step": {
+    "approved": true,
+    "outbox_added": 1,
+    "final_status": "done"
+  },
+  "errors": [
+    {
+      "code": "constraint_mismatch",
+      "node": "prepare_interview",
+      "message": "A modell javaslata eltért az üzenettől, ezért az üzenet szövegét vettem figyelembe.",
+      "fatal": false
+    }
+  ],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 490,
+      "output_tokens": 57,
+      "queue_ms": 0,
+      "duration_ms": 14203,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 9055766000,
+      "eval_duration": 5136353000,
+      "load_duration": 984788
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 983,
+      "output_tokens": 377,
+      "queue_ms": 0,
+      "duration_ms": 55828,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 18626853000,
+      "eval_duration": 37187605000,
+      "load_duration": 1148930
+    },
+    {
+      "node": "prepare_interview",
+      "prompt_name": "interview_questions.v1",
+      "prompt_tokens": 268,
+      "output_tokens": 204,
+      "queue_ms": 0,
+      "duration_ms": 23060,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 4976406000,
+      "eval_duration": 18070282000,
+      "load_duration": 942303
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {
+    "eval-e1": {
+      "cv_id": "cv_06982a82360cfd99",
+      "alias": "A jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Összefoglaló"
+        },
+        {
+          "number": 6,
+          "text": "Nyolc éve dolgozom kertészetben, az utolsó négy évet egy dísznövény-faiskolában töltöttem. A munka nagy részét a szabadban végzem, és szeretem látni, ahogy egy tő a gondozásom alatt megerősödik. Tavasztól őszig szívesen vállalok hétvégi ügyeletet is."
+        },
+        {
+          "number": 7,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 8,
+          "text": "Hársfa Kertészeti Műhely, kertész (2019–2024)"
+        },
+        {
+          "number": 9,
+          "text": "Növényeket gondoz: a fóliasátrakban és a szabadföldi soroknál naponta végigjártam a töveket, öntöztem, és szóltam a vezetőnek, ha betegséget vagy kártevőt láttam."
+        },
+        {
+          "number": 10,
+          "text": "Növényeket metsz: ősszel és kora tavasszal a gyümölcsfák és a díszcserjék metszését végeztem, a nagyobb vágásfelületeket lezártam."
+        },
+        {
+          "number": 11,
+          "text": "Növényt szaporít: dugványozással és oltással évente körülbelül ezer új növényt neveltünk fel."
+        },
+        {
+          "number": 12,
+          "text": "Trágyázást végez: a talajvizsgálat eredménye alapján állapítottam meg, melyik táblára mennyi érett trágya kell, és én szórtam ki."
+        },
+        {
+          "number": 13,
+          "text": "Motoros fűkaszával, sövényvágóval és ágvágó ollóval dolgoztam, a pengéket hetente élesítettem."
+        },
+        {
+          "number": 14,
+          "text": "A vevők kérésére kiválasztottam a megfelelő növényt a napos vagy az árnyékos kertbe, és leírtam a gondozását."
+        },
+        {
+          "number": 15,
+          "text": "Kertbarát Egyesület, önkéntes (2016–2019)"
+        },
+        {
+          "number": 16,
+          "text": "Hétvégenként közösségi kertben segítettem, ahol zöldséget és fűszernövényt termesztettünk."
+        },
+        {
+          "number": 17,
+          "text": "Betakarítja a terményt: a paradicsomot és a paprikát kézzel szedtem, a sérült terméseket külön ládába tettem."
+        },
+        {
+          "number": 18,
+          "text": "Az új ágyásokat tavasszal felástam, a gyomot kiszedtem, a sorokat zsinórral kijelöltem."
+        },
+        {
+          "number": 19,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 20,
+          "text": "Kertész szakképesítés, Szegedi Szakképző Központ, 2016"
+        },
+        {
+          "number": 21,
+          "text": "B kategóriás jogosítvány, 2013 óta"
+        },
+        {
+          "number": 22,
+          "text": "Növényvédő szerek kezelői tanfolyam, érvényes"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        7,
+        19
+      ]
+    }
+  },
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T20:02:34.726705Z",
+      "ended_at": "2026-12-16T20:02:34.745289Z",
+      "elapsed_ms": 18,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T20:02:34.747228Z",
+      "ended_at": "2026-12-16T20:02:48.950474Z",
+      "elapsed_ms": 14205,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 490,
+          "output_tokens": 57,
+          "queue_ms": 0,
+          "duration_ms": 14203,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 9055766000,
+          "eval_duration": 5136353000,
+          "load_duration": 984788
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-16T20:02:48.953296Z",
+      "ended_at": "2026-12-16T20:02:49.021435Z",
+      "elapsed_ms": 68,
+      "llm_calls": []
+    },
+    {
+      "node": "select_occupation",
+      "started_at": "2026-12-16T20:02:49.042659Z",
+      "ended_at": "2026-12-16T20:02:49.052153Z",
+      "elapsed_ms": 9,
+      "llm_calls": []
+    },
+    {
+      "node": "assess_candidate",
+      "started_at": "2026-12-16T20:02:49.054136Z",
+      "ended_at": "2026-12-16T20:03:45.550526Z",
+      "elapsed_ms": 56500,
+      "llm_calls": [
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 983,
+          "output_tokens": 377,
+          "queue_ms": 0,
+          "duration_ms": 55828,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 18626853000,
+          "eval_duration": 37187605000,
+          "load_duration": 1148930
+        }
+      ]
+    },
+    {
+      "node": "prepare_interview",
+      "started_at": "2026-12-16T20:03:45.564635Z",
+      "ended_at": "2026-12-16T20:04:08.642440Z",
+      "elapsed_ms": 23077,
+      "llm_calls": [
+        {
+          "prompt_name": "interview_questions.v1",
+          "prompt_tokens": 268,
+          "output_tokens": 204,
+          "queue_ms": 0,
+          "duration_ms": 23060,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 4976406000,
+          "eval_duration": 18070282000,
+          "load_duration": 942303
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 94.093,
+  "question_sha256": "55397b6b6af85a563167ea322830631ac59cb3c395bc21de7f408623dbf4bfc9"
+}

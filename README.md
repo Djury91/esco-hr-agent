@@ -352,6 +352,8 @@ Wilson-intervallum áll.
 | Illesztés (D): átnézendő sor CV-nként | 21,2 | `docs/measurements/eval-f4.md` |
 | Maszkolatlan személyes adat a modellnek küldött szövegben | 0/83 (0,0%) [0,0; 4,4] | `docs/measurements/eval-f4.md` |
 | A három alapfutás kérdésenkénti ellenőrzései közül azonos | 153 | `docs/measurements/eval-f4.md` |
+| Interjú (E), javított mérő (T-51), mindhárom futás: az outbox üres a jóváhagyásig, jelölt nélkül nincs jóváhagyás és levél | 2/2 (100,0%) [34,2; 100,0] | `docs/measurements/eval-f4.md` |
+| Interjú (E), javított mérő: pontosan egy kérdés minden hiányzó (jelölt nélkül: kötelező) készséghez | 33/33 (100,0%) [89,6; 100,0] | `docs/measurements/eval-f4.md` |
 
 **A három alapfutás egyezik.** Mind a 153 kérdésenkénti ellenőrzés mindhárom futásban ugyanaz. Az
 intervallumok szélessége tehát a kis készletből jön, nem a futások zajából.
@@ -377,10 +379,10 @@ rendszeré egyedül.
 válaszírásban (A, B, E) rosszabb. Egy különbség intervalluma sem válik szét, a 16 kérdés nem dönti el.
 A termék modellje a `gemma3:4b-it-q4_K_M` marad.
 
-**Az interjú (E) három értéke a mérőeszköz hibája, nem a terméké.** A válasz a jóváhagyás után készül,
-a mérő viszont előtte olvassa. Jelölt nélkül a termék terv szerint nem készít meghívót, a mérő mégis
-jóváhagyást vár. A számok és a javítási javaslat a `docs/measurements/eval-f4.md`-ben, a döntés a
-STATUS Q190-ben.
+**Az interjú (E) mérése hibás volt; kijavítottuk és újramértük** (T-51, STATUS Q190). A régi mérő a
+választ a jóváhagyás előtt olvasta, pedig az csak utána készül. Jelölt nélkül is jóváhagyást várt, pedig
+a termék ilyenkor terv szerint nem készít meghívót. A javított mérővel a három gemma3-futás minden
+E-értéke teljesül. A qwen3 az egyik kérdésben nem ismeri fel a munkakört, ezért ott nem készül interjú.
 
 ## Teljesítmény
 
@@ -480,8 +482,9 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
   (κ = 0,85; `data/synthetic/eval/second_labelling/egyeztetes.md`). Az A, B, E és F goldja egy szerző
   olvasata, és hat kérdés foglalkozása a hangoláshoz használt fejlesztési benchmarkban is gold volt; az
   A és a B eredménye ezért inkább felső becslés.
-- **Az interjú-kategória (E) mérése hibás** három értékben: a mérő a választ a jóváhagyás előtt olvassa,
-  és jelölt nélkül is jóváhagyást vár. A javításról a felhasználó dönt (STATUS Q190).
+- **Az interjú-kategória (E) két forrásból.** A T-44 E-értékei a régi, hibás mérővel készültek. A
+  javított értékek a T-51 külön futásaiból jönnek (más kódverzióval); egy közös jelentés nincs. Az
+  interjú válaszában számozott hivatkozásjel nincs, ott a hivatkozás-ellenőrzés üresen teljesül.
 
 ## Jogi keret
 
