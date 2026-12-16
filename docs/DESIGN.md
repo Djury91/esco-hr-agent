@@ -439,7 +439,9 @@ alternatívákat is mutathassa. Foglalkozásnál a
 `plan` rövid munkakörnevét (`job_title`) vetjük össze a címkékkel, ezért a pontos egyezés egy hosszú
 álláshirdetésen is működik (STATUS Q45); az egyezést kód dönti el, nem a modell. Ha a `job_title` szavai (szótövezve)
 nincsenek benne a felhasználó üzenetében, a modell félreolvashatta a munkakört: ilyenkor a `select_occupation` pontos
-egyezésnél is visszakérdez (STATUS Q96).
+egyezésnél is visszakérdez (STATUS Q96). Az ilyen munkakörnév nem is pontos keresőkifejezés, csak javaslat
+(`proposed_terms`): akkor számít, ha a keresés is megtalálta a foglalkozását. Különben a modell tévedése (a valódi
+modellen CV mellett a prompt egyik példája, „recepciós”) a lista élére kerülne (T-52, STATUS Q198).
 
 ### 6.2 Miért így
 
@@ -527,7 +529,7 @@ Mindegyik tiszta függvény vagy egy befecskendezett tárolón dolgozik, így eg
 
 | Eszköz | Típus | Bemenet | Kimenet | Hibák |
 |---|---|---|---|---|
-| `search_esco` | visszakeresés (a RAG-algráf) | `query: str`, `kind`, `filter_uris: list[str] \| None`; `exact_terms` (a pontos egyezéshez: `job_title`, illetve a magyar és az angol kifejezés), `en_query` (az angol listának) | `RagResult` | nincs index → `ToolUnavailable` |
+| `search_esco` | visszakeresés (a RAG-algráf) | `query: str`, `kind`, `filter_uris: list[str] \| None`; `exact_terms` (a pontos egyezéshez: `job_title`, illetve a magyar és az angol kifejezés), `en_query` (az angol listának), `proposed_terms` (a modell javasolta, a felhasználó szövegében nem szereplő címke: csak akkor nevez meg fogalmat, ha a keresés is megtalálta; T-52, STATUS Q198) | `RagResult` | nincs index → `ToolUnavailable` |
 | `esco_lookup` | katalógus-lekérdezés | `uri: str` | `Occupation` vagy `Skill` (címkék, leírás, kötelező/opcionális készségek) | ismeretlen URI → `UnknownUri` |
 | `skill_gap` | **számítás** | `occupation_uri`, `confirmed_uris: set[str]`, `pending_uris: set[str]` | `SkillGapResult` (5.1): `essential_matched`, `essential_pending`, `essential_not_found`, ugyanez `optional_…`; `essential_coverage` (0–1, 3 tizedes), vagy `None`, ha van függő kötelező készség | ismeretlen foglalkozás → `UnknownUri`; ismeretlen készség-URI-k kihagyva és listázva. A gráf és az API a `gap_of_rows(…, complete=…)` burkolót hívja, amely félig olvasott CV-nél elveszi a számot (Q103) |
 | `compare_candidates` | **számítás** | jelöltenként `SkillGapResult` | sorrend a kötelező lefedettség szerint, holtversennyel; `None`, ha kettőnél kevesebb jelölt van, vagy bármelyiknél `None` a lefedettség | – |

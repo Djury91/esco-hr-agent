@@ -7,8 +7,8 @@
 | Méret | S (a kód), M a teljes újraméréssel |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-05, T-06, T-44 |
-| Állapot | open: a javításról a felhasználó dönt (Q198) |
-| Ág | – |
+| Állapot | in_progress |
+| Ág | `fix/t-52-munkakornev` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (`resolve_occupation`, `select_occupation`); STATUS Q96, Q136, Q198 |
 
 ## A hiba
@@ -47,28 +47,44 @@ Az első böngészős próba (2026-12-16 22:36–22:45, valódi modell, `docs/RE
 **Miért nem mérte az értékelés:** az A és B kategóriában (munkaköri leírás) nincs CV a munkamenetben. A C, D és E
 kérdéseiben van CV, de az üzenet kimondja a munkakört, és a tervező helyesen adja vissza.
 
-## Javaslat
+## A megoldás
 
-A modell javasol, a kód dönt (PRINCIPLES 2). A `resolve_occupation` a tervező munkakörnevét csak akkor adja
-pontos keresőkifejezésnek, ha az a maszkolt üzenetben szerepel. Ugyanezt a függvényt használja a Q96 is
-(`job_title_in_text`, ragozott alakkal). A prompt nem változik: egy prompt-csere külön mérést kérne, és a hibát a
-kódnak kell kizárnia, nem a modellnek.
+A modell javasol, a kód dönt (PRINCIPLES 2). A tervező munkakörneve két úton mehet a keresőbe:
 
-Nyitott kérdés a teszteknél: a `cv_match` és az `interview_prep` a tervező munkakörnevével keres (`_query`). Ha az
-üzenetben nincs munkakör (pl. a felület gyorsgombja: „Készítsd elő az interjút a kiválasztott foglalkozáshoz.”), a
-munkamenet foglalkozása a forrás. A teszt dönti el, hogy ott is kell-e ugyanez a szabály.
+- **Ha a szavai a felhasználó üzenetében vannak** (ragozva is, `job_title_in_text`, Q96), pontos
+  keresőkifejezés, ahogy eddig (`exact_terms`).
+- **Ha nincsenek benne,** csak javaslat (`proposed_terms`, új bemenete a `search_esco`-nak). Akkor nevez meg
+  foglalkozást, ha a keresés is megtalálta azt a foglalkozást. A „recepciós” a bolti eladó leírására nem volt a
+  keresés találatai között, ezért kiesik.
+
+**Miért nem az egyszerűbb szabály** (a Q198 első változata: üzenetben nem szereplő név sosem pontos kifejezés)?
+A tesztek mutatták meg: 15 meglévő teszt bukott tőle (14 API-teszt és egy CV-illesztési teszt). Mind egy
+munkakörnév nélküli leírást küld („Valakit keresek a konyhára, aki ételeket készít”), amelyre a tervező jogosan
+mondja, hogy „szakács”. Az egyszerű szabály ezt a jogos átfogalmazást is eldobná. A szűkebb szabály megtartja, ha a
+keresés egyetért vele. Így a régi T-06 AC-18 teszt változatlan maradt.
+
+A prompt nem változik: egy prompt-csere külön mérést kérne, és a hibát a kódnak kell kizárnia, nem a modellnek.
+
+**Nyitott, nem része a kártyának:** a `cv_match` és az `interview_prep` a tervező munkakörnevével keres (`_query`).
+Az értékelés C, D, E és F kérdéseiben a név mindig benne van az üzenetben; hibát itt nem láttunk.
 
 ## Elfogadási kritériumok
 
-- **AC-1:** Ha a tervező munkakörneve nincs a maszkolt üzenetben, nem pontos keresőkifejezés. Egy hamis tervezővel
-  („recepciós”) és a fenti üzenettel a kérdés első lehetősége a keresés első találata, és az ítélet nem `exact`.
-- **AC-2:** Az üzenetben szereplő (akár ragozott) munkakörnév továbbra is pontos keresőkifejezés; a meglévő tesztek
-  változatlanok.
-- **AC-3:** A „módosítom” (`reselect`) korábbi foglalkozása továbbra is pontos keresőkifejezés.
-- **AC-4:** A teljes `poe check` zöld.
-- **AC-5:** Az értékelés teljes újramérése a javított kóddal (`base-1`–`base-3` és `qwen3`, kb. 158 perc, 20%
+- **AC-1:** Ha a tervező munkakörneve nincs az üzenetben, és a keresés nem találta meg a foglalkozását, nem
+  nevez meg semmit. Az ítélet nem `exact`, a foglalkozás nincs a lehetőségek között, és a kérdés ugyanaz, mint
+  munkakörnév nélkül (`test_a_misread_title_that_the_search_did_not_find_is_no_exact_term`; a javítás előtt bukott).
+- **AC-2:** Az üzenetben szereplő (akár ragozott) munkakörnév pontos keresőkifejezés marad, akkor is, ha a keresés
+  nem találta meg (`test_a_title_in_the_message_is_an_exact_term_even_if_the_search_did_not_find_it`).
+- **AC-3:** Ha a keresés is megtalálta, a félreolvasott név a lista élére kerül, és a rendszer kérdez (a T-06
+  AC-18 tesztje változatlan). A „módosítom” (`reselect`) korábbi foglalkozása pontos keresőkifejezés marad.
+- **AC-4:** A `search_esco` szerződése az új, kulcsszavas `proposed_terms` paraméterrel bővül (alapérték: üres;
+  DESIGN 7); a szerződéses teszt ezt is ellenőrzi.
+- **AC-5:** A teljes `poe check` zöld.
+- **AC-6:** Az értékelés teljes újramérése a javított kóddal (`base-1`–`base-3` és `qwen3`, kb. 158 perc, 20%
   tartalékkal 190), összevetve a T-44 eredményeivel; az `eval-f4.md` és a README frissül.
-- **AC-6:** A böngészős próba ugyanazzal a lépéssorral: a kérdés első lehetősége a bolti eladó.
+- **AC-7:** A böngészős próba ugyanazzal a lépéssorral: a kérdésben nincs recepciós, az első lehetőség a bolti eladó.
+- **AC-8 (Q199):** A felület választóinak helyőrzője magyar, a naptárak és a kiemelt készségek választójában nincs
+  „Select all”, és a termék felületén nincs fejlesztői eszköztár (`--client.toolbarMode viewer`).
 
 ## Mellékes megfigyelések ugyanebből a próbából
 
@@ -88,3 +104,15 @@ munkamenet foglalkozása a forrás. A teszt dönti el, hogy ott is kell-e ugyane
 
 - 2026-12-16 22:50, vezénylő: a kártya a böngészős próba után. A próba szkriptje és képei a vezénylő
   munkamappájában vannak (nem része a repónak). A javításról és az újramérésről a felhasználó dönt (Q198).
+- 2026-12-16 23:00–23:55, vezénylő (a felhasználó döntése: Q198, Q199, „menjen most és utána mérd egész éjszaka”):
+  - **Teszt előbb:** két új gráfteszt (AC-1, AC-2). Az AC-1 az eredeti kóddal bukik, az AC-2 és a régi AC-18
+    zöld.
+  - **Első változat:** az egyszerű szabály (`job_title_in_text`). 15 meglévő teszt bukott tőle; mind jogos
+    átfogalmazásra épül (lásd fent). Ezért a szűkebb szabály lett a megoldás (`proposed_terms`); a régi tesztek
+    változatlanok. Egy CV-illesztési teszt (AC-14) profil-ágának a hamis kereső eddig semmit sem adott, ott a
+    kérdést csak a félreolvasott név hozta létre. Ez az ág most saját találatokat kap; a teszt elvárásai nem
+    változtak.
+  - **Q199:** magyar helyőrzők („Válassz egyet”, „Válassz egyet vagy többet”); `select_all=False` a két
+    többválasztósnál; `--client.toolbarMode viewer` a `Dockerfile`-ban. A Streamlit 1.68 paramétereit a
+    telepített változaton ellenőriztem. Teszt: `test_q199_…` és a Dockerfile CMD-tesztje; ezek a kód előtt
+    készültek, de bukó állapotban nem futtattam őket (a hiányzó helyőrzőn és kapcsolón nyilvánvalóan buknának).

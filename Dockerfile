@@ -51,4 +51,4 @@ ENV PYTHONPATH=/app/src \
     SAMPLE_CVS_DIR=/app/data/synthetic/cvs
 USER app
 EXPOSE 8501
-CMD ["streamlit", "run", "src/esco_hr_agent/ui/app.py", "--server.address", "0.0.0.0", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+CMD ["streamlit", "run", "src/esco_hr_agent/ui/app.py", "--server.address", "0.0.0.0", "--server.headless", "true", "--browser.gatherUsageStats", "false", "--client.toolbarMode", "viewer"]

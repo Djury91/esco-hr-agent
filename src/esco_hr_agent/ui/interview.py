@@ -80,6 +80,9 @@ def _render_calendars(client: ApiClient, data: UiData, enabled: bool) -> None:
         format_func=plain,
         key="interview-calendars",
         max_selections=MAX_CALENDARS,
+        placeholder=texts.PICK_MANY,
+        # "Select all" is English and would choose every calendar in one click (STATUS Q199)
+        select_all=False,
         help=texts.CALENDARS_HELP,
         disabled=not enabled,
     )
@@ -124,6 +127,8 @@ def _render_highlights(data: UiData, enabled: bool) -> None:
         format_func=lambda uri: plain(names[uri]),
         key=f"interview-highlights-{occupation.uri}",
         max_selections=MAX_HIGHLIGHTED,
+        placeholder=texts.PICK_MANY,
+        select_all=False,
         disabled=not enabled,
     )
     data.interview.highlighted = chosen
@@ -139,6 +144,7 @@ def _render_candidate(data: UiData, enabled: bool) -> None:
         texts.CANDIDATE_LABEL,
         list(aliases),
         index=None,
+        placeholder=texts.PICK_ONE,
         format_func=lambda cv_id: plain(aliases[cv_id]),
         key=f"interview-candidate-{'-'.join(aliases)}",
         disabled=not enabled,

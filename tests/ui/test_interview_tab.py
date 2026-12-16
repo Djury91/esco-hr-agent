@@ -185,6 +185,19 @@ def test_ac4_an_untouched_default_without_skills_sends_the_plain_button_body() -
     assert interview_body(api) == {"message": INTERVIEW_MESSAGE, "intent_hint": "interview_prep"}
 
 
+def test_q199_the_pickers_have_a_hungarian_placeholder_and_no_select_all() -> None:
+    """The first browser check (STATUS Q136, Q199) found Streamlit's own English "Choose options"
+    and "Select all" in these pickers; "Select all" also chose every calendar in one click."""
+    app = open_page(api_with(), cvs=2)
+
+    for label in ("Interjúztatói naptárak", "Kiemelt készségek (legfeljebb 5)"):
+        picker = selector(app, label)
+        assert picker.proto.placeholder == "Válassz egyet vagy többet"
+        assert not picker.proto.select_all
+    (pick,) = [s for s in app.sidebar.selectbox if s.label == "Az interjú jelöltje"]
+    assert pick.proto.placeholder == "Válassz egyet"
+
+
 def test_ac4_several_cvs_need_a_chosen_candidate_and_only_that_one_is_sent() -> None:
     api = api_with()
     app = open_page(api, cvs=2)

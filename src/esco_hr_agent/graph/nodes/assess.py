@@ -49,8 +49,16 @@ def _recording(search: SearchEsco, traces: list[RagTrace]) -> SearchEsco:
         *,
         exact_terms: Sequence[str] = (),
         en_query: str | None = None,
+        proposed_terms: Sequence[str] = (),
     ) -> RagResult:
-        result = await search(query, kind, filter_uris, exact_terms=exact_terms, en_query=en_query)
+        result = await search(
+            query,
+            kind,
+            filter_uris,
+            exact_terms=exact_terms,
+            en_query=en_query,
+            proposed_terms=proposed_terms,
+        )
         traces.append(result.trace)
         return result
 

@@ -227,6 +227,9 @@ def test_the_ui_starts_streamlit_headless_on_all_interfaces(stages: dict[str, St
         "true",
         "--browser.gatherUsageStats",
         "false",
+        # no developer toolbar ("Deploy") in the product (STATUS Q199)
+        "--client.toolbarMode",
+        "viewer",
     ]
 
 

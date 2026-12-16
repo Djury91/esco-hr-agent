@@ -10,7 +10,7 @@ import asyncio
 import dataclasses
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +49,7 @@ from support.extraction import answer, items, skill
 from support.graph import (
     AMBIGUOUS_MESSAGE,
     CV_MATCH_FEATURES,
+    DEFAULT_ORDER,
     MESSAGE_REF,
     PLAN,
     STRONG_ANSWER,
@@ -962,13 +963,18 @@ async def test_ac13_after_the_question_the_branch_runs_with_the_chosen_job_and_p
 
 
 def _job_rig(
-    catalogue: Catalogue, intent: str, plan_title: str, cases: Sequence[CvCase]
+    catalogue: Catalogue,
+    intent: str,
+    plan_title: str,
+    cases: Sequence[CvCase],
+    scripted: Mapping[str, Any] | None = None,
 ) -> GraphRig:
     return match_rig(
         catalogue,
         cases,
         plans=[plan_json(intent, plan_title)],
         extra_llm={REWRITE: [rewrite_json(["csillag"], ["star"])] * 2},
+        scripted=scripted,
     )
 
 
@@ -1000,7 +1006,11 @@ async def test_ac14_none_of_these_ends_like_the_job_profile_and_starts_no_extrac
     esco_catalogue: Catalogue,
 ) -> None:
     cases = _kitchens("alfa", "beta")
-    profile = _job_rig(esco_catalogue, "job_profile", JOB_TITLE, [])
+    # The job profile searches the whole message. Since T-52 (STATUS Q198) the title "szakács",
+    # which is not in the message, names the cook only when the search finds the cook too, so the
+    # profile needs hits of its own to reach the question.
+    hits = {AMBIGUOUS_MESSAGE.lower(): found(*DEFAULT_ORDER)}
+    profile = _job_rig(esco_catalogue, "job_profile", JOB_TITLE, [], scripted=hits)
     match = _job_rig(esco_catalogue, "cv_match", JOB_TITLE, cases)
     pairs: list[tuple[GraphRig, dict[str, Any]]] = [
         (profile, {}),

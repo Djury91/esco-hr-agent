@@ -203,6 +203,15 @@ class RagNodes:
         english = state["en_query"]
         texts = [state["query"], *([english] if english else []), *state["exact_terms"]]
         labelled, preferred = label_matches(self.catalogue, kind, texts, filter_uris)
+        proposed = state.get("proposed_terms", ())
+        if proposed:
+            # A label the model proposed and the user did not write names a concept only when
+            # the search found that concept too; else a model's guess (on the real model even an
+            # example of its prompt) would head the list as an exact label (STATUS Q198; T-52).
+            found_uris = frozenset(item.uri for item in state["candidates"])
+            more, more_preferred = label_matches(self.catalogue, kind, proposed, filter_uris)
+            labelled |= more & found_uris
+            preferred |= more_preferred & found_uris
         graded = grade(
             kind=kind,
             hits=state["candidates"],

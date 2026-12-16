@@ -345,6 +345,9 @@ DURATION_LABEL = "Az interjú hossza (perc)"
 HIGHLIGHT_LABEL = "Kiemelt készségek (legfeljebb 5)"
 HIGHLIGHT_NEEDS_OCCUPATION = "A kiemelt készségek a kiválasztott foglalkozás kötelező készségei."
 CANDIDATE_LABEL = "Az interjú jelöltje"
+# Streamlit's own placeholders are English ("Choose options"); STATUS Q199.
+PICK_MANY = "Válassz egyet vagy többet"
+PICK_ONE = "Válassz egyet"
 CANDIDATE_NEEDED = "Több önéletrajz van feltöltve: válaszd ki, kiről szóljon az interjú."
 
 INTERVIEW_TAB = "Interjú"
