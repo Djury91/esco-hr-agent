@@ -124,4 +124,14 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
 
 ## Napló
 
-- (üres)
+- **2026-12-16, implementáló (részleges szállítás):** a `tests/docs/test_readme.py` (32 teszt, előbb írva) és a
+  `README.md` kész az AC-1–5, AC-7–13 pontokra. **Nyitott:** az AC-6 (a `docs/measurements/eval-f4.md` még nincs;
+  a README-ben csak a szakaszcím és egy helyőrző-mondat áll, értékelési szám nincs, a tesztje nincs megírva; a
+  `PENDING_FILES` a tesztben az `eval-f4.md`-t engedi, az AC-6 kiveszi) és az AC-14 (a tiszta klónos próba,
+  `docs/README-ellenorzes.md`, a vezénylő péntek). Az AC-13 számtáblázata a Teljesítmény szakaszban van, minden
+  sor a `docs/measurements/loadtest.md` vagy az `ingest.md` megnevezett számait idézi; a modellválasztás számai
+  az ADR-007-ből jönnek, nem a méréseket tartalmazó mappából. A `use_mmap` alapértelmezéssé tétele a T-50 dolga,
+  a README nem állítja késznek. Tesztek: `uv run pytest tests/docs/test_readme.py` 32 zöld; ruff és mypy tiszta.
+  A teljes `poe check`-et a vezénylő futtatja. **Leggyengébb pont:** az AC-10 tiltott-szó tesztje nem tartalmaz
+  megnevezett volt munkáltatót (a nevet a repóba sem írom), csak a `private/`, `.env` és személyesadat-mintákat
+  keresi; ha van tiltott névlista, a vezénylő adja meg, hogy a teszt hash-ekkel ellenőrizhesse.
