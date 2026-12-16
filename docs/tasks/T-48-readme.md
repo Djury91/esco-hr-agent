@@ -135,3 +135,5 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   A teljes `poe check`-et a vezénylő futtatja. **Leggyengébb pont:** az AC-10 tiltott-szó tesztje nem tartalmaz
   megnevezett volt munkáltatót (a nevet a repóba sem írom), csak a `private/`, `.env` és személyesadat-mintákat
   keresi; ha van tiltott névlista, a vezénylő adja meg, hogy a teszt hash-ekkel ellenőrizhesse.
+
+- 2026-12-16, vezénylő (átnézés): a README négy pontja javítva. (1) A `warm-cache` parancsa `docker compose run --build --rm warm-cache` (a CLAUDE.md alakja; a kártya AC-8-a `--build` nélkül írja, akkor egy régi kép futhat), a teszt ezt keresi. (2) A „Lassú CPU-n” korlát a DESIGN 20.1 tervbecslése (2 perc, 6,5 perc) helyett a mért időt közli: a T3-ban `cv_skills` átlag 69,8 s, `cv_match` 3 CV-vel 172,0 s; a szám a teljesítmény-táblában, forrással. (3) Az O1 szövegében a „másfél-két és fél perc” helyett a kontrollok mért 150–157 s-a. (4) A κ = 0,47 az M1 fejlesztési készlet (12 CV) vak második címkézése (ADR-013), nem az értékelés goldja; a README ezt most kimondja.

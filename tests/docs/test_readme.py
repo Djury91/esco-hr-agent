@@ -195,7 +195,7 @@ def test_the_install_section_has_prerequisites_steps_mock_mode_and_profiles() ->
         "8 GB",
         "docker compose run --build --rm ingest",
         "docker compose up --build",
-        "docker compose run --rm warm-cache",
+        "docker compose run --build --rm warm-cache",  # CLAUDE.md: never a stale image
         "compose.mock.yaml",
         "HW_PROFILE",
         "127.0.0.1:8501",

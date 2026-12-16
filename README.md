@@ -39,7 +39,7 @@ A rendszer **döntéstámogató**. Jelöltet nem utasít el, a döntést mindig 
 
 ```bash
 docker compose run --build --rm ingest      # egyszer: letölti a beágyazót, megépíti az indexeket
-docker compose run --rm warm-cache          # nem kötelező: a bemutató CV-k készségeit előre kinyeri
+docker compose run --build --rm warm-cache  # nem kötelező: a bemutató CV-k készségeit előre kinyeri
 docker compose up --build
 ```
 
@@ -345,6 +345,7 @@ CV-készségek, 10% interjú-előkészítés, 5% hatókörön kívüli kérés.
 |---|---|---|
 | Mock háttér, egy kérés egyszerre, kérésidő p50 / p95 (s) | 0,3 / 1,8 | `docs/measurements/loadtest.md` |
 | Valódi modell, kinyerési gyorsítótár nélkül (T3, 50 kérés), p50 / p95 (s) | 59,1 / 191,5 | `docs/measurements/loadtest.md` |
+| Valódi modell, gyorsítótár nélkül (T3), átlagos kérésidő: egy CV készségei (`cv_skills`) / három CV illesztése (`cv_match`) (s) | 69,8 / 172,0 | `docs/measurements/loadtest.md` |
 | Valódi modell, melegített gyorsítótárral (T4, 50 kérés), p50 / p95 (s) | 14,7 / 46,7 | `docs/measurements/loadtest.md` |
 | A modell idejéből a decode aránya (T3, %) | 58,9 | `docs/measurements/loadtest.md` |
 | O1, azonos 10 kérés, kontrollhoz mérve: átlagos kérésidő (s) | 56,1 → 28,0 (-50,1%) | `docs/measurements/loadtest.md` |
@@ -364,7 +365,7 @@ párhuzamosság nem ad átvitelt (**O5: mérve, elvetve**): a kérések az Ollam
 - **O1, a kinyerési gyorsítótár.** Ugyanazon a 10 kérésen, ugyanazon a napon futott kontrollokhoz
   mérve a kérések ideje felére csökken, az illesztésé szinte a tizedére. A hatás a **legjobb eset**:
   csak a `warm-cache` által előmelegített CV-kre igaz. Egy új, feltöltött CV első kinyerése mindig
-  hideg, és a kontrollokon kb. másfél-két és fél percig tart. Ezért a `warm-cache` a telepítés része.
+  hideg: egy háromCV-s illesztés a kontrollokon kb. 150–157 s. Ezért a `warm-cache` a telepítés része.
 - **O2, a prompt-előtag gyorsítótár** (`LLAMA_ARG_CACHE_RAM=1024`): **kikapcsolva marad**. A nyereség
   a táblázat szerint kisebb a döntési szabály 15%-os küszöbénél (ADR-012), a VM cserehelye nő, és a
   kimenet megváltozik, pedig a hőmérséklet 0.
@@ -387,8 +388,9 @@ használ, a futás ettől még lefut. A DESIGN 12.2 első tartaléklépése a `u
 
 A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
 
-- **Lassú CPU-n.** Egy új CV feldolgozása kb. 2 perc, három CV-s illesztés kb. 6,5 perc a megerősítési
-  listáig. Kezelés: gyorsítótár, kevés hívás, kiírt becsült idő.
+- **Lassú CPU-n.** Hideg gyorsítótárral egy CV készségeinek kinyerése átlagosan kb. egy perc, három CV
+  illesztése a megerősítési listáig kb. három perc (a hat bemutató CV-vel mérve, lásd a Teljesítmény
+  táblázatát); hosszabb CV-vel több. Kezelés: gyorsítótár, kevés hívás, kiírt becsült idő.
 - **A rendszer nem talál meg mindent.** A megerősítési listára nem kerül minden meglévő kötelező
   készség. Kezelés: a „nem találtam rá bizonyítékot” megfogalmazás, kézi megjelölés, interjúkérdés
   minden ilyen készségre.
@@ -400,9 +402,10 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
   nincs garancia, amely arra épül, hogy a modell kétszer ugyanazt írja; a garanciák kódból jönnek.
 - **A foglalkozás-keresés hit@3 célja** (legalább 80%) valószínűleg nem teljesül: már a hit@5 alapvonal
   is alatta van. A célt nem lazítottuk; az eredményt a `docs/measurements/eval-f4.md` közli majd.
-- **Kevés és szintetikus az adat.** Egy szerző írta a CV-ket és a hirdetéseket; a két címkéző egyezése
-  közepes (κ = 0,47). A mért minőség valódi önéletrajzokra nem vihető át. Valódi felhasználói vizsgálat
-  nem volt.
+- **Kevés és szintetikus az adat.** A CV-ket, a CV-kifejezéseket és a hirdetéseket egy szerző írta. A
+  fejlesztési mérés (M1, 12 CV) vak második címkézésében a két címkéző egyezése közepes volt (κ = 0,47,
+  [ADR-013](docs/adr/013-cv-keszsegkinyeres-es-illesztes.md)). A mért minőség valódi önéletrajzokra nem
+  vihető át. Valódi felhasználói vizsgálat nem volt.
 - **A maszkolás és a védett adatok kivétele nem tökéletes** (T-14, T-15). A maszkolás szabályalapú, egy
   lista nélküli név folyó szövegben átcsúszhat. Új, hétköznapi mondatokon kb. minden negyedik védett
   adat bent maradt; a számok a két kártya naplójában vannak. Ezért csak szintetikus CV van a
