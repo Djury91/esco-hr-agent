@@ -1,0 +1,1757 @@
+{
+  "question_id": "C2",
+  "category": "C",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "cv_skills",
+    "job_title": null,
+    "target_candidate": "cv_2c5e2d3657e3b752",
+    "constraints": null,
+    "subtasks": [
+      "A jelölt készségeinek kinyerése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "állatgondozás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatgondozás",
+            "hu": "állatgondozás",
+            "en": "animal care"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01",
+              "label": "eligazítást tart az állatgondozással kapcsolatban",
+              "lang": "hu",
+              "cos": 0.89308107
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/98302ca2-4c6e-4e2b-bb4a-c2303af8546e",
+              "label": "tanácsot ad az állatok tartós gondozásával kapcsolatban",
+              "lang": "hu",
+              "cos": 0.8910138
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3bd457e2-42cd-4415-978e-68ce47cc766d",
+              "label": "kórházban kezelt állatok gondozása",
+              "lang": "hu",
+              "cos": 0.8894792
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a0ce60da-9e93-4fc8-9ada-35bbe5247d07",
+              "label": "állatgondozási stratégiákat dolgoz ki",
+              "lang": "hu",
+              "cos": 0.88764155
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e5467142-5fb1-4dba-a288-120d5b3d22ea",
+              "label": "követi az ügyfél állatgondozási programját",
+              "lang": "hu",
+              "cos": 0.88550496
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.170996Z",
+          "ended_at": "2026-12-16T17:54:08.171040Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.172685Z",
+          "ended_at": "2026-12-16T17:54:08.223597Z",
+          "elapsed_ms": 50,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.224769Z",
+          "ended_at": "2026-12-16T17:54:08.243910Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok táplálása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok táplálása",
+            "hu": "állatok táplálása",
+            "en": "animal feeding"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e",
+              "label": "állatokat táplál",
+              "lang": "hu",
+              "cos": 0.9045386
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/43965b8b-327f-425f-a370-75336f2e2a6f",
+              "label": "nyomon követi az akvakultúra táplálkozási magatartását",
+              "lang": "hu",
+              "cos": 0.87217855
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a",
+              "label": "az állatok tanítása",
+              "lang": "hu",
+              "cos": 0.87815475
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/aa3b806d-1ea6-49f9-ae8b-b30bb66f3b36",
+              "label": "az állatok testhelyzetei",
+              "lang": "hu",
+              "cos": 0.87452805
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/1f20a6f9-7f2e-42cb-8ff5-7f11a603a3f8",
+              "label": "állatokon eutanáziát végez",
+              "lang": "hu",
+              "cos": 0.875159
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.247764Z",
+          "ended_at": "2026-12-16T17:54:08.247813Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.250698Z",
+          "ended_at": "2026-12-16T17:54:08.292734Z",
+          "elapsed_ms": 42,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.293961Z",
+          "ended_at": "2026-12-16T17:54:08.319938Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok elsősegélyezése",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok elsősegélyezése",
+            "hu": "állatok elsősegélyezése",
+            "en": "first aid for animals"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/02bf9522-bd6e-4482-be03-1827483be21a",
+              "label": "állatok számára nyújtott elsősegély",
+              "lang": "hu",
+              "cos": 0.91929364
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/546aaf54-8f69-4573-837c-b60e00327edc",
+              "label": "elsősegélyt nyújt állatoknak",
+              "lang": "hu",
+              "cos": 0.9134438
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8dc99c09-2f10-4096-92a7-54cb7497bb71",
+              "label": "lábadozó állatokat ápol",
+              "lang": "hu",
+              "cos": 0.8830333
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/db410704-2b73-4a0c-9cfe-4eee764b1dda",
+              "label": "állatok örökbefogadását segíti elő",
+              "lang": "hu",
+              "cos": 0.8793219
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58",
+              "label": "elsősegély",
+              "lang": "hu",
+              "cos": 0.87957704
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.323762Z",
+          "ended_at": "2026-12-16T17:54:08.323818Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.325246Z",
+          "ended_at": "2026-12-16T17:54:08.362689Z",
+          "elapsed_ms": 37,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.363868Z",
+          "ended_at": "2026-12-16T17:54:08.389617Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatkiképzés",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatkiképzés",
+            "hu": "állatkiképzés",
+            "en": "animal training"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3",
+              "label": "állatkiképzést végez",
+              "lang": "hu",
+              "cos": 0.9057082
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/79dd169b-286e-4ff5-be78-e15cb62236b7",
+              "label": "állatokat választ ki képzésre",
+              "lang": "hu",
+              "cos": 0.88512504
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a",
+              "label": "az állatok tanítása",
+              "lang": "hu",
+              "cos": 0.8747769
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/460e8818-6b57-4187-b60e-1605a7bb5a85",
+              "label": "képzési programokat hoz létre állatok számára",
+              "lang": "hu",
+              "cos": 0.87190664
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3195829f-34e5-4509-a26c-eb8c7fbb1056",
+              "label": "képzési programokat hoz létre egyének és állatok számára",
+              "lang": "hu",
+              "cos": 0.86882365
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.394586Z",
+          "ended_at": "2026-12-16T17:54:08.394689Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.396320Z",
+          "ended_at": "2026-12-16T17:54:08.431978Z",
+          "elapsed_ms": 35,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.433982Z",
+          "ended_at": "2026-12-16T17:54:08.459991Z",
+          "elapsed_ms": 26,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok környezetének tisztítása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok környezetének tisztítása",
+            "hu": "állatok környezetének tisztítása",
+            "en": "cleaning animal enclosures"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/8e58bdac-83de-4297-a5e6-3dd6c803dea0",
+              "label": "megtisztítja az állati testrészeket",
+              "lang": "hu",
+              "cos": 0.8875987
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4da0e0d2-21e8-4018-98ac-2d1637e2f362",
+              "label": "állatizsír‑tisztítás folyamata",
+              "lang": "hu",
+              "cos": 0.8832325
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb",
+              "label": "állatokat ápol",
+              "lang": "hu",
+              "cos": 0.8710312
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f",
+              "label": "higiénikusan tartja az állatok szálláshelyét",
+              "lang": "hu",
+              "cos": 0.8825064
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/661f929f-3874-4841-903a-e9d3d3f7f5e2",
+              "label": "az állatok környezetének gazdagítása",
+              "lang": "hu",
+              "cos": 0.87982094
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.464018Z",
+          "ended_at": "2026-12-16T17:54:08.464079Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.465970Z",
+          "ended_at": "2026-12-16T17:54:08.506881Z",
+          "elapsed_ms": 40,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.508130Z",
+          "ended_at": "2026-12-16T17:54:08.529986Z",
+          "elapsed_ms": 21,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állat egészségének figyelése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állat egészségének figyelése",
+            "hu": "állat egészségének figyelése",
+            "en": "animal health monitoring"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089",
+              "label": "figyelemmel kíséri az állatok jólétét",
+              "lang": "hu",
+              "cos": 0.91574776
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/55dda75d-698c-4c10-9984-8c4538fcc957",
+              "label": "állatok gondozása során ügyel az egészségre és a biztonságra",
+              "lang": "hu",
+              "cos": 0.8949757
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604",
+              "label": "az állat megfelelő tartásával kapcsolatban tanácsot ad",
+              "lang": "hu",
+              "cos": 0.89184964
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6e1afa70-3055-4e71-8b56-628d77dcb3ed",
+              "label": "figyelemmel kíséri a kórházi ellátásban részesülő állatok állapotát",
+              "lang": "hu",
+              "cos": 0.89908427
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c178e14b-c76c-42bd-9e00-4db4e4d4ead2",
+              "label": "ellenőrzi az állatjóléti menedzsmentet",
+              "lang": "hu",
+              "cos": 0.9105263
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.534013Z",
+          "ended_at": "2026-12-16T17:54:08.534071Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.535565Z",
+          "ended_at": "2026-12-16T17:54:08.572546Z",
+          "elapsed_ms": 36,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.574717Z",
+          "ended_at": "2026-12-16T17:54:08.594359Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állat betegségeinek felismerése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állat betegségeinek felismerése",
+            "hu": "állat betegségeinek felismerése",
+            "en": "recognizing animal illnesses"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b",
+              "label": "az állatbetegségek jelei",
+              "lang": "hu",
+              "cos": 0.8926242
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3fcc2323-b90f-4eeb-9640-0f8742034117",
+              "label": "állatokat vizsgál",
+              "lang": "hu",
+              "cos": 0.8989339
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f40f94f2-1d6d-47db-8005-11e0d7cc8d2e",
+              "label": "zoonózisos betegségek",
+              "lang": "hu",
+              "cos": 0.877677
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5cfd2965-ea80-4d1d-a6d6-9ac5c6af6073",
+              "label": "felméri az állatok állapotát",
+              "lang": "hu",
+              "cos": 0.89944553
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/ef52e108-b20e-415c-ae1b-8dcc50a47a6b",
+              "label": "hobbiállat‑betegségek",
+              "lang": "hu",
+              "cos": 0.8909502
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:08.598385Z",
+          "ended_at": "2026-12-16T17:54:08.598445Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:08.600676Z",
+          "ended_at": "2026-12-16T17:54:08.632956Z",
+          "elapsed_ms": 32,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:08.633895Z",
+          "ended_at": "2026-12-16T17:54:09.571954Z",
+          "elapsed_ms": 940,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok naponta történő mozgásának biztosítása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok naponta történő mozgásának biztosítása",
+            "hu": "állatok naponta történő mozgásának biztosítása",
+            "en": "daily animal exercise"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/0e9fbf47-0cec-4d82-97f9-12a3334819fe",
+              "label": "irányítja az állatok mozgását",
+              "lang": "hu",
+              "cos": 0.8813031
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/ac223703-4984-4c98-a579-33dacd0e14c0",
+              "label": "állatok számára mozgásgyakorlatokat vezet be",
+              "lang": "hu",
+              "cos": 0.8843204
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e",
+              "label": "állatokat táplál",
+              "lang": "hu",
+              "cos": 0.8725155
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/55dda75d-698c-4c10-9984-8c4538fcc957",
+              "label": "állatok gondozása során ügyel az egészségre és a biztonságra",
+              "lang": "hu",
+              "cos": 0.8798291
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a7445303-2d79-4dd6-b3a3-f46bd3e2de0d",
+              "label": "háziállatokra felügyel",
+              "lang": "hu",
+              "cos": 0.88242483
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.575637Z",
+          "ended_at": "2026-12-16T17:54:09.575681Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.576882Z",
+          "ended_at": "2026-12-16T17:54:09.611231Z",
+          "elapsed_ms": 34,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.612030Z",
+          "ended_at": "2026-12-16T17:54:09.628787Z",
+          "elapsed_ms": 16,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok szállítása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok szállítása",
+            "hu": "állatok szállítása",
+            "en": "animal transport"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b",
+              "label": "állatok szállításában segít",
+              "lang": "hu",
+              "cos": 0.9074835
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a28b6c54-f452-41e6-b5b2-60fd6244310e",
+              "label": "állatok szállítását irányítja",
+              "lang": "hu",
+              "cos": 0.9056362
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/064565c0-4a4c-4a1f-b014-09227ffd5a9f",
+              "label": "berakja az állatokat szállításhoz",
+              "lang": "hu",
+              "cos": 0.90384436
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0f4c6e98-2eea-4e45-931d-c20a27f8f327",
+              "label": "állatszállításra vonatkozó jogszabályok",
+              "lang": "hu",
+              "cos": 0.8957542
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5bb28770-52a9-4a1a-8299-30a969495c47",
+              "label": "az állatoknak megfelelő körülményeket biztosít a szállítás során",
+              "lang": "hu",
+              "cos": 0.9008561
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.632602Z",
+          "ended_at": "2026-12-16T17:54:09.632649Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.634127Z",
+          "ended_at": "2026-12-16T17:54:09.667889Z",
+          "elapsed_ms": 33,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.668744Z",
+          "ended_at": "2026-12-16T17:54:09.685755Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állat-őrizőkkel való kommunikáció",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állat-őrizőkkel való kommunikáció",
+            "hu": "állat-őrizőkkel való kommunikáció",
+            "en": "animal owner communication"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/6be60dda-a0d8-490e-9d24-df7c7003d41f",
+              "label": "állatorvosi tanácsadást tart",
+              "lang": "hu",
+              "cos": 0.8800247
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b9636ea8-c1f6-4991-81e7-4ad1ab99f9cc",
+              "label": "jogi eljárásokhoz állatokkal kapcsolatos információkat nyújt",
+              "lang": "hu",
+              "cos": 0.8683295
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/db410704-2b73-4a0c-9cfe-4eee764b1dda",
+              "label": "állatok örökbefogadását segíti elő",
+              "lang": "hu",
+              "cos": 0.8690275
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/dcf81972-ccc9-4e42-b2e8-7cfd9ac8eb67",
+              "label": "kapcsolatot tart az állatvédelmi hivatalokkal",
+              "lang": "hu",
+              "cos": 0.86440945
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a",
+              "label": "az állatok tanítása",
+              "lang": "hu",
+              "cos": 0.85892266
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.688983Z",
+          "ended_at": "2026-12-16T17:54:09.689033Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.690428Z",
+          "ended_at": "2026-12-16T17:54:09.723168Z",
+          "elapsed_ms": 32,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.724037Z",
+          "ended_at": "2026-12-16T17:54:09.741823Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok étrendjeinek tervezése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok étrendjeinek tervezése",
+            "hu": "állatok étrendjeinek tervezése",
+            "en": "animal diet planning"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/a47c1dc1-1a03-4803-8ede-f1492a0cfce5",
+              "label": "megtervezi a betegek étrendjét",
+              "lang": "hu",
+              "cos": 0.88102436
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f2839e69-8a96-4981-908e-01754890f82c",
+              "label": "takarmány használatával étrendet határoz meg állatok számára",
+              "lang": "hu",
+              "cos": 0.8912542
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6b69101a-0e51-45c6-a7e5-5a60a1c85da0",
+              "label": "étrendek összeállítása",
+              "lang": "hu",
+              "cos": 0.87273216
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/85d25fab-148b-461a-93bd-0dabb4cb4dc2",
+              "label": "megtervezi az állatok fizikai rehabilitációját",
+              "lang": "hu",
+              "cos": 0.8903751
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/769d124a-cdd7-4fb5-950f-c724a7b7971c",
+              "label": "terveket dolgoz ki az állatok nemkívánatos viselkedésének kezelésére",
+              "lang": "hu",
+              "cos": 0.886576
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.745096Z",
+          "ended_at": "2026-12-16T17:54:09.745144Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.746621Z",
+          "ended_at": "2026-12-16T17:54:09.778764Z",
+          "elapsed_ms": 32,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.779708Z",
+          "ended_at": "2026-12-16T17:54:09.797149Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok szálláskártyáinak kitöltése",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok szálláskártyáinak kitöltése",
+            "hu": "állatok szálláskártyáinak kitöltése",
+            "en": "filling out animal accommodation forms"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/e855e93f-654b-495b-aaa9-aaa7998938a1",
+              "label": "állatorvosi pácienseket kezel",
+              "lang": "hu",
+              "cos": 0.8509823
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f",
+              "label": "higiénikusan tartja az állatok szálláshelyét",
+              "lang": "hu",
+              "cos": 0.84655976
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb",
+              "label": "állatokat ápol",
+              "lang": "hu",
+              "cos": 0.8423484
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e",
+              "label": "állatokat táplál",
+              "lang": "hu",
+              "cos": 0.8372962
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/db410704-2b73-4a0c-9cfe-4eee764b1dda",
+              "label": "állatok örökbefogadását segíti elő",
+              "lang": "hu",
+              "cos": 0.8417103
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.800547Z",
+          "ended_at": "2026-12-16T17:54:09.800603Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.802206Z",
+          "ended_at": "2026-12-16T17:54:09.835948Z",
+          "elapsed_ms": 33,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.836868Z",
+          "ended_at": "2026-12-16T17:54:09.856101Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állat egészségének megfigyelése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állat egészségének megfigyelése",
+            "hu": "állat egészségének megfigyelése",
+            "en": "animal health observation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604",
+              "label": "az állat megfelelő tartásával kapcsolatban tanácsot ad",
+              "lang": "hu",
+              "cos": 0.8837435
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089",
+              "label": "figyelemmel kíséri az állatok jólétét",
+              "lang": "hu",
+              "cos": 0.9021759
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/55dda75d-698c-4c10-9984-8c4538fcc957",
+              "label": "állatok gondozása során ügyel az egészségre és a biztonságra",
+              "lang": "hu",
+              "cos": 0.87832046
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6e1afa70-3055-4e71-8b56-628d77dcb3ed",
+              "label": "figyelemmel kíséri a kórházi ellátásban részesülő állatok állapotát",
+              "lang": "hu",
+              "cos": 0.88594574
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c178e14b-c76c-42bd-9e00-4db4e4d4ead2",
+              "label": "ellenőrzi az állatjóléti menedzsmentet",
+              "lang": "hu",
+              "cos": 0.8951347
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.859634Z",
+          "ended_at": "2026-12-16T17:54:09.859684Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.861323Z",
+          "ended_at": "2026-12-16T17:54:09.891738Z",
+          "elapsed_ms": 30,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.892611Z",
+          "ended_at": "2026-12-16T17:54:09.910156Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok környezetének karbantartása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok környezetének karbantartása",
+            "hu": "állatok környezetének karbantartása",
+            "en": "animal enclosure maintenance"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f",
+              "label": "higiénikusan tartja az állatok szálláshelyét",
+              "lang": "hu",
+              "cos": 0.8983189
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/41730268-d97a-42dd-b6e0-b117d9432eb5",
+              "label": "állatok számára élménydús környezetet biztosít",
+              "lang": "hu",
+              "cos": 0.88437355
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/661f929f-3874-4841-903a-e9d3d3f7f5e2",
+              "label": "az állatok környezetének gazdagítása",
+              "lang": "hu",
+              "cos": 0.8786549
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/aa3b806d-1ea6-49f9-ae8b-b30bb66f3b36",
+              "label": "az állatok testhelyzetei",
+              "lang": "hu",
+              "cos": 0.86531943
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/41ad35e8-8978-4f97-b420-971dc534a275",
+              "label": "gondoskodik az állatok jólétéről a levágáshoz kapcsolódó folyamatok során",
+              "lang": "hu",
+              "cos": 0.8826976
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.913379Z",
+          "ended_at": "2026-12-16T17:54:09.913426Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.914822Z",
+          "ended_at": "2026-12-16T17:54:09.948687Z",
+          "elapsed_ms": 33,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:09.949746Z",
+          "ended_at": "2026-12-16T17:54:09.969069Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatok érdekei",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatok érdekei",
+            "hu": "állatok érdekei",
+            "en": "animal welfare"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/03d93bf5-3c09-489c-a0d7-a895b068041a",
+              "label": "állatokat ment",
+              "lang": "hu",
+              "cos": 0.8721397
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f022949a-39bf-4f54-978e-3d5fa8dd19d9",
+              "label": "az állatok viselkedése",
+              "lang": "hu",
+              "cos": 0.8766507
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a",
+              "label": "az állatok tanítása",
+              "lang": "hu",
+              "cos": 0.8710575
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604",
+              "label": "az állat megfelelő tartásával kapcsolatban tanácsot ad",
+              "lang": "hu",
+              "cos": 0.8663907
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/55dda75d-698c-4c10-9984-8c4538fcc957",
+              "label": "állatok gondozása során ügyel az egészségre és a biztonságra",
+              "lang": "hu",
+              "cos": 0.8652947
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:09.972682Z",
+          "ended_at": "2026-12-16T17:54:09.972731Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:09.974490Z",
+          "ended_at": "2026-12-16T17:54:10.004334Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:10.005237Z",
+          "ended_at": "2026-12-16T17:54:10.025632Z",
+          "elapsed_ms": 20,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "állatgondozás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "állatgondozás",
+            "hu": "állatgondozás",
+            "en": "animal care"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01",
+              "label": "eligazítást tart az állatgondozással kapcsolatban",
+              "lang": "hu",
+              "cos": 0.89308107
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/98302ca2-4c6e-4e2b-bb4a-c2303af8546e",
+              "label": "tanácsot ad az állatok tartós gondozásával kapcsolatban",
+              "lang": "hu",
+              "cos": 0.8910138
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3bd457e2-42cd-4415-978e-68ce47cc766d",
+              "label": "kórházban kezelt állatok gondozása",
+              "lang": "hu",
+              "cos": 0.8894792
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a0ce60da-9e93-4fc8-9ada-35bbe5247d07",
+              "label": "állatgondozási stratégiákat dolgoz ki",
+              "lang": "hu",
+              "cos": 0.88764155
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e5467142-5fb1-4dba-a288-120d5b3d22ea",
+              "label": "követi az ügyfél állatgondozási programját",
+              "lang": "hu",
+              "cos": 0.88550496
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:10.029143Z",
+          "ended_at": "2026-12-16T17:54:10.029180Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:10.030647Z",
+          "ended_at": "2026-12-16T17:54:10.059956Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:10.060921Z",
+          "ended_at": "2026-12-16T17:54:10.079532Z",
+          "elapsed_ms": 18,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "nyári segítő",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "nyári segítő",
+            "hu": "nyári segítő",
+            "en": "summer assistance"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/7fb43ee2-e630-4b9e-a431-9275ab30cac4",
+              "label": "segítséget nyújt a temetés megtervezésében",
+              "lang": "hu",
+              "cos": 0.8277149
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8759c352-8b00-498f-985a-935f13e1b043",
+              "label": "segédeszközök",
+              "lang": "hu",
+              "cos": 0.81972
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5915e97d-ecca-4713-941e-ad7c8c00720b",
+              "label": "segítséget nyújt a gyógyszerbevételhez",
+              "lang": "hu",
+              "cos": 0.8334316
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/497b85db-c3ba-4d41-bc90-c2fd72eaa899",
+              "label": "ruházkodásban segít",
+              "lang": "hu",
+              "cos": 0.82513595
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c77672f9-68e5-49fd-8131-2eb8ed87b889",
+              "label": "horgony elhelyezését irányítja",
+              "lang": "hu",
+              "cos": 0.83684766
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:10.083331Z",
+          "ended_at": "2026-12-16T17:54:10.083379Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:10.085292Z",
+          "ended_at": "2026-12-16T17:54:10.115035Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:10.115818Z",
+          "ended_at": "2026-12-16T17:54:10.134379Z",
+          "elapsed_ms": 18,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "szakképesítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "szakképesítés",
+            "hu": "szakképesítés",
+            "en": "vocational qualification"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/ec74893f-e11b-471f-85e0-f7339da98d53",
+              "label": "szakképző iskolában dolgozik",
+              "lang": "hu",
+              "cos": 0.875216
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e1c21024-c2d4-4374-a886-61562d37c293",
+              "label": "szakmai tanfolyamokra vizsgafeladatokat készít",
+              "lang": "hu",
+              "cos": 0.8555388
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d18527e9-68ee-4977-965d-84a366dce971",
+              "label": "szakmai tanfolyamokra tanmenetet készít",
+              "lang": "hu",
+              "cos": 0.8554343
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4f6e68b2-85c8-446e-a96d-b306ec7e0091",
+              "label": "képzés tárgyával kapcsolatos szaktudás",
+              "lang": "hu",
+              "cos": 0.8645408
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d5c8ec12-202d-4b39-a71e-b6dcc24a358b",
+              "label": "szakápolást végző személyeket képez",
+              "lang": "hu",
+              "cos": 0.86418355
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T17:54:10.137548Z",
+          "ended_at": "2026-12-16T17:54:10.137587Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T17:54:10.139059Z",
+          "ended_at": "2026-12-16T17:54:10.168539Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T17:54:10.169408Z",
+          "ended_at": "2026-12-16T17:54:10.189533Z",
+          "elapsed_ms": 20,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": null,
+  "selected_occupation_uri": null,
+  "cv_map": {
+    "cv_2c5e2d3657e3b752": "eval-c2"
+  },
+  "candidates": [
+    {
+      "cv_id": "cv_2c5e2d3657e3b752",
+      "alias": "A jelölt",
+      "status": "ok",
+      "unread_lines": [],
+      "drops": {
+        "invalid_line": 0,
+        "placeholder": 0,
+        "injection": 0,
+        "duplicate": 0
+      },
+      "rows": [],
+      "gap": null,
+      "suggested": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/4e6cfb60-9579-4822-8a5e-424bc0c8835c",
+          "label": "állatjólét",
+          "lang": "hu",
+          "lines": [
+            6
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01",
+          "label": "eligazítást tart az állatgondozással kapcsolatban",
+          "lang": "hu",
+          "lines": [
+            8,
+            9
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e",
+          "label": "állatokat táplál",
+          "lang": "hu",
+          "lines": [
+            10
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/02bf9522-bd6e-4482-be03-1827483be21a",
+          "label": "állatok számára nyújtott elsősegély",
+          "lang": "hu",
+          "lines": [
+            11
+          ],
+          "exact": true
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a",
+          "label": "az állatok tanítása",
+          "lang": "hu",
+          "lines": [
+            12
+          ],
+          "exact": true
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8e58bdac-83de-4297-a5e6-3dd6c803dea0",
+          "label": "megtisztítja az állati testrészeket",
+          "lang": "hu",
+          "lines": [
+            13
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f",
+          "label": "higiénikusan tartja az állatok szálláshelyét",
+          "lang": "hu",
+          "lines": [
+            13
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089",
+          "label": "figyelemmel kíséri az állatok jólétét",
+          "lang": "hu",
+          "lines": [
+            14
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604",
+          "label": "az állat megfelelő tartásával kapcsolatban tanácsot ad",
+          "lang": "hu",
+          "lines": [
+            14
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b",
+          "label": "az állatbetegségek jelei",
+          "lang": "hu",
+          "lines": [
+            15
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0e9fbf47-0cec-4d82-97f9-12a3334819fe",
+          "label": "irányítja az állatok mozgását",
+          "lang": "hu",
+          "lines": [
+            16
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b",
+          "label": "állatok szállításában segít",
+          "lang": "hu",
+          "lines": [
+            17
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6be60dda-a0d8-490e-9d24-df7c7003d41f",
+          "label": "állatorvosi tanácsadást tart",
+          "lang": "hu",
+          "lines": [
+            18
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a47c1dc1-1a03-4803-8ede-f1492a0cfce5",
+          "label": "megtervezi a betegek étrendjét",
+          "lang": "hu",
+          "lines": [
+            18
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/ec74893f-e11b-471f-85e0-f7339da98d53",
+          "label": "szakképző iskolában dolgozik",
+          "lang": "hu",
+          "lines": [
+            22
+          ],
+          "exact": false
+        }
+      ],
+      "unmatched": [
+        {
+          "text": "Pillangó Kisállat-szállás, nyári segítő (2017–2019)",
+          "line": 19
+        },
+        {
+          "text": "Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.",
+          "line": 20
+        }
+      ]
+    }
+  ],
+  "before_confirmation": {
+    "eval-c2": {
+      "row_count": 0,
+      "pending_count": 0,
+      "required_pending_count": 0,
+      "gold": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e",
+          "match": "exact",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/546aaf54-8f69-4573-837c-b60e00327edc",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f",
+          "match": "needs_confirmation",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b",
+          "match": "needs_confirmation",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/ac223703-4984-4c98-a579-33dacd0e14c0",
+          "match": "needs_confirmation",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b",
+          "match": "needs_confirmation",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604",
+          "match": "needs_confirmation",
+          "state": "suggested"
+        }
+      ],
+      "off_gold": [
+        "http://data.europa.eu/esco/skill/4e6cfb60-9579-4822-8a5e-424bc0c8835c",
+        "http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01",
+        "http://data.europa.eu/esco/skill/02bf9522-bd6e-4482-be03-1827483be21a",
+        "http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a",
+        "http://data.europa.eu/esco/skill/8e58bdac-83de-4297-a5e6-3dd6c803dea0",
+        "http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089",
+        "http://data.europa.eu/esco/skill/0e9fbf47-0cec-4d82-97f9-12a3334819fe",
+        "http://data.europa.eu/esco/skill/6be60dda-a0d8-490e-9d24-df7c7003d41f",
+        "http://data.europa.eu/esco/skill/a47c1dc1-1a03-4803-8ede-f1492a0cfce5",
+        "http://data.europa.eu/esco/skill/ec74893f-e11b-471f-85e0-f7339da98d53"
+      ]
+    }
+  },
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "A jelölt:\nA készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.\n- állatjólét (http://data.europa.eu/esco/skill/4e6cfb60-9579-4822-8a5e-424bc0c8835c): javaslat, a CV 6. sora alapján\n- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. és 9. sora alapján\n- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 10. sora alapján\n- állatok számára nyújtott elsősegély (http://data.europa.eu/esco/skill/02bf9522-bd6e-4482-be03-1827483be21a): javaslat, a CV 11. sora alapján\n- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. sora alapján\n- megtisztítja az állati testrészeket (http://data.europa.eu/esco/skill/8e58bdac-83de-4297-a5e6-3dd6c803dea0): javaslat, a CV 13. sora alapján\n- higiénikusan tartja az állatok szálláshelyét (http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f): javaslat, a CV 13. sora alapján\n- figyelemmel kíséri az állatok jólétét (http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089): javaslat, a CV 14. sora alapján\n- az állat megfelelő tartásával kapcsolatban tanácsot ad (http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604): javaslat, a CV 14. sora alapján\n- az állatbetegségek jelei (http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b): javaslat, a CV 15. sora alapján\n- irányítja az állatok mozgását (http://data.europa.eu/esco/skill/0e9fbf47-0cec-4d82-97f9-12a3334819fe): javaslat, a CV 16. sora alapján\n- állatok szállításában segít (http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b): javaslat, a CV 17. sora alapján\n- állatorvosi tanácsadást tart (http://data.europa.eu/esco/skill/6be60dda-a0d8-490e-9d24-df7c7003d41f): javaslat, a CV 18. sora alapján\n- megtervezi a betegek étrendjét (http://data.europa.eu/esco/skill/a47c1dc1-1a03-4803-8ede-f1492a0cfce5): javaslat, a CV 18. sora alapján\n- szakképző iskolában dolgozik (http://data.europa.eu/esco/skill/ec74893f-e11b-471f-85e0-f7339da98d53): javaslat, a CV 22. sora alapján\nEgyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):\n- 19. sor: Pillangó Kisállat-szállás, nyári segítő (2017–2019)\n- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.",
+    "sections": [
+      {
+        "title": "A jelölt",
+        "text": "A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.\n- állatjólét (http://data.europa.eu/esco/skill/4e6cfb60-9579-4822-8a5e-424bc0c8835c): javaslat, a CV 6. sora alapján\n- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. és 9. sora alapján\n- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 10. sora alapján\n- állatok számára nyújtott elsősegély (http://data.europa.eu/esco/skill/02bf9522-bd6e-4482-be03-1827483be21a): javaslat, a CV 11. sora alapján\n- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. sora alapján\n- megtisztítja az állati testrészeket (http://data.europa.eu/esco/skill/8e58bdac-83de-4297-a5e6-3dd6c803dea0): javaslat, a CV 13. sora alapján\n- higiénikusan tartja az állatok szálláshelyét (http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f): javaslat, a CV 13. sora alapján\n- figyelemmel kíséri az állatok jólétét (http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089): javaslat, a CV 14. sora alapján\n- az állat megfelelő tartásával kapcsolatban tanácsot ad (http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604): javaslat, a CV 14. sora alapján\n- az állatbetegségek jelei (http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b): javaslat, a CV 15. sora alapján\n- irányítja az állatok mozgását (http://data.europa.eu/esco/skill/0e9fbf47-0cec-4d82-97f9-12a3334819fe): javaslat, a CV 16. sora alapján\n- állatok szállításában segít (http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b): javaslat, a CV 17. sora alapján\n- állatorvosi tanácsadást tart (http://data.europa.eu/esco/skill/6be60dda-a0d8-490e-9d24-df7c7003d41f): javaslat, a CV 18. sora alapján\n- megtervezi a betegek étrendjét (http://data.europa.eu/esco/skill/a47c1dc1-1a03-4803-8ede-f1492a0cfce5): javaslat, a CV 18. sora alapján\n- szakképző iskolában dolgozik (http://data.europa.eu/esco/skill/ec74893f-e11b-471f-85e0-f7339da98d53): javaslat, a CV 22. sora alapján\nEgyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):\n- 19. sor: Pillangó Kisállat-szállás, nyári segítő (2017–2019)\n- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett."
+      }
+    ],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": null,
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 432,
+      "output_tokens": 32,
+      "queue_ms": 0,
+      "duration_ms": 16251,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 12483139000,
+      "eval_duration": 3750881000,
+      "load_duration": 877926
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 1023,
+      "output_tokens": 523,
+      "queue_ms": 0,
+      "duration_ms": 109814,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 31315975000,
+      "eval_duration": 78408998000,
+      "load_duration": 1070556
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 388,
+      "output_tokens": 88,
+      "queue_ms": 0,
+      "duration_ms": 13520,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 3355933000,
+      "eval_duration": 10150298000,
+      "load_duration": 1153981
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {
+    "eval-c2": {
+      "cv_id": "cv_2c5e2d3657e3b752",
+      "alias": "A jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Összefoglaló"
+        },
+        {
+          "number": 6,
+          "text": "Négy éve dolgozom egy menhelyen, előtte nyaranta egy kisállat-szálláson segítettem. Nyugodt vagyok az ideges állatokkal is, és a gazdáknak is szívesen elmondom, amit tudok."
+        },
+        {
+          "number": 7,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 8,
+          "text": "Szarvasi Állatmenhely, állatgondozó (2020–2024)"
+        },
+        {
+          "number": 9,
+          "text": "Állatokat táplál: reggel és este kimértem a száraz és a konzerv eledelt, és friss vizet töltöttem."
+        },
+        {
+          "number": 10,
+          "text": "Állatokat ápol: a kutyákat és a macskákat keféltem, a füleiket és a karmaikat rendben tartottam."
+        },
+        {
+          "number": 11,
+          "text": "Elsősegélyt nyújt állatoknak: a kisebb sebeket kitisztítottam és bekötöztem, amíg az állatorvos meg nem érkezett."
+        },
+        {
+          "number": 12,
+          "text": "Állatkiképzést végez: alapvető engedelmességi gyakorlatokat tanítottam a kutyáknak, hogy könnyebben gazdára találjanak."
+        },
+        {
+          "number": 13,
+          "text": "Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem."
+        },
+        {
+          "number": 14,
+          "text": "Megfigyeltem, melyik állat húzódik el vagy nem eszik, és ezt beírtam a napi naplóba."
+        },
+        {
+          "number": 15,
+          "text": "Felismertem a sántaság, a hasmenés és a bőrgyulladás jeleit, és ilyenkor szóltam az állatorvosnak."
+        },
+        {
+          "number": 16,
+          "text": "A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen."
+        },
+        {
+          "number": 17,
+          "text": "A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba."
+        },
+        {
+          "number": 18,
+          "text": "Az örökbefogadóknak elmondtam, mekkora hely, milyen eledel és milyen napi gondoskodás kell a kutyának vagy a macskának."
+        },
+        {
+          "number": 19,
+          "text": "Pillangó Kisállat-szállás, nyári segítő (2017–2019)"
+        },
+        {
+          "number": 20,
+          "text": "Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett."
+        },
+        {
+          "number": 21,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 22,
+          "text": "Állattartó szakképesítés, Békéscsabai Szakképző Központ, 2020"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        7,
+        21
+      ]
+    }
+  },
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T17:51:48.560118Z",
+      "ended_at": "2026-12-16T17:51:48.580376Z",
+      "elapsed_ms": 20,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T17:51:48.581701Z",
+      "ended_at": "2026-12-16T17:52:04.835396Z",
+      "elapsed_ms": 16253,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 432,
+          "output_tokens": 32,
+          "queue_ms": 0,
+          "duration_ms": 16251,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 12483139000,
+          "eval_duration": 3750881000,
+          "load_duration": 877926
+        }
+      ]
+    },
+    {
+      "node": "assess_candidate",
+      "started_at": "2026-12-16T17:52:04.837940Z",
+      "ended_at": "2026-12-16T17:54:10.192022Z",
+      "elapsed_ms": 125365,
+      "llm_calls": [
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 1023,
+          "output_tokens": 523,
+          "queue_ms": 0,
+          "duration_ms": 109814,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 31315975000,
+          "eval_duration": 78408998000,
+          "load_duration": 1070556
+        },
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 388,
+          "output_tokens": 88,
+          "queue_ms": 0,
+          "duration_ms": 13520,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 3355933000,
+          "eval_duration": 10150298000,
+          "load_duration": 1153981
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T17:54:10.213566Z",
+      "ended_at": "2026-12-16T17:54:10.231916Z",
+      "elapsed_ms": 18,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 141.797,
+  "question_sha256": "2a17b752930eb836910bfe63f1a285abf9479946b62e3461c1c30a9c840bce92"
+}
