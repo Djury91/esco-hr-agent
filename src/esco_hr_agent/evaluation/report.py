@@ -236,8 +236,10 @@ def _limits_section() -> list[str]:
         "- **Elvetett mondatok.** Az API a válasz elvetett mondatainak csak a számát adja ki, az "
         "okukat nem: az arány okonként nem számolható, csak az összeg; a kinyerés elvetett "
         "említései okonként szerepelnek.",
-        "- **A gold egy szerző olvasata**, vak második címkézés nincs; az A és a B eredménye "
-        "inkább felső becslés (ismert optimizmus, `eval/README.md`).",
+        "- **A gold.** A C és D goldja két címkéző közös része a vak második címkézés után "
+        "(`data/synthetic/eval/second_labelling/egyeztetes.md`, STATUS Q182–Q184). A többi "
+        "kategória goldja egy szerző olvasata; az A és a B eredménye inkább felső becslés "
+        "(ismert optimizmus, `eval/README.md`).",
         "- **Hűség és magyar nyelv** emberi pontozást igényel (lásd a mintalapot); nincs "
         "automatikus számuk.",
         "- **Alapvonalak** másik készleten mértek (R1, M1): irányt mutatnak, nem azonos mérés.",

@@ -7,7 +7,7 @@
 | Méret | S |
 | Típus | solo |
 | Függ ettől | T-37, T-41, T-42 |
-| Állapot | in_progress |
+| Állapot | done |
 | Ág | `feat/t-44-ertekeles-futtatasa` |
 | Design-hivatkozás | `docs/DESIGN.md` § 15.3, 15.4, 16.1 (futás előtt becsült idő, folytathatóság); ADR-007, ADR-012; STATUS Q9, Q61, Q81, Q89; `eval-check` skill |
 
@@ -114,3 +114,23 @@ Nem része a kártyának:
   - **Ma éjjel (Q164, Q165):** az orákulum és a három alapfutás `[A,B]`, `[E]`, `[F]` része, idő esetén a qwen3-é; a
     `[C]` és `[D]` szerdán, a vak második címkézés után. Az eval rögzített munkapéldányból fut, hogy a kód (a
     hardverprofil `src_tree`-je) a szerdai részekig ne változzon.
+
+- 2026-12-16, vezénylő, a futások és a jelentések, `done`:
+  - **Futások (AC-7).** Az orákulum (az új C és D golddal is, minden arány 100%), a `base-1`–`base-3` és a `qwen3`
+    mind a 16 kérdése: az `[A,B]`, `[E]`, `[F]` rész 00:24–01:34, a `[C]` és `[D]` rész 18:16–19:05 (Q185), a
+    rögzített `src`-fával (`8972b041`), taint nélkül. A `poe eval-retrieval` a félretett félen.
+  - **Jelentések (AC-8).** `eval/results/base/report.md` (`--first-measurement`), `eval/results/qwen3-ablacio/report.md`
+    (`--baseline-run base-1`), `eval/results/retrieval/report.md`; az értelmezés a `docs/measurements/eval-f4.md`.
+    A három alapfutás mind a 153 ellenőrzésben egyezik. A hit@3 ≥ 80%-os cél nem igazolt (73,3% a félretett félen,
+    3/4 az A kérdéseken, mindkét intervallum tartalmazza a 80%-ot). A qwen3 ítélete regresszió, egy intervallum sem
+    válik szét.
+  - **Egy változás a kódban, teszttel előbb:** a jelentés korlát-szövege eddig azt mondta, hogy vak második
+    címkézés nincs. Most a C és D gold két címkéző közös része (Q182–Q184), a többi egy szerzőé
+    (`test_the_limits_say_which_gold_was_labelled_twice`). Mérőszám, küszöb, súly nem változott (AC-9).
+  - **Leggyengébb pont:** az E kategória három értéke a mérőeszköz hibája. A kliens a választ a jóváhagyási
+    szünetnél veszi fel, a válasz viszont utána készül (E1). Jelölt nélkül a gráf terv szerint nem áll meg
+    jóváhagyásnál, a mérőszám mégis szünetet vár (E2 kapu). A „felesleges kérdés” a jelölt hiányzó készségeihez
+    mér, jelölt nélkül ilyen nincs (E2). Az orákulum ezt nem láthatta, mert a kaput a goldból állítja be, nem a gráf
+    útvonalából. A javítás: a válasz felvétele a jóváhagyás után; jelölt nélkül a kapu „nincs szünet és az outbox
+    nem nő”; a kérdések összevetése a kötelező készségekkel; és egy orákulum-teszt, amely a gold útvonalát a DESIGN
+    4.1 folyamatával veti össze. A döntés a felhasználóé (STATUS Q190).

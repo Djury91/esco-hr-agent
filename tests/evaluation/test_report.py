@@ -188,6 +188,16 @@ def test_ac9_the_upper_bound_of_the_confirmation_and_the_pii_limit_are_stated() 
     assert "maszkolt CV" in text and "nem a promptokon" in text
 
 
+def test_the_limits_say_which_gold_was_labelled_twice() -> None:
+    """STATUS Q182-Q184: the C and D gold is what two people saw proven after the blind second
+    labelling; the gold of the other categories is still one author's reading."""
+    limits = _report().split("## Hatókör és korlátok", 1)[1].split("\n## ", 1)[0]
+
+    assert "vak második címkézés nincs" not in limits
+    assert "C és D" in limits and "két címkéző" in limits and "egyeztetes.md" in limits
+    assert "egy szerző olvasata" in limits and "felső becslés" in limits
+
+
 def test_ac9_a_metric_with_an_expectation_shows_it_as_the_baseline() -> None:
     row = next(line for line in _report().splitlines() if line.startswith("| lefedettség"))
 
