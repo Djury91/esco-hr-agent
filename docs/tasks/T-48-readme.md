@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-28, T-36, T-44, T-47 |
-| Állapot | new |
+| Állapot | in_progress |
 | Ág | `docs/t-48-readme` |
 | Design-hivatkozás | `docs/DESIGN.md` § 1, 2, 3, 6.2, 12, 14.4, 19.1, 20; ADR-001–013; STATUS Q83 |
 
@@ -137,3 +137,17 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   keresi; ha van tiltott névlista, a vezénylő adja meg, hogy a teszt hash-ekkel ellenőrizhesse.
 
 - 2026-12-16, vezénylő (átnézés): a README négy pontja javítva. (1) A `warm-cache` parancsa `docker compose run --build --rm warm-cache` (a CLAUDE.md alakja; a kártya AC-8-a `--build` nélkül írja, akkor egy régi kép futhat), a teszt ezt keresi. (2) A „Lassú CPU-n” korlát a DESIGN 20.1 tervbecslése (2 perc, 6,5 perc) helyett a mért időt közli: a T3-ban `cv_skills` átlag 69,8 s, `cv_match` 3 CV-vel 172,0 s; a szám a teljesítmény-táblában, forrással. (3) Az O1 szövegében a „másfél-két és fél perc” helyett a kontrollok mért 150–157 s-a. (4) A κ = 0,47 az M1 fejlesztési készlet (12 CV) vak második címkézése (ADR-013), nem az értékelés goldja; a README ezt most kimondja.
+
+- 2026-12-16, vezénylő (solo, AC-6 és a T-50 utáni frissítés):
+  - **Tesztek előbb** (`tests/docs/test_readme.py`). A „Funkcionális eredmények” táblázata csak az
+    `eval-f4.md`-re hivatkozik, és minden száma ott van (az AC-13 módszerével). Minden arány mellett darabszám és
+    intervallum áll, a szöveg egyetlen százaléka sem forrás nélküli. Benne van a hit@3-ítélet a 75,6%-os
+    alapvonal mellett (Q48), a „felső korlát”, a három alapfutás, a qwen3-regresszió és a Q190. Egyetlen mondat
+    sem vár már az értékelésre. A `PENDING_FILES` kikerült, mert az `eval-f4.md` megvan.
+  - **README.** A „Funkcionális eredmények” 13 soros táblázattal és hat bekezdéssel készült el. A korlát-fejezet
+    hit@3-tétele most „nem igazolt”, a gold-tétel két címkézőt nevez a C és D-nél (κ = 0,85), és új tétel lett
+    az E-mérés hibája (Q190). A Teljesítmény `use_mmap`-sora a T-50 óta alapértelmezést mond. A memória-ítélet
+    mellé került a T-50 utáni mérés sora (`memory-first-start.md`) és a friss VM-es újramérés (Q188, Q189).
+  - **Leggyengébb pont:** a memória-sor és az ítélet a csütörtök reggeli friss VM-es méréssel (Q188) változhat.
+    Akkor a README táblázatsorát és a Teljesítmény bekezdését újra kell írni; ezt a teszt nem kényszeríti ki,
+    csak azt, hogy a szám a mérési fájlban legyen. Nyitott még az AC-14 (péntek).

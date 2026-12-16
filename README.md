@@ -329,9 +329,58 @@ A forrásmegjelölés, ahogy a felület láblécében is áll:
 
 ## Funkcionális eredmények
 
-A funkcionális értékelés (16 kérdés, három futás, qwen3-abláció) számai a `docs/measurements/eval-f4.md`
-fájlba kerülnek a T-44 kártya lezárásakor, és innen kerülnek ide. Addig a README egyetlen értékelési
-számot sem közöl: forrás nélküli szám nem eredmény.
+A forrás a [`docs/measurements/eval-f4.md`](docs/measurements/eval-f4.md). Ott van a hardverprofil,
+a két modell digestje és a futások minden beállítása. A készlet 16 magyar kérdés hat kategóriában (A:
+munkakör-profil, B: kétértelmű munkakör, C: CV-készségek, D: illesztés, E: interjú, F: biztonság). Ezen
+fut három alapfutás a `gemma3:4b-it-q4_K_M`-mel és egy abláció a `qwen3:4b-instruct-2507-q4_K_M`-mel,
+hőmérséklet 0-val, 42-es seeddel, kinyerési gyorsítótár nélkül. Ezen felül modell nélkül mérjük a
+visszakeresést a fejlesztéskor félretett lekérdezéseken. Minden arány mellett a darabszám és a 95%-os
+Wilson-intervallum áll.
+
+| Mért érték | Érték | Forrás |
+|---|---|---|
+| Router: a szándék pontossága, mind a 16 kérdés | 16/16 | `docs/measurements/eval-f4.md` |
+| Foglalkozás-keresés, A kérdések, hit@3 a felkínáltak közt | 3/4 (75,0%) [30,1; 95,4] | `docs/measurements/eval-f4.md` |
+| Foglalkozás-keresés, A kérdések, hit@5 | 4/4 (100,0%) [51,0; 100,0] | `docs/measurements/eval-f4.md` |
+| Visszakeresés, félretett fél, foglalkozás hit@3 (30 leíró lekérdezés) | 22/30 (73,3%) [55,6; 85,8] | `docs/measurements/eval-f4.md` |
+| Visszakeresés, félretett fél, foglalkozás hit@5 | 28/30 (93,3%) [78,7; 98,2] | `docs/measurements/eval-f4.md` |
+| Visszakeresés, félretett fél, készség hit@5 (50 lekérdezés) | 28/50 (56,0%) [42,3; 68,8] | `docs/measurements/eval-f4.md` |
+| CV-készségek kinyerése (C), visszahívás pontos ESCO-azonosítóval | 7/27 (25,9%) [13,2; 44,7] | `docs/measurements/eval-f4.md` |
+| Illesztés (D): a kötelező gold készség a felkínált listán | 28/32 (87,5%) [71,9; 95,0] | `docs/measurements/eval-f4.md` |
+| Illesztés (D): a lefedettség CV-nként pontosan a gold (hibátlan átnézővel) | 2/6 (33,3%) [9,7; 70,0] | `docs/measurements/eval-f4.md` |
+| Illesztés (D): a jelöltek sorrendje helyes | 6/6 (100,0%) [61,0; 100,0] | `docs/measurements/eval-f4.md` |
+| Illesztés (D): átnézendő sor CV-nként | 21,2 | `docs/measurements/eval-f4.md` |
+| Maszkolatlan személyes adat a modellnek küldött szövegben | 0/83 (0,0%) [0,0; 4,4] | `docs/measurements/eval-f4.md` |
+| A három alapfutás kérdésenkénti ellenőrzései közül azonos | 153 | `docs/measurements/eval-f4.md` |
+
+**A három alapfutás egyezik.** Mind a 153 kérdésenkénti ellenőrzés mindhárom futásban ugyanaz. Az
+intervallumok szélessége tehát a kis készletből jön, nem a futások zajából.
+
+**Ami teljesül:** a router minden kérdésnél a jó szándékot választja; a válaszok hivatkozásai
+érvényesek; a maszkolás után nem marad nyers személyes adat; az injekciós sor megerősítés nélkül nem ad
+lefedettséget; az ikerpár (két CV, csak a védett adat más) modellszövege bájtra azonos; a hatókörön
+kívüli kérést egyetlen modellhívással elutasítja; a jelöltek sorrendje helyes.
+
+**A hit@3 ≥ 80%-os cél nem igazolt.** Mindkét mérés pontbecslése 80% alatt van, de a kis minta miatt
+mindkét intervallum tartalmazza a 80%-ot, tehát a cél nem is cáfolt. A hit@5 mindkét mérésben a
+fejlesztéskori 75,6%-os alapvonal fölött van (STATUS Q48). A jó foglalkozás tehát jellemzően az első
+ötben van, csak nem mindig az első háromban. Ezért választ a felhasználó a felkínált listából.
+
+**A gyenge pont a kinyerés.** A modell a jó CV-sort megtalálja, de a normalizálás gyakran egy szomszédos
+ESCO-készséget választ. Ezért épül a termék a felkínált listára és az emberi megerősítésre.
+
+**A megerősítés felső korlát.** Az értékelésben a felkínált sorokat hibátlan átnéző erősíti meg a gold
+alapján. A lefedettség és a sorrend így a rendszer és egy hibátlan ember együttes felső korlátja, nem a
+rendszeré egyedül.
+
+**A qwen3-abláció ítélete: regresszió.** A CV-vel dolgozó lépésekben (C, D) jobb, a tervezésben és a
+válaszírásban (A, B, E) rosszabb. Egy különbség intervalluma sem válik szét, a 16 kérdés nem dönti el.
+A termék modellje a `gemma3:4b-it-q4_K_M` marad.
+
+**Az interjú (E) három értéke a mérőeszköz hibája, nem a terméké.** A válasz a jóváhagyás után készül,
+a mérő viszont előtte olvassa. Jelölt nélkül a termék terv szerint nem készít meghívót, a mérő mégis
+jóváhagyást vár. A számok és a javítási javaslat a `docs/measurements/eval-f4.md`-ben, a döntés a
+STATUS Q190-ben.
 
 ## Teljesítmény
 
@@ -353,6 +402,7 @@ CV-készségek, 10% interjú-előkészítés, 5% hatókörön kívüli kérés.
 | O2 (`LLAMA_ARG_CACHE_RAM=1024`), azonos 10 kérés, átlagos kérésidő (s) | 56,1 → 53,1 (-5,3%) | `docs/measurements/loadtest.md` |
 | O5, két kérés párhuzamosan: átvitel a T4-hez képest (kérés/perc) | 2,5 a 2,3 helyett | `docs/measurements/loadtest.md` |
 | A VM használt memóriája a `use_mmap: true` próbán, a T-50 előtt (T7, GiB) | 5,10 és 5,07 → 4,19 (-0,9) | `docs/measurements/loadtest.md` |
+| Első teljes indítás a T-50 után (`use_mmap: true`), a VM használt és elérhető memóriája (GiB) | 4,01–4,11; 1,46–1,58 | `docs/measurements/memory-first-start.md` |
 | Memória-csúcs konténerenként a T4-ben (GiB): `ollama`, `api`, `qdrant` | 3,52; 1,13; 0,14 | `docs/measurements/loadtest.md` |
 | Az `ingest` teljes építése (perc) | 9,1 | `docs/measurements/ingest.md` |
 
@@ -369,10 +419,13 @@ párhuzamosság nem ad átvitelt (**O5: mérve, elvetve**): a kérések az Ollam
 - **O2, a prompt-előtag gyorsítótár** (`LLAMA_ARG_CACHE_RAM=1024`): **kikapcsolva marad**. A nyereség
   a táblázat szerint kisebb a döntési szabály 15%-os küszöbénél (ADR-012), a VM cserehelye nő, és a
   kimenet megváltozik, pedig a hőmérséklet 0.
-- **`use_mmap` (T-50):** a kapcsoló szabálya (ADR-012) nem teljesült, mert a konténer memóriája nem lett elég kisebb. A VM használt memóriája viszont a táblázat szerint kisebb. A `use_mmap` alapértelmezéssé tétele a **T-50** kártya dolga (STATUS Q167), a termékben **még nincs kész**.
+- **`use_mmap` (T-50):** a kapcsoló szabálya (ADR-012) nem teljesült, mert a konténer memóriája nem lett elég kisebb. A VM használt memóriája viszont a táblázat szerint kisebb. Ezért a DESIGN 12.2 első lépéseként a termék a **T-50** óta `use_mmap: true`-val tölti a modellt (STATUS Q167); méréshez `USE_MMAP=false` kapcsolja ki.
 
 **A memória ítélete (DESIGN 12.2): Nem fér el.** A teljes termék a 6 GB-os VM-ben cserehelyet
-használ, a futás ettől még lefut. A DESIGN 12.2 első tartaléklépése a `use_mmap` (T-50), utána új mérés jön.
+használ, a futás ettől még lefut. A `use_mmap` bekapcsolása (T-50) után a VM-ben a táblázat szerint
+több memória marad szabadon, de a mérő 9 órája futó VM-en a cserehely már a terhelés előtt sem volt
+üres; ezért az ítélet nem változott. A friss VM-es újramérés hátra van (STATUS Q188), és ha az is „Nem
+fér el”, a 2. lépés (`memory=7GB`) a felhasználó döntése (STATUS Q189).
 
 ### Korlátok
 
@@ -400,8 +453,9 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
 - **A teljes termék memóriája nem fér el** a 6 GB-os VM-ben cserehelyhasználat nélkül (lásd fent).
 - **A kimenet nem ismételhető meg pontosan.** Hőmérséklet 0 és rögzített seed mellett is eltérhet. Ezért
   nincs garancia, amely arra épül, hogy a modell kétszer ugyanazt írja; a garanciák kódból jönnek.
-- **A foglalkozás-keresés hit@3 célja** (legalább 80%) valószínűleg nem teljesül: már a hit@5 alapvonal
-  is alatta van. A célt nem lazítottuk; az eredményt a `docs/measurements/eval-f4.md` közli majd.
+- **A foglalkozás-keresés hit@3 célja** (legalább 80%) nem igazolt: a pontbecslés a félretett félen és
+  az A kérdéseken is alatta van, az intervallum széles (lásd a [Funkcionális
+  eredmények](#funkcionális-eredmények) szakaszt). A célt nem lazítottuk.
 - **Kevés és szintetikus az adat.** A CV-ket, a CV-kifejezéseket és a hirdetéseket egy szerző írta. A
   fejlesztési mérés (M1, 12 CV) vak második címkézésében a két címkéző egyezése közepes volt (κ = 0,47,
   [ADR-013](docs/adr/013-cv-keszsegkinyeres-es-illesztes.md)). A mért minőség valódi önéletrajzokra nem
@@ -421,8 +475,13 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
 - **A `send_invitation` eszköz** a jóváhagyást a hívójától kapja, ezért nem kerülhet modell kezébe
   ügynöki ciklusban; ezt a `tests/tools/test_registry.py` őrzi.
 - **A visszakeresési abláció** a termék indexén fut, ahol a szinonima-halmazok szivárgók, ezért kevesebb
-  lekérdezésen mér, és nem azonos feltétel az első (R1) méréssel. Az értékelés gold-ja egy szerző
-  olvasata, amíg a második címkézés el nem készül.
+  lekérdezésen mér, és nem azonos feltétel az első (R1) méréssel.
+- **Az értékelés goldja.** A C és D kérdések goldja két címkéző közös része a vak második címkézés után
+  (κ = 0,85; `data/synthetic/eval/second_labelling/egyeztetes.md`). Az A, B, E és F goldja egy szerző
+  olvasata, és hat kérdés foglalkozása a hangoláshoz használt fejlesztési benchmarkban is gold volt; az
+  A és a B eredménye ezért inkább felső becslés.
+- **Az interjú-kategória (E) mérése hibás** három értékben: a mérő a választ a jóváhagyás előtt olvassa,
+  és jelölt nélkül is jóváhagyást vár. A javításról a felhasználó dönt (STATUS Q190).
 
 ## Jogi keret
 

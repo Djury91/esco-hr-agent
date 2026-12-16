@@ -5,8 +5,8 @@ has its own labelled section with its key facts, that every file, `poe` task and
 README names exists (AC-12), that every measured number in its table is found in the named file
 under `docs/measurements/` (AC-13), and the negative rules (AC-10, AC-11).
 
-AC-6 (the functional results) and AC-14 (the clean-clone trial) are not tested here yet: the eval
-numbers come with `docs/measurements/eval-f4.md` (T-44), the trial is manual.
+The functional results (AC-6) are checked the same way against `docs/measurements/eval-f4.md`
+(T-44). AC-14 (the clean-clone trial) is manual and not tested here.
 """
 
 import re
@@ -21,9 +21,6 @@ from esco_hr_agent.ui import texts
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
 MEASUREMENTS = ROOT / "docs" / "measurements"
-
-# Files the README names before they exist. T-48 AC-6 removes the entry when T-44 writes the file.
-PENDING_FILES = frozenset({"docs/measurements/eval-f4.md"})
 
 _HEADING = re.compile(r"^(#{1,6}) (.+)$", re.MULTILINE)
 _NUMBER = re.compile(r"\d+(?:,\d+)?")
@@ -146,6 +143,83 @@ def test_the_model_section_states_the_choice_the_alternatives_and_the_licence() 
         "Q83",
     ]
     assert _contains_all(section, needed) == []
+
+
+# --- AC-6: the functional results -----------------------------------------------------------------
+
+EVAL_REPORT = "docs/measurements/eval-f4.md"
+
+
+def _rows_of(section: str) -> list[tuple[str, str, str]]:
+    """The rows of the three-column tables (label, value, source file) of a `## ` section."""
+    rows = []
+    for line in _section(section).splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 3 and cells[2].startswith("`docs/measurements/"):
+            rows.append((cells[0], cells[1], cells[2].strip("`")))
+    return rows
+
+
+def test_the_functional_results_have_a_number_table_from_the_eval_report() -> None:
+    rows = _rows_of("Funkcionális eredmények")
+
+    assert len(rows) >= 8
+    assert {source for _, _, source in rows} == {EVAL_REPORT}
+
+
+def test_every_functional_number_is_in_the_eval_report() -> None:
+    source = (ROOT / EVAL_REPORT).read_text(encoding="utf-8")
+    unsourced = [
+        (label, token)
+        for label, value, _ in _rows_of("Funkcionális eredmények")
+        for token in _NUMBER.findall(value)
+        if not _found(token, source)
+    ]
+    assert unsourced == []
+
+
+def test_every_functional_rate_carries_its_count_and_interval() -> None:
+    rates = [row for row in _rows_of("Funkcionális eredmények") if "%" in row[1]]
+
+    assert rates
+    assert [label for label, value, _ in rates if "/" not in value or "[" not in value] == []
+
+
+def test_the_functional_prose_has_no_percentage_outside_the_eval_report() -> None:
+    source = (ROOT / EVAL_REPORT).read_text(encoding="utf-8")
+    prose = "\n".join(
+        line
+        for line in _section("Funkcionális eredmények").splitlines()
+        if not line.lstrip().startswith("|")
+    )
+    percentages = re.findall(r"(\d+(?:,\d+)?) ?%", prose)
+    assert [token for token in percentages if not _found(token, source)] == []
+
+
+def test_the_functional_results_give_the_honest_verdicts() -> None:
+    """The hit@3 goal next to the 75,6% hit@5 baseline (Q48), the upper bound, the three runs."""
+    section = _section("Funkcionális eredmények")
+    needed = [
+        "hit@3",
+        "80%",
+        "75,6%",
+        "nem igazolt",
+        "felső korlát",
+        "Wilson",
+        "három alapfutás",
+        "qwen3",
+        "regresszió",
+        "Q190",
+    ]
+    assert _contains_all(section, needed) == []
+
+
+def test_no_sentence_waits_for_the_evaluation_any_more() -> None:
+    text = " ".join(_text().split())
+
+    assert "közli majd" not in text
+    assert "amíg a második címkézés el nem készül" not in text
+    assert "egyetlen értékelési számot sem közöl" not in text
 
 
 # --- AC-7: performance ---------------------------------------------------------------------------
@@ -302,18 +376,14 @@ def test_every_relative_link_resolves() -> None:
         if re.match(r"[a-z]+:", target) or target.startswith("#"):
             continue
         path = target.split("#", 1)[0]
-        if path not in PENDING_FILES and not (ROOT / path).exists():
+        if not (ROOT / path).exists():
             missing.append(target)
     assert missing == []
 
 
 def test_every_repo_file_named_in_backticks_exists() -> None:
     pattern = re.compile(r"`((?:docs|src|tests|eval|spikes)/[\w./-]+|[\w-]+\.(?:yaml|toml|md))`")
-    missing = [
-        name
-        for name in pattern.findall(_text())
-        if name not in PENDING_FILES and not (ROOT / name).exists()
-    ]
+    missing = [name for name in pattern.findall(_text()) if not (ROOT / name).exists()]
     assert missing == []
 
 
