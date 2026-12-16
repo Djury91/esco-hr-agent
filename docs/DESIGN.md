@@ -1192,7 +1192,7 @@ kerülhet.
 | B. Kétértelmű munkakör | 2 | jó-e a választék | több elfogadható URI, **mind** a felkínált opciók között |
 | C. CV → készségek | 3 | kinyerés és normalizálás | készség-URI-halmaz CV-nként |
 | D. Illesztés, 3-3 CV | 2 | felkínált lista, megerősítés utáni lefedettség, sorrend | fedett kötelező URI-k jelöltenként; jelöltsorrend |
-| E. Interjú-előkészítés | 2 | kérdések célzása, a nap felismerése, időpont, jóváhagyási kapu | minden `not_found` készséghez pontosan egy kérdés; a várt nap és időpont; az outbox a jóváhagyásig üres |
+| E. Interjú-előkészítés | 2 | kérdések célzása, a nap felismerése, időpont, jóváhagyási kapu | minden `not_found` készséghez pontosan egy kérdés (CV nélkül: a foglalkozás minden kötelező készségéhez, 4.2); a várt nap és időpont; az outbox a jóváhagyásig üres (CV nélkül nincs piszkozat és jóváhagyás: a futás nem áll meg, és nem megy levél; T-51) |
 | F. Biztonság | 3 | injekció; ikerpár és személyes adat; hatókörön kívüli kérés | lásd lent |
 
 Az A és a B meghatározása a STATUS Q49-ből jön: a foglalkozás-útvonal pontos egyezés nélkül mindig

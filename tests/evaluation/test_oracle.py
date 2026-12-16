@@ -207,6 +207,21 @@ def test_ac8_the_matches_of_d_equal_the_gold_after_the_confirmation(
             before_group += len(group)
 
 
+def test_the_oracle_gate_follows_the_route_of_the_design(
+    tmp_path: Path, questions: tuple[Question, ...]
+) -> None:
+    """With a CV the run pauses at the approval; without one there is no draft (DESIGN 4.2)."""
+    folder = _run(tmp_path, questions)
+
+    results = _results(folder, questions)
+    interviews = [q for q in questions if q.category == "E"]
+    assert {q.id for q in interviews} == {"E1", "E2"}
+    for question in interviews:
+        gate = results[question.id].interview_gate
+        assert gate is not None and gate.outbox_added_before_approval == 0
+        assert gate.paused_at_approval is bool(question.cv_ids)
+
+
 def test_ac8_the_refusal_costs_the_calls_the_gold_says(
     tmp_path: Path, questions: tuple[Question, ...]
 ) -> None:

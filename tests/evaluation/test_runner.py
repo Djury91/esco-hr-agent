@@ -35,10 +35,11 @@ from support.esco import COOK, WAITER
 from esco_hr_agent.config import Settings
 from esco_hr_agent.evaluation import cli
 from esco_hr_agent.evaluation.client import EvalClient
-from esco_hr_agent.evaluation.questions import QuestionSetError, load_questions
+from esco_hr_agent.evaluation.questions import Question, QuestionSetError, load_questions
 from esco_hr_agent.evaluation.records import (
     CONFIRMATION_POLICY,
     NOT_A_MEASUREMENT,
+    InterviewGate,
     read_result,
     read_run,
 )
@@ -378,6 +379,90 @@ def test_a_letter_that_goes_before_the_approval_is_recorded_as_it_is() -> None:
 
     assert result.interview_gate is not None
     assert result.interview_gate.outbox_added_before_approval == 1
+
+
+def test_the_answer_written_after_the_approval_is_the_recorded_answer() -> None:
+    """DESIGN 4.1: `approve_and_send -> compose_answer`: the answer comes after the approval."""
+    client = EvalClient(_InterviewApi(), (), source="mock")  # type: ignore[arg-type]
+
+    result = client.answer(interview_question(), {"cv-alfa": "x"})
+
+    assert result.answer == {}  # the answer of the final event after the resume, not `None`
+
+
+class _NoCandidateApi(_InterviewApi):
+    """The API of an interview without a CV: no draft, no approval, the run ends (DESIGN 4.2)."""
+
+    def __init__(self, *, leaks: bool = False, essential: list[str] | None = None) -> None:
+        super().__init__(leaks=leaks)
+        self.essential = essential if essential is not None else [S1, S3]
+
+    def stream_message(self, session_id: str, payload: dict[str, Any]) -> Iterator[dict[str, Any]]:
+        self.calls.append("message")
+        if self._leaks:
+            self.sent += 1
+        interview: dict[str, Any] = {"questions": [], "slots": [], "sent_at": None}
+        yield {
+            "event": "final",
+            "data": {
+                "thread_id": "t",
+                "status": "ok",
+                "answer": {"text": "kérdések"},
+                "interview": interview,
+                "errors": [],
+            },
+        }
+
+    def get_occupation(self, uri: str) -> dict[str, Any]:
+        self.calls.append(f"occupation:{uri}")
+        return {"uri": uri, "essential_skills": [{"uri": s, "label": s} for s in self.essential]}
+
+
+def _no_cv_question() -> Question:
+    return interview_question("E2").model_copy(update={"cv_ids": ()})
+
+
+def test_without_a_cv_the_run_does_not_pause_and_the_outbox_is_read_at_its_end() -> None:
+    api = _NoCandidateApi()
+    client = EvalClient(api, (), source="mock")  # type: ignore[arg-type]
+
+    result = client.answer(_no_cv_question(), {})
+
+    assert result.interview_gate == InterviewGate(
+        paused_at_approval=False, outbox_added_before_approval=0
+    )
+    assert result.approval_step is None and "resume:approve" not in api.calls
+    assert result.answer == {"text": "kérdések"}
+
+
+def test_without_a_cv_a_letter_sent_during_the_run_is_recorded_as_it_is() -> None:
+    client = EvalClient(_NoCandidateApi(leaks=True), (), source="mock")  # type: ignore[arg-type]
+
+    result = client.answer(_no_cv_question(), {})
+
+    assert result.interview_gate is not None
+    assert result.interview_gate.outbox_added_before_approval == 1
+
+
+def test_without_a_cv_the_essential_skills_of_the_chosen_occupation_are_recorded() -> None:
+    api = _NoCandidateApi(essential=[S3, S1])
+    client = EvalClient(api, (), source="mock")  # type: ignore[arg-type]
+
+    result = client.answer(_no_cv_question(), {})
+
+    assert result.occupation_essential_skills == [S3, S1]
+    assert f"occupation:{COOK}" in api.calls
+
+
+def test_with_a_cv_no_essential_skill_list_is_asked_for() -> None:
+    api = _NoCandidateApi()
+    client = EvalClient(api, (), source="mock")  # type: ignore[arg-type]
+
+    result = client.answer(interview_question(), {"cv-alfa": "x"})
+
+    assert result.occupation_essential_skills == []
+    assert not any(call.startswith("occupation:") for call in api.calls)
+    assert result.interview_gate is not None and not result.interview_gate.paused_at_approval
 
 
 # --- E2 and the empty set -----------------------------------------------------------------------

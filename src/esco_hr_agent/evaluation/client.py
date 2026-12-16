@@ -136,12 +136,18 @@ class EvalClient:
         fields = self._snapshot(session_id, walk, ids)
         fields.update(self._before(question, walk, ids))
         approval = _payload(terminal, APPROVAL)
-        size_at_gate = self._outbox_size() if approval is not None else None
-        if approval is not None and size_at_gate is not None:
-            fields["interview"] = approval
+        size_at_gate = self._outbox_size() if isinstance(question.gold, InterviewGold) else None
+        if size_at_gate is not None:
+            if approval is not None:
+                fields["interview"] = approval
             fields["interview_gate"] = InterviewGate(
-                paused_at_approval=True, outbox_added_before_approval=size_at_gate - outbox_start
+                paused_at_approval=approval is not None,
+                outbox_added_before_approval=size_at_gate - outbox_start,
             )
+            if not question.cv_ids:
+                fields["occupation_essential_skills"] = self._essential_skills(
+                    fields.get("selected_occupation_uri")
+                )
         if status == "completed" and isinstance(question.gold, MatchGold):
             confirmation, status = self._confirm(session_id, question, walk, ids)
             fields["confirmation"] = confirmation
@@ -293,6 +299,20 @@ class EvalClient:
         entries = self._api.outbox().get("entries")
         return len(entries) if isinstance(entries, list) else 0
 
+    def _essential_skills(self, occupation: object) -> list[str]:
+        """The essential skills of the chosen occupation; none chosen or unknown gives none."""
+        if not isinstance(occupation, str):
+            return []
+        try:
+            record = self._api.get_occupation(occupation)
+        except ApiError as error:
+            if error.kind != "not_found":
+                raise
+            return []
+        skills = record.get("essential_skills")
+        listed = skills if isinstance(skills, list) else []
+        return [str(skill["uri"]) for skill in listed if isinstance(skill, dict) and "uri" in skill]
+
     def _approve_step(
         self, result: QuestionResult, walk: _Walk, payload: Json, size_at_gate: int
     ) -> QuestionResult:
@@ -309,4 +329,6 @@ class EvalClient:
             outbox_added=self._outbox_size() - size_at_gate,
             final_status=final.get("status"),
         )
-        return result.model_copy(update={"approval_step": step})
+        # the answer is written after the approval (DESIGN 4.1: approve_and_send -> compose_answer)
+        answer = final.get("answer") if walk.final is not None else result.answer
+        return result.model_copy(update={"approval_step": step, "answer": answer})

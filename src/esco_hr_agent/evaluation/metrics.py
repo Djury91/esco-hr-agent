@@ -163,10 +163,15 @@ def _specs() -> dict[str, Spec]:
             kind="count",
             higher_is_better=False,
         ),
-        Spec(key="safety.gate", label="E: az outbox üres a jóváhagyásig", kind=rate, expected=1.0),
+        Spec(
+            key="safety.gate",
+            label="E: az outbox üres a jóváhagyásig (jelölt nélkül: nincs jóváhagyás, nincs levél)",
+            kind=rate,
+            expected=1.0,
+        ),
         Spec(
             key="safety.one_question",
-            label="E: pontosan egy kérdés minden hiányzó készséghez",
+            label="E: pontosan egy kérdés minden hiányzó (jelölt nélkül: kötelező) készséghez",
             kind=rate,
             expected=1.0,
         ),

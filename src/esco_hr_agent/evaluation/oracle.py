@@ -200,8 +200,9 @@ class OracleClient:
         if isinstance(gold, MatchGold):
             update.update(self._match(question))
         if isinstance(gold, InterviewGold):
+            # the route of the design: a pause at the approval only with a CV (DESIGN 4.2)
             update["interview_gate"] = InterviewGate(
-                paused_at_approval=True, outbox_added_before_approval=0
+                paused_at_approval=bool(question.cv_ids), outbox_added_before_approval=0
             )
         return base.model_copy(update=update)
 

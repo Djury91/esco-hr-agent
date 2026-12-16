@@ -107,7 +107,11 @@ class ConfirmationRecord(_Record):
 
 
 class InterviewGate(_Record):
-    """The approval gate: the outbox must not grow before the approval (DESIGN 15.1, E)."""
+    """The approval gate: the outbox must not grow before the approval (DESIGN 15.1, E).
+
+    Without a pause (an interview without a CV, or a run that stopped earlier) the growth is that of
+    the whole run: nothing may be sent without an approval.
+    """
 
     paused_at_approval: bool
     outbox_added_before_approval: int
@@ -145,6 +149,9 @@ class QuestionResult(_Record):
     run_status: str | None = None
     answer: Json | None = None
     interview: Json | None = None
+    #: the essential skills of the chosen occupation, for an interview question without a CV: the
+    #: questions follow them then (DESIGN 4.2), so they are what one question each is measured by
+    occupation_essential_skills: list[str] = []
     interview_gate: InterviewGate | None = None
     approval_step: ApprovalStep | None = None
     errors: list[Json] = []
