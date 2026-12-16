@@ -8,7 +8,7 @@ bizonyító sor számát, „–”-t vagy „?”-t írt, és a „?”-t a sor
 
 ```
 git show f744aab:data/synthetic/eval/gold_skills.yaml > gold-kitolteskor.yaml
-uv run python -m esco_hr_agent.evaluation.second_labelling data/synthetic/eval/second_labelling/answers.json data/synthetic/eval/second_labelling/items.json gold-kitolteskor.yaml
+uv run python tests/support/second_labelling.py data/synthetic/eval/second_labelling/answers.json data/synthetic/eval/second_labelling/items.json gold-kitolteskor.yaml
 ```
 
 **A döntések.** A gold a két címkéző közös része. Marad, amit mindketten bizonyítottnak láttak, akármelyik sort

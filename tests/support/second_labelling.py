@@ -9,7 +9,11 @@ writes the Hungarian report; it changes no gold. The rule the gold follows after
 stays when both people say it is proven, whichever line each named (Q183); a skill only one of them
 saw proven is not gold (Q137, Q184).
 
-Run: `python -m esco_hr_agent.evaluation.second_labelling ANSWERS KEY GOLD` prints the report.
+Run: `uv run python tests/support/second_labelling.py ANSWERS KEY GOLD` prints the report.
+
+It lives outside `src` on purpose: the tree of `src` is part of the hardware profile of an eval run
+(`loadtest/hardware.py`), and a tool for the gold must not make the parts of one run look like
+they ran on different code.
 """
 
 import json
