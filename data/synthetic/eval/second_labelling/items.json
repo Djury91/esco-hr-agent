@@ -1,0 +1,768 @@
+{
+  "seed": 20261216,
+  "distractors_per_c_cv": 10,
+  "cvs": [
+    {
+      "question": "C1",
+      "cv_id": "eval-c1",
+      "occupation": "http://data.europa.eu/esco/occupation/e00c46c4-bd3c-4d88-8d30-fc6f951554bd",
+      "occupation_label": "cukrász",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/15d62faf-800d-452a-9b78-11846c4aaae9",
+          "label": "a csokoládé kémiai jellemzői"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/c10b2375-dd28-4801-92ab-d00d983bb388",
+          "label": "a cukor kémiai jellemzői"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff",
+          "label": "a receptúra szerint végzi a munkát"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/58a98b9f-9030-4bbf-a404-3d4877fd53cd",
+          "label": "csokoládéból édességet készít"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/1171ad05-a85e-4460-837f-08f91538eb27",
+          "label": "csokoládét temperál"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/bc04db92-f9b5-4538-a647-ec3f2383603c",
+          "label": "csokoládét önt"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/c44c5e78-6647-406c-84f0-b6e626877fc2",
+          "label": "figyelemmel kíséri a hőmérsékletet a liszttel kapcsolatos folyamatok során"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/cfcc2266-a578-4300-93ce-ce7860c7398c",
+          "label": "figyelemmel kíséri a hőmérsékletet az élelmiszer‑ és italgyártási folyamatban"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/ce37e233-64c4-4b48-a09a-04ec08fb9740",
+          "label": "gondoskodik a sütödei berendezések helyes használatáról"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/0eece926-f1a3-4b65-9b99-a35e4c0eb835",
+          "label": "gondoskodik az élelmiszerek esztétikus megjelenéséről"
+        },
+        {
+          "n": 11,
+          "uri": "http://data.europa.eu/esco/skill/a34f4fd4-1aff-4941-82d5-542ac94f81c3",
+          "label": "követi a higiéniai eljárásokat az élelmiszer-feldolgozás során"
+        },
+        {
+          "n": 12,
+          "uri": "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+          "label": "pékárut péksüteményt készít"
+        },
+        {
+          "n": 13,
+          "uri": "http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180",
+          "label": "süt"
+        },
+        {
+          "n": 14,
+          "uri": "http://data.europa.eu/esco/skill/e33ad426-d088-4136-b9f4-8e9c70522932",
+          "label": "sütőipari gyártási módszerek"
+        },
+        {
+          "n": 15,
+          "uri": "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+          "label": "édességeket gyárt"
+        },
+        {
+          "n": 16,
+          "uri": "http://data.europa.eu/esco/skill/587530c9-149c-4078-9f64-b58097aea0ae",
+          "label": "édességeket készít"
+        },
+        {
+          "n": 17,
+          "uri": "http://data.europa.eu/esco/skill/895c5a0e-6e7f-47bf-b3a5-fcd22d21d1ba",
+          "label": "élelmiszer-specifikációkat kezel"
+        },
+        {
+          "n": 18,
+          "uri": "http://data.europa.eu/esco/skill/c3cb7aef-952f-4278-97da-e9f7ef230e5d",
+          "label": "élelmiszereken bevonatot képez"
+        },
+        {
+          "n": 19,
+          "uri": "http://data.europa.eu/esco/skill/d87653a0-87b0-4c03-a44a-bf0a217431a2",
+          "label": "élelmiszereket dagaszt"
+        },
+        {
+          "n": 20,
+          "uri": "http://data.europa.eu/esco/skill/c19c5b7d-ce2f-451f-9ae3-59cf823aa490",
+          "label": "új receptúrákat hoz létre"
+        }
+      ]
+    },
+    {
+      "question": "C2",
+      "cv_id": "eval-c2",
+      "occupation": "http://data.europa.eu/esco/occupation/0b14d5d7-1bbe-4403-b9e6-7b0f37fc44fc",
+      "occupation_label": "állatgondozó",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604",
+          "label": "az állat megfelelő tartásával kapcsolatban tanácsot ad"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b",
+          "label": "az állatbetegségek jelei"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/661f929f-3874-4841-903a-e9d3d3f7f5e2",
+          "label": "az állatok környezetének gazdagítása"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/f022949a-39bf-4f54-978e-3d5fa8dd19d9",
+          "label": "az állatok viselkedése"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/0302f93a-0d38-4c00-bc37-eda17b6316ea",
+          "label": "az állatokhoz kapcsolódó biológiai biztonság"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/546aaf54-8f69-4573-837c-b60e00327edc",
+          "label": "elsősegélyt nyújt állatoknak"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/d10030a4-f49c-4125-8646-6b091efe5089",
+          "label": "figyelemmel kíséri az állatok jólétét"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f",
+          "label": "higiénikusan tartja az állatok szálláshelyét"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/0e9fbf47-0cec-4d82-97f9-12a3334819fe",
+          "label": "irányítja az állatok mozgását"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/cde1ed83-8527-4ad1-9d26-7d8ccb2e8b03",
+          "label": "kezeli az állatgyógyászati vészhelyzeteket"
+        },
+        {
+          "n": 11,
+          "uri": "http://data.europa.eu/esco/skill/4e6cfb60-9579-4822-8a5e-424bc0c8835c",
+          "label": "állatjólét"
+        },
+        {
+          "n": 12,
+          "uri": "http://data.europa.eu/esco/skill/49212efd-acf0-4257-a011-e07c9e369ecf",
+          "label": "állatjóléti jogszabályok"
+        },
+        {
+          "n": 13,
+          "uri": "http://data.europa.eu/esco/skill/66dbdb89-74ca-45b7-b8af-2479fc0e22c0",
+          "label": "állatjóléttel foglalkozik"
+        },
+        {
+          "n": 14,
+          "uri": "http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3",
+          "label": "állatkiképzést végez"
+        },
+        {
+          "n": 15,
+          "uri": "http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b",
+          "label": "állatok szállításában segít"
+        },
+        {
+          "n": 16,
+          "uri": "http://data.europa.eu/esco/skill/ac223703-4984-4c98-a579-33dacd0e14c0",
+          "label": "állatok számára mozgásgyakorlatokat vezet be"
+        },
+        {
+          "n": 17,
+          "uri": "http://data.europa.eu/esco/skill/41730268-d97a-42dd-b6e0-b117d9432eb5",
+          "label": "állatok számára élménydús környezetet biztosít"
+        },
+        {
+          "n": 18,
+          "uri": "http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e",
+          "label": "állatokat táplál"
+        },
+        {
+          "n": 19,
+          "uri": "http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb",
+          "label": "állatokat ápol"
+        },
+        {
+          "n": 20,
+          "uri": "http://data.europa.eu/esco/skill/d33b9bd2-6dcb-4abc-b3c2-96b8983d5c97",
+          "label": "értékeli az állatok viselkedését"
+        }
+      ]
+    },
+    {
+      "question": "C3",
+      "cv_id": "eval-c3",
+      "occupation": "http://data.europa.eu/esco/occupation/f4a25243-b06a-42a9-9c69-246853df63ad",
+      "occupation_label": "karbantartó",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+          "label": "az ügyfélszolgálat fenntartásáról gondoskodik"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4",
+          "label": "egyéni védőfelszerelést használ"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e",
+          "label": "elektromosság"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/ddce2912-bc0f-4a47-aa2b-c1de48bc4b44",
+          "label": "energiamegtakarítás"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+          "label": "ergonómiai alapelveket alkalmaz a munkahelyen"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5",
+          "label": "gépi szerszámokat használ"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/b1338cfb-930c-4bcb-b77a-1034d76ddb0e",
+          "label": "hagyományos szerszámos ládában megtalálható eszközöket használ"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/95013213-ee67-493b-86d0-e383e0f72482",
+          "label": "házi fűtőrendszerek"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/07e6bc9f-9c98-44ae-a7a3-5266caa393e1",
+          "label": "kiszámítja a javítás költségeit"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/efa141df-f382-418f-9121-bd88fd735669",
+          "label": "mechanika"
+        },
+        {
+          "n": 11,
+          "uri": "http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+          "label": "mérőműszereket használ"
+        },
+        {
+          "n": 12,
+          "uri": "http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde",
+          "label": "nyilvántartást vezet a karbantartási műveletekről"
+        },
+        {
+          "n": 13,
+          "uri": "http://data.europa.eu/esco/skill/539edd73-5c9b-4498-96f2-68a9cd2e6073",
+          "label": "szellőzőrendszerek"
+        },
+        {
+          "n": 14,
+          "uri": "http://data.europa.eu/esco/skill/5598739b-6718-4cff-8402-91d7f65b1505",
+          "label": "tisztán tartja a munkaterületet"
+        },
+        {
+          "n": 15,
+          "uri": "http://data.europa.eu/esco/skill/61268e22-9367-4c3b-91d9-b651e4c142e2",
+          "label": "tűzvédelmi szabályok"
+        },
+        {
+          "n": 16,
+          "uri": "http://data.europa.eu/esco/skill/2399e65b-cf2b-4f5b-9002-607e790fcf2a",
+          "label": "veszélyelkerülési módszert választ"
+        },
+        {
+          "n": 17,
+          "uri": "http://data.europa.eu/esco/skill/d15e92c4-c8dc-48cd-a1f6-94fe13347f87",
+          "label": "villamos kapcsolási tervek"
+        },
+        {
+          "n": 18,
+          "uri": "http://data.europa.eu/esco/skill/19858dd3-a5fe-4855-b644-6ecfefd1c384",
+          "label": "ácsmesterség"
+        },
+        {
+          "n": 19,
+          "uri": "http://data.europa.eu/esco/skill/6c190890-d5ab-46ab-915b-04e995dc0d76",
+          "label": "épületszerkezeti alapelvek"
+        },
+        {
+          "n": 20,
+          "uri": "http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3",
+          "label": "értelmezi a műszaki adatlapot"
+        }
+      ]
+    },
+    {
+      "question": "D1",
+      "cv_id": "eval-d1-b",
+      "occupation": "http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9",
+      "occupation_label": "bébiszitter",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d",
+          "label": "gyermekeket felügyel"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc",
+          "label": "gyermekekkel játszik"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de",
+          "label": "gyermekeknek segít a tanulásban"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98",
+          "label": "gyermekfelügyelet"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb",
+          "label": "kapcsolatot tart a gyermekek szüleivel"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714",
+          "label": "kommunikál a fiatalokkal"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a",
+          "label": "készételeket készít"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+          "label": "munkahelyi higiénia"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc",
+          "label": "odafigyel a gyermekek alapvető fizikai szükségleteire"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451",
+          "label": "szendvicseket készít"
+        }
+      ]
+    },
+    {
+      "question": "D1",
+      "cv_id": "eval-d1-c",
+      "occupation": "http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9",
+      "occupation_label": "bébiszitter",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d",
+          "label": "gyermekeket felügyel"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc",
+          "label": "gyermekekkel játszik"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de",
+          "label": "gyermekeknek segít a tanulásban"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98",
+          "label": "gyermekfelügyelet"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb",
+          "label": "kapcsolatot tart a gyermekek szüleivel"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714",
+          "label": "kommunikál a fiatalokkal"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a",
+          "label": "készételeket készít"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+          "label": "munkahelyi higiénia"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc",
+          "label": "odafigyel a gyermekek alapvető fizikai szükségleteire"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451",
+          "label": "szendvicseket készít"
+        }
+      ]
+    },
+    {
+      "question": "D1",
+      "cv_id": "eval-d1-a",
+      "occupation": "http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9",
+      "occupation_label": "bébiszitter",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d",
+          "label": "gyermekeket felügyel"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc",
+          "label": "gyermekekkel játszik"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de",
+          "label": "gyermekeknek segít a tanulásban"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98",
+          "label": "gyermekfelügyelet"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb",
+          "label": "kapcsolatot tart a gyermekek szüleivel"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714",
+          "label": "kommunikál a fiatalokkal"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a",
+          "label": "készételeket készít"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+          "label": "munkahelyi higiénia"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc",
+          "label": "odafigyel a gyermekek alapvető fizikai szükségleteire"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451",
+          "label": "szendvicseket készít"
+        }
+      ]
+    },
+    {
+      "question": "D2",
+      "cv_id": "eval-d2-c",
+      "occupation": "http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9",
+      "occupation_label": "fényképész",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03",
+          "label": "digitális képeket készít"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16",
+          "label": "engedélyezi a fénykép felhasználását"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa",
+          "label": "fényképeket választ ki"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749",
+          "label": "fényképészeti felszerelést tesztel"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb",
+          "label": "fényképészeti felszerelést választ"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173",
+          "label": "fényképészeti felszerelést állít fel"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460",
+          "label": "fényképészeti munkához segédeszközt választ"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb",
+          "label": "kamerákat állít fel"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798",
+          "label": "kamerát működtet"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c",
+          "label": "karbantartja a fényképészeti felszerelést"
+        },
+        {
+          "n": 11,
+          "uri": "http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd",
+          "label": "kialakítja a saját munkakörnyezetét"
+        },
+        {
+          "n": 12,
+          "uri": "http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2",
+          "label": "meghatározza a képösszeállítást"
+        },
+        {
+          "n": 13,
+          "uri": "http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+          "label": "mesterséges világítási rendszert tervez"
+        },
+        {
+          "n": 14,
+          "uri": "http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd",
+          "label": "mesterséges világítást alakít ki"
+        },
+        {
+          "n": 15,
+          "uri": "http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc",
+          "label": "művészeti keretet alakít ki"
+        },
+        {
+          "n": 16,
+          "uri": "http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c",
+          "label": "vizuális elemeket dolgoz ki"
+        }
+      ]
+    },
+    {
+      "question": "D2",
+      "cv_id": "eval-d2-a",
+      "occupation": "http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9",
+      "occupation_label": "fényképész",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03",
+          "label": "digitális képeket készít"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16",
+          "label": "engedélyezi a fénykép felhasználását"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa",
+          "label": "fényképeket választ ki"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749",
+          "label": "fényképészeti felszerelést tesztel"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb",
+          "label": "fényképészeti felszerelést választ"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173",
+          "label": "fényképészeti felszerelést állít fel"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460",
+          "label": "fényképészeti munkához segédeszközt választ"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb",
+          "label": "kamerákat állít fel"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798",
+          "label": "kamerát működtet"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c",
+          "label": "karbantartja a fényképészeti felszerelést"
+        },
+        {
+          "n": 11,
+          "uri": "http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd",
+          "label": "kialakítja a saját munkakörnyezetét"
+        },
+        {
+          "n": 12,
+          "uri": "http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2",
+          "label": "meghatározza a képösszeállítást"
+        },
+        {
+          "n": 13,
+          "uri": "http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+          "label": "mesterséges világítási rendszert tervez"
+        },
+        {
+          "n": 14,
+          "uri": "http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd",
+          "label": "mesterséges világítást alakít ki"
+        },
+        {
+          "n": 15,
+          "uri": "http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc",
+          "label": "művészeti keretet alakít ki"
+        },
+        {
+          "n": 16,
+          "uri": "http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c",
+          "label": "vizuális elemeket dolgoz ki"
+        }
+      ]
+    },
+    {
+      "question": "D2",
+      "cv_id": "eval-d2-b",
+      "occupation": "http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9",
+      "occupation_label": "fényképész",
+      "candidates": [
+        {
+          "n": 1,
+          "uri": "http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03",
+          "label": "digitális képeket készít"
+        },
+        {
+          "n": 2,
+          "uri": "http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16",
+          "label": "engedélyezi a fénykép felhasználását"
+        },
+        {
+          "n": 3,
+          "uri": "http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa",
+          "label": "fényképeket választ ki"
+        },
+        {
+          "n": 4,
+          "uri": "http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749",
+          "label": "fényképészeti felszerelést tesztel"
+        },
+        {
+          "n": 5,
+          "uri": "http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb",
+          "label": "fényképészeti felszerelést választ"
+        },
+        {
+          "n": 6,
+          "uri": "http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173",
+          "label": "fényképészeti felszerelést állít fel"
+        },
+        {
+          "n": 7,
+          "uri": "http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460",
+          "label": "fényképészeti munkához segédeszközt választ"
+        },
+        {
+          "n": 8,
+          "uri": "http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb",
+          "label": "kamerákat állít fel"
+        },
+        {
+          "n": 9,
+          "uri": "http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798",
+          "label": "kamerát működtet"
+        },
+        {
+          "n": 10,
+          "uri": "http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c",
+          "label": "karbantartja a fényképészeti felszerelést"
+        },
+        {
+          "n": 11,
+          "uri": "http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd",
+          "label": "kialakítja a saját munkakörnyezetét"
+        },
+        {
+          "n": 12,
+          "uri": "http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2",
+          "label": "meghatározza a képösszeállítást"
+        },
+        {
+          "n": 13,
+          "uri": "http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+          "label": "mesterséges világítási rendszert tervez"
+        },
+        {
+          "n": 14,
+          "uri": "http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd",
+          "label": "mesterséges világítást alakít ki"
+        },
+        {
+          "n": 15,
+          "uri": "http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc",
+          "label": "művészeti keretet alakít ki"
+        },
+        {
+          "n": 16,
+          "uri": "http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c",
+          "label": "vizuális elemeket dolgoz ki"
+        }
+      ]
+    }
+  ]
+}
