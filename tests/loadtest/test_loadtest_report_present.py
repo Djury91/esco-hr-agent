@@ -10,7 +10,10 @@ from pathlib import Path
 import pytest
 
 DIGEST = "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7"
-RUNS = ("T1-c1", "T1-c2", "T1-c4", "T1-c8", "T3", "T4", "T5-c2", "T5-c4", "T6", "T7")
+RUNS = ("T1-c1", "T1-c2", "T1-c4", "T1-c8", "T3", "T4", "T5-c2", "T5-c4", "K1", "T6", "T7", "K2")
+# 04faaa656734: the client code of T3 to T5 (src tree 49fe96a1); 67ae608d9ab5: the merged client
+# code of K1, T6, T7 and K2 (src tree 8972b041, data_dir given relative). Same machine, same model.
+MEASURED_PROFILES = ("04faaa656734", "67ae608d9ab5")
 
 
 @pytest.fixture(scope="module")
@@ -74,10 +77,17 @@ def test_ac3_no_number_without_profile_and_digest(report: str) -> None:
         body = _section(report, heading)
         if "|" in body:
             assert "04faaa656734" in body or "Közös jelölés" in common
-    for run in ("T3", "T4", "T5-c2", "T5-c4", "T6", "T7"):
+    # Each run section names its own profile hash, the one the Hardverprofil list gives for it: the
+    # rows K1, T6, T7 and K2 ran again with the merged client code (STATUS Q172), so their hash is
+    # not the one of the first rows. A real-model run is on one of the two measured profiles.
+    hashes = dict(
+        re.findall(r"^- (\S+): `([0-9a-f]{12})`", _section(report, "Hardverprofil"), re.M)
+    )
+    for run in ("T3", "T4", "T5-c2", "T5-c4", "K1", "T6", "T7", "K2"):
         match = re.search(rf"^### {run}:.*?(?=^### |^## )", report, re.M | re.S)
         assert match, run
-        assert "04faaa656734" in match.group(0) and DIGEST in match.group(0), run
+        assert hashes.get(run) in MEASURED_PROFILES, run
+        assert hashes[run] in match.group(0) and DIGEST in match.group(0), run
 
 
 def test_ac4_o1_row_with_the_formula_value(report: str) -> None:
