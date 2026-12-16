@@ -1,16 +1,16 @@
 # Az első teljes indítás memóriája (T-29, AC-9, AC-10)
 
-**Mérve:** 2026-12-15T17:36:26+00:00 · **Parancs:** `uv run poe measure-memory` · **Terhelés:** lefutott
+**Mérve:** 2026-12-16T18:22:29+00:00 · **Parancs:** `uv run poe measure-memory` · **Terhelés:** lefutott
 
 ## Hardverprofil
 
 ```json
 {
   "code": {
-    "commit": "f262e85fdd1969166e5dfd52a2a7f2825bdfa146",
+    "commit": "614df2bbf07ae7ac11943e249de96bce4d70b7d9",
     "dirty": false,
     "lock": "806843c40d99028dc8319084e1ef34d2d2578702",
-    "src_tree": "49fe96a1b3a222c03d1520516e8171a157e859d8"
+    "src_tree": "8972b041b5d9fd64bd75d3e8e4e299f639198f41"
   },
   "cpu": {
     "flags": {
@@ -38,7 +38,7 @@
   "ram_bytes": 16859447296,
   "settings": {
     "app_mode": "normal",
-    "data_dir": "E:\\work\\Projects\\chatbot\\data",
+    "data_dir": "data",
     "decode_tokens_per_s": 8.8,
     "embedder_precision": "fp32",
     "extraction_cache": "on",
@@ -81,7 +81,7 @@
     "session_ttl_hours": 24,
     "state_dir": "app-state",
     "temperature": 0.0,
-    "use_mmap": null
+    "use_mmap": true
   },
   "wsl": {
     "autoMemoryReclaim": "dropCache",
@@ -95,11 +95,13 @@
 
 | Pillanatkép | VM összes (GiB) | VM használt (GiB) | VM elérhető (GiB) | Cserehely (GiB) | Windows szabad (GB) | Commit |
 |---|---:|---:|---:|---:|---:|---:|
-| indítás után | 5.79 | 4.94 | 0.63 | 0.27 | 3.76 | 65.2% |
-| terhelés alatt 1 | 5.79 | 5.10 | 0.46 | 0.27 | 3.76 | 65.2% |
-| terhelés alatt 2 | 5.79 | 5.07 | 0.50 | 0.29 | 3.77 | 65.2% |
-| terhelés alatt 3 | 5.79 | 5.12 | 0.44 | 0.33 | 3.78 | 65.1% |
-| terhelés után | 5.79 | 5.14 | 0.43 | 0.33 | 3.77 | 65.1% |
+| indítás után | 5.79 | 4.01 | 1.55 | 0.70 | 4.19 | 60.8% |
+| terhelés alatt 1 | 5.79 | 3.99 | 1.58 | 0.74 | 4.22 | 60.6% |
+| terhelés alatt 2 | 5.79 | 4.05 | 1.52 | 0.78 | 4.20 | 60.6% |
+| terhelés alatt 3 | 5.79 | 4.05 | 1.52 | 0.83 | 4.25 | 60.4% |
+| terhelés alatt 4 | 5.79 | 4.10 | 1.47 | 0.86 | 4.22 | 60.5% |
+| terhelés alatt 5 | 5.79 | 4.11 | 1.46 | 0.87 | 4.20 | 60.6% |
+| terhelés után | 5.79 | 4.11 | 1.46 | 0.87 | 4.21 | 60.6% |
 
 ## Konténerenkénti memória
 
@@ -107,11 +109,12 @@
 
 | Konténer | Használat (GiB) | Korlát (GiB) | OOM |
 |---|---:|---:|---|
-| chatbot-ui-1 | 0.05 | 5.79 | nem |
-| chatbot-api-1 | 0.90 | 5.79 | nem |
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.82 | 5.79 | nem |
 | chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
-| chatbot-qdrant-1 | 0.13 | 5.79 | nem |
-| chatbot-ollama-1 | 3.47 | 5.79 | nem |
+| chatbot-qdrant-1 | 0.11 | 5.79 | nem |
+| chatbot-ollama-1 | 3.06 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
 | esco-qdrant | nincs adat | nincs adat | nem |
 | esco-ollama-spike | nincs adat | nincs adat | nem |
 
@@ -119,11 +122,12 @@
 
 | Konténer | Használat (GiB) | Korlát (GiB) | OOM |
 |---|---:|---:|---|
-| chatbot-ui-1 | 0.05 | 5.79 | nem |
-| chatbot-api-1 | 0.90 | 5.79 | nem |
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.80 | 5.79 | nem |
 | chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
-| chatbot-qdrant-1 | 0.12 | 5.79 | nem |
-| chatbot-ollama-1 | 3.63 | 5.79 | nem |
+| chatbot-qdrant-1 | 0.11 | 5.79 | nem |
+| chatbot-ollama-1 | 3.09 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
 | esco-qdrant | nincs adat | nincs adat | nem |
 | esco-ollama-spike | nincs adat | nincs adat | nem |
 
@@ -131,11 +135,12 @@
 
 | Konténer | Használat (GiB) | Korlát (GiB) | OOM |
 |---|---:|---:|---|
-| chatbot-ui-1 | 0.05 | 5.79 | nem |
-| chatbot-api-1 | 0.91 | 5.79 | nem |
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.82 | 5.79 | nem |
 | chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
-| chatbot-qdrant-1 | 0.12 | 5.79 | nem |
-| chatbot-ollama-1 | 3.61 | 5.79 | nem |
+| chatbot-qdrant-1 | 0.11 | 5.79 | nem |
+| chatbot-ollama-1 | 3.07 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
 | esco-qdrant | nincs adat | nincs adat | nem |
 | esco-ollama-spike | nincs adat | nincs adat | nem |
 
@@ -143,11 +148,38 @@
 
 | Konténer | Használat (GiB) | Korlát (GiB) | OOM |
 |---|---:|---:|---|
-| chatbot-ui-1 | 0.05 | 5.79 | nem |
-| chatbot-api-1 | 0.91 | 5.79 | nem |
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.78 | 5.79 | nem |
 | chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
 | chatbot-qdrant-1 | 0.11 | 5.79 | nem |
-| chatbot-ollama-1 | 3.69 | 5.79 | nem |
+| chatbot-ollama-1 | 3.04 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
+| esco-qdrant | nincs adat | nincs adat | nem |
+| esco-ollama-spike | nincs adat | nincs adat | nem |
+
+**terhelés alatt 4**
+
+| Konténer | Használat (GiB) | Korlát (GiB) | OOM |
+|---|---:|---:|---|
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.77 | 5.79 | nem |
+| chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
+| chatbot-qdrant-1 | 0.11 | 5.79 | nem |
+| chatbot-ollama-1 | 3.14 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
+| esco-qdrant | nincs adat | nincs adat | nem |
+| esco-ollama-spike | nincs adat | nincs adat | nem |
+
+**terhelés alatt 5**
+
+| Konténer | Használat (GiB) | Korlát (GiB) | OOM |
+|---|---:|---:|---|
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.77 | 5.79 | nem |
+| chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
+| chatbot-qdrant-1 | 0.11 | 5.79 | nem |
+| chatbot-ollama-1 | 3.15 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
 | esco-qdrant | nincs adat | nincs adat | nem |
 | esco-ollama-spike | nincs adat | nincs adat | nem |
 
@@ -155,14 +187,35 @@
 
 | Konténer | Használat (GiB) | Korlát (GiB) | OOM |
 |---|---:|---:|---|
-| chatbot-ui-1 | 0.05 | 5.79 | nem |
-| chatbot-api-1 | 0.91 | 5.79 | nem |
+| chatbot-ui-1 | 0.06 | 5.79 | nem |
+| chatbot-api-1 | 0.77 | 5.79 | nem |
 | chatbot-ollama-init-1 | nincs adat | nincs adat | nem |
 | chatbot-qdrant-1 | 0.11 | 5.79 | nem |
-| chatbot-ollama-1 | 3.69 | 5.79 | nem |
+| chatbot-ollama-1 | 3.15 | 5.79 | nem |
+| chatbot-ingest-1 | nincs adat | nincs adat | nem |
 | esco-qdrant | nincs adat | nincs adat | nem |
 | esco-ollama-spike | nincs adat | nincs adat | nem |
 
 ## Verdikt
 
-Nem fér el: a VM cserehelyet használ. 1. lépés: `use_mmap: true` (STATUS Q76), majd új mérés.
+Nem fér el: a VM cserehelyet használ. 2. lépés: `memory=7GB` a `.wslconfig`-ban (DESIGN 12.2), majd új mérés.
+
+### Kézi megjegyzés (T-50, STATUS Q167)
+
+- **Mi változott:** a termék Compose-fájlja az API és a gyorsítótár-melegítés minden Ollama-hívásánál
+  `use_mmap: true`-t kér (DESIGN 12.2, 1. lépés). A stack friss konténerekkel indult
+  (`docker compose -f compose.yaml -f compose.dev.yaml up -d --force-recreate`), a `/ready` szerint
+  `use_mmap: true`. A mérő a gazdagépen `USE_MMAP=true`-val futott, mert az ítélet következő lépését a saját
+  beállításából számolja, nem a stackből (ez a mérés leggyengébb pontja; javaslat: a `/ready`-ből olvassa,
+  mint a terheléses mátrix, STATUS Q146).
+- **Alapvonal:** a 2026-12-15-i mérés `use_mmap` nélkül (STATUS Q156): VM használt 4,94–5,14 GiB, elérhető
+  0,43–0,63 GiB, cserehely 0,27–0,33 GiB, Windows commit 65,1–65,2%. A VM akkori futásideje nincs rögzítve.
+- **Hatás:** VM használt 4,01–4,11 GiB (kb. 0,9–1,0 GiB-tal kevesebb), elérhető 1,46–1,58 GiB (kb. 1 GiB-tal
+  több), az Ollama-konténer 3,04–3,15 GiB, a Windows commit 60,4–60,8%. Ez egyezik a T-47 T7 sorával (használt
+  4,19 GiB, elérhető 1,38 GiB; `docs/measurements/loadtest.md`).
+- **Miért marad „Nem fér el”:** a cserehely már a terhelés előtt 0,70 GiB, a terhelés alatt 0,87 GiB-ig nő. A
+  VM 2026-12-16 10:06 óta futott (kb. 9 óra), és előtte a terheléses sorok és az értékelő futások a
+  cserehelyre írtak; a Linux a hideg lapokat akkor is kiírja, ha van elérhető memória. Ez tehát nem egy friss
+  VM első indítása. A szabályt (cserehely → nem fér el) nem lazítjuk: friss VM-mel (`wsl --shutdown`, a
+  Docker Desktop újraindítása) újra kell mérni, és a 2. lépésről (`memory=7GB`) a felhasználó dönt
+  (STATUS Q188, Q189).

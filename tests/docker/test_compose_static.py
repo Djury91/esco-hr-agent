@@ -146,6 +146,20 @@ def test_ollama_environment_is_the_measured_reference(base: dict[str, Service]) 
     assert env["LLAMA_ARG_CACHE_RAM"] == "0"
 
 
+def test_the_product_loads_the_model_with_mmap_by_default(base: dict[str, Service]) -> None:
+    """T-50 AC-1, DESIGN 12.2 step 1 (STATUS Q167): every Ollama call of the product, the API's and
+    the cache warm-up's, asks for `use_mmap: true`, so the weights stay in the reclaimable page
+    cache; the variable can still be overridden for a measurement."""
+    for name in ("api", "warm-cache"):
+        assert environment(base[name])["USE_MMAP"] == "${USE_MMAP:-true}", name
+
+
+def test_the_mock_file_sets_no_mmap_because_it_calls_no_model(mock: dict[str, Service]) -> None:
+    """T-50 AC-3: the mock stack has no Ollama, so no service of it names the switch."""
+    for name, service in mock.items():
+        assert "USE_MMAP" not in environment(service), name
+
+
 def test_review_the_load_test_override_names_the_three_settings_without_a_default(
     repo_root: Path,
 ) -> None:
@@ -405,6 +419,7 @@ def test_warm_cache_uses_the_same_model_state_folder_and_ollama_as_the_api(
         "DATA_DIR",
         "STATE_DIR",
         "OLLAMA_URL",
+        "USE_MMAP",
     ):
         assert warm_env[variable] == api_env[variable], variable
     assert warm_env["LLM_BACKEND"] == "ollama"

@@ -7,7 +7,7 @@
 | Méret | S |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-28, T-29, T-47; a T-44 C és D része (azok még `USE_MMAP=false`-szal futnak) |
-| Állapot | new |
+| Állapot | done (2026-12-16) |
 | Ág | `feat/t-50-use-mmap` |
 | Design-hivatkozás | `docs/DESIGN.md` § 12.2 (előre rögzített lépések), ADR-012; STATUS Q76, Q156, Q167, Q168 |
 
@@ -64,3 +64,19 @@ Nem része a kártyának:
 ## Napló
 
 - 2026-12-16, vezénylő: a kártya megírva (Q167).
+- 2026-12-16, vezénylő, megvalósítás (STATUS Q186, Q187):
+  - **Tesztek előbb:** `tests/docker/test_compose_static.py`: az API és a gyorsítótár-melegítés `USE_MMAP` értéke
+    `${USE_MMAP:-true}` (AC-1), a mock fájl egyik szolgáltatása sem nevezi meg (AC-3), a melegítés közös változói közé
+    bekerült a `USE_MMAP`; a két új állítás a változtatás előtt piros volt. Az AC-2 tesztje változatlanul zöld.
+  - **Eltérés a hatókörtől:** a `USE_MMAP` a gyorsítótár-melegítést (`warm-cache`) is megkapja, nem csak az API-t: ugyanazt
+    az Ollamát hívja, és eltérő betöltési beállítással a modellt újratöltené, a memóriaenyhítés nélkül. Egy YAML-horgony
+    (`x-mmap`) adja mindkettőnek.
+  - **Mérés (AC-4):** `USE_MMAP=true uv run poe measure-memory --yes`, 2026-12-16 19:22, friss konténerekkel. VM használt
+    4,01–4,11 GiB (alapvonal 4,94–5,14), elérhető 1,46–1,58 GiB (0,43–0,63), Ollama 3,04–3,15 GiB, commit 60,4–60,8%.
+    Ítélet: „Nem fér el”, mert a cserehely 0,70–0,87 GiB; a VM 9 órája futott, a cserehely már a terhelés előtt
+    0,70 GiB volt. A kézi megjegyzés a mérés fájljában.
+  - **AC-5:** a 2. lépés nem történt meg; STATUS Q188 (friss VM-es újramérés reggel), Q189 (a 2. lépés a felhasználó
+    döntése).
+  - **Leggyengébb pont:** a `poe measure-memory` a `use_mmap` értékét a gazdagép beállításából veszi, nem a stack
+    `/ready` válaszából, ezért a gazdagépen kézzel kellett `USE_MMAP=true`. Javítás: olvassa a `/ready` `stack` mezőjét,
+    mint a terheléses mátrix (STATUS Q146); a reggeli újramérés előtt érdemes megcsinálni.

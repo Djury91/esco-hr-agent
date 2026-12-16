@@ -1013,6 +1013,10 @@ marad, cserehelyet használ, vagy egy konténer memóriahiány miatt leáll:
 2. `memory=7GB`: a Windows-oldalon az M1 C futása alatt 2,5–5,4 GB RAM volt szabad, a commit 67%
    alatt, tehát 1 GB többlet várhatóan belefér.
 
+Az 1. lépés megtörtént (T-50, 2026-12-16): a termék `use_mmap: true`-val hív, a VM használt memóriája kb. 1 GiB-tal
+kisebb, az elérhető kb. 1 GiB-tal több; az ítélet a régóta futó VM cserehelye miatt még „Nem fér el”, a friss VM-es
+újramérés és a 2. lépés döntése a STATUS-ban (Q188, Q189; `docs/measurements/memory-first-start.md`).
+
 Az egyszer futó `ingest` csúcsa 2,2 GiB (`docs/measurements/ingest.md`), de az LLM-mel nem egyszerre fut. Lemezigény: kb.
 11 GB (képek, modellek, index; becslés).
 

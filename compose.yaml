@@ -9,6 +9,11 @@ x-model: &model
   LLM_MODEL: ${LLM_MODEL:-gemma3:4b-it-q4_K_M}
   LLM_DIGEST: ${LLM_DIGEST:-68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7}
 
+# DESIGN 12.2 step 1 (T-50, STATUS Q167): the weights stay in the reclaimable page cache instead of a
+# second copy in the VM; measured in T-47 (T7). Override with USE_MMAP=false for a measurement.
+x-mmap: &mmap
+  USE_MMAP: ${USE_MMAP:-true}
+
 x-hardening: &hardening
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
@@ -92,7 +97,7 @@ services:
     profiles: [setup]
     command: ["python", "-m", "esco_hr_agent.extraction.cli", "warm-cache"]
     environment:
-      <<: *model
+      <<: [*model, *mmap]
       LLM_BACKEND: ollama
       APP_MODE: normal
       DATA_DIR: /app/data
@@ -115,7 +120,7 @@ services:
       target: api
     <<: *hardening
     environment:
-      <<: *model
+      <<: [*model, *mmap]
       API_HOST: 0.0.0.0
       LLM_BACKEND: ollama
       APP_MODE: normal
