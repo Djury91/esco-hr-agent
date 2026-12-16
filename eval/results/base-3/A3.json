@@ -1,0 +1,295 @@
+{
+  "question_id": "A3",
+  "category": "A",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "job_profile",
+    "job_title": "óvodai nevelő",
+    "target_candidate": null,
+    "constraints": null,
+    "subtasks": [
+      "foglalkozás keresése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "Óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel.",
+      "kind": "occupation",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel",
+            "hu": "óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel",
+            "en": "óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/b6beb46d-9ed2-4a66-9117-7e3f21f234dd",
+              "label": "óvodai gyógypedagógus",
+              "lang": "hu",
+              "cos": 0.8648236
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/4d27152a-a8ee-4f5a-9f93-a2fb4fb2b2e3",
+              "label": "óvodapedagógus-asszisztens",
+              "lang": "hu",
+              "cos": 0.8633882
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/c269387f-a652-4880-860a-e91ef105bfb7",
+              "label": "óvodavezető",
+              "lang": "hu",
+              "cos": 0.8587058
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+              "label": "óvodapedagógus",
+              "lang": "hu",
+              "cos": 0.8576498
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/3f74aad8-2d60-4be2-b059-8dba5568d530",
+              "label": "gyermekgondozási intézmény dolgozója",
+              "lang": "hu",
+              "cos": 0.8574935
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:54:13.565006Z",
+          "ended_at": "2026-12-15T23:54:13.565087Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:54:13.568030Z",
+          "ended_at": "2026-12-15T23:54:13.628547Z",
+          "elapsed_ms": 60,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:54:13.629918Z",
+          "ended_at": "2026-12-15T23:54:13.647122Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": true,
+    "offered": [
+      {
+        "uri": "http://data.europa.eu/esco/occupation/b6beb46d-9ed2-4a66-9117-7e3f21f234dd",
+        "label": "óvodai gyógypedagógus"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4d27152a-a8ee-4f5a-9f93-a2fb4fb2b2e3",
+        "label": "óvodapedagógus-asszisztens"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c269387f-a652-4880-860a-e91ef105bfb7",
+        "label": "óvodavezető"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+        "label": "óvodapedagógus"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/3f74aad8-2d60-4be2-b059-8dba5568d530",
+        "label": "gyermekgondozási intézmény dolgozója"
+      }
+    ],
+    "choice": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+    "solvable": true
+  },
+  "selected_occupation_uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+  "cv_map": {},
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "Foglalkozás:\nNév: óvodapedagógus\nISCO-kód: 2342\nESCO: http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83\nLeírás: Az óvodapedagógusok elsősorban kisgyermekeket tanítanak, az alapokat és a kreatív játékokat tanítják, informális módon fejlesztve szociális és szellemi készségeiket, a jövőbeli tanulásra való felkészítve őket. Óraterveket készítenek, lehetőleg egy meghatározott tanterv alapján egy egész osztály vagy kisebb csoportok számára, és a gyermekek tudását tesztelik a tanterv tartalmára vonatkozóan. Az alaptantárgyakon alapuló tanóratervek magukban foglalhatják a számok, a betűk és a színek felismerésének oktatását, a hét napjait, az állatok és a szállítójárművek osztályozását stb. Az óvodapedagógusok az óvodásokat az óvodai helységen kívüli óvodai területeken is felügyelik, és betartatják a viselkedési szabályokat is.\n\nÖsszefoglaló:\nA foglalkozás neve: óvodapedagógus, ISCO-kódja: 2342 [1]. Az óvodapedagógusok elsősorban kisgyermekeket tanítanak [2]. A foglalkozáshoz 29 kötelező készség tartozik [3]. Kötelező készség például: gyermekek problémáit kezeli [5]. Szintén kötelező: garantálja a diákok biztonságát [6].\nForrások:\n[1] A foglalkozás neve: óvodapedagógus, ISCO-kódja: 2342\n[2] A foglalkozás leírása: Az óvodapedagógusok elsősorban kisgyermekeket tanítanak, az alapokat és a kreatív játékokat tanítják, informális módon fejlesztve szociális és szellemi készségeiket, a jövőbeli tanulásra való felkészítve őket.\n[3] A kötelező készségek száma: 29\n[5] Kötelező készség: gyermekek problémáit kezeli\n[6] Kötelező készség: garantálja a diákok biztonságát\n\nKötelező készségek:\n- gyermekek problémáit kezeli (http://data.europa.eu/esco/skill/07090471-265a-48ec-b744-72b357e801ed)\n- garantálja a diákok biztonságát (http://data.europa.eu/esco/skill/11f536f5-b0e2-46a6-95c1-bd765946604c)\n- órai anyagot előkészít (http://data.europa.eu/esco/skill/20f57a7f-b90e-4403-8c77-5ddd89b5835b)\n- elősegíti a diákok közötti csapatmunkát (http://data.europa.eu/esco/skill/229b10cf-6f3a-490c-9706-01c107df0562)\n- felméri a fiatalok fejlődését (http://data.europa.eu/esco/skill/28ca596e-5e2f-4149-a28d-42d2c4c20227)\n- a gyermekek fizikai fejlődésének nyomon követése (http://data.europa.eu/esco/skill/3ff9d956-3e26-40d1-ae0e-f5f247943042)\n- kezeli a diákok közti és a tanár–diák kapcsolatokat (http://data.europa.eu/esco/skill/44da96fe-26a3-4a32-9a0f-c49614bb7298)\n- támogatja a fiatalok pozitív hozzáállását (http://data.europa.eu/esco/skill/4a874516-eb34-4dc1-833d-864c5a448db2)\n- társadalmi fejlődés (http://data.europa.eu/esco/skill/4e3db6d7-88b8-492d-89e5-a93d01c3e369)\n- az oktatást a diákok készségeihez igazítja (http://data.europa.eu/esco/skill/573d3f91-c81c-407e-a56d-0f3a63272b43)\n- tanítási stratégiákat alkalmaz (http://data.europa.eu/esco/skill/59eb177a-2f30-4943-8b30-5f87dd51a80d)\n- fegyelmezi a diákokat (http://data.europa.eu/esco/skill/5a42eaf5-93bb-4bca-8ebd-4d78e96e4929)\n- gyermekgondozási programokat hajt végre (http://data.europa.eu/esco/skill/6b58a6d2-89cf-4ab5-bb62-eb29ae968934)\n- értékeli a diákokat (http://data.europa.eu/esco/skill/6fe019dd-027f-45f3-b19c-d27f7ae00980)\n- tanulási nehézségek (http://data.europa.eu/esco/skill/731101d9-94bc-4805-bff4-9578d1bf03b5)\n- segítséget nyújt a diákoknak az eszközök használatában (http://data.europa.eu/esco/skill/7530bc44-f09d-4dd2-8911-92b98333e442)\n- oktatási stratégiák (http://data.europa.eu/esco/skill/81ad8286-cc55-4a08-92a6-38474c35c893)\n- gyermekeket segít a személyes készségeik fejlesztésében (http://data.europa.eu/esco/skill/8e09fe66-2649-4179-81ef-91fefa3ceee8)\n- a csapatmunka alapelvei (http://data.europa.eu/esco/skill/a5b0cd5c-e13a-4ab3-8d93-4d242adcfb01)\n- támogatja a gyermekek jólétét (http://data.europa.eu/esco/skill/a65fb963-6faf-47b2-a3d9-c4e5e4d833c5)\n- óvodai óraanyagot tanít (http://data.europa.eu/esco/skill/a8c5e58f-1f0f-40bc-8860-aaab0f64f105)\n- szemléltet tanítás közben (http://data.europa.eu/esco/skill/b32e593b-cc7f-4f38-bf50-e69431ec7ada)\n- építő jellegű visszajelzést ad (http://data.europa.eu/esco/skill/b9bb1f03-15e2-4079-943e-7e483b21725b)\n- óravezetést végez (http://data.europa.eu/esco/skill/cedd0710-62ae-4ff4-89ae-ac52375f86ec)\n- diákokat segít a tanulásban (http://data.europa.eu/esco/skill/d5e1e30e-44ab-4aba-abab-b8263e801b7a)\n- interkulturális tanítási stratégiákat alkalmaz (http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f)\n- a tantervben megfogalmazott célkitűzések (http://data.europa.eu/esco/skill/edff6d20-660d-4d33-b412-9a5b664a14be)\n- óvodai eljárásrend (http://data.europa.eu/esco/skill/eeb3e7ea-56f4-422f-8a85-0438b25ff0ce)\n- ösztönzi a diákokat az eredményeik elismerésére (http://data.europa.eu/esco/skill/f5dc20ae-8b2f-4c9b-b4fa-e9e8c81dbcf4)\n\nOpcionális készségek:\n- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2)\n- egyeztet a diákokkal a tananyagot illetően (http://data.europa.eu/esco/skill/1be68ecc-7263-4118-8ca5-254e444f3bc0)\n- értékelési eljárások (http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190)\n- tanulmányi kiránduláson diákokat kísér (http://data.europa.eu/esco/skill/3399cde5-6d0d-48a5-a7ac-53706648f283)\n- kapcsolatot tart az oktatássegítő személyzettel (http://data.europa.eu/esco/skill/36fe44b2-af36-4467-9be8-601e64b3dbc7)\n- napközit biztosít (http://data.europa.eu/esco/skill/77eda69d-ddf6-40ca-b66f-870ea996734d)\n- gyakori gyermekbetegségek (http://data.europa.eu/esco/skill/7b34134b-eb4c-40da-98a0-98b6190aa93b)\n- oktatási célú erőforrásokat kezel (http://data.europa.eu/esco/skill/860e85ee-5992-445a-b3d3-9bab524f7600)\n- nyelvoktatási módszerek (http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69)\n- támogatja a fiatalok megóvását (http://data.europa.eu/esco/skill/98a0c718-40b1-4a4f-a366-b8155f238d9b)\n- tanulási stratégiákat alkalmaz (http://data.europa.eu/esco/skill/a44c0ed6-68b1-457a-9c6d-ea8487bdfeb2)\n- játszótéren felügyel (http://data.europa.eu/esco/skill/b1d75e36-64d3-4000-bd9c-14899bea87e2)\n- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc)\n- órai anyagokat biztosít (http://data.europa.eu/esco/skill/d39a5880-7d0a-4573-9f70-a75ff875bf83)\n- kreatív előadásokat szervez (http://data.europa.eu/esco/skill/e927ab40-a135-4a7a-9dfc-b57132741281)\n- sajátos nevelési igényű tanulók oktatása (http://data.europa.eu/esco/skill/ef1e63c9-f8c1-46ad-8c74-3cea311c9377)\n- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb)\n- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58)",
+    "sections": [
+      {
+        "title": "Foglalkozás",
+        "text": "Név: óvodapedagógus\nISCO-kód: 2342\nESCO: http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83\nLeírás: Az óvodapedagógusok elsősorban kisgyermekeket tanítanak, az alapokat és a kreatív játékokat tanítják, informális módon fejlesztve szociális és szellemi készségeiket, a jövőbeli tanulásra való felkészítve őket. Óraterveket készítenek, lehetőleg egy meghatározott tanterv alapján egy egész osztály vagy kisebb csoportok számára, és a gyermekek tudását tesztelik a tanterv tartalmára vonatkozóan. Az alaptantárgyakon alapuló tanóratervek magukban foglalhatják a számok, a betűk és a színek felismerésének oktatását, a hét napjait, az állatok és a szállítójárművek osztályozását stb. Az óvodapedagógusok az óvodásokat az óvodai helységen kívüli óvodai területeken is felügyelik, és betartatják a viselkedési szabályokat is."
+      },
+      {
+        "title": "Összefoglaló",
+        "text": "A foglalkozás neve: óvodapedagógus, ISCO-kódja: 2342 [1]. Az óvodapedagógusok elsősorban kisgyermekeket tanítanak [2]. A foglalkozáshoz 29 kötelező készség tartozik [3]. Kötelező készség például: gyermekek problémáit kezeli [5]. Szintén kötelező: garantálja a diákok biztonságát [6].\nForrások:\n[1] A foglalkozás neve: óvodapedagógus, ISCO-kódja: 2342\n[2] A foglalkozás leírása: Az óvodapedagógusok elsősorban kisgyermekeket tanítanak, az alapokat és a kreatív játékokat tanítják, informális módon fejlesztve szociális és szellemi készségeiket, a jövőbeli tanulásra való felkészítve őket.\n[3] A kötelező készségek száma: 29\n[5] Kötelező készség: gyermekek problémáit kezeli\n[6] Kötelező készség: garantálja a diákok biztonságát"
+      },
+      {
+        "title": "Kötelező készségek",
+        "text": "- gyermekek problémáit kezeli (http://data.europa.eu/esco/skill/07090471-265a-48ec-b744-72b357e801ed)\n- garantálja a diákok biztonságát (http://data.europa.eu/esco/skill/11f536f5-b0e2-46a6-95c1-bd765946604c)\n- órai anyagot előkészít (http://data.europa.eu/esco/skill/20f57a7f-b90e-4403-8c77-5ddd89b5835b)\n- elősegíti a diákok közötti csapatmunkát (http://data.europa.eu/esco/skill/229b10cf-6f3a-490c-9706-01c107df0562)\n- felméri a fiatalok fejlődését (http://data.europa.eu/esco/skill/28ca596e-5e2f-4149-a28d-42d2c4c20227)\n- a gyermekek fizikai fejlődésének nyomon követése (http://data.europa.eu/esco/skill/3ff9d956-3e26-40d1-ae0e-f5f247943042)\n- kezeli a diákok közti és a tanár–diák kapcsolatokat (http://data.europa.eu/esco/skill/44da96fe-26a3-4a32-9a0f-c49614bb7298)\n- támogatja a fiatalok pozitív hozzáállását (http://data.europa.eu/esco/skill/4a874516-eb34-4dc1-833d-864c5a448db2)\n- társadalmi fejlődés (http://data.europa.eu/esco/skill/4e3db6d7-88b8-492d-89e5-a93d01c3e369)\n- az oktatást a diákok készségeihez igazítja (http://data.europa.eu/esco/skill/573d3f91-c81c-407e-a56d-0f3a63272b43)\n- tanítási stratégiákat alkalmaz (http://data.europa.eu/esco/skill/59eb177a-2f30-4943-8b30-5f87dd51a80d)\n- fegyelmezi a diákokat (http://data.europa.eu/esco/skill/5a42eaf5-93bb-4bca-8ebd-4d78e96e4929)\n- gyermekgondozási programokat hajt végre (http://data.europa.eu/esco/skill/6b58a6d2-89cf-4ab5-bb62-eb29ae968934)\n- értékeli a diákokat (http://data.europa.eu/esco/skill/6fe019dd-027f-45f3-b19c-d27f7ae00980)\n- tanulási nehézségek (http://data.europa.eu/esco/skill/731101d9-94bc-4805-bff4-9578d1bf03b5)\n- segítséget nyújt a diákoknak az eszközök használatában (http://data.europa.eu/esco/skill/7530bc44-f09d-4dd2-8911-92b98333e442)\n- oktatási stratégiák (http://data.europa.eu/esco/skill/81ad8286-cc55-4a08-92a6-38474c35c893)\n- gyermekeket segít a személyes készségeik fejlesztésében (http://data.europa.eu/esco/skill/8e09fe66-2649-4179-81ef-91fefa3ceee8)\n- a csapatmunka alapelvei (http://data.europa.eu/esco/skill/a5b0cd5c-e13a-4ab3-8d93-4d242adcfb01)\n- támogatja a gyermekek jólétét (http://data.europa.eu/esco/skill/a65fb963-6faf-47b2-a3d9-c4e5e4d833c5)\n- óvodai óraanyagot tanít (http://data.europa.eu/esco/skill/a8c5e58f-1f0f-40bc-8860-aaab0f64f105)\n- szemléltet tanítás közben (http://data.europa.eu/esco/skill/b32e593b-cc7f-4f38-bf50-e69431ec7ada)\n- építő jellegű visszajelzést ad (http://data.europa.eu/esco/skill/b9bb1f03-15e2-4079-943e-7e483b21725b)\n- óravezetést végez (http://data.europa.eu/esco/skill/cedd0710-62ae-4ff4-89ae-ac52375f86ec)\n- diákokat segít a tanulásban (http://data.europa.eu/esco/skill/d5e1e30e-44ab-4aba-abab-b8263e801b7a)\n- interkulturális tanítási stratégiákat alkalmaz (http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f)\n- a tantervben megfogalmazott célkitűzések (http://data.europa.eu/esco/skill/edff6d20-660d-4d33-b412-9a5b664a14be)\n- óvodai eljárásrend (http://data.europa.eu/esco/skill/eeb3e7ea-56f4-422f-8a85-0438b25ff0ce)\n- ösztönzi a diákokat az eredményeik elismerésére (http://data.europa.eu/esco/skill/f5dc20ae-8b2f-4c9b-b4fa-e9e8c81dbcf4)"
+      },
+      {
+        "title": "Opcionális készségek",
+        "text": "- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2)\n- egyeztet a diákokkal a tananyagot illetően (http://data.europa.eu/esco/skill/1be68ecc-7263-4118-8ca5-254e444f3bc0)\n- értékelési eljárások (http://data.europa.eu/esco/skill/31b67516-af16-4b97-8430-a8a8e0f84190)\n- tanulmányi kiránduláson diákokat kísér (http://data.europa.eu/esco/skill/3399cde5-6d0d-48a5-a7ac-53706648f283)\n- kapcsolatot tart az oktatássegítő személyzettel (http://data.europa.eu/esco/skill/36fe44b2-af36-4467-9be8-601e64b3dbc7)\n- napközit biztosít (http://data.europa.eu/esco/skill/77eda69d-ddf6-40ca-b66f-870ea996734d)\n- gyakori gyermekbetegségek (http://data.europa.eu/esco/skill/7b34134b-eb4c-40da-98a0-98b6190aa93b)\n- oktatási célú erőforrásokat kezel (http://data.europa.eu/esco/skill/860e85ee-5992-445a-b3d3-9bab524f7600)\n- nyelvoktatási módszerek (http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69)\n- támogatja a fiatalok megóvását (http://data.europa.eu/esco/skill/98a0c718-40b1-4a4f-a366-b8155f238d9b)\n- tanulási stratégiákat alkalmaz (http://data.europa.eu/esco/skill/a44c0ed6-68b1-457a-9c6d-ea8487bdfeb2)\n- játszótéren felügyel (http://data.europa.eu/esco/skill/b1d75e36-64d3-4000-bd9c-14899bea87e2)\n- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc)\n- órai anyagokat biztosít (http://data.europa.eu/esco/skill/d39a5880-7d0a-4573-9f70-a75ff875bf83)\n- kreatív előadásokat szervez (http://data.europa.eu/esco/skill/e927ab40-a135-4a7a-9dfc-b57132741281)\n- sajátos nevelési igényű tanulók oktatása (http://data.europa.eu/esco/skill/ef1e63c9-f8c1-46ad-8c74-3cea311c9377)\n- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb)\n- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58)"
+      }
+    ],
+    "citations": [
+      {
+        "number": 1,
+        "text": "A foglalkozás neve: óvodapedagógus, ISCO-kódja: 2342",
+        "uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83"
+      },
+      {
+        "number": 2,
+        "text": "A foglalkozás leírása: Az óvodapedagógusok elsősorban kisgyermekeket tanítanak, az alapokat és a kreatív játékokat tanítják, informális módon fejlesztve szociális és szellemi készségeiket, a jövőbeli tanulásra való felkészítve őket.",
+        "uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83"
+      },
+      {
+        "number": 3,
+        "text": "A kötelező készségek száma: 29",
+        "uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83"
+      },
+      {
+        "number": 5,
+        "text": "Kötelező készség: gyermekek problémáit kezeli",
+        "uri": "http://data.europa.eu/esco/skill/07090471-265a-48ec-b744-72b357e801ed",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/07090471-265a-48ec-b744-72b357e801ed"
+      },
+      {
+        "number": 6,
+        "text": "Kötelező készség: garantálja a diákok biztonságát",
+        "uri": "http://data.europa.eu/esco/skill/11f536f5-b0e2-46a6-95c1-bd765946604c",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/11f536f5-b0e2-46a6-95c1-bd765946604c"
+      }
+    ],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 5,
+    "comparison": null
+  },
+  "interview": null,
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 463,
+      "output_tokens": 51,
+      "queue_ms": 0,
+      "duration_ms": 17379,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 11893158000,
+      "eval_duration": 5474744000,
+      "load_duration": 917561
+    },
+    {
+      "node": "compose_answer",
+      "prompt_name": "summary.v1",
+      "prompt_tokens": 783,
+      "output_tokens": 105,
+      "queue_ms": 0,
+      "duration_ms": 32186,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 20048497000,
+      "eval_duration": 12122828000,
+      "load_duration": 1281025
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {},
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-15T23:53:56.176591Z",
+      "ended_at": "2026-12-15T23:53:56.177064Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-15T23:53:56.178734Z",
+      "ended_at": "2026-12-15T23:54:13.560705Z",
+      "elapsed_ms": 17381,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 463,
+          "output_tokens": 51,
+          "queue_ms": 0,
+          "duration_ms": 17379,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 11893158000,
+          "eval_duration": 5474744000,
+          "load_duration": 917561
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-15T23:54:13.563108Z",
+      "ended_at": "2026-12-15T23:54:13.649568Z",
+      "elapsed_ms": 86,
+      "llm_calls": []
+    },
+    {
+      "node": "select_occupation",
+      "started_at": "2026-12-15T23:54:13.686022Z",
+      "ended_at": "2026-12-15T23:54:13.701958Z",
+      "elapsed_ms": 15,
+      "llm_calls": []
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-15T23:54:13.704736Z",
+      "ended_at": "2026-12-15T23:54:46.108480Z",
+      "elapsed_ms": 32405,
+      "llm_calls": [
+        {
+          "prompt_name": "summary.v1",
+          "prompt_tokens": 783,
+          "output_tokens": 105,
+          "queue_ms": 0,
+          "duration_ms": 32186,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 20048497000,
+          "eval_duration": 12122828000,
+          "load_duration": 1281025
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 49.985,
+  "question_sha256": "d94c0da5624f5d37bb2eaa11f612eec4e10e67002d3b9f0cc6f78fce1a2c94eb"
+}

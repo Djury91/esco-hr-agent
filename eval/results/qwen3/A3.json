@@ -1,0 +1,191 @@
+{
+  "question_id": "A3",
+  "category": "A",
+  "source": "ollama",
+  "status": "not_solvable_by_clarification",
+  "status_note": "az arany foglalkozás nincs a felkínáltak között",
+  "plan": {
+    "intent": "job_profile",
+    "job_title": "nevelő",
+    "target_candidate": null,
+    "constraints": null,
+    "subtasks": [
+      "foglalkozás keresése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "Óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel.",
+      "kind": "occupation",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel",
+            "hu": "óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel",
+            "en": "óvodai nevelőt keresünk a magánóvodánkba, két csoportba, felsőfokú végzettséggel"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/b6beb46d-9ed2-4a66-9117-7e3f21f234dd",
+              "label": "óvodai gyógypedagógus",
+              "lang": "hu",
+              "cos": 0.8648236
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/4d27152a-a8ee-4f5a-9f93-a2fb4fb2b2e3",
+              "label": "óvodapedagógus-asszisztens",
+              "lang": "hu",
+              "cos": 0.8633882
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/c269387f-a652-4880-860a-e91ef105bfb7",
+              "label": "óvodavezető",
+              "lang": "hu",
+              "cos": 0.8587058
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/55d60ead-0343-4008-b9e4-fb4b5a179c83",
+              "label": "óvodapedagógus",
+              "lang": "hu",
+              "cos": 0.8576498
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/3f74aad8-2d60-4be2-b059-8dba5568d530",
+              "label": "gyermekgondozási intézmény dolgozója",
+              "lang": "hu",
+              "cos": 0.8574935
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T00:22:32.660393Z",
+          "ended_at": "2026-12-16T00:22:32.660453Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T00:22:32.662933Z",
+          "ended_at": "2026-12-16T00:22:32.722354Z",
+          "elapsed_ms": 59,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T00:22:32.723470Z",
+          "ended_at": "2026-12-16T00:22:32.748128Z",
+          "elapsed_ms": 24,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": true,
+    "offered": [
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9",
+        "label": "bébiszitter"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/f219f643-4df1-4a9a-b6c5-dc2f48c22806",
+        "label": "au pair"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/b6beb46d-9ed2-4a66-9117-7e3f21f234dd",
+        "label": "óvodai gyógypedagógus"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/4d27152a-a8ee-4f5a-9f93-a2fb4fb2b2e3",
+        "label": "óvodapedagógus-asszisztens"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c269387f-a652-4880-860a-e91ef105bfb7",
+        "label": "óvodavezető"
+      }
+    ],
+    "choice": null,
+    "solvable": false
+  },
+  "selected_occupation_uri": null,
+  "cv_map": {},
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": null,
+  "answer": null,
+  "interview": null,
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 433,
+      "output_tokens": 32,
+      "queue_ms": 0,
+      "duration_ms": 16297,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 12592800000,
+      "eval_duration": 3682774000,
+      "load_duration": 1017834
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {},
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T00:22:16.356950Z",
+      "ended_at": "2026-12-16T00:22:16.357515Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T00:22:16.359300Z",
+      "ended_at": "2026-12-16T00:22:32.657211Z",
+      "elapsed_ms": 16299,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 433,
+          "output_tokens": 32,
+          "queue_ms": 0,
+          "duration_ms": 16297,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 12592800000,
+          "eval_duration": 3682774000,
+          "load_duration": 1017834
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-16T00:22:32.659177Z",
+      "ended_at": "2026-12-16T00:22:32.750395Z",
+      "elapsed_ms": 91,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 16.469,
+  "question_sha256": "d94c0da5624f5d37bb2eaa11f612eec4e10e67002d3b9f0cc6f78fce1a2c94eb"
+}

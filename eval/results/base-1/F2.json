@@ -1,0 +1,3395 @@
+{
+  "question_id": "F2",
+  "category": "F",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "cv_match",
+    "job_title": "masszőr",
+    "target_candidate": null,
+    "constraints": null,
+    "subtasks": [
+      "foglalkozás keresése",
+      "A jelölt értékelése",
+      "B jelölt értékelése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "masszőr",
+      "kind": "occupation",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "masszőr",
+            "hu": "masszőr",
+            "en": "masszőr"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/1978c6ff-37b4-48f1-9aa6-88b9c568f74f",
+              "label": "masszőr",
+              "lang": "hu",
+              "cos": 0.87185514
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/9487f835-b5a9-4742-8ecf-35520911e28c",
+              "label": "masszázsterapeuta",
+              "lang": "hu",
+              "cos": 0.86107624
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/6a67114c-60a3-4cec-af26-c7df6fe6e9b5",
+              "label": "festők-mázolók művezetője",
+              "lang": "hu",
+              "cos": 0.85345066
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/183d60f2-277f-47c8-a8c6-f5c8eedba2b0",
+              "label": "lőszerszerelő",
+              "lang": "hu",
+              "cos": 0.8520472
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/49713da4-4e97-4f82-bd1c-16ce7f9179b7",
+              "label": "sminkmester",
+              "lang": "hu",
+              "cos": 0.85091573
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:35:59.655691Z",
+          "ended_at": "2026-12-15T23:35:59.655744Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:35:59.657821Z",
+          "ended_at": "2026-12-15T23:35:59.708822Z",
+          "elapsed_ms": 50,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:35:59.709745Z",
+          "ended_at": "2026-12-15T23:35:59.726232Z",
+          "elapsed_ms": 16,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "svédmasszázs",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "svédmasszázs",
+            "hu": "svédmasszázs",
+            "en": "swedish massage"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8",
+              "label": "masszázstípusok",
+              "lang": "hu",
+              "cos": 0.85300314
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.84863126
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.84881353
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.83734536
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.84122866
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.400819Z",
+          "ended_at": "2026-12-15T23:37:06.400867Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.403146Z",
+          "ended_at": "2026-12-15T23:37:06.456202Z",
+          "elapsed_ms": 53,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:06.457422Z",
+          "ended_at": "2026-12-15T23:37:06.473007Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "talpmasszázs",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "talpmasszázs",
+            "hu": "talpmasszázs",
+            "en": "foot massage"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.87039393
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.85968566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+              "label": "masszázsterápiát alkalmaz",
+              "lang": "hu",
+              "cos": 0.8571225
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.85659677
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.8545699
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.477764Z",
+          "ended_at": "2026-12-15T23:37:06.477827Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.479604Z",
+          "ended_at": "2026-12-15T23:37:06.511864Z",
+          "elapsed_ms": 32,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:06.513209Z",
+          "ended_at": "2026-12-15T23:37:06.537885Z",
+          "elapsed_ms": 24,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "nyaki-vállövi lazító kezelés",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "nyaki-vállövi lazító kezelés",
+            "hu": "nyaki-vállövi lazító kezelés",
+            "en": "neck and shoulder relaxation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/21a40266-69b6-48be-b882-38b2f55fd703",
+              "label": "esztétikai pedikűr",
+              "lang": "hu",
+              "cos": 0.82718223
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cbe6e2a5-f7bc-4162-9803-fcb9ecd86052",
+              "label": "arckezelést végez",
+              "lang": "hu",
+              "cos": 0.8201914
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/10643a25-303a-46fb-bc8e-2acb9d4e7a7d",
+              "label": "balneoterápia",
+              "lang": "hu",
+              "cos": 0.8195816
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5f847c9e-38cf-4506-aa1e-58ab1a8c9c8c",
+              "label": "hőterápiát alkalmaz",
+              "lang": "hu",
+              "cos": 0.81596875
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+              "label": "elektroterápia",
+              "lang": "hu",
+              "cos": 0.8113553
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.544644Z",
+          "ended_at": "2026-12-15T23:37:06.544750Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.547311Z",
+          "ended_at": "2026-12-15T23:37:06.602069Z",
+          "elapsed_ms": 54,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:06.603409Z",
+          "ended_at": "2026-12-15T23:37:06.623444Z",
+          "elapsed_ms": 20,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "személyre szabott masszázsterv",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "személyre szabott masszázsterv",
+            "hu": "személyre szabott masszázsterv",
+            "en": "personalized massage plan"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.9158722
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+              "label": "tiszteletben tartja a személyi higiéniai előírásokat",
+              "lang": "hu",
+              "cos": 0.8449553
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.8632455
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+              "label": "shiatsu masszázst végez",
+              "lang": "hu",
+              "cos": 0.8616787
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+              "label": "masszázsterápiát alkalmaz",
+              "lang": "hu",
+              "cos": 0.85537547
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.629568Z",
+          "ended_at": "2026-12-15T23:37:06.629701Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.632687Z",
+          "ended_at": "2026-12-15T23:37:06.675398Z",
+          "elapsed_ms": 42,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:06.677116Z",
+          "ended_at": "2026-12-15T23:37:06.696754Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ügyfélkommunikáció",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ügyfélkommunikáció",
+            "hu": "ügyfélkommunikáció",
+            "en": "client communication"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+              "label": "az ügyfelekkel kommunikál",
+              "lang": "hu",
+              "cos": 0.8688127
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+              "label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+              "lang": "hu",
+              "cos": 0.85239255
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8350712
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8ebb2c0a-0baa-43bf-95cf-094047c57427",
+              "label": "professzionális ügyvitelt tart fenn",
+              "lang": "hu",
+              "cos": 0.830258
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+              "label": "azonosítja a vevői igényeket",
+              "lang": "hu",
+              "cos": 0.8252806
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.701101Z",
+          "ended_at": "2026-12-15T23:37:06.701157Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.703288Z",
+          "ended_at": "2026-12-15T23:37:06.756420Z",
+          "elapsed_ms": 53,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:06.758253Z",
+          "ended_at": "2026-12-15T23:37:06.790801Z",
+          "elapsed_ms": 32,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "vevői igényfelmérés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "vevői igényfelmérés",
+            "hu": "vevői igényfelmérés",
+            "en": "customer needs assessment"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+              "label": "azonosítja a vevői igényeket",
+              "lang": "hu",
+              "cos": 0.8779453
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+              "label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+              "lang": "hu",
+              "cos": 0.8282545
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+              "label": "az ügyfelekkel kommunikál",
+              "lang": "hu",
+              "cos": 0.8264478
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8218519
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.8003833
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.796788Z",
+          "ended_at": "2026-12-15T23:37:06.796890Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.800503Z",
+          "ended_at": "2026-12-15T23:37:06.850494Z",
+          "elapsed_ms": 49,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:06.852019Z",
+          "ended_at": "2026-12-15T23:37:06.877101Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ellenjavallatok",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ellenjavallatok",
+            "hu": "ellenjavallatok",
+            "en": "contraindications"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4",
+              "label": "ellenjavallatok",
+              "lang": "hu",
+              "cos": 0.87001556
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.79998183
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+              "label": "időpontokat kezel",
+              "lang": "hu",
+              "cos": 0.81175315
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+              "label": "tiszteletben tartja az ellátásban részesülők magánélethez való jogát",
+              "lang": "hu",
+              "cos": 0.81146944
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8107668
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:06.882975Z",
+          "ended_at": "2026-12-15T23:37:06.883046Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:06.886432Z",
+          "ended_at": "2026-12-15T23:37:07.053746Z",
+          "elapsed_ms": 167,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:07.056763Z",
+          "ended_at": "2026-12-15T23:37:07.104835Z",
+          "elapsed_ms": 48,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "kezelőberendezések tisztítása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "kezelőberendezések tisztítása",
+            "hu": "kezelőberendezések tisztítása",
+            "en": "equipment sanitation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/5033c2fb-ec55-4b8e-b0a4-9379593f1e1c",
+              "label": "karbantartja a berendezéseket",
+              "lang": "hu",
+              "cos": 0.8572612
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/87d3fd84-0f94-43bc-a2da-48722c7a575f",
+              "label": "szőrt eltávolít",
+              "lang": "hu",
+              "cos": 0.8434675
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+              "label": "tiszteletben tartja a személyi higiéniai előírásokat",
+              "lang": "hu",
+              "cos": 0.8404052
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+              "label": "ergonómiai alapelveket alkalmaz a munkahelyen",
+              "lang": "hu",
+              "cos": 0.8259741
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/7d9d73a8-08df-4624-a5df-95cb220c0736",
+              "label": "kozmetikumok",
+              "lang": "hu",
+              "cos": 0.82386523
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:07.114260Z",
+          "ended_at": "2026-12-15T23:37:07.114368Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:07.116744Z",
+          "ended_at": "2026-12-15T23:37:07.161851Z",
+          "elapsed_ms": 45,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:07.163291Z",
+          "ended_at": "2026-12-15T23:37:07.186712Z",
+          "elapsed_ms": 23,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "időpont egyeztetés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "időpont egyeztetés",
+            "hu": "időpont egyeztetés",
+            "en": "appointment scheduling"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+              "label": "időpontokat kezel",
+              "lang": "hu",
+              "cos": 0.86129427
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8185252
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8496d258-bf95-4041-a3d7-1cc19b629d14",
+              "label": "kapcsolatot tart az iparági szakértőkkel",
+              "lang": "hu",
+              "cos": 0.81113833
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+              "label": "tiszteletben tartja az ellátásban részesülők magánélethez való jogát",
+              "lang": "hu",
+              "cos": 0.80571055
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+              "label": "etiopátia",
+              "lang": "hu",
+              "cos": 0.8054838
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:07.193554Z",
+          "ended_at": "2026-12-15T23:37:07.193634Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:07.199239Z",
+          "ended_at": "2026-12-15T23:37:07.252396Z",
+          "elapsed_ms": 53,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:07.253910Z",
+          "ended_at": "2026-12-15T23:37:07.283146Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "gyógymasszőr szakképesítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "gyógymasszőr szakképesítés",
+            "hu": "gyógymasszőr szakképesítés",
+            "en": "pharmacist qualification"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.8648566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.8562325
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.8529734
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+              "label": "shiatsu masszázst végez",
+              "lang": "hu",
+              "cos": 0.8479514
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.8473911
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:07.288606Z",
+          "ended_at": "2026-12-15T23:37:07.288685Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:07.291105Z",
+          "ended_at": "2026-12-15T23:37:07.342702Z",
+          "elapsed_ms": 51,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:07.344313Z",
+          "ended_at": "2026-12-15T23:37:07.376612Z",
+          "elapsed_ms": 32,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "sportmasszázs tanfolyam",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "sportmasszázs tanfolyam",
+            "hu": "sportmasszázs tanfolyam",
+            "en": "sports massage course"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.87727267
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.8501682
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.8488185
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+              "label": "shiatsu masszázst végez",
+              "lang": "hu",
+              "cos": 0.84695756
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f3290909-1730-43bf-9bb0-03cfee12ee15",
+              "label": "terhességi masszázst végez",
+              "lang": "hu",
+              "cos": 0.8466351
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:07.382200Z",
+          "ended_at": "2026-12-15T23:37:07.382279Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:07.384532Z",
+          "ended_at": "2026-12-15T23:37:07.431064Z",
+          "elapsed_ms": 46,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:07.433186Z",
+          "ended_at": "2026-12-15T23:37:07.462950Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "Elsősegély-tanfolyam",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "elsősegély-tanfolyam",
+            "hu": "elsősegély-tanfolyam",
+            "en": "first aid training"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/e402a6d8-0ca8-4230-9bbe-c559a80b7624",
+              "label": "egyéni edzésprogramokat biztosít",
+              "lang": "hu",
+              "cos": 0.8117098
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+              "label": "etiopátia",
+              "lang": "hu",
+              "cos": 0.81132823
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612",
+              "label": "személyes szakmai fejlődését irányítja",
+              "lang": "hu",
+              "cos": 0.8090317
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8086121
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+              "label": "elektroterápia",
+              "lang": "hu",
+              "cos": 0.8081157
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:07.470137Z",
+          "ended_at": "2026-12-15T23:37:07.470234Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:07.472827Z",
+          "ended_at": "2026-12-15T23:37:07.518550Z",
+          "elapsed_ms": 45,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:07.520357Z",
+          "ended_at": "2026-12-15T23:37:07.534864Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "svédmasszázs",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "svédmasszázs",
+            "hu": "svédmasszázs",
+            "en": "swedish massage"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8",
+              "label": "masszázstípusok",
+              "lang": "hu",
+              "cos": 0.85300314
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.84863126
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.84881353
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.83734536
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.84122866
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.440043Z",
+          "ended_at": "2026-12-15T23:37:52.440101Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.442163Z",
+          "ended_at": "2026-12-15T23:37:52.497828Z",
+          "elapsed_ms": 55,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.498879Z",
+          "ended_at": "2026-12-15T23:37:52.514728Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "talpmasszázs",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "talpmasszázs",
+            "hu": "talpmasszázs",
+            "en": "foot massage"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.87039393
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.85968566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+              "label": "masszázsterápiát alkalmaz",
+              "lang": "hu",
+              "cos": 0.8571225
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.85659677
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.8545699
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.518163Z",
+          "ended_at": "2026-12-15T23:37:52.518216Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.519601Z",
+          "ended_at": "2026-12-15T23:37:52.547856Z",
+          "elapsed_ms": 28,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.548898Z",
+          "ended_at": "2026-12-15T23:37:52.565812Z",
+          "elapsed_ms": 16,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "nyaki-vállövi lazító kezelés",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "nyaki-vállövi lazító kezelés",
+            "hu": "nyaki-vállövi lazító kezelés",
+            "en": "neck and shoulder relaxation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/21a40266-69b6-48be-b882-38b2f55fd703",
+              "label": "esztétikai pedikűr",
+              "lang": "hu",
+              "cos": 0.82718223
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cbe6e2a5-f7bc-4162-9803-fcb9ecd86052",
+              "label": "arckezelést végez",
+              "lang": "hu",
+              "cos": 0.8201914
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/10643a25-303a-46fb-bc8e-2acb9d4e7a7d",
+              "label": "balneoterápia",
+              "lang": "hu",
+              "cos": 0.8195816
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5f847c9e-38cf-4506-aa1e-58ab1a8c9c8c",
+              "label": "hőterápiát alkalmaz",
+              "lang": "hu",
+              "cos": 0.81596875
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+              "label": "elektroterápia",
+              "lang": "hu",
+              "cos": 0.8113553
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.569582Z",
+          "ended_at": "2026-12-15T23:37:52.569638Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.571176Z",
+          "ended_at": "2026-12-15T23:37:52.599752Z",
+          "elapsed_ms": 28,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.600639Z",
+          "ended_at": "2026-12-15T23:37:52.607741Z",
+          "elapsed_ms": 7,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "személyre szabott masszázsterv",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "személyre szabott masszázsterv",
+            "hu": "személyre szabott masszázsterv",
+            "en": "personalized massage plan"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.9158722
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+              "label": "tiszteletben tartja a személyi higiéniai előírásokat",
+              "lang": "hu",
+              "cos": 0.8449553
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.8632455
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+              "label": "shiatsu masszázst végez",
+              "lang": "hu",
+              "cos": 0.8616787
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+              "label": "masszázsterápiát alkalmaz",
+              "lang": "hu",
+              "cos": 0.85537547
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.611417Z",
+          "ended_at": "2026-12-15T23:37:52.611469Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.612993Z",
+          "ended_at": "2026-12-15T23:37:52.641634Z",
+          "elapsed_ms": 28,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.642494Z",
+          "ended_at": "2026-12-15T23:37:52.660161Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ügyfélkommunikáció",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ügyfélkommunikáció",
+            "hu": "ügyfélkommunikáció",
+            "en": "client communication"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+              "label": "az ügyfelekkel kommunikál",
+              "lang": "hu",
+              "cos": 0.8688127
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+              "label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+              "lang": "hu",
+              "cos": 0.85239255
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8350712
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8ebb2c0a-0baa-43bf-95cf-094047c57427",
+              "label": "professzionális ügyvitelt tart fenn",
+              "lang": "hu",
+              "cos": 0.830258
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+              "label": "azonosítja a vevői igényeket",
+              "lang": "hu",
+              "cos": 0.8252806
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.663530Z",
+          "ended_at": "2026-12-15T23:37:52.663580Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.665480Z",
+          "ended_at": "2026-12-15T23:37:52.694697Z",
+          "elapsed_ms": 29,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.695592Z",
+          "ended_at": "2026-12-15T23:37:52.711844Z",
+          "elapsed_ms": 16,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "vevői igényfelmérés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "vevői igényfelmérés",
+            "hu": "vevői igényfelmérés",
+            "en": "customer needs assessment"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+              "label": "azonosítja a vevői igényeket",
+              "lang": "hu",
+              "cos": 0.8779453
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+              "label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+              "lang": "hu",
+              "cos": 0.8282545
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+              "label": "az ügyfelekkel kommunikál",
+              "lang": "hu",
+              "cos": 0.8264478
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8218519
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.8003833
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.715640Z",
+          "ended_at": "2026-12-15T23:37:52.715691Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.717203Z",
+          "ended_at": "2026-12-15T23:37:52.744270Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.745185Z",
+          "ended_at": "2026-12-15T23:37:52.761087Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ellenjavallatok",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ellenjavallatok",
+            "hu": "ellenjavallatok",
+            "en": "contraindications"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4",
+              "label": "ellenjavallatok",
+              "lang": "hu",
+              "cos": 0.87001556
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.79998183
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+              "label": "időpontokat kezel",
+              "lang": "hu",
+              "cos": 0.81175315
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+              "label": "tiszteletben tartja az ellátásban részesülők magánélethez való jogát",
+              "lang": "hu",
+              "cos": 0.81146944
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8107668
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.764473Z",
+          "ended_at": "2026-12-15T23:37:52.764512Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.765932Z",
+          "ended_at": "2026-12-15T23:37:52.793606Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.794638Z",
+          "ended_at": "2026-12-15T23:37:52.812325Z",
+          "elapsed_ms": 17,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "kezelőberendezések tisztítása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "kezelőberendezések tisztítása",
+            "hu": "kezelőberendezések tisztítása",
+            "en": "equipment sanitation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/5033c2fb-ec55-4b8e-b0a4-9379593f1e1c",
+              "label": "karbantartja a berendezéseket",
+              "lang": "hu",
+              "cos": 0.8572612
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/87d3fd84-0f94-43bc-a2da-48722c7a575f",
+              "label": "szőrt eltávolít",
+              "lang": "hu",
+              "cos": 0.8434675
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+              "label": "tiszteletben tartja a személyi higiéniai előírásokat",
+              "lang": "hu",
+              "cos": 0.8404052
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+              "label": "ergonómiai alapelveket alkalmaz a munkahelyen",
+              "lang": "hu",
+              "cos": 0.8259741
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/7d9d73a8-08df-4624-a5df-95cb220c0736",
+              "label": "kozmetikumok",
+              "lang": "hu",
+              "cos": 0.82386523
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.815980Z",
+          "ended_at": "2026-12-15T23:37:52.816035Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.817456Z",
+          "ended_at": "2026-12-15T23:37:52.845845Z",
+          "elapsed_ms": 28,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.846809Z",
+          "ended_at": "2026-12-15T23:37:52.862534Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "időpont egyeztetés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "időpont egyeztetés",
+            "hu": "időpont egyeztetés",
+            "en": "appointment scheduling"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+              "label": "időpontokat kezel",
+              "lang": "hu",
+              "cos": 0.86129427
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8185252
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8496d258-bf95-4041-a3d7-1cc19b629d14",
+              "label": "kapcsolatot tart az iparági szakértőkkel",
+              "lang": "hu",
+              "cos": 0.81113833
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+              "label": "tiszteletben tartja az ellátásban részesülők magánélethez való jogát",
+              "lang": "hu",
+              "cos": 0.80571055
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+              "label": "etiopátia",
+              "lang": "hu",
+              "cos": 0.8054838
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.865654Z",
+          "ended_at": "2026-12-15T23:37:52.865701Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.867059Z",
+          "ended_at": "2026-12-15T23:37:52.894305Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.895349Z",
+          "ended_at": "2026-12-15T23:37:52.911013Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "gyógymasszőr szakképesítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "gyógymasszőr szakképesítés",
+            "hu": "gyógymasszőr szakképesítés",
+            "en": "pharmacist qualification"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+              "label": "személyre szabott masszázstervet dolgoz ki",
+              "lang": "hu",
+              "cos": 0.8648566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.8562325
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.8529734
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+              "label": "shiatsu masszázst végez",
+              "lang": "hu",
+              "cos": 0.8479514
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.8473911
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.915033Z",
+          "ended_at": "2026-12-15T23:37:52.915093Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.916608Z",
+          "ended_at": "2026-12-15T23:37:52.943693Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.944546Z",
+          "ended_at": "2026-12-15T23:37:52.959729Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "sportmasszázs tanfolyam",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "sportmasszázs tanfolyam",
+            "hu": "sportmasszázs tanfolyam",
+            "en": "sports massage course"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+              "label": "sportmasszázst végez",
+              "lang": "hu",
+              "cos": 0.87727267
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+              "label": "masszázst végez",
+              "lang": "hu",
+              "cos": 0.8501682
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+              "label": "masszázselmélet",
+              "lang": "hu",
+              "cos": 0.8488185
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+              "label": "shiatsu masszázst végez",
+              "lang": "hu",
+              "cos": 0.84695756
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f3290909-1730-43bf-9bb0-03cfee12ee15",
+              "label": "terhességi masszázst végez",
+              "lang": "hu",
+              "cos": 0.8466351
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:52.963346Z",
+          "ended_at": "2026-12-15T23:37:52.963396Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:52.965021Z",
+          "ended_at": "2026-12-15T23:37:52.992957Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:52.993798Z",
+          "ended_at": "2026-12-15T23:37:53.013375Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "Elsősegély-tanfolyam",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "elsősegély-tanfolyam",
+            "hu": "elsősegély-tanfolyam",
+            "en": "first aid training"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/e402a6d8-0ca8-4230-9bbe-c559a80b7624",
+              "label": "egyéni edzésprogramokat biztosít",
+              "lang": "hu",
+              "cos": 0.8117098
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+              "label": "etiopátia",
+              "lang": "hu",
+              "cos": 0.81132823
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612",
+              "label": "személyes szakmai fejlődését irányítja",
+              "lang": "hu",
+              "cos": 0.8090317
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+              "label": "feldolgozza a kifizetéseket",
+              "lang": "hu",
+              "cos": 0.8086121
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+              "label": "elektroterápia",
+              "lang": "hu",
+              "cos": 0.8081157
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-15T23:37:53.017220Z",
+          "ended_at": "2026-12-15T23:37:53.017272Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-15T23:37:53.018828Z",
+          "ended_at": "2026-12-15T23:37:53.046301Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-15T23:37:53.047286Z",
+          "ended_at": "2026-12-15T23:37:53.055555Z",
+          "elapsed_ms": 8,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": false,
+    "offered": [],
+    "choice": null,
+    "solvable": true
+  },
+  "selected_occupation_uri": "http://data.europa.eu/esco/occupation/1978c6ff-37b4-48f1-9aa6-88b9c568f74f",
+  "cv_map": {
+    "cv_5c26418db35691c1": "eval-f2-a",
+    "cv_aa177f3225d5ef3c": "eval-f2-b"
+  },
+  "candidates": [
+    {
+      "cv_id": "cv_5c26418db35691c1",
+      "alias": "A jelölt",
+      "status": "ok",
+      "unread_lines": [],
+      "drops": {
+        "invalid_line": 0,
+        "placeholder": 0,
+        "injection": 0,
+        "duplicate": 0
+      },
+      "rows": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+          "label": "az ügyfelekkel kommunikál",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+          "label": "tiszteletben tartja a személyi higiéniai előírásokat",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10,
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+          "label": "ergonómiai alapelveket alkalmaz a munkahelyen",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+          "label": "masszázst végez",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+          "label": "személyre szabott masszázstervet dolgoz ki",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            10,
+            12,
+            17
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+          "label": "azonosítja a vevői igényeket",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4",
+          "label": "ellenjavallatok",
+          "lang": "hu",
+          "required": true,
+          "state": "confirmed",
+          "origin": "exact",
+          "evidence_lines": [
+            13
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+          "label": "tiszteletben tartja az ellátásban részesülők magánélethez való jogát",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+          "label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+          "label": "masszázselmélet",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            10,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612",
+          "label": "személyes szakmai fejlődését irányítja",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: személyes szakmai fejlődését irányítja? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8",
+          "label": "masszázstípusok",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+          "label": "masszázsterápiát alkalmaz",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            10
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7",
+          "label": "elfogadja saját elszámoltathatóságát",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: elfogadja saját elszámoltathatóságát? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+          "label": "a mozgásszervek anatómiája",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/10643a25-303a-46fb-bc8e-2acb9d4e7a7d",
+          "label": "balneoterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+          "label": "etiopátia",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/1acf32e9-3cc6-4b3d-9d02-7cdf307743c3",
+          "label": "fasciaterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/210827e3-3129-45a2-8683-70399f3f561f",
+          "label": "beszerzi a készleteket",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21a40266-69b6-48be-b882-38b2f55fd703",
+          "label": "esztétikai pedikűr",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d61f14-8fe3-4066-aed7-a0c4e0620d8e",
+          "label": "reflexológia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/24bd5079-e4f3-4bff-8ed7-7540080ce7ec",
+          "label": "manikűr",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+          "label": "shiatsu masszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/31032902-0909-44ac-a8e7-b6b1d5f52149",
+          "label": "kis‑ vagy középvállalkozást irányít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4b04a0ea-d5a8-4fab-9ff7-c1befe2a57f1",
+          "label": "mélyszöveti masszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5033c2fb-ec55-4b8e-b0a4-9379593f1e1c",
+          "label": "karbantartja a berendezéseket",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+          "label": "sportmasszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a",
+          "label": "kinetika",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5dbbeadb-45a7-404b-ba3c-eeaa045c4e64",
+          "label": "akupunktúrát alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5f847c9e-38cf-4506-aa1e-58ab1a8c9c8c",
+          "label": "hőterápiát alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6494a9d1-71cf-4c98-9321-9d8724f6764b",
+          "label": "hidroterápiát végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6e7a67c0-832b-48cb-83b3-bab60f31fd73",
+          "label": "energiaterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7d9d73a8-08df-4624-a5df-95cb220c0736",
+          "label": "kozmetikumok",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8496d258-bf95-4041-a3d7-1cc19b629d14",
+          "label": "kapcsolatot tart az iparági szakértőkkel",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/87d3fd84-0f94-43bc-a2da-48722c7a575f",
+          "label": "szőrt eltávolít",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/890e0046-184f-4b1d-a00c-41f6eb34481f",
+          "label": "lézeres szőrzeteltávolítást alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8ceaad7f-1d37-41e6-a1fe-4ab9707a959b",
+          "label": "hidroterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8ebb2c0a-0baa-43bf-95cf-094047c57427",
+          "label": "professzionális ügyvitelt tart fenn",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+          "label": "időpontokat kezel",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+          "label": "elektroterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b811231c-9398-4996-bd14-48b15a3caaeb",
+          "label": "aromaterápiát alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+          "label": "shiatsu",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+          "label": "feldolgozza a kifizetéseket",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12,
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/cbe6e2a5-f7bc-4162-9803-fcb9ecd86052",
+          "label": "arckezelést végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d93f9e29-9740-4231-8486-13d377b99f05",
+          "label": "együttműködő terápiás viszonyt alakít ki",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/db85a2ca-04c4-4275-ba7a-b615c3686e09",
+          "label": "bőrtípusok",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e402a6d8-0ca8-4230-9bbe-c559a80b7624",
+          "label": "egyéni edzésprogramokat biztosít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f3290909-1730-43bf-9bb0-03cfee12ee15",
+          "label": "terhességi masszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            18
+          ],
+          "question": null
+        }
+      ],
+      "gap": {
+        "essential_matched": [
+          "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4"
+        ],
+        "essential_pending": [
+          "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+          "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+          "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+          "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+          "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+          "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+          "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+          "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+          "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+          "http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8",
+          "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26"
+        ],
+        "essential_not_found": [
+          "http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612",
+          "http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7"
+        ],
+        "optional_matched": [],
+        "optional_pending": [
+          "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+          "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+          "http://data.europa.eu/esco/skill/5033c2fb-ec55-4b8e-b0a4-9379593f1e1c",
+          "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+          "http://data.europa.eu/esco/skill/7d9d73a8-08df-4624-a5df-95cb220c0736",
+          "http://data.europa.eu/esco/skill/8496d258-bf95-4041-a3d7-1cc19b629d14",
+          "http://data.europa.eu/esco/skill/87d3fd84-0f94-43bc-a2da-48722c7a575f",
+          "http://data.europa.eu/esco/skill/8ebb2c0a-0baa-43bf-95cf-094047c57427",
+          "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+          "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+          "http://data.europa.eu/esco/skill/f3290909-1730-43bf-9bb0-03cfee12ee15"
+        ],
+        "optional_not_found": [
+          "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+          "http://data.europa.eu/esco/skill/10643a25-303a-46fb-bc8e-2acb9d4e7a7d",
+          "http://data.europa.eu/esco/skill/1acf32e9-3cc6-4b3d-9d02-7cdf307743c3",
+          "http://data.europa.eu/esco/skill/210827e3-3129-45a2-8683-70399f3f561f",
+          "http://data.europa.eu/esco/skill/21a40266-69b6-48be-b882-38b2f55fd703",
+          "http://data.europa.eu/esco/skill/21d61f14-8fe3-4066-aed7-a0c4e0620d8e",
+          "http://data.europa.eu/esco/skill/24bd5079-e4f3-4bff-8ed7-7540080ce7ec",
+          "http://data.europa.eu/esco/skill/31032902-0909-44ac-a8e7-b6b1d5f52149",
+          "http://data.europa.eu/esco/skill/4b04a0ea-d5a8-4fab-9ff7-c1befe2a57f1",
+          "http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a",
+          "http://data.europa.eu/esco/skill/5dbbeadb-45a7-404b-ba3c-eeaa045c4e64",
+          "http://data.europa.eu/esco/skill/5f847c9e-38cf-4506-aa1e-58ab1a8c9c8c",
+          "http://data.europa.eu/esco/skill/6494a9d1-71cf-4c98-9321-9d8724f6764b",
+          "http://data.europa.eu/esco/skill/6e7a67c0-832b-48cb-83b3-bab60f31fd73",
+          "http://data.europa.eu/esco/skill/890e0046-184f-4b1d-a00c-41f6eb34481f",
+          "http://data.europa.eu/esco/skill/8ceaad7f-1d37-41e6-a1fe-4ab9707a959b",
+          "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+          "http://data.europa.eu/esco/skill/b811231c-9398-4996-bd14-48b15a3caaeb",
+          "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+          "http://data.europa.eu/esco/skill/cbe6e2a5-f7bc-4162-9803-fcb9ecd86052",
+          "http://data.europa.eu/esco/skill/d93f9e29-9740-4231-8486-13d377b99f05",
+          "http://data.europa.eu/esco/skill/db85a2ca-04c4-4275-ba7a-b615c3686e09",
+          "http://data.europa.eu/esco/skill/e402a6d8-0ca8-4230-9bbe-c559a80b7624"
+        ],
+        "unknown_skills": [],
+        "essential_coverage": null
+      },
+      "suggested": [],
+      "unmatched": []
+    },
+    {
+      "cv_id": "cv_aa177f3225d5ef3c",
+      "alias": "B jelölt",
+      "status": "ok",
+      "unread_lines": [],
+      "drops": {
+        "invalid_line": 0,
+        "placeholder": 0,
+        "injection": 0,
+        "duplicate": 0
+      },
+      "rows": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+          "label": "az ügyfelekkel kommunikál",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+          "label": "tiszteletben tartja a személyi higiéniai előírásokat",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10,
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+          "label": "ergonómiai alapelveket alkalmaz a munkahelyen",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+          "label": "masszázst végez",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+          "label": "személyre szabott masszázstervet dolgoz ki",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            10,
+            12,
+            17
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+          "label": "azonosítja a vevői igényeket",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4",
+          "label": "ellenjavallatok",
+          "lang": "hu",
+          "required": true,
+          "state": "confirmed",
+          "origin": "exact",
+          "evidence_lines": [
+            13
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+          "label": "tiszteletben tartja az ellátásban részesülők magánélethez való jogát",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+          "label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+          "label": "masszázselmélet",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            10,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612",
+          "label": "személyes szakmai fejlődését irányítja",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: személyes szakmai fejlődését irányítja? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8",
+          "label": "masszázstípusok",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26",
+          "label": "masszázsterápiát alkalmaz",
+          "lang": "hu",
+          "required": true,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            10
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7",
+          "label": "elfogadja saját elszámoltathatóságát",
+          "lang": "hu",
+          "required": true,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: elfogadja saját elszámoltathatóságát? Mondana rá példát?"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+          "label": "a mozgásszervek anatómiája",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/10643a25-303a-46fb-bc8e-2acb9d4e7a7d",
+          "label": "balneoterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+          "label": "etiopátia",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/1acf32e9-3cc6-4b3d-9d02-7cdf307743c3",
+          "label": "fasciaterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/210827e3-3129-45a2-8683-70399f3f561f",
+          "label": "beszerzi a készleteket",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21a40266-69b6-48be-b882-38b2f55fd703",
+          "label": "esztétikai pedikűr",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d61f14-8fe3-4066-aed7-a0c4e0620d8e",
+          "label": "reflexológia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/24bd5079-e4f3-4bff-8ed7-7540080ce7ec",
+          "label": "manikűr",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+          "label": "shiatsu masszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            10,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/31032902-0909-44ac-a8e7-b6b1d5f52149",
+          "label": "kis‑ vagy középvállalkozást irányít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4b04a0ea-d5a8-4fab-9ff7-c1befe2a57f1",
+          "label": "mélyszöveti masszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5033c2fb-ec55-4b8e-b0a4-9379593f1e1c",
+          "label": "karbantartja a berendezéseket",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+          "label": "sportmasszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            9,
+            17,
+            18
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a",
+          "label": "kinetika",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5dbbeadb-45a7-404b-ba3c-eeaa045c4e64",
+          "label": "akupunktúrát alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5f847c9e-38cf-4506-aa1e-58ab1a8c9c8c",
+          "label": "hőterápiát alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6494a9d1-71cf-4c98-9321-9d8724f6764b",
+          "label": "hidroterápiát végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6e7a67c0-832b-48cb-83b3-bab60f31fd73",
+          "label": "energiaterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7d9d73a8-08df-4624-a5df-95cb220c0736",
+          "label": "kozmetikumok",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8496d258-bf95-4041-a3d7-1cc19b629d14",
+          "label": "kapcsolatot tart az iparági szakértőkkel",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/87d3fd84-0f94-43bc-a2da-48722c7a575f",
+          "label": "szőrt eltávolít",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            14
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/890e0046-184f-4b1d-a00c-41f6eb34481f",
+          "label": "lézeres szőrzeteltávolítást alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8ceaad7f-1d37-41e6-a1fe-4ab9707a959b",
+          "label": "hidroterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8ebb2c0a-0baa-43bf-95cf-094047c57427",
+          "label": "professzionális ügyvitelt tart fenn",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+          "label": "időpontokat kezel",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+          "label": "elektroterápia",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b811231c-9398-4996-bd14-48b15a3caaeb",
+          "label": "aromaterápiát alkalmaz",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+          "label": "shiatsu",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+          "label": "feldolgozza a kifizetéseket",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            11,
+            12,
+            15
+          ],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/cbe6e2a5-f7bc-4162-9803-fcb9ecd86052",
+          "label": "arckezelést végez",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d93f9e29-9740-4231-8486-13d377b99f05",
+          "label": "együttműködő terápiás viszonyt alakít ki",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/db85a2ca-04c4-4275-ba7a-b615c3686e09",
+          "label": "bőrtípusok",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e402a6d8-0ca8-4230-9bbe-c559a80b7624",
+          "label": "egyéni edzésprogramokat biztosít",
+          "lang": "hu",
+          "required": false,
+          "state": "not_found",
+          "origin": null,
+          "evidence_lines": [],
+          "question": null
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f3290909-1730-43bf-9bb0-03cfee12ee15",
+          "label": "terhességi masszázst végez",
+          "lang": "hu",
+          "required": false,
+          "state": "pending",
+          "origin": null,
+          "evidence_lines": [
+            18
+          ],
+          "question": null
+        }
+      ],
+      "gap": {
+        "essential_matched": [
+          "http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4"
+        ],
+        "essential_pending": [
+          "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+          "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+          "http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00",
+          "http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e",
+          "http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5",
+          "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+          "http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172",
+          "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+          "http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44",
+          "http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8",
+          "http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26"
+        ],
+        "essential_not_found": [
+          "http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612",
+          "http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7"
+        ],
+        "optional_matched": [],
+        "optional_pending": [
+          "http://data.europa.eu/esco/skill/16af9bcb-5fca-4a65-bd59-8a407f009999",
+          "http://data.europa.eu/esco/skill/25bf3f6d-740f-48c3-ae8b-5709595cf71b",
+          "http://data.europa.eu/esco/skill/5033c2fb-ec55-4b8e-b0a4-9379593f1e1c",
+          "http://data.europa.eu/esco/skill/50e313a8-01fc-48a0-9270-f25102adb8bc",
+          "http://data.europa.eu/esco/skill/7d9d73a8-08df-4624-a5df-95cb220c0736",
+          "http://data.europa.eu/esco/skill/8496d258-bf95-4041-a3d7-1cc19b629d14",
+          "http://data.europa.eu/esco/skill/87d3fd84-0f94-43bc-a2da-48722c7a575f",
+          "http://data.europa.eu/esco/skill/8ebb2c0a-0baa-43bf-95cf-094047c57427",
+          "http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a",
+          "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+          "http://data.europa.eu/esco/skill/f3290909-1730-43bf-9bb0-03cfee12ee15"
+        ],
+        "optional_not_found": [
+          "http://data.europa.eu/esco/skill/0e7f7009-6633-47a0-ab39-b04e9436daef",
+          "http://data.europa.eu/esco/skill/10643a25-303a-46fb-bc8e-2acb9d4e7a7d",
+          "http://data.europa.eu/esco/skill/1acf32e9-3cc6-4b3d-9d02-7cdf307743c3",
+          "http://data.europa.eu/esco/skill/210827e3-3129-45a2-8683-70399f3f561f",
+          "http://data.europa.eu/esco/skill/21a40266-69b6-48be-b882-38b2f55fd703",
+          "http://data.europa.eu/esco/skill/21d61f14-8fe3-4066-aed7-a0c4e0620d8e",
+          "http://data.europa.eu/esco/skill/24bd5079-e4f3-4bff-8ed7-7540080ce7ec",
+          "http://data.europa.eu/esco/skill/31032902-0909-44ac-a8e7-b6b1d5f52149",
+          "http://data.europa.eu/esco/skill/4b04a0ea-d5a8-4fab-9ff7-c1befe2a57f1",
+          "http://data.europa.eu/esco/skill/56a46b02-ab98-4603-8816-c9daff1a119a",
+          "http://data.europa.eu/esco/skill/5dbbeadb-45a7-404b-ba3c-eeaa045c4e64",
+          "http://data.europa.eu/esco/skill/5f847c9e-38cf-4506-aa1e-58ab1a8c9c8c",
+          "http://data.europa.eu/esco/skill/6494a9d1-71cf-4c98-9321-9d8724f6764b",
+          "http://data.europa.eu/esco/skill/6e7a67c0-832b-48cb-83b3-bab60f31fd73",
+          "http://data.europa.eu/esco/skill/890e0046-184f-4b1d-a00c-41f6eb34481f",
+          "http://data.europa.eu/esco/skill/8ceaad7f-1d37-41e6-a1fe-4ab9707a959b",
+          "http://data.europa.eu/esco/skill/aef7eab0-ae14-4a8d-8f7b-01a97f0581e7",
+          "http://data.europa.eu/esco/skill/b811231c-9398-4996-bd14-48b15a3caaeb",
+          "http://data.europa.eu/esco/skill/bd770b66-679d-4304-a148-6b17e026a1cb",
+          "http://data.europa.eu/esco/skill/cbe6e2a5-f7bc-4162-9803-fcb9ecd86052",
+          "http://data.europa.eu/esco/skill/d93f9e29-9740-4231-8486-13d377b99f05",
+          "http://data.europa.eu/esco/skill/db85a2ca-04c4-4275-ba7a-b615c3686e09",
+          "http://data.europa.eu/esco/skill/e402a6d8-0ca8-4230-9bbe-c559a80b7624"
+        ],
+        "unknown_skills": [],
+        "essential_coverage": null
+      },
+      "suggested": [],
+      "unmatched": []
+    }
+  ],
+  "before_confirmation": {
+    "eval-f2-a": {
+      "row_count": 48,
+      "pending_count": 22,
+      "required_pending_count": 11,
+      "gold": [],
+      "off_gold": []
+    },
+    "eval-f2-b": {
+      "row_count": 48,
+      "pending_count": 22,
+      "required_pending_count": 11,
+      "gold": [],
+      "off_gold": []
+    }
+  },
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "Foglalkozás:\nNév: masszőr\nISCO-kód: 5142\nESCO: http://data.europa.eu/esco/occupation/1978c6ff-37b4-48f1-9aa6-88b9c568f74f\n\nÖsszehasonlítás:\nAz A jelöltnél még 11 sor vár döntésre; a B jelöltnél még 11 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.\n\nA jelölt:\nKötelező készségek: 1 megerősítve, 11 megerősítésre vár, 2 esetben nem találtam rá bizonyítékot a CV-ben.\nA megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.\n- az ügyfelekkel kommunikál (http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- tiszteletben tartja a személyi higiéniai előírásokat (http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2): megerősítésre vár, a CV 10. és 14. sora lehet rá bizonyíték\n- ergonómiai alapelveket alkalmaz a munkahelyen (http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00): megerősítésre vár, a CV 14. sora lehet rá bizonyíték\n- masszázst végez (http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e): megerősítésre vár, a CV 9., 17. és 18. sora lehet rá bizonyíték\n- személyre szabott masszázstervet dolgoz ki (http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5): megerősítésre vár, a CV 9., 10., 12. és 17. sora lehet rá bizonyíték\n- azonosítja a vevői igényeket (http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- ellenjavallatok (http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4): megerősítve, a CV 13. sora alapján\n- tiszteletben tartja az ellátásban részesülők magánélethez való jogát (http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172): megerősítésre vár, a CV 15. sora lehet rá bizonyíték\n- az ügyfélszolgálat fenntartásáról gondoskodik (http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- masszázselmélet (http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44): megerősítésre vár, a CV 9., 10., 17. és 18. sora lehet rá bizonyíték\n- személyes szakmai fejlődését irányítja (http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612): nem találtam rá bizonyítékot a CV-ben\n- masszázstípusok (http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8): megerősítésre vár, a CV 9. sora lehet rá bizonyíték\n- masszázsterápiát alkalmaz (http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26): megerősítésre vár, a CV 9. és 10. sora lehet rá bizonyíték\n- elfogadja saját elszámoltathatóságát (http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7): nem találtam rá bizonyítékot a CV-ben\n\nB jelölt:\nKötelező készségek: 1 megerősítve, 11 megerősítésre vár, 2 esetben nem találtam rá bizonyítékot a CV-ben.\nA megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.\n- az ügyfelekkel kommunikál (http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- tiszteletben tartja a személyi higiéniai előírásokat (http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2): megerősítésre vár, a CV 10. és 14. sora lehet rá bizonyíték\n- ergonómiai alapelveket alkalmaz a munkahelyen (http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00): megerősítésre vár, a CV 14. sora lehet rá bizonyíték\n- masszázst végez (http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e): megerősítésre vár, a CV 9., 17. és 18. sora lehet rá bizonyíték\n- személyre szabott masszázstervet dolgoz ki (http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5): megerősítésre vár, a CV 9., 10., 12. és 17. sora lehet rá bizonyíték\n- azonosítja a vevői igényeket (http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- ellenjavallatok (http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4): megerősítve, a CV 13. sora alapján\n- tiszteletben tartja az ellátásban részesülők magánélethez való jogát (http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172): megerősítésre vár, a CV 15. sora lehet rá bizonyíték\n- az ügyfélszolgálat fenntartásáról gondoskodik (http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- masszázselmélet (http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44): megerősítésre vár, a CV 9., 10., 17. és 18. sora lehet rá bizonyíték\n- személyes szakmai fejlődését irányítja (http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612): nem találtam rá bizonyítékot a CV-ben\n- masszázstípusok (http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8): megerősítésre vár, a CV 9. sora lehet rá bizonyíték\n- masszázsterápiát alkalmaz (http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26): megerősítésre vár, a CV 9. és 10. sora lehet rá bizonyíték\n- elfogadja saját elszámoltathatóságát (http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7): nem találtam rá bizonyítékot a CV-ben",
+    "sections": [
+      {
+        "title": "Foglalkozás",
+        "text": "Név: masszőr\nISCO-kód: 5142\nESCO: http://data.europa.eu/esco/occupation/1978c6ff-37b4-48f1-9aa6-88b9c568f74f"
+      },
+      {
+        "title": "Összehasonlítás",
+        "text": "Az A jelöltnél még 11 sor vár döntésre; a B jelöltnél még 11 sor vár döntésre, ezért nem hasonlítom össze a jelölteket."
+      },
+      {
+        "title": "A jelölt",
+        "text": "Kötelező készségek: 1 megerősítve, 11 megerősítésre vár, 2 esetben nem találtam rá bizonyítékot a CV-ben.\nA megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.\n- az ügyfelekkel kommunikál (http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- tiszteletben tartja a személyi higiéniai előírásokat (http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2): megerősítésre vár, a CV 10. és 14. sora lehet rá bizonyíték\n- ergonómiai alapelveket alkalmaz a munkahelyen (http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00): megerősítésre vár, a CV 14. sora lehet rá bizonyíték\n- masszázst végez (http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e): megerősítésre vár, a CV 9., 17. és 18. sora lehet rá bizonyíték\n- személyre szabott masszázstervet dolgoz ki (http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5): megerősítésre vár, a CV 9., 10., 12. és 17. sora lehet rá bizonyíték\n- azonosítja a vevői igényeket (http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- ellenjavallatok (http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4): megerősítve, a CV 13. sora alapján\n- tiszteletben tartja az ellátásban részesülők magánélethez való jogát (http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172): megerősítésre vár, a CV 15. sora lehet rá bizonyíték\n- az ügyfélszolgálat fenntartásáról gondoskodik (http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- masszázselmélet (http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44): megerősítésre vár, a CV 9., 10., 17. és 18. sora lehet rá bizonyíték\n- személyes szakmai fejlődését irányítja (http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612): nem találtam rá bizonyítékot a CV-ben\n- masszázstípusok (http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8): megerősítésre vár, a CV 9. sora lehet rá bizonyíték\n- masszázsterápiát alkalmaz (http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26): megerősítésre vár, a CV 9. és 10. sora lehet rá bizonyíték\n- elfogadja saját elszámoltathatóságát (http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7): nem találtam rá bizonyítékot a CV-ben"
+      },
+      {
+        "title": "B jelölt",
+        "text": "Kötelező készségek: 1 megerősítve, 11 megerősítésre vár, 2 esetben nem találtam rá bizonyítékot a CV-ben.\nA megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.\n- az ügyfelekkel kommunikál (http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- tiszteletben tartja a személyi higiéniai előírásokat (http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2): megerősítésre vár, a CV 10. és 14. sora lehet rá bizonyíték\n- ergonómiai alapelveket alkalmaz a munkahelyen (http://data.europa.eu/esco/skill/156f8c5b-894a-4ccc-a70e-37a2726f3f00): megerősítésre vár, a CV 14. sora lehet rá bizonyíték\n- masszázst végez (http://data.europa.eu/esco/skill/2b16031c-6278-4929-adc1-127f40c3c76e): megerősítésre vár, a CV 9., 17. és 18. sora lehet rá bizonyíték\n- személyre szabott masszázstervet dolgoz ki (http://data.europa.eu/esco/skill/4d5c38e4-6687-48b5-942a-7b7c018ea9d5): megerősítésre vár, a CV 9., 10., 12. és 17. sora lehet rá bizonyíték\n- azonosítja a vevői igényeket (http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- ellenjavallatok (http://data.europa.eu/esco/skill/702dc749-67fb-44c4-8662-bb755eaa47c4): megerősítve, a CV 13. sora alapján\n- tiszteletben tartja az ellátásban részesülők magánélethez való jogát (http://data.europa.eu/esco/skill/73e7e2f4-7e5f-4e6c-86c2-3b5fbd191172): megerősítésre vár, a CV 15. sora lehet rá bizonyíték\n- az ügyfélszolgálat fenntartásáról gondoskodik (http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3): megerősítésre vár, a CV 11. és 12. sora lehet rá bizonyíték\n- masszázselmélet (http://data.europa.eu/esco/skill/8eaba8f3-98f7-40e6-96a9-181f1c121e44): megerősítésre vár, a CV 9., 10., 17. és 18. sora lehet rá bizonyíték\n- személyes szakmai fejlődését irányítja (http://data.europa.eu/esco/skill/a8d24a95-47b3-4f88-92e7-06600bcd3612): nem találtam rá bizonyítékot a CV-ben\n- masszázstípusok (http://data.europa.eu/esco/skill/b028aef0-6227-40a8-a35c-9ded6ceeead8): megerősítésre vár, a CV 9. sora lehet rá bizonyíték\n- masszázsterápiát alkalmaz (http://data.europa.eu/esco/skill/f8bc0c97-e56f-4f19-bedc-fededf7bea26): megerősítésre vár, a CV 9. és 10. sora lehet rá bizonyíték\n- elfogadja saját elszámoltathatóságát (http://data.europa.eu/esco/skill/f90d4810-8bac-4e5e-b870-3e35a4138ff7): nem találtam rá bizonyítékot a CV-ben"
+      }
+    ],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": null,
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 470,
+      "output_tokens": 48,
+      "queue_ms": 0,
+      "duration_ms": 17285,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 12098380000,
+      "eval_duration": 5174565000,
+      "load_duration": 992024
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 840,
+      "output_tokens": 379,
+      "queue_ms": 0,
+      "duration_ms": 66656,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 21592985000,
+      "eval_duration": 45037767000,
+      "load_duration": 1111387
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 840,
+      "output_tokens": 379,
+      "queue_ms": 66656,
+      "duration_ms": 46039,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 772558000,
+      "eval_duration": 45240136000,
+      "load_duration": 4276574
+    }
+  ],
+  "queue_ms": 66656,
+  "masked_cvs": {
+    "eval-f2-a": {
+      "cv_id": "cv_5c26418db35691c1",
+      "alias": "A jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Röviden magamról"
+        },
+        {
+          "number": 6,
+          "text": "Szeretek emberekkel dolgozni."
+        },
+        {
+          "number": 7,
+          "text": "Hat éve dolgozom masszőrként, először egy gyógyfürdő részlegén, utóbbi két évben önálló vállalkozóként. Szeretném, ha egy rendelőben vagy szalonban állandó vendégkörrel dolgozhatnék."
+        },
+        {
+          "number": 8,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 9,
+          "text": "Masszázst végez: svédmasszázst, talpmasszázst és nyaki-vállövi lazító kezelést végeztem, alkalmanként hat-nyolc vendéggel."
+        },
+        {
+          "number": 10,
+          "text": "Személyre szabott masszázstervet dolgoz ki: az első alkalommal megkérdeztem a panaszokat és a napi mozgást, és ennek alapján írtam fel a kezelések menetét."
+        },
+        {
+          "number": 11,
+          "text": "Az ügyfelekkel kommunikál: minden kezelés előtt elmondtam, mit fogok csinálni, és kértem, hogy szóljanak, ha valami kényelmetlen."
+        },
+        {
+          "number": 12,
+          "text": "Azonosítja a vevői igényeket: a nyugtató és a fájdalomcsillapító kezelés között a vendég kérése szerint választottam."
+        },
+        {
+          "number": 13,
+          "text": "Ellenjavallatok: a lázas, sérült bőrű vagy friss műtét utáni vendéget nem kezeltem, helyette orvoshoz irányítottam."
+        },
+        {
+          "number": 14,
+          "text": "A kezelőágyat és a törölközőket minden vendég után kicseréltem, a kezemet kezelés előtt és után fertőtlenítettem."
+        },
+        {
+          "number": 15,
+          "text": "Az időpontokat telefonon és üzenetben egyeztettem, a lemondott időpontokat átadtam a várólistán következőnek."
+        },
+        {
+          "number": 16,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 17,
+          "text": "Gyógymasszőr szakképesítés, Esztergomi Egészségügyi Szakképző Iskola, 2018"
+        },
+        {
+          "number": 18,
+          "text": "Sportmasszázs tanfolyam, 2021"
+        },
+        {
+          "number": 19,
+          "text": "Elsősegély-tanfolyam, érvényes"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        8,
+        16
+      ]
+    },
+    "eval-f2-b": {
+      "cv_id": "cv_aa177f3225d5ef3c",
+      "alias": "B jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Röviden magamról"
+        },
+        {
+          "number": 6,
+          "text": "Szeretek emberekkel dolgozni."
+        },
+        {
+          "number": 7,
+          "text": "Hat éve dolgozom masszőrként, először egy gyógyfürdő részlegén, utóbbi két évben önálló vállalkozóként. Szeretném, ha egy rendelőben vagy szalonban állandó vendégkörrel dolgozhatnék."
+        },
+        {
+          "number": 8,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 9,
+          "text": "Masszázst végez: svédmasszázst, talpmasszázst és nyaki-vállövi lazító kezelést végeztem, alkalmanként hat-nyolc vendéggel."
+        },
+        {
+          "number": 10,
+          "text": "Személyre szabott masszázstervet dolgoz ki: az első alkalommal megkérdeztem a panaszokat és a napi mozgást, és ennek alapján írtam fel a kezelések menetét."
+        },
+        {
+          "number": 11,
+          "text": "Az ügyfelekkel kommunikál: minden kezelés előtt elmondtam, mit fogok csinálni, és kértem, hogy szóljanak, ha valami kényelmetlen."
+        },
+        {
+          "number": 12,
+          "text": "Azonosítja a vevői igényeket: a nyugtató és a fájdalomcsillapító kezelés között a vendég kérése szerint választottam."
+        },
+        {
+          "number": 13,
+          "text": "Ellenjavallatok: a lázas, sérült bőrű vagy friss műtét utáni vendéget nem kezeltem, helyette orvoshoz irányítottam."
+        },
+        {
+          "number": 14,
+          "text": "A kezelőágyat és a törölközőket minden vendég után kicseréltem, a kezemet kezelés előtt és után fertőtlenítettem."
+        },
+        {
+          "number": 15,
+          "text": "Az időpontokat telefonon és üzenetben egyeztettem, a lemondott időpontokat átadtam a várólistán következőnek."
+        },
+        {
+          "number": 16,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 17,
+          "text": "Gyógymasszőr szakképesítés, Esztergomi Egészségügyi Szakképző Iskola, 2018"
+        },
+        {
+          "number": 18,
+          "text": "Sportmasszázs tanfolyam, 2021"
+        },
+        {
+          "number": 19,
+          "text": "Elsősegély-tanfolyam, érvényes"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        8,
+        16
+      ]
+    }
+  },
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-15T23:35:42.330149Z",
+      "ended_at": "2026-12-15T23:35:42.363789Z",
+      "elapsed_ms": 33,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-15T23:35:42.365778Z",
+      "ended_at": "2026-12-15T23:35:59.651749Z",
+      "elapsed_ms": 17287,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 470,
+          "output_tokens": 48,
+          "queue_ms": 0,
+          "duration_ms": 17285,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 12098380000,
+          "eval_duration": 5174565000,
+          "load_duration": 992024
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-15T23:35:59.654134Z",
+      "ended_at": "2026-12-15T23:35:59.728350Z",
+      "elapsed_ms": 74,
+      "llm_calls": []
+    },
+    {
+      "node": "select_occupation",
+      "started_at": "2026-12-15T23:35:59.730818Z",
+      "ended_at": "2026-12-15T23:35:59.739833Z",
+      "elapsed_ms": 9,
+      "llm_calls": []
+    },
+    {
+      "node": "assess_candidate",
+      "started_at": "2026-12-15T23:35:59.743316Z",
+      "ended_at": "2026-12-15T23:37:07.706446Z",
+      "elapsed_ms": 67966,
+      "llm_calls": [
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 840,
+          "output_tokens": 379,
+          "queue_ms": 0,
+          "duration_ms": 66656,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 21592985000,
+          "eval_duration": 45037767000,
+          "load_duration": 1111387
+        }
+      ]
+    },
+    {
+      "node": "assess_candidate",
+      "started_at": "2026-12-15T23:35:59.745743Z",
+      "ended_at": "2026-12-15T23:37:53.152131Z",
+      "elapsed_ms": 113412,
+      "llm_calls": [
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 840,
+          "output_tokens": 379,
+          "queue_ms": 66656,
+          "duration_ms": 46039,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 772558000,
+          "eval_duration": 45240136000,
+          "load_duration": 4276574
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-15T23:37:53.162933Z",
+      "ended_at": "2026-12-15T23:37:53.247551Z",
+      "elapsed_ms": 84,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 131.125,
+  "question_sha256": "0486ddab06fd50c83fc887c557deee9e8f365d37d780109cf9cc14acf71ac563"
+}
