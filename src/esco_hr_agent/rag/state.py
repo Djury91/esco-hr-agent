@@ -68,6 +68,7 @@ class RagState(TypedDict, total=False):
     filter_uris: list[str] | None
     max_attempts: int
     exact_terms: Sequence[str]
+    proposed_terms: Sequence[str]
     en_query: str | None
     current_query: QueryVariants
     queries_tried: Annotated[list[QueryVariants], operator.add]

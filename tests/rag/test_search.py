@@ -63,11 +63,20 @@ def test_search_esco_has_the_contract_signature(esco_catalogue: Catalogue) -> No
 
     parameters = inspect.signature(rig.search).parameters
 
-    assert list(parameters) == ["query", "kind", "filter_uris", "exact_terms", "en_query"]
+    assert list(parameters) == [
+        "query",
+        "kind",
+        "filter_uris",
+        "exact_terms",
+        "en_query",
+        "proposed_terms",  # T-52, STATUS Q198
+    ]
     assert parameters["filter_uris"].default is None
     assert parameters["exact_terms"].kind is inspect.Parameter.KEYWORD_ONLY
     assert parameters["en_query"].kind is inspect.Parameter.KEYWORD_ONLY
     assert parameters["en_query"].default is None
+    assert parameters["proposed_terms"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert parameters["proposed_terms"].default == ()
 
 
 async def test_an_ambiguous_result_has_at_most_five_hits_with_label_cosine_and_language(

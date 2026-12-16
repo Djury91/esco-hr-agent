@@ -702,6 +702,47 @@ async def test_a_job_title_that_is_not_in_the_message_makes_the_run_ask_even_on_
     assert "bolti eladó" in done["answer"].text
 
 
+# --- T-52: a title the model named that the search did not find (STATUS Q198) --------------------
+
+NOT_COOK = found(SHOP_ASSISTANT, CASHIER, WAITER)
+
+
+async def test_a_misread_title_that_the_search_did_not_find_is_no_exact_term(
+    esco_catalogue: Catalogue,
+) -> None:
+    """T-52 AC-1: the title is not in the message and the search did not find its occupation.
+
+    On the real model the planner named an example of its own prompt ("recepciós") for a shop
+    assistant's advertisement when the session held a CV; as an exact term it headed the list.
+    Now such a title changes nothing: the question is the one a plan without a title gets.
+    """
+    script = {"pékségbe eladót keresek": NOT_COOK}
+    misread = _rig(esco_catalogue, plan_json("job_profile", "szakács"), scripted=script)
+    plain = _rig(esco_catalogue, plan_json("job_profile", None), scripted=script)
+
+    misread_payload = payload_of(await run_message(misread, MISREAD_MESSAGE))
+    plain_payload = payload_of(await run_message(plain, MISREAD_MESSAGE))
+
+    rag = (await values_of(misread.graph))["occupation_rag"]
+    assert rag.verdict != "exact"
+    assert rag.exact_label is None
+    assert COOK not in option_uris(misread_payload)
+    assert option_uris(misread_payload) == option_uris(plain_payload)
+
+
+async def test_a_title_in_the_message_is_an_exact_term_even_if_the_search_did_not_find_it(
+    esco_catalogue: Catalogue,
+) -> None:
+    """T-52 AC-2: the user's own word stays an exact label, whatever the search found."""
+    script = {"szakácsot keresek": NOT_COOK}
+    rig = _rig(esco_catalogue, plan_json("job_profile", "szakács"), scripted=script)
+
+    result = await run_message(rig, "Szakácsot keresek")
+
+    assert_finished(result, "done")
+    assert result["selected_occupation"].uri == COOK
+
+
 async def test_a_button_without_a_job_title_has_nothing_to_check(
     esco_catalogue: Catalogue,
 ) -> None:

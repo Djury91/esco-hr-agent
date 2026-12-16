@@ -5,6 +5,13 @@ else the short job title; the job title also goes in as the exact-match term, so
 `exact` verdict on a long advertisement. With `reselect` the primary label of the earlier
 occupation is an exact-match term too, which puts the earlier choice at the head of the list.
 The verdict and the order come from the search, not from this node.
+
+The model proposes the job title, the code decides. A title whose words are in the user's text,
+inflected or not (`job_title_in_text`, STATUS Q96), is an exact-match term. Any other title is
+only proposed: it names an occupation only when the search found that occupation too (STATUS
+Q198; T-52). So a description without a title ("aki a konyhában ételeket készít") still gets the
+model's reading at the head of the list when the search agrees, while a title from elsewhere (on
+the real model, an example of its own prompt when the session holds a CV) changes nothing.
 """
 
 from typing import Any
@@ -13,6 +20,7 @@ from esco_hr_agent.domain import ChatRequest, Plan
 from esco_hr_agent.esco.catalogue import UnknownUri
 from esco_hr_agent.graph import messages
 from esco_hr_agent.graph.deps import Deps
+from esco_hr_agent.graph.job_title import job_title_in_text
 from esco_hr_agent.graph.nodes import Node
 from esco_hr_agent.graph.routers import RESOLVE_OCCUPATION
 from esco_hr_agent.graph.state import AgentState
@@ -30,8 +38,8 @@ def _query(plan: Plan, request: ChatRequest, masked_message: str) -> str:
 def make_resolve_occupation(deps: Deps) -> Node:
     """The node, with the search and the catalogue of `deps`."""
 
-    def exact_terms(plan: Plan, request: ChatRequest) -> tuple[str, ...]:
-        terms = [plan.job_title] if plan.job_title else []
+    def exact_terms(plan: Plan, request: ChatRequest, title_in_text: bool) -> tuple[str, ...]:
+        terms = [plan.job_title] if plan.job_title and title_in_text else []
         if request.reselect and request.session_occupation_uri is not None:
             earlier = deps.catalogue.get_occupation(request.session_occupation_uri)
             terms.append(earlier.preferred_label.hu)
@@ -40,8 +48,11 @@ def make_resolve_occupation(deps: Deps) -> Node:
     @traced(RESOLVE_OCCUPATION)
     async def resolve_occupation(state: AgentState) -> dict[str, Any]:
         request, plan = state["request"], state["plan"]
+        title = plan.job_title
+        title_in_text = bool(title) and job_title_in_text(title or "", state["masked_message"])
+        proposed = (title,) if title and not title_in_text else ()
         try:
-            terms = exact_terms(plan, request)
+            terms = exact_terms(plan, request, title_in_text)
         except UnknownUri:
             error = messages.fatal_error(
                 messages.ERROR_UNKNOWN_SESSION_OCCUPATION, RESOLVE_OCCUPATION
@@ -49,7 +60,9 @@ def make_resolve_occupation(deps: Deps) -> Node:
             return {"errors": [error]}
         query = _query(plan, request, state["masked_message"])
         try:
-            result = await deps.search(query, "occupation", exact_terms=terms)
+            result = await deps.search(
+                query, "occupation", exact_terms=terms, proposed_terms=proposed
+            )
         except ToolUnavailable:
             error = messages.fatal_error(messages.ERROR_SEARCH_UNAVAILABLE, RESOLVE_OCCUPATION)
             return {"occupation_rag": None, "errors": [error]}

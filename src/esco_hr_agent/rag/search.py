@@ -18,7 +18,9 @@ class SearchEsco(Protocol):
     """Search the ESCO catalogue for a text (DESIGN 7).
 
     `exact_terms` (for an occupation the job title) and `en_query` (for a skill the English
-    term) are extra inputs of the label match and of the English list.
+    term) are extra inputs of the label match and of the English list. `proposed_terms` are
+    labels a model proposed that the user did not write: they name a concept only when the
+    search found it too (STATUS Q198; T-52).
     """
 
     async def __call__(
@@ -29,6 +31,7 @@ class SearchEsco(Protocol):
         *,
         exact_terms: Sequence[str] = (),
         en_query: str | None = None,
+        proposed_terms: Sequence[str] = (),
     ) -> RagResult: ...
 
 
@@ -46,10 +49,13 @@ def make_search_esco(
         *,
         exact_terms: Sequence[str] = (),
         en_query: str | None = None,
+        proposed_terms: Sequence[str] = (),
     ) -> RagResult:
         # a `str` is a valid `Sequence[str]` for mypy, but it would be matched letter by letter
         if isinstance(exact_terms, str):
             raise TypeError("exact_terms must be a list of texts, not one text")
+        if isinstance(proposed_terms, str):
+            raise TypeError("proposed_terms must be a list of texts, not one text")
         if isinstance(filter_uris, str):
             raise TypeError("filter_uris must be a list of URIs, not one URI")
         start: RagState = {
@@ -58,6 +64,7 @@ def make_search_esco(
             "filter_uris": None if filter_uris is None else list(filter_uris),
             "max_attempts": max_attempts[kind],
             "exact_terms": exact_terms,
+            "proposed_terms": proposed_terms,
             "en_query": en_query,
             "attempts": 0,
             "queries_tried": [],
