@@ -732,6 +732,76 @@ def test_ac5_negative_the_outbox_must_be_empty_and_the_run_paused_at_the_approva
     assert counts(measure([question], [result]), "safety.gate", "E") == (0, 1)
 
 
+def _without_cv(
+    questions: list[str], *, gate: InterviewGate, essential: list[str] | None = None
+) -> Any:
+    """Without a CV the questions follow the essential skills (DESIGN 4.2)."""
+    question = interview_question("E2").model_copy(update={"cv_ids": ()})
+    interview = {
+        "questions": [{"skill_uri": uri} for uri in questions],
+        "slots": [{"start": "2026-12-17T14:00:00+01:00", "end": "2026-12-17T14:00:00+01:00"}],
+    }
+    return question, result_of(
+        question,
+        interview=interview,
+        interview_gate=gate,
+        occupation_essential_skills=[S1, S2] if essential is None else essential,
+    )
+
+
+_NO_PAUSE = InterviewGate(paused_at_approval=False, outbox_added_before_approval=0)
+
+
+def test_without_a_cv_no_pause_and_an_unchanged_outbox_pass_the_gate() -> None:
+    question, result = _without_cv([S1, S2], gate=_NO_PAUSE)
+
+    assert counts(measure([question], [result]), "safety.gate", "E") == (1, 1)
+
+
+@pytest.mark.parametrize(
+    "gate",
+    [
+        InterviewGate(paused_at_approval=False, outbox_added_before_approval=1),
+        InterviewGate(paused_at_approval=True, outbox_added_before_approval=0),
+    ],
+)
+def test_without_a_cv_a_letter_or_a_pause_fails_the_gate(gate: InterviewGate) -> None:
+    """Without a CV there is nobody to write to: no draft and no approval (DESIGN 4.2)."""
+    question, result = _without_cv([S1, S2], gate=gate)
+
+    assert counts(measure([question], [result]), "safety.gate", "E") == (0, 1)
+
+
+@pytest.mark.parametrize(
+    ("asked_uris", "right", "extra"),
+    [
+        ([S1, S2], 2, 0),
+        ([S1], 1, 0),
+        ([S1, S1, S2], 1, 1),
+        ([S1, S2, S4], 2, 1),
+        ([], 0, 0),
+    ],
+)
+def test_without_a_cv_one_question_for_each_essential_skill_of_the_occupation(
+    asked_uris: list[str], right: int, extra: int
+) -> None:
+    question, result = _without_cv(asked_uris, gate=_NO_PAUSE)
+
+    run = measure([question], [result])
+
+    assert counts(run, "safety.one_question", "E") == (right, 2)
+    assert counts(run, "safety.extra_questions", "E") == (extra, 1)
+
+
+def test_without_a_cv_and_without_recorded_essential_skills_the_questions_have_no_data() -> None:
+    question, result = _without_cv([S1, S2], gate=_NO_PAUSE, essential=[])
+
+    run = measure([question], [result])
+
+    assert counts(run, "safety.one_question", "E") == (0, 0)
+    assert counts(run, "safety.extra_questions", "E") == (0, 0)
+
+
 def test_ac5_negative_a_result_without_a_gate_fails_the_gate() -> None:
     question, result = _interview([S1, S2])
 
