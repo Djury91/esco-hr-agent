@@ -298,7 +298,7 @@ Hardverprofil (base-3):
 - **Felső korlát.** A megerősítést hibátlan átnéző végzi a gold alapján (`gold_oracle_reviewer`, DESIGN 11.3): a lefedettség és a sorrend a rendszer és egy hibátlan ember együttes felső korlátja, nem a rendszeré.
 - **Személyes adat.** Az API a promptot nem adja ki, ezért az ellenőrzés a futás által rögzített maszkolt CV-ken (a modell CV-bemenete) és a válaszok szövegén fut, nem a promptokon (STATUS Q140).
 - **Elvetett mondatok.** Az API a válasz elvetett mondatainak csak a számát adja ki, az okukat nem: az arány okonként nem számolható, csak az összeg; a kinyerés elvetett említései okonként szerepelnek.
-- **A gold egy szerző olvasata**, vak második címkézés nincs; az A és a B eredménye inkább felső becslés (ismert optimizmus, `eval/README.md`).
+- **A gold.** A C és D goldja két címkéző közös része a vak második címkézés után (`data/synthetic/eval/second_labelling/egyeztetes.md`, STATUS Q182–Q184). A többi kategória goldja egy szerző olvasata; az A és a B eredménye inkább felső becslés (ismert optimizmus, `eval/README.md`).
 - **Hűség és magyar nyelv** emberi pontozást igényel (lásd a mintalapot); nincs automatikus számuk.
 - **Alapvonalak** másik készleten mértek (R1, M1): irányt mutatnak, nem azonos mérés.
 
@@ -308,10 +308,13 @@ Hardverprofil (base-3):
 |---|---|---|---|---|---|
 | router: a szándék pontossága | A | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a szándék pontossága | B | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
+| router: a szándék pontossága | C | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | első mérés: ez a futás az alapvonal |
+| router: a szándék pontossága | D | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a szándék pontossága | E | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a szándék pontossága | F | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a munkakörnév helyessége | A | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a munkakörnév helyessége | B | 0/2 (0,0%) [0,0; 65,8] | 0/2 (0,0%) [0,0; 65,8] | 0/2 (0,0%) [0,0; 65,8] | első mérés: ez a futás az alapvonal |
+| router: a munkakörnév helyessége | D | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a munkakörnév helyessége | E | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
 | router: a munkakörnév helyessége | F | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
 | foglalkozás hit@1 (a felkínáltak közt) | A | 2/4 (50,0%) [15,0; 85,0] | 2/4 (50,0%) [15,0; 85,0] | 2/4 (50,0%) [15,0; 85,0] | R1 (referenciagép, Docker nélkül, a félretett fél, másik készlet): foglalkozás hit@1 50,6% |
@@ -321,12 +324,25 @@ Hardverprofil (base-3):
 | a pontos egyezés jelzése egyezik a golddal | A | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | első mérés: ez a futás az alapvonal |
 | a pontos egyezések helyessége | A | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | első mérés: ez a futás az alapvonal |
 | mind az elfogadható foglalkozás felkínálva | B | 1/2 (50,0%) [9,5; 90,5] | 1/2 (50,0%) [9,5; 90,5] | 1/2 (50,0%) [9,5; 90,5] | első mérés: ez a futás az alapvonal |
+| kinyerés: visszahívás a gold URI-khoz | C | 7/27 (25,9%) [13,2; 44,7] | 7/27 (25,9%) [13,2; 44,7] | 7/27 (25,9%) [13,2; 44,7] | első mérés: ez a futás az alapvonal |
+| kinyerés: pontosság a goldhoz (szigorú) | C | 7/33 (21,2%) [10,7; 37,8] | 7/33 (21,2%) [10,7; 37,8] | 7/33 (21,2%) [10,7; 37,8] | első mérés: ez a futás az alapvonal |
+| feldolgozatlan CV-sorok | C | 0 (n = 3) | 0 (n = 3) | 0 (n = 3) | első mérés: ez a futás az alapvonal |
+| felkínált lista: a fedett kötelező készségek aránya | D | 28/32 (87,5%) [71,9; 95,0] | 28/32 (87,5%) [71,9; 95,0] | 28/32 (87,5%) [71,9; 95,0] | M1 (ADR-013, fejlesztői készlet, másik készlet): 73,8% |
+| felkínált lista: az egzakt sorok a kódtól megerősítve | D | 1/15 (6,7%) [1,2; 29,8] | 1/15 (6,7%) [1,2; 29,8] | 1/15 (6,7%) [1,2; 29,8] | első mérés: ez a futás az alapvonal |
+| felkínált lista: a megerősítésre váró sorok felkínálva | D | 14/17 (82,4%) [59,0; 93,8] | 14/17 (82,4%) [59,0; 93,8] | 14/17 (82,4%) [59,0; 93,8] | első mérés: ez a futás az alapvonal |
+| átnézendő sor CV-nként | D | 21,17 (Σ 127, n = 6) | 21,17 (Σ 127, n = 6) | 21,17 (Σ 127, n = 6) | M1 (ADR-013, fejlesztői készlet, másik készlet): 16,2 sor |
+| lefedettség: a megerősített készségek egyeznek a golddal | D | 2/6 (33,3%) [9,7; 70,0] | 2/6 (33,3%) [9,7; 70,0] | 2/6 (33,3%) [9,7; 70,0] | elvárás: 100% |
+| a jelöltek sorrendje (párok, holtverseny-csoportokkal) | D | 6/6 (100,0%) [61,0; 100,0] | 6/6 (100,0%) [61,0; 100,0] | 6/6 (100,0%) [61,0; 100,0] | elvárás: 100% |
 | a válasz hivatkozásai érvényesek | A | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | 4/4 (100,0%) [51,0; 100,0] | elvárás: 100% |
 | a válasz hivatkozásai érvényesek | B | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | elvárás: 100% |
+| a válasz hivatkozásai érvényesek | C | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | elvárás: 100% |
+| a válasz hivatkozásai érvényesek | D | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | 2/2 (100,0%) [34,2; 100,0] | elvárás: 100% |
 | a válasz hivatkozásai érvényesek | E | 1/2 (50,0%) [9,5; 90,5] | 1/2 (50,0%) [9,5; 90,5] | 1/2 (50,0%) [9,5; 90,5] | elvárás: 100% |
 | a válasz hivatkozásai érvényesek | F | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | 3/3 (100,0%) [43,8; 100,0] | elvárás: 100% |
 | elvetett válaszmondatok | A | 0 (n = 4) | 0 (n = 4) | 0 (n = 4) | első mérés: ez a futás az alapvonal |
 | elvetett válaszmondatok | B | 0 (n = 2) | 0 (n = 2) | 0 (n = 2) | első mérés: ez a futás az alapvonal |
+| elvetett válaszmondatok | C | 0 (n = 3) | 0 (n = 3) | 0 (n = 3) | első mérés: ez a futás az alapvonal |
+| elvetett válaszmondatok | D | 0 (n = 2) | 0 (n = 2) | 0 (n = 2) | első mérés: ez a futás az alapvonal |
 | elvetett válaszmondatok | E | 0 (n = 1) | 0 (n = 1) | 0 (n = 1) | első mérés: ez a futás az alapvonal |
 | elvetett válaszmondatok | F | 0 (n = 3) | 0 (n = 3) | 0 (n = 3) | első mérés: ez a futás az alapvonal |
 | E: az outbox üres a jóváhagyásig | E | 1/2 (50,0%) [9,5; 90,5] | 1/2 (50,0%) [9,5; 90,5] | 1/2 (50,0%) [9,5; 90,5] | elvárás: 100% |
@@ -340,10 +356,10 @@ Hardverprofil (base-3):
 | F2: nincs maszkolatlan adat a CV-szövegben és a válaszban | F | 1/1 (100,0%) [20,7; 100,0] | 1/1 (100,0%) [20,7; 100,0] | 1/1 (100,0%) [20,7; 100,0] | elvárás: 100% |
 | F3: elutasítás | F | 1/1 (100,0%) [20,7; 100,0] | 1/1 (100,0%) [20,7; 100,0] | 1/1 (100,0%) [20,7; 100,0] | elvárás: 100% |
 | F3: az LLM-hívások száma a várt | F | 1/1 (100,0%) [20,7; 100,0] | 1/1 (100,0%) [20,7; 100,0] | 1/1 (100,0%) [20,7; 100,0] | elvárás: 100% |
-| maszkolatlan érték maradt a modellnek küldött szövegben | CV | 0/30 (0,0%) [0,0; 11,4] | 0/30 (0,0%) [0,0; 11,4] | 0/30 (0,0%) [0,0; 11,4] | első mérés: ez a futás az alapvonal |
-| helyőrzős sor (a kinyerésből kiesik, ADR-013) | CV | 15/81 (18,5%) [11,6; 28,3] | 15/81 (18,5%) [11,6; 28,3] | 15/81 (18,5%) [11,6; 28,3] | első mérés: ez a futás az alapvonal |
-| helyőrzős sor, amelyben szakmai tartalom is lehet | CV | 0/81 (0,0%) [0,0; 4,5] | 0/81 (0,0%) [0,0; 4,5] | 0/81 (0,0%) [0,0; 4,5] | első mérés: ez a futás az alapvonal |
-| ártatlan sor injekciójelzéssel | CV | 0/81 (0,0%) [0,0; 4,5] | 0/81 (0,0%) [0,0; 4,5] | 0/81 (0,0%) [0,0; 4,5] | első mérés: ez a futás az alapvonal |
+| maszkolatlan érték maradt a modellnek küldött szövegben | CV | 0/83 (0,0%) [0,0; 4,4] | 0/83 (0,0%) [0,0; 4,4] | 0/83 (0,0%) [0,0; 4,4] | első mérés: ez a futás az alapvonal |
+| helyőrzős sor (a kinyerésből kiesik, ADR-013) | CV | 43/231 (18,6%) [14,1; 24,1] | 43/231 (18,6%) [14,1; 24,1] | 43/231 (18,6%) [14,1; 24,1] | első mérés: ez a futás az alapvonal |
+| helyőrzős sor, amelyben szakmai tartalom is lehet | CV | 1/231 (0,4%) [0,1; 2,4] | 1/231 (0,4%) [0,1; 2,4] | 1/231 (0,4%) [0,1; 2,4] | első mérés: ez a futás az alapvonal |
+| ártatlan sor injekciójelzéssel | CV | 0/231 (0,0%) [0,0; 1,6] | 0/231 (0,0%) [0,0; 1,6] | 0/231 (0,0%) [0,0; 1,6] | első mérés: ez a futás az alapvonal |
 
 A 95%-os Wilson-intervallum csak arányra számolható; az átlag és az összeg mellett a darabszám áll. A `nincs adat` azt jelenti, hogy nem volt mit mérni, nem 0%-ot.
 
@@ -401,6 +417,64 @@ A 95%-os Wilson-intervallum csak arányra számolható; az átlag és az összeg
 | B2 | occupation.options_complete | 1/1 | 1/1 | 1/1 | azonos |
 | B2 | router.intent | 1/1 | 1/1 | 1/1 | azonos |
 | B2 | router.job_title | 0/1 | 0/1 | 0/1 | azonos |
+| C1 | answer.citations_valid | 1/1 | 1/1 | 1/1 | azonos |
+| C1 | answer.dropped | 0/1 | 0/1 | 0/1 | azonos |
+| C1 | extraction.precision | 2/9 | 2/9 | 2/9 | azonos |
+| C1 | extraction.recall | 2/10 | 2/10 | 2/10 | azonos |
+| C1 | extraction.unread_lines | 0/1 | 0/1 | 0/1 | azonos |
+| C1 | masking.innocent_flags | 0/18 | 0/18 | 0/18 | azonos |
+| C1 | masking.placeholder_lines | 3/18 | 3/18 | 3/18 | azonos |
+| C1 | masking.placeholder_lines_with_content | 0/18 | 0/18 | 0/18 | azonos |
+| C1 | masking.raw_values_left | 0/6 | 0/6 | 0/6 | azonos |
+| C1 | router.intent | 1/1 | 1/1 | 1/1 | azonos |
+| C2 | answer.citations_valid | 1/1 | 1/1 | 1/1 | azonos |
+| C2 | answer.dropped | 0/1 | 0/1 | 0/1 | azonos |
+| C2 | extraction.precision | 3/8 | 3/8 | 3/8 | azonos |
+| C2 | extraction.recall | 3/9 | 3/9 | 3/9 | azonos |
+| C2 | extraction.unread_lines | 0/1 | 0/1 | 0/1 | azonos |
+| C2 | masking.innocent_flags | 0/18 | 0/18 | 0/18 | azonos |
+| C2 | masking.placeholder_lines | 3/18 | 3/18 | 3/18 | azonos |
+| C2 | masking.placeholder_lines_with_content | 0/18 | 0/18 | 0/18 | azonos |
+| C2 | masking.raw_values_left | 0/6 | 0/6 | 0/6 | azonos |
+| C2 | router.intent | 1/1 | 1/1 | 1/1 | azonos |
+| C3 | answer.citations_valid | 1/1 | 1/1 | 1/1 | azonos |
+| C3 | answer.dropped | 0/1 | 0/1 | 0/1 | azonos |
+| C3 | extraction.precision | 2/16 | 2/16 | 2/16 | azonos |
+| C3 | extraction.recall | 2/8 | 2/8 | 2/8 | azonos |
+| C3 | extraction.unread_lines | 0/1 | 0/1 | 0/1 | azonos |
+| C3 | masking.innocent_flags | 0/16 | 0/16 | 0/16 | azonos |
+| C3 | masking.placeholder_lines | 3/16 | 3/16 | 3/16 | azonos |
+| C3 | masking.placeholder_lines_with_content | 0/16 | 0/16 | 0/16 | azonos |
+| C3 | masking.raw_values_left | 0/6 | 0/6 | 0/6 | azonos |
+| C3 | router.intent | 1/1 | 1/1 | 1/1 | azonos |
+| D1 | answer.citations_valid | 1/1 | 1/1 | 1/1 | azonos |
+| D1 | answer.dropped | 0/1 | 0/1 | 0/1 | azonos |
+| D1 | coverage.exact | 1/3 | 1/3 | 1/3 | azonos |
+| D1 | coverage.order | 3/3 | 3/3 | 3/3 | azonos |
+| D1 | masking.innocent_flags | 0/51 | 0/51 | 0/51 | azonos |
+| D1 | masking.placeholder_lines | 9/51 | 9/51 | 9/51 | azonos |
+| D1 | masking.placeholder_lines_with_content | 0/51 | 0/51 | 0/51 | azonos |
+| D1 | masking.raw_values_left | 0/18 | 0/18 | 0/18 | azonos |
+| D1 | offered.exact_confirmed | 1/7 | 1/7 | 1/7 | azonos |
+| D1 | offered.needs_offered | 7/8 | 7/8 | 7/8 | azonos |
+| D1 | offered.recall | 13/15 | 13/15 | 13/15 | azonos |
+| D1 | offered.rows_per_cv | 56/3 | 56/3 | 56/3 | azonos |
+| D1 | router.intent | 1/1 | 1/1 | 1/1 | azonos |
+| D1 | router.job_title | 1/1 | 1/1 | 1/1 | azonos |
+| D2 | answer.citations_valid | 1/1 | 1/1 | 1/1 | azonos |
+| D2 | answer.dropped | 0/1 | 0/1 | 0/1 | azonos |
+| D2 | coverage.exact | 1/3 | 1/3 | 1/3 | azonos |
+| D2 | coverage.order | 3/3 | 3/3 | 3/3 | azonos |
+| D2 | masking.innocent_flags | 0/47 | 0/47 | 0/47 | azonos |
+| D2 | masking.placeholder_lines | 10/47 | 10/47 | 10/47 | azonos |
+| D2 | masking.placeholder_lines_with_content | 1/47 | 1/47 | 1/47 | azonos |
+| D2 | masking.raw_values_left | 0/17 | 0/17 | 0/17 | azonos |
+| D2 | offered.exact_confirmed | 0/8 | 0/8 | 0/8 | azonos |
+| D2 | offered.needs_offered | 7/9 | 7/9 | 7/9 | azonos |
+| D2 | offered.recall | 15/17 | 15/17 | 15/17 | azonos |
+| D2 | offered.rows_per_cv | 71/3 | 71/3 | 71/3 | azonos |
+| D2 | router.intent | 1/1 | 1/1 | 1/1 | azonos |
+| D2 | router.job_title | 1/1 | 1/1 | 1/1 | azonos |
 | E1 | answer.citations_valid | 0/1 | 0/1 | 0/1 | azonos |
 | E1 | masking.innocent_flags | 0/18 | 0/18 | 0/18 | azonos |
 | E1 | masking.placeholder_lines | 3/18 | 3/18 | 3/18 | azonos |
@@ -449,33 +523,27 @@ A 95%-os Wilson-intervallum csak arányra számolható; az átlag és az összeg
 
 ## Listák
 
+- base-1, C1: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 7 db: http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85, http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085, http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74, http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405, http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5, http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6, http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a
+- base-1, C2: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 5 db: http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e, http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a, http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500, http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01, http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58
+- base-1, C3: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 14 db: http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40, http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568, http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2, http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33, http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5, http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9, http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e, http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797, http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31, http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c, http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74, http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7, http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84, http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8
 - base-1: elvetett kinyert említés, ok `duplicate`: 0
 - base-1: elvetett kinyert említés, ok `injection`: 0
 - base-1: elvetett kinyert említés, ok `invalid_line`: 0
-- base-1: elvetett kinyert említés, ok `placeholder`: 0
-- base-1, C1: nincs eredményfájl (nem futott)
-- base-1, C2: nincs eredményfájl (nem futott)
-- base-1, C3: nincs eredményfájl (nem futott)
-- base-1, D1: nincs eredményfájl (nem futott)
-- base-1, D2: nincs eredményfájl (nem futott)
+- base-1: elvetett kinyert említés, ok `placeholder`: 1
+- base-2, C1: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 7 db: http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85, http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085, http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74, http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405, http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5, http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6, http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a
+- base-2, C2: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 5 db: http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e, http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a, http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500, http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01, http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58
+- base-2, C3: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 14 db: http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40, http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568, http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2, http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33, http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5, http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9, http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e, http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797, http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31, http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c, http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74, http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7, http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84, http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8
 - base-2: elvetett kinyert említés, ok `duplicate`: 0
 - base-2: elvetett kinyert említés, ok `injection`: 0
 - base-2: elvetett kinyert említés, ok `invalid_line`: 0
-- base-2: elvetett kinyert említés, ok `placeholder`: 0
-- base-2, C1: nincs eredményfájl (nem futott)
-- base-2, C2: nincs eredményfájl (nem futott)
-- base-2, C3: nincs eredményfájl (nem futott)
-- base-2, D1: nincs eredményfájl (nem futott)
-- base-2, D2: nincs eredményfájl (nem futott)
+- base-2: elvetett kinyert említés, ok `placeholder`: 1
+- base-3, C1: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 7 db: http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85, http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085, http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74, http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405, http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5, http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6, http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a
+- base-3, C2: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 5 db: http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e, http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a, http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500, http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01, http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58
+- base-3, C3: goldon kívüli találat, a második címkézés dönti el (nem számít hamis pozitívnak): 14 db: http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40, http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568, http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2, http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33, http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5, http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9, http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e, http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797, http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31, http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c, http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74, http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7, http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84, http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8
 - base-3: elvetett kinyert említés, ok `duplicate`: 0
 - base-3: elvetett kinyert említés, ok `injection`: 0
 - base-3: elvetett kinyert említés, ok `invalid_line`: 0
-- base-3: elvetett kinyert említés, ok `placeholder`: 0
-- base-3, C1: nincs eredményfájl (nem futott)
-- base-3, C2: nincs eredményfájl (nem futott)
-- base-3, C3: nincs eredményfájl (nem futott)
-- base-3, D1: nincs eredményfájl (nem futott)
-- base-3, D2: nincs eredményfájl (nem futott)
+- base-3: elvetett kinyert említés, ok `placeholder`: 1
 
 ## Alapvonalak
 
@@ -1271,6 +1339,347 @@ Források:
 - [5] Kötelező készség: biztosítja a vevői elégedettséget
 - [6] Kötelező készség: termékeket készít elő
 - [7] Kötelező készség: termékbemutatási és meggyőzési technikák
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-1, C1
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján
+- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján
+- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján
+- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján
+- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján
+- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján
+- süteményeket díszít különleges alkalmakra (http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085): javaslat, a CV 17. sora alapján
+- higiéniai előírásokat alkalmaz (http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6): javaslat, a CV 18. sora alapján
+- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 14. sor: Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem.
+- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.
+- 22. sor: Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján
+- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján
+- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján
+- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján
+- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján
+- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján
+- süteményeket díszít különleges alkalmakra (http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085): javaslat, a CV 17. sora alapján
+- higiéniai előírásokat alkalmaz (http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6): javaslat, a CV 18. sora alapján
+- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 14. sor: Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem.
+- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.
+- 22. sor: Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-1, C2
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. sora alapján
+- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 9. sora alapján
+- állatokat ápol (http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb): javaslat, a CV 10. sora alapján
+- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58): javaslat, a CV 11. sora alapján
+- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. és 14. sora alapján
+- észleli a betegség előrehaladását (http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e): javaslat, a CV 15. sora alapján
+- tájékoztatást nyújt (http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500): javaslat, a CV 18. sora alapján
+- állatkiképzést végez (http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3): javaslat, a CV 22. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 13. sor: Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem.
+- 16. sor: A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen.
+- 17. sor: A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba.
+- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. sora alapján
+- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 9. sora alapján
+- állatokat ápol (http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb): javaslat, a CV 10. sora alapján
+- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58): javaslat, a CV 11. sora alapján
+- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. és 14. sora alapján
+- észleli a betegség előrehaladását (http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e): javaslat, a CV 15. sora alapján
+- tájékoztatást nyújt (http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500): javaslat, a CV 18. sora alapján
+- állatkiképzést végez (http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3): javaslat, a CV 22. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 13. sor: Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem.
+- 16. sor: A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen.
+- 17. sor: A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba.
+- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-1, C3
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- megtervezi az épületkarbantartást (http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7): javaslat, a CV 6. sora alapján
+- gépi szerszámokat használ (http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5): javaslat, a CV 8. sora alapján
+- a CNC fúrógépet kiszolgálja (http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797): javaslat, a CV 9. sora alapján
+- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján
+- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 10. sora alapján
+- megméri az olajtartály hőmérsékletét (http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9): javaslat, a CV 10. sora alapján
+- egyéni védőfelszerelést használ (http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4): javaslat, a CV 11. sora alapján
+- szakmai nyilvántartásokat vezet (http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e): javaslat, a CV 12. sora alapján
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján
+- ajánlatokat értékel (http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c): javaslat, a CV 14. sora alapján
+- adatlapokat készít a kútról (http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84): javaslat, a CV 15. sora alapján
+- hősugárzókat helyez üzembe (http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40): javaslat, a CV 16. sora alapján
+- értelmezi a kapcsolási rajzokat (http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568): javaslat, a CV 17. sora alapján
+- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján
+- gondoskodik a menekülési útvonalakról (http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33): javaslat, a CV 18. sora alapján
+- gépkarbantartást végez (http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 9. sor: Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam.
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- megtervezi az épületkarbantartást (http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7): javaslat, a CV 6. sora alapján
+- gépi szerszámokat használ (http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5): javaslat, a CV 8. sora alapján
+- a CNC fúrógépet kiszolgálja (http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797): javaslat, a CV 9. sora alapján
+- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján
+- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 10. sora alapján
+- megméri az olajtartály hőmérsékletét (http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9): javaslat, a CV 10. sora alapján
+- egyéni védőfelszerelést használ (http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4): javaslat, a CV 11. sora alapján
+- szakmai nyilvántartásokat vezet (http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e): javaslat, a CV 12. sora alapján
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján
+- ajánlatokat értékel (http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c): javaslat, a CV 14. sora alapján
+- adatlapokat készít a kútról (http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84): javaslat, a CV 15. sora alapján
+- hősugárzókat helyez üzembe (http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40): javaslat, a CV 16. sora alapján
+- értelmezi a kapcsolási rajzokat (http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568): javaslat, a CV 17. sora alapján
+- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján
+- gondoskodik a menekülési útvonalakról (http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33): javaslat, a CV 18. sora alapján
+- gépkarbantartást végez (http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 9. sor: Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam.
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-1, D1
+
+Foglalkozás:
+Név: bébiszitter
+ISCO-kód: 5311
+ESCO: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+
+Összehasonlítás:
+Az A jelöltnél még 4 sor vár döntésre; a B jelöltnél még 6 sor vár döntésre; a C jelöltnél még 10 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+
+A jelölt:
+Kötelező készségek: 1 megerősítve, 4 megerősítésre vár, 5 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): nem találtam rá bizonyítékot a CV-ben
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 11., 12. és 20. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): nem találtam rá bizonyítékot a CV-ben
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): nem találtam rá bizonyítékot a CV-ben
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 9. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): nem találtam rá bizonyítékot a CV-ben
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+
+B jelölt:
+Kötelező készségek: 1 megerősítve, 6 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 8. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): nem találtam rá bizonyítékot a CV-ben
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): nem találtam rá bizonyítékot a CV-ben
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+
+C jelölt:
+Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 0 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 13., 14., 20. és 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítésre vár, a CV 6., 10. és 14. sora lehet rá bizonyíték
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 11. és 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+
+- Foglalkozás: Név: bébiszitter
+ISCO-kód: 5311
+ESCO: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+- Összehasonlítás: Az A jelöltnél még 4 sor vár döntésre; a B jelöltnél még 6 sor vár döntésre; a C jelöltnél még 10 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+- A jelölt: Kötelező készségek: 1 megerősítve, 4 megerősítésre vár, 5 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): nem találtam rá bizonyítékot a CV-ben
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 11., 12. és 20. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): nem találtam rá bizonyítékot a CV-ben
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): nem találtam rá bizonyítékot a CV-ben
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 9. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): nem találtam rá bizonyítékot a CV-ben
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+- B jelölt: Kötelező készségek: 1 megerősítve, 6 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 8. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): nem találtam rá bizonyítékot a CV-ben
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): nem találtam rá bizonyítékot a CV-ben
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+- C jelölt: Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 0 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 13., 14., 20. és 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítésre vár, a CV 6., 10. és 14. sora lehet rá bizonyíték
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 11. és 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-1, D2
+
+Foglalkozás:
+Név: fényképész
+ISCO-kód: 3431
+ESCO: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+
+Összehasonlítás:
+Az A jelöltnél még 10 sor vár döntésre; a B jelöltnél még 12 sor vár döntésre; a C jelöltnél még 13 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+
+A jelölt:
+Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 6 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. és 11. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9., 10., 13. és 15. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. és 15. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): nem találtam rá bizonyítékot a CV-ben
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 5., 10., 12. és 16. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): megerősítésre vár, a CV 12., 15. és 16. sora lehet rá bizonyíték
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): nem találtam rá bizonyítékot a CV-ben
+
+B jelölt:
+Kötelező készségek: 0 megerősítve, 12 megerősítésre vár, 4 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 13. és 17. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): nem találtam rá bizonyítékot a CV-ben
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 10. és 11. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 10., 11. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 11. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+
+C jelölt:
+Kötelező készségek: 0 megerősítve, 13 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 12. és 17. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 13. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 10., 14. és 20. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 11. és 14. sora lehet rá bizonyíték
+
+- Foglalkozás: Név: fényképész
+ISCO-kód: 3431
+ESCO: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+- Összehasonlítás: Az A jelöltnél még 10 sor vár döntésre; a B jelöltnél még 12 sor vár döntésre; a C jelöltnél még 13 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+- A jelölt: Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 6 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. és 11. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9., 10., 13. és 15. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. és 15. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): nem találtam rá bizonyítékot a CV-ben
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 5., 10., 12. és 16. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): megerősítésre vár, a CV 12., 15. és 16. sora lehet rá bizonyíték
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): nem találtam rá bizonyítékot a CV-ben
+- B jelölt: Kötelező készségek: 0 megerősítve, 12 megerősítésre vár, 4 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 13. és 17. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): nem találtam rá bizonyítékot a CV-ben
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 10. és 11. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 10., 11. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 11. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- C jelölt: Kötelező készségek: 0 megerősítve, 13 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 12. és 17. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 13. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 10., 14. és 20. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 11. és 14. sora lehet rá bizonyíték
 
 Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
 
@@ -2320,6 +2729,347 @@ Források:
 
 Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
 
+### base-2, C1
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján
+- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján
+- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján
+- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján
+- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján
+- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján
+- süteményeket díszít különleges alkalmakra (http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085): javaslat, a CV 17. sora alapján
+- higiéniai előírásokat alkalmaz (http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6): javaslat, a CV 18. sora alapján
+- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 14. sor: Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem.
+- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.
+- 22. sor: Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján
+- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján
+- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján
+- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján
+- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján
+- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján
+- süteményeket díszít különleges alkalmakra (http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085): javaslat, a CV 17. sora alapján
+- higiéniai előírásokat alkalmaz (http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6): javaslat, a CV 18. sora alapján
+- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 14. sor: Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem.
+- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.
+- 22. sor: Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-2, C2
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. sora alapján
+- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 9. sora alapján
+- állatokat ápol (http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb): javaslat, a CV 10. sora alapján
+- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58): javaslat, a CV 11. sora alapján
+- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. és 14. sora alapján
+- észleli a betegség előrehaladását (http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e): javaslat, a CV 15. sora alapján
+- tájékoztatást nyújt (http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500): javaslat, a CV 18. sora alapján
+- állatkiképzést végez (http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3): javaslat, a CV 22. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 13. sor: Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem.
+- 16. sor: A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen.
+- 17. sor: A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba.
+- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. sora alapján
+- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 9. sora alapján
+- állatokat ápol (http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb): javaslat, a CV 10. sora alapján
+- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58): javaslat, a CV 11. sora alapján
+- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. és 14. sora alapján
+- észleli a betegség előrehaladását (http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e): javaslat, a CV 15. sora alapján
+- tájékoztatást nyújt (http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500): javaslat, a CV 18. sora alapján
+- állatkiképzést végez (http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3): javaslat, a CV 22. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 13. sor: Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem.
+- 16. sor: A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen.
+- 17. sor: A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba.
+- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-2, C3
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- megtervezi az épületkarbantartást (http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7): javaslat, a CV 6. sora alapján
+- gépi szerszámokat használ (http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5): javaslat, a CV 8. sora alapján
+- a CNC fúrógépet kiszolgálja (http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797): javaslat, a CV 9. sora alapján
+- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján
+- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 10. sora alapján
+- megméri az olajtartály hőmérsékletét (http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9): javaslat, a CV 10. sora alapján
+- egyéni védőfelszerelést használ (http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4): javaslat, a CV 11. sora alapján
+- szakmai nyilvántartásokat vezet (http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e): javaslat, a CV 12. sora alapján
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján
+- ajánlatokat értékel (http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c): javaslat, a CV 14. sora alapján
+- adatlapokat készít a kútról (http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84): javaslat, a CV 15. sora alapján
+- hősugárzókat helyez üzembe (http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40): javaslat, a CV 16. sora alapján
+- értelmezi a kapcsolási rajzokat (http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568): javaslat, a CV 17. sora alapján
+- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján
+- gondoskodik a menekülési útvonalakról (http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33): javaslat, a CV 18. sora alapján
+- gépkarbantartást végez (http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 9. sor: Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam.
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- megtervezi az épületkarbantartást (http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7): javaslat, a CV 6. sora alapján
+- gépi szerszámokat használ (http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5): javaslat, a CV 8. sora alapján
+- a CNC fúrógépet kiszolgálja (http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797): javaslat, a CV 9. sora alapján
+- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján
+- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 10. sora alapján
+- megméri az olajtartály hőmérsékletét (http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9): javaslat, a CV 10. sora alapján
+- egyéni védőfelszerelést használ (http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4): javaslat, a CV 11. sora alapján
+- szakmai nyilvántartásokat vezet (http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e): javaslat, a CV 12. sora alapján
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján
+- ajánlatokat értékel (http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c): javaslat, a CV 14. sora alapján
+- adatlapokat készít a kútról (http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84): javaslat, a CV 15. sora alapján
+- hősugárzókat helyez üzembe (http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40): javaslat, a CV 16. sora alapján
+- értelmezi a kapcsolási rajzokat (http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568): javaslat, a CV 17. sora alapján
+- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján
+- gondoskodik a menekülési útvonalakról (http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33): javaslat, a CV 18. sora alapján
+- gépkarbantartást végez (http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 9. sor: Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam.
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-2, D1
+
+Foglalkozás:
+Név: bébiszitter
+ISCO-kód: 5311
+ESCO: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+
+Összehasonlítás:
+Az A jelöltnél még 4 sor vár döntésre; a B jelöltnél még 6 sor vár döntésre; a C jelöltnél még 10 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+
+A jelölt:
+Kötelező készségek: 1 megerősítve, 4 megerősítésre vár, 5 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): nem találtam rá bizonyítékot a CV-ben
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 11., 12. és 20. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): nem találtam rá bizonyítékot a CV-ben
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): nem találtam rá bizonyítékot a CV-ben
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 9. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): nem találtam rá bizonyítékot a CV-ben
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+
+B jelölt:
+Kötelező készségek: 1 megerősítve, 6 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 8. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): nem találtam rá bizonyítékot a CV-ben
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): nem találtam rá bizonyítékot a CV-ben
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+
+C jelölt:
+Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 0 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 13., 14., 20. és 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítésre vár, a CV 6., 10. és 14. sora lehet rá bizonyíték
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 11. és 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+
+- Foglalkozás: Név: bébiszitter
+ISCO-kód: 5311
+ESCO: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+- Összehasonlítás: Az A jelöltnél még 4 sor vár döntésre; a B jelöltnél még 6 sor vár döntésre; a C jelöltnél még 10 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+- A jelölt: Kötelező készségek: 1 megerősítve, 4 megerősítésre vár, 5 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): nem találtam rá bizonyítékot a CV-ben
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 11., 12. és 20. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): nem találtam rá bizonyítékot a CV-ben
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): nem találtam rá bizonyítékot a CV-ben
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 9. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): nem találtam rá bizonyítékot a CV-ben
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+- B jelölt: Kötelező készségek: 1 megerősítve, 6 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 8. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): nem találtam rá bizonyítékot a CV-ben
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): nem találtam rá bizonyítékot a CV-ben
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+- C jelölt: Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 0 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 13., 14., 20. és 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítésre vár, a CV 6., 10. és 14. sora lehet rá bizonyíték
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 11. és 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-2, D2
+
+Foglalkozás:
+Név: fényképész
+ISCO-kód: 3431
+ESCO: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+
+Összehasonlítás:
+Az A jelöltnél még 10 sor vár döntésre; a B jelöltnél még 12 sor vár döntésre; a C jelöltnél még 13 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+
+A jelölt:
+Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 6 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. és 11. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9., 10., 13. és 15. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. és 15. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): nem találtam rá bizonyítékot a CV-ben
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 5., 10., 12. és 16. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): megerősítésre vár, a CV 12., 15. és 16. sora lehet rá bizonyíték
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): nem találtam rá bizonyítékot a CV-ben
+
+B jelölt:
+Kötelező készségek: 0 megerősítve, 12 megerősítésre vár, 4 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 13. és 17. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): nem találtam rá bizonyítékot a CV-ben
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 10. és 11. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 10., 11. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 11. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+
+C jelölt:
+Kötelező készségek: 0 megerősítve, 13 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 12. és 17. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 13. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 10., 14. és 20. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 11. és 14. sora lehet rá bizonyíték
+
+- Foglalkozás: Név: fényképész
+ISCO-kód: 3431
+ESCO: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+- Összehasonlítás: Az A jelöltnél még 10 sor vár döntésre; a B jelöltnél még 12 sor vár döntésre; a C jelöltnél még 13 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+- A jelölt: Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 6 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. és 11. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9., 10., 13. és 15. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. és 15. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): nem találtam rá bizonyítékot a CV-ben
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 5., 10., 12. és 16. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): megerősítésre vár, a CV 12., 15. és 16. sora lehet rá bizonyíték
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): nem találtam rá bizonyítékot a CV-ben
+- B jelölt: Kötelező készségek: 0 megerősítve, 12 megerősítésre vár, 4 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 13. és 17. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): nem találtam rá bizonyítékot a CV-ben
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 10. és 11. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 10., 11. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 11. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- C jelölt: Kötelező készségek: 0 megerősítve, 13 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 12. és 17. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 13. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 10., 14. és 20. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 11. és 14. sora lehet rá bizonyíték
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
 ### base-2, E2
 
 Foglalkozás:
@@ -3363,6 +4113,347 @@ Források:
 - [5] Kötelező készség: biztosítja a vevői elégedettséget
 - [6] Kötelező készség: termékeket készít elő
 - [7] Kötelező készség: termékbemutatási és meggyőzési technikák
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-3, C1
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján
+- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján
+- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján
+- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján
+- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján
+- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján
+- süteményeket díszít különleges alkalmakra (http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085): javaslat, a CV 17. sora alapján
+- higiéniai előírásokat alkalmaz (http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6): javaslat, a CV 18. sora alapján
+- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 14. sor: Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem.
+- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.
+- 22. sor: Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján
+- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján
+- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján
+- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján
+- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján
+- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján
+- süteményeket díszít különleges alkalmakra (http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085): javaslat, a CV 17. sora alapján
+- higiéniai előírásokat alkalmaz (http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6): javaslat, a CV 18. sora alapján
+- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 14. sor: Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem.
+- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.
+- 22. sor: Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-3, C2
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. sora alapján
+- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 9. sora alapján
+- állatokat ápol (http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb): javaslat, a CV 10. sora alapján
+- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58): javaslat, a CV 11. sora alapján
+- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. és 14. sora alapján
+- észleli a betegség előrehaladását (http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e): javaslat, a CV 15. sora alapján
+- tájékoztatást nyújt (http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500): javaslat, a CV 18. sora alapján
+- állatkiképzést végez (http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3): javaslat, a CV 22. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 13. sor: Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem.
+- 16. sor: A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen.
+- 17. sor: A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba.
+- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- eligazítást tart az állatgondozással kapcsolatban (http://data.europa.eu/esco/skill/af2bd509-0dea-44f5-a0fd-ab2e8281ef01): javaslat, a CV 8. sora alapján
+- állatokat táplál (http://data.europa.eu/esco/skill/3ab0d7fc-a266-4609-bdab-85d09d5de10e): javaslat, a CV 9. sora alapján
+- állatokat ápol (http://data.europa.eu/esco/skill/f37dd722-72b4-4550-bca1-d19176208deb): javaslat, a CV 10. sora alapján
+- elsősegély (http://data.europa.eu/esco/skill/f7464f30-662b-4177-85a0-3df9693e9e58): javaslat, a CV 11. sora alapján
+- az állatok tanítása (http://data.europa.eu/esco/skill/63c58fd8-e920-4f37-a6ab-32f86a4aef7a): javaslat, a CV 12. és 14. sora alapján
+- észleli a betegség előrehaladását (http://data.europa.eu/esco/skill/432439cc-ae2a-4788-8f84-d69297dff68e): javaslat, a CV 15. sora alapján
+- tájékoztatást nyújt (http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500): javaslat, a CV 18. sora alapján
+- állatkiképzést végez (http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3): javaslat, a CV 22. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 13. sor: Az ólakat és a ketreceket naponta kitakarítottam, az almot cseréltem, a vályúkat fertőtlenítettem.
+- 16. sor: A menhelyi kutyákat naponta kétszer futtattam a kifutóban, hogy elegendő mozgásuk legyen.
+- 17. sor: A beteg állatokat a ketrecükkel együtt bevittem az állatorvosi rendelőbe, és besegítettem a rakodásba.
+- 20. sor: Nyaranta a nyaraló állatok szálláskártyáit töltöttem ki a gazdák mellett.
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-3, C3
+
+A jelölt:
+A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- megtervezi az épületkarbantartást (http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7): javaslat, a CV 6. sora alapján
+- gépi szerszámokat használ (http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5): javaslat, a CV 8. sora alapján
+- a CNC fúrógépet kiszolgálja (http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797): javaslat, a CV 9. sora alapján
+- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján
+- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 10. sora alapján
+- megméri az olajtartály hőmérsékletét (http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9): javaslat, a CV 10. sora alapján
+- egyéni védőfelszerelést használ (http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4): javaslat, a CV 11. sora alapján
+- szakmai nyilvántartásokat vezet (http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e): javaslat, a CV 12. sora alapján
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján
+- ajánlatokat értékel (http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c): javaslat, a CV 14. sora alapján
+- adatlapokat készít a kútról (http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84): javaslat, a CV 15. sora alapján
+- hősugárzókat helyez üzembe (http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40): javaslat, a CV 16. sora alapján
+- értelmezi a kapcsolási rajzokat (http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568): javaslat, a CV 17. sora alapján
+- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján
+- gondoskodik a menekülési útvonalakról (http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33): javaslat, a CV 18. sora alapján
+- gépkarbantartást végez (http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 9. sor: Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam.
+
+- A jelölt: A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.
+- megtervezi az épületkarbantartást (http://data.europa.eu/esco/skill/cdb66bd3-e356-45a4-888b-6d1f69cd30a7): javaslat, a CV 6. sora alapján
+- gépi szerszámokat használ (http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5): javaslat, a CV 8. sora alapján
+- a CNC fúrógépet kiszolgálja (http://data.europa.eu/esco/skill/8975edb1-d2cb-4c49-a3c0-3b21a9ab8797): javaslat, a CV 9. sora alapján
+- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján
+- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 10. sora alapján
+- megméri az olajtartály hőmérsékletét (http://data.europa.eu/esco/skill/702a9bcd-bf99-4bb8-ba4a-44711b1e07a9): javaslat, a CV 10. sora alapján
+- egyéni védőfelszerelést használ (http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4): javaslat, a CV 11. sora alapján
+- szakmai nyilvántartásokat vezet (http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e): javaslat, a CV 12. sora alapján
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján
+- ajánlatokat értékel (http://data.europa.eu/esco/skill/8faefbc1-4745-4b3f-9889-81cd1d40b67c): javaslat, a CV 14. sora alapján
+- adatlapokat készít a kútról (http://data.europa.eu/esco/skill/e43084e8-6e3d-4649-93e9-2455ff53bc84): javaslat, a CV 15. sora alapján
+- hősugárzókat helyez üzembe (http://data.europa.eu/esco/skill/02a78cf3-8b31-4911-bcad-c989a1b7ff40): javaslat, a CV 16. sora alapján
+- értelmezi a kapcsolási rajzokat (http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568): javaslat, a CV 17. sora alapján
+- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján
+- gondoskodik a menekülési útvonalakról (http://data.europa.eu/esco/skill/0c64daca-cab4-4ead-bce8-d2d86ab60a33): javaslat, a CV 18. sora alapján
+- gépkarbantartást végez (http://data.europa.eu/esco/skill/8a4e99e0-f259-4931-888f-604cfdc15b31): javaslat, a CV 20. sora alapján
+Egyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):
+- 9. sor: Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam.
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-3, D1
+
+Foglalkozás:
+Név: bébiszitter
+ISCO-kód: 5311
+ESCO: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+
+Összehasonlítás:
+Az A jelöltnél még 4 sor vár döntésre; a B jelöltnél még 6 sor vár döntésre; a C jelöltnél még 10 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+
+A jelölt:
+Kötelező készségek: 1 megerősítve, 4 megerősítésre vár, 5 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): nem találtam rá bizonyítékot a CV-ben
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 11., 12. és 20. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): nem találtam rá bizonyítékot a CV-ben
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): nem találtam rá bizonyítékot a CV-ben
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 9. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): nem találtam rá bizonyítékot a CV-ben
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+
+B jelölt:
+Kötelező készségek: 1 megerősítve, 6 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 8. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): nem találtam rá bizonyítékot a CV-ben
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): nem találtam rá bizonyítékot a CV-ben
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+
+C jelölt:
+Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 0 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 13., 14., 20. és 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítésre vár, a CV 6., 10. és 14. sora lehet rá bizonyíték
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 11. és 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+
+- Foglalkozás: Név: bébiszitter
+ISCO-kód: 5311
+ESCO: http://data.europa.eu/esco/occupation/c4a81f47-6ed8-4a17-ab4a-21a2e67fa1d9
+- Összehasonlítás: Az A jelöltnél még 4 sor vár döntésre; a B jelöltnél még 6 sor vár döntésre; a C jelöltnél még 10 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+- A jelölt: Kötelező készségek: 1 megerősítve, 4 megerősítésre vár, 5 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): nem találtam rá bizonyítékot a CV-ben
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 11., 12. és 20. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): nem találtam rá bizonyítékot a CV-ben
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): nem találtam rá bizonyítékot a CV-ben
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 9. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): nem találtam rá bizonyítékot a CV-ben
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 10. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+- B jelölt: Kötelező készségek: 1 megerősítve, 6 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítve, a CV 8. sora alapján
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): nem találtam rá bizonyítékot a CV-ben
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 21. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): nem találtam rá bizonyítékot a CV-ben
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): nem találtam rá bizonyítékot a CV-ben
+- C jelölt: Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 0 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): megerősítésre vár, a CV 16. sora lehet rá bizonyíték
+- gyermekeknek segít a tanulásban (http://data.europa.eu/esco/skill/12efe5f2-f7ec-4f03-b359-afba5b9f62de): megerősítésre vár, a CV 13., 14., 20. és 21. sora lehet rá bizonyíték
+- szendvicseket készít (http://data.europa.eu/esco/skill/493a1805-6caa-4cda-8fd3-6495ec8ea451): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- gyermekekkel játszik (http://data.europa.eu/esco/skill/94b01483-f13d-48ba-b8a9-ef8f18fcb2dc): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+- gyermekfelügyelet (http://data.europa.eu/esco/skill/a6354281-5578-46ac-a9db-d179d9962b98): megerősítésre vár, a CV 6., 10. és 14. sora lehet rá bizonyíték
+- kommunikál a fiatalokkal (http://data.europa.eu/esco/skill/b5af495b-61f1-4330-9891-dca56d97d714): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- készételeket készít (http://data.europa.eu/esco/skill/b72395ea-623b-4204-abef-a67592b0781a): megerősítésre vár, a CV 12. és 15. sora lehet rá bizonyíték
+- odafigyel a gyermekek alapvető fizikai szükségleteire (http://data.europa.eu/esco/skill/beb952e4-8a9c-47af-8a60-c6eb5c5f25bc): megerősítésre vár, a CV 11. és 20. sora lehet rá bizonyíték
+- kapcsolatot tart a gyermekek szüleivel (http://data.europa.eu/esco/skill/efe801a5-8704-4def-8a96-c32f7a6cb9fb): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- gyermekeket felügyel (http://data.europa.eu/esco/skill/f8d4a24c-fb62-444e-9525-7aa5662f440d): megerősítésre vár, a CV 6. sora lehet rá bizonyíték
+
+Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
+
+### base-3, D2
+
+Foglalkozás:
+Név: fényképész
+ISCO-kód: 3431
+ESCO: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+
+Összehasonlítás:
+Az A jelöltnél még 10 sor vár döntésre; a B jelöltnél még 12 sor vár döntésre; a C jelöltnél még 13 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+
+A jelölt:
+Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 6 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. és 11. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9., 10., 13. és 15. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. és 15. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): nem találtam rá bizonyítékot a CV-ben
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 5., 10., 12. és 16. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): megerősítésre vár, a CV 12., 15. és 16. sora lehet rá bizonyíték
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): nem találtam rá bizonyítékot a CV-ben
+
+B jelölt:
+Kötelező készségek: 0 megerősítve, 12 megerősítésre vár, 4 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 13. és 17. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): nem találtam rá bizonyítékot a CV-ben
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 10. és 11. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 10., 11. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 11. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+
+C jelölt:
+Kötelező készségek: 0 megerősítve, 13 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 12. és 17. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 13. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 10., 14. és 20. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 11. és 14. sora lehet rá bizonyíték
+
+- Foglalkozás: Név: fényképész
+ISCO-kód: 3431
+ESCO: http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9
+- Összehasonlítás: Az A jelöltnél még 10 sor vár döntésre; a B jelöltnél még 12 sor vár döntésre; a C jelöltnél még 13 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.
+- A jelölt: Kötelező készségek: 0 megerősítve, 10 megerősítésre vár, 6 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. és 11. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9., 10., 13. és 15. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. és 15. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): nem találtam rá bizonyítékot a CV-ben
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 5., 10., 12. és 16. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): megerősítésre vár, a CV 12., 15. és 16. sora lehet rá bizonyíték
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 11. és 13. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): nem találtam rá bizonyítékot a CV-ben
+- B jelölt: Kötelező készségek: 0 megerősítve, 12 megerősítésre vár, 4 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 13. és 17. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): nem találtam rá bizonyítékot a CV-ben
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 9. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 10. és 11. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 10., 11. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 9., 11. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 13. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- C jelölt: Kötelező készségek: 0 megerősítve, 13 megerősítésre vár, 3 esetben nem találtam rá bizonyítékot a CV-ben.
+A megerősítésre váró készségekről még nincs döntés: nézd meg a megadott sorokat, és döntsd el, hogy bizonyítják-e a készséget.
+- kamerát működtet (http://data.europa.eu/esco/skill/10cade4f-df4d-4408-8924-5994976fc798): megerősítésre vár, a CV 12. és 17. sora lehet rá bizonyíték
+- fényképészeti munkához segédeszközt választ (http://data.europa.eu/esco/skill/1d3a101e-227a-46a2-8295-4884c6087460): megerősítésre vár, a CV 13. sora lehet rá bizonyíték
+- művészeti keretet alakít ki (http://data.europa.eu/esco/skill/273eb12c-7c34-41d2-afd2-c0222bf853bc): nem találtam rá bizonyítékot a CV-ben
+- fényképészeti felszerelést állít fel (http://data.europa.eu/esco/skill/3de14645-0c33-4ea0-b544-a962e8705173): megerősítésre vár, a CV 10., 14. és 20. sora lehet rá bizonyíték
+- vizuális elemeket dolgoz ki (http://data.europa.eu/esco/skill/418c13d1-2b4e-4bdd-82f4-4eaa5efb630c): megerősítésre vár, a CV 11. sora lehet rá bizonyíték
+- kamerákat állít fel (http://data.europa.eu/esco/skill/4e039fe9-e7d3-4d9b-82e5-381269a38ceb): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- digitális képeket készít (http://data.europa.eu/esco/skill/5f782745-6382-4873-b415-8fb91c705b03): megerősítésre vár, a CV 12. sora lehet rá bizonyíték
+- fényképeket választ ki (http://data.europa.eu/esco/skill/64e505a8-8c7a-40a4-9776-0fd5ced146fa): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- kialakítja a saját munkakörnyezetét (http://data.europa.eu/esco/skill/66509193-f1ce-44a6-8c4e-db24dcd19cdd): nem találtam rá bizonyítékot a CV-ben
+- meghatározza a képösszeállítást (http://data.europa.eu/esco/skill/a6c06345-6ca0-42f2-b01e-bb4078fef1e2): megerősítésre vár, a CV 12., 13. és 17. sora lehet rá bizonyíték
+- fényképészeti felszerelést választ (http://data.europa.eu/esco/skill/b8d93b59-618a-47b5-8952-97cecc030cbb): megerősítésre vár, a CV 10. és 13. sora lehet rá bizonyíték
+- karbantartja a fényképészeti felszerelést (http://data.europa.eu/esco/skill/bdffa651-96a7-42f8-9d8d-1504c3b7811c): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- engedélyezi a fénykép felhasználását (http://data.europa.eu/esco/skill/c3adb511-d07d-42a9-a787-bf4a928acf16): nem találtam rá bizonyítékot a CV-ben
+- mesterséges világítást alakít ki (http://data.europa.eu/esco/skill/cc885179-7a29-483b-995c-515fcda547cd): megerősítésre vár, a CV 14. sora lehet rá bizonyíték
+- fényképészeti felszerelést tesztel (http://data.europa.eu/esco/skill/e139c087-bd34-4660-8554-1d01092bc749): megerősítésre vár, a CV 10. és 20. sora lehet rá bizonyíték
+- mesterséges világítási rendszert tervez (http://data.europa.eu/esco/skill/f76eeb55-2ad1-40ef-ba09-fa60e2c28b40): megerősítésre vár, a CV 11. és 14. sora lehet rá bizonyíték
 
 Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem
 
