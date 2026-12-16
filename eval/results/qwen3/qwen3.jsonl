@@ -10,3 +10,8 @@
 {"item": "F1", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 273.3440000000119}
 {"item": "F2", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 171.20300000000861}
 {"item": "F3", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 16.046999999991385}
+{"item": "C1", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 128.43799999999828}
+{"item": "C2", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 141.7970000000023}
+{"item": "C3", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 94.01599999999962}
+{"item": "D1", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 318.21900000000096}
+{"item": "D2", "kind": "item", "profile_hash": "10f3f0cdc7f351a435884071f007786d832ef7a98a51696578d7855deeafec03", "result": {"status": "completed"}, "seconds": 234.84399999999732}

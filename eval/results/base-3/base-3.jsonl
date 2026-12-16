@@ -10,3 +10,8 @@
 {"item": "F1", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 150.32800000000861}
 {"item": "F2", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 132.3279999999795}
 {"item": "F3", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 17.328000000008615}
+{"item": "C1", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 84.71900000000096}
+{"item": "C2", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 87.70300000000134}
+{"item": "C3", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 117.68799999999828}
+{"item": "D1", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 187.18699999999808}
+{"item": "D2", "kind": "item", "profile_hash": "6c5131d50874864e602a4f0d18228f37e9f99322fa51d2e1c9153afbf761d5d6", "result": {"status": "completed"}, "seconds": 198.56300000000192}
