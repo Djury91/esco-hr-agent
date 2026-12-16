@@ -7,8 +7,8 @@
 | Méret | M |
 | Típus | solo |
 | Függ ettől | T-28, T-36, T-44, T-47 |
-| Állapot | in_progress |
-| Ág | `docs/t-48-readme` |
+| Állapot | done (2026-12-16) |
+| Ág | `docs/t-48-readme`, `docs/memoria-7gb-klon` (Q193, AC-14) |
 | Design-hivatkozás | `docs/DESIGN.md` § 1, 2, 3, 6.2, 12, 14.4, 19.1, 20; ADR-001–013; STATUS Q83 |
 
 ## Cél
@@ -51,7 +51,7 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
 - **AC-7:** **Teljesítmény.** A `docs/measurements/loadtest.md` számai: útvonalankénti késleltetés, a szűk keresztmetszet,
   az O1 és O2 hatása, a két kapcsoló döntése, a memória; a hardverprofillal és a korlátokkal.
 - **AC-8:** **Telepítési útmutató, amely tiszta klónból működik.** Előfeltételek (Docker, WSL beállítások: `.wslconfig`
-  `memory=6GB`, `autoMemoryReclaim=dropCache`, legalább 8 GB-os lapozófájl), a lépések (`docker compose run --build --rm ingest`,
+  `memory=7GB` (a STATUS Q193 óta; eredetileg `memory=6GB`), `autoMemoryReclaim=dropCache`, legalább 8 GB-os lapozófájl), a lépések (`docker compose run --build --rm ingest`,
   `docker compose up --build`, opcionálisan `docker compose run --rm warm-cache`), a mock mód (`compose.mock.yaml`) és a `HW_PROFILE` profilok (`low` mock módban); a fejlesztői
   parancsok (`uv run poe check`, `test`, `test-llm`, `ingest`, `eval`, `calibrate`, `loadtest`); első indítás ideje.
 - **AC-9:** **Korlátok és kockázatok.** A DESIGN 20.1 őszinte tételei (lassúság, hiányzó készségek, a megerősítés munka, a
@@ -151,3 +151,13 @@ A feladatkiírás kérdései mind külön, jól címkézett szakaszt kapnak (mag
   - **Leggyengébb pont:** a memória-sor és az ítélet a csütörtök reggeli friss VM-es méréssel (Q188) változhat.
     Akkor a README táblázatsorát és a Teljesítmény bekezdését újra kell írni; ezt a teszt nem kényszeríti ki,
     csak azt, hogy a szám a mérési fájlban legyen. Nyitott még az AC-14 (péntek).
+- 2026-12-16 este, vezénylő:
+  - **A memória (Q188, Q189, Q193).** A friss VM-es mérés 6 és 7 GB-tal is „Nem fér el”. A README előfeltétele
+    azóta `memory=7GB`, a teszt ezt várja. A Teljesítmény táblázatában a 9 órás VM, a friss 6 GB-os és a friss
+    7 GB-os VM sora van, a bekezdés és a korlát-tétel ezt mondja.
+  - **AC-14, a tiszta klónos próba (Q194).** A nyilvános repó klónja (`75f1396`), a README mock-lépései szó
+    szerint, a `-d` kivételével. Az ingest 624 s, az indítás után a felület HTTP 200-at adott, és egy `job_profile`
+    kérés a raktáros foglalkozást adta hivatkozással. Részletek: `docs/README-ellenorzes.md`. A próba két hibája a
+    próbaszkriptben volt, nem a termékben.
+  - **Leggyengébb pont.** A próba előmelegített Docker-gyorsítótárral futott, csak Windows-on. Egy friss gépen az
+    első építés tovább tart, és Linuxon vagy macOS-en nem próbáltuk; a jegyzőkönyv ezt kimondja.

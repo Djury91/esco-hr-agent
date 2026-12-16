@@ -125,6 +125,9 @@ profilhoz nincs ajánlott modell (ADR-007), a GPU-s compose-kiegészítést nem 
   egy 16 GB-os Windows-gépen a modellfutás leállhat. Linuxon és macOS-en ez a rész nem kell.
 - Nagyobb VM csak mérés alapján: ha a termék nem fér el 6 GB-ban, előbb a `use_mmap`, utána a 7 GB
   jön (DESIGN 12.2).
+  *Kiegészítés (2026-12-16, STATUS Q188, Q189, Q193):* mindkét lépés megtörtént. A referenciagép
+  beállítása azóta `memory=7GB`; az ítélet a szigorú szabály szerint „Nem fér el” maradt
+  (`docs/measurements/memory-first-start.md`).
 
 ## Mérés
 

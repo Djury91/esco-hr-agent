@@ -80,3 +80,13 @@ Nem része a kártyának:
   - **Leggyengébb pont:** a `poe measure-memory` a `use_mmap` értékét a gazdagép beállításából veszi, nem a stack
     `/ready` válaszából, ezért a gazdagépen kézzel kellett `USE_MMAP=true`. Javítás: olvassa a `/ready` `stack` mezőjét,
     mint a terheléses mátrix (STATUS Q146); a reggeli újramérés előtt érdemes megcsinálni.
+
+- 2026-12-16, vezénylő, a friss VM-es újramérés és a 2. lépés (STATUS Q188, Q189, Q193):
+  - **21:30, 6 GB, friss VM** (`wsl --shutdown`, a Docker Desktop újraindítása): „Nem fér el”. VM használt
+    4,05–4,21 GiB, elérhető 1,35–1,52 GiB, cserehely 0,42–0,57 GiB (`docs/measurements/memory-6gb-friss-vm.md`).
+  - **21:34, 7 GB, friss VM:** „Nem fér el”. Elérhető 2,20–2,40 GiB, cserehely 0,24–0,29 GiB, már az indulás után;
+    a Windows-oldal a határokon belül (szabad 2,58–2,66 GB, commit 65,1–65,6%).
+  - **A döntés (Q193):** a referenciagép beállítása `memory=7GB`, a szabályt nem lazítjuk. Frissült a README, a
+    DESIGN 12.2 és 20.1, az ADR-012 és a README-teszt.
+  - **Leggyengébb pont.** A mérő a foglalt cserehelyet nézi, nem a lapozás forgalmát; nem tudja szétválasztani az
+    indulás csúcsát a tartós hiánytól. Leadás utáni javaslat: `vmstat` si/so mérése indulás és terhelés alatt.

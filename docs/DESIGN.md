@@ -982,7 +982,8 @@ a melegítés kimarad.
 
 ### 12.2 Memória a referenciagépen
 
-**A gép beállítása** (ADR-012; STATUS Q74–Q77): 16 GB RAM, `.wslconfig`-ban `memory=6GB` és
+**A gép beállítása** (ADR-012; STATUS Q74–Q77, Q193): 16 GB RAM, `.wslconfig`-ban `memory=7GB` (a mérések
+alatt és a Q193 előtt `memory=6GB`) és
 `autoMemoryReclaim=dropCache`, legalább 8 GB-os Windows-lapozófájl, futás közben más nehéz program
 nélkül. Az ok a mérésekből:
 
@@ -1014,8 +1015,11 @@ marad, cserehelyet használ, vagy egy konténer memóriahiány miatt leáll:
    alatt, tehát 1 GB többlet várhatóan belefér.
 
 Az 1. lépés megtörtént (T-50, 2026-12-16): a termék `use_mmap: true`-val hív, a VM használt memóriája kb. 1 GiB-tal
-kisebb, az elérhető kb. 1 GiB-tal több; az ítélet a régóta futó VM cserehelye miatt még „Nem fér el”, a friss VM-es
-újramérés és a 2. lépés döntése a STATUS-ban (Q188, Q189; `docs/measurements/memory-first-start.md`).
+kisebb, az elérhető kb. 1 GiB-tal több. A 2. lépés is megtörtént (STATUS Q189, 2026-12-16): friss VM-mel 6 GB-ban
+1,35–1,52 GiB, 7 GB-ban 2,20–2,40 GiB marad elérhető. A cserehely 7 GB-ban is megjelenik, már az indulás után
+(0,24–0,29 GiB), ezért az ítélet a szabály szerint „Nem fér el” marad. A döntés (Q193): a referenciagép beállítása
+`memory=7GB`; leadás után a lapozás forgalmának mérése választja szét az indulási csúcsot és a tartós hiányt
+(`docs/measurements/memory-first-start.md`, `docs/measurements/memory-6gb-friss-vm.md`).
 
 Az egyszer futó `ingest` csúcsa 2,2 GiB (`docs/measurements/ingest.md`), de az LLM-mel nem egyszerre fut. Lemezigény: kb.
 11 GB (képek, modellek, index; becslés).
@@ -1461,8 +1465,9 @@ Egyik sem feladatkövetelmény.
    nélkül végigkattintja, és akkor az emberi kontroll csak látszat. *Kezelés:* nincs előre jelölt igen
    és nincs „mindent elfogadok” gomb; a bizonyíték ott van a sorban (11.3). Hogy ez elég-e, csak
    valódi felhasználókkal derülne ki; ezt nem mértük.
-4. **A teljes termék memóriája nem mért.** A becslés a 6 GB-os VM határán van (12.2). *Kezelés:*
-   mérés az F3 első teljes indításakor, két előre rögzített tartaléklépés.
+4. **A teljes termék memóriája a határon van.** Mérve (12.2): 6 és 7 GB-os VM-ben is használ egy kevés
+   cserehelyet, a futás ettől lefut. *Kezelés:* mindkét előre rögzített lépés megtörtént (`use_mmap`, 7 GB);
+   a referenciagép beállítása 7 GB (STATUS Q193).
 5. **A modell kimenete nem ismételhető,** ritkán ismétlési hurokba kerül (ADR-007). *Kezelés:*
    háromszor futó értékelés, gyorsítótár, egy újrapróbálás, zárt hibázás.
 6. **A foglalkozás-keresés célja valószínűleg nem teljesül.** A cél hit@3 ≥ 80%; az R1 alapvonala
