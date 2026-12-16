@@ -9,9 +9,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-from esco_hr_agent.evaluation.questions import GoldSkill, load_gold_skills, load_questions
-from esco_hr_agent.evaluation.second_labelling import (
+from support.second_labelling import (
     SECOND_LABELLING_DIR,
     Candidate,
     Cell,
@@ -26,6 +24,8 @@ from esco_hr_agent.evaluation.second_labelling import (
     render,
     rows,
 )
+
+from esco_hr_agent.evaluation.questions import GoldSkill, load_gold_skills, load_questions
 
 SKILL = "http://data.europa.eu/esco/skill/{:08d}-1111-4111-8111-111111111111"
 
