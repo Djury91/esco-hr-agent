@@ -1,0 +1,215 @@
+{
+  "question_id": "E1",
+  "category": "E",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "interview_prep",
+    "job_title": null,
+    "target_candidate": "cv_085bcf8780b2d97e",
+    "constraints": {
+      "weekday": "wednesday",
+      "part_of_day": null,
+      "week": null
+    },
+    "subtasks": [
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [],
+  "clarification": {
+    "asked": false,
+    "offered": [],
+    "choice": null,
+    "solvable": true
+  },
+  "selected_occupation_uri": null,
+  "cv_map": {
+    "cv_085bcf8780b2d97e": "eval-e1"
+  },
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": "needs_input",
+  "answer": {
+    "text": "Az interjú előkészítéséhez munkakör is kell: kérlek írd le, milyen munkakörre keresel embert, vagy válassz ki egyet.",
+    "sections": [],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": null,
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 467,
+      "output_tokens": 35,
+      "queue_ms": 0,
+      "duration_ms": 18036,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 13856480000,
+      "eval_duration": 4152754000,
+      "load_duration": 1520677
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {
+    "eval-e1": {
+      "cv_id": "cv_085bcf8780b2d97e",
+      "alias": "A jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Összefoglaló"
+        },
+        {
+          "number": 6,
+          "text": "Nyolc éve dolgozom kertészetben, az utolsó négy évet egy dísznövény-faiskolában töltöttem. A munka nagy részét a szabadban végzem, és szeretem látni, ahogy egy tő a gondozásom alatt megerősödik. Tavasztól őszig szívesen vállalok hétvégi ügyeletet is."
+        },
+        {
+          "number": 7,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 8,
+          "text": "Hársfa Kertészeti Műhely, kertész (2019–2024)"
+        },
+        {
+          "number": 9,
+          "text": "Növényeket gondoz: a fóliasátrakban és a szabadföldi soroknál naponta végigjártam a töveket, öntöztem, és szóltam a vezetőnek, ha betegséget vagy kártevőt láttam."
+        },
+        {
+          "number": 10,
+          "text": "Növényeket metsz: ősszel és kora tavasszal a gyümölcsfák és a díszcserjék metszését végeztem, a nagyobb vágásfelületeket lezártam."
+        },
+        {
+          "number": 11,
+          "text": "Növényt szaporít: dugványozással és oltással évente körülbelül ezer új növényt neveltünk fel."
+        },
+        {
+          "number": 12,
+          "text": "Trágyázást végez: a talajvizsgálat eredménye alapján állapítottam meg, melyik táblára mennyi érett trágya kell, és én szórtam ki."
+        },
+        {
+          "number": 13,
+          "text": "Motoros fűkaszával, sövényvágóval és ágvágó ollóval dolgoztam, a pengéket hetente élesítettem."
+        },
+        {
+          "number": 14,
+          "text": "A vevők kérésére kiválasztottam a megfelelő növényt a napos vagy az árnyékos kertbe, és leírtam a gondozását."
+        },
+        {
+          "number": 15,
+          "text": "Kertbarát Egyesület, önkéntes (2016–2019)"
+        },
+        {
+          "number": 16,
+          "text": "Hétvégenként közösségi kertben segítettem, ahol zöldséget és fűszernövényt termesztettünk."
+        },
+        {
+          "number": 17,
+          "text": "Betakarítja a terményt: a paradicsomot és a paprikát kézzel szedtem, a sérült terméseket külön ládába tettem."
+        },
+        {
+          "number": 18,
+          "text": "Az új ágyásokat tavasszal felástam, a gyomot kiszedtem, a sorokat zsinórral kijelöltem."
+        },
+        {
+          "number": 19,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 20,
+          "text": "Kertész szakképesítés, Szegedi Szakképző Központ, 2016"
+        },
+        {
+          "number": 21,
+          "text": "B kategóriás jogosítvány, 2013 óta"
+        },
+        {
+          "number": 22,
+          "text": "Növényvédő szerek kezelői tanfolyam, érvényes"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        7,
+        19
+      ]
+    }
+  },
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T00:25:51.044886Z",
+      "ended_at": "2026-12-16T00:25:51.066922Z",
+      "elapsed_ms": 22,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T00:25:51.068831Z",
+      "ended_at": "2026-12-16T00:26:09.105461Z",
+      "elapsed_ms": 18038,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 467,
+          "output_tokens": 35,
+          "queue_ms": 0,
+          "duration_ms": 18036,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 13856480000,
+          "eval_duration": 4152754000,
+          "load_duration": 1520677
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T00:26:09.107512Z",
+      "ended_at": "2026-12-16T00:26:09.107554Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 18.219,
+  "question_sha256": "55397b6b6af85a563167ea322830631ac59cb3c395bc21de7f408623dbf4bfc9"
+}
