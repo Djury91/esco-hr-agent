@@ -1,9 +1,9 @@
 {
   "run_id": "T6",
-  "started_at": "2026-12-15T21:49:16.454880+00:00",
+  "started_at": "2026-12-16T11:26:17.120922+00:00",
   "parts": [
-    "2026-12-15T21:49:16.454880+00:00",
-    "2026-12-15T21:56:19.284914+00:00"
+    "2026-12-16T11:26:17.120922+00:00",
+    "2026-12-16T11:33:27.888366+00:00"
   ],
   "base_url": "http://127.0.0.1:8000",
   "seed": 1,
@@ -72,8 +72,8 @@
     },
     "docker_version": "27.2.0",
     "code": {
-      "commit": "2ba2a49055d14c15bc17dc17641063626977b99d",
-      "src_tree": "49fe96a1b3a222c03d1520516e8171a157e859d8",
+      "commit": "1687a4b64ca3d77666f5acf9af9c7e998d1e2fb6",
+      "src_tree": "8972b041b5d9fd64bd75d3e8e4e299f639198f41",
       "lock": "806843c40d99028dc8319084e1ef34d2d2578702",
       "dirty": false
     },
@@ -118,7 +118,7 @@
       "decode_tokens_per_s": 8.8,
       "ollama_url": "http://127.0.0.1:11434",
       "qdrant_url": "http://127.0.0.1:6333",
-      "data_dir": "E:\\work\\Projects\\chatbot\\data",
+      "data_dir": "data",
       "state_dir": "app-state",
       "extraction_cache": "on",
       "rag": {

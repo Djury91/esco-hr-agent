@@ -1,0 +1,90 @@
+{
+  "percentile_method": "legközelebbi rang",
+  "think_time": "A felhasználó gondolkodási és olvasási ideje nincs a mért időben: a kliens a kérdésekre azonnal válaszol, és csak a kiszolgáló dolgozik.",
+  "requests": 6,
+  "failed_requests": 0,
+  "error_rate": 0.0,
+  "http_5xx": 0,
+  "server_errors": 0,
+  "repairs": 0,
+  "client_retries": 0,
+  "wall_s": 456.87981690000015,
+  "throughput_per_min": 0.7879533887985146,
+  "routes": [
+    {
+      "route": "cv_match",
+      "stage": "confirm",
+      "ok": 2,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 229.34780000014143,
+        "p95": 243.69949999982055,
+        "p99": 243.69949999982055
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    },
+    {
+      "route": "cv_match",
+      "stage": "run",
+      "ok": 2,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 140617.0632000003,
+        "p95": 185943.78600000072,
+        "p99": 185943.78600000072
+      },
+      "first_content_ms": {
+        "p50": 5080.540400000245,
+        "p95": 12555.474300000242,
+        "p99": 12555.474300000242
+      }
+    },
+    {
+      "route": "interview_prep",
+      "stage": "run",
+      "ok": 1,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 12449.220800000148,
+        "p95": 12449.220800000148,
+        "p99": 12449.220800000148
+      },
+      "first_content_ms": "n/a (nincs adat)"
+    },
+    {
+      "route": "job_profile",
+      "stage": "run",
+      "ok": 3,
+      "errors": 0,
+      "skipped": 0,
+      "latency_ms": {
+        "p50": 35995.73220000002,
+        "p95": 45314.91389999974,
+        "p99": 45314.91389999974
+      },
+      "first_content_ms": {
+        "p50": 14091.075000000274,
+        "p95": 15569.977799999833,
+        "p99": 15569.977799999833
+      }
+    }
+  ],
+  "node_share": {
+    "assess_candidate": 0.8148654144720523,
+    "compose_answer": 0.09296770627276722,
+    "plan": 0.09118473291285718,
+    "resolve_occupation": 0.0007794212639719761,
+    "guard_input": 0.00017754183880460198,
+    "select_occupation": 2.5183239546752056e-05
+  },
+  "prefill_share": 0.31227789408555573,
+  "decode_share": 0.6877221059144443,
+  "queue_ms": {
+    "p50": 0.0,
+    "p95": 212353.0,
+    "p99": 212353.0
+  }
+}
