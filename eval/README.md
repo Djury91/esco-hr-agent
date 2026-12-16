@@ -18,8 +18,11 @@ számozásával) és a `match` jelzőt: `exact` (a sor az ESCO-címkével kezdő
 `needs_confirmation` (a sor saját szavakkal írja, megerősítés kell). A D `covered_essential` és `order` mezője
 (a holtversenyt egy csoport jelzi) a foglalkozás kötelező készségeiből való, a C és a D gold ezzel egyezik.
 
-**A gold egy szerző olvasata.** A címkéket egy ember írta a CV szövegéből, a rendszer kimenetének ismerete nélkül;
-vak, második címkézés nincs (ADR-013: ez a jövőbeli munka). A szoros olvasat szándékos: egy sor egy készséghez tartozik.
+**A C és D gold két címkéző közös olvasata.** A címkéket egy ember írta a CV szövegéből, a rendszer kimenetének
+ismerete nélkül; egy második ember vakon újracímkézte (2026-12-16, 138 döntés; Cohen-féle κ = 0,85, ha a „?” igen,
+szigorúan 0,73). A goldban csak az maradt, amit mindketten bizonyítottnak láttak: 59 bizonyító sor a 62-ből
+(`data/synthetic/eval/second_labelling/egyeztetes.md`, STATUS Q182–Q184). A szoros olvasat szándékos: egy sor egy
+készséghez tartozik. Az A, B, E és F kérdések goldja továbbra is egy szerző olvasata.
 
 Betöltés: `esco_hr_agent.evaluation.questions.load_questions()`. A betöltő minden ismeretlen mezőt, ismétlődő
 azonosítót, ismeretlen kategóriát, szándékot vagy CV-t hibának vesz.

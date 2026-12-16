@@ -2,6 +2,8 @@
 # guard számozza (a nem üres sorok 1-től); a `match` megmondja, hogy a pontos címkeegyezés elkapja-e a sort
 # (`exact`), vagy megerősítés kell hozzá (`needs_confirmation`). A készségeket a CV szövege alapján választottam,
 # nem a rendszer kimenetéből; a lista a gold forrása, a kérdések gold mezői ezzel egyeznek (a teszt őrzi).
+# A vak második címkézés után (2026-12-16, `second_labelling/egyeztetes.md`) csak az maradt, amit mindkét címkéző
+# bizonyítottnak látott (STATUS Q182–Q184, 62 helyett 59 sor); a teszt őrzi, hogy a második címkéző mindet megerősítette.
 - cv_id: eval-c1
   uri: http://data.europa.eu/esco/skill/1171ad05-a85e-4460-837f-08f91538eb27
   label: csokoládét temperál
@@ -78,11 +80,6 @@
   line: 13
   match: needs_confirmation
 - cv_id: eval-c2
-  uri: http://data.europa.eu/esco/skill/d33b9bd2-6dcb-4abc-b3c2-96b8983d5c97
-  label: értékeli az állatok viselkedését
-  line: 14
-  match: needs_confirmation
-- cv_id: eval-c2
   uri: http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b
   label: az állatbetegségek jelei
   line: 15
@@ -102,11 +99,6 @@
   label: az állat megfelelő tartásával kapcsolatban tanácsot ad
   line: 18
   match: needs_confirmation
-- cv_id: eval-c3
-  uri: http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5
-  label: gépi szerszámokat használ
-  line: 9
-  match: exact
 - cv_id: eval-c3
   uri: http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9
   label: mérőműszereket használ
@@ -136,11 +128,6 @@
   uri: http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3
   label: értelmezi a műszaki adatlapot
   line: 15
-  match: needs_confirmation
-- cv_id: eval-c3
-  uri: http://data.europa.eu/esco/skill/95013213-ee67-493b-86d0-e383e0f72482
-  label: házi fűtőrendszerek
-  line: 16
   match: needs_confirmation
 - cv_id: eval-c3
   uri: http://data.europa.eu/esco/skill/d15e92c4-c8dc-48cd-a1f6-94fe13347f87

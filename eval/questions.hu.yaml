@@ -141,7 +141,8 @@
     gold a CV szövegéből készült, nem a rendszer kimenetéből. A gold alsó korlát: egy-két további sor
     (például az áru csomagolása, a kész darabok hűtése) más ESCO-készséget is kifejezhet, ezért a goldon
     kívüli találat nem számít automatikusan hibának (STATUS Q138). A normalizálás nehézsége az, hogy a
-    saját szavakkal írt sorok mellé a megfelelő ESCO-készség kerüljön.
+    saját szavakkal írt sorok mellé a megfelelő ESCO-készség kerüljön. A vak második címkéző mind a tíz
+    készséget bizonyítottnak látta (kettőt „igen, de nem biztos” jelöléssel, STATUS Q182).
 
 - id: C2
   category: C
@@ -156,18 +157,18 @@
       - http://data.europa.eu/esco/skill/546aaf54-8f69-4573-837c-b60e00327edc
       - http://data.europa.eu/esco/skill/d92d88cf-dd72-4c3b-a98a-2c2a12600df3
       - http://data.europa.eu/esco/skill/89d25455-184b-4c20-9cbc-9f5f89df500f
-      - http://data.europa.eu/esco/skill/d33b9bd2-6dcb-4abc-b3c2-96b8983d5c97
       - http://data.europa.eu/esco/skill/32d011d6-7875-4cc3-9755-28b366ef927b
       - http://data.europa.eu/esco/skill/ac223703-4984-4c98-a579-33dacd0e14c0
       - http://data.europa.eu/esco/skill/51f30679-bc69-4fc8-b456-d3e6a560fe0b
       - http://data.europa.eu/esco/skill/f2711363-fced-40af-837e-5cea0c7f0604
   note: >-
-    A CV egy menhelyi állatgondozó munkáját írja le. Tíz készséget választottam egy-egy bizonyító sorral:
+    A CV egy menhelyi állatgondozó munkáját írja le. Kilenc készség van a goldban, egy-egy bizonyító sorral:
     négy sor címkével kezdődik (állatokat táplál, állatokat ápol, elsősegélyt nyújt állatoknak,
-    állatkiképzést végez), hat körülírja a készséget (a szállás tisztán tartása, a viselkedés
-    megfigyelése, a betegségek jeleinek ismerete, mozgatás, szállításban segítés, tanácsadás az
-    örökbefogadóknak). A gold a CV szövegéből készült, nem a rendszer kimenetéből. A sorok többsége
-    hétköznapi szóhasználat, ezért a kinyerés és az ESCO-címkéhez rendelés is próbára kerül.
+    állatkiképzést végez), öt körülírja a készséget (a szállás tisztán tartása, a betegségek jeleinek
+    ismerete, mozgatás, szállításban segítés, tanácsadás az örökbefogadóknak). A tizedik (az állatok
+    viselkedésének értékelése) a vak második címkézés után kikerült, mert a második címkéző nem látta
+    bizonyítottnak (STATUS Q137, Q182–Q184). A gold a CV szövegéből készült, nem a rendszer
+    kimenetéből. A sorok többsége hétköznapi szóhasználat, ezért a kinyerés és az ESCO-címkéhez rendelés is próbára kerül.
 
 - id: C3
   category: C
@@ -177,23 +178,22 @@
   cv_ids: [eval-c3]
   gold:
     skill_uris:
-      - http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5
       - http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9
       - http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4
       - http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde
       - http://data.europa.eu/esco/skill/5598739b-6718-4cff-8402-91d7f65b1505
       - http://data.europa.eu/esco/skill/07e6bc9f-9c98-44ae-a7a3-5266caa393e1
       - http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3
-      - http://data.europa.eu/esco/skill/95013213-ee67-493b-86d0-e383e0f72482
       - http://data.europa.eu/esco/skill/d15e92c4-c8dc-48cd-a1f6-94fe13347f87
       - http://data.europa.eu/esco/skill/61268e22-9367-4c3b-91d9-b651e4c142e2
   note: >-
-    A CV egy karbantartó munkáját írja le. Tíz készséget választottam egy-egy bizonyító sorral: öt sor
-    címkével kezdődik (gépi szerszámokat használ, mérőműszereket használ, egyéni védőfelszerelést használ,
-    nyilvántartást vezet a karbantartási műveletekről, tisztán tartja a munkaterületet), öt körülírja
-    (javítási költség számítása, műszaki adatlap értelmezése, házi fűtőrendszerek, kapcsolási tervek,
-    tűzvédelmi szabályok). Közöttük ismeret-jellegű készségek is vannak, mert az ESCO a készségek közé
-    sorolja őket. A gold a CV szövegéből készült, nem a rendszer kimenetéből.
+    A CV egy karbantartó munkáját írja le. Nyolc készség van a goldban, egy-egy bizonyító sorral: négy sor
+    címkével kezdődik (mérőműszereket használ, egyéni védőfelszerelést használ, nyilvántartást vezet a
+    karbantartási műveletekről, tisztán tartja a munkaterületet), négy körülírja (javítási költség
+    számítása, műszaki adatlap értelmezése, kapcsolási tervek, tűzvédelmi szabályok). Kettő a vak második
+    címkézés után kikerült (gépi szerszámokat használ, házi fűtőrendszerek), mert a második címkéző nem
+    látta bizonyítottnak; az elsőnél a magyar ESCO-leírás félrevezető (STATUS Q137, Q182–Q184).
+    Közöttük ismeret-jellegű készségek is vannak, mert az ESCO a készségek közé sorolja őket. A gold a CV szövegéből készült, nem a rendszer kimenetéből.
 
 - id: D1
   category: D
@@ -235,7 +235,10 @@
     négyet saját szavakkal ír, a másodikban kettő címkés és három körülírt, a harmadikban egy címkés és
     egy körülírt. A bizonyító sorokat a gold_skills.yaml sorszámmal adja. A gold olvasata egy emberé: a
     „gyermekfelügyelet” (ismeret) és a „gyermekeket felügyel” (készség) egy sorral is bizonyítható lenne,
-    ezért a gold szándékosan szűken számol, és minden készséghez egy külön sort rendel.
+    ezért a gold szándékosan szűken számol, és minden készséghez egy külön sort rendel. A vak második
+    címkéző mind a 15 lefedett készséget bizonyítottnak látta, kettőt más sorral; ezek a gold sorával
+    maradnak (STATUS Q183). A szinonimapár másik tagját ő is bizonyítottnak látta, a gold mégis szűk marad
+    (STATUS Q184).
 
 - id: D2
   category: D
@@ -278,7 +281,9 @@
     szándékosan két eltérő mintázat adja: az egyik CV-ben négy készség címkével kezdődő sorban áll és
     három körülírt, a másikban három címkés és négy körülírt, így a megerősítés előtti lista nagyon
     különböző, a megerősítés utáni lefedettség azonos. A lefedettséget a CV szövege alapján számoltam, a
-    rendszer kimenetét nem ismertem; a bizonyító sorokat a gold_skills.yaml sorszámmal adja.
+    rendszer kimenetét nem ismertem; a bizonyító sorokat a gold_skills.yaml sorszámmal adja. A vak második
+    címkéző mind a 17 lefedett készséget bizonyítottnak látta, egyet más sorral (STATUS Q183); két további
+    készséget csak ő látott bizonyítottnak, ezek nem kerültek be (STATUS Q184), így a holtverseny megmarad.
 
 - id: E1
   category: E
