@@ -12,7 +12,7 @@ A projekt fázisai és a feladatkártyák állapota. A vezénylő (fő session) 
 | F2 | Feladatkártyák: `docs/tasks/` (48 kártya), a DESIGN 19.2 három szelete szerint | kész (2026-12-13) | jóváhagyva (Q91) |
 | F3 | Implementálás 19 csomagban (teszt → kód → átnézés; `docs/tasks/README.md`) | kész (2026-12-16): a kötelező kártyák készek és átnézve (1–17. csomag); a T-35, a T-43 és a T-49 kimarad (Q174); a T-50 kész | jóváhagyva (Q178): lezárul a T-50 és a zöld `poe check` után |
 | F4 | Funkcionális eval és terhelésteszt | kész (2026-12-16): terheléses teszt (T-47), értékelés (T-44, az E újramérése: T-51); a T-52 javítása után minden kérdés újramérve (2026-12-17 01:00) | jóváhagyva (Q191) |
-| F5 | README és átadás | folyamatban: a README kész (T-48), a tiszta klónos próba sikeres; az első böngészős próba hibája javítva és újramérve (T-52); hátra a felhasználó kézi átnézése (Q136, Q195); cél: leadás péntek (2026-12-18) éjfélig | felhasználó |
+| F5 | README és átadás | kész (2026-12-17): a README kész (T-48); az első böngészős próba hibája javítva és újramérve (T-52); a felhasználó kézi átnézése kész (Q195), a javításai bent (T-56, T-57, T-58); a `plan.v2` elnapolva (Q206); a második tiszta klónos próba sikeres (Q207, `docs/README-ellenorzes.md`); a leadás péntek (2026-12-18) éjfélig a felhasználóé | felhasználó |
 
 ## Kártyák
 
@@ -290,6 +290,7 @@ A Q-azonosítók a chatben és itt ugyanazok; folyamatosan nőnek, sosem haszná
 | Q204 | A felhasználó döntése (2026-12-17 13:45, „most már értem, akkor jó hogy nincs bejelölve semmi, ott tényleg dönteni kell … mehet a javítás”): a megerősítési tábla „megerősítésre vár” sorain továbbra sincs előre bejelölt válasz (a DESIGN 11.3 és a 20.1 3. kockázata szerint; a javaslatok kb. 40%-a téves). A kézi teszt 3. forgatókönyvének többi észrevétele a T-57 kártyán: a sorok csoportban, az eldöntött sorok az állapotukat mutatják, állapotsor, keretes sorok, két görgethető ablak, rögzített magasságú panelek (a képernyő ugrálása ellen), a RAG-panel készségkeresései egy táblában, magyarázatok, és ugyanaz a CV egy munkamenetben csak egyszer tölthető fel. | F5 |
 | Q205 | A felhasználó döntése (2026-12-17 21:20, „ok, mehet a README bekezdés”): a README „A RAG-algráf” szakasza megnevezi az algráf önálló ellenőrzésének három szintjét (`poe eval-retrieval` modell nélkül; `pytest tests/rag` az egész algráfra, mock modellel; az értékelés A és B kategóriája és a felület RAG-panelje). A kiírás („akár 1 node-ra vagy a teljes agentic workflow-ra”) értékelést kér, külön indítást nem; önálló parancs az algráfra nem készül. A T-58 ágán. | F5 |
 | Q206 | A felhasználó döntése (2026-12-17 21:30, „plan.v2 napoljuk el”): a T-55 (`plan.v2`) a leadás utánra marad. A kész rész (próbakészlet, három változat, bekötés) a `fix/t-55-plan-v2` ágon van; a `main` a `plan.v1`-et használja, a megfigyelés a README korlátai és a „Továbbfejlesztés” között marad (T-55 AC-6). A Q202 ezzel lezárva. | F5 |
+| Q207 | A felhasználó döntése (2026-12-17 22:35, „Minden ok. Most fusson, ne holnap”): a nyitott tételek rendben (köztük a T-57 képernyő-ugrálása); a második tiszta klónos próba még aznap este, mock módban, a README lépései szerint, a `main` `151b989`-es állapotán. Eredmény: sikeres (`docs/README-ellenorzes.md`). | F5 |
 
 ### Nyitott
 
