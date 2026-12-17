@@ -60,3 +60,35 @@ pontosítása leadás utáni munka.
 - **A valódi modell.** Az Ollama-kép (5,1 GB) és a modell (3,35 GB) letöltése és indítása nem része a próbának.
 - **Más rendszerek.** Csak Windows és Docker Desktop. Linuxon és macOS-en nem próbáltuk.
 - **A felület böngészős átnézése** külön tétel (STATUS Q136).
+
+## Második próba: a felületi javítások után (2026-12-17)
+
+A felhasználó kézi tesztje után három felületi javítás került a `main`-be (T-56, T-57, T-58). A telepítést ezek nem
+érintik, de a leadás előtti utolsó állapotot is ugyanígy próbáltuk ki (STATUS Q207).
+
+| | |
+|---|---|
+| Időpont | 2026-12-17 22:39–22:53 (helyi idő) |
+| Gép, Docker | ugyanaz, mint fent (Docker 27.2.0, WSL2 VM `memory=7GB`) |
+| Forrás | `git clone https://github.com/Djury91/esco-hr-agent.git` egy új, üres mappába; commit `151b989`, 31 MB |
+| Sorvégek | 0 CRLF-es fájl (a `.ps1`-eken kívül) |
+
+1. **`docker compose -f compose.mock.yaml run --build --rm ingest`.** Kilépési kód 0, 753 s. A katalógus 25,9 s, a
+   lexikai index 2,1 s, a sűrű index 712,9 s (16 978 pont). A sűrű index lassabb volt, mint az első próbán
+   (553,6 s); a gépen közben más nem futott, a különbség oka nincs mérve.
+2. **`docker compose -f compose.mock.yaml up --build`,** `-d`-vel. Kilépési kód 0, 22 s. A `/ready` szerint
+   `ready: true`, `mock: true`, a modell `demo-mock`.
+
+**Az ellenőrzés:**
+
+- **A felület:** a `http://127.0.0.1:8501` HTTP 200, a `/_stcore/health` 200.
+- **Ugyanaz a `job_profile` kérés, mint az első próbán** (UTF-8 fájlból): állapot `done`, 0,6 s. A csomópontok:
+  `guard_input`, `plan`, `resolve_occupation`, a RAG-algráf (`formulate_query`, `hybrid_retrieve`, `grade`),
+  `select_occupation`, `compose_answer`. A válasz: raktáros, ISCO-kód 9333, az ESCO-URI-val, egy ellenőrzött
+  hivatkozással (megtartva 1, eldobva 0).
+- **Ugyanaz a CV kétszer egy munkamenetben** (a T-57 új viselkedése): az első feltöltés 201 („A jelölt”), a második
+  422: „Ez az önéletrajz már fel van töltve ebben a munkamenetben: A jelölt.”
+- **A kimenő levelek listája:** `GET /v1/outbox` 200, üres lista.
+
+**Eredmény: sikeres.** A próba után a klón konténerei, kötetei, hálózatai és képei törölve
+(`docker compose -p esco-hr-agent … down -v --rmi local`); a klón mappáját a felhasználó törli.

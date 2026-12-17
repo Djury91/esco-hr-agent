@@ -119,3 +119,5 @@ látszott.
   a javítások, sokkal emberibb, sokkal használhatóbb”). Az AC-9-ből a `poe check` és a böngészős jóváhagyás
   teljesül; a második felét (a képernyő kattintásra nem ugrik) a felhasználó külön nem erősítette meg, a valódi
   modelles felület újraépítése után megnézheti.
+- 2026-12-17 22:35, vezénylő: a felhasználó válasza a nyitott tételekre, köztük a képernyő ugrálására a valódi
+  modelles felületen: „Minden ok” (STATUS Q207).
