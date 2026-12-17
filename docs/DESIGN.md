@@ -844,7 +844,8 @@ nem.
 | `GET /health`, `GET /ready` | Élő-e; kész-e (katalógus betöltve, index elérhető, modell elérhető és bemelegítve, digestek egyeznek). |
 
 SSE-események: `node_start`, `node_end` (időtartam, LLM-hívások, tokenek, újrapróbálások), `rag`
-(lekérdezések, találatok pontszámmal, ítélet), `candidate` (egy jelölt eredménye, amint elkészül),
+(lekérdezések, találatok pontszámmal, ítélet; `alias`: a jelölt betűjele, ha a keresés egy jelölt CV-jének
+kifejezéséé, különben `null`, T-58), `candidate` (egy jelölt eredménye, amint elkészül),
 `interrupt` (típus és payload), `final` (válasz, hivatkozások, állapot), `error` (kód, üzenet). A
 gráf `astream`-mel fut `updates` és `tasks` módban, `subgraphs=True` mellett, hogy a RAG-algráf
 lépései is látszanak (S2: az algráf a hívó csomópont névterében jelenik meg). A `node_end` összegei a
@@ -873,8 +874,9 @@ törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyam
   hasonlóság „hasonlóság, nem valószínűség” felirattal, nyelv), az ítélet (pontos egyezés /
   megerősítésre vár / nincs megbízható egyezés) és az újrapróbálások száma. A lekérdezés szövege egyszer áll, az
   angol csak akkor külön, ha eltér; egy mondat kimondja, mikor van újrapróbálás (T-56). A CV-k kifejezéseinek
-  készségkeresései (illesztéskor kifejezésenként egy) egy összecsukott részben, egyetlen táblában állnak:
-  kifejezés, első találat, hasonlóság, ítélet, találatok száma (T-57).
+  készségkeresései (illesztéskor és a `cv_skills` kérésnél kifejezésenként egy) egy összecsukott részben,
+  egyetlen táblában állnak: jelölt (T-58), kifejezés, első találat, hasonlóság, ítélet, találatok száma (T-57);
+  egy mondat megmondja, mire valók.
 - **Válasz és források:** a válasz ESCO-címei linkek a magyar ESCO-oldalra; a források alatt ESCO-oldalanként
   egy gomb, amely megnevezi az oldal fajtáját és a forrásszámokat (T-56). Minden más idegen szöveg inert marad
   (14.2).
@@ -884,7 +886,18 @@ törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyam
   megjelenik, T-56) ott a **„módosítom”** gomb: új futást indít LLM-es tervezés nélkül, és ugyanezt a listát nyitja meg. A lista elején a korábban elfogadott
   foglalkozás áll, mert a keresés annak címkéjét is megkapja.
 - **Jóváhagyás** (`interrupt`): a piszkozat szerkeszthető szövege, a felismert nap visszaigazolása
-  (8.4), „Jóváhagyom és elküldöm” / „Elutasítom” gombok.
+  (8.4), „Jóváhagyom és elküldöm” / „Elutasítom” gombok. A címzett és a tárgy egy keretes dobozban, az
+  ellenőrzött időpont egy másikban áll, a levél mezője alattuk; a bevezető mondat megnevezi a mezőt (T-58).
+- **Interjú-lap és kimenő levelek:** a csevegés alatt két fül, „Interjú” és „Kimenő levelek (mock)”. Az
+  interjú-lapon a javasolt időpontok egy dobozban, a kérdések külön dobozokban állnak; küldés után a lap
+  megmondja, melyik fülön van a levél. A levélről hozott döntés eredménye (elküldve, elutasítva, vagy az API
+  elutasító oka, például az átírt időpont-sor) a gombok alatt is megjelenik, nem csak a lap tetején álló
+  csevegésben. A kimenő levelek listája az oldal megnyitásakor és küldés után magától betöltődik (egy sikertelen
+  olvasást csak a gomb ismétel meg), és kimondja, hogy a levél szövegét és a címet
+  nem mutatja (11.1, T-58).
+- **„A CV-k készségei”** (`cv_skills`): jelöltenként a javasolt készségek, mindegyik keretes dobozban (a neve
+  kiemelve, „javaslat” jelöléssel, a bizonyító CV-sorokkal), az ESCO-készség nélküli kifejezések külön dobozban;
+  döntés, lefedettség és összehasonlítás nélkül (T-36, T-58).
 - **Készség-megerősítés:** külön táblázat, lásd 11.3.
 - **Lábléc:** „Ez a szolgáltatás az Európai Bizottság ESCO osztályozását használja. Az adatok a
   v1.2.1 kiadás magyar és angol nyelvű, átalakított részhalmazai.” (az ESCO felhasználási

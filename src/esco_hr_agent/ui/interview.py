@@ -3,7 +3,8 @@
 Three parts. The settings (calendars, length, up to five highlighted skills, the candidate) are in
 the sidebar and go out with the "Interjú előkészítése" button only. The sheet shows what the run
 prepared: the confirmed day, the offered times, the questions with their source, and the open
-approval. The outbox tab lists the letters that were "sent" (a mock: nothing leaves the machine).
+approval. The outbox tab lists the letters that were "sent" (a mock: nothing leaves the machine); it
+is read when the page opens and again after a send.
 
 The page decides nothing here. The names of the calendars come from `GET /v1/interviewers`, the
 times and questions from the payload, and the outbox from `GET /v1/outbox`; every foreign string is
@@ -164,7 +165,7 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
     sheet = open_sheet(data)
     if FEATURE not in info.features and sheet is None:
         return
-    if data.outbox_stale and not data.busy:
+    if _outbox_due(data) and not data.busy:
         load_outbox(client, data)
     st.divider()
     sheet_tab, outbox_tab = st.tabs([texts.INTERVIEW_TAB, texts.OUTBOX_TAB], key="interview-tabs")
@@ -174,8 +175,16 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
         else:
             render_sheet(sheet, has_cv=bool(data.cvs))
         approval.render(data, enabled=enabled)
+        _render_decision_note(data)
     with outbox_tab:
         _render_outbox(client, data, enabled)
+
+
+def _outbox_due(data: UiData) -> bool:
+    """The list is read when the page opens (T-58) and after a letter may have gone; a failed read
+    is not repeated on every redraw: the button tries again."""
+    never_read = data.outbox is None and data.outbox_problem is None
+    return data.outbox_stale or never_read
 
 
 def open_sheet(data: UiData) -> dict[str, Any] | None:
@@ -184,6 +193,17 @@ def open_sheet(data: UiData) -> dict[str, Any] | None:
         return data.approval
     interview = dict_of(data.final).get("interview")
     return interview if isinstance(interview, dict) else None
+
+
+def _render_decision_note(data: UiData) -> None:
+    """What came of the last click on the letter, under the buttons that made it (T-58)."""
+    note = data.decision_note
+    if note is None:
+        return
+    if note.failed:
+        st.error(plain(note.text))
+    else:
+        st.info(plain(note.text))
 
 
 # --- the sheet -----------------------------------------------------------------------------------
@@ -204,16 +224,18 @@ def render_sheet(sheet: dict[str, Any], *, has_cv: bool) -> None:
     sent = text_of(sheet.get("sent_at"))
     if sent:
         st.text(f"{texts.SENT_NOTE}: {format_moment(sent)}")
+        st.caption(texts.SENT_WHERE)
 
 
 def _render_slots(slots: list[dict[str, Any]]) -> None:
     if not slots:
         return
-    st.caption(texts.OFFERED_SLOTS)
-    for slot in slots[:MAX_SLOTS_SHOWN]:
-        when = format_slot(text_of(slot.get("start")), text_of(slot.get("end")))
-        who = ", ".join(strings_of(slot.get("participants")))
-        st.text(f"{when} ({who})" if who else when)
+    with st.container(border=True):  # one box for the times, one for each question (T-58)
+        st.caption(texts.OFFERED_SLOTS)
+        for slot in slots[:MAX_SLOTS_SHOWN]:
+            when = format_slot(text_of(slot.get("start")), text_of(slot.get("end")))
+            who = ", ".join(strings_of(slot.get("participants")))
+            st.text(f"{when} ({who})" if who else when)
 
 
 def _render_questions(questions: list[dict[str, Any]], *, has_cv: bool) -> None:
@@ -223,10 +245,11 @@ def _render_questions(questions: list[dict[str, Any]], *, has_cv: bool) -> None:
     st.caption(texts.QUESTIONS_HEADER)
     for question in questions:
         source = texts.SOURCE_LABELS.get(text_of(question.get("source")), texts.UNKNOWN_SOURCE)
-        st.text(f"{text_of(question.get('skill_label'))} · {source}")
-        st.text(text_of(question.get("question")))
-        if has_cv:
-            st.caption(texts.NOT_FOUND_IN_CV)
+        with st.container(border=True):
+            st.text(f"{text_of(question.get('skill_label'))} · {source}")
+            st.text(text_of(question.get("question")))
+            if has_cv:
+                st.caption(texts.NOT_FOUND_IN_CV)
 
 
 # --- the outbox ----------------------------------------------------------------------------------

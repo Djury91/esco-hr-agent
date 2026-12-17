@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-27, T-56 (ugyanazokat a fájlokat érinti, ezért a T-56 ágára épül) |
-| Állapot | in_progress |
+| Állapot | done |
 | Ág | `fix/t-57-illesztes-felulet` |
 | Design-hivatkozás | `docs/DESIGN.md` § 11.1, 11.2, 11.3; T-27 AC-2, AC-6, AC-9; STATUS Q204 |
 
@@ -112,3 +112,10 @@ látszott.
     kattintva betűrendben rendezne; ezért a felület nem ígér rendezést, csak kimondja, mit mutat az oszlop.
   - **A képernyő ugrálásának oka** a kódból következtetve: a panelek `st.empty()` helye az újrafuttatás elején
     kiürül. A javítást (rögzített magasságú dobozok) csak a böngészős próba igazolja (AC-9).
+- 2026-12-17 22:20, vezénylő: **lezárva.** A teljes `poe check` a T-58 ágán, amely a T-56 és a T-57 commitjait is
+  tartalmazza, zöld: ruff, formázás, mypy (390 fájl), 10 882 passed, 35 deselected (8 perc 33 mp). A böngészős próba:
+  a felhasználó a T-58 ágából újraépített felületen, mock módban próbálta végig (2026-12-17 21:30–22:15; előtte a
+  valódi modellel, a javítások előtti `main` kódjával az 1–11. forgatókönyvet), és jóváhagyta (Q195: „kész, tetszenek
+  a javítások, sokkal emberibb, sokkal használhatóbb”). Az AC-9-ből a `poe check` és a böngészős jóváhagyás
+  teljesül; a második felét (a képernyő kattintásra nem ugrik) a felhasználó külön nem erősítette meg, a valódi
+  modelles felület újraépítése után megnézheti.

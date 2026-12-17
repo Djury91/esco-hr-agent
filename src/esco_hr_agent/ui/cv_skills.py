@@ -5,6 +5,9 @@ widget, no coverage and no comparison (DESIGN 11.3: those exist only after a con
 suggested skill carries the word "javaslat" and the CV lines that evidence it. The lines come from
 the masked CV (`GET .../masked`), asked once per CV; if it cannot be had, the line numbers stay.
 Every name and every CV line is foreign text and goes through `st.text` or `plain`.
+
+Each suggested skill is a framed box (its name emphasised, the mark, its lines), and the mentions
+without an ESCO skill are one more box, so the list does not run together (T-58).
 """
 
 from typing import Any
@@ -66,14 +69,19 @@ def _render_candidate(client: ApiClient, data: UiData, candidate: dict[str, Any]
         return
     cv = _cv_text(client, data, text_of(candidate.get("cv_id")))
     for skill in suggested:
-        st.text(f"{text_of(skill.get('label'))} ({texts.SUGGESTION_MARK})")
-        for number in list_of(skill.get("lines")):
-            if isinstance(number, int):
-                st.text(_evidence(number, cv))
-    if unmatched:
+        with st.container(border=True):
+            st.markdown(f"**{plain(text_of(skill.get('label')))}**")
+            st.caption(texts.SUGGESTION_MARK)
+            for number in list_of(skill.get("lines")):
+                if isinstance(number, int):
+                    st.text(_evidence(number, cv))
+    if not unmatched:
+        return
+    with st.container(border=True):
         st.caption(texts.UNMATCHED_HEADER)
-    for mention in unmatched:
-        st.text(texts.evidence_line(int_of(mention.get("line")), text_of(mention.get("text"))))
+        for mention in unmatched:
+            line, text = int_of(mention.get("line")), text_of(mention.get("text"))
+            st.text(texts.evidence_line(line, text))
 
 
 def _evidence(number: int, cv: CvText) -> str:

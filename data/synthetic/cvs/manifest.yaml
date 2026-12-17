@@ -49,4 +49,4 @@
   occupation_label: könyvelő
   group: null
   fit: strong
-  note: Tizenöt tapasztalati sornál hosszabb, ezért a készségkinyerés folytató hívást kér (Q104); hatot szó szerint megnevez.
+  note: Több mint tizenöt sorában említ készséget, a modell viszont egy válaszban legfeljebb tizenöt találatot ad, ezért a még nem idézett sorokra folytató hívást kér (Q104); a CV hossza (2208 karakter) jóval a 6000 karakteres korlát alatt van. Hat kötelező készséget szó szerint megnevez.

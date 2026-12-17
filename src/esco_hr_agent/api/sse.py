@@ -105,8 +105,12 @@ class EventTranslator:
         return events
 
     def _searches(self, update: Mapping[str, Any]) -> list[StreamEvent]:
+        """The searches of one node update. An update of one candidate is the assessment of that
+        CV, so its searches are the ones of its phrases and carry its alias (T-58)."""
+        candidates = update.get("candidates", ())
+        alias = candidates[0].alias if len(candidates) == 1 else None
         return [
-            RagEvent(thread_id=self._thread_id, **RagCore.fields_of(trace))
+            RagEvent(thread_id=self._thread_id, alias=alias, **RagCore.fields_of(trace))
             for trace in update.get("rag_traces", ())
         ]
 

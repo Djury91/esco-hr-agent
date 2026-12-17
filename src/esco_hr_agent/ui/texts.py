@@ -371,10 +371,19 @@ VERDICTS = {
 UNKNOWN_VERDICT = "ismeretlen ítélet"
 KINDS = {"occupation": "foglalkozás", "skill": "készség"}
 SKILL_SEARCHES_NOTE = (
-    "Soronként a CV egy kifejezése és a legjobb ESCO-készség találata. A „Készségek megerősítése” "
-    "tábla ezekből áll össze."
+    "Minden feltöltött CV minden kifejezéséhez egy keresés: a „Jelölt” oszlop mondja meg, melyik "
+    "CV-ből jön, a többi oszlop a legjobb ESCO-készség találata. Ezekből áll össze a jelöltek "
+    "készséglistája: illesztésnél a „Készségek megerősítése” tábla, munkakör nélkül „A CV-k "
+    "készségei”."
 )
-COLUMNS_SKILL_SEARCHES = ("Kifejezés", "Első találat", "Hasonlóság", "Ítélet", "Találatok")
+COLUMNS_SKILL_SEARCHES = (
+    "Jelölt",
+    "Kifejezés",
+    "Első találat",
+    "Hasonlóság",
+    "Ítélet",
+    "Találatok",
+)
 
 
 def skill_searches(count: int) -> str:
@@ -471,6 +480,7 @@ NO_QUESTIONS = "Ehhez az interjúhoz most nincs kérdés."
 SOURCE_LABELS = {"llm": "nyelvi modell írta", "template": "sablonból"}
 UNKNOWN_SOURCE = "ismeretlen forrás"
 SENT_NOTE = "A levelet elküldtem (mock postaláda)"
+SENT_WHERE = "A levelet a „Kimenő levelek (mock)” fülön látod, a fülsorban az „Interjú” mellett."
 
 
 def pending_note(count: int) -> str:
@@ -478,7 +488,10 @@ def pending_note(count: int) -> str:
 
 
 APPROVAL_HEADER = "Jóváhagyás"
-APPROVAL_INTRO = "A levél csak a te jóváhagyásod után megy el. Nézd át, és ha kell, javítsd."
+APPROVAL_INTRO = (
+    "A levél csak a te jóváhagyásod után megy el. Nézd át, és ha kell, javítsd a lenti "
+    "„A levél szövege (szerkeszthető)” mezőben."
+)
 RECIPIENT = "Címzett"
 SUBJECT = "Tárgy"
 LETTER_LABEL = "A levél szövege (szerkeszthető)"
@@ -500,14 +513,19 @@ REJECT = "Elutasítom"
 APPROVED_SHOWN = "Jóváhagyom és elküldöm a meghívót."
 REJECTED_SHOWN = "Elutasítom a meghívót."
 
-OUTBOX_NOTE = "Ez egy mock postaláda: a levelek nem mennek ki valódi címre."
+OUTBOX_NOTE = (
+    "Ez egy mock postaláda: a levelek nem mennek ki valódi címre. A lista a levél tárgyát, "
+    "időpontját, a címzett helyettesítőjét és a küldés idejét mutatja; a levél szövegét és a "
+    "címet nem."
+)
 OUTBOX_REFRESH = "Lista frissítése"
 OUTBOX_NOT_LOADED = "A lista még nincs betöltve."
 OUTBOX_EMPTY = "Még nem küldtem el levelet."
 
 CV_SKILLS_HEADER = "A CV-k készségei"
 CV_SKILLS_NOTE = (
-    "Ezek javaslatok, nem megerősített készségek. Lefedettséget és összehasonlítást "
+    "Jelöltenként a CV-ből kiolvasott készségek: a javasolt ESCO-készség, alatta a bizonyító "
+    "CV-sor. Ezek javaslatok, nem megerősített készségek. Lefedettséget és összehasonlítást "
     "ehhez a listához nem számolok."
 )
 SUGGESTION_MARK = "javaslat"

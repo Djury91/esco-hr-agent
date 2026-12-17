@@ -25,6 +25,7 @@ from esco_hr_agent.ui.selection import refresh_occupation
 from esco_hr_agent.ui.sse import SseEvent
 from esco_hr_agent.ui.state import (
     ChatEntry,
+    DecisionNote,
     Pending,
     TableState,
     UiData,
@@ -134,6 +135,7 @@ def _queue(data: UiData, pending: Pending) -> None:
     data.pending = pending
     data.busy = True
     data.error = None
+    data.decision_note = None
 
 
 # --- the second step: the stream ---------------------------------------------------------------
@@ -163,9 +165,24 @@ def run_pending(client: ApiClient, data: UiData, on_update: Callable[[], None]) 
         data.pending = None
         data.error = texts.RUN_CUT
         raise
+    if "approval" in pending.body:
+        note_decision(data)
     data.pending = None
     data.busy = False
     return True
+
+
+def note_decision(data: UiData) -> None:
+    """Keep what came of a decision on the letter, for the tab of the letter (T-58): the
+    conversation that also shows it is above the tabs, out of sight of the clicked button."""
+    if data.error:
+        data.decision_note = DecisionNote(data.error, failed=True)
+        return
+    last = data.messages[-1] if data.messages else None
+    if last is None or last.role != "assistant" or not last.text.strip():
+        return
+    failed = last.is_error or (last.answer is not None and _unavailable(last.answer))
+    data.decision_note = DecisionNote(last.text, failed=failed)
 
 
 def _execute(

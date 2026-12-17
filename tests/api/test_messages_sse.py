@@ -144,7 +144,7 @@ def test_ac2_a_cv_match_streams_every_kind_of_event_with_its_named_fields(world:
             "output_tokens",
             "retries",
         },
-        "rag": {"thread_id", "query", "kind", "verdict", "attempts"},
+        "rag": {"thread_id", "query", "kind", "verdict", "attempts", "alias"},
         "candidate": {"thread_id", "candidate"},
         "final": {"thread_id", "status", "answer", "errors", "interview"},
     }
@@ -160,6 +160,32 @@ def test_ac2_a_cv_match_streams_every_kind_of_event_with_its_named_fields(world:
     assert occupation["verdict"] == "exact"
     hit = occupation["attempts"][0]["hits"][0]
     assert set(hit) == {"uri", "label", "lang", "cos"} and hit["uri"] == COOK
+
+
+def test_t58_a_skill_search_names_the_candidate_and_the_occupation_search_none(
+    world: World,
+) -> None:
+    cases = _match_world(world, "alfa", "beta")
+    with calm(world) as client:
+        session_id = new_session(client)
+        for case in cases:
+            upload(client, session_id, case)
+
+        events = send(client, session_id)
+
+    searches = [e.data for e in events if e.name == "rag"]
+    occupation = [s for s in searches if s["kind"] == "occupation"]
+    skills = [s for s in searches if s["kind"] == "skill"]
+    assert [s["alias"] for s in occupation] == [None]
+    assert skills, "the match made no skill search"
+    assert {s["alias"] for s in skills} == {"A jelölt", "B jelölt"}
+    # every search of a candidate comes before the candidate's own event
+    order = [e.data.get("alias") or e.data.get("candidate", {}).get("alias") for e in events]
+    for alias in ("A jelölt", "B jelölt"):
+        seen = [n for n, e in enumerate(events) if e.name == "candidate" and order[n] == alias]
+        assert all(
+            n < seen[0] for n, e in enumerate(events) if e.name == "rag" and order[n] == alias
+        )
 
 
 def only_first(events: list[Event], name: str) -> Event:
