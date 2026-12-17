@@ -9,6 +9,11 @@ keeps itself is what the user pressed since the last save (`TableState.choices`)
 Foreign text (a skill name, a CV line, an alias) is drawn with `st.text` or `plain`. Nothing here
 suggests an order before every required row of every candidate is decided: the tabs are in upload
 order, the rows show no percentage and no colour.
+
+The rows stand in groups (T-57): the ones that wait for a decision open on top, the settled ones
+(`confirmed`, `not_found`) folded below them, their buttons on the state the API gave. Only a
+waiting row starts on "Később", and nothing is set for the user (STATUS Q204). A row stays in its
+group until a save: a click does not move it.
 """
 
 from typing import Any
@@ -25,6 +30,10 @@ from esco_hr_agent.ui.state import Choice, CvText, TableState, UiData, fresh_ser
 
 type RowKey = tuple[str, str]
 DECISIONS = ("has", "has_not", "later")
+#: the buttons of a settled row: it shows its state, and "later" would mean nothing there
+SETTLED_DECISIONS = ("has", "has_not")
+#: the decision that a settled state already is
+_SETTLED = {"confirmed": "has", "not_found": "has_not"}
 #: the kinds of a refused batch that mean "this list is out of date", not "fix an item"
 _OTHER_OCCUPATION = "other_occupation"
 _NOT_ASSESSED = "not_assessed"
@@ -92,9 +101,12 @@ def reviewed_counts(table: TableState, candidate: dict[str, Any]) -> tuple[int, 
 # --- the callbacks of the widgets ----------------------------------------------------------------
 
 
-def _on_decision(table: TableState, key: RowKey, widget: str, default_line: int | None) -> None:
+def _on_decision(
+    table: TableState, key: RowKey, widget: str, default_line: int | None, settled: str | None
+) -> None:
+    """A click on a row. Turning a settled row back to its state is no decision."""
     value = st.session_state[widget]
-    if value not in ("has", "has_not"):
+    if value not in ("has", "has_not") or value == settled:
         table.choices.pop(key, None)
         return
     before = table.choices.get(key)
@@ -217,6 +229,7 @@ def render(client: ApiClient, data: UiData, *, enabled: bool) -> None:
     st.divider()
     st.subheader(texts.TABLE_HEADER)
     st.text(texts.found_intro(len(table.candidates), table.found_total))
+    st.caption(texts.TABLE_NOTE)
     _render_messages(data, table, enabled)
     live = enabled and table.stale is None
     st.button(
@@ -267,32 +280,53 @@ def _render_candidate(
         st.text(texts.CANDIDATE_BLOCKED)
         _new_match_button(data, text_of(candidate.get("cv_id")), live)
         return
+    cv_id = text_of(candidate.get("cv_id"))
+    done, total = reviewed_counts(table, candidate)
+    unsaved = len(build_items(table, cv_id))
+    st.text(texts.candidate_status(text_of(candidate.get("alias")), done, total, unsaved))
+    _render_buttons(client, data, table, candidate, live)
+    # two panes of one height, each scrolling inside: the rows and the CV stay side by side
     rows, cv_pane = st.columns([3, 2])
+    with rows, st.container(height=cv_view.CV_HEIGHT):
+        _render_groups(client, data, table, candidate, live)
     with cv_pane:
         cv_view.render(client, data, table, candidate)
-    with rows:
-        _render_rows(client, data, table, candidate, live)
+    _render_outcome(candidate)
 
 
-def _render_rows(
+def _render_groups(
     client: ApiClient, data: UiData, table: TableState, candidate: dict[str, Any], live: bool
 ) -> None:
+    """The waiting rows open on top; the settled ones and the optional ones folded below."""
     cv_id = text_of(candidate.get("cv_id"))
     cv = cv_view.cv_text_of(client, data, table, cv_id)
-    done, total = reviewed_counts(table, candidate)
-    st.text(texts.reviewed(text_of(candidate.get("alias")), done, total))
-    _render_buttons(client, data, table, candidate, live)
-    ordered = sorted(
-        _rows_of(candidate), key=lambda row: _STATE_ORDER.get(text_of(row.get("state")), 3)
-    )
-    for row in (r for r in ordered if r.get("required") is True):
+    required = [row for row in _rows_of(candidate) if row.get("required") is True]
+    missing = [row for row in required if row.get("state") == "not_found"]
+    found = [row for row in required if row.get("state") == "confirmed"]
+    waiting = [row for row in required if row.get("state") not in _SETTLED]
+    st.markdown(f"**{texts.waiting_header(len(waiting))}**")
+    if not waiting:
+        st.caption(texts.NONE_WAITING)
+    for row in waiting:
         _render_row(table, cv_id, row, cv, live)
-    optional = [row for row in ordered if row.get("required") is not True]
+    for header, note, group in (
+        (texts.not_found_header(len(missing)), texts.NOT_FOUND_NOTE, missing),
+        (texts.confirmed_header(len(found)), texts.CONFIRMED_NOTE, found),
+    ):
+        if group:
+            with st.expander(header):
+                st.caption(note)
+                for row in group:
+                    _render_row(table, cv_id, row, cv, live)
+    optional = sorted(
+        (row for row in _rows_of(candidate) if row.get("required") is not True),
+        key=lambda row: _STATE_ORDER.get(text_of(row.get("state")), 3),
+    )
     if optional:
         with st.expander(texts.optional_header(len(optional))):
+            st.caption(texts.OPTIONAL_NOTE)
             for row in optional:
                 _render_row(table, cv_id, row, cv, live)
-    _render_outcome(candidate)
 
 
 def _render_buttons(
@@ -320,38 +354,43 @@ def _render_buttons(
 
 
 def _render_row(table: TableState, cv_id: str, row: dict[str, Any], cv: CvText, live: bool) -> None:
+    """One row in a frame: the name, its state, the lines, then the question with its buttons."""
     uri, label = text_of(row.get("uri")), text_of(row.get("label"))
-    key = (cv_id, uri)
     english = text_of(row.get("lang")) not in ("", "hu")
     name = f"{label} ({texts.ENGLISH_NAME})" if english else label
+    state = text_of(row.get("state"))
     evidence = [number for number in list_of(row.get("evidence_lines")) if isinstance(number, int)]
-    left, right = st.columns([3, 2])
-    with left:
-        st.text(name)
-        st.caption(texts.STATE_LABELS.get(text_of(row.get("state")), ""))
+    with st.container(border=True):
+        st.markdown(f"**{plain(name)}**")
+        st.caption(texts.STATE_LABELS.get(state, ""))
         for number in evidence:
             st.text(texts.evidence_line(number, cv.lines.get(number, "")))
-    with right:
-        _render_decision(table, key, label, evidence, cv, live)
+        _render_decision(table, (cv_id, uri), evidence, cv, live, _SETTLED.get(state))
 
 
 def _render_decision(
-    table: TableState, key: RowKey, label: str, evidence: list[int], cv: CvText, live: bool
+    table: TableState,
+    key: RowKey,
+    evidence: list[int],
+    cv: CvText,
+    live: bool,
+    settled: str | None,
 ) -> None:
     cv_id, uri = key
     choice = table.choices.get(key)
     widget = widget_key(table, "decision", cv_id, uri)
+    options = DECISIONS if settled is None else SETTLED_DECISIONS
+    current = choice.decision if choice is not None else settled or "later"
     st.radio(
-        plain(label),
-        DECISIONS,
-        index=DECISIONS.index(choice.decision if choice else "later"),
+        texts.ROW_QUESTION,
+        options,
+        index=options.index(current) if current in options else 0,
         format_func=texts.DECISION_LABELS.__getitem__,
         key=widget,
         horizontal=True,
-        label_visibility="collapsed",
         disabled=not live,
         on_change=_on_decision,
-        args=(table, key, widget, evidence[0] if evidence else None),
+        args=(table, key, widget, evidence[0] if evidence else None, settled),
     )
     if choice is not None and choice.decision == "has":
         _render_line(table, key, choice, evidence, cv, live)
@@ -415,8 +454,9 @@ def _render_questions(candidate: dict[str, Any]) -> None:
     if not missing:
         return
     st.caption(texts.NOT_FOUND_QUESTIONS)
-    for row in missing:
-        st.text(text_of(row.get("label")))
-        question = row.get("question")
-        if isinstance(question, str) and question:
-            st.text(question)
+    for row in missing:  # one frame a skill: its name stands out, its question under it
+        with st.container(border=True):
+            st.markdown(f"**{plain(text_of(row.get('label')))}**")
+            question = row.get("question")
+            if isinstance(question, str) and question:
+                st.text(question)

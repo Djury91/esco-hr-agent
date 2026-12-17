@@ -151,12 +151,13 @@ def test_a_body_without_a_length_is_cut_at_the_limit_too(app_client: TestClient)
 def test_the_byte_order_mark_of_a_windows_file_is_not_part_of_the_cv(
     app_client: TestClient,
 ) -> None:
-    """The guard would mark the first line as suspicious: a hidden character in it."""
+    """The guard would mark the first line as suspicious: a hidden character in it. Two sessions:
+    the same text twice in one is refused (T-57)."""
     session_id = new_session(app_client)
 
     plain = post_text(app_client, session_id, CV.encode("utf-8-sig"))
     in_json = app_client.post(
-        URL.format(session_id),
+        URL.format(new_session(app_client)),
         content=json.dumps({"text": CV}).encode("utf-8-sig"),
         headers={"content-type": "application/json"},
     )
@@ -244,3 +245,41 @@ def test_an_accepted_upload_does_not_echo_the_text_either(
     assert MARKER not in response.text
     ours = [r for r in caplog.records if not r.name.startswith(("httpx", "httpcore"))]
     assert all(MARKER not in r.getMessage() and "jolan.kiss" not in r.getMessage() for r in ours)
+
+
+# T-57 AC-7: the same CV twice in one session
+
+
+def test_t57_the_same_text_twice_in_a_session_is_refused_with_the_letter_of_the_first(
+    app_client: TestClient,
+) -> None:
+    session_id = new_session(app_client)
+    assert post_text(app_client, session_id, CV).status_code == 201
+
+    response = post_text(app_client, session_id, CV)
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == (
+        "Ez az önéletrajz már fel van töltve ebben a munkamenetben: A jelölt."
+    )
+    assert len(app_client.get(f"/v1/sessions/{session_id}").json()["cvs"]) == 1
+
+
+def test_t57_a_copy_that_differs_only_in_spaces_and_line_breaks_is_the_same_cv(
+    app_client: TestClient,
+) -> None:
+    session_id = new_session(app_client)
+    assert post_text(app_client, session_id, "Egy sor\nKét  szó").status_code == 201
+    assert post_text(app_client, session_id, "Más önéletrajz").status_code == 201
+
+    response = post_text(app_client, session_id, "  Egy sor\r\n\r\nKét szó \n")
+
+    assert response.status_code == 422
+    assert response.json()["detail"].endswith(": A jelölt.")
+
+
+def test_t57_the_same_text_is_welcome_in_another_session(app_client: TestClient) -> None:
+    first, second = new_session(app_client), new_session(app_client)
+
+    assert post_text(app_client, first, CV).status_code == 201
+    assert post_text(app_client, second, CV).status_code == 201

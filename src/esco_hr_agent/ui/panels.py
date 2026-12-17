@@ -17,6 +17,10 @@ from esco_hr_agent.ui.payload import dict_of, dicts_of, int_of, strings_of, text
 
 #: a run of `cv_match` has dozens of steps (every skill search is a few); the table scrolls
 STEPS_HEIGHT = 420
+#: the two panels stand in boxes of a fixed height (T-57): a redraw empties a panel for a moment,
+#: and a panel that shrank would pull the table under it up the page
+STEPS_PANEL_HEIGHT = 620
+RAG_PANEL_HEIGHT = 620
 
 
 @dataclass
@@ -142,24 +146,49 @@ def _step_row(step: Step) -> dict[str, str]:
     return dict(zip(texts.COLUMNS_STEPS, values, strict=True))
 
 
+def similarity_text(hit: dict[str, Any]) -> str:
+    """The cosine of a hit with a decimal comma, or the note that only a keyword list found it."""
+    cos = hit.get("cos")
+    if isinstance(cos, float | int) and not isinstance(cos, bool):
+        return f"{cos:.3f}".replace(".", ",")
+    return texts.KEYWORD_ONLY
+
+
 def hit_rows(attempt: dict[str, Any]) -> list[dict[str, str]]:
     """One row per hit; the rank is the place in the list the API gave."""
     rows = []
     for rank, hit in enumerate(dicts_of(attempt.get("hits")), start=1):
-        cos = hit.get("cos")
-        similarity = (
-            f"{cos:.3f}".replace(".", ",")
-            if isinstance(cos, float | int) and not isinstance(cos, bool)
-            else texts.KEYWORD_ONLY
-        )
         values = (
             str(rank),
             text_of(hit.get("label")),
             text_of(hit.get("uri")),
-            similarity,
+            similarity_text(hit),
             text_of(hit.get("lang")),
         )
         rows.append(dict(zip(texts.COLUMNS_HITS, values, strict=True)))
+    return rows
+
+
+def is_skill_search(search: dict[str, Any]) -> bool:
+    return text_of(search.get("kind")) == "skill"
+
+
+def skill_search_rows(searches: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """One row per skill search (T-57): the CV phrase, the best hit of its last attempt, the
+    verdict and the number of hits. A match makes one such search per phrase of every CV."""
+    rows = []
+    for search in searches:
+        attempts = dicts_of(search.get("attempts"))
+        hits = dicts_of(attempts[-1].get("hits")) if attempts else []
+        first = hits[0] if hits else None
+        values = (
+            text_of(search.get("query")),
+            "" if first is None else text_of(first.get("label")),
+            "" if first is None else similarity_text(first),
+            verdict_text(search.get("verdict")),
+            str(len(hits)),
+        )
+        rows.append(dict(zip(texts.COLUMNS_SKILL_SEARCHES, values, strict=True)))
     return rows
 
 
@@ -209,14 +238,21 @@ def render_steps(
 
 
 def render_rag(log: RagLog) -> None:
-    """Every search with its queries, hits, verdict and retries."""
+    """Every search with its queries, hits, verdict and retries. The skill searches of the CV
+    phrases are many, so they are one table in a folded part (T-57)."""
     st.subheader(texts.RAG_HEADER)
     if not log.searches:
         st.caption(texts.NO_SEARCH)
         return
     st.caption(texts.RETRY_NOTE)
     for search in log.searches:
-        _render_search(search)
+        if not is_skill_search(search):
+            _render_search(search)
+    skills = [search for search in log.searches if is_skill_search(search)]
+    if skills:
+        with st.expander(texts.skill_searches(len(skills))):
+            st.caption(texts.SKILL_SEARCHES_NOTE)
+            st.dataframe(skill_search_rows(skills), hide_index=True, width="stretch")
 
 
 def _render_search(search: dict[str, Any]) -> None:

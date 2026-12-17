@@ -98,7 +98,7 @@ def test_ac3_a_cv_that_is_in_the_cache_says_so() -> None:
     app.sidebar.text_area[0].set_value("szöveg").run()
     named(app, "Beillesztett").click().run()
 
-    assert "Jelölt Z (már fel van dolgozva)" in values(app.sidebar.text)
+    assert "Jelölt Z (előre feldolgozva, nem kell rá várni)" in values(app.sidebar.text)  # T-57
 
 
 def test_ac3_an_empty_text_cannot_be_added() -> None:
@@ -177,7 +177,9 @@ def test_ac3_the_demo_samples_come_from_the_manifest_and_are_uploaded() -> None:
     (sent,) = api.sent("POST", "/cvs")
     assert sent.text == read_sample_text(directory, samples[3])
     assert "cv-04" not in repr(api.requests) and ".md" not in repr(api.requests)
-    assert "Jelölt A (becsült feldolgozási idő: kb. 2 perc)" in values(app.sidebar.text)
+    # T-57: the list names the sample, so the user knows which letter it got
+    listed = f"Jelölt A: {samples[3].title} (minta; becsült feldolgozási idő: kb. 2 perc)"
+    assert listed in values(app.sidebar.text)
 
 
 def test_ac3_a_sample_shows_its_note() -> None:

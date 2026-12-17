@@ -52,11 +52,14 @@ class ReadyInfo:
 
 @dataclass
 class CvEntry:
-    """A CV of the session as the upload answered: no file name, no text."""
+    """A CV of the session as the upload answered: no file name, no text. `sample` is the title
+    of a demo sample the user picked from the list (T-57): it stays in the page, so the user knows
+    which letter the sample got; it is never sent anywhere."""
 
     cv_id: str
     alias: str
     estimated_seconds: int
+    sample: str | None = None
 
 
 @dataclass
