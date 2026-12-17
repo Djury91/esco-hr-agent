@@ -570,7 +570,9 @@ További irányok a mérésekből és a tervből:
   munkamenetben visszatér (`docs/measurements/loadtest.md`).
 - A `plan` és a `compose_answer` hívás rövidítése: a gyorsítótár után ez adja a kérésidő nagy részét.
 - A `plan` prompt válaszmintájának és példáinak cseréje (a `"job_title": null` alapérték és a „pék”,
-  „recepciós” példa), új méréssel, kérdésként megfogalmazott CV-illesztési üzenetekkel is (STATUS Q202).
+  „recepciós” példa), új méréssel, kérdésként megfogalmazott CV-illesztési üzenetekkel is (STATUS Q202, Q206).
+  A próbakészlet és a három változat elkészült, a mérés a leadás utánra maradt
+  ([T-55](docs/tasks/T-55-plan-v2.md), `fix/t-55-plan-v2` ág).
 - Részleges egyezés a készség-hierarchián, LLM-es minősítő ablációja, a `high` profil mérése (DESIGN 19).
 - PDF és Word (`.docx`) önéletrajz feltöltése a felületen. Az API szöveges PDF-et már olvas (legfeljebb
   2 MB és 5 oldal, OCR nélkül), a felület feltöltője viszont csak `.txt` és `.md` fájlt kínál; a Word

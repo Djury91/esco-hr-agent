@@ -499,7 +499,8 @@ Forgatókönyv: Nem UTF-8 kódolású fájl
 
 ### Magyarázat
 
-Ezt nem hibaként kell jelenteni. Ez a mostani változat ismert viselkedése; a javítása folyamatban van (`plan.v2`).
+Ezt nem hibaként kell jelenteni. Ez a mostani változat ismert viselkedése; a javítása (a tervező promptjának
+cseréje, `plan.v2`) a leadás utánra maradt (STATUS Q206).
 Azért van itt, hogy lásd a megkerülő utat: előbb a munkakör, utána a „CV-k illesztése” gomb (3. forgatókönyv).
 
 ### Forgatókönyv
