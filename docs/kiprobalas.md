@@ -13,9 +13,12 @@ mit nem szabad. A szó szerinti szövegek (idézőjelben) a felület vagy a rend
 1. **Indítsd el a teljes terméket** a README „A teljes termék a valódi modellel” szakasza szerint. Az indexépítés
    egyszer kell; a `warm-cache` nem kötelező, de nélküle az első CV-illesztés lassabb.
 2. **Nyisd meg a felületet:** <http://127.0.0.1:8501>.
-3. **Nézd meg az oldalsávot.**
-   - Alul a „Modell: gemma3:4b-it-q4_K_M” sor és a hardverprofil.
-   - Felül **nincs** „MOCK mód” jelzés; ha van, a rendszer modell nélkül fut (lásd a 12. forgatókönyvet).
+3. **Nézd meg a felületet.**
+   - **Az oldal tetején**, a cím alatt **nincs** „MOCK mód” jelzés; ha van, a rendszer modell nélkül fut (lásd a 12.
+     forgatókönyvet).
+   - **Az oldalsáv alján** a „Modell: gemma3:4b-it-q4_K_M” sor és a hardverprofil.
+   - **A felosztás:** bal oldalt az oldalsáv (önéletrajzok, interjú-beállítások, gyorsgombok, „Új munkamenet”);
+     középen a csevegés, fölötte a kiválasztott foglalkozás; jobbra a két panel; alul a csevegőmező.
 4. **Minden forgatókönyv elején** kattints az „Új munkamenet” gombra, hacsak a forgatókönyv mást nem ír.
 
 **Ezt figyeld végig:**
@@ -52,8 +55,9 @@ futást.
 
 - **Kérdés nélkül megjön a válasz.** Foglalkozás: szakács, ISCO-kód és ESCO-link; a kötelező és az opcionális
   készségek külön listában; egy rövid összefoglaló `[n]` hivatkozásokkal; alatta a „Források”.
-- **Az oldalsávban** a „Kiválasztott foglalkozás: szakács” és a „Módosítom” gomb; a gyorsgombok neve kiegészül
-  („CV-k illesztése: szakács”).
+- **A csevegés fölött** (a középső rész tetején) a „Kiválasztott foglalkozás: szakács” felirat és a „Módosítom”
+  gomb.
+- **Az oldalsávban** a gyorsgombok neve kiegészül („CV-k illesztése: szakács”).
 - **A „RAG eredmény” panelen** az ítélet „pontos egyezés”.
 
 **Ellenőrizd**
@@ -68,7 +72,7 @@ futást.
 
 1. Írd be: `Valakit keresünk a konyhára, aki ételeket készít, és odafigyel a higiéniára.`
 2. A „Foglalkozás megerősítése” résznél válassz egy lehetőséget, és kattints a „Folytatás” gombra.
-3. Kattints az oldalsávban a „Módosítom” gombra, válassz egy **másik** lehetőséget, és kattints a „Folytatás”
+3. Kattints a csevegés fölötti „Módosítom” gombra, válassz egy **másik** lehetőséget, és kattints a „Folytatás”
    gombra.
 4. Kattints újra a „Módosítom” gombra. Most az „Egyik sem ezek közül” lehetőséget válaszd.
 
