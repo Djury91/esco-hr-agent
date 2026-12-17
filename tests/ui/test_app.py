@@ -437,7 +437,7 @@ def test_ac6_the_rag_panel_shows_queries_hits_verdict_and_retries() -> None:
 
     texts_ = values(app.text)
     assert "foglalkozás: szakács" in texts_
-    assert "2. kísérlet: szakács | hu: szakács | en: cook" in texts_
+    assert "2. kísérlet: szakács | angolul: cook" in texts_  # T-56: the same text once
     assert "Ítélet: megerősítésre vár" in texts_
     assert "Újrapróbálások száma: 1" in texts_
     assert "Hasonlóság, nem valószínűség." in values(app.caption)

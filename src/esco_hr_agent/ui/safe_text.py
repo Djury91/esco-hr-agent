@@ -24,6 +24,12 @@ _LEADING_SPACES = re.compile(r"^ +", re.MULTILINE)
 #: the only address the UI turns into a link: the ESCO portal, in characters that cannot end a
 #: Markdown link target or start another construct
 _ESCO_URL = re.compile(r"https://esco\.ec\.europa\.eu/[A-Za-z0-9/._~:?=&%+-]{1,500}")
+#: an ESCO concept URI of an occupation or a skill, whole; the id has no character that could end a
+#: link or start another construct (as `esco.links` reads it on the server)
+_CONCEPT_URI = re.compile(
+    r"(http://data\.europa\.eu/esco/(?:occupation|skill)/[A-Za-z0-9-]{1,64})(?![A-Za-z0-9-])"
+)
+_PORTAL_PAGE = "https://esco.ec.europa.eu/hu/classification/{kind}?uri={uri}"
 
 
 def plain(text: str) -> str:
@@ -33,6 +39,20 @@ def plain(text: str) -> str:
     escaped = _CUT_AFTER.sub(lambda match: match.group() + ZERO_WIDTH_SPACE, escaped)
     spaced = _LEADING_SPACES.sub(lambda match: NO_BREAK_SPACE * len(match.group()), escaped)
     return _SINGLE_NEWLINE.sub("  \n", spaced)
+
+
+def plain_with_esco_links(text: str) -> str:
+    """`plain(text)`, except that every ESCO concept URI in it is a link to its Hungarian page on
+    the portal (T-56). The URI is the text of the link as it is, without the zero-width space, so
+    that a copied address opens; the target is built here and checked, never taken from the text."""
+    parts = _CONCEPT_URI.split(text)
+    shown = []
+    for number, part in enumerate(parts):
+        target = (
+            esco_url(_PORTAL_PAGE.format(kind=part.split("/")[4], uri=part)) if number % 2 else None
+        )
+        shown.append(f"[{part}]({target})" if target is not None else plain(part))
+    return "".join(shown)
 
 
 def esco_url(value: object) -> str | None:

@@ -9,6 +9,7 @@ unexpected exception) the page is free again in the `finally` of `run_pending`.
 """
 
 import logging
+import re
 from collections.abc import Callable, Generator
 from contextlib import closing
 from typing import Any, Literal
@@ -18,8 +19,8 @@ import streamlit as st
 from esco_hr_agent.ui import texts
 from esco_hr_agent.ui.client import ApiClient
 from esco_hr_agent.ui.errors import ApiError
-from esco_hr_agent.ui.payload import dict_of, dicts_of, text_of
-from esco_hr_agent.ui.safe_text import esco_url, plain
+from esco_hr_agent.ui.payload import dict_of, dicts_of, int_of, text_of
+from esco_hr_agent.ui.safe_text import esco_url, plain, plain_with_esco_links
 from esco_hr_agent.ui.selection import refresh_occupation
 from esco_hr_agent.ui.sse import SseEvent
 from esco_hr_agent.ui.state import (
@@ -42,6 +43,8 @@ HINTS = frozenset({"job_profile", "cv_match", "cv_skills", "interview_prep"})
 _log = logging.getLogger(__name__)
 #: the failures after which the service may have changed: `/ready` is read again
 _SERVICE_FAILURES = frozenset({"unreachable", "timeout", "unavailable", "server", "stream_broken"})
+#: the kind of a portal page, from its address (`/classification/occupation?uri=…`)
+_PAGE_KIND = re.compile(r"/classification/(occupation|skill)\?")
 
 
 # --- the first step: a click writes the request down ------------------------------------------
@@ -281,6 +284,7 @@ def _apply(name: str, payload: dict[str, Any], data: UiData) -> None:
         data.steps.start(payload)
     elif name == "node_end":
         data.steps.finish(payload)
+        data.usage.add(payload)
     elif name == "rag":
         data.rag.add(payload)
     elif name == "candidate":
@@ -367,7 +371,7 @@ def _render_answer(final: dict[str, Any]) -> None:
         st.error(plain(text_of(answer.get("text"))))
         st.caption(texts.STATUS_NOTES[UNAVAILABLE])
         return
-    st.markdown(plain(text_of(answer.get("text"))))
+    st.markdown(plain_with_esco_links(text_of(answer.get("text"))))
     note = texts.STATUS_NOTES.get(text_of(final.get("status")))
     if note:
         st.caption(note)
@@ -380,6 +384,22 @@ def _render_answer(final: dict[str, Any]) -> None:
         st.caption(texts.CITATIONS_HEADER)
     for citation in citations:
         st.markdown(plain(f"[{citation.get('number')}] {text_of(citation.get('text'))}"))
+    for url, numbers in source_pages(citations).items():
+        st.link_button(texts.open_esco(_page_kind(url), numbers), url)
+
+
+def source_pages(citations: list[dict[str, Any]]) -> dict[str, list[int]]:
+    """The ESCO pages of the sources, each with the numbers of its sources, in the order they first
+    come (T-56): the facts of one occupation are on one page, so they share one button. A link that
+    is not on the portal is never offered, whatever the API says."""
+    pages: dict[str, list[int]] = {}
+    for citation in citations:
         url = esco_url(citation.get("esco_link"))
         if url is not None:
-            st.link_button(texts.OPEN_ESCO, url)
+            pages.setdefault(url, []).append(int_of(citation.get("number")))
+    return pages
+
+
+def _page_kind(url: str) -> str | None:
+    match = _PAGE_KIND.search(url)
+    return None if match is None else match[1]

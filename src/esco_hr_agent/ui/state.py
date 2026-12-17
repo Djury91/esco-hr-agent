@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from itertools import count
 from typing import Any, Literal, Self
 
-from esco_hr_agent.ui.panels import RagLog, StepLog
+from esco_hr_agent.ui.panels import RagLog, SessionUsage, StepLog
 from esco_hr_agent.ui.payload import dict_of, dicts_of, strings_of, text_of
 
 STATE_KEY = "ui"
@@ -207,6 +207,7 @@ class UiData:
     final: dict[str, Any] | None = None
     steps: StepLog = field(default_factory=StepLog)
     rag: RagLog = field(default_factory=RagLog)
+    usage: SessionUsage = field(default_factory=SessionUsage)
     table: TableState | None = None
     ready: ReadyInfo | None = None
     ready_stale: bool = False
@@ -258,4 +259,5 @@ def forget_session(data: UiData) -> None:
     data.last_message = None
     data.interview.candidate = None
     data.skill_texts = {}
+    data.usage = SessionUsage()
     reset_turn(data)

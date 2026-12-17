@@ -859,15 +859,21 @@ törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyam
   esetre (ezek `intent_hint`-et küldenek; a CV-illesztés és az interjú gombja a már kiválasztott
   foglalkozásra szól, addig tiltott, és megnevezi azt, mert hinttel a terv nem olvassa ki az üzenetből az új
   foglalkozást, STATUS Q113). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV).
-- **„Az ágens lépései” panel:** a csomópontok sorrendje élőben, időtartammal, LLM-hívásokkal,
-  tokenekkel, várakozással és újrapróbálással; a `Send`-ágak jelöltenként.
+- **„Az ágens lépései” panel:** a legutóbbi kérés csomópontjainak sorrendje élőben, időtartammal,
+  LLM-hívásokkal, tokenekkel, várakozással és újrapróbálással; a `Send`-ágak jelöltenként. Alatta a munkamenet
+  összesítője (LLM-hívások, tokenek): a futások felső szintű lépéseinek összege, mert az algráf hívásai a
+  szülő eseményében is benne vannak (T-56).
 - **„RAG eredmény” panel:** a kipróbált lekérdezések, a találatok (név, URI, rang, koszinusz-
   hasonlóság „hasonlóság, nem valószínűség” felirattal, nyelv), az ítélet (pontos egyezés /
-  megerősítésre vár / nincs megbízható egyezés) és az újrapróbálások száma.
+  megerősítésre vár / nincs megbízható egyezés) és az újrapróbálások száma. A lekérdezés szövege egyszer áll, az
+  angol csak akkor külön, ha eltér; egy mondat kimondja, mikor van újrapróbálás (T-56).
+- **Válasz és források:** a válasz ESCO-címei linkek a magyar ESCO-oldalra; a források alatt ESCO-oldalanként
+  egy gomb, amely megnevezi az oldal fajtáját és a forrásszámokat (T-56). Minden más idegen szöveg inert marad
+  (14.2).
 - **Foglalkozás-megerősítés** (`interrupt`; STATUS Q43): 5 jelölt választógombbal, mindegyiknél a
   magyar név, az ISCO-kód, a leírás első mondata és az ESCO-link, plusz az „egyik sem” lehetőség.
-  Pontos címkeegyezésnél nincs kérdés, de az elfogadott foglalkozás mellett ott a **„módosítom”**
-  gomb: új futást indít LLM-es tervezés nélkül, és ugyanezt a listát nyitja meg. A lista elején a korábban elfogadott
+  Pontos címkeegyezésnél nincs kérdés, de az elfogadott foglalkozás mellett, a csevegés alján (ahol a kérdés is
+  megjelenik, T-56) ott a **„módosítom”** gomb: új futást indít LLM-es tervezés nélkül, és ugyanezt a listát nyitja meg. A lista elején a korábban elfogadott
   foglalkozás áll, mert a keresés annak címkéjét is megkapja.
 - **Jóváhagyás** (`interrupt`): a piszkozat szerkeszthető szövege, a felismert nap visszaigazolása
   (8.4), „Jóváhagyom és elküldöm” / „Elutasítom” gombok.
