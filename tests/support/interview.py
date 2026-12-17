@@ -197,12 +197,14 @@ def interview_rig(
     extra_llm: Mapping[str, Any] | None = None,
     backend: MockBackend | None = None,
     features: frozenset[Any] = INTERVIEW_FEATURES,
+    scripted: Mapping[str, Any] | None = None,
 ) -> GraphRig:
     """The main graph with `interview_prep` on, the raw store holding the CVs, the model scripted.
 
     The plan says `interview_prep` for "szakács" and the wish "next week, Tuesday", unless `plans`
     say otherwise. The model writes a question for every skill it is asked about, unless
-    `questions` says otherwise. The address of every CV is looked up in `addresses`.
+    `questions` says otherwise. The address of every CV is looked up in `addresses`. `scripted`
+    adds answers of the fake retriever, by the normalised query.
     """
     llm: dict[str, Any] = {
         PLAN: list(
@@ -218,7 +220,7 @@ def interview_rig(
         catalogue,
         llm=llm,
         backend=backend,
-        scripted={"szakács": found(*DEFAULT_ORDER), **RETRIEVER_SCRIPT},
+        scripted={"szakács": found(*DEFAULT_ORDER), **RETRIEVER_SCRIPT, **(scripted or {})},
         default=found(),
         features=features,
         outbox=outbox,

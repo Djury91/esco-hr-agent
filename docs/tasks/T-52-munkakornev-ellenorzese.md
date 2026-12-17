@@ -70,7 +70,7 @@ tervező munkakörnevével indul (`_query`), nem az üzenettel. Ha a név nincs 
 megtalálja, vagyis a „megerősítés” ott üres: a téves név a lista élére kerül. A rendszer ilyenkor is
 visszakérdez (Q96), de a lista első helye téves. Az értékelés C–F kérdéseiben a név mindig benne van az
 üzenetben, a gemma3 tervezője ott a gold nevet adja; hibát itt nem láttunk. A javítás iránya: ha a név nincs
-az üzenetben, ezek a szándékok is az üzenettel keresnek, mint a `job_profile`.
+az üzenetben, ezek a szándékok is az üzenettel keresnek, mint a `job_profile`. A javítás: T-53.
 
 ## Elfogadási kritériumok
 

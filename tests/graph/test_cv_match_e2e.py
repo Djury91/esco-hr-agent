@@ -44,7 +44,7 @@ from support.assess import (
     spread_cv,
 )
 from support.compose import names_candidate
-from support.esco import COOK, WAITER
+from support.esco import CASHIER, COOK, SHOP_ASSISTANT, WAITER
 from support.extraction import answer, items, skill
 from support.graph import (
     AMBIGUOUS_MESSAGE,
@@ -937,7 +937,10 @@ async def test_ac13_after_the_question_the_branch_runs_with_the_chosen_job_and_p
     # no scripted offer: the fake retriever does not filter, and a hit outside the job's skills
     # (the waiter has no `S5`) would be a search error
     cases = [case_of(f"cv-{tag}", tag, [EXACT_S1, hobby(tag)]) for tag in ("alfa", "beta")]
-    rig = match_rig(esco_catalogue, cases)
+    # The title "szakács" is not in the message, so the search runs on the message (T-53, STATUS
+    # Q200); the cook heads the question because that search finds the cook too.
+    hits = {AMBIGUOUS_MESSAGE.lower(): found(*DEFAULT_ORDER)}
+    rig = match_rig(esco_catalogue, cases, scripted=hits)
     rig.raw.put(MESSAGE_REF, AMBIGUOUS_MESSAGE)
     request = ChatRequest(message_ref=MESSAGE_REF, cv_ids=_ids(*cases))
 
@@ -1006,12 +1009,12 @@ async def test_ac14_none_of_these_ends_like_the_job_profile_and_starts_no_extrac
     esco_catalogue: Catalogue,
 ) -> None:
     cases = _kitchens("alfa", "beta")
-    # The job profile searches the whole message. Since T-52 (STATUS Q198) the title "szakács",
-    # which is not in the message, names the cook only when the search finds the cook too, so the
-    # profile needs hits of its own to reach the question.
+    # Both routes search the whole message: the title "szakács" is not in it (T-53, STATUS Q200).
+    # Since T-52 (STATUS Q198) such a title names the cook only when the search finds the cook too,
+    # so both need hits of their own to reach the question.
     hits = {AMBIGUOUS_MESSAGE.lower(): found(*DEFAULT_ORDER)}
     profile = _job_rig(esco_catalogue, "job_profile", JOB_TITLE, [], scripted=hits)
-    match = _job_rig(esco_catalogue, "cv_match", JOB_TITLE, cases)
+    match = _job_rig(esco_catalogue, "cv_match", JOB_TITLE, cases, scripted=hits)
     pairs: list[tuple[GraphRig, dict[str, Any]]] = [
         (profile, {}),
         (match, {"cv_ids": _ids(*cases)}),
@@ -1046,3 +1049,73 @@ async def test_ac14_the_job_profile_route_is_unchanged_by_the_new_feature(
     assert COOK in result["answer"].text
     assert "assess_candidate" not in trace_nodes(result)
     assert EXTRACT not in calls_by_prompt(rig.backend)
+
+
+# --- T-53: the search text when the model's job title is not in the message (STATUS Q200) --------
+
+MISREAD = "Pékségbe eladót keresek"
+NOT_COOK = found(SHOP_ASSISTANT, CASHIER, WAITER)
+
+
+def _occupation_queries(rig: GraphRig) -> list[str]:
+    return [variants.raw for variants, kind, _, _ in rig.retriever.calls if kind == "occupation"]
+
+
+async def test_t53_a_title_that_is_not_in_the_message_is_not_the_search_text(
+    esco_catalogue: Catalogue,
+) -> None:
+    """T-53 AC-1: `cv_match` searches the message when the model's title is not in it.
+
+    Searched by itself, the title finds its own occupation every time, so the check of T-52 (a
+    title from elsewhere counts only when the search found its occupation too) was empty here:
+    the misread "szakács" headed the list. Searching the message, it changes nothing, and the
+    question is the one the job profile asks for the same message and plan (T-52 AC-1).
+    """
+    cases = _kitchens("alfa")
+    script = {MISREAD.lower(): NOT_COOK}
+    profile = _job_rig(esco_catalogue, "job_profile", JOB_TITLE, [], scripted=script)
+    match = _job_rig(esco_catalogue, "cv_match", JOB_TITLE, cases, scripted=script)
+
+    expected = payload_of(await run_message(profile, MISREAD))
+    payload = payload_of(await run_message(match, MISREAD, cv_ids=_ids(*cases)))
+
+    assert _occupation_queries(match) == [MISREAD.lower()]
+    rag = (await values_of(match.graph))["occupation_rag"]
+    assert rag.verdict != "exact"
+    assert rag.exact_label is None
+    assert COOK not in option_uris(payload)
+    assert option_uris(payload) == option_uris(expected)
+    assert EXTRACT not in calls_by_prompt(match.backend)
+
+
+async def test_t53_a_misread_title_the_message_search_also_finds_heads_the_list_and_asks(
+    esco_catalogue: Catalogue,
+) -> None:
+    """T-53 AC-3: when the search of the message finds it too, the title is the model's reading.
+
+    The rule of T-52 on the job profile: the title heads the list, and the run still asks
+    (STATUS Q96), because the user did not write it.
+    """
+    cases = _kitchens("alfa")
+    script = {AMBIGUOUS_MESSAGE.lower(): found(*DEFAULT_ORDER)}
+    rig = _job_rig(esco_catalogue, "cv_match", JOB_TITLE, cases, scripted=script)
+
+    payload = payload_of(await run_message(rig, AMBIGUOUS_MESSAGE, cv_ids=_ids(*cases)))
+
+    assert _occupation_queries(rig) == [AMBIGUOUS_MESSAGE.lower()]
+    assert option_uris(payload)[0] == COOK
+    assert "selected_occupation" not in await values_of(rig.graph)
+    assert EXTRACT not in calls_by_prompt(rig.backend)
+
+
+async def test_t53_a_title_in_the_message_stays_the_search_text(
+    esco_catalogue: Catalogue,
+) -> None:
+    """T-53 AC-2: the user's own word is searched by itself, as before (T-06)."""
+    cases = _kitchens("alfa")
+    rig = match_rig(esco_catalogue, cases)
+
+    result = await _run(rig, *cases)
+
+    assert _occupation_queries(rig) == [JOB_TITLE]
+    assert result["selected_occupation"].uri == COOK

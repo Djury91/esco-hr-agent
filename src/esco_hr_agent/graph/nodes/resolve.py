@@ -1,8 +1,9 @@
 """`resolve_occupation`: search the ESCO occupations for the request (DESIGN 4.2, 6.1; T-06).
 
 The search text is the user's whole masked message for a job profile (and for "módosítom"),
-else the short job title; the job title also goes in as the exact-match term, so it can give an
-`exact` verdict on a long advertisement. With `reselect` the primary label of the earlier
+else the short job title when the user wrote it, else the message again (STATUS Q200; T-53); the
+job title also goes in as the exact-match term, so it can give an `exact` verdict on a long
+advertisement. With `reselect` the primary label of the earlier
 occupation is an exact-match term too, which puts the earlier choice at the head of the list.
 The verdict and the order come from the search, not from this node.
 
@@ -11,7 +12,9 @@ inflected or not (`job_title_in_text`, STATUS Q96), is an exact-match term. Any 
 only proposed: it names an occupation only when the search found that occupation too (STATUS
 Q198; T-52). So a description without a title ("aki a konyhában ételeket készít") still gets the
 model's reading at the head of the list when the search agrees, while a title from elsewhere (on
-the real model, an example of its own prompt when the session holds a CV) changes nothing.
+the real model, an example of its own prompt when the session holds a CV) changes nothing. Such a
+title is never the search text either: searched by itself it would always find its own occupation,
+and the check would be empty (`cv_match`, `interview_prep`; STATUS Q200, T-53).
 """
 
 from typing import Any
@@ -29,10 +32,10 @@ from esco_hr_agent.retrieval.base import ToolUnavailable
 from esco_hr_agent.trace import traced
 
 
-def _query(plan: Plan, request: ChatRequest, masked_message: str) -> str:
+def _query(plan: Plan, request: ChatRequest, masked_message: str, title_in_text: bool) -> str:
     if plan.intent == "job_profile" or request.reselect or plan.job_title is None:
         return masked_message
-    return plan.job_title
+    return plan.job_title if title_in_text else masked_message
 
 
 def make_resolve_occupation(deps: Deps) -> Node:
@@ -58,7 +61,7 @@ def make_resolve_occupation(deps: Deps) -> Node:
                 messages.ERROR_UNKNOWN_SESSION_OCCUPATION, RESOLVE_OCCUPATION
             )
             return {"errors": [error]}
-        query = _query(plan, request, state["masked_message"])
+        query = _query(plan, request, state["masked_message"], title_in_text)
         try:
             result = await deps.search(
                 query, "occupation", exact_terms=terms, proposed_terms=proposed

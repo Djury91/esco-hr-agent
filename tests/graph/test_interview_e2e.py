@@ -22,12 +22,13 @@ from support.assess import (
     everything_sent,
     headers_only_cv,
 )
-from support.esco import COOK
+from support.esco import CASHIER, COOK, SHOP_ASSISTANT, WAITER
 from support.graph import (
     MESSAGE_REF,
     PLAN,
     SUMMARY,
     GraphRig,
+    option_uris,
     payload_of,
     plan_json,
     resume,
@@ -75,9 +76,10 @@ from support.invitation import (
     free_calendars,
 )
 from support.questions import answer_by_name
+from support.rag import found
 
 from esco_hr_agent.domain import SchedulingConstraints
-from esco_hr_agent.esco.catalogue import Catalogue
+from esco_hr_agent.esco.catalogue import Catalogue, normalise_label
 from esco_hr_agent.graph import messages
 from esco_hr_agent.llm.base import LlmUnavailable
 
@@ -927,3 +929,31 @@ async def test_the_letter_names_all_three_interviewers_without_a_choice(
 
     body = payload_of(result)["draft"]["body"]
     assert all(owner in body for owner in OWNERS)
+
+
+# --- T-53: the search text when the model's job title is not in the message (STATUS Q200) --------
+
+
+async def test_t53_a_title_that_is_not_in_the_message_is_not_the_search_text(
+    esco_catalogue: Catalogue,
+) -> None:
+    """T-53 AC-1 on `interview_prep`: the message is searched, the misread title changes nothing.
+
+    Searched by itself, the title "szakács" found the cook, which then headed the question.
+    """
+    case = alfa()
+    message = "Pékségbe eladót keresek, interjút szeretnék jövő héten kedden."
+    script = {normalise_label(message): found(SHOP_ASSISTANT, CASHIER, WAITER)}
+    plan = plan_json("interview_prep", JOB, None, NEXT_TUESDAY)
+    rig = interview_rig(esco_catalogue, [case], plans=[plan], scripted=script)
+
+    result = await run_interview(rig, message, case)
+
+    queries = [v.raw for v, kind, _, _ in rig.retriever.calls if kind == "occupation"]
+    assert queries == [normalise_label(message)]
+    payload = payload_of(result)
+    assert payload["type"] == "occupation_choice"
+    assert COOK not in option_uris(payload)
+    rag = (await values_of(rig.graph))["occupation_rag"]
+    assert rag.verdict != "exact"
+    assert EXTRACT not in calls_by_prompt(rig.backend)

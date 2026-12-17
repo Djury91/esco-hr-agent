@@ -441,7 +441,9 @@ alternatívákat is mutathassa. Foglalkozásnál a
 nincsenek benne a felhasználó üzenetében, a modell félreolvashatta a munkakört: ilyenkor a `select_occupation` pontos
 egyezésnél is visszakérdez (STATUS Q96). Az ilyen munkakörnév nem is pontos keresőkifejezés, csak javaslat
 (`proposed_terms`): akkor számít, ha a keresés is megtalálta a foglalkozását. Különben a modell tévedése (a valódi
-modellen CV mellett a prompt egyik példája, „recepciós”) a lista élére kerülne (T-52, STATUS Q198).
+modellen CV mellett a prompt egyik példája, „recepciós”) a lista élére kerülne (T-52, STATUS Q198). Ilyenkor a
+keresés szövege sem a munkakörnév, hanem a felhasználó üzenete, a `cv_match`-ben és az `interview_prep`-ben is:
+egy önmagában keresett név mindig megtalálná a saját foglalkozását, és az ellenőrzés üres volna (T-53, STATUS Q200).
 
 ### 6.2 Miért így
 
