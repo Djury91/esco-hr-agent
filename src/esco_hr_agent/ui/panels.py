@@ -174,14 +174,16 @@ def is_skill_search(search: dict[str, Any]) -> bool:
 
 
 def skill_search_rows(searches: list[dict[str, Any]]) -> list[dict[str, str]]:
-    """One row per skill search (T-57): the CV phrase, the best hit of its last attempt, the
-    verdict and the number of hits. A match makes one such search per phrase of every CV."""
+    """One row per skill search (T-57): the candidate (T-58; empty when the event names none), the
+    CV phrase, the best hit of its last attempt, the verdict and the number of hits. A match and a
+    `cv_skills` run make one such search per phrase of every CV."""
     rows = []
     for search in searches:
         attempts = dicts_of(search.get("attempts"))
         hits = dicts_of(attempts[-1].get("hits")) if attempts else []
         first = hits[0] if hits else None
         values = (
+            text_of(search.get("alias")),
             text_of(search.get("query")),
             "" if first is None else text_of(first.get("label")),
             "" if first is None else similarity_text(first),

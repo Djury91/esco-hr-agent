@@ -204,16 +204,18 @@ def render_sheet(sheet: dict[str, Any], *, has_cv: bool) -> None:
     sent = text_of(sheet.get("sent_at"))
     if sent:
         st.text(f"{texts.SENT_NOTE}: {format_moment(sent)}")
+        st.caption(texts.SENT_WHERE)
 
 
 def _render_slots(slots: list[dict[str, Any]]) -> None:
     if not slots:
         return
-    st.caption(texts.OFFERED_SLOTS)
-    for slot in slots[:MAX_SLOTS_SHOWN]:
-        when = format_slot(text_of(slot.get("start")), text_of(slot.get("end")))
-        who = ", ".join(strings_of(slot.get("participants")))
-        st.text(f"{when} ({who})" if who else when)
+    with st.container(border=True):  # one box for the times, one for each question (T-58)
+        st.caption(texts.OFFERED_SLOTS)
+        for slot in slots[:MAX_SLOTS_SHOWN]:
+            when = format_slot(text_of(slot.get("start")), text_of(slot.get("end")))
+            who = ", ".join(strings_of(slot.get("participants")))
+            st.text(f"{when} ({who})" if who else when)
 
 
 def _render_questions(questions: list[dict[str, Any]], *, has_cv: bool) -> None:
@@ -223,10 +225,11 @@ def _render_questions(questions: list[dict[str, Any]], *, has_cv: bool) -> None:
     st.caption(texts.QUESTIONS_HEADER)
     for question in questions:
         source = texts.SOURCE_LABELS.get(text_of(question.get("source")), texts.UNKNOWN_SOURCE)
-        st.text(f"{text_of(question.get('skill_label'))} · {source}")
-        st.text(text_of(question.get("question")))
-        if has_cv:
-            st.caption(texts.NOT_FOUND_IN_CV)
+        with st.container(border=True):
+            st.text(f"{text_of(question.get('skill_label'))} · {source}")
+            st.text(text_of(question.get("question")))
+            if has_cv:
+                st.caption(texts.NOT_FOUND_IN_CV)
 
 
 # --- the outbox ----------------------------------------------------------------------------------

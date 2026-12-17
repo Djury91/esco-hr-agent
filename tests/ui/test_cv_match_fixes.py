@@ -294,6 +294,7 @@ def test_t57_the_skill_searches_are_one_table_in_a_folded_part() -> None:
     (table,) = part.dataframe
     assert table.value.to_dict("records") == [
         {
+            "Jelölt": "",
             "Kifejezés": "kasszáztam",
             "Első találat": "pénztárgép kezelése",
             "Hasonlóság": "0,871",
@@ -301,6 +302,7 @@ def test_t57_the_skill_searches_are_one_table_in_a_folded_part() -> None:
             "Találatok": "2",
         },
         {
+            "Jelölt": "",
             "Kifejezés": "hegesztés",
             "Első találat": "",
             "Hasonlóság": "",
@@ -308,10 +310,7 @@ def test_t57_the_skill_searches_are_one_table_in_a_folded_part() -> None:
             "Találatok": "0",
         },
     ]
-    assert values(part.caption)[0] == (
-        "Soronként a CV egy kifejezése és a legjobb ESCO-készség találata. A „Készségek "
-        "megerősítése” tábla ezekből áll össze."
-    )
+    assert values(part.caption)[0].startswith("Minden feltöltött CV minden kifejezéséhez")  # T-58
     # the occupation search is shown as before, outside the folded part
     assert "foglalkozás: bolti eladó" in values(app.text)
     assert "készség: kasszáztam" not in values(app.text)

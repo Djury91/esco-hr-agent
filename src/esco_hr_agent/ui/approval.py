@@ -99,10 +99,11 @@ def _body_key(data: UiData) -> str:
 
 
 def _render_header(draft: Draft) -> None:
-    st.caption(texts.RECIPIENT)
-    st.text(draft.recipient_placeholder)
-    st.caption(texts.SUBJECT)
-    st.text(draft.subject)
+    with st.container(border=True):  # apart from the verified time and the letter (T-58)
+        st.caption(texts.RECIPIENT)
+        st.text(draft.recipient_placeholder)
+        st.caption(texts.SUBJECT)
+        st.text(draft.subject)
 
 
 def _render_verified_time(slot: tuple[str, str] | None, lines: list[str]) -> bool:
@@ -111,15 +112,16 @@ def _render_verified_time(slot: tuple[str, str] | None, lines: list[str]) -> boo
     if slot is None and not lines:
         st.warning(texts.NO_VERIFIED_TIME)
         return False
-    st.text(texts.VERIFIED_TIME_HEADER)
-    if slot is not None:
-        st.text(format_slot(*slot))
-    if lines:
+    with st.container(border=True):  # its own box (T-58)
+        st.text(texts.VERIFIED_TIME_HEADER)
         if slot is not None:
-            st.caption(texts.PROTECTED_LINE)
-        for line in lines:
-            st.text(line)
-    st.caption(texts.VERIFIED_TIME_NOTE)
+            st.text(format_slot(*slot))
+        if lines:
+            if slot is not None:
+                st.caption(texts.PROTECTED_LINE)
+            for line in lines:
+                st.text(line)
+        st.caption(texts.VERIFIED_TIME_NOTE)
     return True
 
 

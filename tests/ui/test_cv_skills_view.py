@@ -9,6 +9,7 @@ from typing import Any
 from streamlit.testing.v1 import AppTest
 
 from esco_hr_agent.ui import texts
+from esco_hr_agent.ui.safe_text import plain
 from esco_hr_agent.ui.state import STATE_KEY, CvEntry, UiData
 from ui.ui_rig import (
     ALL_FEATURES,
@@ -28,6 +29,11 @@ SKILLS_MESSAGE = "Mutasd meg, milyen készségek szerepelnek a feltöltött ön�
 
 def values(elements: Any) -> list[str]:
     return [element.value for element in elements]
+
+
+def names(app: AppTest) -> list[str]:
+    """The emphasised skill names of the list (T-58), as `plain` wrote them."""
+    return [m.value[2:-2] for m in app.markdown if m.value.startswith("**")]
 
 
 def suggestion(number: int, label: str, lines: list[int], *, exact: bool = True) -> dict[str, Any]:
@@ -97,8 +103,9 @@ def test_ac7_the_list_has_each_suggested_skill_with_its_evidence_line_and_javasl
     _, app = run_skills(first, masked={"cv-1": CV_LINES})
 
     shown = values(app.text)
-    assert "ételek készítése (javaslat)" in shown
-    assert "kiszolgálás (javaslat)" in shown
+    # T-58: the name is emphasised in its own box, the mark is a caption under it
+    assert names(app) == ["ételek készítése", "kiszolgálás"]
+    assert values(app.caption).count("javaslat") == 2
     assert "2. sor: Éttermi szakács voltam." in shown
     assert "3. sor: Főztem és tálaltam." in shown
     assert any("Jelölt A" in h for h in values(app.subheader))
@@ -124,7 +131,7 @@ def test_ac7_there_is_one_list_per_candidate() -> None:
 
     headers = values(app.subheader)
     assert [h for h in headers if "Jelölt" in h] == ["Jelölt A", "Jelölt B"]
-    assert "kiszolgálás (javaslat)" in values(app.text)
+    assert "kiszolgálás" in names(app)
 
 
 def test_ac7_nothing_is_confirmed_nothing_is_counted() -> None:
@@ -177,7 +184,7 @@ def test_q136_the_list_shows_when_the_plan_of_the_run_could_not_be_read() -> Non
 
     _, app = run_skills(first, plan=None)
 
-    assert "ételek készítése (javaslat)" in values(app.text)
+    assert names(app) == ["ételek készítése"]
 
 
 def test_q136_without_a_plan_a_candidate_without_suggestions_draws_no_list() -> None:
@@ -196,7 +203,8 @@ def test_ac7_a_cv_match_run_does_not_draw_the_list() -> None:
     app = open_app(api)
     app.chat_input[0].set_value("illeszd").run()
 
-    assert "ételek készítése (javaslat)" not in values(app.text)
+    assert "ételek készítése" not in names(app)
+    assert "javaslat" not in values(app.caption)
 
 
 ATTACK = "![x](http://evil.test/p.png) [x](javascript:alert(1)) :red[boo] www.evil.test"
@@ -215,5 +223,5 @@ def test_ac7_the_names_and_the_lines_are_plain_text() -> None:
     for surface in markdown_surfaces(app):
         for token in ("![", "](javascript", ":red[", "www.evil"):
             assert token not in surface
-    assert f"{ATTACK} (javaslat)" in values(app.text)
+    assert f"**{plain(ATTACK)}**" in values(app.markdown)
     assert f"2. sor: {ATTACK}" in values(app.text)

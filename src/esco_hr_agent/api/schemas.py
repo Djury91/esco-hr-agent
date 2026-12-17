@@ -830,9 +830,14 @@ class NodeEnd(StreamEvent):
 
 
 class RagEvent(StreamEvent, RagCore):
-    """One search of the run finished: queries, hits with their scores, the verdict."""
+    """One search of the run finished: queries, hits with their scores, the verdict.
+
+    `alias` is the alias of the candidate whose CV phrase the search was, when the node that made
+    it assessed exactly one candidate (T-58); `None` for any other search, such as the occupation.
+    """
 
     name: ClassVar[str] = "rag"
+    alias: str | None = None
 
 
 class CandidateEvent(StreamEvent):

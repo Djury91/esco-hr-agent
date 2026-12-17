@@ -97,6 +97,7 @@ def rag_event(
     kind: str = "occupation",
     verdict: str = "exact",
     attempts: Sequence[Sequence[dict[str, Any]]] | None = None,
+    alias: str | None = None,
 ) -> Event:
     tried = attempts if attempts is not None else [[hit(COOK_URI, "szakács", 0.912)]]
     return "rag", {
@@ -104,6 +105,7 @@ def rag_event(
         "query": query,
         "kind": kind,
         "verdict": verdict,
+        "alias": alias,
         "attempts": [
             {"query": {"raw": query, "hu": query, "en": "cook"}, "hits": list(hits)}
             for hits in tried
