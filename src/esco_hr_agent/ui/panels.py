@@ -86,6 +86,29 @@ class RagLog:
         self.searches.append(event)
 
 
+@dataclass
+class SessionUsage:
+    """The model use of the session: the sum of the top-level steps of its runs (T-56).
+
+    The calls of a subgraph are in its parent's event too, so its steps are left out, as the eval
+    client counts them. The calls are counted as the steps table counts them (a cached answer is a
+    call); the tokens are those of the calls that were made.
+    """
+
+    llm_calls: int = 0
+    prompt_tokens: int = 0
+    output_tokens: int = 0
+    seen: bool = False
+
+    def add(self, event: dict[str, Any]) -> None:
+        if _parent(event) is not None:
+            return
+        self.seen = True
+        self.llm_calls += len(dicts_of(event.get("llm_calls")))
+        self.prompt_tokens += int_of(event.get("prompt_tokens"))
+        self.output_tokens += int_of(event.get("output_tokens"))
+
+
 def _parent(event: dict[str, Any]) -> str | None:
     parent = event.get("parent")
     return parent if isinstance(parent, str) else None
@@ -144,6 +167,17 @@ def verdict_text(verdict: Any) -> str:
     return texts.VERDICTS.get(text_of(verdict), texts.UNKNOWN_VERDICT)
 
 
+def attempt_line(number: int, query: dict[str, Any]) -> str:
+    """One attempt of a search: its text once, the English one only when it differs (an occupation
+    search sends the Hungarian text to both lists), and a mark when the model rewrote the search."""
+    raw, hu, en = (text_of(query.get(key)) for key in ("raw", "hu", "en"))
+    label = f"{number}. {texts.ATTEMPT}"
+    if raw != hu:
+        label = f"{label} ({texts.REWRITTEN})"
+    shown = hu if en in ("", hu) else f"{hu} | {texts.IN_ENGLISH}: {en}"
+    return f"{label}: {shown}"
+
+
 def retry_count(search: dict[str, Any]) -> int:
     """The attempts after the first one."""
     return max(0, len(dicts_of(search.get("attempts"))) - 1)
@@ -152,8 +186,11 @@ def retry_count(search: dict[str, Any]) -> int:
 # --- drawing ------------------------------------------------------------------------------------
 
 
-def render_steps(log: StepLog, plan: dict[str, Any] | None, *, running: bool) -> None:
-    """The plan on top (while it is not known and the run is going: a note), the steps below."""
+def render_steps(
+    log: StepLog, plan: dict[str, Any] | None, usage: SessionUsage, *, running: bool
+) -> None:
+    """The plan on top (while it is not known and the run is going: a note), the steps of the last
+    request below, and under them the sum of the session."""
     st.subheader(texts.STEPS_HEADER)
     subtasks = strings_of(dict_of(plan).get("subtasks"))
     if plan is None and running:
@@ -163,9 +200,12 @@ def render_steps(log: StepLog, plan: dict[str, Any] | None, *, running: bool) ->
         for number, task in enumerate(subtasks, start=1):
             st.text(f"{number}. {task}")
     if log.steps:
+        st.caption(texts.STEPS_SCOPE)
         st.dataframe(step_rows(log), hide_index=True, width="stretch", height=STEPS_HEIGHT)
     else:
         st.caption(texts.NO_STEPS)
+    if usage.seen:
+        st.text(texts.session_usage(usage.llm_calls, usage.prompt_tokens, usage.output_tokens))
 
 
 def render_rag(log: RagLog) -> None:
@@ -173,6 +213,8 @@ def render_rag(log: RagLog) -> None:
     st.subheader(texts.RAG_HEADER)
     if not log.searches:
         st.caption(texts.NO_SEARCH)
+        return
+    st.caption(texts.RETRY_NOTE)
     for search in log.searches:
         _render_search(search)
 
@@ -181,11 +223,7 @@ def _render_search(search: dict[str, Any]) -> None:
     kind = texts.KINDS.get(text_of(search.get("kind")), "")
     st.text(f"{kind}: {text_of(search.get('query'))}")
     for number, attempt in enumerate(dicts_of(search.get("attempts")), start=1):
-        query = dict_of(attempt.get("query"))
-        st.text(
-            f"{number}. kísérlet: {text_of(query.get('raw'))} | hu: {text_of(query.get('hu'))}"
-            f" | en: {text_of(query.get('en'))}"
-        )
+        st.text(attempt_line(number, dict_of(attempt.get("query"))))
         rows = hit_rows(attempt)
         if rows:
             st.dataframe(rows, hide_index=True, width="stretch")

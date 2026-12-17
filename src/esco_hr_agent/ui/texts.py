@@ -4,6 +4,8 @@ The word "hiányzik" is never used for a skill (STATUS Q69). The two sentences o
 fixed by the ESCO terms of use and by the legal frame; a test compares them letter by letter.
 """
 
+from collections.abc import Sequence
+
 # --- page ---------------------------------------------------------------------------------------
 
 PAGE_TITLE = "ESCO HR-asszisztens"
@@ -237,6 +239,18 @@ STATUS_NOTES = {
 }
 CITATIONS_HEADER = "Források"
 OPEN_ESCO = "Megnyitás az ESCO oldalán"
+#: the kind of an ESCO page, as its portal address names it
+PAGE_KINDS = {"occupation": "foglalkozás", "skill": "készség"}
+OTHER_PAGE = "ESCO-oldal"
+
+
+def open_esco(kind: str | None, numbers: Sequence[int]) -> str:
+    """The button of one ESCO page under the sources: what it opens and which sources are on it
+    (T-56: the facts of one occupation share its page, so they share one button)."""
+    listed = ", ".join(str(number) for number in numbers)
+    return f"{OPEN_ESCO} ({PAGE_KINDS.get(kind or '', OTHER_PAGE)}; források: {listed})"
+
+
 DROPPED_NOTE = "Néhány mondatot kihagytam, mert nem tudtam hivatkozással ellenőrizni."
 
 # --- the occupation -----------------------------------------------------------------------------
@@ -254,6 +268,17 @@ ISCO = "ISCO-kód"
 # --- panels -------------------------------------------------------------------------------------
 
 STEPS_HEADER = "Az ágens lépései"
+STEPS_SCOPE = "A legutóbbi kérés lépései."
+
+
+def session_usage(calls: int, prompt_tokens: int, output_tokens: int) -> str:
+    """The model use of the session so far, under the steps of the last request (T-56)."""
+    return (
+        f"A munkamenet eddig: {calls} LLM-hívás, {prompt_tokens} / {output_tokens} token "
+        "(bemenet / kimenet)"
+    )
+
+
 PLAN_HEADER = "Terv"
 PLAN_PENDING = "Készül a terv…"
 NO_STEPS = "Még nem indult lépés."
@@ -262,6 +287,13 @@ NO_SEARCH = "Még nem volt keresés."
 SIMILARITY_NOTE = "Hasonlóság, nem valószínűség."
 KEYWORD_ONLY = "csak kulcsszavas találat"
 RETRIES = "Újrapróbálások száma"
+RETRY_NOTE = (
+    "Újrapróbálás csak a foglalkozás keresésénél van: ha az első keresés nem talál megbízható "
+    "egyezést, a modell átfogalmazza. Ugyanaz a keresés mindig ugyanazt a listát adja."
+)
+ATTEMPT = "kísérlet"
+REWRITTEN = "átfogalmazva"
+IN_ENGLISH = "angolul"
 VERDICT = "Ítélet"
 VERDICTS = {
     "exact": "pontos egyezés",

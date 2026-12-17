@@ -18,18 +18,25 @@ mit nem szabad. A szó szerinti szövegek (idézőjelben) a felület vagy a rend
      forgatókönyvet).
    - **Az oldalsáv alján** a „Modell: gemma3:4b-it-q4_K_M” sor és a hardverprofil.
    - **A felosztás:** bal oldalt az oldalsáv (önéletrajzok, interjú-beállítások, gyorsgombok, „Új munkamenet”);
-     középen a csevegés, fölötte a kiválasztott foglalkozás; jobbra a két panel; alul a csevegőmező.
+     középen a csevegés, alatta a kiválasztott foglalkozás és a „Módosítom” gomb; jobbra a két panel; alul a
+     csevegőmező.
 4. **Minden forgatókönyv elején** kattints az „Új munkamenet” gombra, hacsak a forgatókönyv mást nem ír.
 
 **Ezt figyeld végig:**
 
 - **A jobb oldali panelek.**
-  - „Az ágens lépései”: a terv és a lépések (idő, LLM-hívások, tokenek).
+  - „Az ágens lépései”: a terv és a legutóbbi kérés lépései (idő, LLM-hívások, tokenek). Alattuk „A munkamenet
+    eddig” sor: az összes LLM-hívás és token az „Új munkamenet” óta.
   - „RAG eredmény”: minden keresés a szövegével, a találataival (hasonlóság, nem valószínűség), az ítélettel és az
-    újrapróbálások számával.
+    újrapróbálások számával. A keresés szövege egyszer áll; „angolul:” csak akkor, ha az angol szöveg eltér.
+    Újrapróbálás csak foglalkozás keresésénél lehet, ha az első keresés nem talált megbízható egyezést.
 - **Egy szót soha nem láthatsz:** a „hiányzik” szót egy készségre. Helyette: „nem találtam rá bizonyítékot a CV-ben”.
 - **Minden állítás ellenőrizhető.** A válasz mondatai `[n]` hivatkozással mutatnak a „Források” egy tételére, és a
-  források az ESCO oldalán megnyithatók.
+  források az ESCO oldalán megnyithatók. A források alatt ESCO-oldalanként egy gomb áll, amely megnevezi, mit nyit
+  meg, például „Megnyitás az ESCO oldalán (foglalkozás; források: 1, 2, 3)”: a foglalkozás neve, leírása és
+  készségszáma ugyanarról az oldalról jön.
+- **A válasz ESCO-címei linkek** (`http://data.europa.eu/esco/…`). Kattintásra a magyar ESCO-oldal nyílik meg; a
+  kimásolt cím is működik, a böngésző az ESCO oldalára irányít.
 
 **Időigény** a referenciagépen (4 mag, GPU nélkül):
 
@@ -55,14 +62,14 @@ futást.
 
 - **Kérdés nélkül megjön a válasz.** Foglalkozás: szakács, ISCO-kód és ESCO-link; a kötelező és az opcionális
   készségek külön listában; egy rövid összefoglaló `[n]` hivatkozásokkal; alatta a „Források”.
-- **A csevegés fölött** (a középső rész tetején) a „Kiválasztott foglalkozás: szakács” felirat és a „Módosítom”
-  gomb.
+- **A válasz alatt** a „Kiválasztott foglalkozás: szakács” felirat és a „Módosítom” gomb.
 - **Az oldalsávban** a gyorsgombok neve kiegészül („CV-k illesztése: szakács”).
 - **A „RAG eredmény” panelen** az ítélet „pontos egyezés”.
 
 **Ellenőrizd**
 
-- **Minden készség valódi ESCO-készség.** Nyiss meg néhányat az ESCO oldalán.
+- **Minden készség valódi ESCO-készség.** Kattints néhány készség címére a válaszban: a magyar ESCO-oldaluk nyílik
+  meg.
 - **Az összefoglaló minden mondata hivatkozott.** Ha a rendszer kihagyott mondatot, ezt kiírja: „Néhány mondatot
   kihagytam, mert nem tudtam hivatkozással ellenőrizni.”
 
@@ -72,7 +79,7 @@ futást.
 
 1. Írd be: `Valakit keresünk a konyhára, aki ételeket készít, és odafigyel a higiéniára.`
 2. A „Foglalkozás megerősítése” résznél válassz egy lehetőséget, és kattints a „Folytatás” gombra.
-3. Kattints a csevegés fölötti „Módosítom” gombra, válassz egy **másik** lehetőséget, és kattints a „Folytatás”
+3. Kattints a válasz alatti „Módosítom” gombra, válassz egy **másik** lehetőséget, és kattints a „Folytatás”
    gombra.
 4. Kattints újra a „Módosítom” gombra. Most az „Egyik sem ezek közül” lehetőséget válaszd.
 
@@ -82,9 +89,13 @@ futást.
   sem.” Legfeljebb öt foglalkozás jelenik meg ISCO-kóddal és rövid leírással, várhatóan konyhai munkák. Utána jön
   az „Egyik sem ezek közül” lehetőség.
 - **A 2. lépés után** a választott foglalkozás profilja jön, mint az 1. forgatókönyvben.
-- **A 3. lépés** ugyanazt a kérdést hozza újra, a választás után az új foglalkozás profilját.
+- **A 3. lépés** ugyanazt a kérdést hozza újra, a gomb alatt: előbb rövid ideig a „Dolgozom a válaszon…” jelzés,
+  utána a választólista. A választás után az új foglalkozás profilja jön. A „RAG eredmény” panelen ugyanaz a
+  keresés és ugyanaz a lista látszik, 0 újrapróbálással: a „Módosítom” ugyanazt a keresést futtatja újra, modell
+  nélkül.
 - **A 4. lépés után** ez a válasz jön: „Rendben, a felajánlott foglalkozások közül egyik sem felel meg. Ha
-  szeretnéd, fogalmazd át a kérésedet, és újra keresek.”
+  szeretnéd, fogalmazd át a kérésedet, és újra keresek.” Ehhez nem kell modell, ezért a lépések táblájában 0 LLM-hívás
+  áll; „A munkamenet eddig” sor megőrzi a korábbi kérések hívásait és tokenjeit.
 
 **Ellenőrizd:** a rendszer a foglalkozást nem választja ki helyetted, ha a munkakör nem volt egyértelmű.
 

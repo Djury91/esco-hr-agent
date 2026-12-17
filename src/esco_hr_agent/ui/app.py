@@ -66,7 +66,7 @@ def render_footer() -> None:
 def draw_panels(steps: DeltaGenerator, rag: DeltaGenerator, data: UiData) -> None:
     """(Re)draw the two live panels into their placeholders."""
     with steps.container():
-        panels.render_steps(data.steps, data.plan, running=data.busy)
+        panels.render_steps(data.steps, data.plan, data.usage, running=data.busy)
     with rag.container():
         panels.render_rag(data.rag)
 
@@ -95,8 +95,9 @@ def main() -> None:
     with panel_column:
         steps_slot, rag_slot = st.empty(), st.empty()
     with chat_column:
-        occupation_choice.render_revise(data)
         chat.render_history(data)
+        # under the conversation, where the "working" note and the question of a reselect come
+        occupation_choice.render_revise(data)
         working = st.empty()
         occupation_choice.render_choice(data)
     st.chat_input(
