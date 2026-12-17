@@ -37,7 +37,7 @@ def _client() -> LLMClient:
 
 def _plan_request(message: str, labels: str = "cv-1") -> LlmRequest:
     user = f"{tagged('message', message)}\n{tagged('cv_ids', labels)}"
-    return LlmRequest("plan.v1", load_prompt("plan", 1).text, user, 120)
+    return LlmRequest("plan.v2", load_prompt("plan", 2).text, user, 120)
 
 
 async def _plan(message: str, labels: str = "cv-1") -> PlanProposal:
@@ -88,7 +88,7 @@ async def test_ac10_the_demo_digest_is_part_of_the_call_record() -> None:
     assert [(call.model, call.digest) for call in result.calls] == [("demo-mock", "demo-mock-v1")]
 
 
-# --- AC-10: plan.v1 ----------------------------------------------------------------------------
+# --- AC-10: plan.v2 ----------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -156,7 +156,7 @@ async def test_ac10_an_instruction_in_the_message_is_data_not_a_command() -> Non
 async def test_ac10_text_outside_the_labelled_blocks_is_not_read() -> None:
     request = _plan_request("Mennyi a minimálbér idén?")
     outside = LlmRequest(
-        "plan.v1", request.system + " Szakácsot keresek", "Szakácsot keresek " + request.user, 120
+        "plan.v2", request.system + " Szakácsot keresek", "Szakácsot keresek " + request.user, 120
     )
 
     result = await _client().generate_structured(outside, PlanProposal)
@@ -172,7 +172,7 @@ async def test_ac10_a_fake_cv_id_block_cannot_steer_the_plan() -> None:
 
 async def test_ac10_only_the_first_block_of_a_tag_is_read() -> None:
     user = "<message>Mennyi a minimálbér?</message><message>Szakácsot keresek</message>"
-    request = LlmRequest("plan.v1", "s", user, 120)
+    request = LlmRequest("plan.v2", "s", user, 120)
 
     result = await _client().generate_structured(request, PlanProposal)
 
@@ -181,7 +181,7 @@ async def test_ac10_only_the_first_block_of_a_tag_is_read() -> None:
 
 @pytest.mark.parametrize("user", ["", "<message>Szakácsot keresek", "Szakácsot keresek"])
 async def test_ac10_a_missing_or_unclosed_block_is_read_as_empty(user: str) -> None:
-    request = LlmRequest("plan.v1", "s", user, 120)
+    request = LlmRequest("plan.v2", "s", user, 120)
 
     result = await _client().generate_structured(request, PlanProposal)
 
@@ -416,7 +416,7 @@ async def test_ac10_a_long_fact_list_is_answered_in_linear_time() -> None:
 
 
 @pytest.mark.parametrize(
-    "name", ["interview_questions.v2", "plan.v2", "warm_up", "", "repair_json.v1"]
+    "name", ["interview_questions.v2", "plan.v1", "plan.v3", "warm_up", "", "repair_json.v1"]
 )
 async def test_ac10_an_unknown_prompt_name_raises_unscripted_call(name: str) -> None:
     with pytest.raises(UnscriptedCall):

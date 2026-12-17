@@ -34,7 +34,7 @@ from esco_hr_agent.evaluation.records import (
     before_confirmation,
 )
 
-_PLAN_PROMPT = "plan.v1"
+_PLAN_PROMPT = "plan.v2"
 
 
 def gold_choice(question: Question, offered: Sequence[str]) -> str | None:

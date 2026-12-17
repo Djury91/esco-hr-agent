@@ -1,6 +1,6 @@
 """`plan`: classify the request and turn it into an executable plan (DESIGN 4.2, 8.1; T-06).
 
-The model proposes four things (`plan.v1`); the code checks them. The intent must be one of the
+The model proposes four things (`plan.v2`); the code checks them. The intent must be one of the
 allowed labels (the schema refuses any other, with one repair call), and it must be a feature of
 this build, else the run ends with a fatal `not_available_in_this_version` error. The candidate
 the model names is a label (`cv-2`) that the code turns back into a real CV id. An invalid answer
@@ -37,6 +37,9 @@ from esco_hr_agent.llm.prompts import load_prompt, tagged
 from esco_hr_agent.trace import traced
 
 PLAN_PROMPT = "plan"
+#: `plan.v2` reads the job title of a question too (T-55, STATUS Q202); `plan.v1` stays as the
+#: prompt of the measurements up to T-52
+PLAN_VERSION = 2
 PLAN_NUM_PREDICT = 120
 
 _CV_LABEL = re.compile(r"cv-([1-9][0-9]*)")
@@ -45,7 +48,7 @@ Source = Literal["llm", "hint", "fallback"]
 
 
 class PlanProposal(BaseModel):
-    """The answer of `plan.v1`. All four fields are required, as in the measured prompt."""
+    """The answer of the plan prompt. All four fields are required, as in the measured prompt."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -66,8 +69,8 @@ def _llm_request(state: AgentState) -> LlmRequest:
     )
     user = f"{tagged('message', state['masked_message'])}\n{tagged('cv_ids', labels)}"
     return LlmRequest(
-        prompt_name=f"{PLAN_PROMPT}.v1",
-        system=load_prompt(PLAN_PROMPT, 1).text,
+        prompt_name=f"{PLAN_PROMPT}.v{PLAN_VERSION}",
+        system=load_prompt(PLAN_PROMPT, PLAN_VERSION).text,
         user=user,
         num_predict=PLAN_NUM_PREDICT,
     )

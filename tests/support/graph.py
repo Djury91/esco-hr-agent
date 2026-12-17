@@ -34,7 +34,7 @@ from support.fakes import FakeRetriever
 from support.invitation import Clock, Resolver, free_calendars
 from support.rag import found
 
-PLAN = "plan.v1"
+PLAN = "plan.v2"
 MESSAGE_REF = "msg-1"
 SUMMARY = "summary.v1"
 #: a summary that is fine for every route of the mini world: it cites fact 1 and has no number
@@ -70,7 +70,7 @@ def plan_json(
     target_candidate: str | None = None,
     constraints: dict[str, str | None] | None = None,
 ) -> str:
-    """The scripted answer of `plan.v1` (the four fields of DESIGN 8.1)."""
+    """The scripted answer of the plan prompt (the four fields of DESIGN 8.1)."""
     return json.dumps(
         {
             "intent": intent,

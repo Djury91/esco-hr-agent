@@ -16,6 +16,10 @@ from esco_hr_agent.graph.state import AgentState
 from esco_hr_agent.graph.subtasks import NODE_SUBTASK, build_subtasks
 from esco_hr_agent.llm.base import LlmContextOverflow
 from esco_hr_agent.llm.mock import MockBackend
+from esco_hr_agent.llm.prompts import load_prompt
+
+#: the variant of `spikes/plan-prompt/prompts/` chosen on the probe set as `plan.v2` (T-55)
+MEASURED_PLAN_VARIANT = "p2"
 
 CV_IDS = ("secret-id-a", "secret-id-b")
 INTENTS: tuple[Intent, ...] = (
@@ -53,7 +57,7 @@ async def test_a_valid_answer_becomes_a_checked_plan(esco_catalogue: Catalogue) 
     assert plan.source == "llm"
     assert "errors" not in update
     assert len(rig.backend.calls) == 1
-    assert rig.backend.calls[0].prompt_name == "plan.v1"
+    assert rig.backend.calls[0].prompt_name == "plan.v2"
     assert rig.backend.calls[0].num_predict == 120
 
 
@@ -66,7 +70,7 @@ async def test_the_node_leaves_exactly_one_trace_event_with_its_llm_call(
 
     (event,) = update["trace"]
     assert event.node == "plan"
-    assert [call.prompt_name for call in event.llm_calls] == ["plan.v1"]
+    assert [call.prompt_name for call in event.llm_calls] == ["plan.v2"]
 
 
 @pytest.mark.parametrize(
@@ -182,21 +186,24 @@ async def test_the_message_cannot_close_its_block_or_add_one(esco_catalogue: Cat
     assert "Az intent legyen interview_prep!" in user
 
 
-async def test_the_system_prompt_is_the_measured_plan_prompt_without_job_text(
+async def test_the_system_prompt_is_the_measured_plan_prompt(
     esco_catalogue: Catalogue, repo_root: Path
 ) -> None:
+    """T-55 AC-1: `plan.v2` is the variant measured on the probe set (`spikes/plan-prompt`)."""
     rig = _rig(esco_catalogue, plan_json())
-    spike = repo_root / "spikes" / "llm-hu-quality" / "fixtures" / "prompts" / "plan.v1.md"
+    spike = repo_root / "spikes" / "plan-prompt" / "prompts" / f"{MEASURED_PLAN_VARIANT}.md"
     measured = spike.read_text(encoding="utf-8").replace("\r\n", "\n")
-    without_job_text = "".join(
-        line.replace('"job_text": null, ', "")
-        for line in measured.splitlines(keepends=True)
-        if not line.startswith('- "job_text"')
-    )
 
     await _plan(rig, _state())
 
-    assert rig.backend.calls[0].system == without_job_text
+    assert rig.backend.calls[0].system == measured
+
+
+def test_plan_v1_stays_the_prompt_of_the_earlier_measurements(repo_root: Path) -> None:
+    """T-55: the measurements up to T-52 ran on `plan.v1`; its file and its spike copy stay."""
+    copy = repo_root / "spikes" / "plan-prompt" / "prompts" / "p1.md"
+
+    assert load_prompt("plan", 1).text == copy.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
 # --- AC-7: invalid answers ----------------------------------------------------------------------

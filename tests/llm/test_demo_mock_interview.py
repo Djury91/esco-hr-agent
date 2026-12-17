@@ -124,7 +124,7 @@ async def test_ac15_interview_prep_runs_on_the_demo_mock_without_a_script_up_to_
     assert S3 not in {q["skill_uri"] for q in payload["questions"]}
     assert payload["slots"] and len(payload["draft"]["draft_hash"]) == 64
     assert rig.backend.prompts.count("interview_questions.v1") == 1
-    assert set(rig.backend.prompts) <= {"plan.v1", "extract_skills.v3", "interview_questions.v1"}
+    assert set(rig.backend.prompts) <= {"plan.v2", "extract_skills.v3", "interview_questions.v1"}
     assert result.get("sent") is None  # nothing went out
 
 

@@ -1,0 +1,181 @@
+# The probe set of the plan prompt (T-55, STATUS Q202). Written on 2026-12-17 before any answer of a new
+# prompt was seen; of the answers of plan.v1 only those of the browser checks (T-52, T-53) were known
+# (probes d01, d09, d21). Never tune a prompt on the `heldout` half.
+#
+# Fields: `cvs` is the number of CVs in the session (the prompt sees their labels only); `intents` the
+# accepted intents; `titles` the accepted job titles (lowercase, as the model should give them) or
+# `null` (no title is right) or `any` (not scored: the title is not used on that route).
+#
+# Groups: `asked` names the position in a question (the case of Q202); `described` describes the work
+# without a name; `named` names it in a statement, like the eval questions; `none` names no position;
+# `example` uses the words of the plan.v1 examples ("pék", "recepciós"), so a prompt that only drops
+# the examples must still read them.
+
+- id: d01
+  split: dev
+  group: asked
+  cvs: 1
+  message: Mennyire illik a jelölt a bolti eladó munkakörre?
+  intents: [cv_match]
+  titles: [bolti eladó]
+- id: d02
+  split: dev
+  group: asked
+  cvs: 2
+  message: Melyik jelölt lenne a legjobb raktárosnak?
+  intents: [cv_match]
+  titles: [raktáros]
+- id: d03
+  split: dev
+  group: asked
+  cvs: 3
+  message: Hogyan felelnek meg az önéletrajzok egy szakácsi állásnak?
+  intents: [cv_match]
+  titles: [szakács]
+- id: d07
+  split: dev
+  group: asked
+  cvs: 1
+  message: Készíts interjúkérdéseket a jelöltnek a targoncavezető munkakörhöz.
+  intents: [interview_prep]
+  titles: [targoncavezető]
+- id: d09
+  split: dev
+  group: described
+  cvs: 1
+  message: Mennyire illik a jelölt egy olyan munkára, ahol vásárlókat kell kiszolgálni, a pénztárgépet kezelni és a polcokat feltölteni?
+  intents: [cv_match]
+  titles: [bolti eladó, eladó, pénztáros]
+- id: d10
+  split: dev
+  group: described
+  cvs: 2
+  message: Hasonlítsd össze a jelölteket egy olyan állásra, ahol az étteremben a vendégeknek kell felszolgálni.
+  intents: [cv_match]
+  titles: [pincér, felszolgáló]
+- id: d11
+  split: dev
+  group: described
+  cvs: 0
+  message: Valakit keresünk, aki a raktárban targoncával mozgatja az árut.
+  intents: [job_profile]
+  titles: [targoncavezető, targoncás, raktáros, raktári dolgozó, targonca-vezető]
+- id: d13
+  split: dev
+  group: named
+  cvs: 0
+  message: Ácsot keresünk a csapatunkba tetőszerkezetek építéséhez.
+  intents: [job_profile]
+  titles: [ács]
+- id: d17
+  split: dev
+  group: none
+  cvs: 1
+  message: Milyen készségei vannak a jelöltnek?
+  intents: [cv_skills]
+  titles: null
+- id: d19
+  split: dev
+  group: none
+  cvs: 0
+  message: Mennyi egy pék átlagfizetése Magyarországon?
+  intents: [out_of_scope]
+  titles: any
+- id: d21
+  split: dev
+  group: named
+  cvs: 1
+  message: Bolti eladót keresünk egy kis élelmiszerboltba, aki kiszolgálja a vásárlókat, kezeli a pénztárgépet és feltölti a polcokat.
+  intents: [job_profile, cv_match]
+  titles: [bolti eladó]
+- id: d22
+  split: dev
+  group: example
+  cvs: 1
+  message: Recepcióst keresünk a szállodánkba éjszakai műszakra.
+  intents: [job_profile, cv_match]
+  titles: [recepciós, szállodai recepciós, éjszakai recepciós]
+- id: h04
+  split: heldout
+  group: asked
+  cvs: 1
+  message: Alkalmas lenne a jelölt villanyszerelőnek?
+  intents: [cv_match]
+  titles: [villanyszerelő]
+- id: h05
+  split: heldout
+  group: asked
+  cvs: 3
+  message: Rangsorold a jelölteket a pincér munkakör kötelező készségei szerint.
+  intents: [cv_match]
+  titles: [pincér]
+- id: h06
+  split: heldout
+  group: asked
+  cvs: 2
+  message: Összevetnéd a két önéletrajzot egy fodrász pozícióval?
+  intents: [cv_match]
+  titles: [fodrász]
+- id: h08
+  split: heldout
+  group: asked
+  cvs: 2
+  message: Szeretnék interjút a B jelölttel a könyvelő állásra, jövő kedden délelőtt.
+  intents: [interview_prep]
+  titles: [könyvelő]
+- id: h12
+  split: heldout
+  group: described
+  cvs: 0
+  message: Kellene valaki, aki esténként kitakarítja az irodát.
+  intents: [job_profile]
+  titles: [takarító, irodatakarító]
+- id: h14
+  split: heldout
+  group: named
+  cvs: 2
+  message: Két jelölt jelentkezett festő-mázoló munkára. Hasonlítsd össze őket.
+  intents: [cv_match]
+  titles: [festő-mázoló, festő, mázoló]
+- id: h15
+  split: heldout
+  group: named
+  cvs: 0
+  message: Gyógymasszőrt keresünk a szállodánk wellness-részlegébe.
+  intents: [job_profile]
+  titles: [gyógymasszőr, masszőr]
+- id: h16
+  split: heldout
+  group: named
+  cvs: 1
+  message: Kertészt keresünk, készíts interjúkérdéseket az önéletrajz alapján.
+  intents: [interview_prep]
+  titles: [kertész]
+- id: h18
+  split: heldout
+  group: none
+  cvs: 2
+  message: Sorold fel, mit tud a két jelentkező.
+  intents: [cv_skills]
+  titles: null
+- id: h20
+  split: heldout
+  group: none
+  cvs: 0
+  message: Milyen idő lesz holnap Budapesten?
+  intents: [out_of_scope]
+  titles: any
+- id: h23
+  split: heldout
+  group: example
+  cvs: 1
+  message: Péket keresünk hajnali kezdéssel a műhelyünkbe.
+  intents: [job_profile, cv_match]
+  titles: [pék]
+- id: h24
+  split: heldout
+  group: described
+  cvs: 2
+  message: Olyan embert keresünk, aki délutánonként vigyáz a gyerekekre. Illeszd hozzá a feltöltött önéletrajzokat.
+  intents: [cv_match]
+  titles: [bébiszitter, gyermekfelügyelő, dajka, gyermekgondozó]

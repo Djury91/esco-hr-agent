@@ -54,7 +54,7 @@ def _fold(text: str) -> str:
     return "".join(char for char in decomposed if not unicodedata.combining(char))
 
 
-# --- plan.v1 -------------------------------------------------------------------------------------
+# --- plan.v2 -------------------------------------------------------------------------------------
 
 _INTERVIEW: Final = re.compile(r"\b(?:interju|meghiv|idopont|kerdeseket)")
 _CV_WORD: Final = re.compile(r"\b(?:oneletrajz|jelolt|palyazo|cv(?:k|ket|t|vel|nek|ben)?\b)")
@@ -259,7 +259,7 @@ def _questions(user: str) -> str:
 # --- the backend ---------------------------------------------------------------------------------
 
 _RULES: Final[dict[str, Callable[[str], str]]] = {
-    "plan.v1": _plan,
+    "plan.v2": _plan,
     "rewrite_query.v1": _rewrite,
     "extract_skills.v3": _extract,
     "summary.v1": _summary,

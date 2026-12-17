@@ -123,7 +123,7 @@ def test_a_manifest_without_a_group_of_three_is_refused() -> None:
 
 async def _planned_intent(message: str) -> str:
     request = LlmRequest(
-        prompt_name="plan.v1",
+        prompt_name="plan.v2",
         system="",
         user=f"<message>{message}</message>",
         num_predict=100,

@@ -1,4 +1,4 @@
-"""AC-9 of T-07: one real `plan.v1` call on the running Ollama (`poe test-llm`)."""
+"""AC-9 of T-07: one real call of the plan prompt (`plan.v2`, T-55) on the running Ollama."""
 
 import pytest
 
@@ -17,8 +17,8 @@ async def test_a_real_plan_call_gives_a_valid_answer() -> None:
     await backend.warm_up()
     assert backend.is_ready(), backend.not_ready_reason()
     request = LlmRequest(
-        prompt_name="plan.v1",
-        system=load_prompt("plan", 1).text,
+        prompt_name="plan.v2",
+        system=load_prompt("plan", 2).text,
         user=(
             f"{tagged('message', 'Szakácsot keresünk egy 40 fős étterembe.')}\n"
             f"{tagged('cv_ids', '')}"

@@ -265,7 +265,7 @@ def test_ac11_reselect_opens_the_same_list_again_without_planning_with_the_model
         view = client.get(f"/v1/runs/{thread_of(events)}").json()
         assert view["plan"]["source"] == "hint"
         assert view["state"] == "paused"
-        assert [c.prompt_name for c in backend.calls].count("plan.v1") == 1
+        assert [c.prompt_name for c in backend.calls].count("plan.v2") == 1
 
         new = resume(client, thread_of(events), {"clarify": {"choice": WAITER}})
 
