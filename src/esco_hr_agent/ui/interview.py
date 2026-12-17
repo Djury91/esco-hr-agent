@@ -174,6 +174,7 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
         else:
             render_sheet(sheet, has_cv=bool(data.cvs))
         approval.render(data, enabled=enabled)
+        _render_decision_note(data)
     with outbox_tab:
         _render_outbox(client, data, enabled)
 
@@ -184,6 +185,17 @@ def open_sheet(data: UiData) -> dict[str, Any] | None:
         return data.approval
     interview = dict_of(data.final).get("interview")
     return interview if isinstance(interview, dict) else None
+
+
+def _render_decision_note(data: UiData) -> None:
+    """What came of the last click on the letter, under the buttons that made it (T-58)."""
+    note = data.decision_note
+    if note is None:
+        return
+    if note.failed:
+        st.error(plain(note.text))
+    else:
+        st.info(plain(note.text))
 
 
 # --- the sheet -----------------------------------------------------------------------------------

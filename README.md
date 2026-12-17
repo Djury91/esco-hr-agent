@@ -558,3 +558,7 @@ További irányok a mérésekből és a tervből:
 - A `plan` prompt válaszmintájának és példáinak cseréje (a `"job_title": null` alapérték és a „pék”,
   „recepciós” példa), új méréssel, kérdésként megfogalmazott CV-illesztési üzenetekkel is (STATUS Q202).
 - Részleges egyezés a készség-hierarchián, LLM-es minősítő ablációja, a `high` profil mérése (DESIGN 19).
+- PDF és Word (`.docx`) önéletrajz feltöltése. Most `.txt` és `.md` fájlt fogad; a szövegkinyerés után a
+  feldolgozás többi része nem változna.
+- Az elküldött időpont lefoglalása a naptárban. A mock naptár nem tudja, hogy egy időpontra már ment meghívó,
+  ezért egy új interjú-előkészítés ugyanarra az időpontra is írhat levelet.

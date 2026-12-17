@@ -8,12 +8,16 @@ from typing import Any
 
 from streamlit.testing.v1 import AppTest
 
-from ui.test_approval import asking
+from esco_hr_agent.ui.safe_text import plain
+from ui.test_approval import asking, button, letter_box
 from ui.test_cv_match_fixes import bold, boxes, expander, say, values
 from ui.test_cv_skills_view import CV_LINES, run_skills, skills_candidate, suggestion
 from ui.test_interview_tab import api_with, named, open_page, refresh_button, sheet_page
 from ui.ui_rig import (
+    LETTER,
+    LETTER_TIME,
     FakeApi,
+    detail,
     final_event,
     final_with_interview,
     hit,
@@ -218,3 +222,71 @@ def test_t58_a_sent_letter_is_listed_after_the_send_without_a_click() -> None:
     named(app, "Interjú előkészítése").click().run()
 
     assert any("Meghívó interjúra: szakács" in t for t in values(app.text))
+
+
+# --- AC-8: the outcome of a decision stands beside the letter -------------------------------------
+
+TIME_REFUSED = "Az időpont sorát nem lehet átírni. Másik időponthoz kérj új időpontot."
+NOT_SENT = "A meghívót nem küldtem el."
+
+
+def interview_tab(app: AppTest) -> Any:
+    """The "Interjú" tab: the letter and its buttons are there, the conversation is not."""
+    (tab,) = [tab for tab in app.tabs if tab.label == "Interjú"]
+    return tab
+
+
+def test_t58_a_refused_time_line_is_said_in_the_tab_of_the_letter() -> None:
+    api, app = asking()
+    api.resumes.append(
+        detail(422, [{"loc": ["approval", "edited_body"], "type": "time_line_changed"}])
+    )
+    edited = LETTER.replace(LETTER_TIME, "Időpont: kedd 12:00")
+
+    letter_box(app).set_value(edited).run()
+    button(app, "Jóváhagyom és elküldöm").click().run()
+
+    assert plain(TIME_REFUSED) in values(interview_tab(app).error)
+    assert letter_box(app).value == edited  # the letter stays open with the edit
+
+
+def test_t58_a_rejection_is_answered_in_the_tab_of_the_letter() -> None:
+    api, app = asking()
+    api.resumes.append([final_with_interview(interview_view(), NOT_SENT)])
+
+    button(app, "Elutasítom").click().run()
+
+    assert plain(NOT_SENT) in values(interview_tab(app).info)
+    assert not values(interview_tab(app).error)
+
+
+def test_t58_a_sent_letter_is_answered_in_the_tab_of_the_letter() -> None:
+    api, app = asking()
+    sent = interview_view(sent_at="2026-12-15T10:00:00+01:00")
+    api.resumes.append([final_with_interview(sent, "Elküldtem a meghívót.")])
+
+    button(app, "Jóváhagyom és elküldöm").click().run()
+
+    assert plain("Elküldtem a meghívót.") in values(interview_tab(app).info)
+
+
+def test_t58_the_answer_of_a_decision_leaves_with_the_next_request() -> None:
+    api, app = asking()
+    api.resumes.append([final_with_interview(interview_view(), NOT_SENT)])
+    api.messages.append([final_event("Másik válasz.")])
+    button(app, "Elutasítom").click().run()
+
+    app.chat_input[0].set_value("bolti eladó").run()
+
+    assert plain(NOT_SENT) not in values(interview_tab(app).info)
+
+
+def test_t58_the_error_of_another_request_stays_out_of_the_tab_of_the_letter() -> None:
+    api = api_with()
+    api.messages.append(detail(503, "A szolgáltatás átmenetileg nem elérhető."))
+    app = open_page(api)
+
+    app.chat_input[0].set_value("bolti eladó").run()
+
+    assert plain("A szolgáltatás átmenetileg nem elérhető.") in values(app.error)
+    assert not values(interview_tab(app).error)

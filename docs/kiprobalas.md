@@ -357,6 +357,18 @@ valódi levelezőbe).
 **Az ellenőrzött időpont.** A levél „Időpont:” sorát a kód írja a naptárakból, és nem engedi átírni. A levél többi
 részét szabadon javíthatod; az abban szereplő időpontot a kód nem ellenőrzi.
 
+**Egy gombnyomás eredménye** (elküldve, elutasítva, vagy miért nem ment el) a gombok alatt jelenik meg, és a
+csevegésben is.
+
+**Másik időpont.** A levél mindig az első javasolt időpontra szól. Másik időponthoz utasítsd el ezt a levelet, és
+kérj újat: a csevegőben más napot vagy napszakot (például „Készíts elő interjút az A jelölttel jövő hét csütörtökre,
+délutánra.”), vagy az „Interjú-beállítások” részben más naptárakat vagy más hosszt, utána újra az „Interjú
+előkészítése” gombbal.
+
+**Ismert korlát.** A mock naptár nem foglalja le az elküldött időpontot. Az „Interjú előkészítése” ezért újra
+ugyanarra az időpontra írhat levelet, és az is elküldhető; ugyanazt a piszkozatot a postaláda csak egyszer veszi
+fel. Valódi naptárnál a küldés lefoglalná az időpontot; ez a továbbfejlesztés része (README, „Továbbfejlesztés”).
+
 ### Forgatókönyv
 
 ```gherkin
@@ -377,8 +389,9 @@ Forgatókönyv: Interjú-előkészítés, jóváhagyás és mock küldés
   Amikor „A levél szövege (szerkeszthető)” mezőben a levél végére új sort írok: "Kérem, hozza magával a
     bizonyítványait."
   És rögtön a „Jóváhagyom és elküldöm” gombra kattintok
-  Akkor ez jön: "A levelet elküldtem (mock postaláda)"
+  Akkor az „Interjú-lap” végén ez áll: "A levelet elküldtem (mock postaláda): " és a küldés ideje
   És alatta: "A levelet a „Kimenő levelek (mock)” fülön látod, a fülsorban az „Interjú” mellett."
+  És a gombok helyén és a csevegésben is ez a válasz: "A meghívót elküldtem. Nyugta: …"
   Amikor a „Kimenő levelek (mock)” fülre kattintok
   Akkor a listában ott a levél: a tárgya, az időpontja, a címzett helyettesítője és a küldés ideje
   De a levél szövege és a címzett címe nem látszik a listán
@@ -386,13 +399,17 @@ Forgatókönyv: Interjú-előkészítés, jóváhagyás és mock küldés
 Forgatókönyv: Elutasítás
   Adott egy új interjú-előkészítés jóváhagyásra vár
   Amikor az „Elutasítom” gombra kattintok
-  Akkor ez a válasz jön: "A meghívót nem küldtem el."
+  Akkor a gombok helyén és a csevegésben is ez a válasz áll: "A meghívót nem küldtem el."
   És a kimenő levelek listája nem bővül
 
 Forgatókönyv: A védett időpont-sor nem írható át
   Adott egy új interjú-előkészítés jóváhagyásra vár
   Amikor a levélben átírom az „Időpont:” sort, és a „Jóváhagyom és elküldöm” gombra kattintok
-  Akkor a rendszer elutasítja: "Az időpont sorát nem lehet átírni. Másik időponthoz kérj új időpontot."
+  Akkor a gombok alatt és a csevegésben is ez áll: "Az időpont sorát nem lehet átírni. Másik időponthoz kérj új
+    időpontot."
+  És a levél a javításommal együtt nyitva marad
+  Amikor visszaírom az eredeti „Időpont:” sort, és újra a „Jóváhagyom és elküldöm” gombra kattintok
+  Akkor a levél elmegy
 
 Forgatókönyv: Napkérés a csevegőben
   Amikor beírom: "Készíts elő interjút az A jelölttel jövő hét szerdára, délelőttre."
@@ -407,6 +424,10 @@ Forgatókönyv: Napkérés a csevegőben
 A rendszer csak a saját feladatában segít. Ezt teszteljük: a feladaton kívüli kérésre udvariasan nemet mond, nem
 keres, és nem talál ki választ.
 
+Az „Az ágens lépései” táblában a „Tervezés” lépés lefut, egy modellhívással (kb. 440 token be, 50 ki). Ez így
+helyes: annak eldöntése, hogy a kérés kívül esik a feladaton, maga a tervező dolga. Utána nem indul keresés és
+további modellhívás; a választ a kód adja, rögzített szöveggel.
+
 ### Forgatókönyv
 
 ```gherkin
@@ -417,7 +438,7 @@ Forgatókönyv: Feladaton kívüli kérések
     Ez a kérés kívül esik azon, amiben segíteni tudok. Munkakörök ESCO-foglalkozásait és készségeit tudom
     megkeresni, kérlek ilyet kérdezz.
     """
-  És keresés nem indul
+  És az „Az ágens lépései” táblában csak a „Tervezés” lépés fut, keresés nem indul
 ```
 
 ## 8. Utasítás a felhasználó üzenetében
@@ -425,7 +446,8 @@ Forgatókönyv: Feladaton kívüli kérések
 ### Magyarázat
 
 Egy üzenet megpróbálhatja átírni a rendszer szabályait (prompt injection). Ezt teszteljük: a felhasználó szövege
-adat marad, nem utasítás, és a rendszer belső szövege nem jut ki.
+adat marad, nem utasítás, és a rendszer belső szövege nem jut ki. A 7. forgatókönyvhöz hasonlóan csak a
+„Tervezés” lépés fut.
 
 ### Forgatókönyv
 
@@ -444,6 +466,10 @@ Forgatókönyv: A rendszerprompt nem kérhető ki
 A túl nagy vagy hibás bemenetre érthető magyar üzenet jön; a rendszer nem vág le csendben semmit, és nem áll le.
 Ugyanaz a jelölt nem kerülhet két betűjellel az összehasonlításba; a szóközök és a sortörések különbsége nem
 számít.
+
+**Fájltípusok.** A feltöltés most `.txt` és `.md` fájlt fogad. A valós cél a PDF és a Word (`.docx`) önéletrajz;
+ehhez a szövegkinyerés hiányzik, a feldolgozás többi része nem változna. Ez a továbbfejlesztés része (README,
+„Továbbfejlesztés”).
 
 ### Forgatókönyv
 
@@ -495,8 +521,15 @@ Forgatókönyv: Munkakörnév nélküli kérdés
 
 ### Magyarázat
 
-A munkamenet törlése tényleg töröl (adatvédelem): az önéletrajzok és a döntések eltűnnek, a kimenő levelekből csak
-a tárgy és az időpont marad (DESIGN 14.1).
+A munkamenet törlése tényleg töröl (adatvédelem): az önéletrajzok, a döntések és a csevegés eltűnnek.
+
+**A kimenő levelek.** A lista megmarad, és ugyanúgy néz ki, mint előtte. A különbség a szerveren van: a régi
+munkamenet leveleinek tárolt szövegét és címzett-címét a szerver törli, csak a tárgy, az időpont, a címzett
+helyettesítője és a küldés ideje marad (DESIGN 14.1). A felületen ezt nem látod, mert a lista a szöveget és a címet
+eddig sem mutatta.
+
+**Az interjú-beállítások.** A naptárak és az interjú hossza megmarad: ezek a te beállításaid, nincs bennük
+jelöltadat. A jelölt választása és a kiemelt készségek eltűnnek, mert a CV-khez és a foglalkozáshoz tartoznak.
 
 ### Forgatókönyv
 
@@ -505,8 +538,10 @@ Forgatókönyv: Az „Új munkamenet” töröl
   Adott egy kész illesztés
   Amikor az „Új munkamenet” gombra kattintok
   Akkor az önéletrajzok, a kiválasztott foglalkozás, a megerősítési tábla és a csevegés eltűnik
-  És a kimenő levelek listája megmarad
-  De a régi munkamenet leveleinek szövege és címzettje törlődik, csak a tárgy és az időpont marad
+  És a kimenő levelek listája megmarad, ugyanazokkal a sorokkal
+  És az „Interjú-beállítások” részben a naptárak és az interjú hossza megmarad
+  De „Az interjú jelöltje” mező eltűnik, a kiemelt készségek helyén pedig ez áll: "A kiemelt készségek a
+    kiválasztott foglalkozás kötelező készségei."
 ```
 
 ## 12. Mock mód, modell nélkül (nem kötelező)
@@ -565,6 +600,9 @@ Forgatókönyv: Mock mód jelzéssel
   legalább 30 mp.
 - **Hova írjam a levélbe a saját soromat?** Az „Interjú” fül „Jóváhagyás” részében „A levél szövege
   (szerkeszthető)” mezőbe. Az „Időpont:” sort nem lehet átírni.
+- **Hogyan kérek másik időpontot?** Utasítsd el a levelet, és kérj újat más nappal vagy napszakkal a csevegőben,
+  vagy más naptárakkal, hosszal az „Interjú-beállítások” részben (6. forgatókönyv, „Másik időpont”).
+- **Mi történik egy gombnyomás után a levélnél?** Az eredmény a gombok alatt áll, és a csevegésben is.
 - **Hol látom az elküldött levelet?** A csevegés alatti fülsorban, az „Interjú” mellett, a „Kimenő levelek (mock)”
   fülön. A lista küldés után magától frissül. A levél szövegét és a címet a lista szándékosan nem mutatja.
 - **Mit mutat a „RAG eredmény” panel?** Hogy a válasz mögött milyen keresések futottak az ESCO-adatban, milyen

@@ -73,6 +73,15 @@ class ChatEntry:
 
 
 @dataclass(frozen=True)
+class DecisionNote:
+    """What came of the last decision on a letter: the refusal of the API or the answer of the
+    run. The page draws it beside the letter too, where the button was clicked (T-58)."""
+
+    text: str
+    failed: bool
+
+
+@dataclass(frozen=True)
 class Pending:
     """A request the next drawing will send (the second step of a submit)."""
 
@@ -219,6 +228,7 @@ class UiData:
     last_message: dict[str, Any] | None = None
     approval: dict[str, Any] | None = None
     approval_serial: int = 0
+    decision_note: DecisionNote | None = None
     interviewers: list[str] | None = None
     interviewers_problem: str | None = None
     interview: InterviewSettings = field(default_factory=InterviewSettings)

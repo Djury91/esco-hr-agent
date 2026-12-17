@@ -890,8 +890,10 @@ törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyam
   ellenőrzött időpont egy másikban áll, a levél mezője alattuk; a bevezető mondat megnevezi a mezőt (T-58).
 - **Interjú-lap és kimenő levelek:** a csevegés alatt két fül, „Interjú” és „Kimenő levelek (mock)”. Az
   interjú-lapon a javasolt időpontok egy dobozban, a kérdések külön dobozokban állnak; küldés után a lap
-  megmondja, melyik fülön van a levél. A kimenő levelek listája küldés után magától frissül, és kimondja, hogy a
-  levél szövegét és a címet nem mutatja (11.1, T-58).
+  megmondja, melyik fülön van a levél. A levélről hozott döntés eredménye (elküldve, elutasítva, vagy az API
+  elutasító oka, például az átírt időpont-sor) a gombok alatt is megjelenik, nem csak a lap tetején álló
+  csevegésben. A kimenő levelek listája küldés után magától frissül, és kimondja, hogy a levél szövegét és a címet
+  nem mutatja (11.1, T-58).
 - **„A CV-k készségei”** (`cv_skills`): jelöltenként a javasolt készségek, mindegyik keretes dobozban (a neve
   kiemelve, „javaslat” jelöléssel, a bizonyító CV-sorokkal), az ESCO-készség nélküli kifejezések külön dobozban;
   döntés, lefedettség és összehasonlítás nélkül (T-36, T-58).

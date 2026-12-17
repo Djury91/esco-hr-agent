@@ -25,6 +25,9 @@ kódjával, a T-56 és a T-57 még nincs a felületen). A 4. forgatókönyvben n
 | 5 | Nem található a „Kimenő levelek (mock)” fül, és nem derül ki, mi a teendő küldés után | A fül a csevegés alatti fülsorban van, az „Interjú” mellett; a felület küldés után nem mutat rá. A leírás azt ígéri, hogy a listában a levél szövege is látszik, pedig az API tervezetten csak a tárgyat, az időpontot, a címzett helyettesítőjét és a küldés idejét adja ki (DESIGN 11.1). |
 | 6 | Mit jelent a „hosszú önéletrajz” és a „tizenöt tapasztalati sor”? | A minta leírása a 15-ös korlátot nevezi meg, de nem mondja ki, hogy ez egy modellválasz legfeljebb 15 készségtalálata, nem a CV hossza. |
 | 7 | A kipróbálási leírás legyen magyarázatból és Given–When–Then (Cucumber) lépésekből álló | Felhasználói kérés. |
+| 8 | (6. forgatókönyv, második kör) Az átírt „Időpont:” sorral a „Jóváhagyom és elküldöm” után „nem történik semmi” | Az API elutasítja (422), és a felület ki is írja, de csak a csevegés alatt, a lap tetején; az „Interjú” fül gombjai messze vannak tőle. |
+| 9 | Elutasítás után nem jelenik meg „A meghívót nem küldtem el.” | Ugyanaz: a válasz a csevegésbe kerül, a gomb mellé nem. |
+| 10 | A 7–11. forgatókönyv leírása pontatlan: a feladaton kívüli kérésnél a „Tervezés” lefut; új munkamenetnél a kimenő levelek listája nem változik látványosan, az interjú-beállítások egy része megmarad; a PDF/Word feltöltés hiányzik | A leírás nem mondta ki, mi a helyes viselkedés. |
 
 A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát felkészítő anyagába kerül (nem a repóba).
 
@@ -42,6 +45,8 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
 - **Küldés után** a lap megmondja, hol a levél: „A „Kimenő levelek (mock)” fülön látod, az „Interjú” fül mellett.”
   A kimenő levelek magyarázata kimondja, hogy a levél szövegét és a címet a lista nem mutatja.
 - **A minta leírása** („Zsigmond Tünde, könyvelő”) kimondja, mit jelent a hossz.
+- **A levélről hozott döntés eredménye** (az API elutasító oka vagy a futás válasza) a gombok alatt is megjelenik,
+  az „Interjú” fülön, nem csak a csevegésben; a következő kérés eltünteti. Más kérés hibája nem kerül a fülre.
 - **A `docs/kiprobalas.md`:** minden forgatókönyv egy magyarázatból és egy Gherkin-blokkból áll (`# language: hu`:
   Adott = Given, Amikor = When, Akkor = Then, És = And). A „Gyakori kérdések” a hosszú CV-vel, a tokenekkel, a levél
   mezőjével és a kimenő levelekkel bővül.
@@ -62,6 +67,14 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
 - **AC-6:** A `docs/kiprobalas.md` minden forgatókönyve magyarázat + Gherkin-blokk; a 5. és a 6. forgatókönyv a fenti
   pontosításokkal; a „Gyakori kérdések” bővül. A DESIGN 11.1–11.3 a változásokat írja le.
 - **AC-7:** A teljes `poe check` zöld; a felhasználó a felület újraépítése után böngészőben látja a javításokat.
+- **AC-8:** Az elutasított jóváhagyás oka (például az átírt időpont-sor), az elutasítás és a küldés válasza az
+  „Interjú” fülön, a gombok alatt is megjelenik; a levél elutasított jóváhagyás után nyitva marad a javítással; a
+  következő kérés eltünteti; egy másik kérés hibája nem kerül a fülre (`test_t58_…tab_of_the_letter…`,
+  `test_t58_the_answer_of_a_decision_leaves_with_the_next_request`).
+- **AC-9:** A `docs/kiprobalas.md` 6–11. forgatókönyve a második kör szerint: a gombnyomás eredményének helye, a
+  másik időpont kérése, a mock naptár korlátja, a „Tervezés” a feladaton kívüli kérésnél, a fájltípusok, az új
+  munkamenet hatása a kimenő levelekre és a beállításokra. A README „Továbbfejlesztés” a PDF/Word feltöltéssel és
+  az időpont lefoglalásával bővül.
 
 ## Napló
 
@@ -88,3 +101,14 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
     felület is kimondja.
   - **AC-6:** a `docs/kiprobalas.md` magyarázat + Gherkin szerkezetű, a „Gyakori kérdések” négy új kérdéssel; a
     DESIGN 11.1 és 11.2 frissítve.
+- 2026-12-17 20:40, vezénylő (a felhasználó 6–11. forgatókönyvről szóló második köre; a futó felület még a `main`
+  kódja, ezért a 9. forgatókönyv 5 CV-s korlátja és a „már fel van töltve” üzenet, amelyek a T-57-ben készültek,
+  ott még nem működhettek):
+  - **Teszt előbb:** a `tests/ui/test_interview_fixes.py` 5 új tesztjéből 3 a javítás előtt bukott (az időpont-sor
+    elutasítása, az elutasítás és a küldés válasza nem volt az „Interjú” fülön). A 2 zöld a megmaradó viselkedést
+    védi: a következő kérés után nincs régi válasz a fülön, és más kérés hibája nem kerül oda.
+  - **A javítás:** `UiData.decision_note` (`DecisionNote`), amelyet a `chat.run_pending` tölt egy jóváhagyási
+    folytatás végén (az API hibája, különben a futás utolsó válasza), a `_queue` töröl, és az `interview.render` a
+    gombok alatt rajzol. A csevegés ugyanúgy mutatja, mint eddig.
+  - **AC-9:** a `docs/kiprobalas.md` 6–11. forgatókönyve, a README „Továbbfejlesztés” két új ponttal (PDF/Word, az
+    időpont lefoglalása), a DESIGN 11.2 egy mondattal.
