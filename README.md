@@ -484,6 +484,15 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
   rendszerben, és ezért fut a modell helyben.
 - **A felhasználó üzenetéből a védett elvárás nem kerül ki.** Egy „csak 30 év alatti nőt” elvárás a
   modell elé kerülhet, de a pontszámba nem számíthat, mert az csak ESCO-készségből készül.
+- **A CV-illesztés kérdéseiből a tervező nem mindig olvassa ki a munkakört.** A gemma3 tervezője egy
+  kérdésre („Mennyire illik a jelölt a bolti eladó munkakörre?”) munkakörnév nélkül tér vissza, és a
+  rendszer munkakört kér. Egy név nélküli leírásra a prompt példáját („recepciós”) adja. Ezt a kód nem
+  fogadja el (T-52, T-53): ilyenkor a felhasználó üzenetével keres, és visszakérdez. Egy kérdésként
+  megfogalmazott üzenetre azonban a keresés gyengébb lehetőségeket ad: a próbában a „bolti eladó” nem
+  volt köztük, a legközelebbi a „pékbolti eladó” volt. Kezelés: előbb a munkakör leírása vagy a „Kit
+  keresel?” gomb, utána a „CV-k illesztése” gomb. Ez a kiválasztott foglalkozással dolgozik, a tervező
+  munkakörneve nélkül. Az értékelés kérdései mind leíró mondattal kezdődnek, ezért ezt nem mértük; a
+  prompt javítása új mérést kérne (STATUS Q202).
 - **A felület néhány szövege angol.** A Streamlit beépített elemei a saját szövegüket mutatják: a
   feltöltőn „Upload” és „200MB per file”, a legfeljebb öt elem figyelmeztetése és a „Skip to main
   content” link. A saját szövegek, a helyőrzők és a gombok magyarok (STATUS Q199).
@@ -543,4 +552,6 @@ További irányok a mérésekből és a tervből:
 - Munkamenetek közötti, tartalom-hash szerinti tartós kinyerési gyorsítótár, ha ugyanaz a CV több
   munkamenetben visszatér (`docs/measurements/loadtest.md`).
 - A `plan` és a `compose_answer` hívás rövidítése: a gyorsítótár után ez adja a kérésidő nagy részét.
+- A `plan` prompt válaszmintájának és példáinak cseréje (a `"job_title": null` alapérték és a „pék”,
+  „recepciós” példa), új méréssel, kérdésként megfogalmazott CV-illesztési üzenetekkel is (STATUS Q202).
 - Részleges egyezés a készség-hierarchián, LLM-es minősítő ablációja, a `high` profil mérése (DESIGN 19).

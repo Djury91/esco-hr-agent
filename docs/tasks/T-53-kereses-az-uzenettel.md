@@ -70,6 +70,30 @@ a keresés szövege továbbra is a rövid munkakörnév (T-06).
     ugyanígy jártunk el.
   - **AC-4:** a teljes `poe check` zöld (10815 passed, 35 deselected, 517 s; ruff, formázás 608 fájl, mypy
     387 fájl).
-  - **Böngészős próba:** a T-54 után, közös képpel, a T-52 lépéssorával.
+  - **Böngészős próba:** a T-54 után, közös képpel (lásd lent). Összevonva: #39, `729afe2`.
   - **Leggyengébb pont:** a javítást csak a hamis keresőn látjuk. A valódi modellen a téves név ezen az
     úton nem fordult elő, ezért mérni sem tudjuk; a tesztek a mechanizmust rögzítik, nem a gyakoriságát.
+- 2026-12-17 07:56–08:03, vezénylő, böngészős próba a termék-stacken (`main` `6dc3fc2`, gemma3, a termék
+  alapbeállításai; Playwright és Edge). A szkript és a képek a vezénylő munkamappájában vannak.
+  - **Az „a” lépés:** egy bemutató CV (Barta Noémi, bolti eladó) mellett munkakörnév nélküli kérdés: „Mennyire
+    illik a jelölt egy olyan munkára, ahol vásárlókat kell kiszolgálni, a pénztárgépet kezelni és a polcokat
+    feltölteni?”
+    - **A tervező:** az API-n megismételve `cv_match` és „recepciós”. Ez ugyanaz a promptpélda, mint a T-52
+      hibájában, most a CV-illesztés útján.
+    - **A javítás hatása:** a keresési panel szerint a foglalkozás-keresés az üzenettel futott. A recepciós
+      nincs a lehetőségek között, a rendszer kérdez. A régi kód a „recepciós” szóval keresett volna; egy
+      „recepciós” szót tartalmazó üzenet keresésének mind az öt találata recepciós-foglalkozás volt
+      (egészségügyi, állatorvosi rendelői, szépségszalonbeli…).
+    - **A lehetőségek viszont gyengék:** bútor-disztribúciós vezető, irodagép-kölcsönzői munkatárs, pékbolti
+      eladó, irodagép-nagykereskedő, régiségkereskedő. A „bolti eladó” nincs köztük: a kérdés szavai („mennyire
+      illik a jelölt”) rontják a keresést. A „pékbolti eladó” választása után az illesztés lefutott (a CV a
+      gyorsítótárból jött).
+  - **A „b” lépés:** új lap, ugyanaz a CV, a munkakörnév az üzenetben: „Mennyire illik a jelölt a bolti eladó
+    munkakörre?” A tervező munkakörnév nélkül tért vissza, és a rendszer munkakört kért; keresés nem volt.
+    - **Megismételve az API-n** CV-vel és CV nélkül is: `cv_match`, `job_title: null`. Ezt a T-53 nem
+      érinti: név nélkül a régi kód is munkakört kér.
+    - **Az ok a `plan.v1` promptban van.** A válaszminta `"job_title": null`, a két példa „pék” és
+      „recepciós”. Az eval `cv_match`/`interview_prep` kérdései mind leíró mondattal kezdődnek („Masszőrt
+      keresünk…”, „Két jelölt jelentkezett pizzasütőnek…”); ezeken a gemma3 jó nevet ad.
+  - **Hova került:** README-korlát; a prompt cseréje a továbbfejlesztés közé (új mérést kérne). A döntés a
+    felhasználóé (STATUS Q202).
