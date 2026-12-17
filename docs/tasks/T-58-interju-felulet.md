@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-36, T-57 (ugyanazokat a fájlokat érinti, ezért a T-57 ágára épül) |
-| Állapot | in_progress |
+| Állapot | done |
 | Ág | `fix/t-58-interju-felulet` |
 | Design-hivatkozás | `docs/DESIGN.md` § 11.1, 11.2, 11.3; T-36 AC-1, AC-7, AC-9 |
 
@@ -132,3 +132,8 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
     olvasáshoz képest számol. A hamis API alapból üres postaládát ad (`[]`); a `None` továbbra is hibát jelent.
   - **A javítás:** `interview._outbox_due`: a lista akkor olvasandó, ha küldés után elavult, vagy még sosem olvasták
     és nem volt hiba. A `tests/ui` 573 passed.
+- 2026-12-17 22:20, vezénylő: **lezárva.** A teljes `poe check` a T-58 ágán, amely a T-56 és a T-57 commitjait is
+  tartalmazza, zöld: ruff, formázás, mypy (390 fájl), 10 882 passed, 35 deselected (8 perc 33 mp). A böngészős próba:
+  a felhasználó a T-58 ágából újraépített felületen, mock módban próbálta végig (2026-12-17 21:30–22:15; előtte a
+  valódi modellel, a javítások előtti `main` kódjával az 1–11. forgatókönyvet), és jóváhagyta (Q195: „kész, tetszenek
+  a javítások, sokkal emberibb, sokkal használhatóbb”). Az AC-7 teljesül.

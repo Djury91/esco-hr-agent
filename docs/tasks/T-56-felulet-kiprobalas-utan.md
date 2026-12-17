@@ -7,7 +7,7 @@
 | Méret | M |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-26, T-27 |
-| Állapot | in_progress |
+| Állapot | done |
 | Ág | `fix/t-56-felulet` |
 | Design-hivatkozás | `docs/DESIGN.md` § 11.2; T-26 AC-2, AC-5, AC-6, AC-8; STATUS Q203 |
 
@@ -71,3 +71,8 @@ API-hoz egyik sem nyúl, mind a felületé.
     11.2 frissítve.
   - **Nyitva:** AC-8 (a teljes `poe check` a felhasználó kézi tesztje után; a felület újraépítése és a böngészős
     próba).
+- 2026-12-17 22:20, vezénylő: **lezárva.** A teljes `poe check` a T-58 ágán, amely a T-56 és a T-57 commitjait is
+  tartalmazza, zöld: ruff, formázás, mypy (390 fájl), 10 882 passed, 35 deselected (8 perc 33 mp). A böngészős próba:
+  a felhasználó a T-58 ágából újraépített felületen, mock módban próbálta végig (2026-12-17 21:30–22:15; előtte a
+  valódi modellel, a javítások előtti `main` kódjával az 1–11. forgatókönyvet), és jóváhagyta (Q195: „kész, tetszenek
+  a javítások, sokkal emberibb, sokkal használhatóbb”). Az AC-8 teljesül.
