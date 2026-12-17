@@ -57,7 +57,12 @@ from esco_hr_agent.evaluation.questions import (
     load_questions,
 )
 from esco_hr_agent.evaluation.records import EXTRACTION_CACHE, Backend, write_atomic
-from esco_hr_agent.evaluation.report import MissingBaseline, build_report
+from esco_hr_agent.evaluation.report import (
+    SHEET_FILE,
+    MissingBaseline,
+    build_report,
+    build_sample_sheet,
+)
 from esco_hr_agent.evaluation.retrieval_eval import (
     RetrievalDataError,
     RetrievalTools,
@@ -221,8 +226,9 @@ def _report_arguments(argv: Sequence[str]) -> argparse.Namespace:
 
 
 def report_main(argv: Sequence[str]) -> int:
-    """Measure the runs and write `<results>/<run set>/report.md`; exit 2 and a Hungarian message
-    when the report is refused (a run marked NEM mérés, a metric without a baseline)."""
+    """Measure the runs and write `<results>/<run set>/report.md` and, beside it, the sheet for the
+    human scoring (`SHEET_FILE`); exit 2 and a Hungarian message, and neither file, when the report
+    is refused (a run marked NEM mérés, a metric without a baseline)."""
     args = _report_arguments(argv)
     try:
         run_set = checked_name(args.run_set, "jelentésmappa")
@@ -243,12 +249,14 @@ def report_main(argv: Sequence[str]) -> int:
             baseline_run=baseline,
             first_measurement=args.first_measurement,
         )
+        sheet = build_sample_sheet(runs, run_set=run_set)
     except (NotAMeasurement, MissingBaseline, RunMissing, QuestionSetError, ValueError) as error:
         print(f"A jelentés nem készült el: {error}", file=sys.stderr)
         return EXIT_STOPPED
-    target = args.results_dir / run_set / "report.md"
-    write_atomic(target, text)
-    print(f"A jelentés elkészült: {target}")
+    folder = args.results_dir / run_set
+    write_atomic(folder / SHEET_FILE, sheet)
+    write_atomic(folder / "report.md", text)
+    print(f"A jelentés elkészült: {folder / 'report.md'} (a mintalap: {folder / SHEET_FILE})")
     return 0
 
 
