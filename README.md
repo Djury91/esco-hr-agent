@@ -459,7 +459,7 @@ Mindkét előre rögzített lépés megtörtént: a `use_mmap: true` (T-50) és 
 friss 7 GB-os VM-ben a táblázat szerint kb. 0,9 GiB-tal több memória marad elérhető, és a cserehely
 kb. a felére esik, de már az indulás után megjelenik. Ezért a javasolt beállítás a `memory=7GB`
 (STATUS Q193). Hogy a cserehelyet az indulás csúcsa vagy tartós hiány okozza, azt a lapozás forgalmának
-mérése döntené el; ez leadás utáni munka.
+mérése döntené el; ez a továbbfejlesztés része.
 
 ### Korlátok
 
@@ -555,7 +555,8 @@ Ez a saját olvasatunk, **nem jogi tanács** (ellenőrizve: 2026-12-13; DESIGN 1
 
 ## Továbbfejlesztés
 
-Három kártya a pénteki leadás miatt kimaradt (STATUS Q174):
+Kártyára bontott következő lépések. A terv és az elfogadási feltételek a kártyán állnak; a T-55 részben
+kész.
 
 - **T-35, [korlátozott mód Qdrant nélkül](docs/tasks/T-35-korlatozott-mod-qdrant-nelkul.md):** ha a Qdrant
   futás közben kiesik, a keresés BM25-tel menne tovább `degraded` jelzővel.
@@ -563,16 +564,16 @@ Három kártya a pénteki leadás miatt kimaradt (STATUS Q174):
   keresése mint a megerősítési lista második forrása, csak mérési kódként.
 - **T-49, [visszakeresési abláció a bench-típusú indexen](docs/tasks/T-49-bench-index-ablacio.md):**
   azonos feltételű összevetés az első (R1) méréssel a szinonima-halmazokra.
+- **T-55, [a tervező promptjának cseréje (`plan.v2`)](docs/tasks/T-55-plan-v2.md):** a `"job_title": null`
+  alapérték és a „pék”, „recepciós” példa helyett olyan prompt, amely a kérdésként megfogalmazott
+  CV-illesztési üzenetből is kiolvassa a munkakört (STATUS Q202). A próbakészlet és a három változat kész
+  (`fix/t-55-plan-v2` ág); hátra van a modelles mérés és az értékelés újramérése.
 
-További irányok a mérésekből és a tervből:
+További fejlesztési irányok a mérésekből és a tervből:
 
 - Munkamenetek közötti, tartalom-hash szerinti tartós kinyerési gyorsítótár, ha ugyanaz a CV több
   munkamenetben visszatér (`docs/measurements/loadtest.md`).
 - A `plan` és a `compose_answer` hívás rövidítése: a gyorsítótár után ez adja a kérésidő nagy részét.
-- A `plan` prompt válaszmintájának és példáinak cseréje (a `"job_title": null` alapérték és a „pék”,
-  „recepciós” példa), új méréssel, kérdésként megfogalmazott CV-illesztési üzenetekkel is (STATUS Q202, Q206).
-  A próbakészlet és a három változat elkészült, a mérés a leadás utánra maradt
-  ([T-55](docs/tasks/T-55-plan-v2.md), `fix/t-55-plan-v2` ág).
 - Részleges egyezés a készség-hierarchián, LLM-es minősítő ablációja, a `high` profil mérése (DESIGN 19).
 - PDF és Word (`.docx`) önéletrajz feltöltése a felületen. Az API szöveges PDF-et már olvas (legfeljebb
   2 MB és 5 oldal, OCR nélkül), a felület feltöltője viszont csak `.txt` és `.md` fájlt kínál; a Word
