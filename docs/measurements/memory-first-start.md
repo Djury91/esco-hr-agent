@@ -216,11 +216,11 @@ Nem fér el: a VM cserehelyet használ. Mindkét előre rögzített lépés megv
 **A döntés (STATUS Q193, a felhasználó jóváhagyásával).**
 
 - A referenciagép beállítása `memory=7GB` (README, DESIGN 12.2).
-- Az ítélet a szabály szerint „Nem fér el” marad; a szabályt (cserehely → nem fér el) nem lazítjuk. Leadás előtt
-  nincs több memórialépés.
+- Az ítélet a szabály szerint „Nem fér el” marad; a szabályt (cserehely → nem fér el) nem lazítjuk. Ebben a
+  változatban nincs több memórialépés.
 - A terheléses teszt és az értékelés 6 GB-tal készült; az ő számaik a 6 GB-os VM-re érvényesek.
 
-**Következő lépés, leadás után.**
+**Következő lépés (továbbfejlesztés).**
 
 - A lapozás forgalmának mérése (`vmstat`, si/so) indulás és terhelés alatt, hogy az indulási csúcs és a tartós
   memóriahiány szétváljon.

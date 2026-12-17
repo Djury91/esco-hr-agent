@@ -510,7 +510,7 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
   volt köztük, a legközelebbi a „pékbolti eladó” volt. Kezelés: előbb a munkakör leírása vagy a „Kit
   keresel?” gomb, utána a „CV-k illesztése” gomb. Ez a kiválasztott foglalkozással dolgozik, a tervező
   munkakörneve nélkül. Az értékelés kérdései mind leíró mondattal kezdődnek, ezért ezt nem mértük; a
-  prompt javítása új mérést kérne (STATUS Q202).
+  prompt javítása új mérést kérne (STATUS Q202), a terve a T-55 (lásd a Továbbfejlesztést).
 - **A felület néhány szövege angol.** A Streamlit beépített elemei a saját szövegüket mutatják: a
   feltöltőn „Upload” és „200MB per file”, a legfeljebb öt elem figyelmeztetése és a „Skip to main
   content” link. A saját szövegek, a helyőrzők és a gombok magyarok (STATUS Q199).

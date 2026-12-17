@@ -1059,8 +1059,8 @@ Az 1. lépés megtörtént (T-50, 2026-12-16): a termék `use_mmap: true`-val h�
 kisebb, az elérhető kb. 1 GiB-tal több. A 2. lépés is megtörtént (STATUS Q189, 2026-12-16): friss VM-mel 6 GB-ban
 1,35–1,52 GiB, 7 GB-ban 2,20–2,40 GiB marad elérhető. A cserehely 7 GB-ban is megjelenik, már az indulás után
 (0,24–0,29 GiB), ezért az ítélet a szabály szerint „Nem fér el” marad. A döntés (Q193): a referenciagép beállítása
-`memory=7GB`; leadás után a lapozás forgalmának mérése választja szét az indulási csúcsot és a tartós hiányt
-(`docs/measurements/memory-first-start.md`, `docs/measurements/memory-6gb-friss-vm.md`).
+`memory=7GB`; a továbbfejlesztésben a lapozás forgalmának mérése választja szét az indulási csúcsot és a tartós
+hiányt (`docs/measurements/memory-first-start.md`, `docs/measurements/memory-6gb-friss-vm.md`).
 
 Az egyszer futó `ingest` csúcsa 2,2 GiB (`docs/measurements/ingest.md`), de az LLM-mel nem egyszerre fut. Lemezigény: kb.
 11 GB (képek, modellek, index; becslés).
