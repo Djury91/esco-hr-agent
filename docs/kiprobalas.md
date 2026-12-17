@@ -467,9 +467,9 @@ A túl nagy vagy hibás bemenetre érthető magyar üzenet jön; a rendszer nem 
 Ugyanaz a jelölt nem kerülhet két betűjellel az összehasonlításba; a szóközök és a sortörések különbsége nem
 számít.
 
-**Fájltípusok.** A feltöltés most `.txt` és `.md` fájlt fogad. A valós cél a PDF és a Word (`.docx`) önéletrajz;
-ehhez a szövegkinyerés hiányzik, a feldolgozás többi része nem változna. Ez a továbbfejlesztés része (README,
-„Továbbfejlesztés”).
+**Fájltípusok.** A felület feltöltője most `.txt` és `.md` fájlt fogad. A valós cél a PDF és a Word (`.docx`)
+önéletrajz. Az API szöveges PDF-et már olvas (legfeljebb 2 MB és 5 oldal, OCR nélkül), de a felület ezt még nem
+kínálja fel; a Word szövegkinyerése hiányzik. Ez a továbbfejlesztés része (README, „Továbbfejlesztés”).
 
 ### Forgatókönyv
 

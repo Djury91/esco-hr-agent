@@ -249,6 +249,20 @@ A `hybrid_retrieve` három listát fúzionál: BM25 a magyar és az angol címk�
 beágyazóval a Qdrantban. A `grade` **determinisztikus**: pontos címkeegyezés, vagy a sűrű koszinusz
 küszöbe dönt, nem a modell.
 
+**Önálló ellenőrzés.** Az algráf a fő gráf nélkül is futtatható és mérhető, három szinten:
+
+1. **A visszakeresés, modell nélkül:** `uv run poe eval-retrieval`. A fejlesztéskor félretett
+   lekérdezéseken öt változatot mér (csak BM25, csak sűrű, súlyozatlan és súlyozott RRF, szótövezés
+   nélkül), hit@1/3/5-öt és MRR@10-et Wilson-intervallummal, az
+   `eval/results/retrieval/report.md`-be. Kell hozzá a Qdrant és a beágyazó fájl
+   (`docker compose -f compose.yaml -f compose.dev.yaml up -d qdrant`), modell nem.
+2. **Az algráf egésze, modell és Docker nélkül:** `uv run pytest tests/rag`. A
+   `tests/rag/test_graph.py` a `search_esco` eszközön át futtatja az egész algráfot (a lekérdezés
+   megfogalmazása, a keresés, a minősítés, az újrafogalmazás) egy kis ESCO-mintán, mock modellel.
+3. **A teljes folyamatban:** az értékelés A és B kategóriája a gráfon át méri a foglalkozás-keresést
+   (`uv run poe eval`, [Funkcionális eredmények](#funkcionális-eredmények)). A felület „RAG eredmény”
+   panelje minden keresés kísérleteit, találatait, hasonlóságát és ítéletét mutatja.
+
 ### Az eszközök
 
 | Eszköz | Típus |
@@ -558,7 +572,8 @@ További irányok a mérésekből és a tervből:
 - A `plan` prompt válaszmintájának és példáinak cseréje (a `"job_title": null` alapérték és a „pék”,
   „recepciós” példa), új méréssel, kérdésként megfogalmazott CV-illesztési üzenetekkel is (STATUS Q202).
 - Részleges egyezés a készség-hierarchián, LLM-es minősítő ablációja, a `high` profil mérése (DESIGN 19).
-- PDF és Word (`.docx`) önéletrajz feltöltése. Most `.txt` és `.md` fájlt fogad; a szövegkinyerés után a
-  feldolgozás többi része nem változna.
+- PDF és Word (`.docx`) önéletrajz feltöltése a felületen. Az API szöveges PDF-et már olvas (legfeljebb
+  2 MB és 5 oldal, OCR nélkül), a felület feltöltője viszont csak `.txt` és `.md` fájlt kínál; a Word
+  szövegkinyerése hiányzik. A maszkolástól kezdve a feldolgozás többi része nem változna.
 - Az elküldött időpont lefoglalása a naptárban. A mock naptár nem tudja, hogy egy időpontra már ment meghívó,
   ezért egy új interjú-előkészítés ugyanarra az időpontra is írhat levelet.

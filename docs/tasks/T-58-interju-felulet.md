@@ -112,3 +112,7 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
     gombok alatt rajzol. A csevegés ugyanúgy mutatja, mint eddig.
   - **AC-9:** a `docs/kiprobalas.md` 6–11. forgatókönyve, a README „Továbbfejlesztés” két új ponttal (PDF/Word, az
     időpont lefoglalása), a DESIGN 11.2 egy mondattal.
+- 2026-12-17 21:25, vezénylő (Q205): a README „A RAG-algráf” szakasza az önálló ellenőrzés három szintjével. Egy
+  pontatlanságot javítottam a második kör leírásában: az API szöveges PDF-et már olvas (T-34), csak a felület
+  feltöltője kínál `.txt` és `.md` fájlt (a T-26 a T-34 előtt készült); a README „Továbbfejlesztés” és a
+  `docs/kiprobalas.md` 9. forgatókönyve most ezt mondja.
