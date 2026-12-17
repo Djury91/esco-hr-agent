@@ -371,15 +371,16 @@ def test_ac9_no_tabs_when_there_is_no_interview() -> None:
     assert not app.tabs
 
 
-def test_ac9_the_list_is_read_on_request_and_not_on_every_run() -> None:
+def test_ac9_the_list_is_read_when_the_page_opens_and_not_on_every_run() -> None:
     api = api_with(outbox=[outbox_entry(1), outbox_entry(2, "Másik tárgy")])
     app = open_page(api)
 
-    assert not api.sent("GET", "/v1/outbox")
-    assert "A lista még nincs betöltve." in values(app.text)
+    assert len(api.sent("GET", "/v1/outbox")) == 1  # at open (T-58 AC-10)
+    app.run()
+    assert len(api.sent("GET", "/v1/outbox")) == 1  # a redraw does not read it again
     refresh_button(app).click().run()
 
-    assert len(api.sent("GET", "/v1/outbox")) == 1
+    assert len(api.sent("GET", "/v1/outbox")) == 2
     shown = values(app.text)
     assert any(
         "Meghívó interjúra: szakács" in t and "2026. december 22., kedd 10:00–11:00" in t
@@ -413,10 +414,11 @@ def test_ac9_the_list_is_read_again_after_a_letter_was_sent() -> None:
     sent = interview_view(sent_at="2026-12-15T10:00:00+01:00")
     api.messages.append([final_with_interview(sent, "Elküldtem.")])
     app = open_page(api)
+    read_at_open = len(api.sent("GET", "/v1/outbox"))
 
     named(app, "Interjú előkészítése").click().run()
 
-    assert len(api.sent("GET", "/v1/outbox")) == 1
+    assert len(api.sent("GET", "/v1/outbox")) == read_at_open + 1
     assert any("Meghívó interjúra: szakács" in t for t in values(app.text))
 
 

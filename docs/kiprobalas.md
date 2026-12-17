@@ -350,8 +350,8 @@ valódi levelezőbe).
   mindegyik külön dobozban. Alatta a „Jóváhagyás” rész: a címzett és a tárgy egy dobozban, az „Ellenőrzött
   időpont:” egy másikban, alattuk a levél szövege egy szerkeszthető mezőben („A levél szövege (szerkeszthető)”),
   legalul a „Jóváhagyom és elküldöm” és az „Elutasítom” gomb.
-- **A „Kimenő levelek (mock)” fülön** az elküldött levelek listája. A lista küldés után magától frissül; a „Lista
-  frissítése” gomb csak tartalék. A lista a levél tárgyát, időpontját, a címzett helyettesítőjét és a küldés idejét
+- **A „Kimenő levelek (mock)” fülön** az elküldött levelek listája. A lista az oldal megnyitásakor és küldés után
+  magától betöltődik; a „Lista frissítése” gomb csak tartalék. A lista a levél tárgyát, időpontját, a címzett helyettesítőjét és a küldés idejét
   mutatja; a levél szövegét és a címet szándékosan nem (adatvédelem).
 
 **Az ellenőrzött időpont.** A levél „Időpont:” sorát a kód írja a naptárakból, és nem engedi átírni. A levél többi
@@ -605,7 +605,8 @@ Forgatókönyv: Mock mód jelzéssel
   vagy más naptárakkal, hosszal az „Interjú-beállítások” részben (6. forgatókönyv, „Másik időpont”).
 - **Mi történik egy gombnyomás után a levélnél?** Az eredmény a gombok alatt áll, és a csevegésben is.
 - **Hol látom az elküldött levelet?** A csevegés alatti fülsorban, az „Interjú” mellett, a „Kimenő levelek (mock)”
-  fülön. A lista küldés után magától frissül. A levél szövegét és a címet a lista szándékosan nem mutatja.
+  fülön. A lista az oldal megnyitásakor és küldés után magától betöltődik. A levél szövegét és a címet a lista
+  szándékosan nem mutatja. A postaláda közös: a korábbi munkamenetek levelei is benne vannak.
 - **Mit mutat a „RAG eredmény” panel?** Hogy a válasz mögött milyen keresések futottak az ESCO-adatban, milyen
   találatokkal (a hasonlóság nem valószínűség), és hogy a rendszer elfogadta-e a találatot. A CV-k kifejezéseinek
   keresései egy összecsukott táblában vannak; az első oszlop mondja meg, melyik jelölté a kifejezés.

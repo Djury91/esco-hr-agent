@@ -290,3 +290,34 @@ def test_t58_the_error_of_another_request_stays_out_of_the_tab_of_the_letter() -
 
     assert plain("A szolgáltatás átmenetileg nem elérhető.") in values(app.error)
     assert not values(interview_tab(app).error)
+
+
+# --- AC-10: the outbox is read when the page opens ------------------------------------------------
+
+
+def outbox_tab(app: AppTest) -> Any:
+    (tab,) = [tab for tab in app.tabs if tab.label == "Kimenő levelek (mock)"]
+    return tab
+
+
+def test_t58_the_outbox_lists_the_letters_when_the_page_opens() -> None:
+    api = api_with(outbox=[outbox_entry(1)])
+
+    app = open_page(api)
+
+    assert any("Meghívó interjúra: szakács" in t for t in values(outbox_tab(app).text))
+    assert "A lista még nincs betöltve." not in values(outbox_tab(app).text)
+    assert len(api.sent("GET", "/v1/outbox")) == 1
+
+
+def test_t58_a_failed_first_read_is_said_once_and_the_button_tries_again() -> None:
+    api = api_with(outbox=detail(503, "A kimenő levelek listája most nem olvasható."))
+    app = open_page(api)
+    app.run()
+
+    assert plain("A kimenő levelek listája most nem olvasható.") in values(outbox_tab(app).error)
+    assert len(api.sent("GET", "/v1/outbox")) == 1  # not again on every redraw
+    api.outbox = [outbox_entry(1)]
+    refresh_button(app).click().run()
+
+    assert any("Meghívó interjúra: szakács" in t for t in values(outbox_tab(app).text))

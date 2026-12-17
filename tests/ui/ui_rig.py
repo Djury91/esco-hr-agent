@@ -290,7 +290,8 @@ class FakeApi:
     saves: deque[Handler | httpx.Response | dict[str, Any]] = field(default_factory=deque)
     masked: dict[str, dict[str, Any]] = field(default_factory=dict)
     interviewers: list[str] | None = None
-    outbox: Handler | httpx.Response | list[dict[str, Any]] | None = None
+    # an empty outbox, as on a new server; `None` makes the list fail (the page reads it at open)
+    outbox: Handler | httpx.Response | list[dict[str, Any]] | None = field(default_factory=list)
     requests: list[Recorded] = field(default_factory=list)
     uploaded: int = 0
     sleeps: list[float] = field(default_factory=list)

@@ -204,20 +204,22 @@ def test_q136_a_longer_draft_is_never_cut_by_the_box() -> None:
 def test_q136_a_broken_stream_after_approve_reads_the_outbox_again() -> None:
     api, app = asking()
     api.resumes.append([node_start("approve_and_send")])  # no final: the line broke
+    read_at_open = len(api.sent("GET", "/v1/outbox"))  # the page reads it at open (T-58)
 
     button(app, APPROVE).click().run()
 
     assert not app.exception
-    assert len(api.sent("GET", "/v1/outbox")) == 1
+    assert len(api.sent("GET", "/v1/outbox")) == read_at_open + 1
 
 
 def test_q136_a_reject_that_breaks_does_not_read_the_outbox() -> None:
     api, app = asking()
     api.resumes.append([node_start("approve_and_send")])
+    read_at_open = len(api.sent("GET", "/v1/outbox"))  # the page reads it at open (T-58)
 
     button(app, REJECT).click().run()
 
-    assert not api.sent("GET", "/v1/outbox")
+    assert len(api.sent("GET", "/v1/outbox")) == read_at_open
 
 
 # --- AC-2: what a click sends --------------------------------------------------------------------

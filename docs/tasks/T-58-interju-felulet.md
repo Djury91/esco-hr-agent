@@ -27,6 +27,7 @@ kódjával, a T-56 és a T-57 még nincs a felületen). A 4. forgatókönyvben n
 | 7 | A kipróbálási leírás legyen magyarázatból és Given–When–Then (Cucumber) lépésekből álló | Felhasználói kérés. |
 | 8 | (6. forgatókönyv, második kör) Az átírt „Időpont:” sorral a „Jóváhagyom és elküldöm” után „nem történik semmi” | Az API elutasítja (422), és a felület ki is írja, de csak a csevegés alatt, a lap tetején; az „Interjú” fül gombjai messze vannak tőle. |
 | 9 | Elutasítás után nem jelenik meg „A meghívót nem küldtem el.” | Ugyanaz: a válasz a csevegésbe kerül, a gomb mellé nem. |
+| 11 | (mock mód) A kimenő levelek listája megnyitáskor üres, és csak egy küldés után jelenik meg az összes levél | A T-36 szerint a lista csak a gombra vagy küldés után töltődik be; a felhasználó azt kéri, hogy előre betöltődjön. |
 | 10 | A 7–11. forgatókönyv leírása pontatlan: a feladaton kívüli kérésnél a „Tervezés” lefut; új munkamenetnél a kimenő levelek listája nem változik látványosan, az interjú-beállítások egy része megmarad; a PDF/Word feltöltés hiányzik | A leírás nem mondta ki, mi a helyes viselkedés. |
 
 A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát felkészítő anyagába kerül (nem a repóba).
@@ -47,6 +48,8 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
 - **A minta leírása** („Zsigmond Tünde, könyvelő”) kimondja, mit jelent a hossz.
 - **A levélről hozott döntés eredménye** (az API elutasító oka vagy a futás válasza) a gombok alatt is megjelenik,
   az „Interjú” fülön, nem csak a csevegésben; a következő kérés eltünteti. Más kérés hibája nem kerül a fülre.
+- **A kimenő levelek listája** az oldal megnyitásakor egyszer betöltődik (és küldés után újra); egy sikertelen
+  olvasást nem ismétel minden újrarajzoláskor, csak a gomb.
 - **A `docs/kiprobalas.md`:** minden forgatókönyv egy magyarázatból és egy Gherkin-blokkból áll (`# language: hu`:
   Adott = Given, Amikor = When, Akkor = Then, És = And). A „Gyakori kérdések” a hosszú CV-vel, a tokenekkel, a levél
   mezőjével és a kimenő levelekkel bővül.
@@ -75,6 +78,10 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
   másik időpont kérése, a mock naptár korlátja, a „Tervezés” a feladaton kívüli kérésnél, a fájltípusok, az új
   munkamenet hatása a kimenő levelekre és a beállításokra. A README „Továbbfejlesztés” a PDF/Word feltöltéssel és
   az időpont lefoglalásával bővül.
+- **AC-10:** A kimenő levelek listája az oldal megnyitásakor kattintás nélkül betöltődik, egy újrarajzolás nem
+  olvassa újra; egy sikertelen első olvasás hibát mutat a fülön, és nem ismétlődik, a „Lista frissítése” újra
+  próbálja (`test_t58_the_outbox_lists_the_letters_when_the_page_opens`,
+  `test_t58_a_failed_first_read_is_said_once_and_the_button_tries_again`).
 
 ## Napló
 
@@ -116,3 +123,12 @@ A hosszú CV és a token-számok elméleti magyarázata a felhasználó privát 
   pontatlanságot javítottam a második kör leírásában: az API szöveges PDF-et már olvas (T-34), csak a felület
   feltöltője kínál `.txt` és `.md` fájlt (a T-26 a T-34 előtt készült); a README „Továbbfejlesztés” és a
   `docs/kiprobalas.md` 9. forgatókönyve most ezt mondja.
+- 2026-12-17 22:00, vezénylő (AC-10, a felhasználó észrevétele a mock módban: a kimenő levelek listája megnyitáskor
+  üres):
+  - **Teszt előbb:** 2 új teszt és a T-36 AC-9 egy átírt tesztje bukott a javítás előtt.
+  - **Szándékosan átírt régi tesztek** (a viselkedés a felhasználó kérésére változott): a T-36 AC-9 tesztje eddig azt
+    rögzítette, hogy a lista csak kérésre töltődik be; most azt, hogy megnyitáskor egyszer, és egy újrarajzolás nem
+    olvassa újra. A küldés utáni és az elutasítás utáni olvasást mérő három teszt (T-36 AC-9, Q136) a megnyitáskori
+    olvasáshoz képest számol. A hamis API alapból üres postaládát ad (`[]`); a `None` továbbra is hibát jelent.
+  - **A javítás:** `interview._outbox_due`: a lista akkor olvasandó, ha küldés után elavult, vagy még sosem olvasták
+    és nem volt hiba. A `tests/ui` 573 passed.

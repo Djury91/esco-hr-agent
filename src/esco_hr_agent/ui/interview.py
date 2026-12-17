@@ -3,7 +3,8 @@
 Three parts. The settings (calendars, length, up to five highlighted skills, the candidate) are in
 the sidebar and go out with the "Interjú előkészítése" button only. The sheet shows what the run
 prepared: the confirmed day, the offered times, the questions with their source, and the open
-approval. The outbox tab lists the letters that were "sent" (a mock: nothing leaves the machine).
+approval. The outbox tab lists the letters that were "sent" (a mock: nothing leaves the machine); it
+is read when the page opens and again after a send.
 
 The page decides nothing here. The names of the calendars come from `GET /v1/interviewers`, the
 times and questions from the payload, and the outbox from `GET /v1/outbox`; every foreign string is
@@ -164,7 +165,7 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
     sheet = open_sheet(data)
     if FEATURE not in info.features and sheet is None:
         return
-    if data.outbox_stale and not data.busy:
+    if _outbox_due(data) and not data.busy:
         load_outbox(client, data)
     st.divider()
     sheet_tab, outbox_tab = st.tabs([texts.INTERVIEW_TAB, texts.OUTBOX_TAB], key="interview-tabs")
@@ -177,6 +178,13 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
         _render_decision_note(data)
     with outbox_tab:
         _render_outbox(client, data, enabled)
+
+
+def _outbox_due(data: UiData) -> bool:
+    """The list is read when the page opens (T-58) and after a letter may have gone; a failed read
+    is not repeated on every redraw: the button tries again."""
+    never_read = data.outbox is None and data.outbox_problem is None
+    return data.outbox_stale or never_read
 
 
 def open_sheet(data: UiData) -> dict[str, Any] | None:
