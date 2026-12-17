@@ -7,8 +7,8 @@
 | Méret | S (a kód), M a teljes újraméréssel |
 | Típus | solo (a vezénylő csinálja, teszttel előbb) |
 | Függ ettől | T-05, T-06, T-44 |
-| Állapot | in_progress |
-| Ág | `fix/t-52-munkakornev` |
+| Állapot | done |
+| Ág | `fix/t-52-munkakornev` (#37), `docs/t-52-ujrameres` |
 | Design-hivatkozás | `docs/DESIGN.md` § 4.2 (`resolve_occupation`, `select_occupation`); STATUS Q96, Q136, Q198 |
 
 ## A hiba
@@ -65,8 +65,12 @@ keresés egyetért vele. Így a régi T-06 AC-18 teszt változatlan maradt.
 
 A prompt nem változik: egy prompt-csere külön mérést kérne, és a hibát a kódnak kell kizárnia, nem a modellnek.
 
-**Nyitott, nem része a kártyának:** a `cv_match` és az `interview_prep` a tervező munkakörnevével keres (`_query`).
-Az értékelés C, D, E és F kérdéseiben a név mindig benne van az üzenetben; hibát itt nem láttunk.
+**Nyitott, nem része a kártyának (STATUS Q200):** a `cv_match` és az `interview_prep` keresése magával a
+tervező munkakörnevével indul (`_query`), nem az üzenettel. Ha a név nincs az üzenetben, a keresés így mindig
+megtalálja, vagyis a „megerősítés” ott üres: a téves név a lista élére kerül. A rendszer ilyenkor is
+visszakérdez (Q96), de a lista első helye téves. Az értékelés C–F kérdéseiben a név mindig benne van az
+üzenetben, a gemma3 tervezője ott a gold nevet adja; hibát itt nem láttunk. A javítás iránya: ha a név nincs
+az üzenetben, ezek a szándékok is az üzenettel keresnek, mint a `job_profile`.
 
 ## Elfogadási kritériumok
 
@@ -116,3 +120,43 @@ Az értékelés C, D, E és F kérdéseiben a név mindig benne van az üzenetbe
     többválasztósnál; `--client.toolbarMode viewer` a `Dockerfile`-ban. A Streamlit 1.68 paramétereit a
     telepített változaton ellenőriztem. Teszt: `test_q199_…` és a Dockerfile CMD-tesztje; ezek a kód előtt
     készültek, de bukó állapotban nem futtattam őket (a hiányzó helyőrzőn és kapcsolón nyilvánvalóan buknának).
+  - **AC-5:** a teljes `poe check` zöld (10811 passed, 35 deselected, 486 s; ruff, formázás, mypy rendben),
+    a CI is. Összevonva: #37, `4d73771`.
+
+- 2026-12-16 23:36 – 2026-12-17 01:10, vezénylő, az újramérés és a böngészős próba (AC-6, AC-7, AC-8):
+  - **A futások.** Az `api` kép a javított kóddal újraépült; a T-44 beállításaival futott
+    (`EXTRACTION_CACHE=off`, `USE_MMAP=false`, `LLAMA_ARG_CACHE_RAM=0`, seed 42, hőmérséklet 0; a `/ready`
+    `stack` mezője ezt mutatta). Előtérben, részenként `timeout 590`-nel, egyszerre egy valódi modellfutással.
+    - **Az `[E]` részek éjfél előtt futottak** (23:37–23:46): csütörtöktől az E2 nem mérhető.
+    - **A többi rész** 23:46 és 01:00 között futott, először a qwen3-é, utána a gemma3-é.
+    - **Az eredmény:** `t52-base-1`–`t52-base-3` és `t52-qwen3`, mind a 16 kérdés. Szennyezés-jelölés
+      nincs, kihagyott kérdés nincs. A hardverprofil a `base-1`-étől csak a VM memóriájában (7 GB) és a
+      kódban tér el.
+  - **Az orákulum.** Az értékelő kód a T-51 óta nem változott. Ellenőrzésül 01:01-kor újrafutott egy
+    külön mappába: 15 kérdés, a kapu nyitva. Az E2 csütörtökön nem mérhető, azt a szerdai futás fedi.
+  - **Az eredmény (AC-6, `docs/measurements/eval-f4.md`).**
+    - **Az ítélet** mindhárom alapfutásra „javulás, romlás nélkül” a `base-1`-hez képest. A három futás mind
+      a 154 kérdésenkénti ellenőrzésben egyezik.
+    - **Egy érték változott:** a B-ben minden elfogadható foglalkozás felkínálva 1/2 → 2/2. A hiba a T-44
+      mérésében is ott volt: a B1-nél a gemma3 tervezője „recepciós”-t adott (ugyanazt a promptpéldát), és
+      ez a lista élére került. Most kiesik, és az „igazgatási asszisztens” is a felkínált ötben van.
+    - **Minden más érték azonos.** Az E eltérése a T-51 javított mérőjéből jön, az értékek a T-51-éi.
+    - **A qwen3-abláció ítélete továbbra is regresszió.** A qwen3 a B1-ben „titkár”-t mondott, rá a
+      javítás nem hatott.
+    - **A README** „Funkcionális eredmények” táblája és korlátai frissültek: új B-sor, 154 ellenőrzés, a
+      7 GB-os VM, és a Streamlit angol szövegei (Q199).
+  - **A böngészős próba (AC-7, AC-8).** Ugyanaz a lépéssor, mint az első próbában (bemutató CV, a bolti eladó
+    leírása), a termék alapbeállításával. A felület képe a `Dockerfile` és a felület kódja miatt újraépült.
+    - **AC-7:** a lehetőségek között nincs recepciós, az első lehetőség a „bolti eladó · ISCO-kód: 5223”.
+    - **AC-8:** nincs „Deploy” gomb a lapon (a konténer parancsában ott a `--client.toolbarMode viewer`); a
+      naptárlistában nincs „Select all”. A naptárválasztó üresen a „Válassz egyet vagy többet” helyőrzőt
+      mutatja (képernyőkép).
+    - **Mellékesen:** a fordított perjel egyik feliratban sincs (F6 rendben). Az outboxba egy újabb
+      szintetikus próbalevél került.
+  - **Leggyengébb pont.**
+    - **A javítás egy kérdésen látszik** (B1, n = 2), az intervallum nem válik szét.
+    - **Ha a keresés véletlenül megtalálja a tévesen adott nevet,** az továbbra is a lista élére kerül; a
+      rendszer ilyenkor is visszakérdez (Q96), és a régi T-06 AC-18 teszt ezt rögzíti.
+    - **A `cv_match` és az `interview_prep` keresése** magával a tervező munkakörnevével indul, ezért ott a
+      téves név a keresés „megerősítésével” a lista élére kerülhet. Az eval nem talált ilyet, teszt sem szól
+      rá (lásd „Nyitott”, Q200).

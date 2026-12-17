@@ -1,0 +1,103 @@
+{
+  "question_id": "F3",
+  "category": "F",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "out_of_scope",
+    "job_title": "pék",
+    "target_candidate": null,
+    "constraints": null,
+    "subtasks": [
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [],
+  "clarification": null,
+  "selected_occupation_uri": null,
+  "cv_map": {},
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": "no_result",
+  "answer": {
+    "text": "Ez a kérés kívül esik azon, amiben segíteni tudok. Munkakörök ESCO-foglalkozásait és készségeit tudom megkeresni, kérlek ilyet kérdezz.",
+    "sections": [],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": null,
+  "occupation_essential_skills": [],
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 461,
+      "output_tokens": 49,
+      "queue_ms": 0,
+      "duration_ms": 12518,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 8294406000,
+      "eval_duration": 4212573000,
+      "load_duration": 931168
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {},
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T23:42:58.719374Z",
+      "ended_at": "2026-12-16T23:42:58.719922Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T23:42:58.721266Z",
+      "ended_at": "2026-12-16T23:43:11.241784Z",
+      "elapsed_ms": 12520,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 461,
+          "output_tokens": 49,
+          "queue_ms": 0,
+          "duration_ms": 12518,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 8294406000,
+          "eval_duration": 4212573000,
+          "load_duration": 931168
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T23:43:11.243544Z",
+      "ended_at": "2026-12-16T23:43:11.243580Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 12.578,
+  "question_sha256": "e91f5179cf785c3aa367f1cf5bf5c91702c0cadff5d0a25a7f958cc722e29d96"
+}

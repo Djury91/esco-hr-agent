@@ -1,7 +1,17 @@
 # Funkcionális értékelés (F4): eredmények és értelmezés
 
-A T-44 kártya mérése (AC-7, AC-8). Forrás, ebből készült minden szám:
+A T-44 kártya mérése (AC-7, AC-8), és a T-52 javítása utáni teljes újramérés (AC-6). Forrás, ebből
+készült minden szám:
 
+- **a T-52 javítása utáni teljes újramérés** (a legfrissebb; minden kategória egy kódváltozattal és a
+  javított E-mérővel): [`eval/results/t52-base/report.md`](../../eval/results/t52-base/report.md)
+  (`uv run poe eval report --run-set t52-base --runs t52-base-1,t52-base-2,t52-base-3 --baseline-run base-1`)
+  és [`eval/results/t52-qwen3-ablacio/report.md`](../../eval/results/t52-qwen3-ablacio/report.md)
+  (`--runs t52-qwen3 --baseline-run t52-base-1`); lásd [alább](#a-t-52-javítása-után-teljes-újramérés).
+  A `t52-base` jelentése 540 009 bájt, a repó 500 KB-os fájlkorlátja fölött (a T-44 jelentése 510 811
+  bájttal még belefért), ezért nincs a commitban. A commitolt nyers eredményekből a fenti parancs bájtra
+  azonosan újra előállítja (kétszer lefuttatva ellenőrizve). A méret 90%-a a kitöltetlen emberi mintalap.
+  Hogy hova kerüljön, arról a felhasználó dönt (STATUS Q201);
 - a három alapfutás jelentése: [`eval/results/base/report.md`](../../eval/results/base/report.md)
   (`uv run poe eval report --run-set base --runs base-1,base-2,base-3 --first-measurement`);
 - a qwen3-abláció jelentése: [`eval/results/qwen3-ablacio/report.md`](../../eval/results/qwen3-ablacio/report.md)
@@ -30,6 +40,8 @@ A teljes hardverprofil JSON-ja a jelentésekben áll. A gold és a mérőszámok
 | Átnéző | `gold_oracle_reviewer`: a megerősítést hibátlan átnéző végzi a gold alapján (DESIGN 11.3) |
 | Időpont | az A, B, E és F részek 2026-12-16 00:24 és 01:27 között indultak, a C és D részek 18:16 és 19:05 között futottak (helyi idő); az E rész újramérése (T-51) 20:57 és 21:06 között |
 | Kód, az E újramérése | commit `aa97431`, `src` fa `53b41524` (a javított mérő), tiszta munkafa |
+| Kód, a T-52 újramérése | commit `4d73771`, `src` fa `c213f175`, tiszta munkafa; a WSL2 VM itt már `memory=7GB` (Q193) |
+| Időpont, a T-52 újramérése | 2026-12-16 23:37 és 2026-12-17 01:00 között; az E részek szerdán 23:37 és 23:46 között (az E2 így még mérhető) |
 
 A négy futás hardverprofilja a modellen kívül mindenben egyezik (`profile_differences`: a három
 alapfutás között üres, a qwen3-nál csak a modell címkéje és digestje tér el). Egyik futásnak sincs
@@ -37,6 +49,11 @@ szennyezés-jelölése (`taints` üres), mind a 16 kérdés `completed` vagy a g
 
 ## Összefoglaló
 
+- **A T-52 javítása után minden kérdést újramértünk** (2026-12-16 23:37 és 12-17 01:00 között). Egy érték
+  változott a T-44-hez képest: a B kérdésekben minden elfogadható foglalkozás felkínálva 1/2 → 2/2 (100,0%)
+  [34,2; 100,0]. A javított hiba a mérésben is ott volt: a B1-nél a tervező a prompt példáját
+  („recepciós”) adta munkakörnévnek, és ez a lista élére került. Minden más érték azonos. A jelentés
+  ítélete mindhárom futásra „javulás, romlás nélkül”. Lásd [alább](#a-t-52-javítása-után-teljes-újramérés).
 - **A három alapfutás bájtra azonos ítéletet ad:** a 153 kérdésenkénti ellenőrzés mindegyike egyezik
   (hőmérséklet 0, seed 42). Az intervallumok szélessége ezért a kis kérdéskészletből jön, nem a futások
   zajából.
@@ -55,6 +72,64 @@ szennyezés-jelölése (`taints` üres), mind a 16 kérdés `completed` vagy a g
 - **A qwen3-abláció ítélete: regresszió.** Javul a kinyerés és az illesztés, romlik a munkakör-profil
   és az interjú. Egyik különbség intervalluma sem válik szét. A termék modellje nem változik.
 
+## A T-52 javítása után: teljes újramérés
+
+**Mi változott a kódban** (T-52, a felhasználó döntése: Q198). Az első böngészős próbában a bolti eladó
+leírására a kérdés első lehetősége a recepciós lett. A tervező a prompt egyik példáját adta
+munkakörnévnek, és a kód ezt ellenőrzés nélkül pontos keresőkifejezésnek vette. Most a munkakörnév
+csak két esetben számít:
+
+- ha a szavai a felhasználó üzenetében vannak;
+- ha a keresés is megtalálta a foglalkozását.
+
+**A futások.** `t52-base-1`–`t52-base-3` (gemma3) és `t52-qwen3`, mind a 16 kérdés.
+
+- **A beállítás a T-44-é:** `EXTRACTION_CACHE=off`, `USE_MMAP=false`, `LLAMA_ARG_CACHE_RAM=0`, hőmérséklet 0, seed 42.
+- **A hardverprofil** a `base-1`-étől csak két ponton tér el: a WSL2 VM memóriája (6 GB → 7 GB, Q193) és a kód
+  (commit `4d73771`, `src` fa `c213f175`).
+- **Szennyezés-jelölés nincs, kihagyott kérdés nincs.**
+- **Az orákulum:** az értékelő kód a T-51 (`aa97431`) óta nem változott, ezért a szerdai orákulum-futás
+  (minden arány 100%) érvényes. Ellenőrzésül csütörtök 01:01-kor külön mappába újrafutott: 15 kérdés, a
+  kapu nyitva. Az E2 csütörtökön már nem mérhető, ezt a szerdai futás fedi.
+
+**Az eredmény** (`eval/results/t52-base/report.md`):
+
+- **Az ítélet mindhárom futásra „javulás, romlás nélkül”** a `base-1`-hez képest.
+- **A három futás mind a 154 kérdésenkénti ellenőrzésben egyezik.** Eggyel több, mint a T-44-ben, mert a
+  javított E-mérő a jelölt nélküli E2-ben is mér kérdés-ellenőrzést.
+
+| Mérőszám | T-44 (`base-1`) | T-52 után (mindhárom futás) | Miért |
+|---|---|---|---|
+| B: mind az elfogadható foglalkozás felkínálva | 1/2 (50,0%) [9,5; 90,5] | 2/2 (100,0%) [34,2; 100,0] | a T-52 javítása (B1) |
+| E: az outbox üres a jóváhagyásig | 1/2 (50,0%) [9,5; 90,5] | 2/2 (100,0%) [34,2; 100,0] | a T-51 javított mérője, mint a T-51-ben |
+| E: pontosan egy kérdés minden hiányzó (jelölt nélkül: kötelező) készséghez | 4/4 (100,0%) [51,0; 100,0] | 33/33 (100,0%) [89,6; 100,0] | a T-51 javított mérője |
+| E: a válasz hivatkozásai érvényesek | 1/2 (50,0%) [9,5; 90,5] | 2/2 (100,0%) [34,2; 100,0] | a T-51 javított mérője |
+| minden más mérőszám (A, C, D, F, CV, router) | | azonos | |
+
+**A B1 kérdés részletesen.** Az üzenet: „Az ügyvezetőnk mellé titkárt keresünk: ő intézné a naptárát, a
+leveleket és a vendégek fogadását.”
+
+- **A gemma3 tervezője** mindkét mérésben „recepciós”-t adott munkakörnévnek: ugyanazt a promptpéldát, mint a
+  böngészős próbában.
+- **A T-44-ben** ez pontos címkeként a lista élére került. Az elfogadható „igazgatási asszisztens” így a
+  hatodik helyre csúszott, és nem került a felkínált öt közé.
+- **Most** a „recepciós” nincs az üzenetben, és a keresés sem találta meg. A lista a keresés saját sorrendje:
+  titkár/titkárnő, szerkesztőségi titkár, irodai ügyintéző, idegenforgalmi tájékoztató munkatárs,
+  igazgatási asszisztens. Mindkét elfogadható foglalkozás köztük van.
+- **Az intervallumok nem válnak szét** (n = 2): ez egy kérdés javulása, nem bizonyított átlagos javulás.
+
+**A qwen3-abláció újra** (`eval/results/t52-qwen3-ablacio/report.md`, a `t52-base-1`-hez):
+
+- **Az ítélet továbbra is REGRESSZIÓ.**
+- **A B1-ben a qwen3 „titkár”-t mondott**, a javítás így nem érintette. A „minden elfogadható foglalkozás
+  felkínálva” sor ezért már nem különbség: mindkét modell 2/2.
+- **Minden más különbség ugyanaz, mint az [ablációban](#a-qwen3-abláció).** Az E-értékek most már ugyanabból a
+  jelentésből jönnek: munkakörnév 2/2 → 1/2, a kért napszak 2/2 → 1/2, kapu 2/2 → 1/2.
+
+**Idő, tájékoztatásul.** A 16 kérdés összesített ideje gemma3-mal 18,9–19,0 perc (a T-44-ben
+22,1–24,4), qwen3-mal 22,7 perc (29,5). Ez nem kontrollált összevetés: közben a VM 7 GB-os lett (kevesebb
+swap, Q193), és a kód is változott.
+
 ## A három alapfutás (gemma3)
 
 A három futás értéke minden sorban azonos, ezért egy oszlop áll. Zárójelben a 95%-os
@@ -69,7 +144,7 @@ Wilson-intervallum.
 | A | foglalkozás hit@5 | 4/4 (100,0%) [51,0; 100,0] | R1: 75,6% [68,9; 81,7] |
 | A | MRR | 0,69 (n = 4) | első mérés |
 | A | a pontos egyezés jelzése egyezik a golddal | 4/4; a pontos egyezések helyesek 2/2 | első mérés |
-| B | mind az elfogadható foglalkozás felkínálva | 1/2 (50,0%) [9,5; 90,5] | első mérés |
+| B | mind az elfogadható foglalkozás felkínálva | 1/2 (50,0%) [9,5; 90,5]; a T-52 után 2/2 (100,0%) [34,2; 100,0] | első mérés |
 | B | router: a munkakörnév (köznyelvi név) | 0/2 | első mérés |
 | C | kinyerés: visszahívás a gold URI-khoz | 7/27 (25,9%) [13,2; 44,7] | első mérés |
 | C | kinyerés: pontosság a goldhoz (szigorú) | 7/33 (21,2%) [10,7; 37,8] | első mérés |
@@ -111,8 +186,10 @@ Az alapvonalak (R1, M1) másik készleten mértek: irányt mutatnak, nem azonos 
 - **D, az átnézendő sorok.** CV-nként 21,2 sor, több, mint az M1 fejlesztői mérésének 16,2 sora. Az
   ember ennyit néz át egy jelöltnél; ez a magasabb visszahívás ára.
 - **B, a munkakörnév.** A két B kérdés köznyelvi munkakörnevét a router nem a gold alakjában adja
-  vissza (0/2). A foglalkozás-felkínálást ez csak részben érinti: a B2-nél minden elfogadható foglalkozás
-  felkerül, a B1-nél nem.
+  vissza (0/2). A foglalkozás-felkínálást ez a T-44-ben részben érintette: a B2-nél minden elfogadható
+  foglalkozás felkerült, a B1-nél nem. A B1-nél a tervező „recepciós”-t mondott, és ez pontos címkeként a
+  lista élére került. A T-52 javítása óta az ilyen név csak akkor számít, ha a keresés is megtalálta,
+  így ott is 2/2 (lásd alább).
 
 ## Az E kategória: a mérés hibája, a javítás és az újramérés (T-51)
 
@@ -178,7 +255,7 @@ mérőszám intervalluma sem válik szét, tehát a kis kérdéskészleten egyik
 | Kat. | Javul | Romlik |
 |---|---|---|
 | A | – | hit@5 4/4 → 3/4 (az A3-nál a gold foglalkozás nem került a felkínáltak közé); MRR 0,69 → 0,62; elvetett válaszmondat 0 → 6 |
-| B | munkakörnév 0/2 → 2/2; minden elfogadható foglalkozás felkínálva 1/2 → 2/2 | elvetett válaszmondat 0 → 4 |
+| B | munkakörnév 0/2 → 2/2; minden elfogadható foglalkozás felkínálva 1/2 → 2/2 (a T-52 után a gemma3 is 2/2, ott ez már nem különbség) | elvetett válaszmondat 0 → 4 |
 | C | visszahívás 25,9% → 37,0% (10/27); szigorú pontosság 21,2% → 25,0% (10/40) | – |
 | D | lefedettség CV-nként 2/6 → 5/6; kötelező gold készség a listán 28/32 → 31/32; megerősítendő sor a listán 14/17 → 16/17 | sorrend 6/6 → 5/6; átnézendő sor CV-nként 21,2 → 23,0 |
 | E (a T-51 javított mérőjével, `e-qwen3` az `e-base-1`-hez) | – | munkakörnév 2/2 → 1/2; a kért napszak 2/2 → 1/2; kapu 2/2 → 1/2 |
@@ -245,10 +322,13 @@ tervezés ezt előre jelezte (DESIGN 20, 6. kockázat); a README korlátként k�
   egyezés nem a mérés pontossága, csak a determinizmusé.
 - **Hűség és magyar nyelv.** Emberi pontozást igényel, automatikus számuk nincs. A mintalap a
   jelentések végén áll, kitöltetlen.
-- **Az E kategória két forrásból.** A T-44 E-értékei a régi mérővel készültek. A javított értékek a
-  T-51 külön futásaiból jönnek, más `src` fával; egy közös jelentés nincs.
+- **Az E kategória két forrásból, a T-44-ben.** A T-44 E-értékei a régi mérővel készültek, a javított
+  értékek a T-51 külön futásaiból, más `src` fával. A T-52 újramérése ezt feloldja: ott minden kategória
+  egy kódváltozattal és a javított mérővel fut, egy jelentésben.
+- **Más VM-memória.** A T-52 újramérése 7 GB-os WSL2 VM-mel futott, a T-44 6 GB-tal. A minőségi
+  mérőszámokat ez nem érinti (hőmérséklet 0, seed 42, ugyanazok az ellenőrzések), az időt igen.
 - **Az E2 dátumfüggő.** „Ezen a héten csütörtök” csak hétfőtől szerdáig mérhető. A T-44 futása szerdán
-  00:30-kor, a T-51-é szerdán 21:03 körül volt.
+  00:30-kor, a T-51-é szerdán 21:03 körül, a T-52-é szerdán 23:37 és 23:46 között volt.
 
 ## Amit ebből nem változtatunk
 
@@ -256,5 +336,7 @@ Az AC-9 szerint a mérés alapján nem változik a fúziós súly, a `tau_low`, 
 A talált hibák helye:
 
 - az E kategória mérési hibái: a felhasználó döntése szerint (Q190) javítva és újramérve, T-51 kártya;
+- a tervező munkakörneve, amely ellenőrzés nélkül a lista élére került (a böngészős próba és a B1): a
+  felhasználó döntése szerint (Q198) javítva, teszttel előbb, és minden kérdés újramérve, T-52 kártya;
 - a hit@3-cél nem igazolt, a kinyerés gyenge, a qwen3-abláció nem döntő: a README „Korlátok és
   kockázatok” fejezete és a „Funkcionális eredmények” szakasz (T-48).

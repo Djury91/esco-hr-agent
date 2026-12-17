@@ -1,0 +1,1762 @@
+{
+  "question_id": "C1",
+  "category": "C",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "cv_skills",
+    "job_title": null,
+    "target_candidate": "cv_0d34f80ecd8129bb",
+    "constraints": null,
+    "subtasks": [
+      "A jelölt készségeinek kinyerése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "tortadíszítés",
+      "kind": "skill",
+      "verdict": "insufficient",
+      "attempts": [
+        {
+          "query": {
+            "raw": "tortadíszítés",
+            "hu": "tortadíszítés",
+            "en": "cake decoration"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/f42e294a-0bba-4e90-989a-9b1467170e6f",
+              "label": "lakásdíszítési technikák",
+              "lang": "hu",
+              "cos": 0.83732563
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6a59a529-fd1b-42c6-a723-cceb7c4f7a1d",
+              "label": "erjesztőtartályokat sterilizál",
+              "lang": "hu",
+              "cos": 0.8482188
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a9f69b22-2f4a-4355-9b64-0dbeccc66fc2",
+              "label": "túrót gyárt",
+              "lang": "hu",
+              "cos": 0.84789854
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c74eb35b-f9ed-4a36-b7d8-ef59274385c3",
+              "label": "portörlő eszközöket használ",
+              "lang": "hu",
+              "cos": 0.84246874
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/47ba3c04-2039-42d1-be10-d6325fdfafad",
+              "label": "karbantartja a járólapos burkolatot",
+              "lang": "hu",
+              "cos": 0.8413251
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:54.317748Z",
+          "ended_at": "2026-12-16T22:51:54.317790Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:54.319193Z",
+          "ended_at": "2026-12-16T22:51:54.385506Z",
+          "elapsed_ms": 66,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:54.386165Z",
+          "ended_at": "2026-12-16T22:51:55.321555Z",
+          "elapsed_ms": 935,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "csokoládé temperálás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "csokoládé temperálás",
+            "hu": "csokoládé temperálás",
+            "en": "chocolate tempering"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74",
+              "label": "a csokoládé története",
+              "lang": "hu",
+              "cos": 0.85673994
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85",
+              "label": "elindítja a csokoládéöntő gyártósort",
+              "lang": "hu",
+              "cos": 0.871263
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c71384bb-6799-410b-941c-568f56680a30",
+              "label": "csokoládéfajták",
+              "lang": "hu",
+              "cos": 0.854015
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8a89f107-a773-4b0e-820f-1e83d10cc8ea",
+              "label": "a csokoládé kakaóból való előállításának folyamata",
+              "lang": "hu",
+              "cos": 0.8677232
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/07aa096a-bb4e-4380-b9f2-97fd70da2a82",
+              "label": "üveg temperálása",
+              "lang": "hu",
+              "cos": 0.8561876
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.324005Z",
+          "ended_at": "2026-12-16T22:51:55.324038Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.325037Z",
+          "ended_at": "2026-12-16T22:51:55.352393Z",
+          "elapsed_ms": 27,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.353125Z",
+          "ended_at": "2026-12-16T22:51:55.368049Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "csokoládé öntés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "csokoládé öntés",
+            "hu": "csokoládé öntés",
+            "en": "chocolate pouring"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85",
+              "label": "elindítja a csokoládéöntő gyártósort",
+              "lang": "hu",
+              "cos": 0.8955543
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74",
+              "label": "a csokoládé története",
+              "lang": "hu",
+              "cos": 0.8591547
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c71384bb-6799-410b-941c-568f56680a30",
+              "label": "csokoládéfajták",
+              "lang": "hu",
+              "cos": 0.8521837
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/15d62faf-800d-452a-9b78-11846c4aaae9",
+              "label": "a csokoládé kémiai jellemzői",
+              "lang": "hu",
+              "cos": 0.8514328
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8a89f107-a773-4b0e-820f-1e83d10cc8ea",
+              "label": "a csokoládé kakaóból való előállításának folyamata",
+              "lang": "hu",
+              "cos": 0.8603568
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.370593Z",
+          "ended_at": "2026-12-16T22:51:55.370625Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.371632Z",
+          "ended_at": "2026-12-16T22:51:55.397643Z",
+          "elapsed_ms": 26,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.398393Z",
+          "ended_at": "2026-12-16T22:51:55.411465Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "sütés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "sütés",
+            "hu": "sütés",
+            "en": "baking"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180",
+              "label": "süt",
+              "lang": "hu",
+              "cos": 0.8854634
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f3934441-4bff-4076-9945-e6c51a01c467",
+              "label": "főzési és sütési technikákat alkalmaz",
+              "lang": "hu",
+              "cos": 0.8637566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d6f48dbb-057e-41b2-a59a-d6b86b5aa884",
+              "label": "édestésztát süt különleges alkalmakra",
+              "lang": "hu",
+              "cos": 0.8680114
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/15d5041a-4ff3-4527-ba5c-2445a4fd044a",
+              "label": "elkészíti a sós és édes süteményeket",
+              "lang": "hu",
+              "cos": 0.8668959
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f5d8db86-12fe-4b17-80ee-dc126bab8335",
+              "label": "új sütési‑főzési módszereket kutat",
+              "lang": "hu",
+              "cos": 0.8637225
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.414145Z",
+          "ended_at": "2026-12-16T22:51:55.414175Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.415272Z",
+          "ended_at": "2026-12-16T22:51:55.440501Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.441139Z",
+          "ended_at": "2026-12-16T22:51:55.452570Z",
+          "elapsed_ms": 11,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "receptkészítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "receptkészítés",
+            "hu": "receptkészítés",
+            "en": "recipe development"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff",
+              "label": "a receptúra szerint végzi a munkát",
+              "lang": "hu",
+              "cos": 0.87522423
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c19c5b7d-ce2f-451f-9ae3-59cf823aa490",
+              "label": "új receptúrákat hoz létre",
+              "lang": "hu",
+              "cos": 0.8627173
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/0450f6a4-495e-4484-b11f-84e8c12ac5f9",
+              "label": "sörrecepteket tervez",
+              "lang": "hu",
+              "cos": 0.86287934
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/261de443-57a9-481d-b6ec-c3e136e41789",
+              "label": "recepteket dolgoz ki növényekből készült italokhoz",
+              "lang": "hu",
+              "cos": 0.8709694
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f4a30153-2b27-4c15-82ea-e0216bd0012f",
+              "label": "recepteket állít össze",
+              "lang": "hu",
+              "cos": 0.8742696
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.454840Z",
+          "ended_at": "2026-12-16T22:51:55.454867Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.455825Z",
+          "ended_at": "2026-12-16T22:51:55.478938Z",
+          "elapsed_ms": 23,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.479568Z",
+          "ended_at": "2026-12-16T22:51:55.491664Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "édességek készítése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "édességek készítése",
+            "hu": "édességek készítése",
+            "en": "dessert preparation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5",
+              "label": "egyedi kreatív desszerteket készít",
+              "lang": "hu",
+              "cos": 0.8803618
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a78b60d6-6cde-4da6-9c48-39bc7396ab16",
+              "label": "desszerteket készít",
+              "lang": "hu",
+              "cos": 0.8780907
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/58a98b9f-9030-4bbf-a404-3d4877fd53cd",
+              "label": "csokoládéból édességet készít",
+              "lang": "hu",
+              "cos": 0.88743967
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+              "label": "édességeket gyárt",
+              "lang": "hu",
+              "cos": 0.8835105
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/587530c9-149c-4078-9f64-b58097aea0ae",
+              "label": "édességeket készít",
+              "lang": "hu",
+              "cos": 0.9097779
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.493909Z",
+          "ended_at": "2026-12-16T22:51:55.493938Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.494927Z",
+          "ended_at": "2026-12-16T22:51:55.520050Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.520757Z",
+          "ended_at": "2026-12-16T22:51:55.534405Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "hozzávaló mérés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "hozzávaló mérés",
+            "hu": "hozzávaló mérés",
+            "en": "ingredient measurement"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74",
+              "label": "metrológia",
+              "lang": "hu",
+              "cos": 0.87311375
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/36aa8d72-84b2-4abc-a30b-cdee19363cb3",
+              "label": "a gyártott termékek alkatrészeit méri",
+              "lang": "hu",
+              "cos": 0.8696084
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/ab75d510-ac75-482d-b671-bb3bad741f07",
+              "label": "a munkával kapcsolatos méréseket végez",
+              "lang": "hu",
+              "cos": 0.8734361
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/398304c5-6073-4968-afc7-394fbd837d74",
+              "label": "méri a nyújtott szolgáltatás eredményességét",
+              "lang": "hu",
+              "cos": 0.87816536
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5c0e81b5-9d3d-4933-82f1-9af41ca43407",
+              "label": "pH-értéket mér",
+              "lang": "hu",
+              "cos": 0.87273145
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.536847Z",
+          "ended_at": "2026-12-16T22:51:55.536913Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.537994Z",
+          "ended_at": "2026-12-16T22:51:55.562868Z",
+          "elapsed_ms": 24,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.563519Z",
+          "ended_at": "2026-12-16T22:51:55.577625Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "tésztágyítás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "tésztágyítás",
+            "hu": "tésztágyítás",
+            "en": "dough processing"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405",
+              "label": "tésztát formáz",
+              "lang": "hu",
+              "cos": 0.857195
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+              "label": "pékárut péksüteményt készít",
+              "lang": "hu",
+              "cos": 0.84282917
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e14472b6-6b74-4289-9aa4-903abf58b4f7",
+              "label": "előkészíti a tésztát",
+              "lang": "hu",
+              "cos": 0.8495902
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/35e965e9-4d01-40eb-a6a5-94fa9eb15b15",
+              "label": "kitölti a fadeszkákon a szögek ütötte lyukakat",
+              "lang": "hu",
+              "cos": 0.84419036
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c1436327-d95b-4cb1-9125-40182f87a5d2",
+              "label": "ikráztatási eljárásokat végez",
+              "lang": "hu",
+              "cos": 0.8401282
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.580261Z",
+          "ended_at": "2026-12-16T22:51:55.580292Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.581432Z",
+          "ended_at": "2026-12-16T22:51:55.606543Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.607202Z",
+          "ended_at": "2026-12-16T22:51:55.620074Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ételek csomagolása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ételek csomagolása",
+            "hu": "ételek csomagolása",
+            "en": "food packaging"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a",
+              "label": "megfelelő csomagolóanyagot választ az élelmiszereknek",
+              "lang": "hu",
+              "cos": 0.8944112
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/28e8a23b-0db7-45da-83c7-4ec5a236fe00",
+              "label": "húscsomagoló gépet kezel",
+              "lang": "hu",
+              "cos": 0.8754488
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/60d2cd1f-e1ab-436a-8909-24cb5366b767",
+              "label": "csomagolás céljára palackokat ellenőriz",
+              "lang": "hu",
+              "cos": 0.87191725
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b8ac179c-4a29-4467-9177-031daf1321d6",
+              "label": "csomagolástervezés",
+              "lang": "hu",
+              "cos": 0.86843634
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16",
+              "label": "csomagolási funkciók",
+              "lang": "hu",
+              "cos": 0.8574919
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.622532Z",
+          "ended_at": "2026-12-16T22:51:55.622580Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.623714Z",
+          "ended_at": "2026-12-16T22:51:55.649958Z",
+          "elapsed_ms": 26,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.650718Z",
+          "ended_at": "2026-12-16T22:51:55.665786Z",
+          "elapsed_ms": 15,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "munkahely tisztítása",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "munkahely tisztítása",
+            "hu": "munkahely tisztítása",
+            "en": "workplace hygiene"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+              "label": "munkahelyi higiénia",
+              "lang": "hu",
+              "cos": 0.89224684
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a276b1ad-c0b7-4b33-899c-0fbfcdbe0eee",
+              "label": "5S módszertan",
+              "lang": "hu",
+              "cos": 0.8728539
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a2249281-9c3b-4a1a-95ef-23090fc5608e",
+              "label": "felügyeli a berendezések tisztítását",
+              "lang": "hu",
+              "cos": 0.8734863
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d3a0f1fd-3a6e-452c-84a2-dc594b403a18",
+              "label": "felméri a munkahelyi ergonómiát",
+              "lang": "hu",
+              "cos": 0.8366663303055399
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5598739b-6718-4cff-8402-91d7f65b1505",
+              "label": "tisztán tartja a munkaterületet",
+              "lang": "hu",
+              "cos": 0.8817595
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.668462Z",
+          "ended_at": "2026-12-16T22:51:55.668492Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.669532Z",
+          "ended_at": "2026-12-16T22:51:55.712797Z",
+          "elapsed_ms": 43,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.713539Z",
+          "ended_at": "2026-12-16T22:51:55.729857Z",
+          "elapsed_ms": 16,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "péksütemény szolgáltatás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "péksütemény szolgáltatás",
+            "hu": "péksütemény szolgáltatás",
+            "en": "catering service"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+              "label": "pékárut péksüteményt készít",
+              "lang": "hu",
+              "cos": 0.8656986
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085",
+              "label": "süteményeket díszít különleges alkalmakra",
+              "lang": "hu",
+              "cos": 0.8466972
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+              "label": "édességeket gyárt",
+              "lang": "hu",
+              "cos": 0.8437214
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/10411953-14de-40b2-b959-809605113a75",
+              "label": "felügyeli a mosodai szolgáltatást",
+              "lang": "hu",
+              "cos": 0.83559334
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a487b459-92be-4946-825e-4a8b7fd2930e",
+              "label": "tagsági szolgáltatást nyújt",
+              "lang": "hu",
+              "cos": 0.83368933
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.732507Z",
+          "ended_at": "2026-12-16T22:51:55.732535Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.733607Z",
+          "ended_at": "2026-12-16T22:51:55.759546Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.760253Z",
+          "ended_at": "2026-12-16T22:51:55.774363Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "péksütemény segéd",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "péksütemény segéd",
+            "hu": "péksütemény segéd",
+            "en": "bakery assistant"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+              "label": "pékárut péksüteményt készít",
+              "lang": "hu",
+              "cos": 0.8547899
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085",
+              "label": "süteményeket díszít különleges alkalmakra",
+              "lang": "hu",
+              "cos": 0.8499383
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+              "label": "édességeket gyárt",
+              "lang": "hu",
+              "cos": 0.844617
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/77250067-81bd-4e18-865e-2be6ca26c8a8",
+              "label": "sütödei kemencéket kezel",
+              "lang": "hu",
+              "cos": 0.83660364
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/ce37e233-64c4-4b48-a09a-04ec08fb9740",
+              "label": "gondoskodik a sütödei berendezések helyes használatáról",
+              "lang": "hu",
+              "cos": 0.83552957
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.776704Z",
+          "ended_at": "2026-12-16T22:51:55.776731Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.777762Z",
+          "ended_at": "2026-12-16T22:51:55.801000Z",
+          "elapsed_ms": 23,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.801630Z",
+          "ended_at": "2026-12-16T22:51:55.815089Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "cukrász munkálatok",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "cukrász munkálatok",
+            "hu": "cukrász munkálatok",
+            "en": "pastry skills"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+              "label": "édességeket gyárt",
+              "lang": "hu",
+              "cos": 0.859395
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/15d5041a-4ff3-4527-ba5c-2445a4fd044a",
+              "label": "elkészíti a sós és édes süteményeket",
+              "lang": "hu",
+              "cos": 0.856566
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d6f48dbb-057e-41b2-a59a-d6b86b5aa884",
+              "label": "édestésztát süt különleges alkalmakra",
+              "lang": "hu",
+              "cos": 0.8536924
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4c9746f4-3a75-48a0-b0d2-99e14aff2ddc",
+              "label": "cukorfinomító gépet vezérel",
+              "lang": "hu",
+              "cos": 0.86314195
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37",
+              "label": "cukrászati termékek kezelésével kapcsolatban tanácsot ad a vásárlóknak",
+              "lang": "hu",
+              "cos": 0.8609916
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.817551Z",
+          "ended_at": "2026-12-16T22:51:55.817580Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.818560Z",
+          "ended_at": "2026-12-16T22:51:55.841880Z",
+          "elapsed_ms": 23,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.842714Z",
+          "ended_at": "2026-12-16T22:51:55.855270Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "szezonális termék készítése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "szezonális termék készítése",
+            "hu": "szezonális termék készítése",
+            "en": "seasonal product development"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/27834b48-7cd7-4a4b-87fd-2033d57b4a74",
+              "label": "szezonális árleszállításokat kezel",
+              "lang": "hu",
+              "cos": 0.86078644
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/22119088-b2ac-4b13-9b3c-5bc01ef3ce72",
+              "label": "zománcokat készít",
+              "lang": "hu",
+              "cos": 0.85708857
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/1f6b05c1-e314-4ae6-b6ef-d469667e8961",
+              "label": "elkészíti a mini szendvicseket",
+              "lang": "hu",
+              "cos": 0.86116993
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/68ad2716-36f4-4445-a437-ebfce0e23430",
+              "label": "forgalmazási és értékesítési tervet készít",
+              "lang": "hu",
+              "cos": 0.8584766
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/614478b3-51a2-4a55-b3ef-a932105eaeaf",
+              "label": "elkészíti a szószokat és leveseket",
+              "lang": "hu",
+              "cos": 0.85814273
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.858166Z",
+          "ended_at": "2026-12-16T22:51:55.858209Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.859534Z",
+          "ended_at": "2026-12-16T22:51:55.885092Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.885902Z",
+          "ended_at": "2026-12-16T22:51:55.899907Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "cukrász szakképesítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "cukrász szakképesítés",
+            "hu": "cukrász szakképesítés",
+            "en": "cukrász szakképesítés"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/569bf224-7f9f-43b8-8dd7-28284e33a6e0",
+              "label": "ellenőrzi a cukrászati termékek minőségét",
+              "lang": "hu",
+              "cos": 0.86429036
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37",
+              "label": "cukrászati termékek kezelésével kapcsolatban tanácsot ad a vásárlóknak",
+              "lang": "hu",
+              "cos": 0.8627845
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9f152792-2589-4256-bbd9-9e87bf524631",
+              "label": "cukrásztermékeket értékesít",
+              "lang": "hu",
+              "cos": 0.86139476
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c8cb1d0a-079c-4abd-bdf5-178993dee2d8",
+              "label": "felügyeli a cukor homogenitását",
+              "lang": "hu",
+              "cos": 0.8594978
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/06735a47-61df-4fcb-b23c-d26d70fd3cba",
+              "label": "méri a cukor finomítottságát",
+              "lang": "hu",
+              "cos": 0.8567708
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.902763Z",
+          "ended_at": "2026-12-16T22:51:55.902802Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.903981Z",
+          "ended_at": "2026-12-16T22:51:55.927078Z",
+          "elapsed_ms": 23,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.927699Z",
+          "ended_at": "2026-12-16T22:51:55.940802Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "süteménykészítés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "süteménykészítés",
+            "hu": "süteménykészítés",
+            "en": "cake presentation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+              "label": "pékárut péksüteményt készít",
+              "lang": "hu",
+              "cos": 0.8530295
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/587530c9-149c-4078-9f64-b58097aea0ae",
+              "label": "édességeket készít",
+              "lang": "hu",
+              "cos": 0.8703472
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/15d5041a-4ff3-4527-ba5c-2445a4fd044a",
+              "label": "elkészíti a sós és édes süteményeket",
+              "lang": "hu",
+              "cos": 0.8663136
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a78b60d6-6cde-4da6-9c48-39bc7396ab16",
+              "label": "desszerteket készít",
+              "lang": "hu",
+              "cos": 0.8651258
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d6f48dbb-057e-41b2-a59a-d6b86b5aa884",
+              "label": "édestésztát süt különleges alkalmakra",
+              "lang": "hu",
+              "cos": 0.8572238
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.943079Z",
+          "ended_at": "2026-12-16T22:51:55.943106Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.944201Z",
+          "ended_at": "2026-12-16T22:51:55.963441Z",
+          "elapsed_ms": 19,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:55.964105Z",
+          "ended_at": "2026-12-16T22:51:55.974022Z",
+          "elapsed_ms": 9,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "ételek elrendezése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "ételek elrendezése",
+            "hu": "ételek elrendezése",
+            "en": "food arrangement"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43",
+              "label": "dekoratív módon tálalja az ételeket",
+              "lang": "hu",
+              "cos": 0.876454
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/8bb1e784-f54f-48dd-aedd-23723e171898",
+              "label": "irányítja az ételek elkészítését",
+              "lang": "hu",
+              "cos": 0.8791238
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6d1532b4-b649-4089-b665-cf80debf159b",
+              "label": "étlap étel- és italválasztéka",
+              "lang": "hu",
+              "cos": 0.8756104
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4cca4ccf-b956-4561-af8e-151b66af9631",
+              "label": "tengeri eredetű ételeket készít",
+              "lang": "hu",
+              "cos": 0.87711954
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/24c4beb4-429c-4cd1-b0bd-c04ba4c82e13",
+              "label": "előkészíti az étel- és italrendeléseket",
+              "lang": "hu",
+              "cos": 0.88004696
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:55.976739Z",
+          "ended_at": "2026-12-16T22:51:55.976770Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:55.977839Z",
+          "ended_at": "2026-12-16T22:51:56.000428Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:56.001075Z",
+          "ended_at": "2026-12-16T22:51:56.012016Z",
+          "elapsed_ms": 10,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "cukrászati munka",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "cukrászati munka",
+            "hu": "cukrászati munka",
+            "en": "candy making"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37",
+              "label": "cukrászati termékek kezelésével kapcsolatban tanácsot ad a vásárlóknak",
+              "lang": "hu",
+              "cos": 0.86824745
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/569bf224-7f9f-43b8-8dd7-28284e33a6e0",
+              "label": "ellenőrzi a cukrászati termékek minőségét",
+              "lang": "hu",
+              "cos": 0.8671062
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/33051fa7-bc25-4a75-80ae-c3b7cf5c744d",
+              "label": "önálló munkát végez egy élelmiszergyártási folyamat elősegítésére",
+              "lang": "hu",
+              "cos": 0.8563059
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d6f48dbb-057e-41b2-a59a-d6b86b5aa884",
+              "label": "édestésztát süt különleges alkalmakra",
+              "lang": "hu",
+              "cos": 0.84894884
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/9f152792-2589-4256-bbd9-9e87bf524631",
+              "label": "cukrásztermékeket értékesít",
+              "lang": "hu",
+              "cos": 0.8626378
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:51:56.014487Z",
+          "ended_at": "2026-12-16T22:51:56.014519Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:51:56.015540Z",
+          "ended_at": "2026-12-16T22:51:56.040994Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:51:56.041757Z",
+          "ended_at": "2026-12-16T22:51:56.054798Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": null,
+  "selected_occupation_uri": null,
+  "cv_map": {
+    "cv_0d34f80ecd8129bb": "eval-c1"
+  },
+  "candidates": [
+    {
+      "cv_id": "cv_0d34f80ecd8129bb",
+      "alias": "A jelölt",
+      "status": "ok",
+      "unread_lines": [],
+      "drops": {
+        "invalid_line": 0,
+        "placeholder": 0,
+        "injection": 0,
+        "duplicate": 0
+      },
+      "rows": [],
+      "gap": null,
+      "suggested": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37",
+          "label": "cukrászati termékek kezelésével kapcsolatban tanácsot ad a vásárlóknak",
+          "lang": "hu",
+          "lines": [
+            6
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+          "label": "édességeket gyárt",
+          "lang": "hu",
+          "lines": [
+            8
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74",
+          "label": "a csokoládé története",
+          "lang": "hu",
+          "lines": [
+            9
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85",
+          "label": "elindítja a csokoládéöntő gyártósort",
+          "lang": "hu",
+          "lines": [
+            10
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180",
+          "label": "süt",
+          "lang": "hu",
+          "lines": [
+            11
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff",
+          "label": "a receptúra szerint végzi a munkát",
+          "lang": "hu",
+          "lines": [
+            12
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/27834b48-7cd7-4a4b-87fd-2033d57b4a74",
+          "label": "szezonális árleszállításokat kezel",
+          "lang": "hu",
+          "lines": [
+            12
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5",
+          "label": "egyedi kreatív desszerteket készít",
+          "lang": "hu",
+          "lines": [
+            13
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74",
+          "label": "metrológia",
+          "lang": "hu",
+          "lines": [
+            14
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405",
+          "label": "tésztát formáz",
+          "lang": "hu",
+          "lines": [
+            16
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+          "label": "pékárut péksüteményt készít",
+          "lang": "hu",
+          "lines": [
+            17,
+            19
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43",
+          "label": "dekoratív módon tálalja az ételeket",
+          "lang": "hu",
+          "lines": [
+            17
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+          "label": "munkahelyi higiénia",
+          "lang": "hu",
+          "lines": [
+            18
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a",
+          "label": "megfelelő csomagolóanyagot választ az élelmiszereknek",
+          "lang": "hu",
+          "lines": [
+            20
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/569bf224-7f9f-43b8-8dd7-28284e33a6e0",
+          "label": "ellenőrzi a cukrászati termékek minőségét",
+          "lang": "hu",
+          "lines": [
+            22
+          ],
+          "exact": false
+        }
+      ],
+      "unmatched": [
+        {
+          "text": "A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.",
+          "line": 15
+        }
+      ]
+    }
+  ],
+  "before_confirmation": {
+    "eval-c1": {
+      "row_count": 0,
+      "pending_count": 0,
+      "required_pending_count": 0,
+      "gold": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/1171ad05-a85e-4460-837f-08f91538eb27",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/bc04db92-f9b5-4538-a647-ec3f2383603c",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180",
+          "match": "exact",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c19c5b7d-ce2f-451f-9ae3-59cf823aa490",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/587530c9-149c-4078-9f64-b58097aea0ae",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff",
+          "match": "needs_confirmation",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c3cb7aef-952f-4278-97da-e9f7ef230e5d",
+          "match": "needs_confirmation",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d87653a0-87b0-4c03-a44a-bf0a217431a2",
+          "match": "needs_confirmation",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0eece926-f1a3-4b65-9b99-a35e4c0eb835",
+          "match": "needs_confirmation",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a34f4fd4-1aff-4941-82d5-542ac94f81c3",
+          "match": "needs_confirmation",
+          "state": "absent"
+        }
+      ],
+      "off_gold": [
+        "http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37",
+        "http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920",
+        "http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74",
+        "http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85",
+        "http://data.europa.eu/esco/skill/27834b48-7cd7-4a4b-87fd-2033d57b4a74",
+        "http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5",
+        "http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74",
+        "http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405",
+        "http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9",
+        "http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43",
+        "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+        "http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a",
+        "http://data.europa.eu/esco/skill/569bf224-7f9f-43b8-8dd7-28284e33a6e0"
+      ]
+    }
+  },
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "A jelölt:\nA készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.\n- cukrászati termékek kezelésével kapcsolatban tanácsot ad a vásárlóknak (http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37): javaslat, a CV 6. sora alapján\n- édességeket gyárt (http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920): javaslat, a CV 8. sora alapján\n- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján\n- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján\n- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján\n- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján\n- szezonális árleszállításokat kezel (http://data.europa.eu/esco/skill/27834b48-7cd7-4a4b-87fd-2033d57b4a74): javaslat, a CV 12. sora alapján\n- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján\n- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 14. sora alapján\n- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján\n- pékárut péksüteményt készít (http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9): javaslat, a CV 17. és 19. sora alapján\n- dekoratív módon tálalja az ételeket (http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43): javaslat, a CV 17. sora alapján\n- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 18. sora alapján\n- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján\n- ellenőrzi a cukrászati termékek minőségét (http://data.europa.eu/esco/skill/569bf224-7f9f-43b8-8dd7-28284e33a6e0): javaslat, a CV 22. sora alapján\nEgyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):\n- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam.",
+    "sections": [
+      {
+        "title": "A jelölt",
+        "text": "A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.\n- cukrászati termékek kezelésével kapcsolatban tanácsot ad a vásárlóknak (http://data.europa.eu/esco/skill/32a8f461-2878-4387-81a7-c3b2db272a37): javaslat, a CV 6. sora alapján\n- édességeket gyárt (http://data.europa.eu/esco/skill/497bd065-ac31-4be3-a35f-0e9ebe2a3920): javaslat, a CV 8. sora alapján\n- a csokoládé története (http://data.europa.eu/esco/skill/3cdb777c-3d88-433f-83e7-7d23701adf74): javaslat, a CV 9. sora alapján\n- elindítja a csokoládéöntő gyártósort (http://data.europa.eu/esco/skill/07e6231e-fbd4-4876-8ab5-346710dabe85): javaslat, a CV 10. sora alapján\n- süt (http://data.europa.eu/esco/skill/5626b3b1-5415-47f6-acf1-b573d457d180): javaslat, a CV 11. sora alapján\n- a receptúra szerint végzi a munkát (http://data.europa.eu/esco/skill/a0d96ce8-aeeb-4ffb-bd78-21c0598179ff): javaslat, a CV 12. sora alapján\n- szezonális árleszállításokat kezel (http://data.europa.eu/esco/skill/27834b48-7cd7-4a4b-87fd-2033d57b4a74): javaslat, a CV 12. sora alapján\n- egyedi kreatív desszerteket készít (http://data.europa.eu/esco/skill/ae8fc9d3-8940-4e5a-ac9f-4a42498cd7b5): javaslat, a CV 13. sora alapján\n- metrológia (http://data.europa.eu/esco/skill/a181e89d-44ae-40e7-8d37-177071237c74): javaslat, a CV 14. sora alapján\n- tésztát formáz (http://data.europa.eu/esco/skill/8f96b592-24c4-40c3-bb88-189ae3a1e405): javaslat, a CV 16. sora alapján\n- pékárut péksüteményt készít (http://data.europa.eu/esco/skill/50db2b5e-edda-496d-8a6e-aff91dc243d9): javaslat, a CV 17. és 19. sora alapján\n- dekoratív módon tálalja az ételeket (http://data.europa.eu/esco/skill/efd806d5-8390-4591-9c52-14d8f74bfa43): javaslat, a CV 17. sora alapján\n- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 18. sora alapján\n- megfelelő csomagolóanyagot választ az élelmiszereknek (http://data.europa.eu/esco/skill/e65117b6-97e0-4f45-bd61-e581dcd6ec2a): javaslat, a CV 20. sora alapján\n- ellenőrzi a cukrászati termékek minőségét (http://data.europa.eu/esco/skill/569bf224-7f9f-43b8-8dd7-28284e33a6e0): javaslat, a CV 22. sora alapján\nEgyeztetés nélküli említések (nem találtam hozzájuk ESCO-készséget):\n- 15. sor: A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam."
+      }
+    ],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": null,
+  "occupation_essential_skills": [],
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 438,
+      "output_tokens": 32,
+      "queue_ms": 0,
+      "duration_ms": 11318,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 8419499000,
+      "eval_duration": 2888812000,
+      "load_duration": 1015676
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 958,
+      "output_tokens": 463,
+      "queue_ms": 0,
+      "duration_ms": 73782,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 20527794000,
+      "eval_duration": 53241386000,
+      "load_duration": 929055
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 391,
+      "output_tokens": 92,
+      "queue_ms": 0,
+      "duration_ms": 11124,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 2650307000,
+      "eval_duration": 8461177000,
+      "load_duration": 881255
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {
+    "eval-c1": {
+      "cv_id": "cv_0d34f80ecd8129bb",
+      "alias": "A jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Összefoglaló"
+        },
+        {
+          "number": 6,
+          "text": "Hat éve dolgozom cukrászatban, az utóbbi három évben egy családi cukrászda műhelyében. Szeretem a pontos munkát, és szívesen próbálok ki új ízeket."
+        },
+        {
+          "number": 7,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 8,
+          "text": "Mézes Sarok Cukrászda, cukrász (2021–2024)"
+        },
+        {
+          "number": 9,
+          "text": "Csokoládét temperál: a bonbonok és a díszek alá a masszát márványlapon, kézzel temperáltam."
+        },
+        {
+          "number": 10,
+          "text": "Csokoládét önt: a bonbonformákat magam töltöttem ki, a kész darabokat hűtőben tároltam."
+        },
+        {
+          "number": 11,
+          "text": "Süt: reggelente a piskótákat, a linzereket és a mini pitéket sütöttem a kemencében."
+        },
+        {
+          "number": 12,
+          "text": "Új receptúrákat hoz létre: a szezonális süteményekhez, például a gesztenyés-meggyes tortához én állítottam össze a receptet."
+        },
+        {
+          "number": 13,
+          "text": "Édességeket készít: a vitrinbe naponta háromféle kis süteményt és pralinét gyártottam."
+        },
+        {
+          "number": 14,
+          "text": "Minden tortát a cukrászda receptje szerint készítettem, a hozzávalókat grammra lemértem."
+        },
+        {
+          "number": 15,
+          "text": "A tortákat fondanttal és csokoládémázzal vontam be, a felületet simára húztam."
+        },
+        {
+          "number": 16,
+          "text": "A kelt tésztákat és a briósot géppel és kézzel is gyúrtam, amíg rugalmas nem lett."
+        },
+        {
+          "number": 17,
+          "text": "A kész süteményeket ízlésesen elrendeztem a pultban, és díszítettem őket."
+        },
+        {
+          "number": 18,
+          "text": "Munka előtt kezet mostam, kötényt és hajhálót viseltem, a pultot óránként fertőtlenítettem."
+        },
+        {
+          "number": 19,
+          "text": "Hegyalja Péksütemény Bt., segéd (2018–2021)"
+        },
+        {
+          "number": 20,
+          "text": "Hajnalban segítettem a pékeknek a kiszállításra szánt áru becsomagolásában."
+        },
+        {
+          "number": 21,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 22,
+          "text": "Cukrász szakképesítés, Nyíregyházi Szakképző Központ, 2018"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        7,
+        21
+      ]
+    }
+  },
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T22:50:18.069714Z",
+      "ended_at": "2026-12-16T22:50:18.086634Z",
+      "elapsed_ms": 16,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T22:50:18.088374Z",
+      "ended_at": "2026-12-16T22:50:29.408007Z",
+      "elapsed_ms": 11320,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 438,
+          "output_tokens": 32,
+          "queue_ms": 0,
+          "duration_ms": 11318,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 8419499000,
+          "eval_duration": 2888812000,
+          "load_duration": 1015676
+        }
+      ]
+    },
+    {
+      "node": "assess_candidate",
+      "started_at": "2026-12-16T22:50:29.410030Z",
+      "ended_at": "2026-12-16T22:51:56.056264Z",
+      "elapsed_ms": 86651,
+      "llm_calls": [
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 958,
+          "output_tokens": 463,
+          "queue_ms": 0,
+          "duration_ms": 73782,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 20527794000,
+          "eval_duration": 53241386000,
+          "load_duration": 929055
+        },
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 391,
+          "output_tokens": 92,
+          "queue_ms": 0,
+          "duration_ms": 11124,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 2650307000,
+          "eval_duration": 8461177000,
+          "load_duration": 881255
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T22:51:56.072124Z",
+      "ended_at": "2026-12-16T22:51:56.082789Z",
+      "elapsed_ms": 10,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 98.141,
+  "question_sha256": "5fa23ab4bcf3edc5c2b65da5f3c58df0f63136b5fdd829aefa20e73499b325c6"
+}

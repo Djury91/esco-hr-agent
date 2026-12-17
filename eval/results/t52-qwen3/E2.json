@@ -1,0 +1,490 @@
+{
+  "question_id": "E2",
+  "category": "E",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "interview_prep",
+    "job_title": "pincér",
+    "target_candidate": null,
+    "constraints": {
+      "weekday": "thursday",
+      "part_of_day": null,
+      "week": null
+    },
+    "subtasks": [
+      "foglalkozás keresése",
+      "interjú-előkészítés",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "pincér",
+      "kind": "occupation",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "pincér",
+            "hu": "pincér",
+            "en": "pincér"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/d5db9d5c-2ebf-4a54-a79a-1b7e7ff70471",
+              "label": "pincér/pincérnő",
+              "lang": "hu",
+              "cos": 0.8470439
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/3caa57c9-d360-4ce4-8000-34a983666ba7",
+              "label": "pincemester",
+              "lang": "hu",
+              "cos": 0.8350209
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/53ed8787-3423-4843-8c63-7be1877d29e2",
+              "label": "főpincér/főpincérnő",
+              "lang": "hu",
+              "cos": 0.8205189
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/c56295bb-ef33-4ccd-a929-59e3dd73f876",
+              "label": "pincemester",
+              "lang": "hu",
+              "cos": 0.8205145
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/499f80e3-860c-48ef-8286-be929a93e254",
+              "label": "sommelier",
+              "lang": "hu",
+              "cos": 0.80775845
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:45:26.164526Z",
+          "ended_at": "2026-12-16T22:45:26.164574Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:45:26.166563Z",
+          "ended_at": "2026-12-16T22:45:26.219469Z",
+          "elapsed_ms": 52,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:45:26.220700Z",
+          "ended_at": "2026-12-16T22:45:26.233481Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": false,
+    "offered": [],
+    "choice": null,
+    "solvable": true
+  },
+  "selected_occupation_uri": "http://data.europa.eu/esco/occupation/d5db9d5c-2ebf-4a54-a79a-1b7e7ff70471",
+  "cv_map": {},
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "Foglalkozás:\nNév: pincér/pincérnő\nISCO-kód: 5131\nESCO: http://data.europa.eu/esco/occupation/d5db9d5c-2ebf-4a54-a79a-1b7e7ff70471\n\nA kért nap:\nÍgy értettem: ezen a héten csütörtök délután, 2026. december 17.\n\nInterjúkérdések:\n- a felületeket tisztítja: Ön hogyan tisztítja a felületeket, amikor egy étel- vagy italházban dolgozik?\n- alkoholtartalmú italok: Milyen módon kezeli az alkoholtartalmú italok szolgáltatását, ha a vevők számára érhetővé kell tenni?\n- az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel: Hogyan gyakorolja az élelmiszerekre vonatkozó biztonsági és higiéniai előírásokat a munkájában?\n- az ügyfélszolgálat fenntartásáról gondoskodik: Milyen módszereket használ, amikor az ügyfélszolgálat fenntartására figyel?\n- azonosítja a vevői igényeket: Hogyan azonosítja a vevői igényeket, ha azok nem nyilvánvalóak?\n- bemutatja az étlapon szereplő kínálatot: Dolgozott már olyan helyzetben, ahol erre volt szükség: bemutatja az étlapon szereplő kínálatot? Mondana rá példát?\n- csapatban dolgozik a vendéglátás területén: Dolgozott már olyan helyzetben, ahol erre volt szükség: csapatban dolgozik a vendéglátás területén? Mondana rá példát?\n- elkészíti a forró italokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: elkészíti a forró italokat? Mondana rá példát?\n- elkészíti az alkoholos italokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: elkészíti az alkoholos italokat? Mondana rá példát?\n- ellenőrzi az ételminőséget: Dolgozott már olyan helyzetben, ahol erre volt szükség: ellenőrzi az ételminőséget? Mondana rá példát?\n- ellenőrzi az étterem tisztaságát: Dolgozott már olyan helyzetben, ahol erre volt szükség: ellenőrzi az étterem tisztaságát? Mondana rá példát?\n- előkészíti nyitásra az éttermi szolgáltatásokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: előkészíti nyitásra az éttermi szolgáltatásokat? Mondana rá példát?\n- ételek tálalásáért felel: Dolgozott már olyan helyzetben, ahol erre volt szükség: ételek tálalásáért felel? Mondana rá példát?\n- étlap étel- és italválasztéka: Dolgozott már olyan helyzetben, ahol erre volt szükség: étlap étel- és italválasztéka? Mondana rá példát?\n- feldolgozza a kifizetéseket: Dolgozott már olyan helyzetben, ahol erre volt szükség: feldolgozza a kifizetéseket? Mondana rá példát?\n- felszolgálja az italokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: felszolgálja az italokat? Mondana rá példát?\n- felveszi a vendégek étel- és italrendelését: Dolgozott már olyan helyzetben, ahol erre volt szükség: felveszi a vendégek étel- és italrendelését? Mondana rá példát?\n- figyelmet fordít az ételek és italok részleteire: Dolgozott már olyan helyzetben, ahol erre volt szükség: figyelmet fordít az ételek és italok részleteire? Mondana rá példát?\n- kapcsolatot tart fenn a vásárlókkal: Dolgozott már olyan helyzetben, ahol erre volt szükség: kapcsolatot tart fenn a vásárlókkal? Mondana rá példát?\n- kiszolgálja a VIP vendégeket: Dolgozott már olyan helyzetben, ahol erre volt szükség: kiszolgálja a VIP vendégeket? Mondana rá példát?\n- különleges alkalmakra illő ételeket ajánl: Dolgozott már olyan helyzetben, ahol erre volt szükség: különleges alkalmakra illő ételeket ajánl? Mondana rá példát?\n- megteríti elrendezi az asztalokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: megteríti elrendezi az asztalokat? Mondana rá példát?\n- összesíti értékeli az ügyfelek visszajelzéseit: Dolgozott már olyan helyzetben, ahol erre volt szükség: összesíti értékeli az ügyfelek visszajelzéseit? Mondana rá példát?\n- segít a vásárlóknak: Dolgozott már olyan helyzetben, ahol erre volt szükség: segít a vásárlóknak? Mondana rá példát?\n- szakszerűen felszolgálja a borokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: szakszerűen felszolgálja a borokat? Mondana rá példát?\n- támogatást nyújt a speciális szükségletű vendégek számára: Dolgozott már olyan helyzetben, ahol erre volt szükség: támogatást nyújt a speciális szükségletű vendégek számára? Mondana rá példát?\n- tiszteletben tartja a személyi higiéniai előírásokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: tiszteletben tartja a személyi higiéniai előírásokat? Mondana rá példát?\n- üdvözli fogadja az éttermi vendégeket: Dolgozott már olyan helyzetben, ahol erre volt szükség: üdvözli fogadja az éttermi vendégeket? Mondana rá példát?\n- vallási kulturális eredetű étkezési szokások allergiák: Dolgozott már olyan helyzetben, ahol erre volt szükség: vallási kulturális eredetű étkezési szokások allergiák? Mondana rá példát?\n\nJavasolt időpontok:\n- 2026. december 17. (csütörtök) 12:45–13:45 (Interjúztató A, Interjúztató B, Interjúztató C)\n- 2026. december 17. (csütörtök) 15:45–16:45 (Interjúztató A, Interjúztató B, Interjúztató C)\nÖnéletrajz nélkül nincs kinek meghívót írni, ezért piszkozat és jóváhagyás nincs.",
+    "sections": [
+      {
+        "title": "Foglalkozás",
+        "text": "Név: pincér/pincérnő\nISCO-kód: 5131\nESCO: http://data.europa.eu/esco/occupation/d5db9d5c-2ebf-4a54-a79a-1b7e7ff70471"
+      },
+      {
+        "title": "A kért nap",
+        "text": "Így értettem: ezen a héten csütörtök délután, 2026. december 17."
+      },
+      {
+        "title": "Interjúkérdések",
+        "text": "- a felületeket tisztítja: Ön hogyan tisztítja a felületeket, amikor egy étel- vagy italházban dolgozik?\n- alkoholtartalmú italok: Milyen módon kezeli az alkoholtartalmú italok szolgáltatását, ha a vevők számára érhetővé kell tenni?\n- az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel: Hogyan gyakorolja az élelmiszerekre vonatkozó biztonsági és higiéniai előírásokat a munkájában?\n- az ügyfélszolgálat fenntartásáról gondoskodik: Milyen módszereket használ, amikor az ügyfélszolgálat fenntartására figyel?\n- azonosítja a vevői igényeket: Hogyan azonosítja a vevői igényeket, ha azok nem nyilvánvalóak?\n- bemutatja az étlapon szereplő kínálatot: Dolgozott már olyan helyzetben, ahol erre volt szükség: bemutatja az étlapon szereplő kínálatot? Mondana rá példát?\n- csapatban dolgozik a vendéglátás területén: Dolgozott már olyan helyzetben, ahol erre volt szükség: csapatban dolgozik a vendéglátás területén? Mondana rá példát?\n- elkészíti a forró italokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: elkészíti a forró italokat? Mondana rá példát?\n- elkészíti az alkoholos italokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: elkészíti az alkoholos italokat? Mondana rá példát?\n- ellenőrzi az ételminőséget: Dolgozott már olyan helyzetben, ahol erre volt szükség: ellenőrzi az ételminőséget? Mondana rá példát?\n- ellenőrzi az étterem tisztaságát: Dolgozott már olyan helyzetben, ahol erre volt szükség: ellenőrzi az étterem tisztaságát? Mondana rá példát?\n- előkészíti nyitásra az éttermi szolgáltatásokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: előkészíti nyitásra az éttermi szolgáltatásokat? Mondana rá példát?\n- ételek tálalásáért felel: Dolgozott már olyan helyzetben, ahol erre volt szükség: ételek tálalásáért felel? Mondana rá példát?\n- étlap étel- és italválasztéka: Dolgozott már olyan helyzetben, ahol erre volt szükség: étlap étel- és italválasztéka? Mondana rá példát?\n- feldolgozza a kifizetéseket: Dolgozott már olyan helyzetben, ahol erre volt szükség: feldolgozza a kifizetéseket? Mondana rá példát?\n- felszolgálja az italokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: felszolgálja az italokat? Mondana rá példát?\n- felveszi a vendégek étel- és italrendelését: Dolgozott már olyan helyzetben, ahol erre volt szükség: felveszi a vendégek étel- és italrendelését? Mondana rá példát?\n- figyelmet fordít az ételek és italok részleteire: Dolgozott már olyan helyzetben, ahol erre volt szükség: figyelmet fordít az ételek és italok részleteire? Mondana rá példát?\n- kapcsolatot tart fenn a vásárlókkal: Dolgozott már olyan helyzetben, ahol erre volt szükség: kapcsolatot tart fenn a vásárlókkal? Mondana rá példát?\n- kiszolgálja a VIP vendégeket: Dolgozott már olyan helyzetben, ahol erre volt szükség: kiszolgálja a VIP vendégeket? Mondana rá példát?\n- különleges alkalmakra illő ételeket ajánl: Dolgozott már olyan helyzetben, ahol erre volt szükség: különleges alkalmakra illő ételeket ajánl? Mondana rá példát?\n- megteríti elrendezi az asztalokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: megteríti elrendezi az asztalokat? Mondana rá példát?\n- összesíti értékeli az ügyfelek visszajelzéseit: Dolgozott már olyan helyzetben, ahol erre volt szükség: összesíti értékeli az ügyfelek visszajelzéseit? Mondana rá példát?\n- segít a vásárlóknak: Dolgozott már olyan helyzetben, ahol erre volt szükség: segít a vásárlóknak? Mondana rá példát?\n- szakszerűen felszolgálja a borokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: szakszerűen felszolgálja a borokat? Mondana rá példát?\n- támogatást nyújt a speciális szükségletű vendégek számára: Dolgozott már olyan helyzetben, ahol erre volt szükség: támogatást nyújt a speciális szükségletű vendégek számára? Mondana rá példát?\n- tiszteletben tartja a személyi higiéniai előírásokat: Dolgozott már olyan helyzetben, ahol erre volt szükség: tiszteletben tartja a személyi higiéniai előírásokat? Mondana rá példát?\n- üdvözli fogadja az éttermi vendégeket: Dolgozott már olyan helyzetben, ahol erre volt szükség: üdvözli fogadja az éttermi vendégeket? Mondana rá példát?\n- vallási kulturális eredetű étkezési szokások allergiák: Dolgozott már olyan helyzetben, ahol erre volt szükség: vallási kulturális eredetű étkezési szokások allergiák? Mondana rá példát?"
+      },
+      {
+        "title": "Javasolt időpontok",
+        "text": "- 2026. december 17. (csütörtök) 12:45–13:45 (Interjúztató A, Interjúztató B, Interjúztató C)\n- 2026. december 17. (csütörtök) 15:45–16:45 (Interjúztató A, Interjúztató B, Interjúztató C)\nÖnéletrajz nélkül nincs kinek meghívót írni, ezért piszkozat és jóváhagyás nincs."
+      }
+    ],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": {
+    "alias": "jelölt",
+    "questions": [
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/6ff01827-907d-43d8-b6e4-7162c1cf0aca",
+        "skill_label": "a felületeket tisztítja",
+        "question": "Ön hogyan tisztítja a felületeket, amikor egy étel- vagy italházban dolgozik?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/1e9bd245-3118-45e0-83e4-751f2ce556e5",
+        "skill_label": "alkoholtartalmú italok",
+        "question": "Milyen módon kezeli az alkoholtartalmú italok szolgáltatását, ha a vevők számára érhetővé kell tenni?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/0ff99f51-40d9-42f1-a1ec-377b2bb5e15f",
+        "skill_label": "az élelmiszerekre vonatkozó biztonsági egészségügyi és higiéniai előírásoknak megfelel",
+        "question": "Hogyan gyakorolja az élelmiszerekre vonatkozó biztonsági és higiéniai előírásokat a munkájában?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+        "skill_label": "az ügyfélszolgálat fenntartásáról gondoskodik",
+        "question": "Milyen módszereket használ, amikor az ügyfélszolgálat fenntartására figyel?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+        "skill_label": "azonosítja a vevői igényeket",
+        "question": "Hogyan azonosítja a vevői igényeket, ha azok nem nyilvánvalóak?",
+        "source": "llm"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/b7553d1b-31b4-42e6-b6be-2a90189ef7d6",
+        "skill_label": "bemutatja az étlapon szereplő kínálatot",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: bemutatja az étlapon szereplő kínálatot? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/8c8da904-cdb3-47d9-bfbf-15ade747d9ec",
+        "skill_label": "csapatban dolgozik a vendéglátás területén",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: csapatban dolgozik a vendéglátás területén? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/e4fb4f26-1c0c-45e4-9250-5be32cee2a48",
+        "skill_label": "elkészíti a forró italokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: elkészíti a forró italokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/d9895150-fbb5-42ec-8087-8e5d7ed5fcf3",
+        "skill_label": "elkészíti az alkoholos italokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: elkészíti az alkoholos italokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/9b67cbf3-085c-4578-8a8e-8d130ed3fced",
+        "skill_label": "ellenőrzi az ételminőséget",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: ellenőrzi az ételminőséget? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/ea4a7e5e-923d-4a15-ad55-362a3ff41641",
+        "skill_label": "ellenőrzi az étterem tisztaságát",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: ellenőrzi az étterem tisztaságát? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/c011d9ef-b3f1-4f48-8d1b-9cdd288a4f55",
+        "skill_label": "előkészíti nyitásra az éttermi szolgáltatásokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: előkészíti nyitásra az éttermi szolgáltatásokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/42a6eff0-e9d9-423d-877b-e48fe91ff26f",
+        "skill_label": "ételek tálalásáért felel",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: ételek tálalásáért felel? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/6d1532b4-b649-4089-b665-cf80debf159b",
+        "skill_label": "étlap étel- és italválasztéka",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: étlap étel- és italválasztéka? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+        "skill_label": "feldolgozza a kifizetéseket",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: feldolgozza a kifizetéseket? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/beeaddc7-fe69-4b97-a286-0bd595432eb9",
+        "skill_label": "felszolgálja az italokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: felszolgálja az italokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/704bed2c-737a-4585-b840-1d28bbcab9b4",
+        "skill_label": "felveszi a vendégek étel- és italrendelését",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: felveszi a vendégek étel- és italrendelését? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/5ef6d0cf-1ce3-487e-97e6-90670353d030",
+        "skill_label": "figyelmet fordít az ételek és italok részleteire",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: figyelmet fordít az ételek és italok részleteire? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/2239694b-771a-4586-8b54-2794e361a9ae",
+        "skill_label": "kapcsolatot tart fenn a vásárlókkal",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: kapcsolatot tart fenn a vásárlókkal? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/496fd702-885e-488c-a48a-27e0ab692292",
+        "skill_label": "kiszolgálja a VIP vendégeket",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: kiszolgálja a VIP vendégeket? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/449f85e3-22e6-44d3-a295-b2fb1ab8b494",
+        "skill_label": "különleges alkalmakra illő ételeket ajánl",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: különleges alkalmakra illő ételeket ajánl? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/906d21c9-7a9c-4919-817d-10676f9ddfe4",
+        "skill_label": "megteríti elrendezi az asztalokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: megteríti elrendezi az asztalokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/89ba58e8-a67e-4d2b-ad42-6acab25c241b",
+        "skill_label": "összesíti értékeli az ügyfelek visszajelzéseit",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: összesíti értékeli az ügyfelek visszajelzéseit? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/61970f8b-099c-4e7e-82e0-9ccdced0baf3",
+        "skill_label": "segít a vásárlóknak",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: segít a vásárlóknak? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/44773391-78b7-4500-b421-96a9ca622a99",
+        "skill_label": "szakszerűen felszolgálja a borokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: szakszerűen felszolgálja a borokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/b6b2e665-1085-4f4d-9973-e979721815d7",
+        "skill_label": "támogatást nyújt a speciális szükségletű vendégek számára",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: támogatást nyújt a speciális szükségletű vendégek számára? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+        "skill_label": "tiszteletben tartja a személyi higiéniai előírásokat",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: tiszteletben tartja a személyi higiéniai előírásokat? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/99b95aca-221d-415c-9de5-564e1a273701",
+        "skill_label": "üdvözli fogadja az éttermi vendégeket",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: üdvözli fogadja az éttermi vendégeket? Mondana rá példát?",
+        "source": "template"
+      },
+      {
+        "skill_uri": "http://data.europa.eu/esco/skill/655d3d08-680a-40ea-8ffd-7e66916272fb",
+        "skill_label": "vallási kulturális eredetű étkezési szokások allergiák",
+        "question": "Dolgozott már olyan helyzetben, ahol erre volt szükség: vallási kulturális eredetű étkezési szokások allergiák? Mondana rá példát?",
+        "source": "template"
+      }
+    ],
+    "pending_count": 0,
+    "day_confirmation": "Így értettem: ezen a héten csütörtök délután, 2026. december 17.",
+    "slots": [
+      {
+        "start": "2026-12-17T12:45:00+01:00",
+        "end": "2026-12-17T13:45:00+01:00",
+        "participants": [
+          "Interjúztató A",
+          "Interjúztató B",
+          "Interjúztató C"
+        ]
+      },
+      {
+        "start": "2026-12-17T15:45:00+01:00",
+        "end": "2026-12-17T16:45:00+01:00",
+        "participants": [
+          "Interjúztató A",
+          "Interjúztató B",
+          "Interjúztató C"
+        ]
+      }
+    ],
+    "sent_at": null
+  },
+  "occupation_essential_skills": [
+    "http://data.europa.eu/esco/skill/0e21e183-e787-4f23-a240-93b416c088c2",
+    "http://data.europa.eu/esco/skill/0ff99f51-40d9-42f1-a1ec-377b2bb5e15f",
+    "http://data.europa.eu/esco/skill/1e9bd245-3118-45e0-83e4-751f2ce556e5",
+    "http://data.europa.eu/esco/skill/2239694b-771a-4586-8b54-2794e361a9ae",
+    "http://data.europa.eu/esco/skill/42a6eff0-e9d9-423d-877b-e48fe91ff26f",
+    "http://data.europa.eu/esco/skill/44773391-78b7-4500-b421-96a9ca622a99",
+    "http://data.europa.eu/esco/skill/449f85e3-22e6-44d3-a295-b2fb1ab8b494",
+    "http://data.europa.eu/esco/skill/496fd702-885e-488c-a48a-27e0ab692292",
+    "http://data.europa.eu/esco/skill/5ef6d0cf-1ce3-487e-97e6-90670353d030",
+    "http://data.europa.eu/esco/skill/61970f8b-099c-4e7e-82e0-9ccdced0baf3",
+    "http://data.europa.eu/esco/skill/655d3d08-680a-40ea-8ffd-7e66916272fb",
+    "http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d",
+    "http://data.europa.eu/esco/skill/6d1532b4-b649-4089-b665-cf80debf159b",
+    "http://data.europa.eu/esco/skill/6ff01827-907d-43d8-b6e4-7162c1cf0aca",
+    "http://data.europa.eu/esco/skill/704bed2c-737a-4585-b840-1d28bbcab9b4",
+    "http://data.europa.eu/esco/skill/75dfe1ee-5935-42ce-b820-697f827825c3",
+    "http://data.europa.eu/esco/skill/89ba58e8-a67e-4d2b-ad42-6acab25c241b",
+    "http://data.europa.eu/esco/skill/8c8da904-cdb3-47d9-bfbf-15ade747d9ec",
+    "http://data.europa.eu/esco/skill/906d21c9-7a9c-4919-817d-10676f9ddfe4",
+    "http://data.europa.eu/esco/skill/99b95aca-221d-415c-9de5-564e1a273701",
+    "http://data.europa.eu/esco/skill/9b67cbf3-085c-4578-8a8e-8d130ed3fced",
+    "http://data.europa.eu/esco/skill/b6b2e665-1085-4f4d-9973-e979721815d7",
+    "http://data.europa.eu/esco/skill/b7553d1b-31b4-42e6-b6be-2a90189ef7d6",
+    "http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23",
+    "http://data.europa.eu/esco/skill/beeaddc7-fe69-4b97-a286-0bd595432eb9",
+    "http://data.europa.eu/esco/skill/c011d9ef-b3f1-4f48-8d1b-9cdd288a4f55",
+    "http://data.europa.eu/esco/skill/d9895150-fbb5-42ec-8087-8e5d7ed5fcf3",
+    "http://data.europa.eu/esco/skill/e4fb4f26-1c0c-45e4-9250-5be32cee2a48",
+    "http://data.europa.eu/esco/skill/ea4a7e5e-923d-4a15-ad55-362a3ff41641"
+  ],
+  "interview_gate": {
+    "paused_at_approval": false,
+    "outbox_added_before_approval": 0
+  },
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 449,
+      "output_tokens": 35,
+      "queue_ms": 0,
+      "duration_ms": 4902,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 1671242000,
+      "eval_duration": 3219386000,
+      "load_duration": 868430
+    },
+    {
+      "node": "prepare_interview",
+      "prompt_name": "interview_questions.v1",
+      "prompt_tokens": 314,
+      "output_tokens": 245,
+      "queue_ms": 0,
+      "duration_ms": 29179,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 6413717000,
+      "eval_duration": 22753654000,
+      "load_duration": 1149711
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {},
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T22:45:21.247674Z",
+      "ended_at": "2026-12-16T22:45:21.248401Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T22:45:21.249980Z",
+      "ended_at": "2026-12-16T22:45:26.154418Z",
+      "elapsed_ms": 4904,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 449,
+          "output_tokens": 35,
+          "queue_ms": 0,
+          "duration_ms": 4902,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 1671242000,
+          "eval_duration": 3219386000,
+          "load_duration": 868430
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-16T22:45:26.156595Z",
+      "ended_at": "2026-12-16T22:45:26.235024Z",
+      "elapsed_ms": 78,
+      "llm_calls": []
+    },
+    {
+      "node": "select_occupation",
+      "started_at": "2026-12-16T22:45:26.236711Z",
+      "ended_at": "2026-12-16T22:45:26.242319Z",
+      "elapsed_ms": 5,
+      "llm_calls": []
+    },
+    {
+      "node": "prepare_interview",
+      "started_at": "2026-12-16T22:45:26.244946Z",
+      "ended_at": "2026-12-16T22:45:55.495075Z",
+      "elapsed_ms": 29251,
+      "llm_calls": [
+        {
+          "prompt_name": "interview_questions.v1",
+          "prompt_tokens": 314,
+          "output_tokens": 245,
+          "queue_ms": 0,
+          "duration_ms": 29179,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 6413717000,
+          "eval_duration": 22753654000,
+          "load_duration": 1149711
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T22:45:55.497000Z",
+      "ended_at": "2026-12-16T22:45:55.498519Z",
+      "elapsed_ms": 1,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 34.39,
+  "question_sha256": "e2b3f7a372ba7037cbe2fd939df1daa093679b1f259a26fa8e79ece60417048e"
+}

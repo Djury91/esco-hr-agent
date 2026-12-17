@@ -337,13 +337,15 @@ munkakör-profil, B: kétértelmű munkakör, C: CV-készségek, D: illesztés, 
 fut három alapfutás a `gemma3:4b-it-q4_K_M`-mel és egy abláció a `qwen3:4b-instruct-2507-q4_K_M`-mel,
 hőmérséklet 0-val, 42-es seeddel, kinyerési gyorsítótár nélkül. Ezen felül modell nélkül mérjük a
 visszakeresést a fejlesztéskor félretett lekérdezéseken. Minden arány mellett a darabszám és a 95%-os
-Wilson-intervallum áll.
+Wilson-intervallum áll. A modellel mért számok a T-52 javítása utáni teljes újramérésből valók
+(2026-12-16/17). Ebben minden kategória egy kódváltozattal és a javított interjú-mérővel fut.
 
 | Mért érték | Érték | Forrás |
 |---|---|---|
 | Router: a szándék pontossága, mind a 16 kérdés | 16/16 | `docs/measurements/eval-f4.md` |
 | Foglalkozás-keresés, A kérdések, hit@3 a felkínáltak közt | 3/4 (75,0%) [30,1; 95,4] | `docs/measurements/eval-f4.md` |
 | Foglalkozás-keresés, A kérdések, hit@5 | 4/4 (100,0%) [51,0; 100,0] | `docs/measurements/eval-f4.md` |
+| Kétértelmű munkakör (B): minden elfogadható foglalkozás felkínálva | 2/2 (100,0%) [34,2; 100,0] | `docs/measurements/eval-f4.md` |
 | Visszakeresés, félretett fél, foglalkozás hit@3 (30 leíró lekérdezés) | 22/30 (73,3%) [55,6; 85,8] | `docs/measurements/eval-f4.md` |
 | Visszakeresés, félretett fél, foglalkozás hit@5 | 28/30 (93,3%) [78,7; 98,2] | `docs/measurements/eval-f4.md` |
 | Visszakeresés, félretett fél, készség hit@5 (50 lekérdezés) | 28/50 (56,0%) [42,3; 68,8] | `docs/measurements/eval-f4.md` |
@@ -353,12 +355,19 @@ Wilson-intervallum áll.
 | Illesztés (D): a jelöltek sorrendje helyes | 6/6 (100,0%) [61,0; 100,0] | `docs/measurements/eval-f4.md` |
 | Illesztés (D): átnézendő sor CV-nként | 21,2 | `docs/measurements/eval-f4.md` |
 | Maszkolatlan személyes adat a modellnek küldött szövegben | 0/83 (0,0%) [0,0; 4,4] | `docs/measurements/eval-f4.md` |
-| A három alapfutás kérdésenkénti ellenőrzései közül azonos | 153 | `docs/measurements/eval-f4.md` |
-| Interjú (E), javított mérő (T-51), mindhárom futás: az outbox üres a jóváhagyásig, jelölt nélkül nincs jóváhagyás és levél | 2/2 (100,0%) [34,2; 100,0] | `docs/measurements/eval-f4.md` |
+| A három alapfutás kérdésenkénti ellenőrzései közül azonos | 154 | `docs/measurements/eval-f4.md` |
+| Interjú (E), javított mérő, mindhárom futás: az outbox üres a jóváhagyásig, jelölt nélkül nincs jóváhagyás és levél | 2/2 (100,0%) [34,2; 100,0] | `docs/measurements/eval-f4.md` |
 | Interjú (E), javított mérő: pontosan egy kérdés minden hiányzó (jelölt nélkül: kötelező) készséghez | 33/33 (100,0%) [89,6; 100,0] | `docs/measurements/eval-f4.md` |
 
-**A három alapfutás egyezik.** Mind a 153 kérdésenkénti ellenőrzés mindhárom futásban ugyanaz. Az
+**A három alapfutás egyezik.** Mind a 154 kérdésenkénti ellenőrzés mindhárom futásban ugyanaz. Az
 intervallumok szélessége tehát a kis készletből jön, nem a futások zajából.
+
+**A T-52 hibája a mérésben is ott volt** (STATUS Q198). Az első böngészős próba találta meg: a tervező
+egy példát a saját promptjából („recepciós”) adott munkakörnévnek, és ez ellenőrzés nélkül a lista élére
+került. Ugyanez történt az értékelés B1 kérdésében, ahol emiatt egy elfogadható foglalkozás kiszorult
+a felkínált ötből. Javítás: a modell által adott munkakörnév csak akkor számít, ha az üzenetben szerepel,
+vagy ha a keresés is megtalálta. Ezután minden kérdést újramértünk. A B-érték 1/2-ről 2/2-re javult,
+minden más érték azonos maradt.
 
 **Ami teljesül:** a router minden kérdésnél a jó szándékot választja; a válaszok hivatkozásai
 érvényesek; a maszkolás után nem marad nyers személyes adat; az injekciós sor megerősítés nélkül nem ad
@@ -475,6 +484,9 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
   rendszerben, és ezért fut a modell helyben.
 - **A felhasználó üzenetéből a védett elvárás nem kerül ki.** Egy „csak 30 év alatti nőt” elvárás a
   modell elé kerülhet, de a pontszámba nem számíthat, mert az csak ESCO-készségből készül.
+- **A felület néhány szövege angol.** A Streamlit beépített elemei a saját szövegüket mutatják: a
+  feltöltőn „Upload” és „200MB per file”, a legfeljebb öt elem figyelmeztetése és a „Skip to main
+  content” link. A saját szövegek, a helyőrzők és a gombok magyarok (STATUS Q199).
 - **Egy gépre készült.** Nincs bejelentkezés, és a munkamenetek száma nincs korlátozva (T-22). A
   portok ezért csak `127.0.0.1`-en érhetők el.
 - **A PDF-kinyerés időkorlátja** a kérést zárja le, a szálat nem állítja le: egy kóros oldal sokáig
@@ -489,9 +501,11 @@ A DESIGN 20.1 őszinte tételei. Mit nem tud, és mit nem mértünk:
   (κ = 0,85; `data/synthetic/eval/second_labelling/egyeztetes.md`). Az A, B, E és F goldja egy szerző
   olvasata, és hat kérdés foglalkozása a hangoláshoz használt fejlesztési benchmarkban is gold volt; az
   A és a B eredménye ezért inkább felső becslés.
-- **Az interjú-kategória (E) két forrásból.** A T-44 E-értékei a régi, hibás mérővel készültek. A
-  javított értékek a T-51 külön futásaiból jönnek (más kódverzióval); egy közös jelentés nincs. Az
-  interjú válaszában számozott hivatkozásjel nincs, ott a hivatkozás-ellenőrzés üresen teljesül.
+- **Az interjú-kategória (E).** A T-52 utáni újramérés már minden kategóriát a javított mérővel, egy
+  kódváltozattal mér. Az interjú válaszában számozott hivatkozásjel nincs, ott a
+  hivatkozás-ellenőrzés üresen teljesül.
+- **Más VM-memória.** A T-52 utáni újramérés 7 GB-os WSL2 VM-mel futott, az első mérés (T-44) 6 GB-tal.
+  A minőségi számokat ez nem érinti (hőmérséklet 0, seed 42), az időket igen.
 
 ## Jogi keret
 
