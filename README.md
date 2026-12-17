@@ -52,6 +52,9 @@ Az `ollama-init` letölti a rögzített modellt (`gemma3:4b-it-q4_K_M`), és ell
 0,49 GB; DESIGN 12.1). Az indexépítés a mérés szerint 9,1 perc (`docs/measurements/ingest.md`). A
 `warm-cache` CV-nként kb. 2 perc; kihagyható, de nélküle az első CV lassabb.
 
+**Kipróbálás.** Lépésről lépésre leírt forgatókönyvek a négy használati esetre, a védelmekre és az ismert
+korlátokra: [`docs/kiprobalas.md`](docs/kiprobalas.md).
+
 ### Mock mód: modell nélkül
 
 Modell nélküli gépen (és a 8 GB-os `low` profilon) a rendszer **mock módban** indul. A válaszokat ilyenkor
