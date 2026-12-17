@@ -5,8 +5,9 @@ Prototípus kis cégeknek, ahol nincs HR-szakember. A chatbot egy szabad szöveg
 **interjút készít elő**. Helyben futó, nyílt súlyú LLM-et használ (Ollama, csak CPU). Fizetős API-t
 nem használ.
 
-> **Állapot:** a rendszer kész és mérve. A funkcionális értékelés számai még hiányoznak, lásd a
-> [Funkcionális eredmények](#funkcionális-eredmények) szakaszt.
+> **Állapot:** a rendszer kész és mérve. Az értékelés eredménye a
+> [Funkcionális eredmények](#funkcionális-eredmények), a terheléses tesztté a [Teljesítmény](#teljesítmény)
+> szakaszban áll.
 
 A rendszer **döntéstámogató**. Jelöltet nem utasít el, a döntést mindig ember hozza meg. A bemutató
 **nem valódi jelöltekre** készült: minden önéletrajz szintetikus.
