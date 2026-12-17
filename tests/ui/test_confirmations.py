@@ -133,6 +133,11 @@ def shown(app: AppTest) -> list[str]:
     return [element.value for element in app.text]
 
 
+def names(node: Any) -> list[str]:
+    """The skill names of a part of the page: since T-57 each stands out (`**name**`)."""
+    return [m.value[2:-2] for m in node.markdown if m.value.startswith("**készség")]
+
+
 def saves(api: FakeApi) -> list[Any]:
     return [request.json for request in api.sent("PUT", "/confirmations")]
 
@@ -197,15 +202,24 @@ def test_ac2_a_row_has_the_name_the_numbered_sentence_and_three_buttons_on_later
 
     assert radio.options == ["Igen, bizonyítja", "Nem bizonyítja", "Később"]
     assert radio.value == "later"
-    assert "készség 1" in shown(app)
+    assert "készség 1" in names(app)
     assert "2. sor: sor 2" in shown(app)
 
 
-def test_ac2_every_row_of_every_candidate_starts_on_later_and_nothing_is_saved() -> None:
+def test_ac2_every_waiting_row_starts_on_later_and_nothing_is_saved() -> None:
+    """T-57 (STATUS Q204): a waiting row still starts on "later", nothing is set for the user; a
+    settled row shows the state the API gave instead of "later"."""
     api = FakeApi()
     app = open_table(api, pair())
 
-    assert {radio.value for radio in app.radio} == {"later"}
+    def value(cv_id: str, number: int) -> str:
+        return str(app.radio(key=key(app, "decision", cv_id, number)).value)
+
+    waiting = [("cv-a", 1), ("cv-a", 2), ("cv-a", 6), ("cv-b", 1)]
+    assert {value(*row) for row in waiting} == {"later"}
+    settled = {("cv-a", 3): "has_not", ("cv-a", 4): "has", ("cv-a", 5): "has_not"}
+    assert {row: value(*row) for row in settled} == settled
+    assert value("cv-b", 2) == "has_not"
     assert table_of(app).choices == {}
     assert api.sent("PUT", "/confirmations") == []
 
@@ -218,9 +232,7 @@ def test_ac2_the_rows_of_a_candidate_are_waiting_then_not_found_then_confirmed()
     ]
     app = open_table(FakeApi(), [candidate_view("cv-a", "A jelölt", rows)])
 
-    names = [value for value in shown(app) if value.startswith("készség")]
-
-    assert names == ["készség 3", "készség 2", "készség 1"]
+    assert names(app) == ["készség 3", "készség 2", "készség 1"]
 
 
 def test_ac2_no_percentage_no_ranking_widget_and_no_colour_while_rows_wait() -> None:
@@ -246,7 +258,7 @@ def test_ac2_an_english_skill_name_says_so() -> None:
     rows = [skill_row(1, "food allergens", state="pending", lines=[1], lang="en")]
     app = open_table(FakeApi(), [candidate_view("cv-a", "A jelölt", rows)])
 
-    assert "food allergens (angol megnevezés)" in shown(app)
+    assert f"**{plain('food allergens (angol megnevezés)')}**" in [m.value for m in app.markdown]
 
 
 # --- AC-3: no "accept all"; "the rest is not proven" ---------------------------------------------
@@ -554,13 +566,16 @@ def test_ac8_only_a_yes_on_a_suspect_line_is_suspect() -> None:
 def test_ac6_the_counter_says_how_far_the_candidate_is() -> None:
     app = open_table(FakeApi(), pair())
 
-    assert "A jelölt: 2 / 4 átnézve" in shown(app)
-    assert "B jelölt: 1 / 2 átnézve" in shown(app)
+    assert "A jelölt: 2 / 4 kötelező készség eldöntve, 2 vár döntésre." in shown(app)
+    assert "B jelölt: 1 / 2 kötelező készség eldöntve, 1 vár döntésre." in shown(app)
 
     decide(app, "cv-a", 1, "has_not")
 
-    assert "A jelölt: 3 / 4 átnézve" in shown(app)
-    assert "B jelölt: 1 / 2 átnézve" in shown(app)
+    assert (
+        "A jelölt: 3 / 4 kötelező készség eldöntve, 1 vár döntésre, 1 elmentetlen döntés."
+        in shown(app)
+    )
+    assert "B jelölt: 1 / 2 kötelező készség eldöntve, 1 vár döntésre." in shown(app)
 
 
 def test_ac6_a_yes_without_a_line_is_not_yet_a_reviewed_row() -> None:
@@ -570,7 +585,7 @@ def test_ac6_a_yes_without_a_line_is_not_yet_a_reviewed_row() -> None:
 
     decide(app, "cv-a", 1, "has")
 
-    assert "A jelölt: 0 / 1 átnézve" in shown(app)
+    assert "A jelölt: 0 / 1 kötelező készség eldöntve, 1 vár döntésre." in shown(app)
 
 
 def test_ac6_the_counter_follows_the_save() -> None:
@@ -582,7 +597,7 @@ def test_ac6_the_counter_follows_the_save() -> None:
 
     press(app, "save", "cv-a")
 
-    assert "A jelölt: 4 / 4 átnézve" in shown(app)
+    assert "A jelölt: 4 / 4 kötelező készség eldöntve és elmentve." in shown(app)
 
 
 def test_ac6_the_optional_skills_are_in_a_collapsed_list() -> None:
@@ -591,8 +606,7 @@ def test_ac6_the_optional_skills_are_in_a_collapsed_list() -> None:
     (optional,) = [e for e in app.expander if e.label == "Opcionális készségek (2)"]
 
     assert optional.proto.expanded is False
-    inside = [t.value for t in optional.text if t.value.startswith("készség")]
-    assert inside == ["készség 6", "készség 5"]
+    assert names(optional) == ["készség 6", "készség 5"]
 
 
 def test_ac6_an_optional_skill_can_be_confirmed_and_does_not_count_in_the_counter() -> None:
@@ -601,7 +615,10 @@ def test_ac6_an_optional_skill_can_be_confirmed_and_does_not_count_in_the_counte
     decide(app, "cv-a", 6, "has")
     api.saves.append(confirmations_answer(pair()))
 
-    assert "A jelölt: 2 / 4 átnézve" in shown(app)
+    assert (
+        "A jelölt: 2 / 4 kötelező készség eldöntve, 2 vár döntésre, 1 elmentetlen döntés."
+        in shown(app)
+    )
     press(app, "save", "cv-a")
 
     assert saves(api)[0]["items"] == [
@@ -648,7 +665,8 @@ def test_ac7_a_candidate_saves_alone_and_the_other_keeps_its_unsaved_decisions()
     assert [i["cv_id"] for i in saves(api)[0]["items"]] == ["cv-a"]
     assert list(table_of(app).choices) == [("cv-b", skill_uri(1))]
     assert app.radio(key=key(app, "decision", "cv-b", 1)).value == "has_not"
-    assert app.radio(key=key(app, "decision", "cv-a", 1)).value == "later"
+    # the saved row is settled now: it shows its state (T-57), and no decision is left on it
+    assert app.radio(key=key(app, "decision", "cv-a", 1)).value == "has_not"
 
 
 def test_ac7_the_list_is_the_answer_of_the_save_and_no_model_is_asked() -> None:
@@ -816,7 +834,7 @@ def test_ac9_when_nothing_waits_the_coverage_and_the_questions_of_the_missing_sk
     assert "Megerősített bizonyíték: 10 / 26 kötelező készségre (38%)." in text
     assert any(v.startswith("Interjúkérdések azokhoz") for v in [c.value for c in app.caption])
     for number in range(11, 27):
-        assert f"készség {number}" in text
+        assert f"készség {number}" in names(app)
         assert f"Mondana rá példát: készség {number}?" in text
     assert "Mondana rá példát: készség 5?" not in text
 
@@ -877,7 +895,16 @@ def test_ac12_the_forbidden_words_are_in_no_text_of_the_ui() -> None:
     ]
     sentences = [
         texts.found_intro(2, 3),
-        texts.reviewed("A jelölt", 1, 2),
+        texts.candidate_status("A jelölt", 1, 2, 0),
+        texts.candidate_status("A jelölt", 1, 2, 1),
+        texts.candidate_status("A jelölt", 2, 2, 1),
+        texts.candidate_status("A jelölt", 2, 2, 0),
+        texts.waiting_header(1),
+        texts.not_found_header(1),
+        texts.confirmed_header(1),
+        texts.uploaded_header(1),
+        texts.cv_line("A jelölt", texts.estimate(0), "minta"),
+        texts.skill_searches(2),
         texts.suspect_candidate("A jelölt", [1, 2]),
         texts.coverage(1, 2, 50),
         texts.unread_note(3),

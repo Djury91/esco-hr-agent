@@ -833,7 +833,7 @@ nem.
 |---|---|
 | `POST /v1/sessions` | Új munkamenet; visszaadja a `session_id`-t. |
 | `DELETE /v1/sessions/{id}` | Törli a munkamenetet, a feltöltött CV-ket, a hozzájuk tartozó kinyerési gyorsítótárat, a megerősítéseket és a checkpointokat. |
-| `POST /v1/sessions/{id}/cvs` | CV feltöltése (PDF vagy szöveg). Visszaad: `cv_id`, alias, oldalszám, becsült feldolgozási idő. |
+| `POST /v1/sessions/{id}/cvs` | CV feltöltése (PDF vagy szöveg). Visszaad: `cv_id`, alias, oldalszám, becsült feldolgozási idő. Ugyanaz a szöveg egy munkamenetben másodszor 422, a már feltöltött jelölt betűjelével; a szóközök és a sortörések különbsége nem számít (T-57). |
 | `POST /v1/sessions/{id}/messages` | Új üzenet; **SSE-folyamot** ad vissza (lásd lent). Egy munkamenetben egyszerre egy futás mehet, a második kérés 409 (a kérdésre váró futás nem számít futónak). |
 | `POST /v1/runs/{thread_id}/resume` | Megszakított futás folytatása (`clarify` vagy `approval` érték, validálva). SSE. |
 | `PUT /v1/sessions/{id}/confirmations` | Készség-megerősítések mentése kötegben; LLM nélkül újraszámol, és a friss listát adja vissza (11.3). |
@@ -858,7 +858,13 @@ törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyam
   naptár kiválasztása, a futó modell és a hardverprofil kiírása, gyorsgombok a négy használati
   esetre (ezek `intent_hint`-et küldenek; a CV-illesztés és az interjú gombja a már kiválasztott
   foglalkozásra szól, addig tiltott, és megnevezi azt, mert hinttel a terv nem olvassa ki az üzenetből az új
-  foglalkozást, STATUS Q113). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV).
+  foglalkozást, STATUS Q113). Új CV-nél a becsült idő is látszik (kb. 2 perc / CV), a gyorsítótárban lévőnél
+  „előre feldolgozva, nem kell rá várni”. A lista számol („Feltöltött önéletrajzok (3 / 5)”), ötnél a hozzáadás
+  tiltott, és megmondja, miért; a minta a betűjele mellett a nevével áll (csak a böngészőben). Rövid magyarázat
+  mondja meg, mik a minták, és miért betűjel áll a név helyett (T-57).
+- **A két panel** (lépések, RAG) rögzített magasságú, belül görgethető dobozban áll. Az újrarajzolás egy
+  pillanatra kiüríti őket; ha a magasságuk ettől változna, az alattuk álló megerősítési tábla minden kattintásra
+  fel-le ugrana (T-57).
 - **„Az ágens lépései” panel:** a legutóbbi kérés csomópontjainak sorrendje élőben, időtartammal,
   LLM-hívásokkal, tokenekkel, várakozással és újrapróbálással; a `Send`-ágak jelöltenként. Alatta a munkamenet
   összesítője (LLM-hívások, tokenek): a futások felső szintű lépéseinek összege, mert az algráf hívásai a
@@ -866,7 +872,9 @@ törli a munkamenetet, a futás leáll. A szerver leállásakor a nyitott folyam
 - **„RAG eredmény” panel:** a kipróbált lekérdezések, a találatok (név, URI, rang, koszinusz-
   hasonlóság „hasonlóság, nem valószínűség” felirattal, nyelv), az ítélet (pontos egyezés /
   megerősítésre vár / nincs megbízható egyezés) és az újrapróbálások száma. A lekérdezés szövege egyszer áll, az
-  angol csak akkor külön, ha eltér; egy mondat kimondja, mikor van újrapróbálás (T-56).
+  angol csak akkor külön, ha eltér; egy mondat kimondja, mikor van újrapróbálás (T-56). A CV-k kifejezéseinek
+  készségkeresései (illesztéskor kifejezésenként egy) egy összecsukott részben, egyetlen táblában állnak:
+  kifejezés, első találat, hasonlóság, ítélet, találatok száma (T-57).
 - **Válasz és források:** a válasz ESCO-címei linkek a magyar ESCO-oldalra; a források alatt ESCO-oldalanként
   egy gomb, amely megnevezi az oldal fajtáját és a forrásszámokat (T-56). Minden más idegen szöveg inert marad
   (14.2).
@@ -904,11 +912,18 @@ tempójában dolgozik, és több részletben is menthet.
 
 **Előtte.** A lista felett: „3 önéletrajzban 48 kötelező készséghez találtam lehetséges
 bizonyítékot. Nézd át őket; a lefedettséget és az összehasonlítást utána számolom ki.” Jelöltenként
-egy fül van, **feltöltési sorrendben**, százalék és sorrendet sugalló szín nélkül. Egy sor: a
-készség neve, a CV-mondat a sorszámával, és három gomb: „Igen, bizonyítja” / „Nem bizonyítja” /
-„Később”. Az alap a „Később”: a rendszer nem javasol igent, hogy a felhasználó ne kattintsa végig
-gondolkodás nélkül. Az M1 adatain ez **CV-nként átlag 16 kötelező sor** (6 és 31 között), és kb. a
-60%-uk valódi készség.
+egy fül van, **feltöltési sorrendben**, százalék és sorrendet sugalló szín nélkül. Egy sor egy keretes
+doboz: a készség neve kiemelve, az állapota, a CV-mondat a sorszámával, alatta a kérdés („Bizonyítja a CV
+ezt a készséget?”) és a gombok: „Igen, bizonyítja” / „Nem bizonyítja” / „Később”. Egy várakozó sor alapja
+a „Később”: a rendszer nem javasol igent, hogy a felhasználó ne kattintsa végig gondolkodás nélkül. Az M1
+adatain ez **CV-nként átlag 16 kötelező sor** (6 és 31 között), és kb. a 60%-uk valódi készség.
+
+**Csoportok (T-57).** A sorok jelöltenként csoportban állnak: felül, nyitva „Döntésre vár (n)” a várakozó
+sorokkal; alatta összecsukva „Nem találtam rá bizonyítékot a CV-ben (n)” és „Megvan (n)”, végül az
+opcionális készségek. A már eldöntött sor gombja az állapotát mutatja („Igen” vagy „Nem”), „Később” nélkül;
+átfordítani lehet, a visszafordítás nem marad döntésként. Egy sor a mentésig a csoportjában marad. Ez egy
+kézi kipróbálásból jön: amikor minden sor „Később” állásban látszott, a 22 sorból 22 döntést sugallt, pedig
+csak 4 várt döntésre. A várakozó sorokon továbbra sincs előre bejelölt válasz (STATUS Q204).
 
 **Közben.**
 
@@ -917,13 +932,16 @@ gondolkodás nélkül. Az M1 adatain ez **CV-nként átlag 16 kötelező sor** (
 - A felhasználó **bármelyik** kötelező készséget megjelölheti meglévőként, a `not_found`
   állapotúakat is, ha megadja a CV sorát. A 0,835-ös küszöbbel is kimarad a meglévő készségek kb.
   negyede (ADR-013); enélkül a rendszer hibáját a jelölt fizetné meg.
-- A számláló mutatja, hol tart: „A jelölt: 12 / 16 átnézve”.
+- Az állapotsor mutatja, hol tart: „A jelölt: 12 / 16 kötelező készség eldöntve, 4 vár döntésre, 1
+  elmentetlen döntés.”; ha semmi nem vár és minden mentve: „A jelölt: 16 / 16 kötelező készség eldöntve és
+  elmentve.” (T-57).
+- A sorok és a CV két egyforma magasságú, külön görgethető ablakban állnak egymás mellett (T-57).
 - Van „A többi nem bizonyított” gomb (külön kattintás), de **nincs** „mindent elfogadok” gomb.
 - Az opcionális készségek összecsukott listában vannak; megerősíthetők, de nem kötelező.
 
 **Utána.** Amikor egy jelöltnél nincs több függő kötelező sor, megjelenik a lefedettsége: „10 / 26
 kötelező készségre van megerősített bizonyíték (38%)”, és alatta azok, amelyekre nincs, mindegyik
-mellett az interjúkérdéssel (7. fejezet). Az **összehasonlító táblázat csak akkor** jelenik meg, ha
+külön dobozban, a nevével kiemelve és alatta az interjúkérdéssel (7. fejezet, T-57). Az **összehasonlító táblázat csak akkor** jelenik meg, ha
 legalább két jelölt van, és **mindegyiknél** nulla a függő kötelező sor. Addig a helyén ez áll: „A
 B jelöltnél még 5 sor vár döntésre, ezért nem hasonlítom össze a jelölteket.” Félig olvasott CV-nél (5.1) a
 százalék helyén ez áll: „A CV 3 sorát nem tudtam feldolgozni, ezért nem számolok lefedettséget”, a sorokkal együtt,
@@ -1474,7 +1492,9 @@ Egyik sem feladatkövetelmény.
 3. **A megerősítés munka.** CV-nként átlag 16 sor, három CV-nél kb. 48. Aki siet, gondolkodás
    nélkül végigkattintja, és akkor az emberi kontroll csak látszat. *Kezelés:* nincs előre jelölt igen
    és nincs „mindent elfogadok” gomb; a bizonyíték ott van a sorban (11.3). Hogy ez elég-e, csak
-   valódi felhasználókkal derülne ki; ezt nem mértük.
+   valódi felhasználókkal derülne ki; ezt nem mértük. Egy kézi kipróbálás (2026-12-17) után a döntés
+   megmaradt (STATUS Q204): előre bejelölt válasz nincs; a felület a várakozó sorokat azóta külön mutatja
+   (T-57).
 4. **A teljes termék memóriája a határon van.** Mérve (12.2): 6 és 7 GB-os VM-ben is használ egy kevés
    cserehelyet, a futás ettől lefut. *Kezelés:* mindkét előre rögzített lépés megtörtént (`use_mmap`, 7 GB);
    a referenciagép beállítása 7 GB (STATUS Q193).

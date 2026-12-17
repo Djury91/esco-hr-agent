@@ -35,11 +35,39 @@ PASTE_BUTTON = "Beillesztett szöveg hozzáadása"
 SAMPLES_HEADER = "Bemutató önéletrajzok"
 SAMPLE_LABEL = "Minta"
 SAMPLE_BUTTON = "Minta hozzáadása"
+SAMPLES_NOTE = (
+    "Kitalált (szintetikus) önéletrajzok a kipróbáláshoz, valódi személyes adat nélkül. "
+    "A „Minta hozzáadása” úgy tölti fel a kiválasztottat, mintha te töltötted volna fel."
+)
 SAMPLES_UNAVAILABLE = "A bemutató önéletrajzok most nem érhetők el."
-UPLOADED_HEADER = "Feltöltött önéletrajzok"
+#: the API's ceiling: the letters of the aliases go from A to E (`Settings.max_cvs`)
+MAX_CVS = 5
+CVS_NOTE = (
+    "A betűjelet a feltöltés sorrendje adja. A nevet és az elérhetőséget a rendszer kitakarja a "
+    "modell elől, és a jelölteket betűjellel hasonlítja össze, hogy a név, a nem vagy az életkor "
+    "ne befolyásolja. A valódi név csak a meghívó küldésekor kerül vissza, a jóváhagyásod után."
+)
+CACHED_NOTE = (
+    "Az „előre feldolgozva” önéletrajz készségei már a gyorsítótárban vannak (a bemutató "
+    "önéletrajzokat előre feldolgoztuk), ezért nem kell rá várni."
+)
+CVS_FULL = (
+    f"Elérted a legfeljebb {MAX_CVS} önéletrajzot. Újat az „Új munkamenet” után adhatsz hozzá."
+)
 NOT_UTF8 = "A fájl nem UTF-8 kódolású szöveg."
 EMPTY_CV = "Az önéletrajz szövege üres."
-ALREADY_PROCESSED = "már fel van dolgozva"
+ALREADY_PROCESSED = "előre feldolgozva, nem kell rá várni"
+
+
+def uploaded_header(count: int) -> str:
+    return f"Feltöltött önéletrajzok ({count} / {MAX_CVS})"
+
+
+def cv_line(alias: str, estimated: str, sample: str | None) -> str:
+    """A CV of the list; a demo sample names itself, so the user knows which letter it got."""
+    if sample is None:
+        return f"{alias} ({estimated})"
+    return f"{alias}: {sample} (minta; {estimated})"
 
 
 def estimate(seconds: int) -> str:
@@ -92,6 +120,25 @@ WEEKDAYS = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "
 # --- the skill confirmation table (DESIGN 11.3) -------------------------------------------------
 
 TABLE_HEADER = "Készségek megerősítése"
+TABLE_NOTE = (
+    "A rendszer a CV sorait a foglalkozás kötelező készségeihez illesztette, de ezek csak "
+    "javaslatok. A „Döntésre vár” sorokban te döntöd el, hogy a CV hivatkozott sora bizonyítja-e a "
+    "készséget; a többi sorral nincs teendőd, csak ha nem értesz egyet. A rendszer a döntéseidből "
+    "nem tanul. A lefedettséget és az összehasonlítást csak a megerősített bizonyítékból számolom, "
+    "a mentés után."
+)
+ROW_QUESTION = "Bizonyítja a CV ezt a készséget?"
+NONE_WAITING = "Nincs döntésre váró sor."
+CONFIRMED_NOTE = "Ezekkel nincs teendőd. Ha nem értesz egyet, fordítsd át, és mentsd el."
+NOT_FOUND_NOTE = (
+    "Ezekkel nincs teendőd. Ha a CV mégis bizonyítja valamelyiket, válaszd az „Igen”-t, és add meg "
+    "a sor számát."
+)
+OPTIONAL_NOTE = (
+    "Az opcionális készségek nem kötelezők, ezért nem kell átnézni őket, és a jelöltek sorrendjét "
+    "sem változtatják: így egy át nem nézett sor senkit nem sorol hátrébb. Az összehasonlító "
+    "tábla „Opcionális” oszlopában jelöltenként látod, hány van meg belőlük."
+)
 NOT_FOUND_IN_CV = "nem találtam rá bizonyítékot a CV-ben"
 STATE_LABELS = {
     "confirmed": "megvan",
@@ -160,8 +207,29 @@ def found_intro(candidates: int, skills: int) -> str:
     )
 
 
-def reviewed(alias: str, done: int, total: int) -> str:
-    return f"{alias}: {done} / {total} átnézve"
+def candidate_status(alias: str, done: int, total: int, unsaved: int) -> str:
+    """Where a candidate stands: the required rows that need no decision any more, the ones that
+    wait, and the decisions that are not saved yet."""
+    decided = f"{alias}: {done} / {total} kötelező készség eldöntve"
+    waiting = total - done
+    if waiting:
+        unsaved_part = f", {unsaved} elmentetlen döntés" if unsaved else ""
+        return f"{decided}, {waiting} vár döntésre{unsaved_part}."
+    if unsaved:
+        return f"{decided}, {unsaved} elmentetlen döntés: mentsd el."
+    return f"{decided} és elmentve."
+
+
+def waiting_header(count: int) -> str:
+    return f"Döntésre vár ({count})"
+
+
+def not_found_header(count: int) -> str:
+    return f"Nem találtam rá bizonyítékot a CV-ben ({count})"
+
+
+def confirmed_header(count: int) -> str:
+    return f"Megvan ({count})"
 
 
 def optional_header(count: int) -> str:
@@ -302,6 +370,17 @@ VERDICTS = {
 }
 UNKNOWN_VERDICT = "ismeretlen ítélet"
 KINDS = {"occupation": "foglalkozás", "skill": "készség"}
+SKILL_SEARCHES_NOTE = (
+    "Soronként a CV egy kifejezése és a legjobb ESCO-készség találata. A „Készségek megerősítése” "
+    "tábla ezekből áll össze."
+)
+COLUMNS_SKILL_SEARCHES = ("Kifejezés", "Első találat", "Hasonlóság", "Ítélet", "Találatok")
+
+
+def skill_searches(count: int) -> str:
+    return f"Készségkeresések a CV-k kifejezéseire ({count})"
+
+
 NODE_LABELS = {
     "guard_input": "Bemenet ellenőrzése",
     "plan": "Tervezés",

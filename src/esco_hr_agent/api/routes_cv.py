@@ -23,7 +23,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
-from esco_hr_agent.api.cv_store import SessionFull, UnknownSession
+from esco_hr_agent.api.cv_store import DuplicateCv, SessionFull, UnknownSession
 from esco_hr_agent.api.deps import (
     BODY_TOO_BIG,
     MAX_BODY_BYTES,
@@ -85,6 +85,9 @@ async def upload_cv(request: Request, session: LiveSession, runtime: RuntimeDep)
     except SessionFull:
         limit = runtime.settings.max_cvs
         detail = f"Egy munkamenetbe legfeljebb {limit} CV tölthető fel."
+        raise HTTPException(status_code=422, detail=detail) from None
+    except DuplicateCv as duplicate:
+        detail = f"Ez az önéletrajz már fel van töltve ebben a munkamenetben: {duplicate.alias}."
         raise HTTPException(status_code=422, detail=detail) from None
     return CvUploaded(cv_id=cv_id, alias=alias, pages=document.pages, estimated_seconds=seconds)
 

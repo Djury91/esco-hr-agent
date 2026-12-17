@@ -68,6 +68,20 @@ class SessionFull(Exception):  # noqa: N818 - a state, not an error class by nam
     """The session already holds the most CVs it may."""
 
 
+class DuplicateCv(Exception):  # noqa: N818 - a state, not an error class by name
+    """The session holds this text already; `alias` names the CV it came as (T-57)."""
+
+    def __init__(self, alias: str) -> None:
+        super().__init__(alias)
+        self.alias = alias
+
+
+def same_text(first: str, second: str) -> bool:
+    """Two uploads of one CV: the words in the same order, whatever the spaces and line breaks
+    between them (a pasted copy and the file seldom agree on those)."""
+    return first.split() == second.split()
+
+
 @dataclass(frozen=True, slots=True)
 class StoredCv:
     """What the API may tell about an uploaded CV: never its text."""
@@ -162,9 +176,13 @@ class CvStore:
             return self._saved(session)
 
     def add_cv(self, session_id: str, text: str, sha256: str, *, limit: int) -> StoredCv:
-        """Keep the raw text of a CV as the next one of the session."""
+        """Keep the raw text of a CV as the next one of the session. The same text twice is
+        `DuplicateCv`: it would be the same candidate under two letters (T-57)."""
         with self._lock:
             session = self._live(session_id)
+            for kept in session.cvs:
+                if same_text(self._texts.get(kept.cv_id, ""), text):
+                    raise DuplicateCv(kept.alias)
             if len(session.cvs) >= limit:
                 raise SessionFull
             cv_id = self._new_ref("cv")

@@ -20,7 +20,8 @@ from esco_hr_agent.ui.payload import dicts_of, int_of, list_of, text_of
 from esco_hr_agent.ui.safe_text import plain
 from esco_hr_agent.ui.state import CvText, TableState, UiData
 
-CV_HEIGHT = 520
+#: the height of the CV pane and of the rows beside it (T-57: two panes, each scrolling inside)
+CV_HEIGHT = 560
 
 
 def fetch(client: ApiClient, session_id: str | None, cv_id: str) -> CvText:

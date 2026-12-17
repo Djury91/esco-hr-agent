@@ -92,8 +92,9 @@ def main() -> None:
     with st.sidebar:
         sidebar.render(client, data, info, enabled=usable)
     chat_column, panel_column = st.columns([3, 2])
-    with panel_column:
-        steps_slot, rag_slot = st.empty(), st.empty()
+    with panel_column:  # boxes of a fixed height: a redraw does not change the height of the page
+        steps_slot = st.container(height=panels.STEPS_PANEL_HEIGHT).empty()
+        rag_slot = st.container(height=panels.RAG_PANEL_HEIGHT).empty()
     with chat_column:
         chat.render_history(data)
         # under the conversation, where the "working" note and the question of a reselect come

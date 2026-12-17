@@ -50,7 +50,12 @@ def render(client: ApiClient, data: UiData, info: ReadyInfo, *, enabled: bool) -
 # --- CVs ----------------------------------------------------------------------------------------
 
 
-def add_cv(client: ApiClient, data: UiData, text: str) -> None:
+def is_full(data: UiData) -> bool:
+    """The session holds as many CVs as the API takes: adding is off, and says why (T-57)."""
+    return len(data.cvs) >= texts.MAX_CVS
+
+
+def add_cv(client: ApiClient, data: UiData, text: str, sample: str | None = None) -> None:
     """Upload one CV text: the answer goes into the list, a failure into `data.error`."""
     if not text.strip():
         data.error = texts.EMPTY_CV
@@ -64,12 +69,14 @@ def add_cv(client: ApiClient, data: UiData, text: str) -> None:
         text_of(uploaded.get("cv_id")),
         text_of(uploaded.get("alias")),
         int_of(uploaded.get("estimated_seconds")),
+        sample,
     )
     data.cvs = [cv for cv in data.cvs if cv.cv_id != entry.cv_id] + [entry]
     data.error = None
 
 
 def _render_upload(client: ApiClient, data: UiData, enabled: bool) -> None:
+    enabled = enabled and not is_full(data)
     files = st.file_uploader(
         texts.UPLOAD_LABEL,
         type=["txt", "md"],
@@ -95,7 +102,9 @@ def _render_upload(client: ApiClient, data: UiData, enabled: bool) -> None:
 
 
 def _render_samples(client: ApiClient, data: UiData, enabled: bool) -> None:
+    enabled = enabled and not is_full(data)
     st.caption(texts.SAMPLES_HEADER)
+    st.caption(texts.SAMPLES_NOTE)
     directory = default_samples_dir()
     try:
         samples = {sample.cv_id: sample for sample in load_samples(directory)}
@@ -122,15 +131,20 @@ def _add_sample(client: ApiClient, data: UiData, directory: Path, sample: Sample
     except SampleError:
         data.error = texts.SAMPLES_UNAVAILABLE
         return
-    add_cv(client, data, text)
+    add_cv(client, data, text, sample.title)
 
 
 def _render_cv_list(data: UiData) -> None:
     if not data.cvs:
         return
-    st.caption(texts.UPLOADED_HEADER)
+    st.caption(texts.uploaded_header(len(data.cvs)))
     for cv in data.cvs:
-        st.text(f"{cv.alias} ({texts.estimate(cv.estimated_seconds)})")
+        st.text(texts.cv_line(cv.alias, texts.estimate(cv.estimated_seconds), cv.sample))
+    if any(cv.estimated_seconds <= 0 for cv in data.cvs):
+        st.caption(texts.CACHED_NOTE)
+    st.caption(texts.CVS_NOTE)
+    if is_full(data):
+        st.caption(texts.CVS_FULL)
 
 
 def _new_session(client: ApiClient, data: UiData) -> None:
