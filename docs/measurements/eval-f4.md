@@ -8,10 +8,9 @@ készült minden szám:
   (`uv run poe eval report --run-set t52-base --runs t52-base-1,t52-base-2,t52-base-3 --baseline-run base-1`)
   és [`eval/results/t52-qwen3-ablacio/report.md`](../../eval/results/t52-qwen3-ablacio/report.md)
   (`--runs t52-qwen3 --baseline-run t52-base-1`); lásd [alább](#a-t-52-javítása-után-teljes-újramérés).
-  A `t52-base` jelentése 540 009 bájt, a repó 500 KB-os fájlkorlátja fölött (a T-44 jelentése 510 811
-  bájttal még belefért), ezért nincs a commitban. A commitolt nyers eredményekből a fenti parancs bájtra
-  azonosan újra előállítja (kétszer lefuttatva ellenőrizve). A méret 90%-a a kitöltetlen emberi mintalap.
-  Hogy hova kerüljön, arról a felhasználó dönt (STATUS Q201);
+  A két jelentés emberi mintalapja külön fájlban van, a jelentés mellett (`mintalap.md`): a három futás
+  mintalapjával együtt a `t52-base` jelentése 540 009 bájt lett volna, a repó 500 KB-os fájlkorlátja
+  fölött (STATUS Q201, T-54). A számok része ugyanaz, mint az együtt írt jelentésé (összevetve);
 - a három alapfutás jelentése: [`eval/results/base/report.md`](../../eval/results/base/report.md)
   (`uv run poe eval report --run-set base --runs base-1,base-2,base-3 --first-measurement`);
 - a qwen3-abláció jelentése: [`eval/results/qwen3-ablacio/report.md`](../../eval/results/qwen3-ablacio/report.md)
@@ -320,8 +319,8 @@ tervezés ezt előre jelezte (DESIGN 20, 6. kockázat); a README korlátként k�
   becslés.
 - **Kicsi a készlet.** 16 kérdés, kategóriánként 2–4. Az intervallumok szélesek; a futások közti
   egyezés nem a mérés pontossága, csak a determinizmusé.
-- **Hűség és magyar nyelv.** Emberi pontozást igényel, automatikus számuk nincs. A mintalap a
-  jelentések végén áll, kitöltetlen.
+- **Hűség és magyar nyelv.** Emberi pontozást igényel, automatikus számuk nincs. A mintalap
+  kitöltetlen: a T-52 utáni két jelentésnél külön fájlban (`mintalap.md`), a korábbiaknál a jelentés végén.
 - **Az E kategória két forrásból, a T-44-ben.** A T-44 E-értékei a régi mérővel készültek, a javított
   értékek a T-51 külön futásaiból, más `src` fával. A T-52 újramérése ezt feloldja: ott minden kategória
   egy kódváltozattal és a javított mérővel fut, egy jelentésben.

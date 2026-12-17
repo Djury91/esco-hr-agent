@@ -27,8 +27,10 @@ from esco_hr_agent.evaluation.records import (
     write_run,
 )
 from esco_hr_agent.evaluation.report import (
+    SHEET_FILE,
     MissingBaseline,
     build_report,
+    build_sample_sheet,
     describe,
 )
 
@@ -309,8 +311,12 @@ def test_ac10_a_metric_with_no_data_needs_no_baseline() -> None:
 # --- AC-11 --------------------------------------------------------------------------------------
 
 
+def _sheet() -> str:
+    return build_sample_sheet([_run()], run_set="alap")
+
+
 def test_ac11_the_sheet_lists_each_answer_with_its_cited_facts_and_says_it_needs_a_human() -> None:
-    text = _report()
+    text = _sheet()
 
     assert "emberi pontozást igényel" in text
     assert "A szakács ételt készít [1]." in text and "[1] ételek készítése" in text
@@ -325,6 +331,33 @@ def test_ac11_no_automatic_number_is_given_for_faithfulness_or_language() -> Non
         "hűség"
         not in text.split("## Mérőszámok kategóriánként")[1].split("## Kérdésenként")[0].lower()
     )
+
+
+# --- T-54: the sheet in a file of its own (STATUS Q201) ------------------------------------------
+
+
+def test_t54_the_report_points_to_the_sheet_and_does_not_hold_it() -> None:
+    """The sheet of three runs made the report of the run set larger than the 500 KB limit of the
+    repository (540 009 bytes, 90% the sheet); the report now names the file beside it."""
+    text = _report()
+
+    assert SHEET_FILE == "mintalap.md"
+    assert f"[`{SHEET_FILE}`]({SHEET_FILE})" in text
+    assert "emberi pontozást igényel" in text
+    assert "Hű a tényekhez" not in text
+    assert "A szakács ételt készít [1]." not in text
+
+
+def test_t54_the_sheet_names_its_run_set_and_its_runs() -> None:
+    text = _sheet()
+
+    assert text.startswith("# Emberi mintalap: alap\n")
+    assert "### base-1, A1" in text
+
+
+def test_t54_a_no_measurement_gets_no_sheet() -> None:
+    with pytest.raises(NotAMeasurement):
+        build_sample_sheet([_run("oracle-1", backend="oracle")], run_set="x")
 
 
 # --- describe -----------------------------------------------------------------------------------
@@ -368,6 +401,7 @@ def test_the_report_command_refuses_a_marked_run_and_writes_nothing(
     assert code == 2
     assert "NEM mérés" in capsys.readouterr().err
     assert not (tmp_path / "set" / "report.md").exists()
+    assert not (tmp_path / "set" / SHEET_FILE).exists()
 
 
 def test_the_report_command_writes_the_report_of_a_real_run_set(
@@ -392,6 +426,10 @@ def test_the_report_command_writes_the_report_of_a_real_run_set(
     text = (tmp_path / "set" / "report.md").read_text(encoding="utf-8")
     assert "# Értékelő jelentés: set" in text and "base-1" in text
     assert "nincs eredményfájl (nem futott)" in text
+    sheet = (tmp_path / "set" / SHEET_FILE).read_text(encoding="utf-8")
+    assert sheet.startswith("# Emberi mintalap: set\n")
+    assert "Hű a tényekhez" in sheet and "Hű a tényekhez" not in text
+    assert f"({SHEET_FILE})" in text
 
 
 def test_the_report_command_without_the_first_measurement_flag_names_the_missing_baseline(

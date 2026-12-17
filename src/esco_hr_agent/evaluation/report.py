@@ -9,6 +9,10 @@ refused and says why. A metric with `n = 0` is "nincs adat", never 0% or 100%.
 Which baseline a metric gets, in this order: the measured reference of R1 or M1 (`REFERENCES`);
 the expectation of the design (100%, or 0); the value of an earlier run (`baseline_run`); and, only
 when the caller says so (`first_measurement`), the run itself as the first measurement.
+
+The sheet for the human scoring of faithfulness and language (T-41 AC-11) is a file of its own
+beside the report (`SHEET_FILE`, `build_sample_sheet`; STATUS Q201, T-54): one block per run and
+answer made the report of three runs larger than the 500 KB limit of the repository.
 """
 
 import json
@@ -33,6 +37,8 @@ HIT3_TARGET: Final = (
 _R1: Final = "R1 (referenciagép, Docker nélkül, a félretett fél, másik készlet)"
 _M1: Final = "M1 (ADR-013, fejlesztői készlet, másik készlet)"
 NOT_MEASURABLE: Final = "orákulumon nem mérhető"
+SHEET_FILE: Final = "mintalap.md"
+_HUMAN: Final = "Ezek a pontok **emberi pontozást igényelnek**, automatikus számuk nincs."
 NO_DATA: Final = "nincs adat"
 _LIST_HEAD: Final = 2
 
@@ -240,8 +246,8 @@ def _limits_section() -> list[str]:
         "(`data/synthetic/eval/second_labelling/egyeztetes.md`, STATUS Q182–Q184). A többi "
         "kategória goldja egy szerző olvasata; az A és a B eredménye inkább felső becslés "
         "(ismert optimizmus, `eval/README.md`).",
-        "- **Hűség és magyar nyelv** emberi pontozást igényel (lásd a mintalapot); nincs "
-        "automatikus számuk.",
+        "- **Hűség és magyar nyelv** emberi pontozást igényel (lásd a mintalapot: "
+        f"`{SHEET_FILE}`); nincs automatikus számuk.",
         "- **Alapvonalak** másik készleten mértek (R1, M1): irányt mutatnak, nem azonos mérés.",
         "",
     ]
@@ -356,11 +362,24 @@ def _references_section() -> list[str]:
     return lines
 
 
-def _sample_section(runs: Sequence[RunMetrics]) -> list[str]:
-    lines = [
+def _sheet_pointer_section() -> list[str]:
+    return [
         "## Hűség és magyar nyelv: emberi mintalap",
         "",
-        "Ezek a pontok **emberi pontozást igényelnek**, automatikus számuk nincs. Minden "
+        f"{_HUMAN} A mintalap a jelentés mellett, külön fájlban van: "
+        f"[`{SHEET_FILE}`]({SHEET_FILE}).",
+        "",
+    ]
+
+
+def build_sample_sheet(runs: Sequence[RunMetrics], *, run_set: str) -> str:
+    """The sheet for the human scoring of the runs of a set (T-41 AC-11), written beside the
+    report as `SHEET_FILE`; raises `NotAMeasurement` like the report."""
+    _refuse_if_marked(runs)
+    lines = [
+        f"# Emberi mintalap: {run_set}",
+        "",
+        f"{_HUMAN} Minden "
         "válasznál nézd meg: állítja-e a mondat azt, amit a hivatkozott tény; jó-e a magyar nyelv. "
         "A hivatkozás-ellenőrző két ismert vakfoltját is keresd: forrás nélküli tagmondat egy "
         "hivatkozott mondaton belül, és eltérő mértékegység (például „5 hónap” az „5 év” tényre).",
@@ -376,7 +395,7 @@ def _sample_section(runs: Sequence[RunMetrics]) -> list[str]:
                 "Hű a tényekhez: [ ] igen [ ] nem · Jó magyar nyelv: [ ] igen [ ] nem",
                 "",
             ]
-    return lines
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def build_report(
@@ -405,5 +424,5 @@ def build_report(
         lines += ["## Összevetés az alapfutással", ""]
         for run in runs:
             lines += _comparison_section(compare_runs(baseline_run, run))
-    lines += _lists_section(runs) + _references_section() + _sample_section(runs)
+    lines += _lists_section(runs) + _references_section() + _sheet_pointer_section()
     return "\n".join(lines).rstrip() + "\n"
