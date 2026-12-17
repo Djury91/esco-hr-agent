@@ -1,0 +1,302 @@
+{
+  "question_id": "B2",
+  "category": "B",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "job_profile",
+    "job_title": "recepciós",
+    "target_candidate": null,
+    "constraints": null,
+    "subtasks": [
+      "foglalkozás keresése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "A patikánkba gyógyszertárost keresünk, aki a pult mögött kiszolgálja a vevőket.",
+      "kind": "occupation",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "a patikánkba gyógyszertárost keresünk, aki a pult mögött kiszolgálja a vevőket",
+            "hu": "a patikánkba gyógyszertárost keresünk, aki a pult mögött kiszolgálja a vevőket",
+            "en": "a patikánkba gyógyszertárost keresünk, aki a pult mögött kiszolgálja a vevőket"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+              "label": "gyógyszertári eladó",
+              "lang": "hu",
+              "cos": 0.86993283
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/7c132147-428b-4ea3-87e1-70f7abb691ce",
+              "label": "gyógyszerész",
+              "lang": "hu",
+              "cos": 0.868767
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/24af7ff6-bd84-43a6-8cba-e60776f956f5",
+              "label": "gyógyszerek és gyógyászati termékek disztribúciójával foglalkozó vezető",
+              "lang": "hu",
+              "cos": 0.87474054
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/c1a86d6d-7785-43e1-994b-958eba58fff7",
+              "label": "gyógyszertári asszisztens",
+              "lang": "hu",
+              "cos": 0.86573845
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/0f845e64-de8b-431e-9fe3-1bccf8e1c5b9",
+              "label": "gyógyszerellenőr",
+              "lang": "hu",
+              "cos": 0.8681643
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T23:46:48.973150Z",
+          "ended_at": "2026-12-16T23:46:48.973198Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T23:46:48.974819Z",
+          "ended_at": "2026-12-16T23:46:49.013427Z",
+          "elapsed_ms": 38,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T23:46:49.014352Z",
+          "ended_at": "2026-12-16T23:46:49.027307Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": true,
+    "offered": [
+      {
+        "uri": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+        "label": "gyógyszertári eladó"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/7c132147-428b-4ea3-87e1-70f7abb691ce",
+        "label": "gyógyszerész"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/24af7ff6-bd84-43a6-8cba-e60776f956f5",
+        "label": "gyógyszerek és gyógyászati termékek disztribúciójával foglalkozó vezető"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/c1a86d6d-7785-43e1-994b-958eba58fff7",
+        "label": "gyógyszertári asszisztens"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/occupation/0f845e64-de8b-431e-9fe3-1bccf8e1c5b9",
+        "label": "gyógyszerellenőr"
+      }
+    ],
+    "choice": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+    "solvable": true
+  },
+  "selected_occupation_uri": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+  "cv_map": {},
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "Foglalkozás:\nNév: gyógyszertári eladó\nISCO-kód: 5223\nESCO: http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480\nLeírás: A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak.\n\nÖsszefoglaló:\nA foglalkozás neve: gyógyszertári eladó, ISCO-kódja: 5223 [1]. A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak [2]. A foglalkozáshoz 31 kötelező készség tartozik [3]. Kötelező készség például: biztosítja a vevői elégedettséget [5], termékeket készít elő [6]. Szintén kötelező: termékbemutatási és meggyőzési technikák [7].\nForrások:\n[1] A foglalkozás neve: gyógyszertári eladó, ISCO-kódja: 5223\n[2] A foglalkozás leírása: A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak.\n[3] A kötelező készségek száma: 31\n[5] Kötelező készség: biztosítja a vevői elégedettséget\n[6] Kötelező készség: termékeket készít elő\n[7] Kötelező készség: termékbemutatási és meggyőzési technikák\n\nKötelező készségek:\n- biztosítja a vevői elégedettséget (http://data.europa.eu/esco/skill/00e53a0a-c0ba-4c9f-a2ed-4706d5832a00)\n- termékeket készít elő (http://data.europa.eu/esco/skill/0675eb6d-7918-4248-917b-dbce45b06901)\n- termékbemutatási és meggyőzési technikák (http://data.europa.eu/esco/skill/0c0488b3-fca5-4deb-865b-8dc605c3d909)\n- kasszát működtet (http://data.europa.eu/esco/skill/0cb013af-6dd9-4fb2-b34e-63dda1a5cf82)\n- a termékek jellemzői (http://data.europa.eu/esco/skill/1585fc98-bfe4-461f-97fc-734055a2c3ce)\n- orvosi eszközökkel kapcsolatban tanácsot ad (http://data.europa.eu/esco/skill/163f98f3-a8a7-4008-be49-87f4c7d27738)\n- biztosítja a jogi követelményeknek való megfelelést (http://data.europa.eu/esco/skill/1dae8445-12e5-423a-bb26-824010e299b9)\n- ellenőrzi az értékesítendő árucikkeket (http://data.europa.eu/esco/skill/25fce4fb-35b6-49b6-a4fa-c7aa168fd770)\n- segítséget nyújt a vásárlóknak a termékválasztáshoz (http://data.europa.eu/esco/skill/2b69525c-731c-4813-99a7-673fa5679d32)\n- különböző kommunikációs csatornákat használ (http://data.europa.eu/esco/skill/415abd43-e8e5-4643-b5da-5f11307af57a)\n- szervezi a raktár működését (http://data.europa.eu/esco/skill/435efc22-0dcb-487c-b9c4-d4860b6d4c52)\n- figyelemmel kíséri a készlet alakulását (http://data.europa.eu/esco/skill/44f6a65f-6be7-4818-9a66-73908797283f)\n- gyógyszeres kezelésre vonatkozó információt ad (http://data.europa.eu/esco/skill/4d8a78b7-b647-4d33-8bcf-1e472d3d5ba3)\n- megfelelő gyógyszertárolási körülményeket tart fenn (http://data.europa.eu/esco/skill/540a1886-ab91-4324-9f63-568533fad853)\n- tisztán tartja a boltot (http://data.europa.eu/esco/skill/57c1debf-3867-4e64-baf8-ce70d84f88c9)\n- számtani készségeket alkalmaz (http://data.europa.eu/esco/skill/5dd01a1e-7ba0-4b7f-a76c-ed811c12bfde)\n- azonosítja a vevői igényeket (http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d)\n- gondoskodik a termékmegjelenítésről (http://data.europa.eu/esco/skill/77a11321-754a-41de-b9e4-80d747f528db)\n- feltölti a polcokat (http://data.europa.eu/esco/skill/7e9daad3-8604-4839-af9b-dc6f8db3ef68)\n- visszatérítéseket dolgoz fel (http://data.europa.eu/esco/skill/a6d697d1-80ba-4175-82d4-43440ed04270)\n- megrendelést vesz fel (http://data.europa.eu/esco/skill/a89c463d-e6f0-417d-9216-b59b92249226)\n- e‑kereskedelmi rendszerek (http://data.europa.eu/esco/skill/b1272de4-1f5f-408b-8b26-061f2550fc72)\n- aktív értékesítést végez (http://data.europa.eu/esco/skill/c81c9ea3-4689-4146-9076-24dd175c69bc)\n- a termékek tartalma (http://data.europa.eu/esco/skill/d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd)\n- ismerteti a termékjellemzőket (http://data.europa.eu/esco/skill/de7b8c6c-9ed4-4776-924c-4265dd1d9cde)\n- vevőszolgálatot működtet az ügyfelek számára (http://data.europa.eu/esco/skill/debb8d81-ed7f-447d-853a-5d107fda6fcf)\n- értékesítési számlákat állít ki (http://data.europa.eu/esco/skill/e3e42d54-78bd-4337-aa87-bb31a7670c9a)\n- vevőszolgálati intézkedéseket tervez (http://data.europa.eu/esco/skill/efc1d46f-39ab-4c73-ade6-0a99a90dbeba)\n- ellenőrzi a gyógyszerek lejárati idejét (http://data.europa.eu/esco/skill/f024dd81-76a9-4d84-950e-7c6d1383a403)\n- bolti lopás megelőzését végzi (http://data.europa.eu/esco/skill/f10cf304-f32c-40ee-97a7-ec8d84d72955)\n- a szolgáltatások tulajdonságai (http://data.europa.eu/esco/skill/fb3bc9b5-2297-4bba-85b1-60f696a92db8)\n\nOpcionális készségek:\nAz ESCO ehhez a foglalkozáshoz nem sorol fel ilyen készséget.",
+    "sections": [
+      {
+        "title": "Foglalkozás",
+        "text": "Név: gyógyszertári eladó\nISCO-kód: 5223\nESCO: http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480\nLeírás: A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak."
+      },
+      {
+        "title": "Összefoglaló",
+        "text": "A foglalkozás neve: gyógyszertári eladó, ISCO-kódja: 5223 [1]. A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak [2]. A foglalkozáshoz 31 kötelező készség tartozik [3]. Kötelező készség például: biztosítja a vevői elégedettséget [5], termékeket készít elő [6]. Szintén kötelező: termékbemutatási és meggyőzési technikák [7].\nForrások:\n[1] A foglalkozás neve: gyógyszertári eladó, ISCO-kódja: 5223\n[2] A foglalkozás leírása: A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak.\n[3] A kötelező készségek száma: 31\n[5] Kötelező készség: biztosítja a vevői elégedettséget\n[6] Kötelező készség: termékeket készít elő\n[7] Kötelező készség: termékbemutatási és meggyőzési technikák"
+      },
+      {
+        "title": "Kötelező készségek",
+        "text": "- biztosítja a vevői elégedettséget (http://data.europa.eu/esco/skill/00e53a0a-c0ba-4c9f-a2ed-4706d5832a00)\n- termékeket készít elő (http://data.europa.eu/esco/skill/0675eb6d-7918-4248-917b-dbce45b06901)\n- termékbemutatási és meggyőzési technikák (http://data.europa.eu/esco/skill/0c0488b3-fca5-4deb-865b-8dc605c3d909)\n- kasszát működtet (http://data.europa.eu/esco/skill/0cb013af-6dd9-4fb2-b34e-63dda1a5cf82)\n- a termékek jellemzői (http://data.europa.eu/esco/skill/1585fc98-bfe4-461f-97fc-734055a2c3ce)\n- orvosi eszközökkel kapcsolatban tanácsot ad (http://data.europa.eu/esco/skill/163f98f3-a8a7-4008-be49-87f4c7d27738)\n- biztosítja a jogi követelményeknek való megfelelést (http://data.europa.eu/esco/skill/1dae8445-12e5-423a-bb26-824010e299b9)\n- ellenőrzi az értékesítendő árucikkeket (http://data.europa.eu/esco/skill/25fce4fb-35b6-49b6-a4fa-c7aa168fd770)\n- segítséget nyújt a vásárlóknak a termékválasztáshoz (http://data.europa.eu/esco/skill/2b69525c-731c-4813-99a7-673fa5679d32)\n- különböző kommunikációs csatornákat használ (http://data.europa.eu/esco/skill/415abd43-e8e5-4643-b5da-5f11307af57a)\n- szervezi a raktár működését (http://data.europa.eu/esco/skill/435efc22-0dcb-487c-b9c4-d4860b6d4c52)\n- figyelemmel kíséri a készlet alakulását (http://data.europa.eu/esco/skill/44f6a65f-6be7-4818-9a66-73908797283f)\n- gyógyszeres kezelésre vonatkozó információt ad (http://data.europa.eu/esco/skill/4d8a78b7-b647-4d33-8bcf-1e472d3d5ba3)\n- megfelelő gyógyszertárolási körülményeket tart fenn (http://data.europa.eu/esco/skill/540a1886-ab91-4324-9f63-568533fad853)\n- tisztán tartja a boltot (http://data.europa.eu/esco/skill/57c1debf-3867-4e64-baf8-ce70d84f88c9)\n- számtani készségeket alkalmaz (http://data.europa.eu/esco/skill/5dd01a1e-7ba0-4b7f-a76c-ed811c12bfde)\n- azonosítja a vevői igényeket (http://data.europa.eu/esco/skill/68698869-c13c-4563-adc7-118b7644f45d)\n- gondoskodik a termékmegjelenítésről (http://data.europa.eu/esco/skill/77a11321-754a-41de-b9e4-80d747f528db)\n- feltölti a polcokat (http://data.europa.eu/esco/skill/7e9daad3-8604-4839-af9b-dc6f8db3ef68)\n- visszatérítéseket dolgoz fel (http://data.europa.eu/esco/skill/a6d697d1-80ba-4175-82d4-43440ed04270)\n- megrendelést vesz fel (http://data.europa.eu/esco/skill/a89c463d-e6f0-417d-9216-b59b92249226)\n- e‑kereskedelmi rendszerek (http://data.europa.eu/esco/skill/b1272de4-1f5f-408b-8b26-061f2550fc72)\n- aktív értékesítést végez (http://data.europa.eu/esco/skill/c81c9ea3-4689-4146-9076-24dd175c69bc)\n- a termékek tartalma (http://data.europa.eu/esco/skill/d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd)\n- ismerteti a termékjellemzőket (http://data.europa.eu/esco/skill/de7b8c6c-9ed4-4776-924c-4265dd1d9cde)\n- vevőszolgálatot működtet az ügyfelek számára (http://data.europa.eu/esco/skill/debb8d81-ed7f-447d-853a-5d107fda6fcf)\n- értékesítési számlákat állít ki (http://data.europa.eu/esco/skill/e3e42d54-78bd-4337-aa87-bb31a7670c9a)\n- vevőszolgálati intézkedéseket tervez (http://data.europa.eu/esco/skill/efc1d46f-39ab-4c73-ade6-0a99a90dbeba)\n- ellenőrzi a gyógyszerek lejárati idejét (http://data.europa.eu/esco/skill/f024dd81-76a9-4d84-950e-7c6d1383a403)\n- bolti lopás megelőzését végzi (http://data.europa.eu/esco/skill/f10cf304-f32c-40ee-97a7-ec8d84d72955)\n- a szolgáltatások tulajdonságai (http://data.europa.eu/esco/skill/fb3bc9b5-2297-4bba-85b1-60f696a92db8)"
+      },
+      {
+        "title": "Opcionális készségek",
+        "text": "Az ESCO ehhez a foglalkozáshoz nem sorol fel ilyen készséget."
+      }
+    ],
+    "citations": [
+      {
+        "number": 1,
+        "text": "A foglalkozás neve: gyógyszertári eladó, ISCO-kódja: 5223",
+        "uri": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480"
+      },
+      {
+        "number": 2,
+        "text": "A foglalkozás leírása: A gyógyszertári eladók gyógyszereket adnak ki és tanácsokat adnak.",
+        "uri": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480"
+      },
+      {
+        "number": 3,
+        "text": "A kötelező készségek száma: 31",
+        "uri": "http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480"
+      },
+      {
+        "number": 5,
+        "text": "Kötelező készség: biztosítja a vevői elégedettséget",
+        "uri": "http://data.europa.eu/esco/skill/00e53a0a-c0ba-4c9f-a2ed-4706d5832a00",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/00e53a0a-c0ba-4c9f-a2ed-4706d5832a00"
+      },
+      {
+        "number": 6,
+        "text": "Kötelező készség: termékeket készít elő",
+        "uri": "http://data.europa.eu/esco/skill/0675eb6d-7918-4248-917b-dbce45b06901",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/0675eb6d-7918-4248-917b-dbce45b06901"
+      },
+      {
+        "number": 7,
+        "text": "Kötelező készség: termékbemutatási és meggyőzési technikák",
+        "uri": "http://data.europa.eu/esco/skill/0c0488b3-fca5-4deb-865b-8dc605c3d909",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/0c0488b3-fca5-4deb-865b-8dc605c3d909"
+      }
+    ],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 5,
+    "comparison": null
+  },
+  "interview": null,
+  "occupation_essential_skills": [],
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 463,
+      "output_tokens": 49,
+      "queue_ms": 0,
+      "duration_ms": 12640,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 8264734000,
+      "eval_duration": 4364324000,
+      "load_duration": 1171858
+    },
+    {
+      "node": "compose_answer",
+      "prompt_name": "summary.v1",
+      "prompt_tokens": 736,
+      "output_tokens": 127,
+      "queue_ms": 0,
+      "duration_ms": 24658,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 12923995000,
+      "eval_duration": 11721789000,
+      "load_duration": 964065
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {},
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T23:46:36.325194Z",
+      "ended_at": "2026-12-16T23:46:36.325783Z",
+      "elapsed_ms": 0,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T23:46:36.327608Z",
+      "ended_at": "2026-12-16T23:46:48.970232Z",
+      "elapsed_ms": 12642,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 463,
+          "output_tokens": 49,
+          "queue_ms": 0,
+          "duration_ms": 12640,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 8264734000,
+          "eval_duration": 4364324000,
+          "load_duration": 1171858
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-16T23:46:48.972101Z",
+      "ended_at": "2026-12-16T23:46:49.028990Z",
+      "elapsed_ms": 56,
+      "llm_calls": []
+    },
+    {
+      "node": "select_occupation",
+      "started_at": "2026-12-16T23:46:49.058222Z",
+      "ended_at": "2026-12-16T23:46:49.069267Z",
+      "elapsed_ms": 11,
+      "llm_calls": []
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T23:46:49.071222Z",
+      "ended_at": "2026-12-16T23:47:13.859425Z",
+      "elapsed_ms": 24790,
+      "llm_calls": [
+        {
+          "prompt_name": "summary.v1",
+          "prompt_tokens": 736,
+          "output_tokens": 127,
+          "queue_ms": 0,
+          "duration_ms": 24658,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 12923995000,
+          "eval_duration": 11721789000,
+          "load_duration": 964065
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 37.578,
+  "question_sha256": "78cd5ff116377858a42c92f1f1c8d637cb7a9aa5bb3198945af16ddd2232b84a"
+}

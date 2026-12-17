@@ -1,0 +1,287 @@
+{
+  "question_id": "A2",
+  "category": "A",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "job_profile",
+    "job_title": "recepciós",
+    "target_candidate": null,
+    "constraints": null,
+    "subtasks": [
+      "foglalkozás keresése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "Az irodaházunk földszintjén kávézó is működik, de most nem pincért, hanem recepcióst keresünk a cégünk bejáratához: ő venné fel a telefont, fogadná az ügyfeleket, és útbaigazítaná a látogatókat.",
+      "kind": "occupation",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "az irodaházunk földszintjén kávézó is működik, de most nem pincért, hanem recepcióst keresünk a cégünk bejáratához: ő venné fel a telefont, fogadná az ügyfeleket, és útbaigazítaná a látogatókat",
+            "hu": "az irodaházunk földszintjén kávézó is működik, de most nem pincért, hanem recepcióst keresünk a cégünk bejáratához: ő venné fel a telefont, fogadná az ügyfeleket, és útbaigazítaná a látogatókat",
+            "en": "az irodaházunk földszintjén kávézó is működik, de most nem pincért, hanem recepcióst keresünk a cégünk bejáratához: ő venné fel a telefont, fogadná az ügyfeleket, és útbaigazítaná a látogatókat"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82",
+              "label": "recepciós",
+              "lang": "hu",
+              "cos": 0.8960491
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/d5db9d5c-2ebf-4a54-a79a-1b7e7ff70471",
+              "label": "pincér/pincérnő",
+              "lang": "hu",
+              "cos": 0.87205184
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/53ed8787-3423-4843-8c63-7be1877d29e2",
+              "label": "főpincér/főpincérnő",
+              "lang": "hu",
+              "cos": 0.86497134
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/82025c02-9082-416c-998b-f51eb0359ee6",
+              "label": "vendéglátó egység recepciósa",
+              "lang": "hu",
+              "cos": 0.858896
+            },
+            {
+              "uri": "http://data.europa.eu/esco/occupation/7fddf2b5-1ba7-4327-86f9-e5da8ddb28a6",
+              "label": "irodagépekkel és -berendezésekkel foglalkozó nagykereskedő",
+              "lang": "hu",
+              "cos": 0.8595179
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T23:44:12.285842Z",
+          "ended_at": "2026-12-16T23:44:12.285910Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T23:44:12.287516Z",
+          "ended_at": "2026-12-16T23:44:12.329652Z",
+          "elapsed_ms": 42,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T23:44:12.330381Z",
+          "ended_at": "2026-12-16T23:44:12.341428Z",
+          "elapsed_ms": 11,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": {
+    "asked": false,
+    "offered": [],
+    "choice": null,
+    "solvable": true
+  },
+  "selected_occupation_uri": "http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82",
+  "cv_map": {},
+  "candidates": [],
+  "before_confirmation": {},
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "Foglalkozás:\nNév: recepciós\nISCO-kód: 4226\nESCO: http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82\nLeírás: A recepciósok az üzleti vállalkozások recepciójáért felelnek. Felveszik a telefont, fogadják – üdvözlik a vendégeket, információt továbbítanak, válaszolnak a megkeresésekre, és instrukciókat adnak a látogatóknak. Az ügyfelek és a vásárlók velük találkoznak először, ha felkeresik a vállalkozást.\n\nÖsszefoglaló:\nA foglalkozás neve: recepciós, ISCO-kódja: 4226 [1]. A recepciósok az üzleti vállalkozások recepciójáért felelnek [2]. A foglalkozáshoz 13 kötelező készség tartozik [3]. Kötelező készség például: az ügyfelekkel kommunikál [5], és szóbeli utasításokat közöl [6]. Szintén kötelező: ügyfélszolgálat [7], és üdvözli a vendégeket [9].\nForrások:\n[1] A foglalkozás neve: recepciós, ISCO-kódja: 4226\n[2] A foglalkozás leírása: A recepciósok az üzleti vállalkozások recepciójáért felelnek. Felveszik a telefont, fogadják – üdvözlik a vendégeket, információt továbbítanak, válaszolnak a megkeresésekre, és instrukciókat adnak a látogatóknak. Az ügyfelek és a vásárlók velük találkoznak először, ha felkeresik a vállalkozást.\n[3] A kötelező készségek száma: 13\n[5] Kötelező készség: az ügyfelekkel kommunikál\n[6] Kötelező készség: szóbeli utasításokat közöl\n[7] Kötelező készség: ügyfélszolgálat\n[9] Kötelező készség: üdvözli a vendégeket\n\nKötelező készségek:\n- az ügyfelekkel kommunikál (http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127)\n- szóbeli utasításokat közöl (http://data.europa.eu/esco/skill/0f46a403-9606-465f-8247-8ae975ff4f35)\n- ügyfélszolgálat (http://data.europa.eu/esco/skill/15a33d76-4640-438d-ae64-fdc0c1d3eebc)\n- belső közleményeket terjeszt (http://data.europa.eu/esco/skill/1f6eac42-e5aa-4fa7-a75d-a4eea12c618e)\n- üdvözli a vendégeket (http://data.europa.eu/esco/skill/26a6e6d2-1c9a-4d7e-8c04-5ba16d1f53da)\n- naplókat vezet (http://data.europa.eu/esco/skill/3aeab77e-daa2-4851-95fc-d236c3b5718e)\n- rendben tartja a vendégfogadó teret (http://data.europa.eu/esco/skill/59b2d857-dd1c-4596-925e-219c0ebf9c5d)\n- üzeneteket közvetít (http://data.europa.eu/esco/skill/81dc035c-921b-4fea-a453-94538e86097c)\n- időpontokat kezel (http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a)\n- betartja a szervezeti iránymutatásokat (http://data.europa.eu/esco/skill/aa238394-8126-4ada-be2f-9dfe065cf314)\n- telefonon kommunikál (http://data.europa.eu/esco/skill/de2f0ce8-f8d6-48c5-a213-4d065251cecf)\n- Microsoft Office programot használ (http://data.europa.eu/esco/skill/f683ae1d-cb7c-4aa1-b9fe-205e1bd23535)\n- vállalati politika (http://data.europa.eu/esco/skill/f75b740c-b36c-495e-bc67-efe347bbc6b5)\n\nOpcionális készségek:\n- átvilágítja az ügyfeleket (http://data.europa.eu/esco/skill/0c606377-fbd6-4f66-b700-ba4524670b73)\n- kezeli a vendégpanaszokat (http://data.europa.eu/esco/skill/28d715e3-3e5b-4fb6-8dd2-4be4919c8587)\n- nyilvántartást vezet a megrendelésekről foglalásokról (http://data.europa.eu/esco/skill/345486f3-f265-4fc8-8ed0-5e96e768e333)\n- dokumentumokat katalogizál (http://data.europa.eu/esco/skill/3d427a49-4f85-42cd-8a92-62d4a34f41a1)\n- különböző kommunikációs csatornákat használ (http://data.europa.eu/esco/skill/415abd43-e8e5-4643-b5da-5f11307af57a)\n- kezeli a házipénztárt (http://data.europa.eu/esco/skill/63321ecf-4fc6-44d9-88f1-5373a4f3038a)\n- elvégzi a vendégek regisztrálását és a szobák kiadását (http://data.europa.eu/esco/skill/678c18a3-861b-4967-8288-2e409d4e0ee3)\n- a jogi követelményeknek megfelelően készíti a dokumentációt (http://data.europa.eu/esco/skill/695c3249-18e7-4435-bdb8-54a16011159d)\n- irodai adminisztráció (http://data.europa.eu/esco/skill/6a609f8f-1451-4102-ad2d-62c5270e1237)\n- irodai rendszereket használ (http://data.europa.eu/esco/skill/71dde84c-0058-4c52-a556-523369333db8)\n- postai küldeményeket kezel (http://data.europa.eu/esco/skill/76f22707-8d30-453f-9eb7-3376e2960311)\n- számviteli technikák (http://data.europa.eu/esco/skill/880c54f9-866e-4f37-b5fa-25ef8a7d49b6)\n- személyes adminisztrációt vezet (http://data.europa.eu/esco/skill/9df34bc3-25d4-4452-a896-4d19b94ef896)\n- a bejáratnál jegyeket ellenőriz (http://data.europa.eu/esco/skill/aa12602b-ba4c-4b6c-ae0b-9a6ec798316d)\n- nyilvántartást vezet a levelezésekről (http://data.europa.eu/esco/skill/ab821cc3-a0cb-4fcc-b4c0-bf7c96352cbf)\n- feldolgozza a kifizetéseket (http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23)\n- Kezeli a létesítményeket az irodai személyzet nevében. (http://data.europa.eu/esco/skill/c58050e1-0774-4097-93d2-07dd7ba6a27a)\n- megválaszolja a vendégek kérdéseit (http://data.europa.eu/esco/skill/cace7a77-38b7-4cdf-8171-e17692bef5f6)\n- nyilvántartásba veszi a látogatókat (http://data.europa.eu/esco/skill/cccf3cf0-8971-4034-b2eb-35c819c3bdb2)\n- üzenetek átadásáért felel (http://data.europa.eu/esco/skill/df1265b9-81fd-4a40-a746-f0442ffbf7ef)\n- értékesítési számlákat állít ki (http://data.europa.eu/esco/skill/e3e42d54-78bd-4337-aa87-bb31a7670c9a)\n- adatokat dolgoz fel (http://data.europa.eu/esco/skill/f2d57f41-43b4-4f5b-8100-3df5c21eda50)",
+    "sections": [
+      {
+        "title": "Foglalkozás",
+        "text": "Név: recepciós\nISCO-kód: 4226\nESCO: http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82\nLeírás: A recepciósok az üzleti vállalkozások recepciójáért felelnek. Felveszik a telefont, fogadják – üdvözlik a vendégeket, információt továbbítanak, válaszolnak a megkeresésekre, és instrukciókat adnak a látogatóknak. Az ügyfelek és a vásárlók velük találkoznak először, ha felkeresik a vállalkozást."
+      },
+      {
+        "title": "Összefoglaló",
+        "text": "A foglalkozás neve: recepciós, ISCO-kódja: 4226 [1]. A recepciósok az üzleti vállalkozások recepciójáért felelnek [2]. A foglalkozáshoz 13 kötelező készség tartozik [3]. Kötelező készség például: az ügyfelekkel kommunikál [5], és szóbeli utasításokat közöl [6]. Szintén kötelező: ügyfélszolgálat [7], és üdvözli a vendégeket [9].\nForrások:\n[1] A foglalkozás neve: recepciós, ISCO-kódja: 4226\n[2] A foglalkozás leírása: A recepciósok az üzleti vállalkozások recepciójáért felelnek. Felveszik a telefont, fogadják – üdvözlik a vendégeket, információt továbbítanak, válaszolnak a megkeresésekre, és instrukciókat adnak a látogatóknak. Az ügyfelek és a vásárlók velük találkoznak először, ha felkeresik a vállalkozást.\n[3] A kötelező készségek száma: 13\n[5] Kötelező készség: az ügyfelekkel kommunikál\n[6] Kötelező készség: szóbeli utasításokat közöl\n[7] Kötelező készség: ügyfélszolgálat\n[9] Kötelező készség: üdvözli a vendégeket"
+      },
+      {
+        "title": "Kötelező készségek",
+        "text": "- az ügyfelekkel kommunikál (http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127)\n- szóbeli utasításokat közöl (http://data.europa.eu/esco/skill/0f46a403-9606-465f-8247-8ae975ff4f35)\n- ügyfélszolgálat (http://data.europa.eu/esco/skill/15a33d76-4640-438d-ae64-fdc0c1d3eebc)\n- belső közleményeket terjeszt (http://data.europa.eu/esco/skill/1f6eac42-e5aa-4fa7-a75d-a4eea12c618e)\n- üdvözli a vendégeket (http://data.europa.eu/esco/skill/26a6e6d2-1c9a-4d7e-8c04-5ba16d1f53da)\n- naplókat vezet (http://data.europa.eu/esco/skill/3aeab77e-daa2-4851-95fc-d236c3b5718e)\n- rendben tartja a vendégfogadó teret (http://data.europa.eu/esco/skill/59b2d857-dd1c-4596-925e-219c0ebf9c5d)\n- üzeneteket közvetít (http://data.europa.eu/esco/skill/81dc035c-921b-4fea-a453-94538e86097c)\n- időpontokat kezel (http://data.europa.eu/esco/skill/933e7ccf-5d56-46ba-aca4-857f826a6b3a)\n- betartja a szervezeti iránymutatásokat (http://data.europa.eu/esco/skill/aa238394-8126-4ada-be2f-9dfe065cf314)\n- telefonon kommunikál (http://data.europa.eu/esco/skill/de2f0ce8-f8d6-48c5-a213-4d065251cecf)\n- Microsoft Office programot használ (http://data.europa.eu/esco/skill/f683ae1d-cb7c-4aa1-b9fe-205e1bd23535)\n- vállalati politika (http://data.europa.eu/esco/skill/f75b740c-b36c-495e-bc67-efe347bbc6b5)"
+      },
+      {
+        "title": "Opcionális készségek",
+        "text": "- átvilágítja az ügyfeleket (http://data.europa.eu/esco/skill/0c606377-fbd6-4f66-b700-ba4524670b73)\n- kezeli a vendégpanaszokat (http://data.europa.eu/esco/skill/28d715e3-3e5b-4fb6-8dd2-4be4919c8587)\n- nyilvántartást vezet a megrendelésekről foglalásokról (http://data.europa.eu/esco/skill/345486f3-f265-4fc8-8ed0-5e96e768e333)\n- dokumentumokat katalogizál (http://data.europa.eu/esco/skill/3d427a49-4f85-42cd-8a92-62d4a34f41a1)\n- különböző kommunikációs csatornákat használ (http://data.europa.eu/esco/skill/415abd43-e8e5-4643-b5da-5f11307af57a)\n- kezeli a házipénztárt (http://data.europa.eu/esco/skill/63321ecf-4fc6-44d9-88f1-5373a4f3038a)\n- elvégzi a vendégek regisztrálását és a szobák kiadását (http://data.europa.eu/esco/skill/678c18a3-861b-4967-8288-2e409d4e0ee3)\n- a jogi követelményeknek megfelelően készíti a dokumentációt (http://data.europa.eu/esco/skill/695c3249-18e7-4435-bdb8-54a16011159d)\n- irodai adminisztráció (http://data.europa.eu/esco/skill/6a609f8f-1451-4102-ad2d-62c5270e1237)\n- irodai rendszereket használ (http://data.europa.eu/esco/skill/71dde84c-0058-4c52-a556-523369333db8)\n- postai küldeményeket kezel (http://data.europa.eu/esco/skill/76f22707-8d30-453f-9eb7-3376e2960311)\n- számviteli technikák (http://data.europa.eu/esco/skill/880c54f9-866e-4f37-b5fa-25ef8a7d49b6)\n- személyes adminisztrációt vezet (http://data.europa.eu/esco/skill/9df34bc3-25d4-4452-a896-4d19b94ef896)\n- a bejáratnál jegyeket ellenőriz (http://data.europa.eu/esco/skill/aa12602b-ba4c-4b6c-ae0b-9a6ec798316d)\n- nyilvántartást vezet a levelezésekről (http://data.europa.eu/esco/skill/ab821cc3-a0cb-4fcc-b4c0-bf7c96352cbf)\n- feldolgozza a kifizetéseket (http://data.europa.eu/esco/skill/bdcac0c8-b77a-4640-9eaf-c0cf3efd1e23)\n- Kezeli a létesítményeket az irodai személyzet nevében. (http://data.europa.eu/esco/skill/c58050e1-0774-4097-93d2-07dd7ba6a27a)\n- megválaszolja a vendégek kérdéseit (http://data.europa.eu/esco/skill/cace7a77-38b7-4cdf-8171-e17692bef5f6)\n- nyilvántartásba veszi a látogatókat (http://data.europa.eu/esco/skill/cccf3cf0-8971-4034-b2eb-35c819c3bdb2)\n- üzenetek átadásáért felel (http://data.europa.eu/esco/skill/df1265b9-81fd-4a40-a746-f0442ffbf7ef)\n- értékesítési számlákat állít ki (http://data.europa.eu/esco/skill/e3e42d54-78bd-4337-aa87-bb31a7670c9a)\n- adatokat dolgoz fel (http://data.europa.eu/esco/skill/f2d57f41-43b4-4f5b-8100-3df5c21eda50)"
+      }
+    ],
+    "citations": [
+      {
+        "number": 1,
+        "text": "A foglalkozás neve: recepciós, ISCO-kódja: 4226",
+        "uri": "http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82"
+      },
+      {
+        "number": 2,
+        "text": "A foglalkozás leírása: A recepciósok az üzleti vállalkozások recepciójáért felelnek. Felveszik a telefont, fogadják – üdvözlik a vendégeket, információt továbbítanak, válaszolnak a megkeresésekre, és instrukciókat adnak a látogatóknak. Az ügyfelek és a vásárlók velük találkoznak először, ha felkeresik a vállalkozást.",
+        "uri": "http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82"
+      },
+      {
+        "number": 3,
+        "text": "A kötelező készségek száma: 13",
+        "uri": "http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/occupation?uri=http://data.europa.eu/esco/occupation/f7b04542-d8c7-42db-8475-e63b507cce82"
+      },
+      {
+        "number": 5,
+        "text": "Kötelező készség: az ügyfelekkel kommunikál",
+        "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127"
+      },
+      {
+        "number": 6,
+        "text": "Kötelező készség: szóbeli utasításokat közöl",
+        "uri": "http://data.europa.eu/esco/skill/0f46a403-9606-465f-8247-8ae975ff4f35",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/0f46a403-9606-465f-8247-8ae975ff4f35"
+      },
+      {
+        "number": 7,
+        "text": "Kötelező készség: ügyfélszolgálat",
+        "uri": "http://data.europa.eu/esco/skill/15a33d76-4640-438d-ae64-fdc0c1d3eebc",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/15a33d76-4640-438d-ae64-fdc0c1d3eebc"
+      },
+      {
+        "number": 9,
+        "text": "Kötelező készség: üdvözli a vendégeket",
+        "uri": "http://data.europa.eu/esco/skill/26a6e6d2-1c9a-4d7e-8c04-5ba16d1f53da",
+        "esco_link": "https://esco.ec.europa.eu/hu/classification/skill?uri=http://data.europa.eu/esco/skill/26a6e6d2-1c9a-4d7e-8c04-5ba16d1f53da"
+      }
+    ],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 5,
+    "comparison": null
+  },
+  "interview": null,
+  "occupation_essential_skills": [],
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 501,
+      "output_tokens": 49,
+      "queue_ms": 0,
+      "duration_ms": 13486,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 9197083000,
+      "eval_duration": 4277229000,
+      "load_duration": 1087103
+    },
+    {
+      "node": "compose_answer",
+      "prompt_name": "summary.v1",
+      "prompt_tokens": 786,
+      "output_tokens": 124,
+      "queue_ms": 0,
+      "duration_ms": 25963,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "gemma3:4b-it-q4_K_M",
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "server_errors": [],
+      "prompt_eval_duration": 14251753000,
+      "eval_duration": 11700746000,
+      "load_duration": 814791
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {},
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T23:43:58.792106Z",
+      "ended_at": "2026-12-16T23:43:58.793175Z",
+      "elapsed_ms": 1,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T23:43:58.794946Z",
+      "ended_at": "2026-12-16T23:44:12.282816Z",
+      "elapsed_ms": 13487,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 501,
+          "output_tokens": 49,
+          "queue_ms": 0,
+          "duration_ms": 13486,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 9197083000,
+          "eval_duration": 4277229000,
+          "load_duration": 1087103
+        }
+      ]
+    },
+    {
+      "node": "resolve_occupation",
+      "started_at": "2026-12-16T23:44:12.284665Z",
+      "ended_at": "2026-12-16T23:44:12.342949Z",
+      "elapsed_ms": 58,
+      "llm_calls": []
+    },
+    {
+      "node": "select_occupation",
+      "started_at": "2026-12-16T23:44:12.344967Z",
+      "ended_at": "2026-12-16T23:44:12.349072Z",
+      "elapsed_ms": 4,
+      "llm_calls": []
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T23:44:12.351203Z",
+      "ended_at": "2026-12-16T23:44:38.418516Z",
+      "elapsed_ms": 26068,
+      "llm_calls": [
+        {
+          "prompt_name": "summary.v1",
+          "prompt_tokens": 786,
+          "output_tokens": 124,
+          "queue_ms": 0,
+          "duration_ms": 25963,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "gemma3:4b-it-q4_K_M",
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "server_errors": [],
+          "prompt_eval_duration": 14251753000,
+          "eval_duration": 11700746000,
+          "load_duration": 814791
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 39.672,
+  "question_sha256": "a0b99ee509aa4ed75ec23a10947687b7c7075296267ed77b645cfe5923d18f0b"
+}

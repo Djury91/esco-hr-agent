@@ -1,0 +1,1102 @@
+{
+  "question_id": "C3",
+  "category": "C",
+  "source": "ollama",
+  "status": "completed",
+  "status_note": null,
+  "plan": {
+    "intent": "cv_skills",
+    "job_title": null,
+    "target_candidate": "cv_892fc95e6b7d67a8",
+    "constraints": null,
+    "subtasks": [
+      "A jelölt készségeinek kinyerése",
+      "válasz"
+    ],
+    "source": "llm"
+  },
+  "rag_traces": [
+    {
+      "query": "szerszámhasználat",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "szerszámhasználat",
+            "hu": "szerszámhasználat",
+            "en": "tool operation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/a99c6783-50c0-4f7a-99df-bf93429ef6dc",
+              "label": "precíziós szerszámokat használ",
+              "lang": "hu",
+              "cos": 0.88473487
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/7cd6de25-f691-4aac-81a2-a9d09b004b38",
+              "label": "kéziszerszámokat használ",
+              "lang": "hu",
+              "cos": 0.886417
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5",
+              "label": "gépi szerszámokat használ",
+              "lang": "hu",
+              "cos": 0.8756937
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/37800bb3-4fbc-4786-9e3d-9266bb61f20e",
+              "label": "fémmegmunkáló szerszámokat használ",
+              "lang": "hu",
+              "cos": 0.8825683
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/b1338cfb-930c-4bcb-b77a-1034d76ddb0e",
+              "label": "hagyományos szerszámos ládában megtalálható eszközöket használ",
+              "lang": "hu",
+              "cos": 0.886919
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:55.441348Z",
+          "ended_at": "2026-12-16T22:54:55.441390Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:55.442900Z",
+          "ended_at": "2026-12-16T22:54:55.473908Z",
+          "elapsed_ms": 31,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:55.474638Z",
+          "ended_at": "2026-12-16T22:54:56.424146Z",
+          "elapsed_ms": 949,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "mérőműszerek használata",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "mérőműszerek használata",
+            "hu": "mérőműszerek használata",
+            "en": "measurement equipment usage"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+              "label": "mérőműszereket használ",
+              "lang": "hu",
+              "cos": 0.89832896
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/42c25baf-ccb3-47d9-a872-bb2ceb615538",
+              "label": "precíziós mérőberendezést működtet",
+              "lang": "hu",
+              "cos": 0.88249457
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a9b68e58-766a-403d-b5fe-955b57bdad1b",
+              "label": "elektronikus mérőműszereket működtet",
+              "lang": "hu",
+              "cos": 0.887792
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cb1a2fbf-242d-4a4e-a466-588378f124c1",
+              "label": "tudományos mérőberendezést működtet",
+              "lang": "hu",
+              "cos": 0.8735558
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/af1df253-5103-46d7-a757-b17bf5a4e581",
+              "label": "földmérő műszereket működtet",
+              "lang": "hu",
+              "cos": 0.8820039
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.427659Z",
+          "ended_at": "2026-12-16T22:54:56.427697Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.428886Z",
+          "ended_at": "2026-12-16T22:54:56.455793Z",
+          "elapsed_ms": 26,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.456458Z",
+          "ended_at": "2026-12-16T22:54:56.471112Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "védőfelszerelés",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "védőfelszerelés",
+            "hu": "védőfelszerelés",
+            "en": "personal protective equipment"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4",
+              "label": "egyéni védőfelszerelést használ",
+              "lang": "hu",
+              "cos": 0.8977473
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/e23f7e8a-63dc-4182-9a00-5e3c835b8051",
+              "label": "biztonsági védőfelszerelések",
+              "lang": "hu",
+              "cos": 0.8975396
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/66ea3249-a079-45ad-b4f2-e6a79b59f10f",
+              "label": "egyéni védőeszköz",
+              "lang": "hu",
+              "cos": 0.8818921
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/362e01a8-3f99-4d1a-96f7-ce69f9f7e39f",
+              "label": "védőfelszerelést biztosít fertőző betegségek ellen",
+              "lang": "hu",
+              "cos": 0.89039135
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c643e59b-d74c-4f44-b76e-6e1d96c05ec4",
+              "label": "Építőipari védőfelszerelést használ.",
+              "lang": "hu",
+              "cos": 0.8762158
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.473555Z",
+          "ended_at": "2026-12-16T22:54:56.473586Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.474845Z",
+          "ended_at": "2026-12-16T22:54:56.499931Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.500658Z",
+          "ended_at": "2026-12-16T22:54:56.517056Z",
+          "elapsed_ms": 16,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "karbantartási nyilvántartás",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "karbantartási nyilvántartás",
+            "hu": "karbantartási nyilvántartás",
+            "en": "maintenance record keeping"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde",
+              "label": "nyilvántartást vezet a karbantartási műveletekről",
+              "lang": "hu",
+              "cos": 0.89946437
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/351e3f8f-4631-412d-963f-25b5fd4efe48",
+              "label": "nyilvántartást vezet a bányászati tevékenységekről",
+              "lang": "hu",
+              "cos": 0.8678036
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f60416d5-2d98-4401-ba0d-b92b53e01d86",
+              "label": "készletnyilvántartást vezet",
+              "lang": "hu",
+              "cos": 0.8615194
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/c5bc42be-4970-4dce-80e2-af78bae42e84",
+              "label": "Irányítja a karbantartási tevékenységeket.",
+              "lang": "hu",
+              "cos": 0.8756213
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/987a848a-01ec-4938-9f31-1af1c7bef651",
+              "label": "karbantartja a vizsgálati eszközöket",
+              "lang": "hu",
+              "cos": 0.87301266
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.520011Z",
+          "ended_at": "2026-12-16T22:54:56.520051Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.521232Z",
+          "ended_at": "2026-12-16T22:54:56.542526Z",
+          "elapsed_ms": 21,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.543173Z",
+          "ended_at": "2026-12-16T22:54:56.554133Z",
+          "elapsed_ms": 10,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "munkaterület tisztítása",
+      "kind": "skill",
+      "verdict": "exact",
+      "attempts": [
+        {
+          "query": {
+            "raw": "munkaterület tisztítása",
+            "hu": "munkaterület tisztítása",
+            "en": "workplace cleanliness"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/5598739b-6718-4cff-8402-91d7f65b1505",
+              "label": "tisztán tartja a munkaterületet",
+              "lang": "hu",
+              "cos": 0.89502203
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/a2249281-9c3b-4a1a-95ef-23090fc5608e",
+              "label": "felügyeli a berendezések tisztítását",
+              "lang": "hu",
+              "cos": 0.87702656
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d1052480-60f7-404b-83f1-254666daf790",
+              "label": "köztéri bútorokat tisztít",
+              "lang": "hu",
+              "cos": 0.8824765
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/908b8807-941d-4dde-bbb5-0eddd5e875c3",
+              "label": "a fürdő munkavégzési területeit takarítja",
+              "lang": "hu",
+              "cos": 0.8843491
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/4f1b6304-f54a-42f0-9604-5427a28d240f",
+              "label": "elvégzi a takarítást",
+              "lang": "hu",
+              "cos": 0.8686473
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.556519Z",
+          "ended_at": "2026-12-16T22:54:56.556550Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.557648Z",
+          "ended_at": "2026-12-16T22:54:56.578583Z",
+          "elapsed_ms": 20,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.579241Z",
+          "ended_at": "2026-12-16T22:54:56.592447Z",
+          "elapsed_ms": 13,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "anyag- és munkadíj becslés",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "anyag- és munkadíj becslés",
+            "hu": "anyag- és munkadíj becslés",
+            "en": "cost estimation"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/c9a4b4c0-22a4-4104-9a24-22999d4cecaa",
+              "label": "megbecsüli az ékszer és a karóra karbantartási költségét",
+              "lang": "hu",
+              "cos": 0.86785793
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/827ebc71-b406-483e-9617-33c63dd487a0",
+              "label": "megbecsüli a helyreállítási költségeket",
+              "lang": "hu",
+              "cos": 0.84911644
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/3ec9208f-991d-4253-a8b2-50d538bae017",
+              "label": "megbecsüli a betakarítási költségeket",
+              "lang": "hu",
+              "cos": 0.8511183
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cfbde1b6-8e47-4b83-b430-3d5f7f38d69a",
+              "label": "megbecsüli a működési költséget",
+              "lang": "hu",
+              "cos": 0.85865664
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cd4c3908-c626-4331-8e94-60e6ec4ea2c3",
+              "label": "megbecsüli az építőanyagok költségét",
+              "lang": "hu",
+              "cos": 0.8580246
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.595159Z",
+          "ended_at": "2026-12-16T22:54:56.595193Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.596367Z",
+          "ended_at": "2026-12-16T22:54:56.622087Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.622719Z",
+          "ended_at": "2026-12-16T22:54:56.635316Z",
+          "elapsed_ms": 12,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "gépek gyári adatlapjának olvasása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "gépek gyári adatlapjának olvasása",
+            "hu": "gépek gyári adatlapjának olvasása",
+            "en": "equipment technical data reading"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3",
+              "label": "értelmezi a műszaki adatlapot",
+              "lang": "hu",
+              "cos": 0.88387865
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/bca1830e-9e96-4788-b7d5-8f4ce41be9d2",
+              "label": "nyomon követi a gyártói szabályzatokat",
+              "lang": "hu",
+              "cos": 0.86721337
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/68b6ef08-d823-489d-a95c-752ae6f6e6a7",
+              "label": "értelmezi az alapvető műszaki rajzokat",
+              "lang": "hu",
+              "cos": 0.854634
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/806557a0-49e6-4a06-9398-51cbf72f7a4c",
+              "label": "bejelenti a közüzemi fogyasztásmérők leolvasott adatait",
+              "lang": "hu",
+              "cos": 0.86096674
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/87a0c0e6-c114-4ea1-b2d0-933bce1f3c5f",
+              "label": "gépeket szerel össze",
+              "lang": "hu",
+              "cos": 0.86406076
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.637865Z",
+          "ended_at": "2026-12-16T22:54:56.637920Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.638982Z",
+          "ended_at": "2026-12-16T22:54:56.664237Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.664891Z",
+          "ended_at": "2026-12-16T22:54:56.675511Z",
+          "elapsed_ms": 10,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "fűtési rendszerek karbantartása",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "fűtési rendszerek karbantartása",
+            "hu": "fűtési rendszerek karbantartása",
+            "en": "heating system maintenance"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/8614b988-b907-473e-a701-47b525959dc8",
+              "label": "tanácsot ad fűtőrendszerek energiahatékonyságával kapcsolatban",
+              "lang": "hu",
+              "cos": 0.88812083
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/77115e7d-94aa-44cf-aa9c-7ba1f77951aa",
+              "label": "a tűzjelző rendszerek karbantartást végzi",
+              "lang": "hu",
+              "cos": 0.9002228
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/73cc1ce2-4ada-4ae1-9f8e-d7efadcd52f6",
+              "label": "elektromos fűtési rendszert tervez",
+              "lang": "hu",
+              "cos": 0.8726504
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/649cab01-fa5e-4721-bf63-76dccc34f3f6",
+              "label": "tanácsot ad a fűtési rendszerek veszélyeivel kapcsolatban",
+              "lang": "hu",
+              "cos": 0.88662314
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+              "label": "fűtési és hűtési kibocsátási rendszereket tervez",
+              "lang": "hu",
+              "cos": 0.87411636
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.678193Z",
+          "ended_at": "2026-12-16T22:54:56.678230Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.679346Z",
+          "ended_at": "2026-12-16T22:54:56.703462Z",
+          "elapsed_ms": 24,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.704095Z",
+          "ended_at": "2026-12-16T22:54:56.718685Z",
+          "elapsed_ms": 14,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "áramkör hibakeresése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "áramkör hibakeresése",
+            "hu": "áramkör hibakeresése",
+            "en": "circuit troubleshooting"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c",
+              "label": "elektronikus áramköröket telepít a félvezető szeletekre",
+              "lang": "hu",
+              "cos": 0.87093616
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/2c70a5c0-0f8b-4c33-bdd5-34cd93095242",
+              "label": "áramköri ellenőrzést végez",
+              "lang": "hu",
+              "cos": 0.8747977
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/d1f435d2-e574-482c-8187-4a6c2214c683",
+              "label": "nyomtatott áramköri lapokat tesztel",
+              "lang": "hu",
+              "cos": 0.86425626
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/182afdb1-ea05-49c3-9e51-2449c340c1ce",
+              "label": "elolvassa a vasúti áramköri terveket",
+              "lang": "hu",
+              "cos": 0.87078047
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/f4b3b063-02df-4a92-bb0e-d01e45642c6f",
+              "label": "áramköri tesztek",
+              "lang": "hu",
+              "cos": 0.8722037
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.721025Z",
+          "ended_at": "2026-12-16T22:54:56.721055Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.722152Z",
+          "ended_at": "2026-12-16T22:54:56.744435Z",
+          "elapsed_ms": 22,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.745132Z",
+          "ended_at": "2026-12-16T22:54:56.756723Z",
+          "elapsed_ms": 11,
+          "llm_calls": []
+        }
+      ]
+    },
+    {
+      "query": "tűzoltó készülék elhelyezése",
+      "kind": "skill",
+      "verdict": "ambiguous",
+      "attempts": [
+        {
+          "query": {
+            "raw": "tűzoltó készülék elhelyezése",
+            "hu": "tűzoltó készülék elhelyezése",
+            "en": "fire safety planning"
+          },
+          "hits": [
+            {
+              "uri": "http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8",
+              "label": "tűzoltó készülékeket használ",
+              "lang": "hu",
+              "cos": 0.8765819
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/ab27ebf6-3738-4785-b030-02d81e8808ee",
+              "label": "különböző típusú tűzoltó készülékeket használ",
+              "lang": "hu",
+              "cos": 0.866748
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/cfd19a2a-e311-46fe-a0f0-6b984408372a",
+              "label": "a tűzoltókocsikon megelőző karbantartást végez",
+              "lang": "hu",
+              "cos": 0.8660114
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/425bdc4c-f5ea-4d75-97cd-d9826fb62ff2",
+              "label": "kialakítja a tűzoltóállomást",
+              "lang": "hu",
+              "cos": 0.89136267
+            },
+            {
+              "uri": "http://data.europa.eu/esco/skill/6ecf8396-cc15-4be7-b5f8-c19dcab2e137",
+              "label": "tűzoltó sprinklert szerel be",
+              "lang": "hu",
+              "cos": 0.86205125
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "node": "formulate_query",
+          "started_at": "2026-12-16T22:54:56.759464Z",
+          "ended_at": "2026-12-16T22:54:56.759499Z",
+          "elapsed_ms": 0,
+          "llm_calls": []
+        },
+        {
+          "node": "hybrid_retrieve",
+          "started_at": "2026-12-16T22:54:56.760454Z",
+          "ended_at": "2026-12-16T22:54:56.785847Z",
+          "elapsed_ms": 25,
+          "llm_calls": []
+        },
+        {
+          "node": "grade",
+          "started_at": "2026-12-16T22:54:56.786505Z",
+          "ended_at": "2026-12-16T22:54:56.797714Z",
+          "elapsed_ms": 11,
+          "llm_calls": []
+        }
+      ]
+    }
+  ],
+  "clarification": null,
+  "selected_occupation_uri": null,
+  "cv_map": {
+    "cv_892fc95e6b7d67a8": "eval-c3"
+  },
+  "candidates": [
+    {
+      "cv_id": "cv_892fc95e6b7d67a8",
+      "alias": "A jelölt",
+      "status": "ok",
+      "unread_lines": [],
+      "drops": {
+        "invalid_line": 0,
+        "placeholder": 0,
+        "injection": 0,
+        "duplicate": 0
+      },
+      "rows": [],
+      "gap": null,
+      "suggested": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/a99c6783-50c0-4f7a-99df-bf93429ef6dc",
+          "label": "precíziós szerszámokat használ",
+          "lang": "hu",
+          "lines": [
+            9
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+          "label": "mérőműszereket használ",
+          "lang": "hu",
+          "lines": [
+            10
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/66ea3249-a079-45ad-b4f2-e6a79b59f10f",
+          "label": "egyéni védőeszköz",
+          "lang": "hu",
+          "lines": [
+            11
+          ],
+          "exact": true
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde",
+          "label": "nyilvántartást vezet a karbantartási műveletekről",
+          "lang": "hu",
+          "lines": [
+            12
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+          "label": "munkahelyi higiénia",
+          "lang": "hu",
+          "lines": [
+            13
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c9a4b4c0-22a4-4104-9a24-22999d4cecaa",
+          "label": "megbecsüli az ékszer és a karóra karbantartási költségét",
+          "lang": "hu",
+          "lines": [
+            14
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3",
+          "label": "értelmezi a műszaki adatlapot",
+          "lang": "hu",
+          "lines": [
+            15
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8614b988-b907-473e-a701-47b525959dc8",
+          "label": "tanácsot ad fűtőrendszerek energiahatékonyságával kapcsolatban",
+          "lang": "hu",
+          "lines": [
+            16
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c",
+          "label": "elektronikus áramköröket telepít a félvezető szeletekre",
+          "lang": "hu",
+          "lines": [
+            17
+          ],
+          "exact": false
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8",
+          "label": "tűzoltó készülékeket használ",
+          "lang": "hu",
+          "lines": [
+            18
+          ],
+          "exact": false
+        }
+      ],
+      "unmatched": []
+    }
+  ],
+  "before_confirmation": {
+    "eval-c3": {
+      "row_count": 0,
+      "pending_count": 0,
+      "required_pending_count": 0,
+      "gold": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+          "match": "exact",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/51754b8a-3e2c-4cc1-86e6-cf510d9c6fe4",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde",
+          "match": "exact",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5598739b-6718-4cff-8402-91d7f65b1505",
+          "match": "exact",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/07e6bc9f-9c98-44ae-a7a3-5266caa393e1",
+          "match": "needs_confirmation",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3",
+          "match": "needs_confirmation",
+          "state": "suggested"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d15e92c4-c8dc-48cd-a1f6-94fe13347f87",
+          "match": "needs_confirmation",
+          "state": "absent"
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/61268e22-9367-4c3b-91d9-b651e4c142e2",
+          "match": "needs_confirmation",
+          "state": "absent"
+        }
+      ],
+      "off_gold": [
+        "http://data.europa.eu/esco/skill/a99c6783-50c0-4f7a-99df-bf93429ef6dc",
+        "http://data.europa.eu/esco/skill/66ea3249-a079-45ad-b4f2-e6a79b59f10f",
+        "http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2",
+        "http://data.europa.eu/esco/skill/c9a4b4c0-22a4-4104-9a24-22999d4cecaa",
+        "http://data.europa.eu/esco/skill/8614b988-b907-473e-a701-47b525959dc8",
+        "http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c",
+        "http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8"
+      ]
+    }
+  },
+  "confirmation": null,
+  "run_status": "done",
+  "answer": {
+    "text": "A jelölt:\nA készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.\n- precíziós szerszámokat használ (http://data.europa.eu/esco/skill/a99c6783-50c0-4f7a-99df-bf93429ef6dc): javaslat, a CV 9. sora alapján\n- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján\n- egyéni védőeszköz (http://data.europa.eu/esco/skill/66ea3249-a079-45ad-b4f2-e6a79b59f10f): javaslat, a CV 11. sora alapján\n- nyilvántartást vezet a karbantartási műveletekről (http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde): javaslat, a CV 12. sora alapján\n- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján\n- megbecsüli az ékszer és a karóra karbantartási költségét (http://data.europa.eu/esco/skill/c9a4b4c0-22a4-4104-9a24-22999d4cecaa): javaslat, a CV 14. sora alapján\n- értelmezi a műszaki adatlapot (http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3): javaslat, a CV 15. sora alapján\n- tanácsot ad fűtőrendszerek energiahatékonyságával kapcsolatban (http://data.europa.eu/esco/skill/8614b988-b907-473e-a701-47b525959dc8): javaslat, a CV 16. sora alapján\n- elektronikus áramköröket telepít a félvezető szeletekre (http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c): javaslat, a CV 17. sora alapján\n- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján",
+    "sections": [
+      {
+        "title": "A jelölt",
+        "text": "A készségek javaslatok: nézd meg a megadott CV-sorokat, mielőtt elfogadod őket.\n- precíziós szerszámokat használ (http://data.europa.eu/esco/skill/a99c6783-50c0-4f7a-99df-bf93429ef6dc): javaslat, a CV 9. sora alapján\n- mérőműszereket használ (http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9): javaslat, a CV 10. sora alapján\n- egyéni védőeszköz (http://data.europa.eu/esco/skill/66ea3249-a079-45ad-b4f2-e6a79b59f10f): javaslat, a CV 11. sora alapján\n- nyilvántartást vezet a karbantartási műveletekről (http://data.europa.eu/esco/skill/182915aa-3470-433a-9b12-347511befcde): javaslat, a CV 12. sora alapján\n- munkahelyi higiénia (http://data.europa.eu/esco/skill/06bd47bc-d9f3-4517-8e34-c55c2e81f8c2): javaslat, a CV 13. sora alapján\n- megbecsüli az ékszer és a karóra karbantartási költségét (http://data.europa.eu/esco/skill/c9a4b4c0-22a4-4104-9a24-22999d4cecaa): javaslat, a CV 14. sora alapján\n- értelmezi a műszaki adatlapot (http://data.europa.eu/esco/skill/651675ef-d203-4ba9-bde0-c4fb8a2f3ef3): javaslat, a CV 15. sora alapján\n- tanácsot ad fűtőrendszerek energiahatékonyságával kapcsolatban (http://data.europa.eu/esco/skill/8614b988-b907-473e-a701-47b525959dc8): javaslat, a CV 16. sora alapján\n- elektronikus áramköröket telepít a félvezető szeletekre (http://data.europa.eu/esco/skill/d8556036-dc03-412b-be42-c4d0a24e4c2c): javaslat, a CV 17. sora alapján\n- tűzoltó készülékeket használ (http://data.europa.eu/esco/skill/fb1203d0-7a3e-44f9-bed0-a3652bfbc6f8): javaslat, a CV 18. sora alapján"
+      }
+    ],
+    "citations": [],
+    "dropped_count": 0,
+    "dropped_reasons": {},
+    "kept_count": 0,
+    "comparison": null
+  },
+  "interview": null,
+  "occupation_essential_skills": [],
+  "interview_gate": null,
+  "approval_step": null,
+  "errors": [],
+  "run_error": null,
+  "llm_calls": [
+    {
+      "node": "plan",
+      "prompt_name": "plan.v1",
+      "prompt_tokens": 444,
+      "output_tokens": 32,
+      "queue_ms": 0,
+      "duration_ms": 12444,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 9426558000,
+      "eval_duration": 3004649000,
+      "load_duration": 813054
+    },
+    {
+      "node": "assess_candidate",
+      "prompt_name": "extract_skills.v3",
+      "prompt_tokens": 946,
+      "output_tokens": 338,
+      "queue_ms": 0,
+      "duration_ms": 58563,
+      "repaired": false,
+      "cache_hit": false,
+      "outcome": "ok",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "server_errors": [],
+      "prompt_eval_duration": 20649807000,
+      "eval_duration": 37900701000,
+      "load_duration": 1007775
+    }
+  ],
+  "queue_ms": 0,
+  "masked_cvs": {
+    "eval-c3": {
+      "cv_id": "cv_892fc95e6b7d67a8",
+      "alias": "A jelölt",
+      "lines": [
+        {
+          "number": 1,
+          "text": "# [NÉV_1]"
+        },
+        {
+          "number": 2,
+          "text": "Cím: [CÍM_1]"
+        },
+        {
+          "number": 3,
+          "text": "Telefon: [TEL_1]"
+        },
+        {
+          "number": 4,
+          "text": "E-mail: [EMAIL_1]"
+        },
+        {
+          "number": 5,
+          "text": "## Összefoglaló"
+        },
+        {
+          "number": 6,
+          "text": "Tíz éve dolgozom házak és kisebb üzemek karbantartásán. Szeretem megtalálni, hol van a hiba, és a munkahelyemet mindig rendben hagyom magam után."
+        },
+        {
+          "number": 7,
+          "text": "## Tapasztalat"
+        },
+        {
+          "number": 8,
+          "text": "Dunántúli Ingatlankezelő Kft., karbantartó (2018–2024)"
+        },
+        {
+          "number": 9,
+          "text": "Gépi szerszámokat használ: fúrógéppel, sarokcsiszolóval és kézi körfűrésszel dolgoztam."
+        },
+        {
+          "number": 10,
+          "text": "Mérőműszereket használ: a hibakereséshez multiméterrel és hőmérővel ellenőriztem a berendezéseket."
+        },
+        {
+          "number": 11,
+          "text": "Egyéni védőfelszerelést használ: munka közben mindig viseltem védőszemüveget, kesztyűt és fültokot."
+        },
+        {
+          "number": 12,
+          "text": "Nyilvántartást vezet a karbantartási műveletekről: minden elvégzett javítást dátummal beírtam a közös táblázatba."
+        },
+        {
+          "number": 13,
+          "text": "Tisztán tartja a munkaterületet: a javítás végén összesepertem a hulladékot, és a szerszámokat a helyükre tettem."
+        },
+        {
+          "number": 14,
+          "text": "Minden javítás előtt összeszámoltam az anyag- és a munkadíjat, és ezt leírtam az ajánlatban."
+        },
+        {
+          "number": 15,
+          "text": "A gépek gyári adatlapjából kiolvastam a teljesítményt, a feszültséget és a karbantartási időközöket."
+        },
+        {
+          "number": 16,
+          "text": "A házak radiátoros fűtését légtelenítettem, a kazán nyomását ellenőriztem, és a termosztátokat beállítottam."
+        },
+        {
+          "number": 17,
+          "text": "A kapcsolási rajzok alapján megkerestem, hol szakadt meg az áramkör."
+        },
+        {
+          "number": 18,
+          "text": "Tudom, hol kell tűzoltó készüléket kihelyezni, és hogyan kell a menekülési utat szabadon tartani."
+        },
+        {
+          "number": 19,
+          "text": "## Végzettség"
+        },
+        {
+          "number": 20,
+          "text": "Gépszerelő szakképesítés, Veszprémi Szakképző Központ, 2014"
+        }
+      ],
+      "injection_lines": [],
+      "header_lines": [
+        1,
+        5,
+        7,
+        19
+      ]
+    }
+  },
+  "trace": [
+    {
+      "node": "guard_input",
+      "started_at": "2026-12-16T22:53:44.413999Z",
+      "ended_at": "2026-12-16T22:53:44.429557Z",
+      "elapsed_ms": 15,
+      "llm_calls": []
+    },
+    {
+      "node": "plan",
+      "started_at": "2026-12-16T22:53:44.430983Z",
+      "ended_at": "2026-12-16T22:53:56.875581Z",
+      "elapsed_ms": 12445,
+      "llm_calls": [
+        {
+          "prompt_name": "plan.v1",
+          "prompt_tokens": 444,
+          "output_tokens": 32,
+          "queue_ms": 0,
+          "duration_ms": 12444,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 9426558000,
+          "eval_duration": 3004649000,
+          "load_duration": 813054
+        }
+      ]
+    },
+    {
+      "node": "assess_candidate",
+      "started_at": "2026-12-16T22:53:56.877502Z",
+      "ended_at": "2026-12-16T22:54:56.799168Z",
+      "elapsed_ms": 59925,
+      "llm_calls": [
+        {
+          "prompt_name": "extract_skills.v3",
+          "prompt_tokens": 946,
+          "output_tokens": 338,
+          "queue_ms": 0,
+          "duration_ms": 58563,
+          "repaired": false,
+          "cache_hit": false,
+          "outcome": "ok",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "server_errors": [],
+          "prompt_eval_duration": 20649807000,
+          "eval_duration": 37900701000,
+          "load_duration": 1007775
+        }
+      ]
+    },
+    {
+      "node": "compose_answer",
+      "started_at": "2026-12-16T22:54:56.807877Z",
+      "ended_at": "2026-12-16T22:54:56.814848Z",
+      "elapsed_ms": 6,
+      "llm_calls": []
+    }
+  ],
+  "elapsed_s": 72.5,
+  "question_sha256": "25f498e270fa875ccc0e91836c0e122a6c5213a5e35dffaf446b8932cafcd1e9"
+}
